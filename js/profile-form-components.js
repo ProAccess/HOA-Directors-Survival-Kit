@@ -141,6 +141,132 @@
 
     }
 
+    function registerRow(Vue) {
+        Vue.component('input-items-row', { // =========== Define component for row of inputs
+            data() {
+                return {
+                    //name: "inputFieldBox",
+                    refX: this.$children[0],
+                    fld: {},
+                    fldname: "",
+                    labelWidth: "",
+                    labelAlign: "",
+                }
+            },
+            props: {
+                section: Object,
+                section_key: String,
+                //section_hue: Number,
+                section_color: String,
+                //section_background: String,
+                row: Array,
+            },
+            computed: { // Get values for row appearance
+                section_hue: function() {
+                    return this.section._section_hue ?? 1; // Return section hue
+                },
+                section_background_img: function() {
+                    return this.substituteVars(this.section._section_background_img) ?? ""; // Return section background
+                },
+                section_border: function() {
+                    let str = this.section?.section_appearance?.section_border || this.$root.formsdata.setup?.setup?.default_appearance?.default_section_border || ""; // Get border}
+                    return this.substituteVars(str);
+                },
+                section_border_top: function() {
+                    let str = this.section?.section_appearance?.section_border_top || this.$root.formsdata.setup?.setup?.default_appearance?.default_section_border_top || ""; // Get top border}
+                    return this.substituteVars(str);
+                },
+                section_border_right: function() {
+                    let str = this.section?.section_appearance?.section_border_right || this.$root.formsdata.setup?.setup?.default_appearance?.default_section_border_right || ""; // Get right border}
+                    return this.substituteVars(str);
+                },
+                section_border_bottom: function() {
+                    let str = this.section?.section_appearance?.section_border_bottom || this.$root.formsdata.setup?.setup?.default_appearance?.default_section_border_bottom || ""; // Get bottom border}
+                    return this.substituteVars(str);
+                },
+                section_border_left: function() {
+                    let str = this.section?.section_appearance?.section_border_left || this.$root.formsdata.setup?.setup?.default_appearance?.default_section_border_left || ""; // Get left border}
+                    return this.substituteVars(str);
+                },
+            },
+
+            methods: {
+                substituteVars(str) { // Substitute variables in string
+                    return this.$root.substituteProfileAppearance(this, str);
+                },
+
+                shouldRenderField(item) {
+                    const fld = item?.fld || {};
+                    if (this.$root && this.$root.authorModeActive) {
+                        const uploadTarget = String(fld.upload_target || '').replace(/^\//, '');
+                        if (fld.type === 'file' && uploadTarget === 'governing_docs/') {
+                            return false;
+                        }
+                    }
+                    return true;
+                },
+                hasVisibleFields(row) {
+                    if (!Array.isArray(row)) {
+                        return false;
+                    }
+                    return row.some(item => this.shouldRenderField(item));
+                },
+
+                /*                         removeErrMsg(elem) {
+                                            elem.innerHTML = "";
+                                            return "";
+                                        },
+                 */
+                getIconError(iconErrorArray) {
+                    let fldname = iconErrorArray[0]; // Get field name
+                    let iconError = iconErrorArray[1]; // Get icon error status
+                    this.section[fldname].errMsg = iconErrorArray[2]; // Get error message
+                    let okToError = (iconError === "okToError" ? true : false);
+                    let errorToOk = (iconError === "errorToOk" ? true : false);
+                    let useAnim = (iconError === "errorToOk" || iconError === "okToError" ? true : false);
+                    //err_status = ((useAnim && okToError) ? "fld_err_icon_status" : "");
+                    let element = this.$el.querySelector("#" + CSS.escape(this.$root.profileMarkerId("icon_", fldname)));
+                    if (useAnim && okToError) {
+                        element.classList.add("fld_err_icon_status");
+                    } else if (useAnim && errorToOk) {
+                        element.classList.remove("fld_err_icon_status");
+                    }
+                    element = this.$el.querySelector("#" + CSS.escape(this.$root.profileMarkerId("errMsgID_", fldname)));
+                    if (iconErrorArray[2].length > 0) {
+                        element.textContent = iconErrorArray[2];
+                        element.classList.add("errMsg_status");
+                    } else {
+                        element.classList.remove("errMsg_status");
+                        element.textContent = "";
+                    }
+                    return iconError;
+                },
+
+            },
+            template: // Layout of row with fields
+                        `<div v-if="hasVisibleFields(row)" class="container-fluid" :style="{\'background-image\': section_background_img, \'border-top\': section_border_top, \'border-right\': section_border_right, \'border-bottom\': section_border_bottom, \'border-left\': section_border_left, padding: \'5px 25px 8px 25px\'}">
+
+                        <div class="row" :style="{padding: \'0px 8px\'}">
+                        <div v-for="(item, i) in row" v-if="shouldRenderField(item)" :key=\'item.name\' :style="{padding: \'5px 10px\'}">
+
+                        <div :style="{clear: \'both\', float: \'left\'}">
+
+                        <div class="prompt-col" v-if="item.fld.label !== undefined" :style="{width: item.fld.label_width, \'text-align\': item.fld.label_align}"><label :for="[\'text\', \'number\', \'tel\', \'email\', \'url\', \'textarea\', \'select_smart\'].includes(item.fld.type) ? $root.profileControlId(item.fldname) : null">{{item.fld.label}} </label></div>
+
+                        <div class="input-col" :style="{\'display\': \'inline-block\'}">
+
+                        <div class="input_field relative" :style="{\'z-index\': \'1\'}"><input-item ref="theInput" @iconAnim="getIconError" @triggerValidateSec="$emit(\'triggerValidateSec\')" @triggerremoveSecStatus="$emit(\'triggerremoveSecStatus\')" :section=\'section\' :fldname=\'item.fldname\' :fld=\'item.fld\' :type=\'item.fld.type\' :section_color=\'section_color\' :fldLabel=\'item.fld.placeholder\'></input-item></div><div v-if="item.fld.errCheck && !item.fld.optional && item.fld.type != \'checkbox\' && item.fld.type != \'checkbox_h\' && item.fld.type != \'radio\'" class="required_astrsk">*</div>
+
+                        <div :id="$root.profileMarkerId(\'icon_\', item.fldname)" v-if="item.fld.errCheck" class="fld_err_icon"><img src="/images/symbol_caution.svg" :style="{width: \'100%\', \'z-index\': \'0\', \'padding-bottom\': \'5px\'}"></div>
+                        </div>
+
+                        <div :id="$root.profileMarkerId(\'errMsgID_\', item.fldname)" v-if="item.fld.errCheck" class="errMsg"></div>
+
+                        </div></div></div></div>`
+        })
+
+    }
+
     function registerTooltip(Vue) {
         Vue.component('tooltip-item', {
             props: {
@@ -155,5 +281,5 @@
         });
     }
 
-    root.HOAProfileFormComponents = Object.freeze({registerSection, registerTooltip});
+    root.HOAProfileFormComponents = Object.freeze({registerSection, registerRow, registerTooltip});
 })(window);

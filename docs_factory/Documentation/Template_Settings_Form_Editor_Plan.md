@@ -646,12 +646,12 @@ same results in both paths. A future preview must use the isolated entry point
 and report unsupported custom labels; it must not use legacy evaluation on a
 draft. These extractions alone do not provide an isolated or faithful
 live-renderer preview.
-The tooltip and section components are now registered from
+The tooltip, section and row components are now registered from
 `js/profile-form-components.js`, which is also loaded by the Forms Editor.
-The row and input components remain in the live page's initialization callback
-and are not yet available to the Forms Editor. Loading the module does not
-register components or mount a preview; the section still requires explicit
-root services and the row component before it can be used in a preview.
+The input component remains in the live page's initialization callback and is
+not yet available to the Forms Editor. Loading the module does not register
+components or mount a preview; the section and row still require explicit root
+services and the input component before they can be used in a preview.
 Row border defaults now come from the component's Vue root rather than the
 global definition, allowing separate roots to retain separate appearances.
 Row appearance interpolation also delegates to the root. The live root retains

@@ -5,25 +5,25 @@ const vm = require('node:vm');
 const Vue = require('../../js/vue.js');
 
 const source = fs.readFileSync(path.join(__dirname, '../../pages/profiler_form.php'), 'utf8');
-const start = source.indexOf("                Vue.component('input-items-row',");
-const end = source.indexOf("                Vue.component('input-item',", start);
-assert.ok(start >= 0 && end > start);
+const moduleSource = fs.readFileSync(path.join(__dirname, '../../js/profile-form-components.js'), 'utf8');
 let rowOptions;
 const context = vm.createContext({
-    Vue: {component(name, options) {
-        assert.equal(name, 'input-items-row');
-        rowOptions = options;
-    }},
+    window: {},
     formsdata: {setup: {setup: {default_appearance: {
         default_section_border_top: 'wrong-global-border'
     }}}}
 });
-vm.runInContext(source.slice(start, end), context);
+vm.runInContext(moduleSource, context);
+context.window.HOAProfileFormComponents.registerRow({
+    component(name, options) {
+        assert.equal(name, 'input-items-row');
+        rowOptions = options;
+    }
+});
 const rootStart = source.indexOf('                        substituteProfileAppearance(component, text)');
 const rootEnd = source.indexOf('                        showProfileSectionVerified(', rootStart);
 assert.ok(rootStart >= 0 && rootEnd > rootStart);
 vm.runInContext('var rootMethods = {' + source.slice(rootStart, rootEnd) + '};', context);
-context.window = {};
 vm.runInContext(fs.readFileSync(path.join(__dirname, '../../js/profile-appearance.js'), 'utf8'), context);
 const Row = Vue.extend(rowOptions);
 function createRow(borders, section = {section_appearance: {}}, substitute = context.rootMethods.substituteProfileAppearance) {

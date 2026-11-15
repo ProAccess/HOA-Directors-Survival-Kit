@@ -5,9 +5,6 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '../../pages/profiler_form.php'), 'utf8');
 const moduleSource = fs.readFileSync(path.join(__dirname, '../../js/profile-form-components.js'), 'utf8');
-const iconStart = source.indexOf('                        getIconError(iconErrorArray)');
-const iconEnd = source.indexOf('\n                    },', iconStart);
-assert.ok(iconStart >= 0 && iconEnd > iconStart);
 function createElements() {
     const result = new Map();
     for (const id of ['icon_name', 'errMsgID_name']) {
@@ -22,8 +19,14 @@ function createElements() {
 }
 const elements = createElements();
 const otherElements = createElements();
-const iconContext = vm.createContext({CSS: {escape: value => value}});
-vm.runInContext('var methods = {' + source.slice(iconStart, iconEnd) + '};', iconContext);
+const iconContext = vm.createContext({CSS: {escape: value => value}, window: {}});
+vm.runInContext(moduleSource, iconContext);
+iconContext.window.HOAProfileFormComponents.registerRow({
+    component(name, options) {
+        assert.equal(name, 'input-items-row');
+        iconContext.methods = options.methods;
+    }
+});
 const markerId = (prefix, key) => prefix + key;
 const row = {section: {name: {}}, $root: {profileMarkerId: markerId}, $el: {querySelector: selector => elements.get(selector.slice(1))}};
 const otherRow = {section: {name: {}}, $root: {profileMarkerId: (prefix, key) => 'draft_' + markerId(prefix, key)},

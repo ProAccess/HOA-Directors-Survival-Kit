@@ -27,10 +27,16 @@ assert.doesNotMatch(template, /id="input_textarea"/);
 assert.doesNotMatch(template, /for="option"/);
 assert.equal((template.match(/<label(?: style="margin: 0;")?><input type="(?:checkbox|radio)"/g) || []).length, 3,
     'Checkbox and radio option labels contain their controls.');
-const rowStart = source.indexOf("                Vue.component('input-items-row',");
-const rowEnd = source.indexOf("                Vue.component('input-item',", rowStart);
-assert.ok(rowStart >= 0 && rowEnd > rowStart);
-const rowTemplate = source.slice(rowStart, rowEnd);
+const moduleSource = fs.readFileSync(path.join(__dirname, '../../js/profile-form-components.js'), 'utf8');
+const componentContext = vm.createContext({window: {}});
+vm.runInContext(moduleSource, componentContext);
+let rowTemplate;
+componentContext.window.HOAProfileFormComponents.registerRow({
+    component(name, options) {
+        assert.equal(name, 'input-items-row');
+        rowTemplate = options.template;
+    }
+});
 assert.match(rowTemplate, /:for="[^"]*\$root\.profileControlId\(item\.fldname\) : null"/);
 assert.doesNotMatch(rowTemplate, /for=item\.fldname|fld_\\' \+ \\'item\.fldname/);
 console.log('PASS profile control names preserve live names and use the root policy');
