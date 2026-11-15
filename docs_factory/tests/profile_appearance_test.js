@@ -42,4 +42,19 @@ for (const hue of [-1, 361, 1.5, '42', NaN, Infinity, undefined]) {
 }
 assert.throws(() => substituteIsolated({section_hue: 1}, null), /must be a string/);
 assert.equal(context.window.mutation, 0);
+context.i = 'existing global index';
+let nestedCalls = 0;
+const outer = {
+    get section_hue() {
+        nestedCalls++;
+        assert.equal(context.live.substituteProfileAppearance({section_hue: 9}, '{section_hue}'), '9');
+        return 42;
+    },
+    section_color: 'blue'
+};
+assert.equal(context.live.substituteProfileAppearance(outer, '{section_hue}/{section_color}'), '42/blue',
+    'Nested appearance interpolation must not skip the outer substitution.');
+assert.equal(nestedCalls, 1);
+assert.equal(context.i, 'existing global index', 'Appearance interpolation must not write a global index.');
+assert.equal(context.live.substituteProfileAppearance({section_hue: 42}, '{section_hue}-{section_hue}'), '42-42');
 console.log(`PASS isolated profile appearance matches ${checked} current values and rejects unsafe substitutions`);

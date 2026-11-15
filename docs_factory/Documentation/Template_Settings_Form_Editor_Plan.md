@@ -655,6 +655,8 @@ its legacy evaluator with the row as its context. The shared
 unsupported or malformed expressions. A preview must use the isolated policy
 and report errors; it must not pass draft appearance strings to the live
 evaluator. This policy restricts substitutions, not CSS content.
+The live interpolation loop uses an invocation-local index so nested rendering
+cannot overwrite another row's progress.
 Other component dependencies are not yet isolated.
 Smart-select processing uses the component root's field map for parent lookup,
 autofill and dependent-option refresh; concurrent selections keep their own

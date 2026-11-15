@@ -4450,7 +4450,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             return (function(str) {
                                 let vars = str.match(/\{(.*?)\}/g);
                                 if (vars !== null) {
-                                    for (i = 0; i < vars.length; i++) {
+                                    for (let i = 0; i < vars.length; i++) {
                                         str = str.replace(vars[i], eval("this." + vars[i].match(/\w/g).join("")));
                                     }
                                 }
