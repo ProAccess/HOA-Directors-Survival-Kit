@@ -656,6 +656,10 @@ live root delegates to the existing legacy builder. A future preview must supply
 the isolated builder and surface its errors, as the current component catches
 refresh errors and logs a warning. Autofill error-marker cleanup is scoped to the
 component root, and missing markers do not prevent subsequent autofills.
+Smart-select dropdowns locate their own input through a component reference.
+They still render a portal under the document body, but remove it and cancel
+pending blur processing when the component is destroyed; refocusing cancels a
+pending blur as well. A preview must still account for body-level portal behavior.
 Row-level validation markers are scoped to their row component, not the document.
 Section status markers are likewise scoped to their section component.
 Disable-rule target lookups and evaluation are routed through the form root.

@@ -4008,6 +4008,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         },
 
                         onComboFocus: function() {
+                            clearTimeout(this._comboBlurTimer);
+                            this._comboBlurTimer = null;
                             this.comboFilter = this.fld.value || '';
                             this.comboDirty = false;
                             this.comboOpen = true;
@@ -4041,7 +4043,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         },
 
                         onComboBlur: function() {
-                            setTimeout(() => {
+                            clearTimeout(this._comboBlurTimer);
+                            this._comboBlurTimer = setTimeout(() => {
+                                this._comboBlurTimer = null;
                                 // Commit typed text (including custom values not in options).
                                 if (this.comboDirty) {
                                     this.fld.value = this.comboFilter;
@@ -4064,7 +4068,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                         _comboCreatePortal: function() {
                             this._comboDestroyPortal();
-                            const input = document.getElementById('input_' + this.fldname);
+                            const input = this.$refs.comboInput;
                             if (!input) return;
                             const rect = input.getBoundingClientRect();
                             const panel = document.createElement('div');
@@ -4293,6 +4297,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     },
 
                     beforeDestroy: function() {
+                        clearTimeout(this._comboBlurTimer);
+                        this._comboBlurTimer = null;
                         this._comboDestroyPortal(); // clean up any open body-level panel
                     },
 
@@ -4319,6 +4325,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         <div class="relative" :class="fieldWidthClass()" :style="fieldWidthStyle()" v-else-if="fld.type === \'select_smart\'" style="padding-top:12px">
                             <tooltip-item :text="getHelp()">
                                 <input
+                                    ref="comboInput"
                                     :id="\'input_\' + fldname"
                                     :name="\'input_\' + fldname"
                                     :value="comboOpen ? comboFilter : fld.value"
