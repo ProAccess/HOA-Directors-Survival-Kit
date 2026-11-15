@@ -4152,7 +4152,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         },
 
                         btn_function: function() { // Process button function
-                            let result = eval(this.fld.function); // Execute function
+                            this.$root.executeProfileButtonAction(this);
                             console.log("Button function called");
                             return true; // Return result
                         },
@@ -4473,6 +4473,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         },
                         handleProfileFieldEdit(fieldName) {
                             window.hoaEdOrgCapture?.handleFieldEdit(fields, fieldName);
+                        },
+                        executeProfileButtonAction(component) {
+                            return (function() {
+                                let result = eval(this.fld.function);
+                                return result;
+                            }).call(component);
                         },
                         buildProfileSmartSelectOptions(field, parentValue) {
                             return buildSmartSelectFieldOpts(field, parentValue);
