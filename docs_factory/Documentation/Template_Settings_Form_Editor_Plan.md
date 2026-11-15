@@ -676,10 +676,13 @@ reported through the root; the live root retains its console warning. A future
 preview must supply the isolated builder and a reporting policy that surfaces
 its errors. Autofill error-marker cleanup is scoped to the component root, and
 missing markers do not prevent subsequent autofills.
-Smart-select dropdowns locate their own input through a component reference.
-They still render a portal under the document body, but remove it and cancel
-pending blur processing when the component is destroyed; refocusing cancels a
-pending blur as well. A preview must still account for body-level portal behavior.
+Smart-select dropdowns locate their own input through a component reference and
+use a root-supplied portal container. The live form keeps its body-level portal;
+the isolated foundation requires the component to belong to its own open
+dialog and uses that dialog as the container. Components remove their portal
+and cancel pending blur processing when destroyed; refocusing cancels a pending
+blur as well. A future preview must mount inside the open dialog and preserve
+viewport-based portal positioning.
 Row-level validation markers are scoped to their row component, not the document.
 Section status markers are likewise scoped to their section component. Field
 and section marker IDs and their lookups use a root-supplied policy; the live

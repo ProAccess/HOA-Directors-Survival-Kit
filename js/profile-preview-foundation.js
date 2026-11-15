@@ -23,6 +23,14 @@
             },
             methods: {
                 ...ids,
+                getProfileComboPortalContainer(component) {
+                    const element = this.$el;
+                    const dialog = element?.closest('dialog');
+                    if (!dialog || !dialog.open || !element.contains(component?.$el)) {
+                        throw new Error('Profile preview dropdown requires its own open dialog.');
+                    }
+                    return dialog;
+                },
                 substituteProfileAppearance(component, text) {
                     return appearance.substituteIsolated(component, text);
                 },

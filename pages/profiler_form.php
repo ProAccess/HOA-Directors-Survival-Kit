@@ -3467,6 +3467,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         profileMarkerId(prefix, key) {
                             return prefix + key;
                         },
+                        getProfileComboPortalContainer() {
+                            return document.body;
+                        },
                         substituteProfileAppearance(component, text) {
                             return (function(str) {
                                 let vars = str.match(/\{(.*?)\}/g);

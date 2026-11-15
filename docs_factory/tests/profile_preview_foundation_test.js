@@ -30,6 +30,14 @@ for (const method of ['profileControlName', 'profileControlId', 'profileSectionI
     assert.notEqual(first.methods[method]('same'), second.methods[method]('same'));
 }
 assert.notEqual(first.methods.profileMarkerId('icon_', 'same'), second.methods.profileMarkerId('icon_', 'same'));
+const dialog = {open: true};
+const element = {closest: name => name === 'dialog' ? dialog : null, contains: child => child === owned};
+const owned = {};
+assert.equal(first.methods.getProfileComboPortalContainer.call({$el: element}, {$el: owned}), dialog);
+assert.throws(() => first.methods.getProfileComboPortalContainer.call({$el: element}, {$el: {}}), /own open dialog/);
+dialog.open = false;
+assert.throws(() => first.methods.getProfileComboPortalContainer.call({$el: element}, {$el: owned}), /own open dialog/);
+assert.throws(() => first.methods.getProfileComboPortalContainer.call({$el: {closest: () => null}}, {$el: owned}), /own open dialog/);
 assert.equal(first.methods.substituteProfileAppearance({section_hue: 42}, 'hsl({section_hue}, 50%, 50%)'),
     'hsl(42, 50%, 50%)');
 assert.throws(() => first.methods.substituteProfileAppearance({section_hue: 42}, '{unknown}'),

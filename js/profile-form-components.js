@@ -565,10 +565,7 @@
                 },
 
                 // ── Custom combobox helpers for select_smart ─────────────────────────
-                // The dropdown is rendered as a raw DOM div appended directly to
-                // document.body, so it is completely outside the form's stacking
-                // context — the same effective scheme as the native <datalist> it
-                // replaces. No z-index changes are needed inside the form at all.
+                // The root chooses a container outside the form's stacking context.
 
                 comboFilteredOpts: function() {
                     if (!this.comboDirty) {
@@ -661,7 +658,7 @@
                         fontFamily: 'inherit',
                         fontSize: '1rem'
                     });
-                    document.body.appendChild(panel);
+                    this.$root.getProfileComboPortalContainer(this).appendChild(panel);
                     this._comboPortal = panel;
                     this._comboRefreshPortal();
                 },
@@ -784,7 +781,7 @@
             beforeDestroy: function() {
                 clearTimeout(this._comboBlurTimer);
                 this._comboBlurTimer = null;
-                this._comboDestroyPortal(); // clean up any open body-level panel
+                this._comboDestroyPortal(); // clean up any open portal
             },
 
                     template: `<div v-if="fld.type === \'heading\'" :class="fld.style" style="padding-top:16px">{{fld.text}}</div>
@@ -804,7 +801,7 @@
                         </div>
 
                         <!-- Custom combobox replacing html-5 datalist.
-                             Dropdown is a raw DOM div appended to document.body (_comboCreatePortal),
+                             Dropdown is a raw DOM div appended to the root's portal container,
                              so it shares the same effective z-index scheme as the native datalist:
                              nothing special is needed inside the form itself. -->
                         <div class="relative" :class="fieldWidthClass()" :style="fieldWidthStyle()" v-else-if="fld.type === \'select_smart\'" style="padding-top:12px">

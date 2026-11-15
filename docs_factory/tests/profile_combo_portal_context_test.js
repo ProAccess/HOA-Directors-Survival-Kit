@@ -28,11 +28,12 @@ context.methods = component.methods;
 context.lifecycle = component;
 assert.match(component.template, /ref="comboInput"\s+:id="\$root\.profileControlId\(fldname\)"/);
 
-function fixture(left) {
+function fixture(left, container = context.document.body) {
     const component = {
         ...context.methods,
         fldname: 'shared',
         fld: {value: 'initial'},
+        $root: {getProfileComboPortalContainer: () => container},
         $refs: {comboInput: {getBoundingClientRect: () => ({bottom: 20, left, width: 120})}},
         _comboRefreshPortal() {},
         process_smart_select() { this.processed++; },
@@ -75,4 +76,12 @@ assert.equal(second.fld.value, 'chosen');
 assert.equal(second.processed, 1);
 assert.equal(second._comboBlurTimer, null);
 assert.equal(panels[1].removed, true);
+const dialogPanels = [];
+const dialog = {appendChild(panel) { dialogPanels.push(panel); }};
+const inside = fixture(500, dialog);
+inside.onComboFocus();
+assert.equal(dialogPanels.length, 1, 'Preview portal must use the root-supplied container.');
+assert.equal(dialogPanels[0].style.left, '500px');
+context.lifecycle.beforeDestroy.call(inside);
+assert.equal(dialogPanels[0].removed, true);
 console.log('PASS smart-select portals use their own inputs and clean up pending blur work');
