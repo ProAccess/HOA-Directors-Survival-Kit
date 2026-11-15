@@ -768,7 +768,11 @@ validation endpoint remains unchanged. `HOAProfilePreviewValidation` projects
 the preview fields' checks, types and values, uses the shared request coordinator
 for response validation and stale-result handling, and provides disposal. A future
 preview root must supply visible status/error callbacks and dispose it on teardown;
-the service is not mounted yet. Successful section proof
+the service is not mounted yet. `HOAProfilePreviewRecheck` silently reapplies
+current validation results only to the preview's own rendered sections, reporting
+completeness and errors through callbacks without touching live document controls.
+The future root must supply those callbacks and dispose the adapter on teardown.
+Successful section proof
 display also delegates through the root; the
 live root still uses the shared expression evaluator and dialog. A preview must
 supply its own proof behavior. The current help evaluator rejects all ten
