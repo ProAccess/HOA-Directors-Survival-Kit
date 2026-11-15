@@ -8,6 +8,10 @@ use stdClass;
 
 final class ProfileDefinitionDraft
 {
+    public const WIDTH_CLASSES = ['cf_size_tiny', 'cf_size_smallest', 'cf_size_smaller', 'cf_size_small',
+        'cf_size_medium', 'cf_size_large', 'cf_size_larger', 'cf_size_largest'];
+    public const WIDTH_TYPES = ['text', 'number', 'tel', 'email', 'url', 'textarea', 'select_smart', 'file'];
+
     public function validate(string $originalJson, mixed $draft, string $revision): array
     {
         if (!hash_equals(hash('sha256', $originalJson), $revision)) {
@@ -42,18 +46,21 @@ final class ProfileDefinitionDraft
                     $had = property_exists($old, $key);
                     $has = property_exists($new, $key);
                     if ($had && $has && $this->equal($old->$key, $new->$key)) continue;
-                    $text = in_array($key, ['label', 'placeholder', 'hlpMsg'], true)
-                        && (!$had || is_string($old->$key)) && $has && is_string($new->$key);
-                    $default = $key === 'default_value' && $had && $has && (
-                        (is_string($old->$key) && is_string($new->$key)) ||
-                        (is_bool($old->$key) && is_bool($new->$key)) ||
-                        ($this->number($old->$key) && $this->number($new->$key))
-                    );
-                    if (!$text && !$default) {
+                    $text = $section !== 'setup' && in_array($key, ['label', 'placeholder', 'hlpMsg'], true)
+                        && (!$had || is_string($old->$key)) && (!$has || is_string($new->$key));
+                    $appearance = $section !== 'setup' && (!$had || is_string($old->$key)) &&
+                        (!$has || is_string($new->$key)) && (
+                            ($key === 'label_align' && (!$has || in_array($new->$key, ['left', 'center', 'right'], true))) ||
+                            ($key === 'width' && in_array($old->type, self::WIDTH_TYPES, true) &&
+                                (!$has || in_array($new->$key, self::WIDTH_CLASSES, true) ||
+                                    preg_match('/^\d+(\.\d+)?(px|em|rem|ch|%)$/D', $new->$key)))
+                        );
+                    if (!$text && !$appearance) {
                         throw new InvalidArgumentException("Profile property cannot be edited: $section.$field.$key.");
                     }
                     $changes[] = ['section' => $section, 'field' => $field, 'property' => $key,
-                        'beforePresent' => $had, 'before' => $had ? $old->$key : null, 'after' => $new->$key];
+                        'beforePresent' => $had, 'before' => $had ? $old->$key : null,
+                        'afterPresent' => $has, 'after' => $has ? $new->$key : null];
                 }
             }
         }
@@ -68,7 +75,7 @@ final class ProfileDefinitionDraft
         }
         $help = [];
         foreach ($changes as $change) {
-            if ($change['property'] === 'hlpMsg') {
+            if ($change['property'] === 'hlpMsg' && $change['afterPresent']) {
                 $help[$change['section'] . '.' . $change['field']] = $change['after'];
             }
         }

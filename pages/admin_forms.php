@@ -72,7 +72,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
     <?php include __DIR__ . '/nav_header.php'; ?>
     <main class="container py-4">
         <h1>Forms Editor</h1>
-        <p>Inspect and review a draft of the shared profile form. Changes cannot yet be saved.</p>
+        <p>Review and edit supported field text and appearance in the shared profile form. Saving affects all users.</p>
         <button type="button" class="dialog-button" id="open-profile-definition">Inspect profile definition</button>
         <p id="forms-editor-status" role="status" class="mt-3"></p>
     </main>

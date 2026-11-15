@@ -11,7 +11,7 @@ assert.equal(JSON.stringify(adapter.export()), snapshot, 'No-op load/export must
 const sections = adapter.sections();
 assert.ok(sections.some(section => section.id === 'setup'), 'Active setup section must remain available');
 assert.equal(sections.reduce((count, section) => count + section.fields.length, 0), 76, 'Expected every current typed profile field');
-const field = sections.flatMap(section => section.fields).find(field => field.properties.hlpMsg && field.properties.label);
+const field = sections.filter(section => section.id !== 'setup').flatMap(section => section.fields).find(field => field.properties.hlpMsg && field.properties.label);
 assert.ok(field);
 const original = field.properties.label;
 field.properties.label = 'Local draft label';
@@ -27,7 +27,7 @@ assert.ok(review.changes.some(change => change.property === 'hlpMsg' && change.a
 field.properties.label = original;
 exported.setup.setup = {};
 assert.notEqual(JSON.stringify(adapter.export().setup.setup), '{}', 'Export must not expose mutable adapter internals');
-const special = {setup: {setup: {future: {}, list: []}, field: {
+const special = {section: {setup: {future: {}, list: []}, field: {
     type: 'future-control', default_value: {nested: {}}, options: {}, errCheck: '{unknownExpression()}', unknown: {future: []}
 }}};
 const specialAdapter = context.window.HOAFormDefinitionEditor.profileAdapter(special);
@@ -44,6 +44,17 @@ assert.equal(review.valid, true);
 assert.equal(review.changes[0].beforePresent, false, 'Review distinguishes an absent property from an empty one.');
 specialField.default_value = 10;
 assert.equal(specialAdapter.review().valid, false, 'Complex defaults cannot be replaced with scalar defaults.');
+const setup = context.window.HOAFormDefinitionEditor.profileAdapter({setup: {field: {type: 'text', label: 'Original'}}});
+setup.sections()[0].fields[0].properties.label = 'Changed';
+assert.equal(setup.review().valid, false, 'Setup fields must be read-only.');
+const layout = context.window.HOAFormDefinitionEditor.profileAdapter({section: {field: {type: 'text', width: 'legacy'}}});
+const layoutField = layout.sections()[0].fields[0].properties;
+assert.equal(layout.review().valid, true, 'Existing unsupported widths survive unchanged.');
+layoutField.width = '13.5rem';
+layoutField.label_align = 'center';
+assert.equal(layout.review().valid, true, 'Valid layout changes pass review.');
+layoutField.width = 'calc(1px)';
+assert.equal(layout.review().valid, false, 'Invalid widths cannot pass review.');
 const numeric = context.window.HOAFormDefinitionEditor.profileAdapter({section: {n: {type: 'number', default_value: 1}}});
 numeric.sections()[0].fields[0].properties.default_value = Infinity;
 assert.equal(numeric.review().valid, false, 'Non-finite defaults fail validation.');

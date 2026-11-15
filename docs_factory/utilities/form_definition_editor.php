@@ -26,7 +26,8 @@ try {
         throw new RuntimeException('Your account cannot access form definitions.');
     }
     if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 250000) throw new InvalidArgumentException('Definition request is too large.');
-    $raw = file_get_contents('php://input');
+    $raw = file_get_contents('php://input', false, null, 0, 250001);
+    if ($raw === false || strlen($raw) > 250000) throw new InvalidArgumentException('Definition request is too large.');
     $request = json_decode($raw, true, 64, JSON_THROW_ON_ERROR);
     if (!is_array($request)) throw new InvalidArgumentException('A JSON request object is required.');
     if (empty($_SESSION['author_catalog_csrf']) ||
@@ -36,15 +37,34 @@ try {
     }
     $admin = (int)$user['user_type'] === USER_TYPE_ADMIN;
     $action = $request['action'] ?? '';
-    if ($action === 'profile' || $action === 'profile_validate') {
-        // Profile-form inspection and draft editing are admin-only, unlike author-owned template editing.
-        // Deferred: live profile writes must retain this DB-verified admin gate and add
-        // system-field protections, validation, revision checks, backups, and tested recovery.
+    if (in_array($action, ['profile', 'profile_validate', 'profile_save', 'profile_backups', 'profile_recovery'], true)) {
         if (!$admin) {
             http_response_code(403);
             throw new RuntimeException('Administrator access is required to inspect profile definitions.');
         }
-        $text = file_get_contents(dirname(__DIR__) . '/formfields.json');
+        $path = dirname(__DIR__) . '/formfields.json';
+        $editor = new \HOAKit\ProfileDefinitionEditor();
+        if ($action === 'profile_backups') {
+            echo json_encode(['success' => true, 'backups' => $editor->backups($path)], JSON_THROW_ON_ERROR);
+            exit;
+        }
+        if ($action === 'profile_recovery') {
+            if (!is_string($request['backup'] ?? null) || !is_string($request['revision'] ?? null)) {
+                throw new InvalidArgumentException('A backup and revision are required.');
+            }
+            echo json_encode(['success' => true] + $editor->recovery($path, $request['backup'], $request['revision']), JSON_THROW_ON_ERROR);
+            exit;
+        }
+        if ($action === 'profile_save') {
+            $objectRequest = json_decode($raw, false, 64, JSON_THROW_ON_ERROR);
+            if (!$objectRequest instanceof stdClass || !isset($objectRequest->revision) ||
+                !is_string($objectRequest->revision) || !property_exists($objectRequest, 'definition')) {
+                throw new InvalidArgumentException('A profile draft and revision are required.');
+            }
+            echo json_encode(['success' => true] + $editor->save($path, $objectRequest->definition, $objectRequest->revision), JSON_THROW_ON_ERROR);
+            exit;
+        }
+        $text = file_get_contents($path);
         if ($text === false) throw new RuntimeException('Cannot read the profile definition.');
         if ($action === 'profile_validate') {
             $objectRequest = json_decode($raw, false, 64, JSON_THROW_ON_ERROR);
@@ -58,7 +78,7 @@ try {
         }
         // Decode as objects: empty objects must not become arrays in the adapter round trip.
         echo json_encode(['success' => true, 'source' => json_decode($text, false, 64, JSON_THROW_ON_ERROR),
-            'revision' => hash('sha256', $text), 'read_only' => true], JSON_THROW_ON_ERROR);
+            'revision' => hash('sha256', $text), 'read_only' => false], JSON_THROW_ON_ERROR);
         exit;
     }
     if (!hoaIsAuthorMode() || (int)$user['enable_author_mode'] !== 1) {
@@ -66,7 +86,7 @@ try {
         throw new RuntimeException('Author mode and author permission are required to edit template definitions.');
     }
     if (!in_array($action, ['describe', 'validate', 'save', 'previous'], true)) {
-        throw new InvalidArgumentException('Unsupported definition action. Profile saving is disabled.');
+        throw new InvalidArgumentException('Unsupported definition action.');
     }
     $folder = $request['folder'] ?? '';
     if (!is_string($folder) || !preg_match('/^[a-zA-Z0-9][a-zA-Z0-9 _-]*$/D', $folder)) {

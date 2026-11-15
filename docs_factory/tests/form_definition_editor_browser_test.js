@@ -35,7 +35,7 @@ async function runFormDefinitionEditorTests(folder) {
     try {
         check((await api({action: 'describe', csrf: 'invalid'})).status === 403, 'Invalid CSRF was accepted.');
         check(!(await api({action: 'describe', folder: '../other'})).success, 'Traversal folder was accepted.');
-        check(!(await api({action: 'profile_save', source: {}})).success, 'Profile saving must have no endpoint.');
+        check(!(await api({action: 'profile_save', source: {}})).success, 'Incomplete profile save must be rejected.');
         await HOAFormDefinitionEditor.openTemplate(folder, `${folder}_YAML.yaml`, () => {saved = true;});
         check(!!editor(), 'Visual editor missing.');
         check(!button('Inspect profile definition'), 'Template editor must not offer profile inspection.');
@@ -111,16 +111,43 @@ async function runFormDefinitionEditorTests(folder) {
                 invalidHelpResult.error.includes('unknown_profile_field'), 'Invalid help must be rejected with its unknown reference.');
             const badCsrf = await api({action: 'profile_validate', revision: profileBefore.revision, definition: profileBefore.source, csrf: 'invalid'});
             check(!badCsrf.success && badCsrf.status === 403, 'Profile validation must reject invalid CSRF.');
+            const badSaveCsrf = await api({action: 'profile_save', revision: profileBefore.revision, definition: profileBefore.source, csrf: 'invalid'});
+            check(!badSaveCsrf.success && badSaveCsrf.status === 403, 'Profile save must reject invalid CSRF.');
             await HOAFormDefinitionEditor.openProfile();
             await wait(() => document.querySelectorAll('dialog.hoa-definition-editor').length === 2);
             const inspector = Array.from(document.querySelectorAll('dialog.hoa-definition-editor')).at(-1);
             const reviewButtons = () => Array.from(inspector.querySelectorAll('button'))
                 .filter(node => node.textContent === 'Validate and review changes').length;
             check(reviewButtons() === 1, 'Profile inspector must have one review action.');
+            check(input('Input label / placeholder', inspector).disabled, 'Setup controls must be read-only.');
             change('Profile section', 'ar_ID_fields', inspector);
             check(reviewButtons() === 1, 'Switching sections must not duplicate review actions.');
-            check(!Array.from(inspector.querySelectorAll('button')).some(node => node.textContent === 'Save definition'),
-                'Profile inspector exposed saving.');
+            check(!!button('Save profile definition', inspector), 'Profile save action is missing.');
+            const nameField = Array.from(inspector.querySelectorAll('fieldset')).find(node =>
+                node.querySelector(':scope > legend')?.textContent === 'name_first');
+            change('Field width (blank: no explicit width)', 'Custom length', nameField);
+            let refreshedName = Array.from(inspector.querySelectorAll('fieldset')).find(node =>
+                node.querySelector(':scope > legend')?.textContent === 'name_first');
+            change('Custom width (px, em, rem, ch, or %)', 'wrong', refreshedName);
+            button('Validate and review changes', inspector).click();
+            await wait(() => inspector.querySelector('[role="status"]').textContent.includes('Draft validation failed'));
+            check(inspector.querySelector('.definition-preview').textContent.includes('width'),
+                'Invalid custom width must block review.');
+            change('Profile section', 'ar_GovDocs_fields', inspector);
+            change('Profile section', 'ar_ID_fields', inspector);
+            refreshedName = Array.from(inspector.querySelectorAll('fieldset')).find(node =>
+                node.querySelector(':scope > legend')?.textContent === 'name_first');
+            check(input('Custom width (px, em, rem, ch, or %)', refreshedName).value === 'wrong',
+                'Invalid width input must survive section changes.');
+            change('Custom width (px, em, rem, ch, or %)', '25ch', refreshedName);
+            button('Validate and review changes', inspector).click();
+            await wait(() => inspector.querySelector('[role="status"]').textContent.includes('Supported edits validated: 1'));
+            check(inspector.querySelector('.definition-preview').textContent.includes('25ch'),
+                'Server review must include valid custom width.');
+            change('Field width (blank: no explicit width)', profileBefore.source.ar_ID_fields.name_first.width || '', refreshedName);
+            button('Save profile definition', inspector).click();
+            await wait(() => inspector.querySelector('[role="status"]').textContent.includes('Validate and review'));
+            check(inspector.open, 'An unreviewed draft must not save.');
             change('Input label / placeholder', 'Local-only identity label', inspector);
             button('Validate and review changes', inspector).click();
             await wait(() => inspector.querySelector('[role="status"]').textContent.includes('Supported edits validated: 1'));
@@ -151,11 +178,63 @@ async function runFormDefinitionEditorTests(folder) {
             } finally {
                 hoaFetch = originalFetch;
             }
+            const recoveryFetch = hoaFetch;
+            const recoveryConfirm = window.confirm;
+            try {
+                hoaFetch = async (url, options) => {
+                    if (String(url).includes('form_definition_editor.php')) {
+                        const action = JSON.parse(options.body).action;
+                        if (action === 'profile_backups') return {ok: true, json: async () => ({success: true,
+                            backups: [{id: 'formfields.json.bak-20000101-000000-test'}]})};
+                        if (action === 'profile_recovery') {
+                            const recovered = JSON.parse(JSON.stringify(profileBefore.source));
+                            recovered.ar_ID_fields.name_first.placeholder = 'Changed during validation';
+                            return {ok: true, json: async () => ({success: true, definition: recovered,
+                                changes: [{}], skipped: ['New field retained']})};
+                        }
+                    }
+                    return recoveryFetch(url, options);
+                };
+                window.confirm = () => true;
+                button('Load backup into draft', inspector).click();
+                await wait(() => !!button('Load selected backup', inspector));
+                button('Load selected backup', inspector).click();
+                await wait(() => inspector.querySelector('[role="status"]').textContent.includes('Backup text loaded'));
+                check(inspector.querySelector('.definition-preview').textContent.includes('New field retained'),
+                    'Recovery must display skipped backup items.');
+            } finally {
+                hoaFetch = recoveryFetch;
+                window.confirm = recoveryConfirm;
+            }
             button('Preview local draft', inspector).click();
             await wait(() => inspector.querySelector('.definition-preview')?.textContent.includes('Changed during validation'));
             const profileAfter = await api({action: 'profile'});
             check(profileAfter.revision === profileBefore.revision, 'Profile draft modified the live file.');
-            button('Close without saving', inspector).click();
+            button('Validate and review changes', inspector).click();
+            await wait(() => inspector.querySelector('[role="status"]').textContent.includes('Supported edits validated: 1'));
+            const previousFetch = hoaFetch;
+            const previousAlert = window.alert;
+            let simulatedSave = null;
+            try {
+                hoaFetch = async (url, options) => {
+                    if (String(url).includes('form_definition_editor.php') && JSON.parse(options.body).action === 'profile_save') {
+                        simulatedSave = JSON.parse(options.body);
+                        return {ok: true, json: async () => ({success: true, revision: 'simulated'})};
+                    }
+                    return previousFetch(url, options);
+                };
+                window.confirm = () => true;
+                window.alert = () => {};
+                button('Save profile definition', inspector).click();
+                await wait(() => !inspector.isConnected);
+                check(simulatedSave?.revision === profileBefore.revision &&
+                    simulatedSave.definition.ar_ID_fields.name_first.placeholder === 'Changed during validation',
+                    'Save must submit the reviewed draft and original revision.');
+            } finally {
+                hoaFetch = previousFetch;
+                window.alert = previousAlert;
+                window.confirm = originalConfirm;
+            }
             await wait(() => document.querySelectorAll('dialog.hoa-definition-editor').length === 1);
         }
         window.confirm = () => true;

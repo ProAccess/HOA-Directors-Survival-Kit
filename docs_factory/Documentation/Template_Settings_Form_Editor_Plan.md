@@ -570,14 +570,20 @@ The server refreshes administrator permission from the database. The adapter
 retains the complete original structure, including active/unfinished `setup`
 properties, appearance, options, expressions, and unknown features. Its section
 view exposes all 76 currently typed profile fields. Side labels, input
-labels/placeholders, help, and simple defaults can be explored in a local draft.
+labels/placeholders, help, alignment and supported field widths can be edited
+outside the read-only Setup section. Widths support the existing size classes and
+non-negative lengths in px, em, rem, ch or %. Width controls appear only for
+field types whose live renderer uses width. Existing unsupported values are
+preserved unless explicitly replaced. A blank alignment removes the explicit
+override; the current renderer does not consistently apply its calculated section
+alignment default.
+Defaults, field types, validation rules and other properties are read-only.
 **Validate and review changes** checks locally and then sends the draft to the
 administrator-only, CSRF-protected `profile_validate` action. The server reads
 the current definition, rejects stale revisions, checks edits independently,
-and returns original and draft values for supported text properties and existing
-scalar defaults. It rejects changes to all other properties and preserves JSON
-objects and arrays. The action does not write any files. Invalid numeric input stays
-visible when switching sections and blocks preview and validation until corrected.
+and returns original and draft values for supported text and field appearance properties.
+It rejects changes to all other properties and preserves JSON objects and arrays.
+The review action does not write any files.
 Review also checks changed help text for complete expressions, permitted
 functions, known profile references and Symfony syntax. It does not evaluate
 expressions against profile values or validate dynamic options or live-form
@@ -586,28 +592,35 @@ The simplified disabled-control preview is deliberately not the live Vue profile
 renderer: it does not evaluate expressions, dynamic options, or file controls.
 The complete draft JSON is available for inspection.
 
-There is **no profile-definition save endpoint**. Local inspection does not
-alter the loaded application profile, its field registry, or `formfields.json`.
-No-op adapter load/export is structurally identical, including empty objects and
-arrays. Administrator-only live writes, backups/recovery for profile definitions,
-system-field protections, and live-renderer fidelity remain future work.
+After reviewing the current draft, an administrator can confirm **Save profile
+definition**. The server independently checks permission, CSRF, revision,
+allowed edits and changed help expressions under the shared write lock. It
+backs up the exact prior bytes before atomic replacement. Other open profile pages
+must reload to use the new definition. No-op saves are rejected.
 
-As preparation for safe profile saves, the jurisdiction splicer uses
+**Load backup into draft** lists profile-definition backups. It copies only
+eligible text for matching existing fields of the same type onto the current
+definition, leaving Setup, new fields, options and other newer properties intact.
+Field alignment and width are retained from the current definition, not restored
+from the backup.
+It does not write or restore the complete file; the result must be reviewed and
+explicitly saved. Some backup fields may not be eligible and are not restored.
+The simplified preview is not a substitute for testing representative profiles.
+
+The jurisdiction splicer and profile editor use
 `ProfileDefinitionStore` to serialize cooperating writers, retain the exact
 previous bytes in a uniquely named backup, and replace the definition atomically.
 The standalone splicer calls the same implementation. It preserves existing
 country help and JSON object/array distinctions. The lock is advisory: manual
-edits and other nonparticipating writers are not protected from races. A future
-profile save must use the same lock, check its revision within that lock, and
-validate expression-bearing help as well as ordinary text. The initial intended
-save scope is labels, placeholders and help; validation-rule editing is a
-separate later step.
+edits and other nonparticipating writers are not protected from races.
+Validation-rule editing and live-renderer fidelity remain later work.
 
 Verification:
 
 ```bash
 php docs_factory/tests/form_definition_editor_test.php
 php docs_factory/tests/profile_definition_draft_test.php
+php docs_factory/tests/profile_definition_editor_test.php
 php docs_factory/tests/profile_definition_store_test.php
 node docs_factory/tests/profile_definition_adapter_test.js
 ```

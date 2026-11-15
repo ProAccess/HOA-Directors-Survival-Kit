@@ -34,6 +34,7 @@
             .hoa-definition-editor legend {font-size:1.05rem;width:auto;padding:0 6px;}
             .hoa-definition-editor .definition-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;}
             .hoa-definition-editor label {display:flex;flex-direction:column;margin:0;font-weight:600;min-width:0;}
+            .hoa-definition-editor .profile-section-heading {margin-top:10px;}
             .hoa-definition-editor input,.hoa-definition-editor select,.hoa-definition-editor textarea {box-sizing:border-box;width:100%;padding:6px;border:1px solid #aaa;border-radius:4px;font-weight:400;}
             .hoa-definition-editor textarea {min-height:75px;}
             .hoa-definition-editor pre {white-space:pre-wrap;overflow-wrap:anywhere;max-height:450px;overflow:auto;}
@@ -55,7 +56,7 @@
             event.stopPropagation();
             if (event.key === 'Escape') {
                 event.preventDefault();
-                dialog.close();
+                if (dialog.dataset.saving !== 'true') dialog.close();
             }
         });
         dialog.addEventListener('close', () => {
@@ -118,10 +119,14 @@
         }, 'textarea');
     }
 
-    function profileAdapter(source) {
+    function profileAdapter(source, initialDraft = source) {
         const original = clone(source);
-        const draft = clone(source);
+        const draft = clone(initialDraft);
         const editableText = new Set(['label', 'placeholder', 'hlpMsg']);
+        const widths = ['cf_size_tiny', 'cf_size_smallest', 'cf_size_smaller', 'cf_size_small',
+            'cf_size_medium', 'cf_size_large', 'cf_size_larger', 'cf_size_largest'];
+        const widthTypes = ['text', 'number', 'tel', 'email', 'url', 'textarea', 'select_smart', 'file'];
+        const customWidth = /^\d+(\.\d+)?(px|em|rem|ch|%)$/;
         const own = (object, key) => Object.prototype.hasOwnProperty.call(object, key);
         const same = (left, right) => JSON.stringify(left) === JSON.stringify(right);
         function sections() {
@@ -153,42 +158,48 @@
                     }
                     for (const key of new Set([...Object.keys(oldField), ...Object.keys(newField)])) {
                         if (own(oldField, key) === own(newField, key) && same(oldField[key], newField[key])) continue;
-                        const textEditable = editableText.has(key) &&
+                        const textEditable = sectionId !== 'setup' && editableText.has(key) &&
                             (!own(oldField, key) || typeof oldField[key] === 'string') &&
-                            own(newField, key) && typeof newField[key] === 'string';
-                        const defaultEditable = key === 'default_value' && own(oldField, key) && own(newField, key) &&
-                            ['string', 'number', 'boolean'].includes(typeof oldField[key]) &&
-                            typeof newField[key] === typeof oldField[key] &&
-                            (typeof newField[key] !== 'number' || Number.isFinite(newField[key]));
-                        if (!textEditable && !defaultEditable) {
+                            (!own(newField, key) || typeof newField[key] === 'string');
+                        const appearanceEditable = sectionId !== 'setup' &&
+                            (!own(oldField, key) || typeof oldField[key] === 'string') &&
+                            (!own(newField, key) || typeof newField[key] === 'string') &&
+                            ((key === 'label_align' && (!own(newField, key) || ['left', 'center', 'right'].includes(newField[key]))) ||
+                            (key === 'width' && widthTypes.includes(oldField.type) &&
+                                (!own(newField, key) || widths.includes(newField[key]) || customWidth.test(newField[key]))));
+                        if (!textEditable && !appearanceEditable) {
                             errors.push(`${sectionId}.${fieldId}.${key}: this property cannot be edited.`);
                         } else {
                             changes.push({section: sectionId, field: fieldId, property: key,
                                 before: own(oldField, key) ? clone(oldField[key]) : null,
-                                beforePresent: own(oldField, key), after: clone(newField[key])});
+                                beforePresent: own(oldField, key), afterPresent: own(newField, key),
+                                after: own(newField, key) ? clone(newField[key]) : null});
                         }
                     }
                 }
             }
             return {valid: errors.length === 0, errors, changes};
         }
-        return Object.freeze({sections, review, export: () => clone(draft)});
+        return Object.freeze({sections, review, widths, widthTypes, customWidth, export: () => clone(draft)});
     }
 
     async function openProfile() {
         // Deferred: preview through the actual Vue profile renderer in isolation.
         // Until then, preserve advanced properties without executing their expressions or option sources.
         const result = await request({action: 'profile'});
-        const adapter = profileAdapter(result.source);
+        let adapter = profileAdapter(result.source);
         const ui = shell('Profile definition — inspection and local draft preview');
-        node('p', 'Administrator local draft only. Edit supported labels, help, and simple defaults, then validate and review changes. There is no profile-definition Save action. Setup, appearance, options, expressions, and unknown properties are preserved. Review checks changed help expression syntax, functions, and field references; it does not test expression results, dynamic options, or the live form.', ui.body);
+        node('p', 'Edit labels, placeholders, help, alignment and supported field widths outside Setup. Defaults, Setup, options and other properties are read-only. Review checks help expression syntax, functions and field references, but does not test results or live-form behavior. Saving affects all users.', ui.body);
         const preview = node('div', null, ui.body);
         const editor = node('div', null, ui.body);
-        const sections = adapter.sections();
-        const invalidDefaults = new Map();
+        let sections = adapter.sections();
+        const invalidWidths = new Map();
         let draftRevision = 0;
+        let reviewedRevision = -1;
+        let saving = false;
         function changed() {
             draftRevision++;
+            reviewedRevision = -1;
             ui.status.textContent = 'Local draft changed. Validate and review before relying on it.';
             preview.replaceChildren();
         }
@@ -198,7 +209,7 @@
             properties.replaceChildren();
             const section = sections.find(item => item.id === picker.value);
             if (!section) return;
-            node('h3', section.label, properties);
+            node('h3', section.label, properties).className = 'profile-section-heading';
             for (const {id, properties: field} of section.fields) {
                 const box = group(properties, id);
                 const fields = grid(box);
@@ -207,25 +218,55 @@
                         node('p', `${label}: preserved read-only (not text).`, fields);
                         continue;
                     }
-                    control(fields, label, field[key] ?? '', value => {field[key] = value; changed();},
+                    const input = control(fields, label, field[key] ?? '', value => {field[key] = value; changed();},
                         key === 'hlpMsg' ? 'textarea' : 'text');
+                    input.disabled = section.id === 'setup';
+                }
+                const readonly = section.id === 'setup';
+                if (field.label_align === undefined || typeof field.label_align === 'string') {
+                    const alignments = ['', 'left', 'center', 'right'];
+                    if (field.label_align !== undefined && !alignments.includes(field.label_align)) alignments.push(field.label_align);
+                    const alignment = control(fields, 'Label alignment (blank: no explicit alignment)', field.label_align ?? '', value => {
+                        if (value === '') delete field.label_align;
+                        else field.label_align = value;
+                        changed();
+                    }, 'text', alignments);
+                    alignment.disabled = readonly;
+                }
+                if (adapter.widthTypes.includes(field.type) && (field.width === undefined || typeof field.width === 'string')) {
+                    const widthKey = `${section.id}.${id}`;
+                    const existing = field.width ?? '';
+                    const hasCustom = invalidWidths.has(widthKey) || (existing && adapter.customWidth.test(existing));
+                    const options = ['', ...adapter.widths, 'Custom length'];
+                    if (existing && !adapter.widths.includes(existing) && !adapter.customWidth.test(existing)) options.push(existing);
+                    const width = control(fields, 'Field width (blank: no explicit width)', hasCustom ? 'Custom length' : existing, value => {
+                        invalidWidths.delete(widthKey);
+                        if (value === 'Custom length') {
+                            invalidWidths.set(widthKey, '');
+                        } else if (value === '') {
+                            delete field.width;
+                        } else {
+                            field.width = value;
+                        }
+                        changed();
+                        render();
+                    }, 'text', options);
+                    width.disabled = readonly;
+                    if (hasCustom) {
+                        const custom = control(fields, 'Custom width (px, em, rem, ch, or %)', invalidWidths.get(widthKey) ?? existing, value => {
+                            if (adapter.customWidth.test(value)) {
+                                field.width = value;
+                                invalidWidths.delete(widthKey);
+                            } else {
+                                invalidWidths.set(widthKey, value);
+                            }
+                            changed();
+                        });
+                        custom.disabled = readonly;
+                    }
                 }
                 if (['string', 'number', 'boolean'].includes(typeof field.default_value)) {
-                    const kind = typeof field.default_value;
-                    const key = `${section.id}.${id}`;
-                    control(fields, 'Default value', invalidDefaults.get(key) ?? String(field.default_value), value => {
-                        if (kind === 'number') {
-                            if (value.trim() === '' || !Number.isFinite(Number(value))) {
-                                invalidDefaults.set(key, value);
-                                changed();
-                                ui.status.textContent = 'Enter a finite default number.';
-                                return;
-                            }
-                            invalidDefaults.delete(key);
-                            field.default_value = Number(value);
-                        } else field.default_value = kind === 'boolean' ? value === 'true' : value;
-                        changed();
-                    }, 'text', kind === 'boolean' ? ['true', 'false'] : null);
+                    control(fields, 'Default value (read-only)', String(field.default_value), () => {}).disabled = true;
                 }
                 const details = node('details', null, box);
                 node('summary', 'All original properties (read-only)', details);
@@ -234,7 +275,8 @@
         }
         ui.button('Validate and review changes', async () => {
             const review = adapter.review();
-            const errors = [...review.errors, ...Array.from(invalidDefaults.keys(), key => `${key}.default_value: enter a finite number.`)];
+            const errors = [...review.errors, ...Array.from(invalidWidths.keys(), key => `${key}.width: enter a non-negative CSS length with px, em, rem, ch, or %.`)];
+            reviewedRevision = -1;
             preview.replaceChildren();
             preview.className = 'definition-preview';
             node('h3', 'Local draft review', preview);
@@ -261,13 +303,14 @@
             for (const change of checked.changes) {
                 const box = group(preview, `${change.section} / ${change.field} / ${change.property}`);
                 node('p', `Before: ${change.beforePresent ? JSON.stringify(change.before) : '(not present)'}`, box);
-                node('p', `After: ${JSON.stringify(change.after)}`, box);
+                node('p', `After: ${change.afterPresent ? JSON.stringify(change.after) : '(not present)'}`, box);
             }
+            reviewedRevision = submittedRevision;
             ui.status.textContent = `Supported edits validated: ${checked.changes.length} change(s). Help expression results and live-form behavior were not tested.`;
         });
         ui.button('Preview local draft', () => {
-            if (invalidDefaults.size) {
-                ui.status.textContent = 'Correct invalid default numbers before previewing.';
+            if (invalidWidths.size) {
+                ui.status.textContent = 'Correct invalid custom widths before previewing.';
                 return;
             }
             preview.replaceChildren();
@@ -288,7 +331,62 @@
             preview.replaceChildren();
             node('pre', JSON.stringify(adapter.export(), null, 2), preview);
         });
-        ui.button('Close without saving', () => ui.dialog.close());
+        ui.button('Load backup into draft', async () => {
+            if (saving) return;
+            const requestedRevision = draftRevision;
+            const response = await request({action: 'profile_backups'});
+            if (saving || !ui.dialog.isConnected || draftRevision !== requestedRevision) return;
+            if (!Array.isArray(response.backups)) throw new Error('Invalid backup list.');
+            preview.replaceChildren();
+            node('h3', 'Load backup text into draft', preview);
+            node('p', 'Only eligible text is copied onto the current definition. Loading replaces your current draft; saving still requires review and confirmation.', preview);
+            if (!response.backups.length) {
+                node('p', 'No profile backups are available.', preview);
+                return;
+            }
+            const choices = response.backups.map(item => item.id);
+            const select = control(preview, 'Profile backup', choices[0], () => {}, 'text', choices);
+            ui.button('Load selected backup', async () => {
+                if (!window.confirm('Replace this local draft with eligible text from the selected backup? Nothing is saved yet.')) return;
+                const submitted = draftRevision;
+                const recovered = await request({action: 'profile_recovery', backup: select.value, revision: result.revision});
+                if (saving || !ui.dialog.isConnected || draftRevision !== submitted) return;
+                if (!recovered.definition || !Array.isArray(recovered.changes) || !Array.isArray(recovered.skipped)) throw new Error('Invalid recovery response.');
+                adapter = profileAdapter(result.source, recovered.definition);
+                sections = adapter.sections();
+                invalidWidths.clear();
+                changed();
+                render();
+                if (recovered.skipped.length) {
+                    node('h3', 'Backup items not restored', preview);
+                    const list = node('ul', null, preview);
+                    for (const item of recovered.skipped) node('li', item, list);
+                }
+                ui.status.textContent = `Backup text loaded into draft only; ${recovered.skipped.length} item(s) not restored. Validate and review before saving.`;
+            }, false, preview);
+        });
+        ui.button('Save profile definition', async () => {
+            if (saving) return;
+            if (reviewedRevision !== draftRevision) throw new Error('Validate and review the current draft before saving.');
+            if (!window.confirm('Save these profile-form changes for all users? A backup will be kept.')) return;
+            saving = true;
+            ui.dialog.dataset.saving = 'true';
+            ui.toolbar.inert = true;
+            editor.inert = true;
+            preview.inert = true;
+            try {
+                await request({action: 'profile_save', revision: result.revision, definition: adapter.export()});
+                ui.dialog.close();
+                window.alert('Profile definition saved. Reload open profile pages to use the changes.');
+            } finally {
+                saving = false;
+                delete ui.dialog.dataset.saving;
+                ui.toolbar.inert = false;
+                editor.inert = false;
+                preview.inert = false;
+            }
+        }, true);
+        ui.button('Close without saving', () => {if (!saving) ui.dialog.close();});
         render();
     }
 
