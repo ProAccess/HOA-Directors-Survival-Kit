@@ -718,8 +718,12 @@ field-specific IDs. A preview must provide unique IDs for its root. Checkbox and
 radio option labels contain their own controls, so label activation does not
 depend on document-wide IDs. Other component IDs still need isolation review.
 Field help also delegates to the form root; the live root retains the existing
-shared help service and global profile sources. A preview must supply a separate
-help policy and must not use that live root implementation for draft data.
+shared help service and global profile sources. `HOAProfileHelp.create()`
+can create independent caches with explicitly supplied evaluation, snapshot,
+fetch and update dependencies. The live singleton retains its existing API and
+refresh behavior. A preview must configure a separate instance with draft-only
+sources and must not use the live root implementation for draft data; lifecycle
+cleanup and preview wiring remain necessary.
 Field edits delegate education-organization metadata handling to the form root;
 the live root retains the existing unlink helper and profile fields. A preview
 must supply its own edit handler rather than invoking the live implementation.

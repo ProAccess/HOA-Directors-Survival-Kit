@@ -154,6 +154,37 @@ async function run() {
     assert.equal((await incomplete)('Missing {name'), 'Missing [Help unavailable: {name}]',
         'An unclosed expression must not be rendered as successful help.');
     assert.equal(requests.length, 13, 'Incomplete expressions must not be sent as valid expressions.');
+
+    const isolatedRequests = [];
+    const isolatedUpdates = [0, 0];
+    function makeInstance(index) {
+        return help.create({
+            fieldValue: context.expressionFieldValue,
+            parse: context.findBalancedExpressions,
+            author: () => true,
+            updated: () => isolatedUpdates[index]++,
+            fetch: (_url, options) => new Promise(resolve => {
+                isolatedRequests.push({index, body: JSON.parse(options.body), resolve});
+            })
+        });
+    }
+    const one = makeInstance(0);
+    const two = makeInstance(1);
+    assert.notEqual(one.state, two.state);
+    assert.notEqual(one.state, help.state);
+    const sameSource = {name: {value: 'Draft'}};
+    const pendingOne = one.ready(sameSource, definitions);
+    const pendingTwo = two.ready(sameSource, definitions);
+    assert.equal(isolatedRequests.length, 2, 'Instances must not share requests or cache entries.');
+    assert.equal(isolatedRequests[0].body.values.name, 'Draft');
+    isolatedRequests[1].resolve({ok: true, json: async () => ({success: true, results: [result('Second'), result(5)]})});
+    assert.equal((await pendingTwo)('For {name}: {3 + 2}.'), 'For Second: 5.');
+    assert.deepEqual(isolatedUpdates, [0, 1]);
+    isolatedRequests[0].resolve({ok: true, json: async () => ({success: true, results: [result('First'), result(5)]})});
+    assert.equal((await pendingOne)('For {name}: {3 + 2}.'), 'For First: 5.');
+    assert.deepEqual(isolatedUpdates, [1, 1]);
+    assert.equal(one.read('For {name}: {3 + 2}.', sameSource, definitions), 'For First: 5.');
+    assert.equal(two.read('For {name}: {3 + 2}.', sameSource, definitions), 'For Second: 5.');
     console.log('PASS debounced Symfony help, typed snapshots, selected profiles, stale responses, errors, recovery and batching');
 }
 run().catch(error => {console.error(error); process.exitCode = 1;});
