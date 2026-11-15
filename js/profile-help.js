@@ -2,10 +2,21 @@
     'use strict';
     function create(options) {
         const slots = new Map();
+        const requests = new Map();
         let config = options;
+        let disposed = false;
         const state = Vue.observable({revision: 0});
 
+        function ensureActive() {
+            if (disposed) {
+                const error = new Error('Profile help instance has been disposed.');
+                error.name = 'AbortError';
+                throw error;
+            }
+        }
+
         function snapshot(source, definitions) {
+            ensureActive();
             const values = {};
             const types = {};
             for (const section of Object.values(definitions)) {
@@ -58,7 +69,12 @@
                 if (slot?.timer) clearTimeout(slot.timer);
                 slot = {key, input, texts, results: null, promise: null, timer: null};
                 slots.set(source, slot);
-                if (slots.size > 4) slots.delete(slots.keys().next().value);
+                if (slots.size > 4) {
+                    const oldest = slots.keys().next().value;
+                    const removed = slots.get(oldest);
+                    if (removed.timer) clearTimeout(removed.timer);
+                    slots.delete(oldest);
+                }
             }
             return slot;
         }
@@ -72,9 +88,11 @@
             const results = new Map();
             try {
                 for (let offset = 0; offset < expressions.length; offset += 200) {
+                    ensureActive();
                     const batch = expressions.slice(offset, offset + 200);
                     const controller = new AbortController();
                     const timeout = setTimeout(() => controller.abort(), 15000);
+                    requests.set(controller, timeout);
                     let body;
                     try {
                         const response = await config.fetch('/docs_factory/utilities/profile_help.php', {
@@ -83,8 +101,10 @@
                         });
                         if (!response.ok) throw new Error(`Profile help request failed (${response.status}).`);
                         body = await response.json();
+                        ensureActive();
                     } finally {
                         clearTimeout(timeout);
+                        requests.delete(controller);
                     }
                     if (!body || body.success !== true || !Array.isArray(body.results) || body.results.length !== batch.length) {
                         throw new Error(body?.error || 'Invalid profile help response.');
@@ -106,13 +126,14 @@
                     });
                 }
             } catch (error) {
+                ensureActive();
                 console.error('Profile help unavailable:', error);
                 for (const expression of expressions) {
                     if (!results.has(expression)) results.set(expression, {success: false, result: null});
                 }
             }
             slot.results = results;
-            if (slots.get(source) === slot) {
+            if (!disposed && slots.get(source) === slot) {
                 state.revision++;
                 config.updated();
             }
@@ -120,43 +141,69 @@
         }
 
         function start(slot, source) {
+            ensureActive();
             if (!slot.promise) slot.promise = fetchResults(slot, source);
             return slot.promise;
         }
 
+        function schedule(slot, source) {
+            if (!slot.results && !slot.promise && !slot.timer) {
+                slot.timer = setTimeout(() => {
+                    slot.timer = null;
+                    start(slot, source).catch(error => {
+                        if (!disposed) console.error('Profile help unavailable:', error);
+                    });
+                }, 120);
+            }
+        }
+
         return Object.freeze({
             state,
-            configure(options) {config = options;},
+            configure(options) {ensureActive(); config = options;},
             snapshot,
             read(text, source, definitions) {
+                ensureActive();
                 void state.revision;
                 if (!config.parse(text).length) return text;
                 const slot = entry(source, definitions, text);
-                if (!slot.results && !slot.promise && !slot.timer) {
-                    slot.timer = setTimeout(() => {slot.timer = null; start(slot, source);}, 120);
-                }
+                schedule(slot, source);
                 return render(text, slot.results, !slot.results);
             },
             async ready(source, definitions) {
+                ensureActive();
                 const slot = entry(source, definitions);
                 if (slot.timer) {clearTimeout(slot.timer); slot.timer = null;}
                 const results = slot.results || await start(slot, source);
-                return text => render(text, results);
+                ensureActive();
+                return text => {ensureActive(); return render(text, results);};
             },
             refresh(sources, definitions) {
+                ensureActive();
                 for (const source of sources) {
                     const slot = entry(source, definitions);
-                    if (!slot.results && !slot.promise && !slot.timer) {
-                        slot.timer = setTimeout(() => {slot.timer = null; start(slot, source);}, 120);
-                    }
+                    schedule(slot, source);
                 }
+            },
+            dispose() {
+                if (disposed) return;
+                disposed = true;
+                for (const slot of slots.values()) {
+                    if (slot.timer) clearTimeout(slot.timer);
+                }
+                slots.clear();
+                for (const [controller, timeout] of requests) {
+                    clearTimeout(timeout);
+                    controller.abort();
+                }
+                requests.clear();
             },
         });
     }
 
     const live = create();
+    const {dispose, ...liveApi} = live;
     window.HOAProfileHelp = Object.freeze({
-        ...live,
+        ...liveApi,
         create,
         refresh() {
             const sources = [fields];

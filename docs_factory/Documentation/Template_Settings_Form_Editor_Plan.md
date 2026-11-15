@@ -721,9 +721,11 @@ Field help also delegates to the form root; the live root retains the existing
 shared help service and global profile sources. `HOAProfileHelp.create()`
 can create independent caches with explicitly supplied evaluation, snapshot,
 fetch and update dependencies. The live singleton retains its existing API and
-refresh behavior. A preview must configure a separate instance with draft-only
-sources and must not use the live root implementation for draft data; lifecycle
-cleanup and preview wiring remain necessary.
+refresh behavior. Independent instances have an idempotent `dispose()` that
+cancels queued work and active requests, rejects pending consumers and prevents
+late updates. A preview must configure a separate instance with draft-only sources,
+dispose it on teardown and must not use the live root implementation for draft
+data; preview wiring remains necessary.
 Field edits delegate education-organization metadata handling to the form root;
 the live root retains the existing unlink helper and profile fields. A preview
 must supply its own edit handler rather than invoking the live implementation.

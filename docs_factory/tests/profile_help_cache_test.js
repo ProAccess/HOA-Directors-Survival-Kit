@@ -185,6 +185,94 @@ async function run() {
     assert.deepEqual(isolatedUpdates, [1, 1]);
     assert.equal(one.read('For {name}: {3 + 2}.', sameSource, definitions), 'For First: 5.');
     assert.equal(two.read('For {name}: {3 + 2}.', sameSource, definitions), 'For Second: 5.');
+
+    const pendingRequests = [];
+    let disposedUpdates = 0;
+    const disposable = help.create({
+        fieldValue: context.expressionFieldValue,
+        parse: context.findBalancedExpressions,
+        author: () => true,
+        updated: () => disposedUpdates++,
+        fetch: (_url, options) => new Promise(resolve => {
+            pendingRequests.push({signal: options.signal, resolve});
+        }),
+    });
+    const draft = {name: {value: 'First'}};
+    const lateFirst = disposable.ready(draft, definitions);
+    const rejectFirst = assert.rejects(lateFirst, error => error.name === 'AbortError');
+    draft.name.value = 'Second';
+    const lateSecond = disposable.ready(draft, definitions);
+    const rejectSecond = assert.rejects(lateSecond, error => error.name === 'AbortError');
+    disposable.read('For {name}: {3 + 2}.', {name: {value: 'Queued'}}, definitions);
+    const queued = [...timers.entries()].filter(([, timer]) => timer.delay === 120);
+    assert.equal(queued.length, 1);
+    const revision = disposable.state.revision;
+    disposable.dispose();
+    disposable.dispose();
+    assert.ok(pendingRequests.every(request => request.signal.aborted), 'All requests, including stale slots, must be aborted.');
+    assert.ok(!timers.has(queued[0][0]), 'Disposal must cancel pending debounce work.');
+    assert.equal([...timers.values()].filter(timer => timer.delay === 15000).length, 0,
+        'Disposal must clear request timeouts.');
+    for (const request of pendingRequests) {
+        request.resolve({ok: true, json: async () => ({success: true, results: [result('Late'), result(5)]})});
+    }
+    await Promise.all([rejectFirst, rejectSecond]);
+    assert.equal(disposedUpdates, 0);
+    assert.equal(disposable.state.revision, revision);
+    assert.throws(() => disposable.read('Plain help.', draft, definitions), /disposed/);
+    assert.throws(() => disposable.snapshot(draft, definitions), /disposed/);
+    assert.throws(() => disposable.refresh([draft], definitions), /disposed/);
+    await assert.rejects(disposable.ready(draft, definitions), /disposed/);
+    assert.equal(two.read('For {name}: {3 + 2}.', sameSource, definitions), 'For Second: 5.',
+        'Disposal must not affect other instances.');
+    assert.equal(help.dispose, undefined, 'The live singleton must not be disposable.');
+
+    let batchCalls = 0;
+    let releaseBatch;
+    const batching = help.create({
+        fieldValue: context.expressionFieldValue,
+        parse: context.findBalancedExpressions,
+        author: () => true,
+        updated() { assert.fail('Disposed batch must not update.'); },
+        fetch: () => {
+            batchCalls++;
+            return Promise.resolve({ok: true, json: () => new Promise(resolve => {releaseBatch = resolve;})});
+        },
+    });
+    const batchPending = batching.ready({name: ''}, many);
+    const batchRejected = assert.rejects(batchPending, error => error.name === 'AbortError');
+    await tick();
+    batching.dispose();
+    releaseBatch({success: true, results: Array.from({length: 200}, (_, i) => result(i))});
+    await batchRejected;
+    assert.equal(batchCalls, 1, 'Disposal during JSON parsing must prevent the next batch.');
+
+    const aborting = help.create({
+        fieldValue: context.expressionFieldValue,
+        parse: context.findBalancedExpressions,
+        author: () => true,
+        updated() { assert.fail('Aborted help must not update.'); },
+        fetch: (_url, options) => new Promise((_resolve, reject) => {
+            options.signal.addEventListener('abort', () => reject(new Error('Transport aborted')), {once: true});
+        }),
+    });
+    const abortPending = aborting.ready(draft, definitions);
+    const abortRejected = assert.rejects(abortPending, error => error.name === 'AbortError');
+    aborting.dispose();
+    await abortRejected;
+
+    const evicted = help.create({
+        fieldValue: context.expressionFieldValue,
+        parse: context.findBalancedExpressions,
+        author: () => true,
+        updated() {},
+        fetch() { assert.fail('Evicted and disposed timers must not fetch.'); },
+    });
+    for (let i = 0; i < 5; i++) evicted.read('For {name}: {3 + 2}.', {name: {value: String(i)}}, definitions);
+    assert.equal([...timers.values()].filter(timer => timer.delay === 120).length, 4,
+        'Evicting a cache slot must cancel its debounce timer.');
+    evicted.dispose();
+    assert.equal([...timers.values()].filter(timer => timer.delay === 120).length, 0);
     console.log('PASS debounced Symfony help, typed snapshots, selected profiles, stale responses, errors, recovery and batching');
 }
 run().catch(error => {console.error(error); process.exitCode = 1;});
