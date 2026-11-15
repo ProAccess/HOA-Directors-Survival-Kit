@@ -747,7 +747,12 @@ invoke the live root, which can process files and persist profile data.
 Field and section components request validation, check snapshot freshness and
 trigger post-validation rechecks through the form root. The live root delegates
 to the existing live validation service. A preview requires a separate validation
-policy. Successful section proof display also delegates through the root; the
+policy. `ProfilePreviewValidationRequest` evaluates an explicit field-keyed
+projection of draft types and checks with the same restricted evaluator, without
+reading or writing saved definitions. It is a server-side building block only:
+an administrator-authorized request path, client coordination, draft projection
+and lifecycle handling are still required before use. Successful section proof
+display also delegates through the root; the
 live root still uses the shared expression evaluator and dialog. A preview must
 supply its own proof behavior. Uploads and other component behavior still use
 live or document-wide services and are not safe for a separate preview.
