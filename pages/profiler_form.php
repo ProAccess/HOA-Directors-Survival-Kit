@@ -3883,18 +3883,18 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 if (eval(rule.condition)) { // If condition exists to disable specified inputs
                                     for (let f of rule.targets) {
                                         let iname = "input_" + f; // Input name
-                                        let elements = document.getElementsByName(iname);
-                                        if (elements.length > 0) {
-                                            elements[0].setAttribute("disabled", "disabled");
+                                        let element = this.$root.$el.querySelector('[name="' + CSS.escape(iname) + '"]');
+                                        if (element) {
+                                            element.setAttribute("disabled", "disabled");
                                         }
                                     }
                                     Logger.debug("Disabled: " + rule.targets.join(", "));
                                 } else {
                                     for (let f of rule.targets) {
                                         let iname = "input_" + f; // Input name
-                                        let elements = document.getElementsByName(iname);
-                                        if (elements.length > 0) {
-                                            elements[0].removeAttribute("disabled");
+                                        let element = this.$root.$el.querySelector('[name="' + CSS.escape(iname) + '"]');
+                                        if (element) {
+                                            element.removeAttribute("disabled");
                                         }
                                     }
                                     Logger.debug("Enabled: " + rule.targets.join(", "));
