@@ -19,10 +19,17 @@ const context = vm.createContext({
     }}}}
 });
 vm.runInContext(source.slice(start, end), context);
+const rootStart = source.indexOf('                        substituteProfileAppearance(component, text)');
+const rootEnd = source.indexOf('                        showProfileSectionVerified(', rootStart);
+assert.ok(rootStart >= 0 && rootEnd > rootStart);
+vm.runInContext('var rootMethods = {' + source.slice(rootStart, rootEnd) + '};', context);
 const Row = Vue.extend(rowOptions);
-function createRow(borders, section = {section_appearance: {}}) {
-    const root = new Vue({data: {formsdata: {setup: {setup: {default_appearance: borders}}}}});
-    const row = new Row({parent: root, propsData: {section, section_key: 'sample', row: []}});
+function createRow(borders, section = {section_appearance: {}}, substitute = context.rootMethods.substituteProfileAppearance) {
+    const root = new Vue({
+        data: {formsdata: {setup: {setup: {default_appearance: borders}}}},
+        methods: {substituteProfileAppearance: substitute}
+    });
+    const row = new Row({parent: root, propsData: {section: Vue.observable(section), section_key: 'sample', row: []}});
     return {root, row};
 }
 const first = createRow({
@@ -52,8 +59,30 @@ assert.equal(first.row.section_border_top, 'updated-first', 'Appearance must rem
 assert.equal(second.row.section_border_top, 'second-top', 'Changing one root must not affect another.');
 second.root.formsdata.setup.setup.default_appearance.default_section_border_right = '';
 assert.equal(second.row.section_border_right, '', 'Missing or empty borders retain the existing fallback.');
+const hue = createRow({default_section_border_top: 'hsl({section_hue}, 50%, 50%)'},
+    {_section_hue: 42, _section_background_img: 'hsl({section_hue}, 80%, 94%)', section_appearance: {}});
+assert.equal(hue.row.section_border_top, 'hsl(42, 50%, 50%)');
+assert.equal(hue.row.section_background_img, 'hsl(42, 80%, 94%)');
+hue.row.section._section_hue = 83;
+assert.equal(hue.row.section_border_top, 'hsl(83, 50%, 50%)', 'Live interpolation remains reactive.');
+const intercepted = [];
+const draft = createRow({default_section_border_top: 'draft {section_hue}'}, {_section_hue: 15, section_appearance: {}},
+    (component, text) => {
+        intercepted.push([component, text]);
+        if (text.includes('{unsupported}')) throw new Error('Unsupported draft appearance');
+        return text.replace('{section_hue}', String(component.section_hue));
+    });
+assert.equal(draft.row.section_border_top, 'draft 15');
+assert.equal(intercepted[0][0], draft.row);
+assert.equal(intercepted[0][1], 'draft {section_hue}');
+assert.throws(() => draft.row.substituteVars('{unsupported}'), /Unsupported draft appearance/);
+assert.equal(hue.row.section_border_top, 'hsl(83, 50%, 50%)', 'Draft policy does not affect the live root.');
 first.row.$destroy();
 second.row.$destroy();
+hue.row.$destroy();
+draft.row.$destroy();
 first.root.$destroy();
 second.root.$destroy();
-console.log('PASS profile row appearance uses its own reactive Vue root');
+hue.root.$destroy();
+draft.root.$destroy();
+console.log('PASS profile row appearance uses root-specific interpolation and reactive state');

@@ -3616,13 +3616,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                     methods: {
                         substituteVars(str) { // Substitute variables in string
-                            let vars = str.match(/\{(.*?)\}/g); // Get all variable indicators in expression
-                            if (vars !== null) {
-                                for (i = 0; i < vars.length; i++) { // Replace variables in params with values
-                                    str = str.replace(vars[i], eval("this." + vars[i].match(/\w/g).join("")));
-                                }
-                            }
-                            return str;
+                            return this.$root.substituteProfileAppearance(this, str);
                         },
 
                         shouldRenderField(item) {
@@ -4449,6 +4443,17 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         },
                         profileMarkerId(prefix, key) {
                             return prefix + key;
+                        },
+                        substituteProfileAppearance(component, text) {
+                            return (function(str) {
+                                let vars = str.match(/\{(.*?)\}/g);
+                                if (vars !== null) {
+                                    for (i = 0; i < vars.length; i++) {
+                                        str = str.replace(vars[i], eval("this." + vars[i].match(/\w/g).join("")));
+                                    }
+                                }
+                                return str;
+                            }).call(component, text);
                         },
                         showProfileSectionVerified(section) {
                             let proofText = evalExpressionsSync("", "Section '" + section.section_descrip + "' Proof text in the form configuration file 'formfields.json'", section.section_proof ?? "Warning: No proof text has been provided for this section.");
