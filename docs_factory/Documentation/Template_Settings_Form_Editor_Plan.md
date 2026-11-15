@@ -781,6 +781,12 @@ numbers and field wrappers and retains decimal values. A string format of `2`
 selects spelled-out numbers in Symfony but numeric output in the fallback.
 The proof compatibility and plural fallback tests record these differences;
 preview support must not assume the two implementations are interchangeable.
+`ProfilePreviewProofEvaluator` evaluates batches against an explicit isolated
+snapshot using the restricted help functions plus `conditionalPlural`. For
+that function it accepts only a literal name of a scalar draft field; missing
+or dynamic field references are errors rather than silently blank output.
+It uses Symfony semantics and does not render HTML, provide an endpoint or
+mount the preview. Unsupported expressions fail explicitly.
 Proof display must also safely handle existing markup and interpolated values.
 Uploads and other component behavior still use
 live or document-wide services and are not safe for a separate preview.

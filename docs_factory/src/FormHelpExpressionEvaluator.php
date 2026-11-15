@@ -110,34 +110,6 @@ final class FormHelpExpressionEvaluator
      */
     public function evaluate(array $expressions, array $values, array $types = []): array
     {
-        if (!array_is_list($expressions) || count($expressions) > 200) {
-            throw new \InvalidArgumentException('Help expressions must be a list of at most 200 items.');
-        }
-        ProfileExpressionSnapshot::validate($values, $types, 'Help');
-
-        $results = [];
-        foreach ($expressions as $expression) {
-            if (!is_string($expression)) throw new \InvalidArgumentException('Each help expression must be text.');
-            try {
-                $dependencies = PureExpressionValidator::dependencies($expression, self::FUNCTIONS, 'help');
-                foreach ($dependencies as $name) {
-                    if (!array_key_exists($name, $values)) {
-                        throw new \InvalidArgumentException("Unknown help value: $name.");
-                    }
-                }
-            } catch (\InvalidArgumentException | SyntaxError $error) {
-                $results[] = ['success' => false, 'result' => null, 'expression' => $expression, 'error' => $error->getMessage()];
-                continue;
-            }
-            $handler = new TemplateExpressionHandler();
-            $handler->setVariableTypes($types);
-            $result = $handler->evaluate($expression, $values);
-            if ($result['success'] && ((!is_scalar($result['result']) && $result['result'] !== null) ||
-                (is_float($result['result']) && !is_finite($result['result'])))) {
-                $result = ['success' => false, 'result' => null, 'expression' => $expression, 'error' => 'Help expressions must return a scalar value.'];
-            }
-            $results[] = $result;
-        }
-        return $results;
+        return (new ProfilePureExpressionEvaluator())->evaluate($expressions, $values, $types, self::FUNCTIONS, 'help');
     }
 }
