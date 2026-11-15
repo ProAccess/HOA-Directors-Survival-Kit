@@ -661,10 +661,11 @@ Other component dependencies are not yet isolated.
 Smart-select processing uses the component root's field map for parent lookup,
 autofill and dependent-option refresh; concurrent selections keep their own
 column state. Dependent-option refresh calls the component root's builder; the
-live root delegates to the existing legacy builder. A future preview must supply
-the isolated builder and surface its errors, as the current component catches
-refresh errors and logs a warning. Autofill error-marker cleanup is scoped to the
-component root, and missing markers do not prevent subsequent autofills.
+live root delegates to the existing legacy builder. Dependent-refresh errors are
+reported through the root; the live root retains its console warning. A future
+preview must supply the isolated builder and a reporting policy that surfaces
+its errors. Autofill error-marker cleanup is scoped to the component root, and
+missing markers do not prevent subsequent autofills.
 Smart-select dropdowns locate their own input through a component reference.
 They still render a portal under the document body, but remove it and cancel
 pending blur processing when the component is destroyed; refocusing cancels a

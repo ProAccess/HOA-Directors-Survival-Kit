@@ -49,6 +49,7 @@ function fixture(parentValue, key, label, fill) {
             $root: {
                 fields,
                 profileMarkerId: (prefix, key) => 'draft_' + prefix + key,
+                reportProfileSmartSelectRefreshError: context.rootMethods.reportProfileSmartSelectRefreshError,
                 $el: {querySelector: selector => markers.get(selector.slice(1)) || null},
                 buildProfileSmartSelectOptions(field, value) {
                     rebuilt.push([field, value, parentValue]);
@@ -120,6 +121,19 @@ async function run() {
     assert.equal(context.window.injected, undefined, 'The isolated root must not use legacy evaluation.');
     assert.equal(liveCalls, 1);
     assert.match(warnings.at(-1), /Unsupported smart-select label expression/);
+    const warningCount = warnings.length;
+    const rejected = fixture('us', 'A', 'First', 'fill');
+    const draftError = new Error('Unsupported draft label');
+    rejected.component.$root.buildProfileSmartSelectOptions = () => { throw draftError; };
+    rejected.component.$root.reportProfileSmartSelectRefreshError = (component, error) => {
+        assert.equal(component, rejected.component);
+        assert.equal(error, draftError);
+        throw error;
+    };
+    rejected.resolve(['', '']);
+    await assert.rejects(context.methods.process_smart_select.call(rejected.component), error => error === draftError);
+    assert.equal(warnings.length, warningCount, 'A draft root chooses how to report errors.');
+    assert.equal(globalFields.destination.value, 'live');
     console.log('PASS smart-select root field maps, builder selection and concurrent selections');
 }
 run().catch(error => {console.error(error); process.exitCode = 1;});

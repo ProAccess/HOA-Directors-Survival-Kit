@@ -3981,7 +3981,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                     }
                                 }
                             } catch (e) {
-                                console.warn("Error refreshing dependents of '" + this.fldname + "': " + e);
+                                this.$root.reportProfileSmartSelectRefreshError(this, e);
                             }
                             console.log("Smart select field " + this.fldname + " processed.");
                             return validation_result; // Return validation result
@@ -4507,6 +4507,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         },
                         buildProfileSmartSelectOptions(field, parentValue) {
                             return buildSmartSelectFieldOpts(field, parentValue);
+                        },
+                        reportProfileSmartSelectRefreshError(component, error) {
+                            console.warn("Error refreshing dependents of '" + component.fldname + "': " + error);
                         },
                         evaluateProfileDisableCondition(component, rule, disableRules) {
                             return (function(rule, disableRules) {
