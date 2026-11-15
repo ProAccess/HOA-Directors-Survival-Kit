@@ -42,6 +42,10 @@ assertPreviewValidation($request->evaluate($changed, $missing)['name']['status']
     'Missing cross-field values must surface an error.');
 
 foreach ([
+    [[], []],
+    [['bad-name' => ['type' => 'text']], ['bad-name' => '']],
+    [['name' => ['type' => 42]], ['name' => '']],
+    [['name' => ['type' => 'text'], 'missing' => ['type' => null]], ['name' => '']],
     [['name' => ['type' => 'text', 'label' => 'Unexpected']], ['name' => '']],
     [['name' => ['errCheck' => '']], ['name' => '']],
     [['name' => 'text'], ['name' => '']],

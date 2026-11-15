@@ -749,8 +749,10 @@ trigger post-validation rechecks through the form root. The live root delegates
 to the existing live validation service. A preview requires a separate validation
 policy. `ProfilePreviewValidationRequest` evaluates an explicit field-keyed
 projection of draft types and checks with the same restricted evaluator, without
-reading or writing saved definitions. It is a server-side building block only:
-an administrator-authorized request path, client coordination, draft projection
+reading or writing saved definitions. The Forms Editor endpoint exposes this
+through the read-only `profile_preview_validation` action, protected by its
+administrator, active-account and CSRF checks and request-size limit. The live
+validation endpoint remains unchanged. Client coordination, draft projection
 and lifecycle handling are still required before use. Successful section proof
 display also delegates through the root; the
 live root still uses the shared expression evaluator and dialog. A preview must

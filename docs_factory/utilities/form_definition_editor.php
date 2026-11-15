@@ -37,10 +37,26 @@ try {
     }
     $admin = (int)$user['user_type'] === USER_TYPE_ADMIN;
     $action = $request['action'] ?? '';
-    if (in_array($action, ['profile', 'profile_validate', 'profile_save', 'profile_backups', 'profile_recovery'], true)) {
+    if (in_array($action, ['profile', 'profile_validate', 'profile_preview_validation', 'profile_save', 'profile_backups', 'profile_recovery'], true)) {
         if (!$admin) {
             http_response_code(403);
             throw new RuntimeException('Administrator access is required to inspect profile definitions.');
+        }
+        if ($action === 'profile_preview_validation') {
+            $objectRequest = json_decode($raw, false, 64, JSON_THROW_ON_ERROR);
+            if (!$objectRequest instanceof stdClass ||
+                !($objectRequest->fields ?? null) instanceof stdClass ||
+                !($objectRequest->values ?? null) instanceof stdClass ||
+                array_diff(array_keys($request), ['action', 'csrf', 'fields', 'values'])) {
+                throw new InvalidArgumentException('Preview validation requires field and value objects.');
+            }
+            $results = (new \HOAKit\ProfilePreviewValidationRequest())->evaluate($request['fields'], $request['values']);
+            foreach ($results as $name => $result) {
+                if ($result['status'] === 'error') error_log("Profile preview validation failed for field $name.");
+            }
+            echo json_encode(['success' => true, 'read_only' => true, 'results' => $results],
+                JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE);
+            exit;
         }
         $path = dirname(__DIR__) . '/formfields.json';
         $editor = new \HOAKit\ProfileDefinitionEditor();
