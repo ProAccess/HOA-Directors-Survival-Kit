@@ -90,7 +90,10 @@ final class ProfileDefinitionDraft
                                 (!$has || in_array($new->$key, self::WIDTH_CLASSES, true) ||
                                     preg_match('/^\d+(\.\d+)?(px|em|rem|ch|%)$/D', $new->$key)))
                         );
-                    if (!$text && !$appearance) {
+                    $checkboxLayout = $section !== 'setup' && $key === 'type' && $had && $has &&
+                        in_array($old->type, ['checkbox', 'checkbox_h'], true) &&
+                        in_array($new->$key, ['checkbox', 'checkbox_h'], true);
+                    if (!$text && !$appearance && !$checkboxLayout) {
                         throw new InvalidArgumentException("Profile property cannot be edited: $section.$field.$key.");
                     }
                     $changes[] = ['section' => $section, 'field' => $field, 'property' => $key,

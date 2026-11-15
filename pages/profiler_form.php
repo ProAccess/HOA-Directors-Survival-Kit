@@ -3867,7 +3867,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                         <div class="input-col" :id="\'fld_\' + \'item.fldname\'" :style="{\'display\': \'inline-block\'}">  
 
-                        <div class="input_field relative" :style="{\'z-index\': \'1\'}"><input-item ref="theInput" @iconAnim="getIconError" @triggerValidateSec="$emit(\'triggerValidateSec\')" @triggerremoveSecStatus="$emit(\'triggerremoveSecStatus\')" :section=\'section\' :fldname=\'item.fldname\' :fld=\'item.fld\' :type=\'item.fld.type\' :section_color=\'section_color\' :fldLabel=\'item.fld.placeholder\'></input-item></div><div v-if="item.fld.errCheck && !item.fld.optional && item.fld.type != \'checkbox\' && item.fld.type != \'radio\'" class="required_astrsk">*</div>  
+                        <div class="input_field relative" :style="{\'z-index\': \'1\'}"><input-item ref="theInput" @iconAnim="getIconError" @triggerValidateSec="$emit(\'triggerValidateSec\')" @triggerremoveSecStatus="$emit(\'triggerremoveSecStatus\')" :section=\'section\' :fldname=\'item.fldname\' :fld=\'item.fld\' :type=\'item.fld.type\' :section_color=\'section_color\' :fldLabel=\'item.fld.placeholder\'></input-item></div><div v-if="item.fld.errCheck && !item.fld.optional && item.fld.type != \'checkbox\' && item.fld.type != \'checkbox_h\' && item.fld.type != \'radio\'" class="required_astrsk">*</div>
 
                         <div :id="\'icon_\' + item.fldname" v-if="item.fld.errCheck" class="fld_err_icon"><img src="/images/symbol_caution.svg" :style="{width: \'100%\', \'z-index\': \'0\', \'padding-bottom\': \'5px\'}"></div>  
                         </div>  

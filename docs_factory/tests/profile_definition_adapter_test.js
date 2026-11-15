@@ -56,6 +56,21 @@ assert.equal(layout.review().valid, true, 'Existing unsupported widths survive u
 layoutField.type = 'number';
 assert.equal(layout.review().valid, false, 'Existing field types cannot be changed.');
 layoutField.type = 'text';
+const checkboxLayout = context.window.HOAFormDefinitionEditor.profileAdapter({
+    setup: {system: {type: 'checkbox'}}, section: {field: {type: 'checkbox_h', options: {one: true}}}
+});
+const checkboxField = checkboxLayout.sections()[1].fields[0].properties;
+checkboxField.type = 'checkbox';
+assert.equal(checkboxLayout.review().valid, true, 'Checkbox layout switch must be allowed.');
+assert.equal(checkboxLayout.review().changes[0].property, 'type');
+checkboxField.options.one = false;
+assert.equal(checkboxLayout.review().valid, false, 'Layout switch must not allow option changes.');
+checkboxField.options.one = true;
+checkboxField.type = 'text';
+assert.equal(checkboxLayout.review().valid, false, 'Checkbox to text must remain blocked.');
+checkboxField.type = 'checkbox_h';
+checkboxLayout.sections()[0].fields[0].properties.type = 'checkbox_h';
+assert.equal(checkboxLayout.review().valid, false, 'Setup checkbox layout must remain protected.');
 layoutField.width = '13.5rem';
 layoutField.label_align = 'center';
 assert.equal(layout.review().valid, true, 'Valid layout changes pass review.');

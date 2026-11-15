@@ -3,6 +3,45 @@
     const clone = value => JSON.parse(JSON.stringify(value));
     const identifier = /^[a-zA-Z_][a-zA-Z0-9_]*$/;
     let dialogNumber = 0;
+    let helpNumber = 0;
+    const controlHelp = {
+        'Profile section': 'Choose the profile section whose fields you want to inspect or edit.',
+        'Section hue (0–360; blank uses fallback)': 'Sets this section’s color hue from 0 to 360. Leave blank to use the fallback hue.',
+        'Checkbox layout': 'Standard and Horizontal arrange the same checkbox choices differently. A single checkbox gives a yes/no value; multiple checkboxes allow multiple selections. Changing the layout does not change the choices or saved selections.',
+        'Field type (read-only)': 'The stored field type determines how the profile collects and interprets this value. This type cannot be changed here.',
+        'Side label': 'Text displayed beside the profile field.',
+        'Input label / placeholder': 'Label or prompt shown on or near the input, depending on its field type.',
+        'Help text (not evaluated)': 'Help shown to the person completing the profile. Expressions are checked when you review, but their results are not tested for every profile.',
+        'Label alignment (blank: no explicit alignment)': 'Align the side label left, center, or right. Blank removes the field’s explicit alignment; inherited alignment is not consistent in the current form.',
+        'Field width (blank: no explicit width)': 'Choose a predefined input width or Custom length. Blank removes the explicit field width.',
+        'Custom width (px, em, rem, ch, or %)': 'Enter a non-negative number followed by px, em, rem, ch, or %, such as 25ch.',
+        'Default value (read-only)': 'The initial value defined for this field. It cannot be changed here.',
+        'Profile backup': 'Select a previous definition as the source for a text-only recovery draft. Nothing is restored until the draft is reviewed and saved.',
+        'Definition identifier': 'Stable identifier for this template form definition. Existing identifiers cannot be changed.',
+        'Title': 'Title shown for the template settings form.',
+        'Description': 'Description shown to people using the template settings form.',
+        'Formula reference': 'Choose a field, profile input, or table value to insert into an expression at the last expression cursor.',
+        'Section label': 'Heading displayed for this form section.',
+        'Section description': 'Optional explanatory text displayed with this section.',
+        'New section identifier': 'Unique identifier used internally for the new section. Use letters, numbers, and underscores, beginning with a letter or underscore.',
+        'New section label': 'Heading displayed for the new section. If blank, its identifier is used.',
+        'Field label': 'Label displayed beside this template setting.',
+        'Help': 'Help displayed for this template setting. Supported expressions may reference available settings or profile inputs.',
+        'Default value': 'Starting value for this setting. Calculated fields use it only if the calculation is removed.',
+        'Minimum': 'Lowest permitted value for this numeric setting. Leave blank for no minimum.',
+        'Maximum': 'Highest permitted value for this numeric setting. Leave blank for no maximum.',
+        'Calculation expression (blank for editable)': 'Calculate this field from other values, or leave blank so a user can enter it.',
+        'Field section': 'Choose the section where this setting appears.',
+        'New field identifier': 'Unique identifier used in expressions. Use letters, numbers, and underscores, beginning with a letter or underscore.',
+        'New field label': 'Label displayed for the new setting. If blank, its identifier is used.',
+        'New field type': 'Choose whether the new setting stores a number, text, or a yes/no value. Existing field types cannot be changed.',
+        'Table label': 'Heading displayed for this table.',
+        'Column label': 'Heading displayed for this table column.',
+        'Column expression': 'Calculation applied to this column using available field and row references.',
+        'Row label': 'Label displayed for this table row.',
+        'Check expression': 'Expression that must evaluate to true for this validation check to pass.',
+        'Check message': 'Message shown when this validation check does not pass.'
+    };
 
     function node(tag, text, parent) {
         const element = document.createElement(tag);
@@ -34,6 +73,13 @@
             .hoa-definition-editor legend {font-size:1.05rem;width:auto;padding:0 6px;}
             .hoa-definition-editor .definition-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;}
             .hoa-definition-editor label {display:flex;flex-direction:column;margin:0;font-weight:600;min-width:0;}
+            .hoa-definition-editor .definition-control {position:relative;min-width:0;}
+            .hoa-definition-editor .definition-control label {padding-right:26px;}
+            .hoa-definition-editor .definition-help-button {position:absolute;right:2px;top:0;width:21px;height:21px;border:1px solid #666;border-radius:50%;background:#fff;color:#333;font-size:13px;font-weight:bold;line-height:18px;padding:0;cursor:pointer;}
+            .hoa-definition-editor .definition-help-text {display:none;position:absolute;z-index:10;right:0;top:24px;width:min(320px,80vw);padding:9px 11px;background:#fff;border:1px solid #666;border-radius:4px;box-shadow:0 2px 6px #0003;font-weight:normal;}
+            .hoa-definition-editor .definition-help-button:hover + .definition-help-text,
+            .hoa-definition-editor .definition-help-button:focus-visible + .definition-help-text,
+            .hoa-definition-editor .definition-help-button[aria-expanded="true"] + .definition-help-text {display:block;}
             .hoa-definition-editor .profile-section-heading {margin-top:10px;}
             .hoa-definition-editor .profile-section-appearance,
             .hoa-definition-editor .profile-field-properties {margin-top:10px;}
@@ -87,8 +133,10 @@
         return {dialog, body, status, toolbar, button};
     }
 
-    function control(parent, label, value, change, type = 'text', options = null) {
-        const wrapper = node('label', label, parent);
+    function control(parent, label, value, change, type = 'text', options = null, help = controlHelp[label]) {
+        const container = node('div', null, parent);
+        container.className = 'definition-control';
+        const wrapper = node('label', label, container);
         const input = node(options ? 'select' : type === 'textarea' ? 'textarea' : 'input', null, wrapper);
         input.setAttribute('aria-label', label);
         if (options) {
@@ -99,6 +147,22 @@
         } else if (type !== 'textarea') input.type = type;
         input.value = value ?? '';
         input.addEventListener('input', () => change(input.value));
+        if (help) {
+            const button = node('button', '?', container);
+            button.type = 'button';
+            button.className = 'definition-help-button';
+            button.setAttribute('aria-label', `About ${label}`);
+            button.setAttribute('aria-expanded', 'false');
+            const tip = node('span', help, container);
+            tip.className = 'definition-help-text';
+            tip.id = `hoa-definition-help-${++helpNumber}`;
+            tip.setAttribute('role', 'tooltip');
+            button.setAttribute('aria-describedby', tip.id);
+            input.setAttribute('aria-describedby', tip.id);
+            button.addEventListener('click', () => {
+                button.setAttribute('aria-expanded', button.getAttribute('aria-expanded') === 'true' ? 'false' : 'true');
+            });
+        }
         return input;
     }
 
@@ -208,7 +272,10 @@
                             ((key === 'label_align' && (!own(newField, key) || ['left', 'center', 'right'].includes(newField[key]))) ||
                             (key === 'width' && widthTypes.includes(oldField.type) &&
                                 (!own(newField, key) || widths.includes(newField[key]) || customWidth.test(newField[key]))));
-                        if (!textEditable && !appearanceEditable) {
+                        const checkboxLayout = sectionId !== 'setup' && key === 'type' &&
+                            ['checkbox', 'checkbox_h'].includes(oldField.type) &&
+                            ['checkbox', 'checkbox_h'].includes(newField.type);
+                        if (!textEditable && !appearanceEditable && !checkboxLayout) {
                             errors.push(`${sectionId}.${fieldId}.${key}: this property cannot be edited.`);
                         } else {
                             changes.push({section: sectionId, field: fieldId, property: key,
@@ -230,7 +297,7 @@
         const result = await request({action: 'profile'});
         let adapter = profileAdapter(result.source);
         const ui = shell('Profile definition — inspection and local draft preview');
-        node('p', 'Edit section hue and supported field text and appearance outside Setup. Defaults, Setup, options and other properties are read-only. Review checks help expression syntax, functions and field references, but does not test results or live-form behavior. Saving affects all users.', ui.body);
+        node('p', 'Edit section hue, checkbox layout, and supported field text and appearance outside Setup. Defaults, Setup, options and other properties are read-only. Review checks help expression syntax, functions and field references, but does not test results or live-form behavior. Saving affects all users.', ui.body);
         const preview = node('div', null, ui.body);
         const editor = node('div', null, ui.body);
         let sections = adapter.sections();
@@ -291,7 +358,17 @@
             for (const {id, properties: field} of section.fields) {
                 const box = group(properties, id);
                 const fields = grid(box);
-                control(fields, 'Field type (read-only)', field.type, () => {}).readOnly = true;
+                if (['checkbox', 'checkbox_h'].includes(field.type)) {
+                    const layout = control(fields, 'Checkbox layout', field.type, value => {
+                        field.type = value;
+                        changed();
+                    }, 'text', ['checkbox', 'checkbox_h']);
+                    layout.options[0].textContent = 'Standard';
+                    layout.options[1].textContent = 'Horizontal';
+                    layout.disabled = section.id === 'setup';
+                } else {
+                    control(fields, 'Field type (read-only)', field.type, () => {}).readOnly = true;
+                }
                 for (const [key, label] of [['label', 'Side label'], ['placeholder', 'Input label / placeholder'], ['hlpMsg', 'Help text (not evaluated)']]) {
                     if (field[key] !== undefined && typeof field[key] !== 'string') {
                         node('p', `${label}: preserved read-only (not text).`, fields);
@@ -499,21 +576,21 @@
         // Deferred: visual controls for advanced structural edits currently handled through draft JSON.
         const jsonDetails = node('details', null, ui.body);
         node('summary', 'Advanced JSON draft — inspect / import / export', jsonDetails);
-        const json = node('textarea', null, jsonDetails);
+        const json = control(jsonDetails, 'Definition JSON draft', '', () => {}, 'textarea', null,
+            'Inspect or edit the complete draft as JSON. Use Import JSON to apply changes to the visual draft; saving still requires validation.');
         json.className = 'definition-json';
-        json.setAttribute('aria-label', 'Definition JSON draft');
         function changed() {
             editRevision++;
             ui.status.textContent = 'Definition draft changed. Validate and preview before saving.';
         }
-        function edit(parent, label, object, key, type = 'text', options = null) {
+        function edit(parent, label, object, key, type = 'text', options = null, help = controlHelp[label]) {
             const input = control(parent, label, object[key], value => {
                 if (type === 'number') {
                     if (value === '') delete object[key];
                     else object[key] = Number(value);
                 } else object[key] = value;
                 changed();
-            }, type, options);
+            }, type, options, help);
             if (type === 'textarea' && /expression/i.test(label)) {
                 input.addEventListener('focus', () => {expressionTarget = input;});
             }
@@ -650,7 +727,8 @@
                 control(facts, id, String(profile[id] ?? input.default_value), value => {
                     profile[id] = input.type === 'number' ? Number(value) : input.type === 'boolean' ? value === 'true' : value;
                     changed();
-                }, 'text', input.type === 'boolean' ? ['true', 'false'] : null);
+                }, 'text', input.type === 'boolean' ? ['true', 'false'] : null,
+                'Sample profile input used for this preview only. Changing it does not change the saved profile or input definition.');
             }
             const tables = group(editor, 'Tables');
             for (const table of draft.tables) {
@@ -666,8 +744,10 @@
                     const fields = grid(group(details, `Row: ${row.id}`));
                     edit(fields, 'Row label', row, 'label');
                     for (const column of table.columns) {
-                        if (!column.expression && !column.row_expression) edit(fields, column.label, row, column.id, column.type === 'number' ? 'number' : 'text');
-                        if (column.row_expression) edit(fields, `${column.label} expression`, row, column.row_expression, 'textarea');
+                        if (!column.expression && !column.row_expression) edit(fields, column.label, row, column.id,
+                            column.type === 'number' ? 'number' : 'text', null, 'Value stored for this row and column in the template definition.');
+                        if (column.row_expression) edit(fields, `${column.label} expression`, row, column.row_expression, 'textarea',
+                            null, 'Calculation for this row and column using the available formula references.');
                     }
                 }
             }

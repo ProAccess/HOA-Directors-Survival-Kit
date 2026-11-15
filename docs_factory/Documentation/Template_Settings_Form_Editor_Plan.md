@@ -590,13 +590,18 @@ complete stored `section_appearance` value, including unfamiliar properties, or
 states when it is absent. It does not calculate effective inherited settings;
 the hue control can change a pre-existing legacy hue in the object.
 The disabled-control preview does not render section appearance.
-Defaults, field types, validation rules and other properties are read-only.
-Each field displays its stored type, including unrecognized types, without
-offering a type selector. Changing types requires a migration design: checkbox
+Defaults, validation rules and other unsupported properties are read-only.
+Outside Setup, existing checkbox fields offer standard or horizontal layout;
+the change is reviewed as a type change and does not change options or saved
+profiles. Other field types, including unrecognized types, are displayed
+read-only. Broader type changes require a migration design: checkbox
 profiles store selections in options, while other fields use values, and smart
 selects, file uploads, input formatting, defaults and validation have
 type-specific behavior. Existing profiles and dependencies must be assessed
 before enabling any conversion; neither inspection nor preview migrates values.
+Profile and template definition controls provide contextual help through
+keyboard-focusable help buttons; hover, focus, or activate the button to see
+the explanation. The checkbox layout help explains single and multiple choices.
 Synthetic conversion tests exercise the production profile loader, expression
 and validation snapshots, JSON serialization, and validation evaluator.
 Text-to-textarea retains a stored single-line value; textarea-to-text loads a
@@ -610,8 +615,11 @@ one option and an options map for multiple options. Previously, a single
 behavior must be updated. The current profile's only horizontal checkbox has
 multiple options and retains its map. Multiple-option maps matched in the tested
 cases; that alone does not establish that every dependent expression is compatible.
+The profile renderer also treats both layouts alike for the required-field
+asterisk, so changing layout does not introduce or remove that marker.
 These tests serialize synthetic field objects rather than writing real profiles
-or exercising the profile save endpoint. Type changes remain blocked.
+or exercising the profile save endpoint. Only checkbox layout changes are allowed;
+other type changes remain blocked.
 **Validate and review changes** checks locally and then sends the draft to the
 administrator-only, CSRF-protected `profile_validate` action. The server reads
 the current definition, rejects stale revisions, checks edits independently,
@@ -637,6 +645,8 @@ eligible text for matching existing fields of the same type onto the current
 definition, leaving Setup, new fields, options and other newer properties intact.
 Field alignment and width are retained from the current definition, not restored
 from the backup. Section hue and appearance hue are also retained.
+Recovery matches field types exactly, so text from a backup with a different
+checkbox layout is skipped rather than restored.
 It does not write or restore the complete file; the result must be reviewed and
 explicitly saved. Some backup fields may not be eligible and are not restored.
 The simplified preview is not a substitute for testing representative profiles.

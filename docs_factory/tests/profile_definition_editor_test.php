@@ -37,7 +37,7 @@ $directory = sys_get_temp_dir() . '/hoa-profile-editor-' . bin2hex(random_bytes(
 if (!mkdir($directory, 0700)) throw new RuntimeException('Cannot create fixture.');
 $path = $directory . '/formfields.json';
 try {
-    $initial = '{"setup":{"assn_ID":{"type":"text","placeholder":"ID"}},"section":{"name":{"type":"text","label":"Original","hlpMsg":"Hello {name}","options":{},"unknown":[]},"new_field":{"type":"text"},"section_appearance":{"border":"preserved","section_hue":90}}}';
+    $initial = '{"setup":{"assn_ID":{"type":"text","placeholder":"ID"}},"section":{"name":{"type":"text","label":"Original","hlpMsg":"Hello {name}","options":{},"unknown":[]},"new_field":{"type":"text"},"check":{"type":"checkbox","options":{"one":true,"two":false}},"section_appearance":{"border":"preserved","section_hue":90}}}';
     file_put_contents($path, $initial);
     $revision = hash('sha256', $initial);
     $editor = new ProfileDefinitionEditor();
@@ -47,12 +47,16 @@ try {
     $draft->section->name->label_align = 'right';
     $draft->section->section_hue = 240;
     $draft->section->section_appearance->section_hue = 0;
+    $draft->section->check->type = 'checkbox_h';
     $nameField = $draft->section->name;
     unset($draft->section->name);
     $draft->section->name = $nameField;
     $result = $editor->save($path, $draft, $revision);
     $saved = file_get_contents($path);
-    assertProfileEditor(array_keys(get_object_vars(json_decode($saved)->section)) === ['name', 'new_field', 'section_appearance', 'section_hue'], 'Save must preserve server field ordering.');
+    assertProfileEditor(array_keys(get_object_vars(json_decode($saved)->section)) === ['name', 'new_field', 'check', 'section_appearance', 'section_hue'], 'Save must preserve server field ordering.');
+    assertProfileEditor(json_decode($saved)->section->check->type === 'checkbox_h' &&
+        json_decode($saved)->section->check->options->one === true &&
+        json_decode($saved)->section->check->options->two === false, 'Layout save must preserve option values.');
     assertProfileEditor(json_decode($saved)->section->section_hue === 240, 'Save must persist section hue.');
     assertProfileEditor(json_decode($saved)->section->section_appearance->section_hue === 0 &&
         json_decode($saved)->section->section_appearance->border === 'preserved', 'Save must persist appearance hue and preserve other settings.');
@@ -90,7 +94,10 @@ try {
     assertProfileEditor($recovery['definition']->section->section_hue === 240, 'Text recovery must preserve current section hue.');
     assertProfileEditor($recovery['definition']->section->section_appearance->section_hue === 0, 'Text recovery must preserve appearance hue.');
     assertProfileEditor($recovery['definition']->section->added->label === 'New field', 'Recovery must preserve newer fields.');
-    assertProfileEditor(count($recovery['skipped']) === 1 && str_contains($recovery['skipped'][0], 'section.added'), 'Recovery must report newer fields not restored.');
+    assertProfileEditor(count($recovery['skipped']) === 2 &&
+        str_contains(implode(' ', $recovery['skipped']), 'section.added') &&
+        str_contains(implode(' ', $recovery['skipped']), 'section.check'),
+        'Recovery must report new fields and changed checkbox layouts.');
     assertProfileEditor(file_get_contents($path) === $current, 'Recovery must not write.');
     rejectedProfileEditor(fn() => $editor->recovery($path, '../formfields.json', $currentRevision), 'unavailable');
     rejectedProfileEditor(fn() => $editor->recovery($path, $backups[0]['id'], $revision), 'changed');

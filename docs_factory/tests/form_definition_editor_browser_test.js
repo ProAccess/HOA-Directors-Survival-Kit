@@ -39,6 +39,15 @@ async function runFormDefinitionEditorTests(folder) {
         await HOAFormDefinitionEditor.openTemplate(folder, `${folder}_YAML.yaml`, () => {saved = true;});
         check(!!editor(), 'Visual editor missing.');
         check(!button('Inspect profile definition'), 'Template editor must not offer profile inspection.');
+        const titleInput = input('Title');
+        const titleHelp = editor().querySelector('[aria-label="About Title"]');
+        check(titleHelp && titleInput.getAttribute('aria-describedby') === titleHelp.getAttribute('aria-describedby') &&
+            document.getElementById(titleInput.getAttribute('aria-describedby')).textContent.includes('template settings'),
+            'Template form fields must have accessible, relevant help.');
+        titleHelp.click();
+        check(titleHelp.getAttribute('aria-expanded') === 'true', 'Help must open by activating the button.');
+        titleHelp.click();
+        check(titleHelp.getAttribute('aria-expanded') === 'false', 'Help must close by activating the button again.');
         change('Title', 'Fixture definition revised');
         change('New section identifier', 'added_section');
         change('New section label', 'Added section');
@@ -142,6 +151,25 @@ async function runFormDefinitionEditorTests(folder) {
                 appearance().textContent.includes('effective values'),
                 'Appearance inspection must not expose editing or claim effective values.');
             check(input('Input label / placeholder', inspector).disabled, 'Setup controls must be read-only.');
+            const setupCheckbox = Array.from(inspector.querySelectorAll('fieldset')).find(node =>
+                node.querySelector(':scope > legend')?.textContent === 'appearance_params');
+            check(input('Checkbox layout', setupCheckbox).disabled, 'Setup checkbox layout must be read-only.');
+            change('Profile section', 'ar_Ownership_fields', inspector);
+            const checkboxField = Array.from(inspector.querySelectorAll('fieldset')).find(node =>
+                node.querySelector(':scope > legend')?.textContent === 'restricted_commons');
+            check(input('Checkbox layout', checkboxField).value === 'checkbox_h', 'Horizontal checkbox layout must be selected.');
+            const layoutHelp = checkboxField.querySelector('[aria-label="About Checkbox layout"]');
+            const helpText = document.getElementById(input('Checkbox layout', checkboxField).getAttribute('aria-describedby'));
+            check(layoutHelp && helpText.textContent === 'Standard and Horizontal arrange the same checkbox choices differently. A single checkbox gives a yes/no value; multiple checkboxes allow multiple selections. Changing the layout does not change the choices or saved selections.',
+                'Checkbox layout help must explain single and multiple choices.');
+            check(!input('Checkbox layout', checkboxField).disabled, 'Help must not disable editable controls.');
+            change('Checkbox layout', 'checkbox', checkboxField);
+            button('Validate and review changes', inspector).click();
+            await wait(() => inspector.querySelector('[role="status"]').textContent.includes('Supported edits validated: 1'));
+            check(inspector.querySelector('.definition-preview').textContent.includes('restricted_commons / type') &&
+                inspector.querySelector('.definition-preview').textContent.includes('"checkbox"'),
+                'Checkbox layout change must be reviewed by the server.');
+            change('Checkbox layout', 'checkbox_h', checkboxField);
             change('Profile section', 'ar_ID_fields', inspector);
             check(JSON.stringify(JSON.parse(appearance().querySelector('pre').textContent)) ===
                 JSON.stringify(profileBefore.source.ar_ID_fields.section_appearance),
