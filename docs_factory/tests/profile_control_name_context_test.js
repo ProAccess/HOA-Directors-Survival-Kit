@@ -11,6 +11,7 @@ const context = vm.createContext({});
 vm.runInContext('var root = {' + source.slice(start, end) + '};', context);
 assert.equal(context.root.profileControlName('example'), 'input_example');
 assert.equal(context.root.profileControlId('example'), 'input_example');
+assert.equal(context.root.profileSectionCollapseId('example'), 'accordion-example');
 const templateStart = source.indexOf('                    template: `<div v-if="fld.type');
 const templateEnd = source.indexOf("                Vue.component('tooltip-item'", templateStart);
 assert.ok(templateStart >= 0 && templateEnd > templateStart);

@@ -3536,9 +3536,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             return Object.values(obj).join("");
                         },
                     },
-                    template: `<b-card :id="\'accordion-\' + section_key" no-body class="mb-1">  
+                    template: `<b-card no-body class="mb-1">
                          <b-card-header header-tag="header" :style="{color: section_color}"  
-                         class="p-1" role="button" v-b-toggle="\'accordion-\' + section_key">  
+                         class="p-1" role="button" v-b-toggle="$root.profileSectionCollapseId(section_key)">
                          <h3 :style="{color: section_color, \'margin-left\': \'8px\'}">  
                          {{section.section_descrip}}  
 
@@ -3555,7 +3555,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                          </div>  
 
                          </h3></b-card-header>  
-                         <b-collapse class="collapsed" :id="\'accordion-\' + section_key" :accordion="this.section_key" role="tabpanel" >  
+                         <b-collapse class="collapsed" :id="$root.profileSectionCollapseId(section_key)" :accordion="this.section_key" role="tabpanel" >
                          <b-card-body :style="{\'padding-top\': \'0px\'}"><b-card-text>  
 
                          <input-items-row ref="theRow" @triggerValidateSec="validateSec(false)" @triggerremoveSecStatus="removeSecStatus"  
@@ -4443,6 +4443,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         },
                         profileControlId(fieldName) {
                             return 'input_' + fieldName;
+                        },
+                        profileSectionCollapseId(sectionKey) {
+                            return 'accordion-' + sectionKey;
                         },
                         showProfileSectionVerified(section) {
                             let proofText = evalExpressionsSync("", "Section '" + section.section_descrip + "' Proof text in the form configuration file 'formfields.json'", section.section_proof ?? "Warning: No proof text has been provided for this section.");
