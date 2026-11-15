@@ -92,6 +92,8 @@ if (empty($_SESSION['author_catalog_csrf'])) {
     <script src="/js/template-balanced-expressions.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/template-balanced-expressions.js'); ?>"></script>
     <script src="/js/profile-help.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-help.js'); ?>"></script>
     <script src="/js/profile-preview-help.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-preview-help.js'); ?>"></script>
+    <script src="/js/profile-validation.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-validation.js'); ?>"></script>
+    <script src="/js/profile-preview-validation.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-preview-validation.js'); ?>"></script>
     <script src="/js/profile-preview-identifiers.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-preview-identifiers.js'); ?>"></script>
     <script src="/js/profile-appearance.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-appearance.js'); ?>"></script>
     <script src="/js/profile-disable-rules.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/profile-disable-rules.js'); ?>"></script>

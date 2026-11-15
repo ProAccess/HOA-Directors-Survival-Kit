@@ -752,8 +752,11 @@ projection of draft types and checks with the same restricted evaluator, without
 reading or writing saved definitions. The Forms Editor endpoint exposes this
 through the read-only `profile_preview_validation` action, protected by its
 administrator, active-account and CSRF checks and request-size limit. The live
-validation endpoint remains unchanged. Client coordination, draft projection
-and lifecycle handling are still required before use. Successful section proof
+validation endpoint remains unchanged. `HOAProfilePreviewValidation` projects
+the preview fields' checks, types and values, uses the shared request coordinator
+for response validation and stale-result handling, and provides disposal. A future
+preview root must supply visible status/error callbacks and dispose it on teardown;
+the service is not mounted yet. Successful section proof
 display also delegates through the root; the
 live root still uses the shared expression evaluator and dialog. A preview must
 supply its own proof behavior. Uploads and other component behavior still use

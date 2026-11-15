@@ -5,10 +5,16 @@
         let revision = 0;
         let active = null;
         let state = {status: 'idle', results: null, message: ''};
+        let disposed = false;
+
+        function ensureActive() {
+            if (disposed) throw new Error('Profile validation instance has been disposed.');
+        }
 
         function snapshot() {
             const values = options.snapshot();
-            return {values, key: JSON.stringify([options.context(), values])};
+            const context = options.context();
+            return {values, context, key: JSON.stringify([context, values])};
         }
 
         function publish(next) {
@@ -17,6 +23,7 @@
         }
 
         function invalidate() {
+            ensureActive();
             revision++;
             if (active) active.controller.abort();
             active = null;
@@ -24,11 +31,13 @@
         }
 
         function current() {
+            ensureActive();
             if (active && snapshot().key !== active.key) invalidate();
             return state;
         }
 
         async function validate() {
+            ensureActive();
             const input = snapshot();
             if (active && active.key === input.key && state.status === 'pending') return active.promise;
             if (active) active.controller.abort();
@@ -44,11 +53,14 @@
 
             (async () => {
                 let timer;
+                let abortHandler;
                 try {
                     if (active !== request || request.revision !== revision) return {status: 'stale'};
                     const body = await Promise.race([
                         (async () => {
-                            const response = await options.fetch('/docs_factory/utilities/profile_validation.php', {
+                            const response = options.request
+                                ? await options.request(input, request.controller.signal)
+                                : await options.fetch('/docs_factory/utilities/profile_validation.php', {
                                 method: 'POST',
                                 headers: {'Content-Type': 'application/json'},
                                 signal: request.controller.signal,
@@ -59,9 +71,13 @@
                         })(),
                         new Promise((_, reject) => {
                             timer = setTimeout(() => {
-                                request.controller.abort();
                                 reject(new Error('Profile validation request timed out.'));
+                                request.controller.abort();
                             }, options.timeoutMs ?? 15000);
+                        }),
+                        new Promise((_, reject) => {
+                            abortHandler = () => reject(new Error('Profile validation request aborted.'));
+                            request.controller.signal.addEventListener('abort', abortHandler, {once: true});
                         }),
                     ]);
                     const results = body?.results;
@@ -104,12 +120,22 @@
                     return failed;
                 } finally {
                     clearTimeout(timer);
+                    if (abortHandler) request.controller.signal.removeEventListener('abort', abortHandler);
                 }
             })().then(resolveRequest, rejectRequest);
             return request.promise;
         }
 
-        return Object.freeze({current, invalidate, validate});
+        function dispose() {
+            if (disposed) return;
+            disposed = true;
+            revision++;
+            const request = active;
+            active = null;
+            if (request) request.controller.abort();
+        }
+
+        return Object.freeze({current, invalidate, validate, dispose});
     }
 
     window.HOAProfileValidation = Object.freeze({create});
