@@ -78,6 +78,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
     <link type="text/css" rel="stylesheet" href="/css/bootstrap-vue.css" />
     <!-- Load Vue followed by BootstrapVue -->
     <script src="/js/vue.js"></script>
+    <script src="/js/profile-form-components.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-form-components.js'); ?>"></script>
     <script src="/js/profile-appearance.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-appearance.js'); ?>"></script>
     <script src="/js/profile-disable-rules.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-disable-rules.js'); ?>"></script>
     <script src="/js/profile-smart-select.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-smart-select.js'); ?>"></script>
@@ -4407,17 +4408,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                 })
 
-                Vue.component('tooltip-item', {
-                    props: {
-                        text: String,
-                    },
-                    template: `
-                            <div class="tooltip-container">
-                            <slot></slot>
-                            <span class="tooltip-text">{{ text }}</span>
-                            </div>
-                        `
-                });
+                HOAProfileFormComponents.registerTooltip(Vue);
 
                 // ============================================================
                 // SECTION 5: VUE.JS INSTANCE CREATION

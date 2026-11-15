@@ -15,7 +15,7 @@ assert.equal(context.root.profileSectionCollapseId('example'), 'accordion-exampl
 assert.equal(context.root.profileMarkerId('icon_', 'example'), 'icon_example');
 assert.equal(context.root.profileMarkerId('sec_err_msg_', 'example'), 'sec_err_msg_example');
 const templateStart = source.indexOf('                    template: `<div v-if="fld.type');
-const templateEnd = source.indexOf("                Vue.component('tooltip-item'", templateStart);
+const templateEnd = source.indexOf('                HOAProfileFormComponents.registerTooltip(Vue);', templateStart);
 assert.ok(templateStart >= 0 && templateEnd > templateStart);
 const template = source.slice(templateStart, templateEnd);
 const names = template.match(/:name="\$root\.profileControlName\(fldname\)"/g) || [];
