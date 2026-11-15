@@ -633,6 +633,18 @@ behavior; representative profiles remain necessary.
 The simplified disabled-control preview is deliberately not the live Vue profile
 renderer: it does not evaluate expressions, dynamic options, or file controls.
 The complete draft JSON is available for inspection.
+Profile definition initialization is shared through `js/profile-form-initializer.js`
+and accepts an explicit definition, field map, section list and smart-select builder.
+It mutates the definition and maps passed to it, so a future preview must supply
+its own cloned definition and state. Vue components, expression/help services,
+validation and uploads still use live application state. The supplied live
+smart-select builder also evaluates option labels in its existing application
+context; an isolated preview must address that dependency before using it with
+draft data. This extraction alone does not provide an isolated or faithful
+live-renderer preview.
+Row border defaults now come from the component's Vue root rather than the
+global definition, allowing separate roots to retain separate appearances.
+Other component dependencies are not yet isolated.
 
 After reviewing the current draft, an administrator can confirm **Save profile
 definition**. The server independently checks permission, CSRF, revision,

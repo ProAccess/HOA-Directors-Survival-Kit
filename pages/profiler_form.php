@@ -78,6 +78,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
     <link type="text/css" rel="stylesheet" href="/css/bootstrap-vue.css" />
     <!-- Load Vue followed by BootstrapVue -->
     <script src="/js/vue.js"></script>
+    <script src="/js/profile-form-initializer.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-form-initializer.js'); ?>"></script>
     <script src="/js/profile-help.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-help.js'); ?>"></script>
     <script src="/js/profile-validation.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-validation.js'); ?>"></script>
     <script src="/js/bootstrap-vue.min.js"></script>
@@ -3455,102 +3456,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             try {
             if (request.status >= 200 && request.status < 400) {
                 formsdata = JSON.parse(request.responseText); // Success			
-                // Initialize field values here
-                //var select;
-                if (formsdata.appearance === undefined) {
-                    Object.defineProperty(formsdata, "appearance", { // Add appearance object if not found
-                        value: {},
-                    });
-                }
-                for (section in formsdata) { // Examine each section in form
-                    Object.defineProperty(formsdata[section], "section_key", { // Add section key to section object
-                        value: section
-                    });
-                    sectionNames.push(section); // Store section name
-                    _section_hue = ((formsdata[section].section_appearance.section_hue ?? formsdata[section].section_hue) ?? formsdata.setup.setup.default_appearance.default_section_hue) ?? 1; // Get section hue
-                    Object.defineProperty(formsdata[section], "_section_hue", { // Add section hue to section object
-                        value: _section_hue
-                    });
-                    _section_background_img = (formsdata[section].section_appearance.section_background_img ?? formsdata[section].section_background_img) ?? formsdata.setup.setup.default_appearance?.default_section_background_img; // Get section background
-                    Object.defineProperty(formsdata[section], "_section_background_img", { // Add section background to section object
-                        value: _section_background_img
-                    });
-                    _section_color = (formsdata[section].section_appearance.section_color ?? formsdata[section].section_color) ?? formsdata.setup.setup.default_appearance.default_section_color; // Get section color
-                    Object.defineProperty(formsdata[section], "_section_color", { // Add section color to section object
-                        value: _section_color
-                    });
-
-                    let section_rows = []; // Init rows of fields in section
-                    let row_size = 0; // Init row size
-                    row = [];
-                    for (fld in formsdata[section]) { // Examine each field in section
-                        let key = fld; // Get field key as string
-                        let opts = []; // Init options array
-                        let op_label_exists; // Init flag for local option labels existence
-                        let _select_column = (formsdata[section][fld]?.options?._select_column ?? 0); // Get column to display in smart select menu
-                        let var_marker = /[$]\{\d*]/; // Search string for '$n' variable markers', e.g. $1, $2, etc.
-                        if (!(fld.startsWith("section") || fld.startsWith("setup") || fld.startsWith("_"))) { // Process only valid fields
-                            fields[key] = formsdata[section][fld]; // Store key and field object pointer
-                            // For select dropdown input
-                            options = formsdata[section][fld]["options"] ?? []; // Get dropdown options array
-                            options_size = Object.keys(options).length ?? 0; // Get size of options array
-                            formsdata[section][fld]["value"] = formsdata[section][fld]["default_value"] ?? ""; // If found default value, plug into variable
-                            // Get label width and alignment for field object
-                            labelWidth = ((formsdata[section][fld]?.label_width ?? formsdata[section]?.section_appearance?.section_default_label_width) ?? formsdata?.setup?.setup?.default_appearance?.default_label_width) ?? "150px"; // Get label width}
-                            labelAlign = ((formsdata[section][fld]?.label_align ?? formsdata[section]?.section_default_label_align) ?? formsdata?.setup?.setup?.default_appearance?.default_label_align) ?? "left"; // Get label width
-
-                            if (options_size > 0) { // If options object exists
-                                if (formsdata[section][fld]["type"] === "select_smart") { // If field uses our smart select dropdown, assemble selections list
-                                    // Country-aware narrowing: if this field has `depends_on`, find
-                                    // the current parent value (already set as default_value earlier
-                                    // in this same loop, so the parent must be declared BEFORE the
-                                    // dependent in formfields.json) and let the helper narrow the
-                                    // options to that parent's group.
-                                    //
-                                    // Fallback chain: live .value (set on previous iterations) →
-                                    // declared default_value (always present in formfields.json) →
-                                    // ''. The default_value fallback lets dependents (e.g. state_abbr)
-                                    // initialize correctly even when the parent (e.g. country) is
-                                    // declared LATER in the section — preserving conventional address
-                                    // field ordering (street → city → state → zip → country).
-                                    let parentValue = '';
-                                    const parentName = formsdata[section][fld].depends_on;
-                                    if (parentName) {
-                                        const parentFld = formsdata[section][parentName] ?? fields[parentName];
-                                        parentValue = (parentFld && parentFld.value) ?
-                                            parentFld.value :
-                                            (parentFld && parentFld.default_value) ? parentFld.default_value : '';
-                                    }
-                                    const built = buildSmartSelectFieldOpts(formsdata[section][fld], parentValue);
-                                    opts = built.opts;
-                                }
-                                formsdata[section][fld]["opts"] = opts; // Save readied options for select menu
-                            }
-                            row_share_width = formsdata[section][fld]["row_share_width"]; // Get share width
-                            formsdata[section]._rows = []; // Initialize rows of fields in section
-
-                            // =============== Assemble field object for storage in rows array
-                            let fld_ar = {
-                                fldname: key,
-                                fld: formsdata[section][fld],
-                                labelWidth: labelWidth,
-                                labelAlign: labelAlign,
-                                row_share_width: row_share_width
-                            }; // Assemble field object
-                            if (formsdata[section][fld]["starts_new_group"] === true && row.length > 0) { // If new row not being started
-                                section_rows[section_rows.length] = row; // Add current row to section rows
-                                row = []; // Reset row
-                                row.push(fld_ar); // Add field and share to row
-                            } else {
-                                row.push(fld_ar); // Add field and share to row
-                            }
-                        }
-                    }
-                    if (row.length > 0) { // Add row to section rows
-                        section_rows[section_rows.length] = row; // Add row to section rows
-                    }
-                    formsdata[section]["_rows"] = section_rows; // Add section rows to layout
-                }
+                HOAProfileFormInitializer.initialize(formsdata, fields, sectionNames, buildSmartSelectFieldOpts);
                 window.hoaEdOrgCapture.applyToFields(fields);
                 numFieldEntries = Object.keys(fields).length; // Get number of field entries
                 HOAWorkspace.markProfileBaseline();
@@ -3775,23 +3681,23 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             return this.substituteVars(this.section._section_background_img) ?? ""; // Return section background
                         },
                         section_border: function() {
-                            let str = this.section?.section_appearance?.section_border || formsdata.setup?.setup?.default_appearance?.default_section_border || ""; // Get border}
+                            let str = this.section?.section_appearance?.section_border || this.$root.formsdata.setup?.setup?.default_appearance?.default_section_border || ""; // Get border}
                             return this.substituteVars(str);
                         },
                         section_border_top: function() {
-                            let str = this.section?.section_appearance?.section_border_top || formsdata.setup?.setup?.default_appearance?.default_section_border_top || ""; // Get top border}
+                            let str = this.section?.section_appearance?.section_border_top || this.$root.formsdata.setup?.setup?.default_appearance?.default_section_border_top || ""; // Get top border}
                             return this.substituteVars(str);
                         },
                         section_border_right: function() {
-                            let str = this.section?.section_appearance?.section_border_right || formsdata.setup?.setup?.default_appearance?.default_section_border_right || ""; // Get right border}
+                            let str = this.section?.section_appearance?.section_border_right || this.$root.formsdata.setup?.setup?.default_appearance?.default_section_border_right || ""; // Get right border}
                             return this.substituteVars(str);
                         },
                         section_border_bottom: function() {
-                            let str = this.section?.section_appearance?.section_border_bottom || formsdata.setup?.setup?.default_appearance?.default_section_border_bottom || ""; // Get bottom border}
+                            let str = this.section?.section_appearance?.section_border_bottom || this.$root.formsdata.setup?.setup?.default_appearance?.default_section_border_bottom || ""; // Get bottom border}
                             return this.substituteVars(str);
                         },
                         section_border_left: function() {
-                            let str = this.section?.section_appearance?.section_border_left || formsdata.setup?.setup?.default_appearance?.default_section_border_left || ""; // Get left border}
+                            let str = this.section?.section_appearance?.section_border_left || this.$root.formsdata.setup?.setup?.default_appearance?.default_section_border_left || ""; // Get left border}
                             return this.substituteVars(str);
                         },
                     },
