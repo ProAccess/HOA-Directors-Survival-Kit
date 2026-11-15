@@ -597,6 +597,21 @@ profiles store selections in options, while other fields use values, and smart
 selects, file uploads, input formatting, defaults and validation have
 type-specific behavior. Existing profiles and dependencies must be assessed
 before enabling any conversion; neither inspection nor preview migrates values.
+Synthetic conversion tests exercise the production profile loader, expression
+and validation snapshots, JSON serialization, and validation evaluator.
+Text-to-textarea retains a stored single-line value; textarea-to-text loads a
+multiline value into the model, but the browser's single-line input strips line
+breaks from its displayed value and an input event writes that stripped value
+back to the model. A saved profile containing line breaks therefore needs an
+explicit compatibility policy. Both checkbox layouts reload matching option
+selections. Both checkbox layouts now produce a Boolean expression value for
+one option and an options map for multiple options. Previously, a single
+`checkbox_h` produced a map; custom definitions and expressions relying on that
+behavior must be updated. The current profile's only horizontal checkbox has
+multiple options and retains its map. Multiple-option maps matched in the tested
+cases; that alone does not establish that every dependent expression is compatible.
+These tests serialize synthetic field objects rather than writing real profiles
+or exercising the profile save endpoint. Type changes remain blocked.
 **Validate and review changes** checks locally and then sends the draft to the
 administrator-only, CSRF-protected `profile_validate` action. The server reads
 the current definition, rejects stale revisions, checks edits independently,

@@ -167,7 +167,7 @@ for (const section of Object.values(profile)) {
     for (const [name, field] of Object.entries(section)) {
         if (!field || typeof field !== 'object' || !field.type) continue;
         profileValues[name] = ['checkbox', 'checkbox_h'].includes(field.type)
-            ? (field.type === 'checkbox' && Object.keys(field.options || {}).length === 1
+            ? (Object.keys(field.options || {}).length === 1
                 ? false : {...field.options})
             : '';
         profileTypes[name] = {type: field.type};

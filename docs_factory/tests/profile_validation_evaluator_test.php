@@ -78,6 +78,17 @@ foreach ([
 $checkbox = $evaluator->evaluate(['flag' => '{ifThen(flag, "", "unchecked")}'],
     ['flag' => false, 'options' => ['pool' => true, 'club' => false]], ['options' => 'checkbox_h']);
 validationCheck($checkbox['flag']['status'] === 'invalid', 'Declared checkbox snapshots must be accepted.');
+foreach (['text', 'textarea'] as $type) {
+    $result = $evaluator->evaluate(['note' => '{ifThen(hasText(note, "Second"), "", "missing")}'],
+        ['note' => "First\nSecond"], ['note' => $type]);
+    validationCheck($result['note']['status'] === 'valid', "$type validation should see the stored newline value.");
+}
+$flagCheck = ['flag' => '{ifThen(flag, "", "unchecked")}'];
+$singleCheckbox = $evaluator->evaluate($flagCheck, ['flag' => false], ['flag' => 'checkbox']);
+$singleHorizontal = $evaluator->evaluate($flagCheck, ['flag' => false], ['flag' => 'checkbox_h']);
+validationCheck($singleCheckbox['flag']['status'] === 'invalid', 'An unchecked single checkbox must be false.');
+validationCheck($singleHorizontal['flag'] === $singleCheckbox['flag'],
+    'An unchecked single checkbox must validate equally in either layout.');
 $profile = json_decode(file_get_contents(dirname(__DIR__) . '/formfields.json'), true, 512, JSON_THROW_ON_ERROR);
 $profileChecks = $profileValues = $profileTypes = [];
 foreach ($profile as $section) {
@@ -88,7 +99,7 @@ foreach ($profile as $section) {
         $profileTypes[$name] = $field['type'];
         if (in_array($field['type'], ['checkbox', 'checkbox_h'], true)) {
             $options = array_map(static fn() => false, $field['options'] ?? []);
-            $profileValues[$name] = $field['type'] === 'checkbox' && count($options) === 1 ? false : $options;
+            $profileValues[$name] = count($options) === 1 ? false : $options;
         } else {
             $profileValues[$name] = $field['default_value'] ?? '';
         }

@@ -3985,7 +3985,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         },
 
                         async validate(silent) {
-                            if (this.fld.type === "checkbox" && Object.keys(this.fld.options).length === 1) {
+                            if ((this.fld.type === "checkbox" || this.fld.type === "checkbox_h") && Object.keys(this.fld.options).length === 1) {
                                 this.fld.value = Object.values(this.fld.options)[0];
                             }
                             this.applyDisableRules();
@@ -7639,7 +7639,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             if (field && (field.type === 'checkbox' || field.type === 'checkbox_h') &&
                 field.options && typeof field.options === 'object' && !Array.isArray(field.options)) {
                 const options = Object.keys(field.options);
-                if (field.type === 'checkbox' && options.length === 1) return field.options[options[0]] === true;
+                if (options.length === 1) return field.options[options[0]] === true;
                 return {...field.options};
             }
             return 'value' in field ? field.value : field;
@@ -13258,7 +13258,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         console.warn(`Profile checkbox "${key}" has no valid options; clearing its selections.`);
                     }
                     for (const option of Object.keys(field.options)) field.options[option] = false;
-                    if (field.type === 'checkbox' && Object.keys(field.options).length === 1) field.value = false;
+                    if (Object.keys(field.options).length === 1) field.value = false;
                 }
             }
             for (const key in data) {
@@ -13269,7 +13269,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             for (const op of Object.keys(fields[key].options)) {
                                 fields[key].options[op] = data[key].options[op] === true;
                             }
-                            if (fields[key].type === 'checkbox' && Object.keys(fields[key].options).length === 1)
+                            if (Object.keys(fields[key].options).length === 1)
                                 fields[key].value = expressionFieldValue(fields[key]);
                         }
                     } else {

@@ -60,6 +60,13 @@ $checkboxTypes = ['restricted_commons' => 'checkbox_h', 'incorporated' => 'check
 $checkboxHelp = $engine->render(['options' => '{objJoined(restricted_commons, " / ")}',
     'single' => '{ifThen(incorporated, "yes", "no")}'], $checkboxValues, $checkboxTypes);
 helpCheck($checkboxHelp === ['options' => 'patios / decks', 'single' => 'no'], 'Checkbox help did not use the snapshot.');
+foreach ([false, true] as $selected) {
+    foreach (['checkbox', 'checkbox_h'] as $type) {
+        $single = $engine->render(['single' => '{ifThen(flag, "yes", "no")}'],
+            ['flag' => $selected], ['flag' => $type]);
+        helpCheck($single['single'] === ($selected ? 'yes' : 'no'), 'Single checkbox help differs by layout.');
+    }
+}
 $checkboxValues['restricted_commons'] = ['patios' => false];
 helpCheck($engine->render(['options' => '{objJoined(restricted_commons)}'], $checkboxValues, $checkboxTypes)['options']
     === '[Nothing selected from list of items]', 'Empty checkbox selection changed.');
@@ -105,7 +112,7 @@ foreach ($profile as $sectionName => $section) {
         $types[$name] = $field['type'];
         if (in_array($field['type'], ['checkbox', 'checkbox_h'], true)) {
             $options = $field['options'] ?? [];
-            $values[$name] = $field['type'] === 'checkbox' && count($options) === 1
+            $values[$name] = count($options) === 1
                 ? reset($options) : $options;
         } else {
             $values[$name] = $field['default_value'] ?? '';

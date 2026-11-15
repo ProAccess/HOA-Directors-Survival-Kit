@@ -54,7 +54,7 @@ foreach ($profile as $section) {
         if (!is_array($field) || !isset($field['type'])) continue;
         if (in_array($field['type'], ['checkbox', 'checkbox_h'], true)) {
             $options = array_map(static fn() => false, $field['options'] ?? []);
-            $profileValues[$name] = $field['type'] === 'checkbox' && count($options) === 1 ? false : $options;
+            $profileValues[$name] = count($options) === 1 ? false : $options;
         } else {
             $profileValues[$name] = $field['default_value'] ?? '';
         }

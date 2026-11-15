@@ -59,7 +59,7 @@ async function run() {
                 if (!field || typeof field !== 'object' || !field.type) continue;
                 if (field.type === 'checkbox' || field.type === 'checkbox_h') {
                     const options = Object.fromEntries(Object.keys(field.options || {}).map(key => [key, false]));
-                    values[name] = field.type === 'checkbox' && Object.keys(options).length === 1 ? false : options;
+                    values[name] = Object.keys(options).length === 1 ? false : options;
                 } else values[name] = field.default_value ?? '';
             }
         }

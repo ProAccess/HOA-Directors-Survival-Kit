@@ -45,7 +45,7 @@ const types = Object.fromEntries(Object.entries(definitions).map(([name, field])
 const base = Object.fromEntries(Object.entries(definitions).map(([name, field]) => {
     if (field.type === 'checkbox' || field.type === 'checkbox_h') {
         const options = field.options || {};
-        return [name, field.type === 'checkbox' && Object.keys(options).length === 1 ? false : {...options}];
+        return [name, Object.keys(options).length === 1 ? false : {...options}];
     }
     return [name, ''];
 }));
