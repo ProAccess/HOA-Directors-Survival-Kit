@@ -2,7 +2,7 @@
 (function (window) {
     const KEY_ID = 'HOA_EDU_ID';
     const registry = window.HOA_CONFIG && window.HOA_CONFIG.educationalOrganizations;
-    // Pages that load this script without the registry partial (e.g., the preserved index.php) skip capture.
+    // Pages that load this script without the registry partial skip capture.
     if (!registry) return;
     const fieldNames = [...new Set(['edu_id', ...Object.values(registry).flatMap(Object.keys)])];
     let urlId = '';

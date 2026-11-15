@@ -600,10 +600,8 @@ Focused checks:
 
 Use `?edu_id=cai` or `?edu_id=echo` on the profile page to select an educational
 organization, for example `/pages/profiler_form.php?edu_id=echo`.
-The development landing page `home.php` also captures and remembers this
-parameter. The preserved original `index.php` does not capture it, and the
-navigation Home link still points to `index.php` during development.
-On `home.php`, a recognized URL or remembered identifier displays a member
+The landing page `index.php` also captures and remembers this parameter.
+On `index.php`, a recognized URL or remembered identifier displays a member
 welcome banner and the organization's logo at 250px wide above the introduction.
 Without an identifier, the banner stays hidden; the default organization alone
 does not enable it.
@@ -617,11 +615,10 @@ same way; use unique organization-related field names to avoid profile-field con
 
 A recognized URL identifier replaces the profile's organization as a complete
 set and is remembered in this browser. Without a recognized URL identifier,
-saved profile values are restored exactly, including deliberately saved blanks.
-Neither a saved identifier nor a remembered referral refills blank fields on
-profile reload. Only new profiles are initialized from the remembered identifier,
-then the configured default. A valid identifier explicitly supplied on the
-profile-page URL still replaces the complete organization set.
+saved profile values are restored; a recognized saved identifier refreshes the
+organization fields from the registry. Profiles without a recognized saved
+identifier retain their saved values, including blanks. Only new profiles are
+initialized from the remembered identifier, then the configured default.
 Unknown identifiers are reported in the browser console and ignored. Storage
 failures are also reported; an explicit URL identifier still works for that page.
 Only `edu_id` selects an organization from the URL; names and abbreviations are

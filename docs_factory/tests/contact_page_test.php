@@ -52,8 +52,8 @@ $check('message and attachment form behavior remains available',
 foreach ([
     ['/pages/profiler_form.php?tab=edit&mode=author', '', '/pages/profiler_form.php?tab=edit&amp;mode=author'],
     ['https://outside.example/', '', '/index.php'],
-    ['', 'https://localhost/home.php', '/home.php'],
-    ['', 'https://outside.example/home.php', '/index.php'],
+    ['', 'https://localhost/index.php?from=landing', '/index.php?from=landing'],
+    ['', 'https://outside.example/index.php?from=landing', '/index.php'],
     ['/pages/contact.php', '', '/index.php'],
 ] as [$returnPath, $referrer, $expectedPath]) {
     $child = proc_open(

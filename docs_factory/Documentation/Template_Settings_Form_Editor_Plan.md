@@ -665,6 +665,9 @@ Draft conditions must not be executed through the live evaluator.
 Field help also delegates to the form root; the live root retains the existing
 shared help service and global profile sources. A preview must supply a separate
 help policy and must not use that live root implementation for draft data.
+Field edits delegate education-organization metadata handling to the form root;
+the live root retains the existing unlink helper and profile fields. A preview
+must supply its own edit handler rather than invoking the live implementation.
 Field and section components request validation, check snapshot freshness and
 trigger post-validation rechecks through the form root. The live root delegates
 to the existing live validation service. A preview requires a separate validation

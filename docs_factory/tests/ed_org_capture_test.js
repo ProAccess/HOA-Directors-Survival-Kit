@@ -211,8 +211,10 @@ test('edits matching the registry, unrelated fields, or unlinked profiles change
 test('profile form change handler routes edits through the unlink helper', () => {
     const page = fs.readFileSync(path.join(root, 'pages/profiler_form.php'), 'utf8');
     const start = page.indexOf('reformatInput() {');
-    const end = page.indexOf('validate: function(silent)', start);
-    assert.match(page.slice(start, end), /hoaEdOrgCapture\?\.handleFieldEdit\(fields, this\.fldname\)/);
+    const end = page.indexOf('async validate(silent)', start);
+    assert.ok(start >= 0 && end > start);
+    assert.match(page.slice(start, end), /this\.\$root\.handleProfileFieldEdit\(this\.fldname\)/);
+    assert.match(page, /hoaEdOrgCapture\?\.handleFieldEdit\(fields, fieldName\)/);
 });
 
 test('blocked browser storage reports the failure and still applies the current URL', () => {
@@ -268,7 +270,7 @@ test('real profile assignment integrates registry fields on every profile load',
 test('all active capture pages supply the shared registry before loading the helper', () => {
     const partial = fs.readFileSync(path.join(root, 'docs_factory/educational_org_config.php'), 'utf8');
     assert.ok(partial.indexOf('window.HOA_CONFIG.educationalOrganizations =') < partial.indexOf('<script src="/js/ed-org-capture.js"'));
-    for (const file of ['home.php', 'pages/profiler_form.php']) {
+    for (const file of ['index.php', 'pages/profiler_form.php']) {
         const page = fs.readFileSync(path.join(root, file), 'utf8');
         assert.match(page, /require __DIR__ .*educational_org_config\.php/);
         assert.doesNotMatch(page, /<script src="\/js\/ed-org-capture.js"/);
@@ -283,7 +285,7 @@ test('all active capture pages supply the shared registry before loading the hel
     assert.deepEqual(JSON.parse(JSON.stringify(context.window.HOA_CONFIG)), settings);
 });
 
-test('helper loaded without the registry (preserved index.php) skips capture quietly', () => {
+test('helper loaded without the registry skips capture quietly', () => {
     const window = { location: { search: '?edu_id=cai' } };
     const context = vm.createContext({ window, console });
     assert.doesNotThrow(() => vm.runInContext(source, context));
@@ -320,16 +322,16 @@ test('organization values reach the existing template evaluation data and Symfon
     }
 });
 
-test('home welcome uses the selected logo at 250px and stays hidden without an identifier', () => {
-    const home = fs.readFileSync(path.join(root, 'home.php'), 'utf8');
+test('landing page welcome uses the selected logo at 250px and stays hidden without an identifier', () => {
+    const landingPage = fs.readFileSync(path.join(root, 'index.php'), 'utf8');
     const marker = '<script id="edu-org-welcome-script">';
-    const start = home.indexOf(marker);
+    const start = landingPage.indexOf(marker);
     assert.ok(start >= 0);
-    const script = home.slice(start + marker.length, home.indexOf('</script>', start));
-    assert.match(home, /id="edu-org-welcome" hidden/);
-    assert.match(home, /id="edu-org-welcome-logo" width="250"/);
-    assert.match(home, /Welcome, members of /);
-    assert.ok(home.indexOf('id="edu-org-welcome"') < home.indexOf('id="topOfPage"'));
+    const script = landingPage.slice(start + marker.length, landingPage.indexOf('</script>', start));
+    assert.match(landingPage, /id="edu-org-welcome" hidden/);
+    assert.match(landingPage, /id="edu-org-welcome-logo" width="250"/);
+    assert.match(landingPage, /Welcome to members of/);
+    assert.ok(landingPage.indexOf('id="edu-org-welcome"') < landingPage.indexOf('id="topOfPage"'));
     for (const [search, stored, blocked, expectedId] of [
         ['?edu_id=cai', {}, false, 'cai'],
         ['?edu_id=echo', {}, false, 'echo'],

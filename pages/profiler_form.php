@@ -3798,7 +3798,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                     // For text and other input types, no specific reformatting
                                     break;
                             }
-                            window.hoaEdOrgCapture?.handleFieldEdit(fields, this.fldname);
+                            this.$root.handleProfileFieldEdit(this.fldname);
                             this.validate(false); // Validate field and display any error status and message
                         },
 
@@ -4470,6 +4470,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         },
                         readProfileFieldHelp(text) {
                             return HOAProfileHelp.read(text, fields, formsdata);
+                        },
+                        handleProfileFieldEdit(fieldName) {
+                            window.hoaEdOrgCapture?.handleFieldEdit(fields, fieldName);
                         },
                         buildProfileSmartSelectOptions(field, parentValue) {
                             return buildSmartSelectFieldOpts(field, parentValue);
