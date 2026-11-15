@@ -83,6 +83,8 @@ $d = json_decode($layout); $d->setup->system->label_align = 'left';
 rejectedDraft(fn() => $validator->validate($layout, $d, $layoutRev), 'label_align');
 $d = json_decode($layout); $d->section->field->label_align = 'justify';
 rejectedDraft(fn() => $validator->validate($layout, $d, $layoutRev), 'label_align');
+$d = json_decode($layout); $d->section->field->type = 'number';
+rejectedDraft(fn() => $validator->validate($layout, $d, $layoutRev), 'type');
 $d = json_decode($layout); $d->section->section_hue = 360;
 $changes = $validator->validate($layout, $d, $layoutRev)['changes'];
 checkDraft(count($changes) === 1 && $changes[0]['field'] === null && $changes[0]['after'] === 360, 'Section hue must be reviewed separately from fields.');

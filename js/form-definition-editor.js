@@ -35,6 +35,8 @@
             .hoa-definition-editor .definition-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;}
             .hoa-definition-editor label {display:flex;flex-direction:column;margin:0;font-weight:600;min-width:0;}
             .hoa-definition-editor .profile-section-heading {margin-top:10px;}
+            .hoa-definition-editor .profile-section-appearance,
+            .hoa-definition-editor .profile-field-properties {margin-top:10px;}
             .hoa-definition-editor input,.hoa-definition-editor select,.hoa-definition-editor textarea {box-sizing:border-box;width:100%;padding:6px;border:1px solid #aaa;border-radius:4px;font-weight:400;}
             .hoa-definition-editor textarea {min-height:75px;}
             .hoa-definition-editor pre {white-space:pre-wrap;overflow-wrap:anywhere;max-height:450px;overflow:auto;}
@@ -289,6 +291,7 @@
             for (const {id, properties: field} of section.fields) {
                 const box = group(properties, id);
                 const fields = grid(box);
+                control(fields, 'Field type (read-only)', field.type, () => {}).readOnly = true;
                 for (const [key, label] of [['label', 'Side label'], ['placeholder', 'Input label / placeholder'], ['hlpMsg', 'Help text (not evaluated)']]) {
                     if (field[key] !== undefined && typeof field[key] !== 'string') {
                         node('p', `${label}: preserved read-only (not text).`, fields);
@@ -345,6 +348,7 @@
                     control(fields, 'Default value (read-only)', String(field.default_value), () => {}).disabled = true;
                 }
                 const details = node('details', null, box);
+                details.className = 'profile-field-properties';
                 node('summary', 'All original properties (read-only)', details);
                 node('pre', JSON.stringify(field, null, 2), details);
             }

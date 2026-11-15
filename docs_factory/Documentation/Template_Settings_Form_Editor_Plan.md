@@ -591,6 +591,12 @@ states when it is absent. It does not calculate effective inherited settings;
 the hue control can change a pre-existing legacy hue in the object.
 The disabled-control preview does not render section appearance.
 Defaults, field types, validation rules and other properties are read-only.
+Each field displays its stored type, including unrecognized types, without
+offering a type selector. Changing types requires a migration design: checkbox
+profiles store selections in options, while other fields use values, and smart
+selects, file uploads, input formatting, defaults and validation have
+type-specific behavior. Existing profiles and dependencies must be assessed
+before enabling any conversion; neither inspection nor preview migrates values.
 **Validate and review changes** checks locally and then sends the draft to the
 administrator-only, CSRF-protected `profile_validate` action. The server reads
 the current definition, rejects stale revisions, checks edits independently,

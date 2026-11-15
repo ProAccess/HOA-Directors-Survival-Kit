@@ -104,6 +104,11 @@ async function runFormDefinitionEditorTests(folder) {
             forged.ar_ID_fields.name_first.errCheck = '';
             const forgedResult = await api({action: 'profile_validate', revision: profileBefore.revision, definition: forged});
             check(!forgedResult.success && forgedResult.status === 422, 'Unsupported profile edits must be rejected on the server.');
+            const changedType = JSON.parse(JSON.stringify(profileBefore.source));
+            changedType.ar_ID_fields.name_first.type = 'number';
+            const typeResult = await api({action: 'profile_validate', revision: profileBefore.revision, definition: changedType});
+            check(!typeResult.success && typeResult.status === 422 && typeResult.error.includes('type'),
+                'Existing profile field types must be protected on the server.');
             const invalidHelp = JSON.parse(JSON.stringify(profileBefore.source));
             invalidHelp.ar_ID_fields.name_first.hlpMsg = 'Name: {unknown_profile_field}';
             const invalidHelpResult = await api({action: 'profile_validate', revision: profileBefore.revision, definition: invalidHelp});
@@ -124,10 +129,15 @@ async function runFormDefinitionEditorTests(folder) {
                 'Setup must show its preserved hue read-only.');
             check(!input('Appearance hue (0–360; blank uses section hue)', inspector), 'The editor must offer only one hue control.');
             const appearance = () => inspector.querySelector('.profile-section-appearance');
+            const disclosureGap = element =>
+                element.getBoundingClientRect().top - element.previousElementSibling.getBoundingClientRect().bottom;
             check(appearance()?.querySelector('summary')?.textContent === 'Section appearance (read-only)' &&
                 JSON.stringify(JSON.parse(appearance().querySelector('pre').textContent)) ===
                     JSON.stringify(profileBefore.source.setup.section_appearance),
                 'Setup must show its complete stored appearance read-only.');
+            check(disclosureGap(appearance()) >= 10 &&
+                disclosureGap(inspector.querySelector('.profile-field-properties')) >= 10,
+                'Profile disclosures must have at least 10px above them.');
             check(!appearance().querySelector('input,textarea,select,button') &&
                 appearance().textContent.includes('effective values'),
                 'Appearance inspection must not expose editing or claim effective values.');
@@ -152,6 +162,9 @@ async function runFormDefinitionEditorTests(folder) {
             change(hueLabel, String(profileBefore.source.ar_ID_fields.section_hue), inspector);
             const nameField = Array.from(inspector.querySelectorAll('fieldset')).find(node =>
                 node.querySelector(':scope > legend')?.textContent === 'name_first');
+            check(input('Field type (read-only)', nameField).readOnly &&
+                input('Field type (read-only)', nameField).value === profileBefore.source.ar_ID_fields.name_first.type,
+                'Field type must be visible and read-only.');
             change('Field width (blank: no explicit width)', 'Custom length', nameField);
             let refreshedName = Array.from(inspector.querySelectorAll('fieldset')).find(node =>
                 node.querySelector(':scope > legend')?.textContent === 'name_first');
@@ -267,7 +280,8 @@ async function runFormDefinitionEditorTests(folder) {
             const inspectionSource = {
                 missing: {section_descrip: 'Missing'},
                 empty: {section_descrip: 'Empty', section_appearance: {}},
-                unusual: {section_descrip: 'Unusual', section_appearance: {future: ['<img src=x>'], nil: null}},
+                unusual: {section_descrip: 'Unusual', section_appearance: {future: ['<img src=x>'], nil: null},
+                    future_field: {type: 'future-control'}},
                 null_value: {section_descrip: 'Null', section_appearance: null},
                 legacy: {section_descrip: 'Legacy', section_hue: 210, section_appearance: {section_hue: 200, border: 'retained'}}
             };
@@ -288,6 +302,9 @@ async function runFormDefinitionEditorTests(folder) {
                 check(JSON.stringify(JSON.parse(unusual.querySelector('pre').textContent)) ===
                     JSON.stringify(inspectionSource.unusual.section_appearance) && !unusual.querySelector('img'),
                     'Unknown appearance properties must be displayed as text.');
+                check(input('Field type (read-only)', inspectionDialog).value === 'future-control' &&
+                    input('Field type (read-only)', inspectionDialog).readOnly,
+                    'Unknown field types must be displayed without being changed.');
                 check(inspect('null_value').querySelector('pre').textContent === 'null', 'Null appearance must remain visible.');
                 inspect('legacy');
                 check(input(hueLabel, inspectionDialog).value === '200' &&
