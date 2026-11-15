@@ -675,6 +675,10 @@ must supply its own edit handler rather than invoking the live implementation.
 Button actions also delegate to the form root; the live root retains legacy
 JavaScript evaluation with the field component as its context. A preview must
 provide a safe action policy and must not pass draft actions to the live evaluator.
+File selection and drops delegate to the form root; the live root invokes the
+existing upload and processing workflow on the component. A preview must supply
+its own non-uploading policy and must not invoke that live workflow, which can
+process files and persist profile data.
 Field and section components request validation, check snapshot freshness and
 trigger post-validation rechecks through the form root. The live root delegates
 to the existing live validation service. A preview requires a separate validation

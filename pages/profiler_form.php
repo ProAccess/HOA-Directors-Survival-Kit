@@ -4179,14 +4179,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             this.$set(this.fld, 'isDragOver', false);
                             const dropped = event.dataTransfer?.files?.[0];
                             if (dropped) {
-                                await this.uploadSelectedFile(dropped);
+                                await this.$root.uploadProfileDocument(this, dropped);
                             }
                         },
 
                         async onFileSelected(event) {
                             const selected = event.target?.files?.[0];
                             if (selected) {
-                                await this.uploadSelectedFile(selected);
+                                await this.$root.uploadProfileDocument(this, selected);
                             }
                         },
 
@@ -4480,6 +4480,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         },
                         handleProfileFieldEdit(fieldName) {
                             window.hoaEdOrgCapture?.handleFieldEdit(fields, fieldName);
+                        },
+                        uploadProfileDocument(component, file) {
+                            return component.uploadSelectedFile(file);
                         },
                         executeProfileButtonAction(component) {
                             return (function() {
