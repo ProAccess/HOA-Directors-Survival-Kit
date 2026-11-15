@@ -8,9 +8,15 @@ const source = fs.readFileSync(path.join(__dirname, '../../pages/profiler_form.p
 const rootStart = source.indexOf('                        evaluateProfileDisableCondition(component, rule, disableRules)');
 const rootEnd = source.indexOf('                        // Complete EMPTY profile fields', rootStart);
 assert.ok(rootStart >= 0 && rootEnd > rootStart);
-const context = vm.createContext({CSS: {escape: value => value}, Logger: {debug() {}}});
+const logged = [];
+const context = vm.createContext({CSS: {escape: value => value}, Logger: {debug: message => logged.push(message)}});
 context.methods = loadProfileInput(context).methods;
 vm.runInContext('var rootMethods = {' + source.slice(rootStart, rootEnd) + '};', context);
+const logStart = source.indexOf('                        logProfileDebug(message)');
+assert.ok(logStart >= 0 && rootStart > logStart);
+vm.runInContext('var loggerRoot = {' + source.slice(logStart, rootStart) + '};', context);
+context.loggerRoot.logProfileDebug('live diagnostic');
+assert.deepEqual(logged, ['live diagnostic']);
 
 function form() {
     const nodes = new Map();
@@ -27,6 +33,7 @@ function form() {
             $root: {
                 profileControlName: name => 'input_' + name,
                 evaluateProfileDisableCondition: context.rootMethods.evaluateProfileDisableCondition,
+                logProfileDebug: context.loggerRoot.logProfileDebug,
                 $el: {querySelector(selector) {
                     const match = /^\[name="([^"]+)"\]$/.exec(selector);
                     assert.ok(match);

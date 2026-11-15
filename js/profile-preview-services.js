@@ -1,7 +1,7 @@
 (function (root) {
     function create(definition, options) {
         const callbacks = ['fetch', 'getSections', 'onValidationChange', 'onCompleteness',
-            'onHelpUpdated', 'onError', 'notify', 'showProof'];
+            'onHelpUpdated', 'onError', 'onDebug', 'notify', 'showProof'];
         if (!options || callbacks.some(name => typeof options[name] !== 'function') ||
             typeof options.csrf !== 'string' || !options.csrf ||
             !options.registry || typeof options.registry !== 'object' || Array.isArray(options.registry)) {
@@ -62,6 +62,7 @@
                 recheckProfileAfterSectionValidation: recheck.recheckProfileAfterSectionValidation,
                 recheckProfileAfterFieldValidation: recheck.recheckProfileAfterFieldValidation,
                 showProfileSectionVerified,
+                logProfileDebug: options.onDebug,
                 reportProfileSmartSelectRefreshError(component, error) {
                     options.onError(error, 'smart-select');
                 }

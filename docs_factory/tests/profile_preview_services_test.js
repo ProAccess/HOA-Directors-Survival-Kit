@@ -30,6 +30,7 @@ function makePreview() {
     const proofs = [];
     const completions = [];
     const notifications = [];
+    const debug = [];
     let sections = [];
     const preview = factory.create(definition, {
         csrf: 'token', registry: {},
@@ -39,6 +40,7 @@ function makePreview() {
         onCompleteness: result => completions.push(result),
         onHelpUpdated() {},
         onError: (error, source) => errors.push([source, error.message]),
+        onDebug: message => debug.push(message),
         notify: message => notifications.push(message),
         showProof: (section, html) => proofs.push([section, html])
     });
@@ -46,7 +48,7 @@ function makePreview() {
         section_key: name, section: preview.data.formsdata[name],
         applySectionValidation: () => 0
     }));
-    return {preview, errors, proofs, completions, notifications};
+    return {preview, errors, proofs, completions, notifications, debug};
 }
 const reply = (index, body) => requests[index].resolve({ok: true, json: async () => body});
 
@@ -73,6 +75,9 @@ async function run() {
     assert.equal(a.proofs.length, 1, 'Cached proof must not display after values change.');
     first.methods.reportProfileSmartSelectRefreshError(null, new Error('Options failed.'));
     assert.deepEqual(a.errors[0], ['smart-select', 'Options failed.']);
+    first.methods.logProfileDebug('Preview diagnostic');
+    assert.deepEqual(a.debug, ['Preview diagnostic']);
+    assert.deepEqual(b.debug, []);
 
     const validation = first.methods.getProfileComponentValidation();
     const payload = JSON.parse(requests[1].init.body);

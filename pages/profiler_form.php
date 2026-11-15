@@ -3620,6 +3620,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         reportProfileSmartSelectRefreshError(component, error) {
                             console.warn("Error refreshing dependents of '" + component.fldname + "': " + error);
                         },
+                        logProfileDebug(message) {
+                            Logger.debug(message);
+                        },
                         evaluateProfileDisableCondition(component, rule, disableRules) {
                             return (function(rule, disableRules) {
                                 return eval(rule.condition);

@@ -809,6 +809,8 @@ recheck, proof, action and field-edit policies with explicit callbacks and a
 single disposal method. It is not a mounted Vue root: the future root must
 provide visible status, error and proof presentation, refresh help as values
 change, manage draft-only education metadata, and revalidate changed appearance.
+Disable-rule debug logging delegates through each root, so preview components
+do not depend on the live page's `Logger` global.
 Uploads and other component behavior still use
 live or document-wide services and are not safe for a separate preview.
 

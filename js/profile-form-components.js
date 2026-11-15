@@ -439,7 +439,7 @@
                                     element.setAttribute("disabled", "disabled");
                                 }
                             }
-                            Logger.debug("Disabled: " + rule.targets.join(", "));
+                            this.$root.logProfileDebug("Disabled: " + rule.targets.join(", "));
                         } else {
                             for (let f of rule.targets) {
                                 let iname = this.$root.profileControlName(f);
@@ -448,7 +448,7 @@
                                     element.removeAttribute("disabled");
                                 }
                             }
-                            Logger.debug("Enabled: " + rule.targets.join(", "));
+                            this.$root.logProfileDebug("Enabled: " + rule.targets.join(", "));
                         }
                     }
                 },

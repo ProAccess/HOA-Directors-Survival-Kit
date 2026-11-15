@@ -7,8 +7,7 @@ const loadProfileInput = require('./profile_input_component_fixture');
 const root = path.join(__dirname, '../..');
 const page = fs.readFileSync(path.join(root, 'pages/profiler_form.php'), 'utf8');
 const definition = JSON.parse(fs.readFileSync(path.join(root, 'docs_factory/formfields.json'), 'utf8'));
-const context = vm.createContext({window: {mutated: false}, CSS: {escape: value => value},
-    Logger: {debug() {}}});
+const context = vm.createContext({window: {mutated: false}, CSS: {escape: value => value}});
 vm.runInContext(fs.readFileSync(path.join(root, 'js/profile-disable-rules.js'), 'utf8'), context);
 const isolated = context.window.HOAProfileDisableRules.evaluateIsolated;
 const start = page.indexOf('                        evaluateProfileDisableCondition(component, rule, disableRules)');
@@ -47,6 +46,7 @@ for (const condition of ['true', '{window.mutated=true}', '{this.fld.value.inclu
 assert.equal(context.window.mutated, false);
 context.field = loadProfileInput(context).methods;
 function fixture(value) {
+    const logs = [];
     const node = {
         disabled: false,
         setAttribute() { this.disabled = true; },
@@ -57,18 +57,22 @@ function fixture(value) {
         $root: {
             profileControlName: name => 'draft_' + name,
             evaluateProfileDisableCondition: isolated,
+            logProfileDebug: message => logs.push(message),
             $el: {querySelector: selector => selector === '[name="draft_target"]' ? node : null}
         }
     };
-    return {component, node};
+    return {component, node, logs};
 }
 const first = fixture('self-managed'), second = fixture('external');
 context.field.applyDisableRules.call(first.component);
 assert.equal(first.node.disabled, true);
 assert.equal(second.node.disabled, false);
+assert.deepEqual(first.logs, ['Disabled: target']);
+assert.deepEqual(second.logs, []);
 first.component.fld.value = 'external';
 context.field.applyDisableRules.call(first.component);
 assert.equal(first.node.disabled, false);
+assert.deepEqual(first.logs, ['Disabled: target', 'Enabled: target']);
 first.component.fld.disable.condition = '{window.mutated=true}';
 assert.throws(() => context.field.applyDisableRules.call(first.component), /Unsupported profile disable condition/);
 assert.equal(first.node.disabled, false);
