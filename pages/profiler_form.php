@@ -3860,7 +3860,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             for (const rule of disableRules) {
                                 if (this.$root.evaluateProfileDisableCondition(this, rule, disableRules)) { // If condition exists to disable specified inputs
                                     for (let f of rule.targets) {
-                                        let iname = "input_" + f; // Input name
+                                        let iname = this.$root.profileControlName(f);
                                         let element = this.$root.$el.querySelector('[name="' + CSS.escape(iname) + '"]');
                                         if (element) {
                                             element.setAttribute("disabled", "disabled");
@@ -3869,7 +3869,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                     Logger.debug("Disabled: " + rule.targets.join(", "));
                                 } else {
                                     for (let f of rule.targets) {
-                                        let iname = "input_" + f; // Input name
+                                        let iname = this.$root.profileControlName(f);
                                         let element = this.$root.$el.querySelector('[name="' + CSS.escape(iname) + '"]');
                                         if (element) {
                                             element.removeAttribute("disabled");
@@ -4307,14 +4307,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         <!-- Single-line text input -->
                         <div class="relative" :class="fieldWidthClass()" :style="fieldWidthStyle()" v-else-if="fld.type === \'text\' || fld.type === \'number\' || fld.type === \'tel\' || fld.type === \'email\' || fld.type === \'url\'" style="padding-top:12px">
                             <tooltip-item :text="getHelp()">
-                                <input :id="\'input_\' + fldname" :name="\'input_\' + fldname" :type="fld.type" v-model="fld.value" @input="screenAndReformatInput" placeholder=" " class="input-base" :class="{ \'has-value\': fld.value && fld.value.trim() !== \'\' }" @change="reformatInput" style="z-index: 1"><label :for="\'input_\' + fldname" class="floating-label">{{fld.placeholder}}</label>
+                                <input :id="\'input_\' + fldname" :name="$root.profileControlName(fldname)" :type="fld.type" v-model="fld.value" @input="screenAndReformatInput" placeholder=" " class="input-base" :class="{ \'has-value\': fld.value && fld.value.trim() !== \'\' }" @change="reformatInput" style="z-index: 1"><label :for="\'input_\' + fldname" class="floating-label">{{fld.placeholder}}</label>
                             </tooltip-item>
                         </div> 
 
                         <!-- Multi-line text input -->
                         <div class="relative" :class="fieldWidthClass()" :style="fieldWidthStyle()" v-else-if="fld.type === \'textarea\'" style="padding-top:12px;">
                             <tooltip-item :text="getHelp()">
-                                <textarea id="input_textarea" :name="\'input_\' + fldname" v-model="fld.value" placeholder="" class="input-base" @change=this.validate(false) style="z-index: 1; resize: both"></textarea>
+                                <textarea id="input_textarea" :name="$root.profileControlName(fldname)" v-model="fld.value" placeholder="" class="input-base" @change=this.validate(false) style="z-index: 1; resize: both"></textarea>
                             </tooltip-item>
                         </div> 
 
@@ -4327,7 +4327,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 <input
                                     ref="comboInput"
                                     :id="\'input_\' + fldname"
-                                    :name="\'input_\' + fldname"
+                                    :name="$root.profileControlName(fldname)"
                                     :value="comboOpen ? comboFilter : fld.value"
                                     placeholder=" "
                                     class="input-base"
@@ -4385,7 +4385,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         <!-- Checkbox -->
                         <div v-else-if="fld.type === \'checkbox\'" style="position: relative; top: 14px"><span v-for="(opt,i) in fld.options" :key="opt.name">
                             <tooltip-item :text="getHelp()">
-                                <input type="checkbox" :name="\'input_\' + fldname" v-model="fld.options[i]" @change=validate(false) style="margin-right:4px" :value="opt"> 
+                                <input type="checkbox" :name="$root.profileControlName(fldname)" v-model="fld.options[i]" @change=validate(false) style="margin-right:4px" :value="opt">
                                 <span v-if="Object.keys(fld.options).length === 1"><label for="option">{{fld.placeholder}}</label></span> 
                                 <span v-else="fld.options.length > 1"><label for="option">{{i}}</label></span> 
                                 &ensp;&ensp;
@@ -4396,7 +4396,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         <div v-else-if="fld.type === \'checkbox_h\'" style="position: relative; top: 8px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
                             <span v-for="(opt,i) in fld.options" :key="opt.name" style="display: inline-flex; align-items: center; white-space: nowrap; padding-bottom:8px;">
                                 <tooltip-item :text="getHelp()">
-                                    <input type="checkbox" :name="\'input_\' + fldname" v-model="fld.options[i]" @change=validate(false) style="margin-right:4px" :value="opt"> 
+                                    <input type="checkbox" :name="$root.profileControlName(fldname)" v-model="fld.options[i]" @change=validate(false) style="margin-right:4px" :value="opt">
                                     <span v-if="Object.keys(fld.options).length === 1"><label for="option" style="margin: 0;">{{fld.placeholder}}</label></span> 
                                     <span v-else="fld.options.length > 1"><label for="option" style="margin: 0;">{{i}}</label></span>
                                 </tooltip-item>
@@ -4406,7 +4406,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         <!-- Radio button -->
                         <div v-else-if="fld.type === \'radio\'" style="position: relative; top: 14px"><span v-for="(opt,i) in fld.options" :key="opt.name">
                             <tooltip-item :text="getHelp()">
-                                <input type="radio" v-model="fld.value"  :name="\'input_\' + fldname" style="margin-right:4px" :value="i"  @change=validate(false)><label for="option">{{i}}</label>&ensp;&ensp;
+                                <input type="radio" v-model="fld.value"  :name="$root.profileControlName(fldname)" style="margin-right:4px" :value="i"  @change=validate(false)><label for="option">{{i}}</label>&ensp;&ensp;
                             </tooltip-item>
                         </span></div>
 
@@ -4442,6 +4442,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         //InputSection: InputSection,
                     },
                     methods: {
+                        profileControlName(fieldName) {
+                            return 'input_' + fieldName;
+                        },
                         showProfileSectionVerified(section) {
                             let proofText = evalExpressionsSync("", "Section '" + section.section_descrip + "' Proof text in the form configuration file 'formfields.json'", section.section_proof ?? "Warning: No proof text has been provided for this section.");
                             showDialog({

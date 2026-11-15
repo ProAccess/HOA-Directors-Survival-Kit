@@ -666,6 +666,9 @@ Disable-rule target lookups and evaluation are routed through the form root.
 The live root retains JavaScript evaluation with the field component as its
 context; a preview must provide its own safe evaluator and surface failures.
 Draft conditions must not be executed through the live evaluator.
+Control names also come from the form root, including disable-rule lookups; the
+live root retains existing names. A preview must supply names unique to its root
+so radio groups do not interfere. Field IDs and labels still need isolation.
 Field help also delegates to the form root; the live root retains the existing
 shared help service and global profile sources. A preview must supply a separate
 help policy and must not use that live root implementation for draft data.

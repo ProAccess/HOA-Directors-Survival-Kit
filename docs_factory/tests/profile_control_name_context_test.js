@@ -1,0 +1,20 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const source = fs.readFileSync(path.join(__dirname, '../../pages/profiler_form.php'), 'utf8');
+const start = source.indexOf('                        profileControlName(fieldName)');
+const end = source.indexOf('                        showProfileSectionVerified(', start);
+assert.ok(start >= 0 && end > start);
+const context = vm.createContext({});
+vm.runInContext('var root = {' + source.slice(start, end) + '};', context);
+assert.equal(context.root.profileControlName('example'), 'input_example');
+const templateStart = source.indexOf('                    template: `<div v-if="fld.type');
+const templateEnd = source.indexOf("                Vue.component('tooltip-item'", templateStart);
+assert.ok(templateStart >= 0 && templateEnd > templateStart);
+const template = source.slice(templateStart, templateEnd);
+const names = template.match(/:name="\$root\.profileControlName\(fldname\)"/g) || [];
+assert.equal(names.length, 6, 'Text, textarea, smart select, both checkbox layouts and radio use the root name policy.');
+assert.doesNotMatch(template, /:name="\\'input_/);
+console.log('PASS profile control names preserve live names and use the root policy');

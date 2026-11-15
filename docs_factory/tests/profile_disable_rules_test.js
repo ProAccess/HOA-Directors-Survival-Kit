@@ -27,6 +27,7 @@ function form() {
         nodes,
         component: {
             $root: {
+                profileControlName: name => 'input_' + name,
                 evaluateProfileDisableCondition: context.rootMethods.evaluateProfileDisableCondition,
                 $el: {querySelector(selector) {
                     const match = /^\[name="([^"]+)"\]$/.exec(selector);
@@ -66,6 +67,14 @@ assert.equal(second.nodes.get('input_target').disabled, false, 'A root supplies 
 second.component.$root.evaluateProfileDisableCondition = () => { throw new Error('Unsupported draft condition'); };
 assert.throws(() => context.methods.applyDisableRules.call(second.component), /Unsupported draft condition/);
 assert.equal(second.nodes.get('input_target').disabled, false, 'A failed condition must not toggle the target.');
+second.component.$root.profileControlName = name => 'draft_' + name;
+const draftTarget = {disabled: false, setAttribute() { this.disabled = true; }, removeAttribute() { this.disabled = false; }};
+second.nodes.set('draft_target', draftTarget);
+second.component.$root.evaluateProfileDisableCondition = () => true;
+second.component.fld.disable = {condition: 'true', targets: ['target']};
+context.methods.applyDisableRules.call(second.component);
+assert.equal(draftTarget.disabled, true, 'Disable lookups use the root control-name policy.');
+assert.equal(second.nodes.get('input_target').disabled, false);
 const component = {fld: {value: 'self-managed'}};
 const rules = [{condition: '{!!this.fld.value.includes("self")}'}];
 assert.equal(context.rootMethods.evaluateProfileDisableCondition(component, rules[0], rules), true);
