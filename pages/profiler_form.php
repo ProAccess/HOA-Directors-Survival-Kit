@@ -3904,15 +3904,17 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                         process_smart_select: async function() { // Process smart select field entry
                             const val_selected = this.fld.value; // Get selected value
+                            const formFields = this.$root.fields;
                             let validation_result;
                             let selectionValid = true;
+                            let _columns;
+                            let i = 0;
                             try { // Get columns of alternative values if select_smart dropdown
                                 let opts = this.fld.opts; // Get selected value
                                 _columns = this.fld.options._columns ?? [0]; // Get columns of alternative values
                                 let first_column = this.fld.options._columns[0] ?? 0; // Get first, key column
                                 let _select_column = this.fld.options._select_column ?? 0; // Get column to display in smart select menu
                                 let _record_column = this.fld.options._record_column ?? 0; // Get column to record
-                                var i = 0; // Init counter
                                 if (val_selected !== "") { // If value selected
                                     //while (val_selected !== _columns[i][_select_column] && i < _columns.length) { // Locate option that includes selected value
                                     while (val_selected !== _columns[i][_select_column] && i < _columns.length) { // Locate option that includes selected value
@@ -3942,7 +3944,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 // options[key].auto_fills.
                                 let optionEntry;
                                 if (this.fld.depends_on) {
-                                    const parentFld = fields[this.fld.depends_on];
+                                    const parentFld = formFields[this.fld.depends_on];
                                     const parentValue = (parentFld && parentFld.value) ?
                                         parentFld.value :
                                         (parentFld && parentFld.default_value) ? parentFld.default_value : '';
@@ -3955,8 +3957,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 let autofills = (optionEntry && optionEntry.auto_fills) ? optionEntry.auto_fills : []; // Get autofills array
                                 if (autofills.length > 0) { // If autofills
                                     try {
-                                        for (autofill of autofills) { // For each autofill in field
+                                        for (const autofill of autofills) { // For each autofill in field
                                             let sel_num = autofill.source_column ?? -1; // Get source column
+                                            let source;
                                             try {
                                                 //source = (this.fld.options._columns[i][sel_num] ?? opts[0]) ?? ""; // Get autofill source  
                                                 source = (this.fld.options._columns[i][sel_num]); // Get autofill source  
@@ -3966,10 +3969,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                             let dest = autofill.dest_field ?? ""; // Get destination field
                                             let overwrite = autofill.overwrite; // Get overwrte flag
 
-                                            if (fields[dest] !== undefined && sel_num !== -1) { // If destination field exists and source found
-                                                if (fields[dest].value === "" || overwrite) { // If destination field empty or overwrite flag set
+                                            if (formFields[dest] !== undefined && sel_num !== -1) { // If destination field exists and source found
+                                                if (formFields[dest].value === "" || overwrite) { // If destination field empty or overwrite flag set
                                                     try {
-                                                        fields[dest].value = source; // Overwrite destination with source
+                                                        formFields[dest].value = source; // Overwrite destination with source
                                                     } catch (e) {
                                                         console.warn("Cannot autofill field " + dest + " with value " + source + "."); // Warn if cannot autofill
                                                     }
@@ -3988,8 +3991,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             // its option list now (parent value just changed) and clear it if its
                             // current value isn't valid in the new option set.
                             try {
-                                for (const otherKey in fields) {
-                                    const other = fields[otherKey];
+                                for (const otherKey in formFields) {
+                                    const other = formFields[otherKey];
                                     if (!other || other.depends_on !== this.fldname || other.type !== 'select_smart') continue;
                                     buildSmartSelectFieldOpts(other, this.fld.value);
                                     if (other.value) {

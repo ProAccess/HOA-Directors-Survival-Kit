@@ -649,6 +649,10 @@ live-renderer preview.
 Row border defaults now come from the component's Vue root rather than the
 global definition, allowing separate roots to retain separate appearances.
 Other component dependencies are not yet isolated.
+Smart-select processing uses the component root's field map for parent lookup,
+autofill and dependent-option refresh; concurrent selections keep their own
+column state. Its validation, option-builder choice and DOM updates still use
+live or document-wide services and are not safe for a separate preview.
 
 After reviewing the current draft, an administrator can confirm **Save profile
 definition**. The server independently checks permission, CSRF, revision,
