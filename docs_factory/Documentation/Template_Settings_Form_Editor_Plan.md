@@ -665,8 +665,11 @@ Draft conditions must not be executed through the live evaluator.
 Field help also delegates to the form root; the live root retains the existing
 shared help service and global profile sources. A preview must supply a separate
 help policy and must not use that live root implementation for draft data.
-Validation and other DOM operations still use live or document-wide services and
-are not safe for a separate preview.
+Field and section components request validation, check snapshot freshness and
+trigger post-validation rechecks through the form root. The live root delegates
+to the existing live validation service. A preview requires a separate validation
+policy; section proof dialogs, uploads and other component behavior still use
+live or document-wide services and are not safe for a separate preview.
 
 After reviewing the current draft, an administrator can confirm **Save profile
 definition**. The server independently checks permission, CSRF, revision,

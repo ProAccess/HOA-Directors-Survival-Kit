@@ -145,8 +145,8 @@ assert.equal(rechecks, 1, 'Verified profiles recheck when a value changes.');
 async function checkStaleSection() {
     let resolve;
     const pending = new Promise(done => {resolve = done;});
-    context.getCurrentProfileValidation = () => pending;
-    context.profileValidation = {current: () => ({status: 'idle'})};
+    section.$root.getProfileComponentValidation = () => pending;
+    section.$root.isProfileComponentValidationCurrent = () => false;
     const validation = context.methods.validateSec.call(section, false);
     resolve({status: 'stale'});
     assert.equal(await validation, null);

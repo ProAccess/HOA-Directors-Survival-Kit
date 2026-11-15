@@ -3456,10 +3456,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     methods: {
                         async validateSec(silent) {
                             this.$root.$emit('bv::hide::tooltip'); // Doesn't seem to work
-                            const state = await getCurrentProfileValidation();
-                            if (state.status !== 'ready' || profileValidation.current() !== state) return null;
+                            const state = await this.$root.getProfileComponentValidation();
+                            if (state.status !== 'ready' || !this.$root.isProfileComponentValidationCurrent(state)) return null;
                             const count = this.applySectionValidation(state.results, silent);
-                            checkSectionsVerified(false);
+                            this.$root.recheckProfileAfterSectionValidation();
                             return count;
                         },
 
@@ -3829,10 +3829,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 this.fld.value = Object.values(this.fld.options)[0];
                             }
                             this.applyDisableRules();
-                            const state = await getCurrentProfileValidation();
-                            if (state.status !== 'ready' || profileValidation.current() !== state) return null;
+                            const state = await this.$root.getProfileComponentValidation();
+                            if (state.status !== 'ready' || !this.$root.isProfileComponentValidationCurrent(state)) return null;
                             const result = this.applyValidationResult(state.results[this.fldname]);
-                            if (formVerifiedAtLeastOnce) checkSectionsVerified(false);
+                            this.$root.recheckProfileAfterFieldValidation();
                             return result;
                         },
 
@@ -4457,6 +4457,18 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         //InputSection: InputSection,
                     },
                     methods: {
+                        getProfileComponentValidation() {
+                            return getCurrentProfileValidation();
+                        },
+                        isProfileComponentValidationCurrent(state) {
+                            return profileValidation.current() === state;
+                        },
+                        recheckProfileAfterSectionValidation() {
+                            checkSectionsVerified(false);
+                        },
+                        recheckProfileAfterFieldValidation() {
+                            if (formVerifiedAtLeastOnce) checkSectionsVerified(false);
+                        },
                         readProfileFieldHelp(text) {
                             return HOAProfileHelp.read(text, fields, formsdata);
                         },
