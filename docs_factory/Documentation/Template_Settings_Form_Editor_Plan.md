@@ -785,9 +785,14 @@ preview support must not assume the two implementations are interchangeable.
 snapshot using the restricted help functions plus `conditionalPlural`. For
 that function it accepts only a literal name of a scalar draft field; missing
 or dynamic field references are errors rather than silently blank output.
-It uses Symfony semantics and does not render HTML, provide an endpoint or
-mount the preview. Unsupported expressions fail explicitly.
-Proof display must also safely handle existing markup and interpolated values.
+It uses Symfony semantics and unsupported expressions fail explicitly.
+`ProfilePreviewProofRenderer` reuses the help text expression parser and
+escapes every evaluated value. In literal proof text it preserves only
+attribute-free `em` and `br` tags, escaping all other markup; HTML entities
+are treated as literal text. It rejects malformed or unsupported expressions
+and proofs with more than 200 expressions. It does not provide an endpoint
+or mount the preview. The future display must use this safe output rather than
+reconstructing HTML from raw proof text or values.
 Uploads and other component behavior still use
 live or document-wide services and are not safe for a separate preview.
 
