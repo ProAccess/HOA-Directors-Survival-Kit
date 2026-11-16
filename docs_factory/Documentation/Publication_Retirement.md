@@ -103,6 +103,15 @@ server-ops Recent activity identifies a failed run as well as the per-job error
 on the catalog dashboard. Ordinary output/debug-file retention skips active
 retirement folders.
 
+In Site Administration's **Backups & Server Health → Recent activity**, use
+**View details** beside an operation to see its status, request/start/finish times,
+summary, and recorded diagnostic output. **Copy details** copies the displayed
+report for troubleshooting; known credential values and credential patterns are
+redacted before delivery to the browser. Original server job records remain
+unchanged. Both controls are administrator-only and read-only: they do not rerun
+cleanup, start a backup, or delete files. Jobs without captured output say so
+explicitly. The 3:15 a.m. daily cleanup is separate from the 2:30 a.m. off-site backup.
+
 ## Write protection and operational boundaries
 
 One shared PHP lifecycle service uses the existing `Db::transaction()` helper.

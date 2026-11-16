@@ -65,8 +65,33 @@ without treating those blocks as template expressions. Author Publish failures
 retain the detailed validation panel and carry include/expression metadata through
 the error handlers. The row status includes up to three specific errors, with
 the expression and source location when supplied by validation.
+The author include precheck loads the selected entry's publication metadata and
+resolved `pub_setting_*` values before evaluating included files. Wrapped
+validation results are normalized once for display; a second error handler must
+not clear the row panel. Metadata-load failures also remain visible.
+
+Symfony template compatibility is owned by `TemplateExpressionHandler`, not by
+an additional regex conversion pass in the AJAX endpoint. Symfony still parses
+expressions and evaluates registered functions; `TemplateBinaryNode` preserves
+numeric calculations and text concatenation using parsed operands, declared
+numeric field types, and actual function results. Numeric `ifThen()` results must
+not be assumed to be strings. Empty optional inputs can participate in
+calculations without making blank required fields pass validation. Invalid
+numeric inputs, unknown variables, syntax errors, and division by zero remain
+errors; JavaScript fallback is still reserved for service unavailability.
+The same handler supports quoted nested expressions, legacy field `.value` and
+`.options` references, and `new Date().getFullYear()`. Fenced code remains
+protected. `conditionalPlural()` accepts a field name, count, or value wrapper,
+matching the input forms already supported by JavaScript. Raw checkbox-object
+output retains the legacy JavaScript text representation rather than emitting
+JSON braces that could be mistaken for new template expressions.
 Run `node docs_factory/tests/publish_validation_details_test.js` and
 `php docs_factory/tests/image_boolean_expression_test.php` for these regressions.
+Run `php docs_factory/tests/template_symfony_compatibility_test.php`,
+`php docs_factory/tests/profile_preview_proof_compatibility_test.php`, and
+`node docs_factory/tests/expression_engine_comparison_test.js` for expression
+compatibility and required-field checks. Set `PHP_BIN` for Node tests that invoke
+PHP when the default local MAMP binary is unavailable.
 Run `node docs_factory/tests/markdown_image_edit_test.js` for syntax, cursor
 boundaries, attribute preservation, and replacement guards.
 
@@ -711,6 +736,8 @@ other guide — without renaming anything.
   Publication Properties includes Allow AI Enhancement above Customized. It saves the boolean `allow_ai_enhancement` in the publication's YAML. When enabled for a customized publication, Create Documents shows AI Enhance checked by default before its creation button; users can uncheck it for that run. When disabled, the checkbox and AI-specific catalog guidance are omitted. Publish also hides, disables, and unchecks Legal optimization when AI enhancement is disallowed; saving properties or selecting another publication refreshes this control. Explicit publish overrides cannot enable a disabled optimization control. Existing templates without this property retain AI enhancement for body documents and default it off for enabled cover-only publications. Fixed downloads never show AI enhancement. Run `node docs_factory/tests/publication_ai_enhancement_test.js` and `node docs_factory/tests/publication_delivery_test.js` to validate settings, legacy defaults, and catalog behavior.
 
   Author Test Publish finalizes generated output using explicit author-mode file requests and passes the finalized relative path to preview/download. A finalization failure stops publishing instead of displaying an older output as a successful result. Run `node docs_factory/tests/publication_output_handoff_test.js` to check replacement of older output, preview paths, and failure propagation.
+
+  Preview and Download share output discovery when no generated-file information is cached. Discovery uses the session author ID in Author mode (the association ID in Normal mode), explicit mode flags, and the selected Markdown entry's basename. It does not require an `author_id` profile field. File-check failures appear in the template row. An available-output tooltip confirms an existing file, not completion of the latest Test Publish. Run `node docs_factory/tests/template_output_discovery_test.js` for cached/uncached access, identity, filenames, and error handling.
 
   Cover-only PDF conversion bypasses palette temporary-file preparation and output remapping. Its response must name the PDF actually written (including the `Customized_` prefix when present); author finalization then replaces the final-named publication. Otherwise a pre-existing final-named PDF can incorrectly pass output verification and be shown instead of the new cover.
 

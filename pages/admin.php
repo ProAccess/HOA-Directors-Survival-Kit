@@ -666,6 +666,19 @@ $stats = $dashboard->getStatistics();
         .icon-purple {
             color: #6f42c1;
         }
+
+        .ops-job-details {
+            display: inline;
+            margin-left: 0.5rem;
+        }
+
+        .ops-job-details > summary,
+        .ops-job-details > button {
+            font-size: 0.75rem;
+            padding: 0.05rem 0.3rem;
+            line-height: 1.2;
+            vertical-align: baseline;
+        }
     </style>
 </head>
 
@@ -833,6 +846,9 @@ $stats = $dashboard->getStatistics();
                             </details>
                         </div>
                         <h5 style="font-size:1em; margin-top:1em;">Recent activity</h5>
+                        <p class="text-muted" style="font-size:0.85em;">
+                            View details to inspect or copy a recorded result. Viewing details does not rerun the operation.
+                        </p>
                         <div class="table-responsive">
                             <table class="table table-sm" style="font-size:0.85em;">
                                 <thead class="thead-light">
@@ -1583,6 +1599,60 @@ $stats = $dashboard->getStatistics();
                 return td;
             }
 
+            function renderJobDetails(result, job) {
+                const label = JOB_LABELS[job.action] || job.action || 'Operation';
+                const text = [
+                    'Operation: ' + label,
+                    'Job ID: ' + (job.id || 'Not recorded'),
+                    'Status: ' + (job.state || 'Not recorded'),
+                    'Requested by: ' + (job.requested_by || 'Not recorded'),
+                    'Requested: ' + (when(job.requested_at) || 'Not recorded'),
+                    'Started: ' + (when(job.started_at) || 'Not recorded'),
+                    'Finished: ' + (when(job.finished_at) || 'Not recorded'),
+                    'Result: ' + (job.summary || 'No summary recorded.'),
+                    '',
+                    'Recorded output (sensitive values redacted):',
+                    job.output || 'No diagnostic output recorded.'
+                ].join('\n');
+                const details = document.createElement('details');
+                details.className = 'ops-job-details';
+                const summary = document.createElement('summary');
+                summary.className = 'btn btn-sm btn-outline-secondary';
+                summary.textContent = 'View details';
+                summary.setAttribute('aria-label', 'View details for ' + label + ' ' + (job.id || ''));
+                details.appendChild(summary);
+                const output = document.createElement('pre');
+                output.className = 'mt-2 mb-2';
+                output.style.cssText = 'max-height:250px; overflow:auto; font-size:0.9em; white-space:pre-wrap; overflow-wrap:anywhere;';
+                output.textContent = text;
+                details.appendChild(output);
+                const copy = document.createElement('button');
+                copy.type = 'button';
+                copy.className = 'btn btn-sm btn-outline-secondary';
+                copy.textContent = 'Copy details';
+                details.appendChild(copy);
+                const feedback = document.createElement('span');
+                feedback.className = 'ml-2';
+                feedback.setAttribute('role', 'status');
+                details.appendChild(feedback);
+                copy.addEventListener('click', async () => {
+                    copy.disabled = true;
+                    try {
+                        if (!navigator.clipboard || !navigator.clipboard.writeText) {
+                            throw new Error('Clipboard access is unavailable.');
+                        }
+                        await navigator.clipboard.writeText(text);
+                        feedback.textContent = 'Copied.';
+                    } catch (error) {
+                        console.error('Could not copy operation details:', error);
+                        feedback.textContent = 'Copy failed; select and copy the details above instead.';
+                    } finally {
+                        copy.disabled = false;
+                    }
+                });
+                result.appendChild(details);
+            }
+
             function render(data) {
                 const status = data.status || {};
                 const offsite = status.offsite || {};
@@ -1632,6 +1702,7 @@ $stats = $dashboard->getStatistics();
                     cell(row, job.requested_by || '');
                     const result = cell(row, job.state === 'running' ? 'Running\u2026' : (job.summary || job.state));
                     result.style.color = job.state === 'failed' ? '#c0392b' : '';
+                    renderJobDetails(result, job);
                     table.appendChild(row);
                 });
                 if (!table.children.length) {

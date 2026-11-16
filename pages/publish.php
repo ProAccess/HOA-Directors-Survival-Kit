@@ -5707,10 +5707,14 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             console.log('📄 Template loaded successfully');
             console.log('📁 Template folder path:', templateFolderPath);
 
+            const templateFolder = (selectedTemplate.selectedMdFile || '').split('/')[0] || '';
+            updateValidationProgress('loading publication settings');
+            if (!await loadPublicationMetadata(templateFolder, selectedTemplate.selectedMdFile)) {
+                throw new Error('Could not load publication metadata and settings for validation. See the console for details.');
+            }
+
             // LEGACY MODEL (restored): precheck included files individually,
             // and only recheck files that are invalid or modified.
-            const templateFolder = (selectedTemplate.selectedMdFile || '').split('/')[0] || '';
-
             const getValidationEntry = (path) => {
                 if (!window.validatedTemplates || !path) return null;
                 const normalizedPath = path.startsWith('templates/') ? path.substring('templates/'.length) : path;
@@ -16590,8 +16594,6 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     // ========================================================================
 
                     // Show validation errors in the template row
-                    showValidationErrorsInTemplateRow(validationResult.result || validationResult, templateId);
-
                     showValidationErrorsInTestPublish(validationResult, {
                         publicationName: templateName,
                         selectedMdFile: selectedMdFile,
@@ -16798,6 +16800,50 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         }
     }
 
+    async function findTemplateOutputFileInfo(templateName, rootMdFile, selectedFormat) {
+        const storageKey = `templateFile_${templateName}_${selectedFormat}`;
+        const storedFileInfo = HOAWorkspaceStorage.getItem(storageKey);
+        if (storedFileInfo) return JSON.parse(storedFileInfo);
+
+        const ctx = getCoverRuntimeContext();
+        if (!ctx.fileUserId) {
+            throw new Error(ctx.isAuthorMode
+                ? 'Author session is unavailable. Please sign in again before accessing template output.'
+                : 'Association profile is unavailable. Please select a profile before accessing document output.');
+        }
+        const baseFilename = rootMdFile.replace(/\.md$/i, '').split('/').pop();
+        const fileName = `${baseFilename}.${selectedFormat.toLowerCase()}`;
+        const relativePath = `${templateName}/${fileName}`;
+        const formData = new FormData();
+        formData.append('action', 'checkFileExists');
+        formData.append('assn_ID', ctx.fileUserId);
+        formData.append('filePathRelative', relativePath);
+        appendExplicitModeFlags(formData, ctx.isAuthorMode);
+        const response = await hoaFetch('<?php echo $url_path_file_utils ?>', {
+            method: 'POST',
+            body: formData
+        });
+        if (!response.ok) {
+            throw new Error(`Could not check document output (HTTP ${response.status}).`);
+        }
+        const result = await response.json();
+        if (!result.success || result.error) {
+            throw new Error(result.error || result.message || 'Could not check document output.');
+        }
+        if (!result.exists) return null;
+
+        const fileInfo = {
+            templateName,
+            format: selectedFormat,
+            filePath: `/docs_factory/${ctx.isAuthorMode ? 'authorfiles' : 'userfiles'}/${ctx.fileUserId}/${ctx.isAuthorMode ? 'templates' : 'documents'}/${relativePath}`,
+            relativePath,
+            fileName,
+            timestamp: Date.now()
+        };
+        HOAWorkspaceStorage.setItem(storageKey, JSON.stringify(fileInfo));
+        return fileInfo;
+    }
+
     /**
      * Preview a template output - Updated to use template-specific generated files
      */
@@ -16814,68 +16860,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
             console.log(`🔍 Looking for generated file: ${templateName} (${selectedFormat})`);
 
-            // Check if we have stored file info for this template and format
-            let storedFileInfo = HOAWorkspaceStorage.getItem(`templateFile_${templateName}_${selectedFormat}`);
-            let fileInfo = null;
-
-            if (storedFileInfo) {
-                fileInfo = JSON.parse(storedFileInfo);
-                console.log(`✅ Found stored file info in sessionStorage:`, fileInfo);
-            } else {
-                // SessionStorage empty - check server for existing file
-                console.log(`🔍 SessionStorage empty, checking server for existing ${selectedFormat.toUpperCase()} file...`);
-
-                // Determine file extension and construct expected filename
-                const fileExtension = selectedFormat.toLowerCase();
-                const fileName = `${templateName.replace(/_/g, ' ')}.${fileExtension}`;
-                const relativePath = `${templateName}/${fileName}`;
-
-                // Get author ID for path construction
-                const authorId = fields.author_id.value;
-                const currentMode = getCurrentModeForStorage();
-
-                // Check if file exists on server
-                const formData = new FormData();
-                formData.append('action', 'checkFileExists');
-                formData.append('assn_ID', authorId);
-                formData.append('filePathRelative', relativePath);
-
-                try {
-                    const response = await hoaFetch('<?php echo $url_path_file_utils ?>', {
-                        method: 'POST',
-                        body: formData
-                    });
-
-                    const result = await response.json();
-
-                    if (result.success && result.exists) {
-                        console.log(`✅ File exists on server: ${relativePath}`);
-
-                        // Construct file paths (same logic as storeTemplateFileInfo)
-                        const filePath = currentMode === 'author' ?
-                            `/docs_factory/authorfiles/${authorId}/templates/${relativePath}` :
-                            `/docs_factory/userfiles/${authorId}/documents/${relativePath}`;
-
-                        // Populate sessionStorage with discovered file info
-                        fileInfo = {
-                            templateName: templateName,
-                            format: selectedFormat,
-                            filePath: filePath,
-                            relativePath: relativePath,
-                            fileName: fileName,
-                            timestamp: Date.now()
-                        };
-
-                        const storageKey = `templateFile_${templateName}_${selectedFormat}`;
-                        HOAWorkspaceStorage.setItem(storageKey, JSON.stringify(fileInfo));
-                        console.log(`💾 Populated sessionStorage with discovered file:`, fileInfo);
-                    } else {
-                        console.log(`❌ File not found on server: ${relativePath}`);
-                    }
-                } catch (checkError) {
-                    console.error('❌ Error checking file existence:', checkError);
-                }
-            }
+            const fileInfo = await findTemplateOutputFileInfo(templateName, rootMdFile, selectedFormat);
 
             if (fileInfo) {
                 // Show the template-specific preview (may throw error if file doesn't actually exist)
@@ -16918,7 +16903,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
         } catch (error) {
             console.error('Preview template error:', error);
-            showProcessingStatusInTemplateRow(templateId, `Error previewing: ${error.message}`, '#dc3545');
+            showProcessingStatusInTemplateRow(templateId, `Error previewing: ${escapeHtml(error.message)}`, '#dc3545');
         }
     }
 
@@ -17221,68 +17206,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
             console.log(`🔍 Looking for generated file: ${templateName} (${selectedFormat})`);
 
-            // Check if we have stored file info for this template and format
-            let storedFileInfo = HOAWorkspaceStorage.getItem(`templateFile_${templateName}_${selectedFormat}`);
-            let fileInfo = null;
-
-            if (storedFileInfo) {
-                fileInfo = JSON.parse(storedFileInfo);
-                console.log(`✅ Found stored file info in sessionStorage:`, fileInfo);
-            } else {
-                // SessionStorage empty - check server for existing file
-                console.log(`🔍 SessionStorage empty, checking server for existing ${selectedFormat.toUpperCase()} file...`);
-
-                // Determine file extension and construct expected filename
-                const fileExtension = selectedFormat.toLowerCase();
-                const fileName = `${templateName.replace(/_/g, ' ')}.${fileExtension}`;
-                const relativePath = `${templateName}/${fileName}`;
-
-                // Get author ID for path construction
-                const authorId = fields.author_id.value;
-                const currentMode = getCurrentModeForStorage();
-
-                // Check if file exists on server
-                const formData = new FormData();
-                formData.append('action', 'checkFileExists');
-                formData.append('assn_ID', authorId);
-                formData.append('filePathRelative', relativePath);
-
-                try {
-                    const response = await hoaFetch('<?php echo $url_path_file_utils ?>', {
-                        method: 'POST',
-                        body: formData
-                    });
-
-                    const result = await response.json();
-
-                    if (result.success && result.exists) {
-                        console.log(`✅ File exists on server: ${relativePath}`);
-
-                        // Construct file paths (same logic as storeTemplateFileInfo)
-                        const filePath = currentMode === 'author' ?
-                            `/docs_factory/authorfiles/${authorId}/templates/${relativePath}` :
-                            `/docs_factory/userfiles/${authorId}/documents/${relativePath}`;
-
-                        // Populate sessionStorage with discovered file info
-                        fileInfo = {
-                            templateName: templateName,
-                            format: selectedFormat,
-                            filePath: filePath,
-                            relativePath: relativePath,
-                            fileName: fileName,
-                            timestamp: Date.now()
-                        };
-
-                        const storageKey = `templateFile_${templateName}_${selectedFormat}`;
-                        HOAWorkspaceStorage.setItem(storageKey, JSON.stringify(fileInfo));
-                        console.log(`💾 Populated sessionStorage with discovered file:`, fileInfo);
-                    } else {
-                        console.log(`❌ File not found on server: ${relativePath}`);
-                    }
-                } catch (checkError) {
-                    console.error('❌ Error checking file existence:', checkError);
-                }
-            }
+            const fileInfo = await findTemplateOutputFileInfo(templateName, rootMdFile, selectedFormat);
 
             if (fileInfo) {
                 // Use the proper download system with relativePath for backend operations
@@ -17360,7 +17284,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
         } catch (error) {
             console.error('Download template error:', error);
-            showProcessingStatusInTemplateRow(templateId, `Error downloading: ${error.message}`, '#dc3545');
+            showProcessingStatusInTemplateRow(templateId, `Error downloading: ${escapeHtml(error.message)}`, '#dc3545');
         }
     }
 
@@ -17782,6 +17706,9 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             return;
         }
 
+        const selectedTemplate = validationResult.selectedTemplate || {};
+        validationResult = {...validationResult, ...validationResult.result, selectedTemplate};
+
         let errorText = '⚠️ Template Validation Errors: ';
         let hasErrors = false;
 
@@ -17793,6 +17720,10 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             errorText += `${validationResult.expressionErrors.length} expression error${validationResult.expressionErrors.length > 1 ? 's' : ''}, `;
             hasErrors = true;
         }
+        if (validationResult.isValid === false || validationResult.success === false ||
+            validationResult.error || validationResult.errors?.length || validationResult.filesWithErrors?.length) {
+            hasErrors = true;
+        }
 
         if (hasErrors) {
             errorText = errorText.replace(/, $/, '');
@@ -17802,7 +17733,6 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             const hasIncludedFileErrors = filesWithErrors.length > 0;
 
             // Get primary template name from validationResult
-            const selectedTemplate = validationResult.selectedTemplate || {};
             const primaryFileName = selectedTemplate.selectedMdFile ?
                 selectedTemplate.selectedMdFile.split('/').pop() : 'the template';
 
@@ -17810,23 +17740,30 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             let filesList = '';
 
             if (hasIncludedFileErrors) {
-                errorMessage = `The selected template, <strong>${primaryFileName}</strong>, has issues in its included files. Please load and test each file below individually in the editor to identify and fix the errors.`;
+                errorMessage = `The selected template, <strong>${escapeHtml(primaryFileName)}</strong>, has issues in its included files. Please load and test each file below individually in the editor to identify and fix the errors.`;
 
                 // Build list of files with errors
                 filesList = '<ul style="margin: 10px 0; padding-left: 20px; font-size: 13px;">';
                 filesWithErrors.forEach(fileInfo => {
                     const errorCountText = fileInfo.errorCount === '?' ? 'unknown error count' :
                         fileInfo.errorCount === 1 ? '1 error' : `${fileInfo.errorCount} errors`;
-                    filesList += `<li><strong>${fileInfo.filename}</strong> - ${errorCountText}</li>`;
+                    filesList += `<li><strong>${escapeHtml(fileInfo.filename)}</strong> - ${escapeHtml(errorCountText)}</li>`;
                 });
                 filesList += '</ul>';
             }
+            const details = validationResult.errors?.length ? validationResult.errors : validationResult.expressionErrors || [];
+            const errorDetails = details.slice(0, 3).map(detail =>
+                `<li>${escapeHtml(detail.error || detail.message || 'Validation failed')}${detail.expression ? `<br><code>${escapeHtml(detail.expression)}</code>` : ''}</li>`
+            ).join('');
+            const failureDetail = validationResult.error ? `<p>${escapeHtml(validationResult.error)}</p>` : '';
 
             statusDiv.innerHTML = `
                 <div style="background-color: #f8d7da; border: 1px solid #f5c6cb; padding: 15px; border-radius: 6px; color: #721c24;">
                     <p style="margin: 0 0 15px 0; font-weight: bold;">⚠️ Template Validation Issues</p>
                     <p style="margin: 0 0 ${hasIncludedFileErrors ? '10px' : '15px'} 0;">${errorMessage}</p>
                     ${filesList}
+                    ${failureDetail}
+                    ${errorDetails ? `<ul>${errorDetails}</ul>` : ''}
                     <div style="text-align: right;">
                         <button onclick="fixTemplateErrorsFromRow('${templateId}')" class="dialog-button" 
                                 style="background: #dc3545; border-color: #dc3545; color: white; padding: 6px 12px; font-size: 13px;">

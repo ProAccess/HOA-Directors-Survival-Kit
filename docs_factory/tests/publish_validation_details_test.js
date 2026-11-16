@@ -50,3 +50,73 @@ assert.ok(publish.includes('validationError.expressionErrors = genResult.express
 assert.ok(publish.includes('if (!templateError.detailsRendered) errMsgEl.innerHTML'));
 assert.ok(publish.includes('if (errMsgEl && !error.detailsRendered)'));
 console.log('PASS image boolean options, genuine expressions, specific row errors, HTML escaping and detail preservation');
+
+const status = {innerHTML: '', style: {}};
+const validationContext = vm.createContext({
+    window: {},
+    console: {log() {}, warn() {}, error() {}},
+    Logger: {debug() {}},
+    document: {getElementById: id => id === 'template-status-Handbook' ? status : null},
+    escapeHtml: value => String(value).replace(/[&<>"']/g, char =>
+        ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char])),
+    clearTemplateRowStatus() { status.innerHTML = ''; status.style.display = 'none'; },
+    showFileNotFoundInRow() { status.innerHTML = 'File not found'; },
+    showProcessingStatusInTemplateRow() {},
+    getSelectedTestProfile: () => ({filename: 'Profile_test.json'}),
+    extractTemplateFolderPath: () => 'https://example.test/docs_factory/authorfiles/1/templates/Handbook/',
+    saveValidationTracking() {},
+    analyzeValidationResult: async (result, selectedTemplate) => ({isValid: result.success, result, selectedTemplate}),
+});
+function loadPublishFunction(start, end) {
+    const from = publish.indexOf(start);
+    const to = publish.indexOf(end, from);
+    assert.ok(from >= 0 && to > from);
+    vm.runInContext(publish.slice(from, to), validationContext);
+}
+loadPublishFunction('    function showValidationErrorsInTemplateRow(', '    /**\n     * Show validation success');
+loadPublishFunction('    function showValidationErrorsInTestPublish(', '    /**\n     * Show dialog for handling file switch');
+loadPublishFunction('    async function validateSelectedTemplate(', '    async function validateTemplateWithDifferentiatedApproach(');
+
+const failure = {
+    isValid: false,
+    selectedTemplate: {publicationName: 'Handbook', selectedMdFile: 'Handbook/main.md'},
+    result: {
+        expressionErrors: [{error: 'Unknown <field>', expression: 'unknown < 3'}],
+        filesWithErrors: [{filename: 'Handbook/<include>.md', errorCount: 1}],
+    },
+};
+validationContext.showValidationErrorsInTestPublish(failure, failure.selectedTemplate);
+assert.equal(status.style.display, 'block');
+assert.ok(status.innerHTML.includes('Unknown &lt;field&gt;'));
+assert.ok(status.innerHTML.includes('unknown &lt; 3'));
+assert.ok(status.innerHTML.includes('Handbook/&lt;include&gt;.md'));
+validationContext.showValidationErrorsInTestPublish(failure, failure.selectedTemplate);
+assert.equal(status.style.display, 'block', 'A repeated wrapper display must not erase the failure.');
+validationContext.showValidationErrorsInTemplateRow({isValid: false, error: 'Settings <unavailable>'}, 'Handbook');
+assert.ok(status.innerHTML.includes('Settings &lt;unavailable&gt;'));
+
+async function testValidationContext() {
+    const events = [];
+    validationContext.loadTemplateContent = async file => file.endsWith('main.md') ?
+        '{requireOnce("calculated.md")}' : '{pub_setting_budget}';
+    validationContext.loadPublicationMetadata = async (folder, entry) => {
+        events.push({folder, entry});
+        validationContext.window.fields = {pub_setting_budget: {value: 220000}};
+        return true;
+    };
+    validationContext.evalExpressions = async () => {
+        assert.equal(validationContext.window.fields.pub_setting_budget.value, 220000);
+        events.push('evaluated');
+    };
+    const selected = {publicationName: 'Handbook', selectedMdFile: 'Handbook/main.md', bypassCache: true};
+    const result = await validationContext.validateSelectedTemplate(selected);
+    assert.equal(result.isValid, true);
+    assert.deepEqual(events, [{folder: 'Handbook', entry: 'Handbook/main.md'}, 'evaluated']);
+    validationContext.loadPublicationMetadata = async () => false;
+    const failed = await validationContext.validateSelectedTemplate(selected);
+    assert.equal(failed.isValid, false);
+    assert.match(failed.error, /Could not load publication metadata and settings/);
+    assert.equal(events.length, 2, 'Missing settings must stop evaluation with an explicit failure.');
+    console.log('PASS fresh publication settings before include evaluation and persistent nested/generic validation errors');
+}
+testValidationContext().catch(error => { console.error(error); process.exitCode = 1; });

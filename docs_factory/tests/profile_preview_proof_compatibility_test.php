@@ -93,9 +93,9 @@ $pluralCases = [
     ["conditionalPlural('decimal', 1, 'home', ', ')", '2 homes, '],
     ["conditionalPlural('negative', 1, 'home', ', ')", '-1 home, '],
     ["conditionalPlural('unknown', 1, 'home', ', ')", ''],
-    ["conditionalPlural(2, 1, 'home', ', ')", ''],
-    ["conditionalPlural('2', 1, 'home', ', ')", ''],
-    ["conditionalPlural(count, 1, 'home', ', ')", ''],
+    ["conditionalPlural(2, 1, 'home', ', ')", '2 homes, '],
+    ["conditionalPlural('2', 1, 'home', ', ')", '2 homes, '],
+    ["conditionalPlural(count, 1, 'home', ', ')", '2 homes, '],
     ["conditionalPlural('five', 0, 'home', ', ')", 'homes'],
     ["conditionalPlural('five', '2', 'home', ', ')", 'five homes, '],
 ];

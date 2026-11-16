@@ -4,6 +4,12 @@ namespace HOAKit;
 
 use Symfony\Component\ExpressionLanguage\ExpressionLanguage;
 use Symfony\Component\ExpressionLanguage\SyntaxError;
+use Symfony\Component\ExpressionLanguage\ParsedExpression;
+use Symfony\Component\ExpressionLanguage\Node\Node;
+use Symfony\Component\ExpressionLanguage\Node\BinaryNode;
+use Symfony\Component\ExpressionLanguage\Node\ConstantNode;
+use Symfony\Component\ExpressionLanguage\Node\NameNode;
+use Symfony\Component\ExpressionLanguage\Node\FunctionNode;
 use HOAKit\ErrorMessages;
 use HOAKit\GoverningInsertOverlayService;
 use HOAKit\GovdocModifiedService;
@@ -1283,10 +1289,8 @@ class TemplateExpressionHandler
         $this->availableVariables = self::withBlankProfileFields($this->availableVariables);
         $normalizedVariables = $this->availableVariables;
 
-        // 🔧 SMART OPERATOR CONVERSION: Convert + to ~ for string concatenation
-        // This allows JavaScript-style string concatenation to work in Symfony
-        // CRITICAL: Only convert when we can GUARANTEE it's string context
-        $expression = $this->convertStringConcatenation($expression);
+        // Normalize legacy template syntax without changing quoted prose.
+        $expression = $this->normalizeTemplateSyntax($expression);
 
         // Debug: Log ALL expressions to identify problematic ones (respects $debug from config.php)
         global $debug, $verbose;
@@ -1308,7 +1312,9 @@ class TemplateExpressionHandler
 
         try {
             $normalizedVariables = $this->normalizeVariablesForEvaluation($this->availableVariables);
-            $result = $this->expressionLanguage->evaluate($expression, $normalizedVariables);
+            $parsed = $this->expressionLanguage->parse($expression, array_keys($normalizedVariables));
+            $nodes = $this->normalizeTemplateNode($parsed->getNodes());
+            $result = $this->expressionLanguage->evaluate(new ParsedExpression($expression, $nodes), $normalizedVariables);
             if ($debug) {
                 error_log("✅ SUCCESS: $expressionPreview → " . (is_string($result) ? substr($result, 0, 50) : json_encode($result)));
             }
@@ -1347,6 +1353,71 @@ class TemplateExpressionHandler
                 'error' => $this->formatGenericErrorForAuthors($e, $expression, $normalizedVariables)
             ];
         }
+    }
+
+    private function normalizeTemplateSyntax(string $expression): string
+    {
+        // Transform code only; quoted prose must retain its operators and dates.
+        $transform = function (string $code): string {
+            $code = preg_replace('/\bnew\s+Date\s*\(\s*\)\s*\.\s*getFullYear\s*\(\s*\)/', (string)(int)date('Y'), $code);
+            $code = preg_replace('/(?<![!<>=])=(?![=>])/', '==', $code);
+            $code = preg_replace('/\{([^{}:]+)\}/', '($1)', $code);
+            return preg_replace_callback('/\b(fields\.)?([A-Za-z_]\w*)\.(options|value)\b/', function (array $match): string {
+                $name = $match[2];
+                $profileField = array_key_exists($name, self::profileFieldTypes()) && !isset($this->runtimeVariableNames[$name]);
+                return array_key_exists($name, $this->availableVariables) && ($match[1] || $profileField) ? $name : $match[0];
+            }, $code);
+        };
+        $result = '';
+        $offset = 0;
+        $length = strlen($expression);
+        for ($i = 0; $i < $length; $i++) {
+            if ($expression[$i] !== '"' && $expression[$i] !== "'") continue;
+            $result .= $transform(substr($expression, $offset, $i - $offset));
+            $start = $i;
+            $quote = $expression[$i];
+            while (++$i < $length) {
+                if ($expression[$i] === '\\') $i++;
+                elseif ($expression[$i] === $quote) break;
+            }
+            $result .= substr($expression, $start, $i - $start + 1);
+            $offset = $i + 1;
+        }
+        return $result . $transform(substr($expression, $offset));
+    }
+
+    private function normalizeTemplateNode(Node $node): Node
+    {
+        // Clone cached Symfony nodes before applying template compatibility.
+        $node = clone $node;
+        foreach ($node->nodes as $key => $child) {
+            $node->nodes[$key] = $this->normalizeTemplateNode($child);
+        }
+        if ($node instanceof NameNode) {
+            $name = $node->attributes['name'];
+            $type = array_key_exists($name, $this->variableTypes) ? $this->variableTypes[$name] : (self::profileFieldTypes()[$name] ?? null);
+            $node->attributes['templateNumeric'] = $type === 'number' && !isset($this->runtimeVariableNames[$name]);
+        }
+        if ($node instanceof FunctionNode && $node->attributes['name'] === 'ifThen') {
+            $branches = array_slice($node->nodes['arguments']->nodes, 1);
+            $node->attributes['templateNumeric'] = count($branches) === 2;
+            foreach ($branches as $branch) {
+                $node->attributes['templateNumeric'] = $node->attributes['templateNumeric'] &&
+                    (($branch->attributes['templateNumeric'] ?? false) ||
+                        ($branch instanceof ConstantNode && is_numeric($branch->attributes['value']) && !is_string($branch->attributes['value'])));
+            }
+        }
+        if ($node instanceof BinaryNode && in_array($node->attributes['operator'], ['+', '-', '*', '/', '%'], true)) {
+            return new TemplateBinaryNode($node->attributes['operator'], $node->nodes['left'], $node->nodes['right']);
+        }
+        if ($node instanceof ConstantNode && is_string($node->attributes['value']) && str_contains($node->attributes['value'], '{')) {
+            $rendered = $this->processTemplate($node->attributes['value'], $this->availableVariables);
+            if ($rendered['hasErrors']) {
+                throw new \InvalidArgumentException($rendered['errors'][0]['error']);
+            }
+            return new ConstantNode($rendered['processedContent']);
+        }
+        return $node;
     }
 
     private function normalizeVariablesForEvaluation(array $variables): array
@@ -1431,10 +1502,9 @@ class TemplateExpressionHandler
         $processedContent = $content;
 
         // Match expressions using {expression} syntax instead of ${expression}
-        $pattern = '/\{([^}]+)\}/';
-        $matches = [];
+        $matches = self::templateExpressionMatches($content);
 
-        if (preg_match_all($pattern, $content, $matches, PREG_OFFSET_CAPTURE)) {
+        if ($matches[0]) {
             // Process matches in reverse order to maintain positions
             $matchesReversed = array_reverse(array_map(null, $matches[0], $matches[1]));
 
@@ -1456,7 +1526,11 @@ class TemplateExpressionHandler
 
                 if ($result['success']) {
                     // Replace the expression with the evaluated result
-                    $processedContent = substr_replace($processedContent, $result['result'], $position, strlen($fullText));
+                    $value = $result['result'];
+                    if (is_array($value)) {
+                        $value = array_is_list($value) ? implode(',', $value) : '[object Object]';
+                    }
+                    $processedContent = substr_replace($processedContent, (string)$value, $position, strlen($fullText));
                     error_log("✅ PROCESS TEMPLATE: Successfully evaluated expression: " . substr($expressionText, 0, 50));
                 } else {
                     error_log("🚨 PROCESS TEMPLATE: Expression failed: " . substr($expressionText, 0, 50));
@@ -1515,6 +1589,44 @@ class TemplateExpressionHandler
             'errorCount' => count($errors),
             'hasErrors' => count($errors) > 0
         ];
+    }
+
+    private static function templateExpressionMatches(string $content): array
+    {
+        $matches = [[], []];
+        $length = strlen($content);
+        $fence = null;
+        for ($i = 0; $i < $length; $i++) {
+            if (($i === 0 || $content[$i - 1] === "\n") &&
+                preg_match('/\G[ \t]*(`{3,}|~{3,})([^\n]*)(?:\n|$)/A', $content, $marker, 0, $i)) {
+                if ($fence === null) $fence = $marker[1];
+                elseif ($marker[1][0] === $fence[0] && strlen($marker[1]) >= strlen($fence) && trim($marker[2]) === '') $fence = null;
+                $i += strlen($marker[0]) - 1;
+                continue;
+            }
+            if ($fence !== null) continue;
+            if ($content[$i] !== '{') continue;
+            $start = $i;
+            $depth = 1;
+            $quote = null;
+            for ($i++; $i < $length; $i++) {
+                $char = $content[$i];
+                if ($quote !== null) {
+                    if ($char === '\\') $i++;
+                    elseif ($char === $quote) $quote = null;
+                } elseif ($char === '"' || $char === "'") {
+                    $quote = $char;
+                } elseif ($char === '{') {
+                    $depth++;
+                } elseif ($char === '}' && --$depth === 0) {
+                    $matches[0][] = [substr($content, $start, $i - $start + 1), $start];
+                    $matches[1][] = [substr($content, $start + 1, $i - $start - 1), $start + 1];
+                    break;
+                }
+            }
+            if ($depth !== 0) throw new \InvalidArgumentException('Unclosed template expression.');
+        }
+        return $matches;
     }
 
     /**
@@ -1818,7 +1930,8 @@ class TemplateExpressionHandler
                     "🔍 Expression: {$expression}";
             }
         }
-        return "❌ Expression Error: {$e->getMessage()}\n" .
+        $message = $this->applyErrorPatternTranslation($e->getMessage());
+        return "❌ Expression Error: {$message}\n" .
             "🔍 Expression: {$expression}";
     }
 
@@ -1935,37 +2048,22 @@ class TemplateExpressionHandler
      * Implementation of conditionalPlural function
      * Matches JavaScript implementation in profiler_form.php
      */
-    private function conditionalPlural(string $fieldname, $format, string $word, string $post = ''): string
+    private function conditionalPlural($fieldname, $format, string $word, string $post = ''): string
     {
-        try {
-            // Get the numeric value from the field
-            $num = (int)($this->availableVariables[$fieldname] ?? 0);
-            $formatInt = is_numeric($format) ? (int)$format : 0;
-
-            if (!$num) {
-                return ''; // Return empty string if no items
-            }
-
-            // Add 's' if number is greater than 1
-            $result = $num > 1 ? $word . 's' : $word;
-
-            // Include number if format is not 0
-            if ($formatInt) {
-                if ($formatInt === 2) {
-                    // Use numberToWords for format 2
-                    $result = $this->numberToWords($num) . ' ' . $result;
-                } else {
-                    // Include raw number for format 1
-                    $result = $num . ' ' . $result;
-                }
-                $result = $result . $post; // Add post string
-            }
-
-            return $result;
-        } catch (\Exception $e) {
-            error_log("Cannot determine if plural is needed for field '$fieldname': " . $e->getMessage());
-            return '';
+        $value = is_string($fieldname) && array_key_exists($fieldname, $this->availableVariables)
+            ? $this->availableVariables[$fieldname] : $fieldname;
+        if (is_array($value) && array_key_exists('value', $value)) $value = $value['value'];
+        if ($value !== null && !is_scalar($value)) {
+            throw new \InvalidArgumentException('conditionalPlural requires a scalar count or field name.');
         }
+        $num = is_numeric($value) || is_bool($value) ? (int)$value : 0;
+        $formatInt = is_numeric($format) ? (int)$format : 0;
+        if (!$num) return '';
+        $result = $num > 1 ? $word . 's' : $word;
+        if ($formatInt) {
+            $result = ($formatInt === 2 ? $this->numberToWords($num) : $num) . ' ' . $result . $post;
+        }
+        return $result;
     }
 
     /**
@@ -2416,145 +2514,4 @@ class TemplateExpressionHandler
         ];
     }
 
-    /**
-     * Smart string concatenation operator conversion
-     * Converts JavaScript-style + to Symfony ~ for string concatenation
-     * CRITICAL: Only converts when we can guarantee it's string context, NOT math!
-     * 
-     * Detection strategy:
-     * - If + is between two quoted strings → convert to ~
-     * - If + is between a function call and a string → convert to ~
-     * - If + is between two numbers → keep as + (math)
-     * - If ambiguous → keep as + (safer to preserve math)
-     */
-    private function convertStringConcatenation(string $expression): string
-    {
-        // Pattern to match: "string" + something or something + "string"
-        // But NOT: number + number
-
-        // Use a state machine approach to track context
-        $result = '';
-        $i = 0;
-        $len = strlen($expression);
-
-        while ($i < $len) {
-            // Skip over quoted strings (don't process inside them)
-            if ($expression[$i] === '"' || $expression[$i] === "'") {
-                $quote = $expression[$i];
-                $result .= $expression[$i++];
-
-                // Copy until closing quote (handle escapes)
-                while ($i < $len) {
-                    if ($expression[$i] === '\\' && $i + 1 < $len) {
-                        $result .= $expression[$i++]; // Add backslash
-                        $result .= $expression[$i++]; // Add escaped char
-                    } elseif ($expression[$i] === $quote) {
-                        $result .= $expression[$i++];
-                        break;
-                    } else {
-                        $result .= $expression[$i++];
-                    }
-                }
-                continue;
-            }
-
-            // Check for + operator
-            if ($expression[$i] === '+') {
-                // Look backward and forward to determine context
-                $beforeContext = $this->getContextBeforeOperator($result);
-                $afterContext = $this->getContextAfterOperator($expression, $i + 1);
-
-                // Convert to ~ if either side is clearly a string
-                if ($beforeContext === 'string' || $afterContext === 'string') {
-                    $result .= '~'; // Use Symfony's concatenation operator
-                    $i++;
-                } else {
-                    $result .= $expression[$i++]; // Keep as +
-                }
-            } else {
-                $result .= $expression[$i++];
-            }
-        }
-
-        return $result;
-    }
-
-    /**
-     * Determine if the context before an operator is a string
-     */
-    private function getContextBeforeOperator(string $textBefore): string
-    {
-        $trimmed = rtrim($textBefore);
-        if (empty($trimmed)) return 'unknown';
-
-        // Ends with a quoted string?
-        if (preg_match('/["\']$/', $trimmed)) {
-            return 'string';
-        }
-
-        // Ends with a function call that returns a string?
-        // Common string-returning functions
-        $stringFunctions = [
-            'conditionalPlural',
-            'ifThen',
-            'upperCase',
-            'lowerCase',
-            'titleCase',
-            'objJoined',
-            'monthify',
-            'numberToWords'
-        ];
-        foreach ($stringFunctions as $func) {
-            if (preg_match('/' . preg_quote($func) . '\s*\([^)]*\)\s*$/', $trimmed)) {
-                return 'string';
-            }
-        }
-
-        // Ends with a digit?
-        if (preg_match('/\d\s*$/', $trimmed)) {
-            return 'number';
-        }
-
-        return 'unknown';
-    }
-
-    /**
-     * Determine if the context after an operator is a string
-     */
-    private function getContextAfterOperator(string $textAfter, int $startPos): string
-    {
-        if ($startPos >= strlen($textAfter)) return 'unknown';
-
-        $trimmed = ltrim(substr($textAfter, $startPos));
-        if (empty($trimmed)) return 'unknown';
-
-        // Starts with a quoted string?
-        if (preg_match('/^["\']/', $trimmed)) {
-            return 'string';
-        }
-
-        // Starts with a string-returning function?
-        $stringFunctions = [
-            'conditionalPlural',
-            'ifThen',
-            'upperCase',
-            'lowerCase',
-            'titleCase',
-            'objJoined',
-            'monthify',
-            'numberToWords'
-        ];
-        foreach ($stringFunctions as $func) {
-            if (preg_match('/^' . preg_quote($func) . '\s*\(/', $trimmed)) {
-                return 'string';
-            }
-        }
-
-        // Starts with a digit?
-        if (preg_match('/^\d/', $trimmed)) {
-            return 'number';
-        }
-
-        return 'unknown';
-    }
 }

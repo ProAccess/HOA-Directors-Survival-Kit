@@ -37,6 +37,27 @@ function opsReadJson(string $path): ?array
     return is_array($data) ? $data : null;
 }
 
+/** Redact diagnostics at the read boundary; original server records stay intact. */
+function opsRedactJob(array $job): array
+{
+    $secrets = [];
+    foreach (getenv() as $key => $value) {
+        if ($value !== '' && preg_match('/PASSWORD|SECRET|TOKEN|API_KEY|ACCESS_KEY/i', $key)) {
+            $secrets[] = $value;
+        }
+    }
+    usort($secrets, static fn(string $a, string $b): int => strlen($b) <=> strlen($a));
+    foreach (['summary', 'output'] as $field) {
+        if (!isset($job[$field]) || !is_string($job[$field])) continue;
+        $text = str_replace($secrets, '[REDACTED]', $job[$field]);
+        $text = preg_replace('/\b(Bearer|Basic)\s+[A-Za-z0-9._~+\/=-]+/i', '$1 [REDACTED]', $text);
+        $text = preg_replace('#(https?://)[^/\s:@]+:[^/\s@]+@#i', '$1[REDACTED]@', $text);
+        $text = preg_replace('/(\b(?:[\w-]*(?:password|secret|token|api[_-]?key|access[_-]?key))\b\s*[=:]\s*)(?:"[^"]*"|\'[^\']*\'|[^\s&,;]+)/i', '$1[REDACTED]', $text);
+        $job[$field] = $text;
+    }
+    return $job;
+}
+
 /** @return list<array<string,mixed>> newest first */
 function opsRecentJobs(int $limit = 15): array
 {
@@ -47,7 +68,7 @@ function opsRecentJobs(int $limit = 15): array
         $job = opsReadJson($file);
         if ($job !== null) {
             unset($job['result']); // File lists can be large; fetched per job when needed
-            $jobs[] = $job;
+            $jobs[] = opsRedactJob($job);
         }
     }
     return $jobs;
@@ -63,7 +84,7 @@ function opsJob(string $id): array
     }
     $job = opsReadJson(opsDir() . "/status/jobs/{$id}.json");
     if ($job !== null) {
-        return $job;
+        return opsRedactJob($job);
     }
     return ['id' => $id, 'state' => is_file(opsDir() . "/requests/{$id}.json") ? 'queued' : 'unknown'];
 }

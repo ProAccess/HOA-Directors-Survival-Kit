@@ -23,7 +23,7 @@ const context = vm.createContext({
     getFileDetails: () => ({ dirName: folder, baseName: 'Directors Binder Cover Inserts', extension: '.md' }),
     convertSinglePublication: async () => ({ success: true, outputFile: generated }),
     setTimeout() {},
-    fetch: async (_url, { body }) => {
+    hoaFetch: async (_url, { body }) => {
         const action = body.get('action');
         requests.push(action);
         if (action === 'saveAs') return { json: async () => ({ success: true }) };

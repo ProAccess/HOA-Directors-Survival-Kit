@@ -56,7 +56,7 @@ docs_factory/authorfiles/
 *.backup
 *.bkp
 *.tmp
-* nocopy*.*
+* nocopy*
 *~
 
 # Transient Jurisdiction Context Engine caches. These regenerate themselves, and

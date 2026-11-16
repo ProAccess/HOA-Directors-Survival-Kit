@@ -40,7 +40,8 @@ header("Pragma: no-cache");
 
 session_start(); // Start session
 include_once("../docs_factory/config.php"); // Inlude globals;
-include_once("../Connections/hoa_kit_db.php");  // Inlude database connection
+// include_once("../Connections/hoa_kit_db.php");  // Inlude database connection
+require_once __DIR__ . '/../hoa_kit_db.php';
 
 // SYMFONY EXPRESSIONLANGUAGE INTEGRATION
 require_once __DIR__ . '/../vendor/autoload.php';

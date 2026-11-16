@@ -93,6 +93,32 @@ try {
     array_map('unlink', glob("$sandbox/ops/requests/*.json"));
     $check(opsJob('../../etc/passwd')['state'] === 'unknown', 'job lookup refuses malformed IDs');
 
+    echo "\nB2: read-only diagnostic details\n";
+    $detailsId = '20261115-031500-abcdef';
+    $detailsPath = "$sandbox/ops/status/jobs/$detailsId.json";
+    putenv('OPS_TEST_API_KEY=test-private-value');
+    $details = [
+        'id' => $detailsId, 'action' => 'housekeeping', 'state' => 'failed',
+        'started_at' => '2026-11-15T03:15:00-08:00', 'finished_at' => '2026-11-15T03:15:01-08:00',
+        'summary' => 'The daily cleanup failed.',
+        'output' => "Missing publication_retirements table\nAPI_KEY=test-private-value\npassword=\"other secret\"\nAuthorization: Bearer abc123\nhttps://user:pass@example.test/",
+        'result' => ['files' => ['example.md']],
+    ];
+    file_put_contents($detailsPath, json_encode($details));
+    $read = opsJob($detailsId);
+    $check($read['started_at'] === $details['started_at'] && $read['finished_at'] === $details['finished_at'], 'job details retain start and finish times');
+    $check(str_contains($read['output'], 'Missing publication_retirements table'), 'diagnostic error preserved');
+    foreach (['test-private-value', 'other secret', 'abc123', 'user:pass'] as $secret) {
+        $check(!str_contains($read['output'], $secret), 'sensitive diagnostic value redacted: ' . $secret);
+    }
+    $recent = array_values(array_filter(opsRecentJobs(), fn(array $job): bool => ($job['id'] ?? '') === $detailsId))[0];
+    $check($recent['output'] === $read['output'] && !isset($recent['result']), 'recent history uses the same redaction without large results');
+    $check(json_decode(file_get_contents($detailsPath), true) === $details, 'viewing details leaves original job record unchanged');
+    $check(glob("$sandbox/ops/requests/*.json") === [], 'reading history does not queue an operation');
+    $check(opsJob($detailsId)['result'] === $details['result'], 'per-job file results remain available');
+    unlink($detailsPath);
+    putenv('OPS_TEST_API_KEY');
+
     echo "\nC: endpoint and round trip through the job service\n";
     $adminUid = (int)(Db::fetchOne('SELECT uid FROM users WHERE user_type = ? ORDER BY uid LIMIT 1', [USER_TYPE_ADMIN])['uid'] ?? 0);
     $nonAdmin = (int)(Db::fetchOne('SELECT uid FROM users WHERE IFNULL(user_type, 0) <> ? ORDER BY uid LIMIT 1', [USER_TYPE_ADMIN])['uid'] ?? 0);
@@ -140,6 +166,14 @@ include "docs_factory/utilities/admin_ops_actions.php";
     $status = $endpoint(['action' => 'status'], $adminUid);
     $check($status['available'] && $status['status']['site_ok'] === true && $status['status']['offsite']['configured'] === false, 'status shows site up and off-site not configured');
     $check($status['errors']['available'] === false && $status['jobs'][0]['id'] === $res['id'], 'status lists the job; error log unavailable without docker');
+    foreach ([['action' => 'status'], ['action' => 'job', 'id' => $job['id']]] as $readRequest) {
+        $before = glob("$sandbox/ops/requests/*.json");
+        $check($endpoint($readRequest, $adminUid)['success'] && glob("$sandbox/ops/requests/*.json") === $before, 'administrator reads details without queuing work');
+        $check(!$endpoint($readRequest, 0)['success'], 'signed-out diagnostic reads refused');
+        if ($nonAdmin > 0) {
+            $check(!$endpoint($readRequest, $nonAdmin)['success'], 'non-administrator diagnostic reads refused');
+        }
+    }
 
     $res = $endpoint(['action' => 'submit', 'job' => 'restore', 'assn_id' => '940437614505CPLAKE', 'snapshot' => '85fde072', 'path' => '', 'mode' => 'replace'], $adminUid);
     $check(!$res['success'] && str_contains($res['message'], 'confirmation'), 'replacing files requires confirmation');

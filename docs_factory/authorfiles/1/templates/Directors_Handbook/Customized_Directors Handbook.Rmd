@@ -1,9 +1,9 @@
 ---
-title: Redwood Acres Director’s Handbook
-subtitle: An orientation and guide for operating Redwood Acres
+title: Redwood Acres Director’s Binder
+subtitle: Governing Documents and Guidance for Operating Redwood Acres
 author: George Markle
 author_id: '1'
-date: Rev. November 1, 2026
+date: October 29, 2026
 titlepage: false
 # titlepage-background disabled when cover_enabled is true
 titlepage-rule-color: 1b75bb
@@ -12,7 +12,7 @@ toc: true
 toc_depth: 3
 toc-own-page: 'no'
 index:
-  enabled: true
+  enabled: false
   columns: 2
   headings: true
   heading_style: ''
@@ -93,7 +93,7 @@ header-includes:
 editor_options:
   markdown:
     wrap: 90
-description: As a new director, where do you start? The Directors' Handbook explores key concepts as well as practical &ldquo;how to&rdquo; information in a well-organized orientation. Existing material can easily be integrated to provide a customized reference for future directors. This will become key document infrastructure, that you can edit and augment as your compendium of invaluable <em>institutional knowledge essential for a successful business.</em>
+description: Art for insertion into Director's Binder spine sleeve for a professional touch.
 author_prefix: ''
 author_suffix: ''
 author_position: Author
@@ -149,7 +149,7 @@ cover:
   output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.pdf
   output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
   output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.svg
 allow_ai_enhancement: true
 template_settings:
   version: 1
@@ -263,7 +263,7 @@ template_settings:
 ___
 \newpage
 
-### This is a customized draft of Redwood Acres Director’s Handbook
+### This is a customized draft of Redwood Acres Director’s Binder
 
 Because each community is unique, it is impossible to anticipate every highly specific requirement when developing an intelligent automated document generation system. Although information provided about Redwood Acres enabled substantial customization during the generation process, this material should not be regarded as complete or final. Rather, this is a ***starter*** draft—ready for your volunteer association members to review and then further refine for your association. Your Board may wish to designate an editor to make such changes.
 
@@ -282,6 +282,11 @@ ___
 
 <!--hoa-source:start:Directors%20Handbook%20core.md-->
 
+The legal form Redwood Acres takes is that of a Condominium Association — a California corporation. Our residents live in their homes here , have exclusive use of their patiosbalconiesdeckscarports and enjoy our beautiful common areas. Our residents park only in their carports or assigned parking spaces while guests are requested to park only in parking spaces marked 'Guest'.
+
+patiosbalconiesdeckscarports
+[object Object]
+
 <!--hoa-source:start:calculated_values.md-->
 
 <!--hoa-source:start:reserve_example_values.md-->
@@ -290,11 +295,13 @@ ___
 
 <!--hoa-source:end-->
 
+[object Object]
+
 # Welcome to our Board of Directors
 
 Welcome — and thank you for stepping forward to serve. You've taken on a role that affects the daily lives of everyone who lives at Redwood Acres and helps to protect what for many members is the single largest investment they will ever make. The decisions you'll help make over the next year or two will affect what your neighbors see when they walk out their front door, how secure they feel about their largest financial asset, and how confident they are that the people running this place know what they're doing. That's not a small thing.
 
-You'll learn a lot, too. Most directors are surprised by how much. Over the course of a two-year term you'll pick up working skills in running a small business, reading financial statements, planning and overseeing construction and maintenance projects, negotiating, mediating disputes, and dealing constructively with City of Mountain View officials — and now and then with neighboring associations. None of this requires that you arrive an expert. It does require that you be willing to learn, and this document and senior directors will help.
+You'll learn a lot, too. Most directors are surprised by how much. Over the course of a two-year term you'll pick up working skills in running a small business, reading financial statements, planning and overseeing construction and maintenance projects, negotiating, mediating disputes, and dealing constructively with City of Springfield officials — and now and then with neighboring associations. None of this requires that you arrive an expert. It does require that you be willing to learn, and this document and senior directors will help.
 
 You'll also develop a practical familiarity with the regulations, statutes, and case law that govern common interest developments. If you've never served in public office before, expect a Board term to quietly change how you view government at every level — and how you view the people who run for it.
 
@@ -313,7 +320,7 @@ Most of our work as a Board is internal: managing our assets and tending to the 
 ### Managing our assets
 
 ![](images-md/hoa-finances-homes-piggybank.jpg){width=45% position=float-left cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=italic cap_label_style=plain   adjust_frame_ht=-1}
-Our financial assets include operating and reserve funds held in bank checking, savings, and Certificates of Deposit. Our physical assets include street, curbs, sidewalks, buildings, exterior lighting, children's play equipment, trees and landscaping, and the rest of the common-area inventory.
+Our financial assets include operating and reserve funds held in bank checking, savings, and Certificates of Deposit. Our physical assets include street, curbs, sidewalks, four driveways, buildings, one pool, two tennis courts, one hot tub, one clubhouse, exterior lighting, children's play equipment, trees and landscaping, and the rest of the common-area inventory.
 
 Our budget is how we *keep score*. We begin preparing it in September and approve and mail it to homeowners in November. Budget preparation has three moving parts: estimating next year's operating expenses, updating projected remaining life and eventual replacement cost for each physical asset, and from those two figures determining how much must be set aside in reserves. With operating expenses and reserve contributions in hand, we can calculate dues.
 
@@ -350,13 +357,13 @@ We have obligations imposed upon us by California law and our governing document
 
 ### We are not a *neighborhood club*
 
-Our Board is not a group of neighbors meeting informally to sort things out. We are a legal entity — a Homeowners Association — and our decisions are governed not by casual consensus but by California statutes, case law, our governing documents, and accepted standards of the community-association industry.
+Our Board is not a group of neighbors meeting informally to sort things out. We are a legal entity — a Condominium Association — and our decisions are governed not by casual consensus but by California statutes, case law, our governing documents, and accepted standards of the community-association industry.
 
 That distinction matters most at the points where neighborly instincts and legal duty disagree — and they do, regularly. Directors have to hold both at once: keep the relationships warm, and enforce the rules uniformly. Strategies for navigating that tension appear below under *The social environment*.
 
 #### Redwood Acres is governed by California law and our own governing documents
 
-Redwood Acres Homeowners Association is a Homeowners Association governed by the Davis-Stirling Common Interest Development Act (Civil Code §4000 et seq.), which applies whether or not we are incorporated. We are incorporated as a nonprofit mutual benefit corporation, so the Nonprofit Mutual Benefit Corporation Law (Corporations Code §7110 et seq.) also governs our board's authority and procedures.
+Redwood Acres Homeowners Association is a Condominium Association governed by the Davis-Stirling Common Interest Development Act (Civil Code §4000 et seq.), which applies whether or not we are incorporated. We are incorporated as a nonprofit mutual benefit corporation, so the Nonprofit Mutual Benefit Corporation Law (Corporations Code §7110 et seq.) also governs our board's authority and procedures.
 
 Practical consequences for our board:
 
@@ -801,7 +808,7 @@ A tabbed section is included in this Director's Binder for this kind of material
 
 ## Conflicts in authority
 
-This handbook is subordinate to the CC&Rs (Covenants, Conditions and Restrictions), Bylaws, other governing documents of Redwood Acres Homeowners Association, and applicable city and state laws. Where any inconsistency exists, federal, California, county, Mountain View, CC&Rs, and Redwood Acres rules take precedence, in that order. Have this handbook reviewed by our attorney every two to four years and whenever we plan substantive changes.
+This handbook is subordinate to the CC&Rs (Covenants, Conditions and Restrictions), Bylaws, other governing documents of Redwood Acres Homeowners Association, and applicable city and state laws. Where any inconsistency exists, federal, California, county, Springfield, CC&Rs, and Redwood Acres rules take precedence, in that order. Have this handbook reviewed by our attorney every two to four years and whenever we plan substantive changes.
 
 ## Important notice of reliance
 
@@ -956,7 +963,6 @@ Each month you'll receive from our manager the latest journals, statements, and 
 * Take notes and produce meeting minutes in the absence of the property manager.
 * Be responsible for recording and archiving all important Association documents — rules, policies, resolutions, ballots.
 * You may be asked by the President to maintain the [Activity Tracking Report](#activities_tracking_rep).
-- Be the keeper of our Redwood Acres Homeowners Association corporate seal.
 
 As a director, the Secretary should also expect to volunteer for other tasks and projects as they arise. Distributing the load keeps it manageable for everyone.
 
@@ -1398,27 +1404,27 @@ ___
 
 | Component / Basis | Est. Life | Est. Remain. Life | Replacement Cost | % Funded | Annual Funding | % Transfer |
 | ----------- | -: | --: | ---: | --: | --: | --: |
-| **Roofs** - 19 residential building envelope(s) | 25 | 18 | 186,189 | 28% | 7,448 | 11.5% |
-| **Siding** - 19 residential building envelope(s) | 30 | 20 | 159,590 | 33.3% | 5,320 | 8.2% |
-| **Balconies** - 150 dwelling-facing balcony/deck structures | 25 | 16 | 0 | 36% | 0 | 0% |
-| **Asphalt** - Streets, drives, and parking | 20 | 12 | 106,393 | 40% | 5,320 | 8.2% |
-| **Sidewalks** - Sidewalks and paths | 35 | 25 | 148,951 | 28.6% | 4,256 | 6.6% |
-| **Underground Pipes** - Common-area underground water, sewer, and drainage lines | 40 | 30 | 170,230 | 25% | 4,256 | 6.6% |
-| **Pool Pump** - 1 pool circulation pump assembly(ies) | 15 | 10 | 31,918 | 33.3% | 2,128 | 3.3% |
-| **Pool Filter** - 1 pool filtration vessel(s) | 12 | 8 | 19,151 | 33.3% | 1,596 | 2.5% |
-| **Pool Furniture** - Pool deck furniture, shade fixtures, and accessories | 12 | 7 | 12,767 | 41.7% | 1,064 | 1.6% |
-| **Pool Replaster** - 1 pool shell finish/plaster cycle(s) | 15 | 12 | 47,877 | 20% | 3,192 | 4.9% |
-| **Tennis Court Resurfacing** - 2 tennis court(s) | 10 | 6 | 21,279 | 40% | 2,128 | 3.3% |
-| **Tennis Court Replacement** - 2 tennis court(s) | 30 | 20 | 47,877 | 33.3% | 1,596 | 2.5% |
-| **Clubhouse Roof** - 1 Clubhouse roof system(s) | 30 | 20 | 79,795 | 33.3% | 2,660 | 4.1% |
-| **Clubhouse Windows/Siding** - 1 Clubhouse window and siding assembly(ies) | 25 | 15 | 53,197 | 40% | 2,128 | 3.3% |
-| **Clubhouse Refurbishment** - 1 clubhouse facility(ies) | 20 | 15 | 63,836 | 25% | 3,192 | 4.9% |
-| **Fences & Gates** - Perimeter fencing, pedestrian gates, and vehicle gates | 25 | 18 | 93,094 | 28% | 3,724 | 5.7% |
-| **Elevator Systems** - 2 elevator system(s) | 30 | 20 | 95,754 | 33.3% | 3,192 | 4.9% |
-| **Laundry Equipment** - 3 laundry room(s) | 15 | 10 | 31,918 | 33.3% | 2,128 | 3.3% |
-| **Lighting** - Common-area poles, bollards, fixtures, and control components | 20 | 12 | 63,836 | 40% | 3,192 | 4.9% |
-| **Irrigation** - Controllers, valves, mains/laterals, and irrigation appurtenances | 25 | 15 | 106,393 | 40% | 4,256 | 6.6% |
-| **Signage** - Monument, directional, and regulatory sign assemblies | 20 | 12 | 42,557 | 40% | 2,128 | 3.3% |
+| **Roofs** - 19 residential building envelope(s) | 25 | 18 | 177,461 | 28% | 7,098 | 10.9% |
+| **Siding** - 19 residential building envelope(s) | 30 | 20 | 152,109 | 33.3% | 5,070 | 7.8% |
+| **Balconies** - 150 dwelling-facing balcony/deck structures | 25 | 16 | 76,055 | 36% | 3,042 | 4.7% |
+| **Asphalt** - Streets, drives, and parking | 20 | 12 | 101,406 | 40% | 5,070 | 7.8% |
+| **Sidewalks** - Sidewalks and paths | 35 | 25 | 141,969 | 28.6% | 4,056 | 6.3% |
+| **Underground Pipes** - Common-area underground water, sewer, and drainage lines | 40 | 30 | 162,250 | 25% | 4,056 | 6.3% |
+| **Pool Pump** - 1 pool circulation pump assembly(ies) | 15 | 10 | 30,422 | 33.3% | 2,028 | 3.1% |
+| **Pool Filter** - 1 pool filtration vessel(s) | 12 | 8 | 18,253 | 33.3% | 1,521 | 2.3% |
+| **Pool Furniture** - Pool deck furniture, shade fixtures, and accessories | 12 | 7 | 12,169 | 41.7% | 1,014 | 1.6% |
+| **Pool Replaster** - 1 pool shell finish/plaster cycle(s) | 15 | 12 | 45,633 | 20% | 3,042 | 4.7% |
+| **Tennis Court Resurfacing** - 2 tennis court(s) | 10 | 6 | 20,281 | 40% | 2,028 | 3.1% |
+| **Tennis Court Replacement** - 2 tennis court(s) | 30 | 20 | 45,633 | 33.3% | 1,521 | 2.3% |
+| **Clubhouse Roof** - 1 Clubhouse roof system(s) | 30 | 20 | 76,055 | 33.3% | 2,535 | 3.9% |
+| **Clubhouse Windows/Siding** - 1 Clubhouse window and siding assembly(ies) | 25 | 15 | 50,703 | 40% | 2,028 | 3.1% |
+| **Clubhouse Refurbishment** - 1 clubhouse facility(ies) | 20 | 15 | 60,844 | 25% | 3,042 | 4.7% |
+| **Fences & Gates** - Perimeter fencing, pedestrian gates, and vehicle gates | 25 | 18 | 88,730 | 28% | 3,549 | 5.5% |
+| **Elevator Systems** - 2 elevator system(s) | 30 | 20 | 91,266 | 33.3% | 3,042 | 4.7% |
+| **Laundry Equipment** - 3 laundry room(s) | 15 | 10 | 30,422 | 33.3% | 2,028 | 3.1% |
+| **Lighting** - Common-area poles, bollards, fixtures, and control components | 20 | 12 | 60,844 | 40% | 3,042 | 4.7% |
+| **Irrigation** - Controllers, valves, mains/laterals, and irrigation appurtenances | 25 | 15 | 101,406 | 40% | 4,056 | 6.3% |
+| **Signage** - Monument, directional, and regulatory sign assemblies | 20 | 12 | 40,563 | 40% | 2,028 | 3.1% |
 | **Total annual reserve contribution** |  |  |  |  | **64,900** | **100%** |
 
 This example is *not* a complete reserve study but rather a short example. A real study should include all major reserve components, current condition data, and current replacement pricing.
@@ -2035,7 +2041,7 @@ Maintain an up-to-date list, available to every director, of:
 * Association attorney; 
 * Reliable vendors for emergency response: plumber, electrician, roofer, water-extraction/restoration, tree service, locksmith, security, snow removal where applicable; 
 * Local utilities (water, power, gas, sewer); 
-* City of Mountain View non-emergency dispatch and relevant departments (public works, building); 
+* City of Springfield non-emergency dispatch and relevant departments (public works, building); 
 * A few committed volunteer members who have agreed to help in a serious incident.
 
 Review the list every six months. Phone numbers go stale faster than you would expect.
@@ -2247,7 +2253,7 @@ Traditionally, toward the end of our Annual Meeting we have presented awards to
 
 You may wish to read the charter for our Awards Committee in the Committees Handbook section of this Directors' binder. (And don't forget: if someone on the Awards Committee deserves an award, make sure an *unofficial* awards committee takes care of it.)
 
-Awards don't have to be expensive — a plaque, certificate, or bouquet is enough. It's the public acknowledgment that matters. The Awards Committee charter includes a certificate example you can produce with any computer. Emboss it with our corporate seal, kept by our Secretary. Signed by the President and framed, it becomes a lasting expression of thanks for little more than the cost of a frame.
+Awards don't have to be expensive — a plaque, certificate, or bouquet is enough. It's the public acknowledgment that matters. The Awards Committee charter includes a certificate example you can produce with any computer. Signed by the President and framed, it becomes a lasting expression of thanks for little more than the cost of a frame.
 
 ### Ballots are counted
 
@@ -2275,7 +2281,7 @@ California Civil Code 5115 requires that — for an association that conducts el
 
 ### Annual Meeting and ballot announcement mailer{#elections_mailer_illus}
 
-![Annual Meeting and ballot announcement mailer](images-md/Election materials.jpg){#elections_packet width=60% position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain close_frame=true}
+![Annual Meeting and ballot announcement mailer](images-md/Election materials.jpg){#elections_packet width=60% position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain close_frame=true adjust_frame_ht=-1}
 Our Annual Meeting and ballot announcement mailer should include
 
 * Envelope for mailing the materials to members.
@@ -2297,7 +2303,7 @@ ___
 
 **Redwood Acres Homeowners Association**{style align=center size=1.2em}
 
-c/o Community Management Services, 505 Sixth St.; Springfield, California 95008{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+c/o Community Management Services, 505 Sixth St; Springfield, California 94051{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 <br>
 
@@ -2412,7 +2418,7 @@ I am presently employed as accounting supervisor for a local manufacturing firm,
 
 **Jim Barton** 712 Fountain Lane 
 
-Jim has lived in Mountain View for eight years and has enjoyed watching Mountain View develop and the downtown area be renovated. He and Jane have two children: Linda, four years old and Janine, 16 months old. He has previously served 4 years on our Board. A registered Professional Engineer, Jim is a project manager for a nearby mechanical engineering and contracting firm. He told us "I would be pleased to fulfill my duty and take my turn helping to manage Redwood Acres."
+Jim has lived in Springfield for eight years and has enjoyed watching Springfield develop and the downtown area be renovated. He and Jane have two children: Linda, four years old and Janine, 16 months old. He has previously served 4 years on our Board. A registered Professional Engineer, Jim is a project manager for a nearby mechanical engineering and contracting firm. He told us "I would be pleased to fulfill my duty and take my turn helping to manage Redwood Acres."
 
 ___
 \newpage
@@ -2687,7 +2693,7 @@ We have placed a number of signs: We have new speed limit and five "Slow — Chi
 
 ### Recycling
 
-Recycling is doing very well here. Jeff Dean, Alice Shannon and I have signed up as block captains for Mountain View 's recycling program. If you would like information about recycling, or need containers for your plastic bottles, glass or cans, contact one of us.
+Recycling is doing very well here. Jeff Dean, Alice Shannon and I have signed up as block captains for Springfield 's recycling program. If you would like information about recycling, or need containers for your plastic bottles, glass or cans, contact one of us.
 
 ### City Projects
 
@@ -2728,7 +2734,7 @@ The budget was prepared using actual cost information from the Association's fin
 
 ### Reserves
 
-Healthy reserve balances play a crucial role in maintaining the property values of a Homeowners Association. In addition to maintaining the appearance of our individual homes, property appraisers and lenders demand careful planning for long term maintenance of common areas and accumulation of adequate funds in reserves to carry out these plans. The Board's responsibility in managing your funds is to have funds available when needed — without accumulating excessive amounts of members' money in reserves.
+Healthy reserve balances play a crucial role in maintaining the property values of a Condominium Association. In addition to maintaining the appearance of our individual homes, property appraisers and lenders demand careful planning for long term maintenance of common areas and accumulation of adequate funds in reserves to carry out these plans. The Board's responsibility in managing your funds is to have funds available when needed — without accumulating excessive amounts of members' money in reserves.
 
 We use a two-step process in determining the budget allocation for a particular reserve fund item, such as asphalt or lighting. First, the total amount needed for an item is calculated using the average of actual quotation information presented by companies that repair, replace or service the particular reserve fund item. Next, the incremental annual budget is determined by dividing the unfunded balance of the reserve needed by the number of years remaining prior to the planned repair, replacement or service.
 
@@ -2745,7 +2751,7 @@ ___
 
 ### Statement of Records Location
 
-Corporate books and records, including names and addresses of our current members, are located at Community Management Services, 505 Sixth St., Springfield, California 95008. They may be examined by members by appointment during normal business hours.
+Corporate books and records, including names and addresses of our current members, are located at Community Management Services, 505 Sixth St, Springfield, California 94051. They may be examined by members by appointment during normal business hours.
 
 ___
 \newpage
@@ -2886,7 +2892,7 @@ ___
 
 **Redwood Acres Homeowners Association**{style align=center color=accent size=1.2em}
 
-c/o Community Management Services; 505 Sixth St.; Springfield, California 95008 ; margesimpson@bestmgt.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+c/o Community Management Services; 505 Sixth St; Springfield, California 94051 ; margesimpson@communitymanagementsvcs.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 <br>
 
@@ -2901,7 +2907,7 @@ Dear [owner of record:]
 
 The value of your home, one of your most important investments, can be affected significantly by the appearance of and activities around other homes in our neighborhood. That is why our CC&Rs (Covenants, Conditions and Restrictions ), which you agreed to abide by when purchasing your home, provides important means for protecting your investment — for preserving the quality of our environment and appearance of our neighborhood. It does this by requiring each of us to maintain our homes to certain standards and to  comply with our rules and standards — created in a fair and open process in which all members may participate.
 
-Your neighbors would appreciate your attention to the following. Please review your Residents' Handbook for a description of our  rules, architectural standards and approval procedures and take the steps indicated below:
+Your neighbors would appreciate your attention to the following. Please review your Residents' Handbook for a description of our maintenance obligations,  rules, architectural standards and approval procedures and take the steps indicated below:
 
 ![](images-md/checkbox-24.png){width=12px .inline-icon} **Advisory only** —No violation is being reported. We are using this form simply to inform you about the following. (See below.)
 
@@ -2952,7 +2958,7 @@ We send whichever one of these is appropriate should the previous *Request to co
 
 **Redwood Acres Homeowners Association**{style align=center color=accent size=1.2em}
 
-c/o Community Management Services; 505 Sixth St.; Springfield, California 95008 ; margesimpson@bestmgt.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+c/o Community Management Services; 505 Sixth St; Springfield, California 94051 ; margesimpson@communitymanagementsvcs.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 ***Final notice to correct condition*** 
 
@@ -2961,7 +2967,7 @@ Notice date: [date of notice]
 To: [owner of home]
 Re: [alleged violation]
 
-A consequence of living in a high-density Homeowners Association is that some of our actions may affect others. Therefore, before purchasing your home, you may have been required by California, Mountain View, and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the CC&R's, Bylaws and rules of Redwood Acres Homeowners Association. This was intended to protect all parties.
+A consequence of living in a high-density Condominium Association is that some of our actions may affect others. Therefore, before purchasing your home, you may have been required by California, Springfield, and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the CC&R's, Bylaws and rules of Redwood Acres Homeowners Association. This was intended to protect all parties.
 
 We each received a copy of our CC&Rs and Bylaws before purchasing our home s. Additionally, we notify all members about our rules through our newsletter, mailings and our Residents' Handbook, which all members have received. Although we have been careful to notify everyone what our rules are, still, a rule may have been broken that relates to your home.
 
@@ -2996,7 +3002,7 @@ ___
 
 **Redwood Acres Homeowners Association**{style align=center color=accent size=1.2em}
 
-c/o Community Management Services; 505 Sixth St.; Springfield, California 95008 ; margesimpson@bestmgt.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+c/o Community Management Services; 505 Sixth St; Springfield, California 94051 ; margesimpson@communitymanagementsvcs.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 ***Final notice to submit application***
 
@@ -3005,7 +3011,7 @@ Notice date: [date of notice]
 To: [owner of home]
 Re: [alleged violation]
 
-Because of our high-density living environment and our common design elements, our property values may be impacted by exterior changes residents may make to their home s. Therefore, our lenders, the California Department of Real Estate and the City of Mountain View required that certain protections against uncontrolled changes be provided, to run with the land as Covenants, Conditions and Restrictions (CC&Rs ). Article 8 of our CC&Rs prescribes a process through which exterior modifications are reviewed for compatibility with architectural standards approved by our Board of Directors.
+Because of our high-density living environment and our common design elements, our property values may be impacted by exterior changes residents may make to their home s. Therefore, our lenders, the California Department of Real Estate and the City of Springfield required that certain protections against uncontrolled changes be provided, to run with the land as Covenants, Conditions and Restrictions (CC&Rs ). Article 8 of our CC&Rs prescribes a process through which exterior modifications are reviewed for compatibility with architectural standards approved by our Board of Directors.
 
 As part of the review process, a member must submit an application for approval of exterior modifications to a home. In addition to having been informed of this requirement before purchasing your home, you have since also received additional notices in the form of letters, AC guidelines, newsletter articles and your Residents' Handbook. Additionally, before purchasing your home, you signed a form in which you certified to your lender and participating parties that you agreed to become bound by and to abide by the CC&Rs, rules, regulations and other Association governing documents. Just as you are legally obligated to abide by our review process, collectively we are obligated to enforce it. We have been trying very hard to meet our obligation to maintain this process but you must also do your part. On [date(s) previous notice(s) sent] we sent you a notice of the requirement to submit an application for approval of an improvement you have made to your home exterior. We still have not received your completed application.
 
@@ -3057,7 +3063,7 @@ Our Bylaws may have specific requirements for delivery of this notice. We must e
 
 **Redwood Acres Homeowners Association**{style align=center color=accent size=1.2em}
 
-c/o Community Management Services; 505 Sixth St.; Springfield, California 95008 ; margesimpson@bestmgt.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+c/o Community Management Services; 505 Sixth St; Springfield, California 94051 ; margesimpson@communitymanagementsvcs.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 ***Notice of hearing*** 
 Notice date: [date of notice]
@@ -3065,7 +3071,7 @@ Notice date: [date of notice]
 To: [owner of home]
 Re: [alleged violation]
 
-A consequence of living in a high-density Homeowners Association is that some of our actions may affect others. Therefore, before purchasing your home, you were required by the State, City and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by the CC&R's, Bylaws and rules of Redwood Acres Homeowners Association. This was intended to protect all parties.
+A consequence of living in a high-density Condominium Association is that some of our actions may affect others. Therefore, before purchasing your home, you were required by the State, City and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by the CC&R's, Bylaws and rules of Redwood Acres Homeowners Association. This was intended to protect all parties.
 
 We each received a copy of our CC&Rs and Bylaws before purchasing our home s. Additionally, we notify all members about our rules through our newsletter, mailings and our Residents' Handbook, which all members have received. Although we have been careful to notify everyone what our rules are, still, a rule may have been broken that relates to your home.
 

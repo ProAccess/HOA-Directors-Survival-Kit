@@ -17,13 +17,13 @@
  * 
  * This caused {3 + 2} to become string concatenation = "32" instead of 5 (math).
  * 
- * CURRENT APPROACH: Smart conversion that preserves mathematical expressions
+ * CURRENT APPROACH: Symfony AST compatibility preserves operand types
  *    - Mathematical: {3 + 2} = 5 
- *    - String concat: {"hello" + "world"} becomes string concatenation = "helloworld"
+ *    - String concat: {"hello" + "world"} = "helloworld"
  *    - Functions: {numberToWords(yearsSince("yr_assn"))} = unchanged
  * 
- * IF YOU NEED TO MODIFY: Only convert + to string operators in very specific string contexts
- * where you can GUARANTEE it's string concatenation, not mathematical addition.
+ * TemplateExpressionHandler owns syntax compatibility. Do not add a second
+ * regex conversion layer here; function results may be either numbers or text.
  * 
  * TESTING: Always test {3 + 2} = 5 after any changes to this file.
  */
@@ -570,7 +570,7 @@ try {
         $content = applyQuoteTolerance($content, $variables);
 
         // Process {} syntax for Symfony (no conversion needed - native format)
-        $symfonyContent = convertToSymfonySyntax($content);
+        $symfonyContent = $content;
 
         // Process template
         $result = $handler->processTemplate($symfonyContent, array_merge($variables, $runtimeVariables));
@@ -933,180 +933,6 @@ try {
 
     http_response_code(500);
     echo json_encode($errorResponse);
-}
-
-/**
- * Convert template expressions for Symfony processing
- * Since we now use native {expression} syntax, mainly handle string concatenation
- *
- * 📝 AUTHOR GUIDANCE: Symfony uses '~' for string concatenation but use '+' for ALL 
- * string concatenation in templates because the system intelligently converts + to ~ 
- * only in string contexts while preserving math.
- * Examples:
- *   ✅ {"Hello " + assn_name} → string concatenation
- *   ✅ {3 + 2} → mathematical addition (= 5)
- *   ✅ {assn_name + " was started in " + yr_assn} → string concatenation
- * 
- * CRITICAL FOR FUTURE DEVELOPERS & AI AGENTS:
- * 
- * This function fixes the MATHEMATICAL EXPRESSION BUG that occurred when
- * blanket conversion changed ALL + operators to concatenation operators.
- * 
- * NEVER USE THIS BROKEN PATTERN:
- *   Blanket conversion of all + operators to concatenation operators
- *   (Note: The actual operator is Symfony's tilde character, but PHP parser
- *   throws syntax errors when we include it in comments, even escaped)
- * 
- * This converted {3 + 2} to string concatenation = "32" instead of 5.
- * 
- * CURRENT INTELLIGENT APPROACH:
- *   - Detect string concatenation contexts using regex patterns
- *   - Only convert + to string operators when quotes or variables indicate strings
- *   - Preserve mathematical expressions: {3 + 2} = 5
- *   - Preserve function calls: {numberToWords(yearsSince("yr_assn"))}
- * 
- * STRING CONCATENATION PATTERNS WE DETECT:
- *   - "text" + "text" (quoted string + quoted string)
- *   - "text" + variableName (quoted string + variable)
- *   - variableName + "text" (variable + quoted string)
- * 
- * MATHEMATICAL PATTERNS WE PRESERVE:
- *   - Pure numbers: {3 + 2}, {10 + count}, {total + 5}
- *   - Function calls: {func(arg) + other}
- * 
- * IF YOU MODIFY: Test both {3 + 2} = 5 AND {"a" + "b"} = "ab"
- */
-function convertToSymfonySyntax($content)
-{
-    // 🔒 Protect fenced code blocks (``` ... ```) from expression evaluation.
-    // R chunks like ```{r chunk-name} contain {braces} that must NOT be sent to Symfony.
-    $fencedBlocks = [];
-    $fenceIndex = 0;
-    $content = preg_replace_callback('/```[\s\S]*?```/U', function ($matches) use (&$fencedBlocks, &$fenceIndex) {
-        $placeholder = '__FENCED_CODE_' . $fenceIndex . '__';
-        $fencedBlocks[$placeholder] = $matches[0];
-        $fenceIndex++;
-        return $placeholder;
-    }, $content);
-
-    // Handle nested expressions by flattening them first
-    $content = flattenNestedExpressions($content);
-
-    // Expressions are already in {expression} format, no conversion needed
-
-    // Smart string concatenation and operator conversion
-    $content = preg_replace_callback('/\{([^}]+)\}/', function ($matches) {
-        $expression = $matches[1];
-
-        // Convert JavaScript-style operators to Symfony equivalents
-        // Convert !== to != and === to == (Symfony doesn't support strict comparison)
-        $expression = str_replace('!==', '!=', $expression);
-        $expression = str_replace('===', '==', $expression);
-
-        // 🎯 AUTHOR-FRIENDLY: Convert single = to == for equality comparison
-        // This allows non-coders to use natural comparison syntax: ifThen(state="CA", "California")
-        // Uses negative lookbehind and lookahead to avoid matching operators:
-        // - NOT preceded by !, <, >, = (preserves !=, <=, >=, ==)
-        // - NOT followed by = or > (preserves ==, ===, =>)
-        // This allows: state="CA", state = "CA", (x=5), etc.
-        $expression = preg_replace('/(?<![!<>=])=(?![=>])/', '==', $expression);
-
-        // CRITICAL: Smart conversion of + operator
-        // - In string contexts: Convert + to ~ (concatenation)
-        // - In numeric contexts: Keep + (addition)
-
-        // Pattern 1: "string" + anything → "string" ~ anything
-        $expression = preg_replace(
-            '/("[^"]*")\s*\+\s*/',
-            '$1 ~ ',
-            $expression
-        );
-
-        // Pattern 2: anything + "string" → anything ~ "string"
-        $expression = preg_replace(
-            '/\s*\+\s*("[^"]*")/',
-            ' ~ $1',
-            $expression
-        );
-
-        // Pattern 3: variable + "string" or "string" + variable
-        // This catches cases where a variable is concatenated with strings
-        // E.g., state + " some text" or "text " + state + " more"
-        $expression = preg_replace(
-            '/([a-zA-Z_][a-zA-Z0-9_\.]*)\s*\+\s*("[^"]*")/',
-            '$1 ~ $2',
-            $expression
-        );
-
-        $expression = preg_replace(
-            '/("[^"]*")\s*\+\s*([a-zA-Z_][a-zA-Z0-9_\.]*)/',
-            '$1 ~ $2',
-            $expression
-        );
-
-        return '{' . $expression . '}';
-    }, $content);
-
-    // 🔒 Restore fenced code blocks now that expression evaluation is done
-    if (!empty($fencedBlocks)) {
-        foreach ($fencedBlocks as $placeholder => $original) {
-            $content = str_replace($placeholder, $original, $content);
-        }
-    }
-
-    return $content;
-}
-
-/**
- * Flatten nested expressions before conversion
- */
-function flattenNestedExpressions($content)
-{
-    // This is a simplified version - in production you might want more sophisticated handling
-    $maxIterations = 10;
-    $iteration = 0;
-
-    while ($iteration < $maxIterations && preg_match('/\{[^{}]*\{[^}]*\}[^{}]*\}/', $content)) {
-        // Find and flatten simple nested patterns
-        $content = preg_replace_callback('/\{([^{}]*)\{([^}]*)\}([^{}]*)\}/', function ($matches) {
-            $before = $matches[1];
-            $inner = $matches[2];
-            $after = $matches[3];
-
-            // If the nested token appears inside a quoted string segment,
-            // convert it to explicit concatenation so the variable resolves.
-            // Example:
-            //   "our board of {num_directors} directors"
-            // becomes:
-            //   "our board of " ~ num_directors ~ " directors"
-            $doubleBefore = preg_match_all('/(?<!\\\\)"/', $before);
-            $doubleAfter = preg_match_all('/(?<!\\\\)"/', $after);
-            $singleBefore = preg_match_all('/(?<!\\\\)\'/', $before);
-            $singleAfter = preg_match_all('/(?<!\\\\)\'/', $after);
-
-            $insideDoubleQuotedSegment = ($doubleBefore % 2 === 1) && ($doubleAfter % 2 === 1);
-            $insideSingleQuotedSegment = ($singleBefore % 2 === 1) && ($singleAfter % 2 === 1);
-
-            if ($insideDoubleQuotedSegment || $insideSingleQuotedSegment) {
-                $quote = $insideDoubleQuotedSegment ? '"' : "'";
-                return '{' . $before . $quote . ' ~ ' . trim($inner) . ' ~ ' . $quote . $after . '}';
-            }
-
-            // Simple flattening: if it's just concatenation, flatten it
-            if (empty($before) && empty($after)) {
-                return '{' . $inner . '}';
-            } elseif (preg_match('/^["\s]*$/', $before) && preg_match('/^["\s]*$/', $after)) {
-                return '{' . trim($before, '" ') . ' ~ ' . $inner . ' ~ ' . trim($after, '" ') . '}';
-            } else {
-                // More complex nesting - return flattened approximation
-                return '{' . trim($before) . ' ~ (' . $inner . ') ~ ' . trim($after) . '}';
-            }
-        }, $content);
-
-        $iteration++;
-    }
-
-    return $content;
 }
 
 /**

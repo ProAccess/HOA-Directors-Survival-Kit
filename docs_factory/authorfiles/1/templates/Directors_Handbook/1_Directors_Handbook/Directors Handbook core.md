@@ -1,6 +1,10 @@
-{requireOnce("calculated_values.md")}
+The legal form {assn_name} takes is that of a {assn_type}{ifThen(incorporated, " — a " + state +" corporation")}. Our residents live in their {dwelling_type}s here {ifThen(hasText(assn_type, "condo"), ", have exclusive use of their " + objJoined(fields.restricted_commons.options, ""))} and enjoy our beautiful common areas. Our residents park {parking_residents_permitted} while guests are requested to park {parking_visitors_permitted}.
 
-\newpage
+{objJoined(restricted_commons, "")}
+{restricted_commons.options}
+
+{requireOnce("calculated_values.md")}
+{restricted_commons}
 
 # Welcome to our Board of Directors
 
@@ -34,11 +38,10 @@ At every Board meeting we take up the maintenance decisions in front of us — p
 
 ### Managing our living environment
 
+![Neighborhood events provide numerous benefits!](images-md/neighborhood-picnic.png){position=float-right width=50% close_frame=true}
 At the same meetings, we also tend to the everyday quality of life here: rules, architectural standards, and community events.
 
 We adopt and enforce rules to protect each member's interest in the quiet enjoyment of their property. Mutual respect for those rights is what keeps the community pleasant to live in, and a pleasant community is a meaningful part of what people pay for when they buy here.
-
-![Neighborhood events provide numerous benefits!](images-md/neighborhood-picnic.png){position=float-right width=50%}
 Architectural standards protect us from exterior changes that could erode property values. Our {arc_name} reviews homeowner improvement applications and grants routine approvals. The Board steps in only on appeals — granting a variance, denying one, or amending the standards themselves when the rules no longer fit the community they were written for.
 
 Community events — summer picnics, holiday gatherings, the small celebration after the Annual Meeting — pay real dividends. Homeowners who know their neighbors invest more in the community, generate fewer conflicts, and cooperate more readily when conflicts do arise. These gatherings are also a good oportunity to spot promising talent for drafting onto future boards and committees.
@@ -55,25 +58,35 @@ As a director you operate in a layered environment — business, legal, politica
 
 ## The business environment
 
-![Stepping into the role of 'Director' means a whole new way of decision-making.](images-md/crossing-fiduciary-bridge.jpg){width=50% position=float-left adjust_frame_ht=-2}
+![Stepping into the role of 'Director' means a whole new way of decision-making.](images-md/crossing-fiduciary-bridge.jpg){width=50% position=float-left adjust_frame_ht=-2 close_frame=true}
 Few new HOA directors arrive with formal business-management experience, and that's fine — but it does create a common trap. The natural instinct is to manage Association business the way one manages personal affairs: informally, by instinct, and in whatever order things come up. However, the complexity of the issues and the fiduciary duties attached to them call for a more disciplined approach.
 
-Professionals in every field — doctors, accountants, engineers, public officials — stay current through journals, newsletters, and conferences. As HOA directors we have the same obligation: to follow accepted practices and standards for community association management. We do that primarily through {ifThen(valueExists(edu_org_abbrev), edu_org_abbrev, "HOA industry")} publications and events.
+We have obligations imposed upon us by {state} law and our governing documents and must follow generally accepted standards and practices in our industry. Professionals in every field — doctors, accountants, engineers, public officials — stay current on such standards in their respective fields through journals, newsletters, and conferences. As HOA directors we do so primarily through {ifThen(valueExists(edu_org), edu_org, "HOA industry")} publications and events.
 
 ## The legal environment
 
 ### We are not a *neighborhood club*
 
-Our Board is not a group of neighbors meeting informally to sort things out. We are a legal entity, and our decisions are governed not by casual consensus but by our governing documents, {state} statutes, case law, and the accepted standards of the community-association industry.
+Our Board is not a group of neighbors meeting informally to sort things out. We are a legal entity — a {assn_type} — and our decisions are governed not by casual consensus but by {state} statutes, case law, our governing documents, and accepted standards of the community-association industry.
 
 That distinction matters most at the points where neighborly instincts and legal duty disagree — and they do, regularly. Directors have to hold both at once: keep the relationships warm, and enforce the rules uniformly. Strategies for navigating that tension appear below under *The social environment*.
 
+#### {assn_name} is governed by {state} law and our own governing documents
+
+{adaptiveTopic("corp_structure/entity_type")}
+
+Strap in!
+
+#### Our governing hierarchy
+
+{adaptiveTopic("corp_structure/governing_hierarchy")}
+
 ### We're a hybrid of both a *Government* and a *Corporation*{#hybrid keep_with_next=4}
 
-![We are a hybrid of a corporation and a government.](images-md/Law book collection.png){width=45%  position=float-right cap_text_style=italic adjust_frame_ht=-2}
-{adaptiveTopic("corp_structure/quasi_government")}
-
+![We are a hybrid of a corporation and a government.](images-md/Law book collection.png){width=45%  position=float-right cap_text_style=italic close_frame=true adjust_frame_ht=-2}
 This hybrid character — part corporation, part mini-government — creates a genuinely complex legal environment. It is one of the strongest reasons every association should have an ongoing relationship with an attorney who specializes in common interest law.
+
+{adaptiveTopic("corp_structure/quasi_government")}
 
 ### You are now a fiduciary
 
@@ -81,15 +94,20 @@ The moment you take your seat, you inherit the duties set out in {state + " stat
 
 If a rule or a provision of our Bylaws or {docs_abbrev} is genuinely unfair, contrary to members' interests, and not required by our lenders, the city, or the law, we can change it. Both documents include amendment procedures. What we cannot do is simply ignore a rule, or enforce it inconsistently, arbitrarily, or selectively.
 
+#### We have a duty of care
+
+{adaptiveTopic("fiduciary/standard_of_care")}
+
 #### We are obligated to study and investigate: Due diligence
 
 A fiduciary also owes a duty of *due diligence*. That means we cannot run the Association's business as casually as we might run our own personal affairs. We exercise the care a reasonable person would when protecting someone else's interests, and we apply the generally accepted standards and practices of prudent business management.
 
+
+![](images-md/due-diligence.jpg){width=70% position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain adjust_frame_ht=-1}
+
 {adaptiveTopic("fiduciary/due_diligence")}
 
-![](images-md/due-diligence.jpg){width=90% position=center cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain adjust_frame_ht=-2}
-
-#### We are obligated to inform ourselves of our governing documents and applicable law
+#### We must abide by our governing documents and applicable law
 
 Failing to meet our obligations can cause real trouble. Lawsuits against homeowners associations are not unusual, and they are markedly more common against associations that are poorly run or inattentive. We do carry D&O (directors' and officers') liability insurance, but a suit can still raise premiums and consume time, energy, and money in ways the policy won't reimburse — and there are exclusions.
 
@@ -103,7 +121,15 @@ Budget for these consultations under *Legal Services* or *Professional Services*
 
 {adaptiveTopic("fiduciary/duty_of_loyalty")}
 
-## The social environment
+### Legal exposure as a director
+
+Directors making good-faith decisions to protect the Association are generally protected by the business judgment rule and by D&O insurance — *provided* they act within the scope of their authority and in compliance with the governing documents.
+
+{adaptiveTopic("fiduciary/liability_exposure")}
+
+{adaptiveTopic("fiduciary/business_judgment")}
+
+## The social environment{keep_with_next=8}
 
 ### The mini-government dilemma
 
@@ -234,6 +260,8 @@ Except for *executive sessions* permitted by statute, meetings must be open and 
 
 ### Hybrid and virtual meetings{#virtual_meetings}
 
+![](images-md/zoom meeting.jpg){position=float-left cap_width=50% cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
+
 {adaptiveTopic("meetings/virtual_meetings")}
 
 ### Recording meetings
@@ -333,8 +361,7 @@ Every director should know that this body of management assets exists — writte
 
 ## Why this handbook matters
 
-![](images-md/Kit case 750 transparent.png){width=40% position=float-right cap_text_style=italic}
-
+![Treat this handbook and its companion documents as your homeowners association *Directors' Survival Kit*.](images-md/Kit case 750 transparent.png){width=40% position=float-right cap_text_style=italic}
 Every successful organization runs on documented policies, guidelines, rules, and procedures. Without them comes confusion, then decline, then failure. Treat this handbook and its companion documents as your homeowners association *Directors' Survival Kit*.
 
 Running a community association draws on more disciplines than most directors expect — project management, accounting, construction, horticulture, pest control, government, and law — and a wide range of skills: planning, problem-solving, facilitating, organizing, delegating, motivating, diplomacy, human resources, and negotiating, among others. This handbook is not, and cannot be, a comprehensive *everything-you-need-to-know* source. What it *does* provide is a practical orientation for directors and a framework for applying those disciplines and skills as needs arise.
@@ -421,10 +448,10 @@ Someone has to be responsible for making sure the whole thing works. That's the 
 * Identify problem areas and coordinate the resources and processes to address them.
 * Look for ways to leave things better than we found them.
 * Promote the Association within the neighborhood. Help residents feel good about being part of it and contributing to it.
-* Enhance the Association's reputation outside the neighborhood — with the city, real-estate professionals, and others.
+* Enhance the Association's reputation outside the neighborhood — with the city, real-estate professionals, and others.Keeping up with industry developments
 * Build the team. Recruit talented people for the Board and committees. *Putting strong candidates in front of the membership before an election is among the most consequential things you'll do.* Identify future leaders and bring them into the work.
 * Set an example. How you lead shapes how future Presidents will lead.
-* Foster team spirit. Mutual support and encouragement build momentum, and momentum gets obstacles out of the way.
+* Foster team spirit. Mutual support and encouragement build momentum, and momentum helps overcome obstacles.
 * Recognize performance. Individuals — not committees or Boards — get work done. *Recognition and thanks are the only currencies we have. Spend them generously.*
 
 ### Monthly
@@ -568,7 +595,7 @@ As a committee liaison, you are the committee's principal contact with the Board
 * energize and encourage the committee, and visibly demonstrate Board support for their work
 * make the Board, the Awards Committee, and the Newsletter & Website Committee aware of standout contributors who deserve recognition in the newsletter, on the website, and at the Annual Meeting
 
-\___
+___
 \newpage
 
 # Regular meeting agenda
@@ -892,7 +919,6 @@ The example below is just that — an example not suitable for actual use but us
 Reserves are set aside for components with a finite useful life and a replacement or restoration cost high enough to justify dedicated long-term saving: paving, concrete, and walkways; perimeter and common area fencing; exterior painting of common structures; irrigation systems and hardscape; exterior and pathway lighting; mailbox structures; {ifThen(valueExists(tennis_courts), "tennis courts and surfaces; ")}{ifThen(valueExists(laundry_rooms), "laundry rooms; ")}{ifThen(valueExists(pools), "pool/spa equipment, surfaces, and mechanical systems, ")}and any other major component our Association is responsible for maintaining.
 
 ![What Reserves Cover — The Reserves study is extremely important and will profoundly affect the future of your community.](images-md/foresee-reserves.jpg){width=100% position=center cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=italic cap_label_style=plain}
-
 ### The reserves study
 
 A reserves study is not something that should be attempted by lay directors as it involves extensive knowledge of engineering, construction, costing, accounting and law. A professional reserve report company is set up to efficiently conduct the study and produce the required report. It should engage qualified professionals to assess each major component's current condition, estimated remaining useful life, and projected replacement cost. From these inputs, the study calculates how much the Association should currently have in reserves — expressed as a *percent funded* — and how much should be contributed each year to remain on a fully funded trajectory.
@@ -946,7 +972,9 @@ This example is *not* a complete reserve study but rather a short example. A rea
 
 A fully funded reserves position means the Association has accumulated, at this moment, the proportionate share of the total lifetime cost of each component based on how much of its useful life has already elapsed. Most associations are not at 100% funded — a position above 70% is generally considered healthy. Below 50% is a warning sign deserving immediate Board attention and a written plan to improve the funding trajectory.
 
-{ifThen(state === "California", "California Civil Code § 5565 defines percent funded and requires disclosure of this figure in the annual budget disclosure package mailed to members.")}
+### Reserves disclosure
+
+{adaptiveTopic("reserves/disclosures")}
 
 ## Assessments{#assessments_explan}
 
@@ -1076,7 +1104,18 @@ Sound controls protect Association funds from error and misappropriation.
 * **Separate reserve accounts** — Reserve funds must be held in accounts *separate* from operating accounts, ideally with withdrawal restrictions requiring Board authorization rather than individual signature.
 * **Conservative investment** — Reserve funds should be held in insured deposits, U. S. Treasuries, or money-market instruments. Speculative investments of Association funds are inappropriate regardless of potential return.
 
-## Transparency and member communication
+## Audits and financial reviews
+
+An independent review of our finances provides credibility and catches errors that internal review may miss.
+
+{ifThen(state === "California", "California Corporations Code § 8321 requires that an incorporated association with gross revenues of $75, 000 or more in a fiscal year prepare a *reviewed* financial statement within 120 days of the fiscal year-end and distribute it to any member on request. Associations with revenues of $150, 000 or more must obtain an independent *audit*. We should confirm each year which threshold applies to " + assn_name + ".", "We recommend arranging for an independent financial review or audit at least every two to three years, or whenever there is a change in management. Consult our accountant or attorney about the appropriate level for an association our size.")}
+
+The Treasurer is responsible for engaging a qualified CPA, ensuring the report is received and reviewed by the full Board, and filing it in the Association's permanent financial records.
+
+___
+\newpage
+
+# Disclosures
 
 Our members have a right to understand how their assessments are used. Clear financial communication builds confidence in the Board and reduces conflict.
 
@@ -1086,13 +1125,13 @@ Our members have a right to understand how their assessments are used. Clear fin
 
 {ifThen(state === "California", "California Civil Code § 5205 requires that the Association make specified financial records available to members for inspection and copying within ten business days of a written request.")}
 
-## Audits and financial reviews
+## General disclosures
 
-An independent review of our finances provides credibility and catches errors that internal review may miss.
+{adaptiveTopic("disclosures/general_disclosures")}
 
-{ifThen(state === "California", "California Corporations Code § 8321 requires that an incorporated association with gross revenues of $75, 000 or more in a fiscal year prepare a *reviewed* financial statement within 120 days of the fiscal year-end and distribute it to any member on request. Associations with revenues of $150, 000 or more must obtain an independent *audit*. We should confirm each year which threshold applies to " + assn_name + ".", "We recommend arranging for an independent financial review or audit at least every two to three years, or whenever there is a change in management. Consult our accountant or attorney about the appropriate level for an association our size.")}
+## Resale disclosure
 
-The Treasurer is responsible for engaging a qualified CPA, ensuring the report is received and reviewed by the full Board, and filing it in the Association's permanent financial records.
+{adaptiveTopic("disclosures/resale_disclosure")}
 
 ___
 \newpage
@@ -1175,90 +1214,6 @@ Members should receive timely, factual updates where appropriate, without disclo
 Insurance and reserves should be managed together. Insurance handles *covered sudden losses*; reserves fund *predictable wear, aging, and replacement cycles.* Underinsuring property and underfunding reserves simultaneously creates compounding risk.
 
 The Treasurer should present, at least annually, a short Board briefing that aligns insurance deductibles, expected uninsured exposure, and reserve funding assumptions.
-
-___
-\newpage
-
-# Architectural review{#architectural_review}
-
-Few areas generate more friction between Boards and members than architectural review. Members feel strongly about their own homes; the Association has a fiduciary duty to protect the appearance and value of the community as a whole. A clear, fair, and consistent review process serves both interests.
-
-## Why we have architectural review
-
-Our {docs_abbrev} grant the Association authority over exterior modifications visible from common areas or neighboring properties. The purpose is not aesthetic policing for its own sake — it is to:
-
-* Protect property values across all {num_homes} {dwelling_type}s by maintaining a coherent appearance.
-* Prevent modifications that would damage common-area components or shift maintenance obligations onto the Association.
-* Ensure changes comply with city ordinances, building codes, and our governing documents.
-* Give members a predictable process so they know what is allowed and how to seek approval.
-
-{adaptiveTopic("architectural/approval_authority")}
-
-## Our review structure
-
-Our {arc_name} ({arc_abbrev}) is the body that reviews architectural applications. {arc_article} of our {docs_abbrev} establishes its authority. The Board oversees the {arc_abbrev}, hears appeals, grants variances on rejected applications when warranted, and approves changes to architectural standards.
-
-Committee members are appointed by the Board. We seek members with relevant skill (architecture, construction, landscaping, or careful judgment about visual harmony) and a track record of fair-minded service.
-
-## The application process
-
-For any significant exterior modification, members must submit an application *before* beginning work. Typical applications include:
-
-* Paint color changes
-* Roof material or color changes
-* Window or door replacement where appearance changes
-* Fencing, gates, walls
-* Patios, decks, pergolas, awnings
-* Landscaping changes affecting common views
-* Solar panels, antennas, satellite dishes (subject to applicable law that may limit our authority)
-* Air conditioning units or other visible mechanical equipment
-* Storage sheds and outbuildings
-
-The member submits the application with sufficient documentation — drawings, dimensions, materials, colors, and a site plan — to allow the {arc_abbrev} to render an informed decision.
-
-## Decision standards and timeline
-
-The {arc_abbrev} evaluates applications against published architectural standards (in the *Architectural Standards* section of the Residents' Handbook), not against personal taste. Decisions should be:
-
-* **Reasonable** — supported by an articulable standard.
-* **Consistent** — similar projects produce similar decisions.
-* **Documented** — the decision and its rationale recorded in writing.
-* **Timely** — issued within the period our governing documents and applicable law require.
-
-There should be no policy that deems an application approved if no action is taken within a certain time limit as that would indicate a procedural lapse and denial of due process.
-
-{adaptiveTopic("architectural/decision_timeline")}
-
-When the {arc_abbrev} approves an application, the approval should specify any conditions (for example, completion deadlines, color codes, or matching existing materials). When it denies an application, the denial must state the specific standard the proposal does not meet, so the member can either appeal or revise and resubmit.
-
-## Appeals and variances
-
-A member whose application is denied may appeal to the Board.
-
-{adaptiveTopic("architectural/appeal_rights")}
-
-The Board hears the appeal at a properly noticed meeting and may:
-
-* Affirm the {arc_abbrev}'s decision.
-* Reverse the decision.
-* Grant a *variance* — an exception to a standard for a specific property when strict application would create unfair hardship and the variance does not damage community interests.
-
-Variances should be granted sparingly and documented thoroughly. A pattern of variances effectively rewrites the standard; if the Board finds itself granting many similar variances, the standard itself probably needs to be revised through the rules-modification process described in our *Guidelines for Rules Creation/Modification*.
-
-## Enforcement of architectural rules
-
-When exterior work has been done without prior approval, follow the same enforcement chain documented in [*Rules creation and enforcement*](#rules_enforcement) — starting with a *Request to correct condition* or *Final notice to submit application*. Do not allow unapproved work to stand uncontested; doing so weakens the Board's position to enforce the standard against future applicants (estoppel by neglect).
-
-## Common pitfalls
-
-* **Aesthetic-only denials.** A denial based purely on personal taste, without reference to a published standard, will not survive a member challenge.
-* **Inconsistent treatment.** If a similar modification was approved last year, denying this year's creates exposure. Track decisions; when standards change, update the published standards before denying on the new basis.
-* **Silent timeouts.** Failing to act within the required period may result in the application being deemed approved by default. Track every application from receipt to decision.
-* **Conflicts of interest.** A {arc_abbrev} member should recuse from review of their own application, a relative's, or a neighbor's where a personal interest exists. See [*Ethics — Conflict of interest*](#ethics_conflicts).
-
-## Keeping standards current
-
-Review architectural standards every two to three years. Materials, technologies, and aesthetics evolve; standards that don't evolve produce more appeals and more variances. The {arc_abbrev} should propose updates; the Board adopts changes through the rules-modification process described in the Policies section of this binder.
 
 ___
 \newpage
@@ -1574,12 +1529,6 @@ Within a few weeks of any significant incident, conduct a brief debrief:
 
 Update the plan and the contact list. File the debrief with the Board records. Each emergency, used well, makes the next one less of one.
 
-## A note on legal exposure
-
-In an emergency, directors making good-faith decisions to protect the Association are generally protected by the business judgment rule and by D&O insurance — *provided* they act within the scope of their authority and in compliance with the governing documents. The plan described above is part of how directors stay within that protection.
-
-{adaptiveTopic("fiduciary/business_judgment")}
-
 ___
 \newpage
 
@@ -1589,13 +1538,21 @@ The Annual Meeting and Elections are *the big event* — often the only meeting 
 
 For the elections component, larger associations may want to engage a professional *elections service* to manage ballots, notifications, and Inspector duties. If so, engage them at least four to six months in advance.
 
-## Preparation checklist for our Annual Meeting and Elections
+## Preparation for our Annual Meeting and Elections
 
-Preparation starts months ahead.
+### A quorum is required
 
 {adaptiveTopic("election/quorum")}
 
-### At least three months before the meeting
+### Ballot requirements
+
+{adaptiveTopic("election/ballot_requirements")}
+
+### Election timeline
+
+{adaptiveTopic("election/timeline")}
+
+#### At least three months before the meeting
 
 Appoint an ad hoc Nominating Committee to develop a slate of qualified candidates — one for each opening. (See the Nominating Committee charter in our Committees' Handbook.)
 
@@ -1603,7 +1560,7 @@ Send members a notice announcing Board openings and inviting anyone interested i
 
 {adaptiveTopic("election/candidate_eligibility")}
 
-### Two months before the meeting
+#### Two months before the meeting
 
 Appoint an Awards Committee. (See the charter in our Committees' Handbook.)
 
@@ -1611,9 +1568,9 @@ Appoint one or three Election Inspectors to oversee election fairness. Inspector
 
 {ifThen(ballot_counters > 1, "About the same time we appoint " + ballot_counters + " or so pairs of ballot counters (a reader and a tally marker in each pair) to assist the Election Inspectors(s) in counting ballots. They, too, should be independent third parties, unrelated to candidates or Board members and not employed by the Association.", "")}
 
-### At least forty-five days before the meeting
+#### At least forty-five days before the meeting
 
-The Nominating Committee completes its nominations and forwards any nominee statements to our {ifThen(!hasText(mg_type, "self"), mg_ref, "Secretary")} for inclusion in our [Annual Meeting and ballot announcement mailer](#elections_mailer_illus).
+The Nominating Committee completes its nominations and forwards any nominee statements to our {ifThen(!hasText(mg_type, "self"), mg_ref, "Secretary")} for inclusion in our [Annual Meeting and ballot announcement mailer](#elections_packet).
 
 ### At least thirty days before the meeting
 
@@ -1721,6 +1678,7 @@ At least 30 days before mailing this announcement, send members a notice — via
 
 ### Annual Meeting and ballot announcement mailer{#elections_mailer_illus}
 
+![Annual Meeting and ballot announcement mailer](images-md/Election materials.jpg){#elections_packet width=60% position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain close_frame=true adjust_frame_ht=-1}
 Our Annual Meeting and ballot announcement mailer should include
 
 * Envelope for mailing the materials to members.
@@ -1733,8 +1691,6 @@ Our Annual Meeting and ballot announcement mailer should include
   + It must not contain any marks that would enable the voter to be identified.
   + A separate [ballot envelope](#elections_mailer_illus) must be included for the voter to enclose and seal the ballot. Such envelope must not contain any information that would allow identification of the voter.
   + A [return envelope](#elections_mailer_illus) must be provided for mailing the sealed ballot envelope back to the designated Election Inspector(s).
-
-![Annual Meeting and ballot announcement mailer](images-md/Election materials.jpg){width=75% cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
 ___
 \newpage
 
@@ -1744,7 +1700,7 @@ ___
 
 **{formal_name}**{style align=center size=1.2em}
 
-{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + ", " + mg_address1 + ifThen(valueExists(mg_address2), ", " + mg_address2) + "; " + mg_city + ", " + mg_state + " " + mg_zip, address1 + " " + ifThen(valueExists(address2), ", " + address2) + "; " + city + ", " + state + " " + zip)}\
+{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + ", " + mg_address1 + ifThen(valueExists(mg_address2), ", " + mg_address2) + "; " + mg_city + ", " + mg_state + " " + mg_zip, address1 + " " + ifThen(valueExists(address2), ", " + address2) + "; " + city + ", " + state + " " + zip)}{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 <br>
 
@@ -1899,8 +1855,8 @@ ___
 
 | **Issues** | | |
 | :------------------- | --- | --- |
-| [Issue 1 description ] |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} Yes |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} No |
-| [Issue 2 description ] |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} Yes |  ![](images-md/Checkbox-24.png){width=12px class="inline-icon"} No |
+| [Issue 1 description ] | ![](images-md/checkbox-24.png){width=12px class="inline-icon"} Yes | ![](images-md/checkbox-24.png){width=12px class="inline-icon"} No |
+| [Issue 2 description ] | ![](images-md/checkbox-24.png){width=12px class="inline-icon"} Yes | ![](images-md/checkbox-24.png){width=12px class="inline-icon"} No |
 
 <hr>
 
@@ -1945,7 +1901,7 @@ An Election Inspector must be an *independent third party*—someone not on the 
 
 * Accept sealed ballots from members who present them at the Annual Meeting and then close the polls, as indicated on our Annual Meeting agenda.
 
-* Count and tabulate all votes and determine the results of the election. Having a prepared *Ballots Tabulation Worksheet* (see example on page 57 ) can facilitate this. (The Election Inspector(s) may decide to be assisted by other ballot counters who, themselves, must be independent third parties, unrelated to candidates or Board members and not employed by the Association.) The ballot counting and tabulating process shall occur only at the properly noticed Annual Meeting — no ballot may be opened prior to this — and the process may be witnessed by any member. However, to save time, verification of members' information and signature on the outer envelope may be done by the Election Inspector(s) prior to the meeting or ballot counting.
+* Count and tabulate all votes and determine the results of the election. Having a prepared a [*Ballots Tabulation Worksheet*](#ballot_tab_worksheet) can facilitate this. (The Election Inspector(s) may decide to be assisted by other ballot counters who, themselves, must be independent third parties, unrelated to candidates or Board members and not employed by the Association.) The ballot counting and tabulating process shall occur only at the properly noticed Annual Meeting — no ballot may be opened prior to this — and the process may be witnessed by any member. However, to save time, verification of members' information and signature on the outer envelope may be done by the Election Inspector(s) prior to the meeting or ballot counting.
 
 * Report the tabulated results of the election to the Board of Directors.
 
@@ -2424,6 +2380,13 @@ Board of Directors
 ___
 \newpage
 
+### Due Process requirements
+
+{adaptiveTopic("enforcement/due_process")}
+
+___
+\newpage
+
 ### Notice of hearing
 
 We send this *Notice of hearing* once other methods to elicit compliance have failed. It is the key enforcement notice that also helps us to meet requirements of our governing documents and state laws for due process.
@@ -2446,7 +2409,7 @@ Notice date: [date of notice]
 To: [owner of {dwelling_type}]
 Re: [alleged violation]
 
-A consequence of living in a high-density {assn_type} is that some of our actions may affect others. Therefore, {ifThen(state === "California", "before purchasing your " + dwelling_type + ", you were required by the State, City and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by the CC&R's, Bylaws and rules of " + formal_name + ".", "when purchasing your {dwelling_type} you agreed to become bound by the CC&R's, Bylaws and rules of " + formal_name + ".")} This was intended to protect all parties.
+A consequence of living in a high-density {assn_type} is that some of our actions may affect others. Therefore, {ifThen(state === "California", "before purchasing your " + dwelling_type + ", you were required by the State, City and your lender to sign a form in which you certified to your lender and participating parties that you agreed to become bound by the CC&R's, Bylaws and rules of " + formal_name + ".", "when purchasing your " + dwelling_type + " you agreed to become bound by the CC&R's, Bylaws and rules of " + formal_name + ".")} This was intended to protect all parties.
 
 We each received a copy of our {docs_abbrev} and Bylaws before purchasing our {dwelling_type} s. Additionally, we notify all members about our rules through our newsletter, mailings and our Residents' Handbook, which all members have received. Although we have been careful to notify everyone what our rules are, still, a rule may have been broken that relates to your {dwelling_type}.
 
@@ -2490,7 +2453,95 @@ Prepare thoroughly to avoid continuances. Compile all documents, evidence, and w
 
 An owner's absence does not cancel the hearing. Continue, consider facts favorable to the absent owner, and make an objective determination. Unless extenuating circumstances are clear, failing to assess a penalty weakens future enforcement. If a violation is confirmed, apply penalties consistent with our fine schedule.
 
-The {ifThen(!hasText(mg_type, "self"), "{mg_reference} or ", "")}Secretary should then notify the owner in writing per Bylaws requirements, levy the assessment, track payments, and add interest charges as provided.
+The {ifThen(!hasText(mg_type, "self"), "{mg_reference} or ", "")}Secretary should then notify the owner in writing per requirements, levy the assessment, track payments, and add interest charges as provided.
+
+### The fine schedule
+
+{adaptiveTopic("enforcement/fine_schedule")}
+
+___
+\newpage
+
+# Architectural review{#architectural_review}
+
+Few areas generate more friction between Boards and members than architectural review and enforcement. Members feel strongly about their own homes; the Association has a fiduciary duty to protect the appearance and value of the community as a whole. A clear, fair, and consistent review process serves both interests.
+
+## Why we have architectural review
+
+Our {docs_abbrev} grant the Association authority over exterior modifications visible from common areas or neighboring properties. The purpose is not aesthetic policing for its own sake — it is to:
+
+* Protect property values across all {num_homes} {dwelling_type}s by maintaining a coherent appearance.
+* Prevent modifications that would damage common-area components or shift maintenance obligations onto the Association.
+* Ensure changes comply with city ordinances, building codes, and our governing documents.
+* Give members a predictable process so they know what is allowed and how to seek approval.
+
+{adaptiveTopic("architectural/approval_authority")}
+
+## Our review structure
+
+Our {arc_name} ({arc_abbrev}) is the body that reviews architectural applications. {arc_article} of our {docs_abbrev} establishes its authority. The Board oversees the {arc_abbrev}, hears appeals, grants variances on rejected applications when warranted, and approves changes to architectural standards.
+
+Committee members are appointed by the Board. We seek members with relevant skill (architecture, construction, landscaping, or careful judgment about visual harmony) and a track record of fair-minded service.
+
+## The application process
+
+For any significant exterior modification, members must submit an application *before* beginning work. Typical applications include:
+
+* Paint color changes
+* Roof material or color changes
+* Window or door replacement where appearance changes
+* Fencing, gates, walls
+* Patios, decks, pergolas, awnings
+* Landscaping changes affecting common views
+* Solar panels, antennas, satellite dishes (subject to applicable law that may limit our authority)
+* Air conditioning units or other visible mechanical equipment
+* Storage sheds and outbuildings
+
+The member submits the application with sufficient documentation — drawings, dimensions, materials, colors, and a site plan — to allow the {arc_abbrev} to render an informed decision.
+
+## Decision standards and timeline
+
+The {arc_abbrev} evaluates applications against published architectural standards (in the *Architectural Standards* section of the Residents' Handbook), not against personal taste. Decisions should be:
+
+* **Reasonable** — supported by an articulable standard.
+* **Consistent** — similar projects produce similar decisions.
+* **Documented** — the decision and its rationale recorded in writing.
+* **Timely** — issued within the period our governing documents and applicable law require.
+
+There should be no policy that deems an application approved if no action is taken within a certain time limit as that would indicate a procedural lapse and denial of due process.
+
+{adaptiveTopic("architectural/decision_timeline")}
+
+When the {arc_abbrev} approves an application, the approval should specify any conditions (for example, completion deadlines, color codes, or matching existing materials). When it denies an application, the denial must state the specific standard the proposal does not meet, so the member can either appeal or revise and resubmit.
+
+## Appeals and variances
+
+A member whose application is denied may appeal to the Board.
+
+{adaptiveTopic("architectural/appeal_rights")}
+
+The Board hears the appeal at a properly noticed meeting and may:
+
+* Affirm the {arc_abbrev}'s decision.
+* Reverse the decision.
+* Grant a *variance* — an exception to a standard for a specific property when strict application would create unfair hardship and the variance does not damage community interests.
+
+Variances should be granted sparingly and documented thoroughly. A pattern of variances effectively rewrites the standard; if the Board finds itself granting many similar variances, the standard itself probably needs to be revised through the rules-modification process described in our *Guidelines for Rules Creation/Modification*.
+
+## Enforcement of architectural rules
+
+When exterior work has been done without prior approval, follow the same enforcement chain documented in [*Rules creation and enforcement*](#rules_enforcement) — starting with a *Request to correct condition* or *Final notice to submit application*. Do not allow unapproved work to stand uncontested; doing so weakens the Board's position to enforce the standard against future applicants (estoppel by neglect).
+
+## Common pitfalls
+
+* **Aesthetic-only denials.** A denial based purely on personal taste, without reference to a published standard, will not survive a member challenge.
+* **Inconsistent treatment.** If a similar modification was approved last year, denying this year's creates exposure. Track decisions; when standards change, update the published standards before denying on the new basis.
+* **Silent timeouts.** Failing to act within the required period may result in the application being deemed approved by default. Track every application from receipt to decision.
+* **Conflicts of interest.** A {arc_abbrev} member should recuse from review of their own application, a relative's, or a neighbor's where a personal interest exists. See [*Ethics — Conflict of interest*](#ethics_conflicts).
+
+## Keeping standards current
+
+Review architectural standards every two to three years. Materials, technologies, and aesthetics evolve; standards that don't evolve produce more appeals and more variances. The {arc_abbrev} should propose updates; the Board adopts changes through the rules-modification process described in the Policies section of this binder.
 
 ___
 \newpage

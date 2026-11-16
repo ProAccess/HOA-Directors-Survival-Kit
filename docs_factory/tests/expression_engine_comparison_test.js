@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const { spawnSync } = require('node:child_process');
+const loadExpressionValues = require('./profile_expression_values_fixture');
 
 const root = path.join(__dirname, '../..');
 const source = fs.readFileSync(path.join(root, 'pages/profiler_form.php'), 'utf8');
@@ -14,6 +15,7 @@ const context = vm.createContext({
     Logger: { debug() {}, truncate: value => String(value) },
     TextEncoder,
 });
+loadExpressionValues(context);
 
 function load(start, end) {
     const from = source.indexOf(start);
