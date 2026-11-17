@@ -18,6 +18,8 @@ if (!defined('APP_ROOT')) {
 }
 ?>
 
+<script defer src="/js/catalog-deployment.js"></script>
+
 <style>
     /* Package & Publish specific styles */
     .package-publish-container {
@@ -126,6 +128,31 @@ if (!defined('APP_ROOT')) {
         </div>
     </div>
 
+    <?php if (APP_ENV === 'development' && (int)($_SESSION['user_type'] ?? 0) === USER_TYPE_ADMIN) { ?>
+    <fieldset id="catalogDeploymentControls" style="margin: 20px 0;" hidden>
+        <legend style="font-size: 16px;">Publication destination</legend>
+        <label style="margin-right: 20px;">
+            <input type="radio" name="catalogDestination" id="catalogDestinationLocal" value="local" checked>
+            Local development catalog
+        </label>
+        <label>
+            <input type="radio" name="catalogDestination" id="catalogDestinationLive" value="live" disabled>
+            <span id="catalogLiveDestinationLabel">Live website</span>
+        </label>
+        <p id="catalogDeploymentSetup" style="margin-top: 8px;"></p>
+        <section id="catalogDeploymentReview" style="padding: 15px; border: 1px solid #dc3545; border-radius: 6px;" hidden>
+            <strong>This action changes the live website, not your local catalog.</strong>
+            <p id="catalogDeploymentSummary"></p>
+            <ul id="catalogDeploymentPublications"></ul>
+            <p>Existing publication IDs and visibility settings are preserved. Editable source files stay on this Mac.</p>
+            <button id="catalogDeploymentConfirm" type="button" class="dialog-button">Publish to live website</button>
+            <button id="catalogDeploymentCancel" type="button" class="dialog-button">Cancel preparation</button>
+        </section>
+        <p id="catalogDeploymentStatus" role="status" aria-live="polite"></p>
+        <button id="catalogDeploymentCheckStatus" type="button" class="dialog-button" hidden>Check live publication status</button>
+    </fieldset>
+    <?php } ?>
+
     <!-- Template Action Buttons -->
     <div class="template-action-buttons" id="templateActionButtons" style="display: none; margin: 20px 0;">
         <div style="display: inline-block; text-align: center; margin-right: 15px; vertical-align: top;">
@@ -231,6 +258,10 @@ if (!defined('APP_ROOT')) {
      * Initialize Package & Publish page with template from Test & Publish
      */
     async function initializePackagePublish(templateData) {
+        if (window.HOACatalogDeployment?.isBusy()) {
+            showAlert('Wait for the live publication request to finish before selecting another template.', 'Live publication in progress', 'warning');
+            return;
+        }
         console.log('🚀 Initializing Package & Publish with template:', templateData);
 
         if (templateData) {
@@ -264,6 +295,8 @@ if (!defined('APP_ROOT')) {
 
             // Store template data for later use
             window.currentTemplateData = templateData;
+            window.HOACatalogDeployment?.reset();
+            await window.HOACatalogDeployment?.configure();
             const validate = document.getElementById('validateTemplateButton');
             if (validate) validate.hidden = fixed;
             if (fixed) {
@@ -676,6 +709,7 @@ if (!defined('APP_ROOT')) {
      * Creates a ZIP package of the template
      */
     async function packageTemplate() {
+        window.HOACatalogDeployment?.reset();
         console.log('📦 ========== PACKAGE TEMPLATE START ==========');
         console.log('📦 Step 1: Checking template data...');
 
@@ -769,6 +803,14 @@ if (!defined('APP_ROOT')) {
      * Sends email submission to service team
      */
     async function submitPackage() {
+        if (document.getElementById('catalogDestinationLive')?.checked) {
+            if (!window.HOACatalogDeployment) {
+                showAlert('Remote publishing controls could not be loaded. Reload the page before publishing.', 'Publishing Unavailable', 'error');
+                return;
+            }
+            await window.HOACatalogDeployment.prepare();
+            return;
+        }
         document.getElementById('submitCheckmark').style.visibility = 'hidden';
         console.log('📤 ========== SUBMIT PACKAGE START ==========');
         console.log('📤 Step 1: Checking template data...');

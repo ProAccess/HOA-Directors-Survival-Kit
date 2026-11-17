@@ -41,6 +41,10 @@ services:
       AI_STATE_DIR: /var/hoakit-ai-state
       CATALOG_RETIREMENT_PRIVATE_DIR: /var/hoakit-retirements
       CATALOG_RETIREMENT_BASE_URL: ${APP_URL:-}
+      CATALOG_IMPORT_TOKEN: ${CATALOG_IMPORT_TOKEN:-}
+      CATALOG_IMPORT_TOKEN_FILE: ${CATALOG_IMPORT_TOKEN_FILE:-/var/hoakit-retirements/catalog-import-token}
+      CATALOG_IMPORT_AUTHOR_ID: ${CATALOG_IMPORT_AUTHOR_ID:-}
+      CATALOG_IMPORT_PRIVATE_DIR: /var/hoakit-retirements
       DB_HOST: ${DB_HOST:-127.0.0.1}
       DB_PORT: ${DB_PORT:-3306}
       DB_NAME: ${DB_NAME}

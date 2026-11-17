@@ -49,9 +49,12 @@ Why this shape, specifically:
   folders and dump the database on the server before changing anything, and stop if the
   backup fails (see "Backups").
 - **Templates move through the catalog, not file sync.** Locally developed templates
-  reach the server with `deploy-template.sh`, which syncs one template's source and runs
-  the same packaging and catalog submission as the app's Package & Publish. The server's
-  catalog entries, other authors' work, and member documents are never overwritten.
+  can reach the live catalog through the development administrator's Package & Publish
+  controls: upload a package ZIP privately, review it, and confirm activation.
+  `deploy-template.sh` remains available to synchronize editable source and optionally
+  package/submit it. Both catalog paths share the app's submission logic, preserving
+  existing catalog identity and visibility. Other authors' work and member documents
+  are not replaced.
 - **`network_mode: host`.** The container reaches the host's native MySQL at `127.0.0.1`
   without extra networking configuration, and port 80 is exposed directly. This is a
   reasonable simplification for a single-app, single-VPS deployment; revisit if the box
@@ -90,6 +93,16 @@ server {
 
     client_max_body_size 50m;
 
+    location = /docs_factory/utilities/catalog_import.php {
+        client_max_body_size 210m;
+        proxy_pass http://127.0.0.1:80;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_read_timeout 210s;
+    }
+
     location / {
         proxy_pass http://127.0.0.1:80;
         proxy_set_header Host $host;
@@ -107,8 +120,7 @@ does neither — the server block above defines `ssl_protocols`/`ssl_ciphers` in
 of including those (nonexistent) files.
 
 **Gotcha — ACME webroot validation vs. forced-HTTPS `.htaccess`:** if `.htaccess` force-
-redirects HTTP -> HTTPS for the production host, Certbot's own `/.well-known/acme-
-challenge/...` request gets redirected too, and fails with "Connection refused" (nothing
+redirects HTTP -> HTTPS for the production host, Certbot's own `/.well-known/acme- challenge/...` request gets redirected too, and fails with "Connection refused" (nothing
 is listening on 443 yet on a first-time cert request). The repo's `.htaccess` rule always
 exempts the ACME path first:
 
@@ -233,8 +245,7 @@ ssh root@<host> "cd /var/www/html \
 ```
 
 For a `composer.lock`-only change, run just the `exec web composer install` command.
-After a font change, confirm with `docker compose -f docker-compose.prod.yml exec web
-fc-match "Oswald"`; rsvg-convert silently substitutes a missing font. The Cookbook's
+After a font change, confirm with `docker compose -f docker-compose.prod.yml exec web fc-match "Oswald"`; rsvg-convert silently substitutes a missing font. The Cookbook's
 "Rebuilding the app" gives the same sequence step by step, and its "Adding a new cover
 font" covers the whole path from download to verified PDF. Fonts must go through
 `docker/fonts/` and a rebuild: anything copied into the running container's font
@@ -280,6 +291,363 @@ Catalog").
 
 Never copy `docs_factory/publications/` to the server: it would bypass the catalog
 database and overwrite other authors' publications.
+
+## Live Catalog Publishing
+
+Development administrators can publish a packaged template directly to the live
+catalog using authenticated HTTPS. Upload and extraction happen in private staging;
+activation requires a separate confirmation. This does not synchronize editable
+author folders, run SSH commands, or remove the developer's originals. Regular
+authors retain their existing submission workflow. See the
+[Server Deployment Guide](Server_Deployment_Guide.md) for the operator's steps.
+
+### One-time configuration
+
+Keep the existing server `.env`; do not replace it or change its database settings.
+This setup adds a receiving author ID, one shared credential, and endpoint-specific
+upload settings. The credential itself stays in private files, outside both web
+roots, not in `.env`, source control, browser settings, or support logs.
+
+**Where commands run:** each step below says **Mac** or **VPS**. VPS commands assume
+a root SSH session and the standard `/var/www/html` installation. Replace
+`YOUR_VPS_ADDRESS` with the SSH hostname or IP address, not an HTTPS URL. The examples
+use `/srv/hoakit-data`; adjust that prefix if your installation uses a different
+`HOAKIT_DATA_ROOT`. Stop at an unexpected error rather than continuing.
+
+#### Step 1: Deliver the new code (Mac)
+
+In Terminal on the Mac:
+
+```bash
+cd "/Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit"
+./deploy.sh --dry-run
+```
+
+Review the proposed changes, then:
+
+```bash
+./deploy.sh --live
+ssh root@YOUR_VPS_ADDRESS
+```
+
+For another developer's computer, substitute its project path. The remaining
+server steps run in that SSH session. Do not publish a template yet.
+
+#### Step 2: Confirm the existing private mount (VPS)
+
+```bash
+cd /var/www/html
+docker inspect hoa_web --format '{{range .Mounts}}{{if eq .Destination "/var/hoakit-retirements"}}{{.Source}} -> {{.Destination}}{{end}}{{end}}'
+docker exec -u www-data hoa_web php -r '$p = "/var/hoakit-retirements"; if (!is_dir($p) || !is_writable($p)) { fwrite(STDERR, "Private storage is missing or not writable.\n"); exit(1); } echo "Private storage is writable.\n";'
+```
+
+Expect the host retirement directory mapped to `/var/hoakit-retirements`, followed
+by `Private storage is writable.` No new mount is needed when that check passes.
+If the mapping is blank or the check fails, stop and repair the retirement mount
+before proceeding. Do not substitute a public directory or `/tmp`.
+
+#### Step 3: Create the publishing credential once (VPS)
+
+This block refuses to replace an existing credential. If it reports that the file
+already exists, do not delete it or regenerate it; use the existing file unless
+you are intentionally rotating the credential on both installations.
+
+```bash
+(
+    set -eu
+    umask 077
+    set -C
+    openssl rand -hex 32 > /srv/hoakit-data/retirements/catalog-import-token
+    chown 33:33 /srv/hoakit-data/retirements/catalog-import-token
+    chmod 600 /srv/hoakit-data/retirements/catalog-import-token
+)
+```
+
+UID/GID `33:33` is `www-data` in the supplied production image. Verify readability
+without displaying the credential:
+
+```bash
+docker exec -u www-data hoa_web php -r '$p = "/var/hoakit-retirements/catalog-import-token"; if (!is_readable($p) || strlen(trim(file_get_contents($p))) < 32) { fwrite(STDERR, "Credential file check failed.\n"); exit(1); } echo "Credential file is readable and long enough.\n";'
+```
+
+Never run `cat` on the credential or paste its contents into a chat.
+
+#### Step 4: Identify the receiving account and edit the existing settings (VPS)
+
+List eligible live accounts using the app's existing database connection. This
+prints account IDs and email addresses, not database passwords:
+
+```bash
+docker exec -w /var/www/html hoa_web php -r 'require "vendor/autoload.php"; require "docs_factory/config.php"; require "hoa_kit_db.php"; $rows = HOAKit\Db::fetchAll("SELECT u.uid, u.login_email FROM users u JOIN user_info ui ON ui.uid = u.uid WHERE u.user_type = ? AND u.is_suspended = 0 AND ui.enable_author_mode = 1 AND ui.enable_publishing = 1", [USER_TYPE_ADMIN]); foreach ($rows as $row) { echo $row["uid"], "\t", $row["login_email"], PHP_EOL; } if (!$rows) { fwrite(STDERR, "No eligible account. Enable the intended account permissions in Site Administration first.\n"); exit(1); }'
+```
+
+Choose the account that should own imported catalog entries. Do not assume its ID
+matches the Mac's account ID. Then back up and edit the existing server `.env`:
+
+```bash
+cd /var/www/html
+cp -p .env "/root/hoakit-env-before-catalog-import-$(date +%Y%m%d-%H%M%S)"
+nano .env
+```
+
+Add or update these entries, replacing `YOUR_LIVE_ACCOUNT_ID` with the numeric ID
+just verified. Do not create duplicate entries:
+
+```dotenv
+CATALOG_IMPORT_AUTHOR_ID=YOUR_LIVE_ACCOUNT_ID
+CATALOG_IMPORT_TOKEN_FILE=/var/hoakit-retirements/catalog-import-token
+```
+
+Save with **Control-O**, press **Enter**, then exit with **Control-X**. Retain the
+other settings unchanged:
+
+```bash
+chmod 600 /var/www/html/.env
+```
+
+The file path is the **container** path, not the host's `/srv/hoakit-data` path.
+Compose already sets `CATALOG_IMPORT_PRIVATE_DIR=/var/hoakit-retirements`.
+Leave `CATALOG_IMPORT_TOKEN` unset or empty when using the file; a nonempty direct
+value overrides it. The receiving account is checked afresh on every import.
+
+#### Step 5: Install the new Apache settings (VPS)
+
+```bash
+cd /var/www/html
+docker compose -f docker-compose.prod.yml config --quiet
+docker compose -f docker-compose.prod.yml build web
+docker compose -f docker-compose.prod.yml up -d --force-recreate web
+docker compose -f docker-compose.prod.yml ps
+docker exec hoa_web apache2ctl -t
+docker exec hoa_web a2query -c hoakit-catalog-import
+```
+
+Run each command only after the preceding command succeeds. Expect the container
+to be `Up`, Apache syntax to be valid, and `hoakit-catalog-import` to be enabled.
+The restart briefly interrupts the website.
+
+The image installs `docker/catalog-import.conf`: a 200 MiB ZIP limit, a 210 MiB
+multipart-request limit at the import endpoint, and HTTP denial of temporary
+catalog activation/previous-copy directories. Synchronizing PHP files or running
+only `docker compose restart` does not install these changes or refresh settings.
+
+Confirm the receiving-account setting and credential without printing the secret:
+
+```bash
+docker exec -u www-data -w /var/www/html hoa_web php -r 'require "vendor/autoload.php"; require "docs_factory/config.php"; require "hoa_kit_db.php"; require "docs_factory/utilities/catalog_deployment.php"; $id = (int)getenv("CATALOG_IMPORT_AUTHOR_ID"); requireCatalogDeploymentAdministrator($id); if (strlen(catalogDeploymentCredential("CATALOG_IMPORT_TOKEN")) < 32) { fwrite(STDERR, "Publishing credential check failed.\n"); exit(1); } echo "Import account and credential checks passed for author ", $id, ".\n";'
+```
+
+#### Step 6: Allow larger uploads through Nginx (VPS)
+
+Find the enabled virtual-host configuration for `www.hoakit.org`:
+
+```bash
+ls -l /etc/nginx/sites-enabled/
+grep -n 'server_name' /etc/nginx/sites-enabled/*
+```
+
+Open the corresponding file under `/etc/nginx/sites-available/` with `nano`,
+substituting its actual filename:
+
+```bash
+nano /etc/nginx/sites-available/YOUR_SITE_CONFIG
+```
+
+Inside the existing HTTPS `server` block that serves `www.hoakit.org`, add the
+following **alongside**, not inside, `location /`. If this exact location already
+exists, update it instead of adding a duplicate:
+
+```nginx
+location = /docs_factory/utilities/catalog_import.php {
+    client_max_body_size 210m;
+    proxy_pass http://127.0.0.1:80;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto https;
+    proxy_read_timeout 210s;
+}
+```
+
+Keep the existing certificates, `location /`, and default upload limit. Save and
+exit, then validate before reloading:
+
+```bash
+nginx -t && systemctl reload nginx
+```
+
+Expect a successful configuration test. On failure, correct the reported file and
+line before reloading. The receiver trusts a forwarded HTTPS marker only from the
+loopback reverse proxy. Do not relax that check for another hosting arrangement.
+
+#### Step 7: Copy the credential to private Mac storage (Mac)
+
+Open a **new local Terminal window**; keep the VPS session separate. Start Bash
+so the account prompt below works even if your usual Mac shell is Zsh:
+
+```bash
+bash
+```
+
+Identify the account running MAMP's Apache worker processes:
+
+```bash
+ps -axo user,pid,command | grep '[h]ttpd'
+```
+
+Read the **first column**, which contains the account name. The second column is
+the process ID, not the account. For example:
+
+```text
+root       3960 /Applications/MAMP/Library/bin/httpd ...
+gbmarkle   3961 /Applications/MAMP/Library/bin/fcgi- ...
+gbmarkle   3962 /Applications/MAMP/Library/bin/httpd ...
+gbmarkle   3963 /Applications/MAMP/Library/bin/httpd ...
+```
+
+In this example, the account to use is **`gbmarkle`**: it runs the Apache worker
+processes and the FastCGI process. Ignore the `root` line; that is Apache's parent
+process. Your installation may use a different Mac login or a dedicated account,
+so use the worker account shown in **your** output. If several non-root accounts
+appear and you cannot identify the one serving this host, stop and confirm it in
+MAMP Pro before setting file permissions.
+
+Run the prompt below. When it displays `MAMP Apache worker account:`, type only
+the account name (for this example, `gbmarkle`) and press **Enter**. Do not type a
+process ID, the full output line, or quotation marks:
+
+```bash
+read -r -p "MAMP Apache worker account: " MAMP_PHP_USER
+id "$MAMP_PHP_USER"
+```
+
+The `id` command should report the same account name, for example
+`uid=501(gbmarkle)`; the numeric ID may differ. If it says the user does not exist
+or shows the wrong name, repeat the prompt with the correct account.
+
+Keep using this same Terminal window so `MAMP_PHP_USER` remains set. After `id`
+confirms the account, create a private folder outside the project:
+
+```bash
+sudo install -d -o "$MAMP_PHP_USER" -g staff -m 700 /Users/Shared/HOAKit-private
+sudo scp root@YOUR_VPS_ADDRESS:/srv/hoakit-data/retirements/catalog-import-token /Users/Shared/HOAKit-private/catalog-remote-token
+sudo chown "$MAMP_PHP_USER":staff /Users/Shared/HOAKit-private/catalog-remote-token
+sudo chmod 600 /Users/Shared/HOAKit-private/catalog-remote-token
+sudo -u "$MAMP_PHP_USER" test -r /Users/Shared/HOAKit-private/catalog-remote-token && echo "Mac credential file is readable."
+```
+
+Run each command only after the previous succeeds. Verify the SSH host identity
+through your trusted server records if prompted; do not bypass host-key checking.
+The VPS host path, not its container path, is used by `scp`.
+If root SSH/SFTP is disabled, have your technical contact arrange an authorized
+encrypted transfer without making the server credential world-readable.
+
+#### Step 8: Configure the development host in MAMP Pro (Mac)
+
+In MAMP Pro, open the settings for the development site:
+
+1. Select *the  MAMP site server* in the **Sites** list on the left.
+2. Click the **Web Server** tab at the top.
+3. Select **Apache** beneath that tab.
+4. Find the **Directive `<VirtualHost>`** section and its **Additional parameters**
+   text box. Use this lower box, **not** the similarly named box under
+   **Directive `<Directory>`**.
+
+This is a site-specific text box in the MAMP Pro window, not a file to find and
+not the **Tools > Apache** area. Preserve any existing parameters and add:
+
+```apache
+SetEnv CATALOG_REMOTE_URL https://www.hoakit.org
+SetEnv CATALOG_REMOTE_TOKEN_FILE /Users/Shared/HOAKit-private/catalog-remote-token
+```
+
+These are Apache directives, not Bash commands or entries for the VPS `.env`.
+Use MAMP Pro's supported host configuration editor, outside the document root;
+do not edit its generated configuration file, which MAMP may overwrite.
+Do not set a nonempty `CATALOG_REMOTE_TOKEN` elsewhere when using the file.
+Save the host configuration and restart MAMP's servers.
+
+`CATALOG_REMOTE_URL` must be an HTTPS origin without credentials, path, query or
+fragment. The browser receives the origin and setup status, never the credential.
+
+#### Step 9: Verify without publishing (Mac)
+
+This unauthenticated request intentionally omits the credential:
+
+```bash
+curl -sS -X POST -w '\nHTTP %{http_code}\n' https://www.hoakit.org/docs_factory/utilities/catalog_import.php
+```
+
+Expect HTTP `403` and a JSON credential-rejection message. An HTML page, redirect,
+`404`, or TLS failure needs investigation. A `403` confirms only the rejection
+path; it does not prove authenticated publishing works.
+
+In the local browser, sign in as an administrator with author/publishing permission,
+enable Author Mode, and reload the app. Test Publish a publication, then open
+**Template Ready for Packaging**. **Live website** should be selectable and show
+`https://www.hoakit.org`. If not, read the setup error before proceeding.
+
+Selecting the destination alone changes nothing on the VPS. After creating a
+package, **Prepare live publication** uploads and validates it privately but does
+not activate it. Test that step only with an approved template. Review the live
+author account and publications; **Publish to live website** is the separate
+action that changes the catalog.
+
+An external secret manager may inject `CATALOG_IMPORT_TOKEN` and
+`CATALOG_REMOTE_TOKEN` directly instead of using files. Direct values take
+precedence. Rotate the credential on both installations, then recreate/restart
+the relevant services. Removing the credential or disabling the bound live
+account prevents further imports.
+
+### Activation, recovery and retention
+
+Updates preserve catalog IDs, administrator visibility, author withdrawal, and
+pin ordering. A hidden entry stays hidden; the result explicitly distinguishes
+installation from public visibility. Live releases must have valid metadata,
+must retain existing catalog publication keys, and cannot replace a template
+frozen for retirement. A changed local ZIP or changed live catalog requires
+fresh preparation and review.
+
+If a confirmation response is lost, use **Check live publication status** before
+preparing another release. Repeating a completed confirmation returns its stored
+receipt instead of republishing. An interrupted `applying` release is not retried
+automatically: an administrator must check the catalog, database, and preserved
+files before deciding how to recover.
+
+Uploads and release records are private under
+`catalog-import/<author>/<release>` within the retirement mount. ZIP validation
+limits expansion to 512 MiB and 10,000 entries; rejects unsafe/hidden paths,
+links, case collisions, encrypted archives, and executable server files; and
+verifies extracted sizes and CRCs. Allow disk space for staging, a candidate
+copy, and the previous release/backup. Database failures restore the previous
+live folder; post-commit cleanup failures are reported as warnings.
+
+Successful imports remove the uploaded ZIP and extracted staging package.
+A previous release is retained privately for recovery. Preparing another release
+prunes ready stages older than 24 hours and completed records/backups older than
+seven days **for the configured author**. This is activity-driven pruning, not a
+guaranteed seven-day daily deletion schedule; several backups may coexist.
+Failed/interrupted records remain for investigation. No editable author working
+copy is created on the VPS.
+
+### Focused checks
+
+Run with the installation's PHP 8.2+ executable:
+
+```bash
+php docs_factory/tests/catalog_package_import_test.php
+php docs_factory/tests/catalog_deployment_endpoints_test.php
+node docs_factory/tests/catalog_deployment_ui_test.js
+php docs_factory/tests/package_manifest_test.php
+php docs_factory/tests/publication_catalog_test.php
+php docs_factory/tests/catalog_freeze_endpoints_test.php
+node docs_factory/tests/package_submission_status_test.js
+```
+
+The database tests shadow real tables with connection-local temporary tables.
+The HTTP test uses its own loopback fixture and private temporary directories;
+it never deploys to the VPS. A real live publishing smoke test should use an
+explicitly approved test template after the one-time setup.
 
 ## One-Time Data Relocation (existing servers)
 
@@ -401,9 +769,11 @@ where), use `migrate.php` at the repo root instead of hand-editing each environm
 4. Commit the migration file and deploy the code as usual. `./deploy.sh --live` applies
    pending migrations on the VPS right after syncing, so new code and the schema it needs
    arrive together. To run it by hand:
+
    ```bash
    docker compose -f docker-compose.prod.yml exec web php migrate.php apply
    ```
+
    A migration that changes rows (not just schema) must work on any environment: match
    rows by rule rather than by local names, and expect rows it can't match.
 5. `php migrate.php status` (either environment) lists applied vs. pending migrations
@@ -572,8 +942,7 @@ Manage it from the developer's machine:
 
 On the server, `systemctl status hoakit-ops.path hoakit-ops-status.timer` and
 `journalctl -u hoakit-ops.service` show the service itself. The agent runs from the
-deployed code each time, so `./deploy.sh --live` updates it; re-run `./server-ops.sh
-setup` only when `scripts/vps_ops_setup.sh` or the compose mount changes (it installs
+deployed code each time, so `./deploy.sh --live` updates it; re-run `./server-ops.sh setup` only when `scripts/vps_ops_setup.sh` or the compose mount changes (it installs
 `hoakit-ops.path`, `hoakit-ops-status.timer`, and `hoakit-housekeeping.timer`).
 
 **Still command-line only, on purpose:** database restores (all-or-nothing for every
@@ -587,23 +956,23 @@ Each kind of accumulating file is limited by the code that writes it, so limits 
 every machine without a separate cleanup job. Settings are in `docs_factory/config.php`
 unless noted.
 
-| What | Limit | Setting |
-|---|---|---|
-| Composition working files (`documents/<folder>/.composition/`) | 30 days | `$composition_retention['working_files_days']` (env `COMPOSITION_WORKING_FILES_DAYS`) |
-| Composition reports (`documents/<folder>/reports/Report_Composition*.md`) | 90 days | `$composition_retention['reports_days']` (env `COMPOSITION_REPORTS_DAYS`) |
+| What                                                                                       | Limit                                             | Setting                                                                                                      |
+| ------------------------------------------------------------------------------------------ | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Composition working files (`documents/<folder>/.composition/`)                           | 30 days                                           | `$composition_retention['working_files_days']` (env `COMPOSITION_WORKING_FILES_DAYS`)                    |
+| Composition reports (`documents/<folder>/reports/Report_Composition*.md`)                | 90 days                                           | `$composition_retention['reports_days']` (env `COMPOSITION_REPORTS_DAYS`)                                |
 | Test-publish output at the top of each template folder (HTML/PDF/Word/LaTeX, `*_files/`) | 60 days on the server; kept on developer machines | `$publish_config['cleanup_config']['test_output_days']` (0 when `.env` `APP_ENV` isn't `production`) |
-| HTML download packages (`documents/temp/html_pkg_*`) | 1 day | `cleanup_config['temp_file_max_age']` |
-| `*_pre-optimized.md` debug snapshots | 30 minutes | `cleanup_config['test_debug_file_max_age']` |
-| Uploaded governing documents | 12 months | `$governing_suggestions_config['retention_months']` |
-| Governing-document run history | newest 100 | `$govdoc_run_history_limit` |
-| AI spend ledgers (`spend_ledgers/` in the AI state folder) | 30 days | `AiSpendLedger` |
-| AI call calibration (`extraction_calibration.json` in the AI state folder) | newest 60 samples per flow | `AiCallCalibrator::SAMPLE_LIMIT` |
-| App log (Apache/PHP, read by Recent Errors) | 5 files of 10 MB | `logging` in `docker-compose.prod.yml` |
-| Dashboard job records | newest 50 | `JOB_HISTORY` in `scripts/vps_ops_agent.py` |
-| Pre-deploy snapshots (`/srv/hoakit-backups/`) | newest 10 | `HOAKIT_BACKUP_KEEP` in `scripts/deploy_common.sh` |
-| Off-site snapshots (Backblaze) | 14 daily, 8 weekly, 12 monthly | `scripts/vps_offsite_backup.sh` |
-| Off-site backup log | rotated weekly | `/etc/logrotate.d/hoakit-offsite-backup` |
-| systemd journal | Ubuntu default (10% of disk, at most 4 GB) | `/etc/systemd/journald.conf` |
+| HTML download packages (`documents/temp/html_pkg_*`)                                     | 1 day                                             | `cleanup_config['temp_file_max_age']`                                                                      |
+| `*_pre-optimized.md` debug snapshots                                                     | 30 minutes                                        | `cleanup_config['test_debug_file_max_age']`                                                                |
+| Uploaded governing documents                                                               | 12 months                                         | `$governing_suggestions_config['retention_months']`                                                        |
+| Governing-document run history                                                             | newest 100                                        | `$govdoc_run_history_limit`                                                                                |
+| AI spend ledgers (`spend_ledgers/` in the AI state folder)                               | 30 days                                           | `AiSpendLedger`                                                                                            |
+| AI call calibration (`extraction_calibration.json` in the AI state folder)               | newest 60 samples per flow                        | `AiCallCalibrator::SAMPLE_LIMIT`                                                                           |
+| App log (Apache/PHP, read by Recent Errors)                                                | 5 files of 10 MB                                  | `logging` in `docker-compose.prod.yml`                                                                   |
+| Dashboard job records                                                                      | newest 50                                         | `JOB_HISTORY` in `scripts/vps_ops_agent.py`                                                              |
+| Pre-deploy snapshots (`/srv/hoakit-backups/`)                                            | newest 10                                         | `HOAKIT_BACKUP_KEEP` in `scripts/deploy_common.sh`                                                       |
+| Off-site snapshots (Backblaze)                                                             | 14 daily, 8 weekly, 12 monthly                    | `scripts/vps_offsite_backup.sh`                                                                            |
+| Off-site backup log                                                                        | rotated weekly                                    | `/etc/logrotate.d/hoakit-offsite-backup`                                                                   |
+| systemd journal                                                                            | Ubuntu default (10% of disk, at most 4 GB)        | `/etc/systemd/journald.conf`                                                                               |
 
 Composition files are pruned at the end of each publish, in that document folder only,
 and only files named like a run's own output; a value of 0 keeps them forever. The
@@ -697,14 +1066,12 @@ php docs_factory/utilities/render_check.php    # TeX line should say TeX Live 20
   instances of this: (1) `vendor/autoload.php` missing at runtime, because `vendor/` is
   correctly excluded from git/deploy.sh (meant to be a build artifact) but nothing ever
   runs `composer install` against the actual bind-mounted directory — fix by execing into
-  the running container and installing there: `docker compose -f docker-compose.prod.yml
-  exec web composer install --no-dev --optimize-autoloader` (re-run after any
+  the running container and installing there: `docker compose -f docker-compose.prod.yml exec web composer install --no-dev --optimize-autoloader` (re-run after any
   `composer.lock` change); (2) a stale `DB_HOST=db` value in the VPS's actual `.env`
   (copied from the dev `docker-compose.yml` pattern, which has its own `db` container) —
   prod has no such hostname, must be `127.0.0.1`. Changing `.env` requires
   `docker compose -f docker-compose.prod.yml up -d --force-recreate` to take effect (a
   plain restart does not re-read `env_file`).
-
 - **Publishing fails with "The 'HOME' environment variable must be set before running
   Pandoc":** Debian's Apache start-up script (`/etc/apache2/envvars`) unsets `HOME`, so a
   container-level `HOME` never reaches PHP. `docs_factory/config.php` sets `HOME` to the

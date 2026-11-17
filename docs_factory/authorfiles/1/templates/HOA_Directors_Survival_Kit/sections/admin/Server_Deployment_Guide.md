@@ -151,9 +151,51 @@ no harm; the app is just unavailable for a minute or two while it restarts.
 
 ### Publishing an updated template
 
-When a template has been updated on a developer's computer, open a terminal in the
-project's root folder on that computer. To publish the updated Directors Handbook
-to members, run:
+Use the app's publishing controls for routine template updates. Your technical
+contact must first enable the secure connection between the development computer
+and the live website. This is a one-time setup; you do not need to enter server
+passwords or run commands each time you publish.
+
+1. On the development computer, sign in with an administrator account and enable
+   **Author Mode**.
+2. Open **Publish**, select the updated publication, and run **Test Publish**.
+   Customized publications must pass testing before packaging. Publications with
+   fixed downloads use the app's download-readiness check instead.
+3. Click **Publish…** to open **Template Ready for Packaging**.
+4. Complete **Finalize Publication Info**, then click **Package Template**.
+5. Choose the destination:
+   - **Local development catalog** updates only the catalog on this computer.
+     Click **Submit Package**.
+   - **Live website** prepares an update for the website shown beside that choice.
+     Click **Prepare live publication**.
+6. For a live update, review the website address, author account, publications, and
+   whether an existing package will be replaced. Nothing is published during this
+   preparation step. Click **Publish to live website** only when the details are right.
+
+If **Live website** is unavailable, ask your technical contact to complete
+"Live Catalog Publishing" in the
+[Server Deployment Technical Reference](Server_Deployment_Technical_Reference.md).
+Local publishing remains available.
+
+**A hidden publication stays hidden.** Updating a package does not override an
+administrator's visibility setting or an author's decision to hide it. Read the
+completion message: installing a package and making it visible to members are
+separate things.
+
+**If the connection drops after you confirm, do not immediately publish again.**
+Click **Check live publication status** first. If the result says the operation
+was interrupted or needs administrator attention, ask your technical contact to
+check the catalog before preparing another release.
+
+Live publishing sends the finished package, not the editable author folder. Your
+originals stay on the development computer, and member documents are not changed.
+The Authors and Administrators Guides are internal and do not belong in the
+member-facing catalog.
+
+#### Command-line alternative for technical support
+
+The existing deployment command remains available when source files must also be
+transferred. From the project's root folder on the developer's computer:
 
 ```bash
 ./deploy-template.sh Directors_Handbook
@@ -163,9 +205,9 @@ For another template, replace `Directors_Handbook` with its template folder name
 
 This saves a backup, copies only that template's files, and adds the new version to the
 template menu members see. Other templates, other authors' work, and members' documents
-are not touched. The Authors and Administrators Guides are internal and never go in that
-menu; your technical contact updates them with `--source-only` added to the end of the
-command.
+are not touched. To transfer editable source without adding it to the member-facing
+catalog, your technical contact adds `--source-only` to the command. Use that option
+for internal guide templates.
 
 ### Rebuilding the app (occasional)
 

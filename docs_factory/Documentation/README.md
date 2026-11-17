@@ -2,6 +2,13 @@
 
 This folder orginally was intended to contain all architectural, operational, and user-facing documentation for the Directors' Survival Kit application. Documentation was moved into docs_factory/author_files/1/templates/HOA_Directors_Survival_Kit/ directory, enabling convenient publishing using the app's own, powerful publishing capability.
 
+## Local and live catalog publishing
+
+The official administrator instructions are in the
+[Server Deployment Guide](../authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/admin/Server_Deployment_Guide.md).
+One-time setup, recovery, retention and regression checks are in its companion
+[Server Deployment Technical Reference](../authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/admin/Server_Deployment_Technical_Reference.md#live-catalog-publishing).
+
 ## Special template catalog text
 
 When Publication Properties marks a publication as Special, its nonempty Label

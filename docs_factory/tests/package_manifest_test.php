@@ -126,8 +126,9 @@ try {
             checkPackage(validateTemplateMetadata($activeMetadata, $name)['valid'], "{$publication['id']} has required catalog metadata");
         }
     }
-    checkPackage(str_contains($catalog, 'getPublicationYamlPath($destPath, $publication)'), 'catalog reads each manifest publication YAML after copying');
-    checkPackage(strpos($catalog, 'requirePackagedPublicationsManifest($sourcePath)') < strpos($catalog, 'deleteDirectoryRecursive($destPath)'), 'catalog validates package before replacing existing template');
+    checkPackage(str_contains($catalog, 'getPublicationYamlPath($sourcePath, $publication)'), 'catalog validates each manifest publication YAML before activation');
+    checkPackage(strpos($catalog, 'catalogPackageDetails($sourcePath, $templateName, $requireValidMetadata)')
+        < strpos($catalog, 'rename($destPath, $previous)'), 'catalog validates package before replacing existing template');
 } finally {
     // Delete only the unique temporary fixture created by this test.
     $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);

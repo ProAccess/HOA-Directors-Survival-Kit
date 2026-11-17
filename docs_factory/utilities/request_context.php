@@ -77,6 +77,7 @@ function initializeHoaRequestContext(): void
             'check_author_privileges.php', 'submit_template.php', 'package_zip.php',
             'submit_package_to_admin.php', 'submit_self_publish_to_admin.php',
             'publish_to_catalog.php', 'symfony_expression_processor.php', 'sync_author_mode.php',
+            'catalog_deployment_actions.php',
             'publications.php',
             'save_json_profile.php', 'load_json_profile.php',
         ];

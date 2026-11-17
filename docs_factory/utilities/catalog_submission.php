@@ -9,10 +9,9 @@
  * globals so the same code runs in the web app, on the CLI, and in tests.
  *
  * Steps:
- *  1. Validate the package: manifest, template_id, and catalog naming rules.
- *  2. Replace the catalog copy at publications/authors/{author}/templates/{template}.
- *  3. Read each catalog publication's YAML metadata (internal publications are skipped).
- *  4. Record one catalog row per publication (see publication_catalog.php).
+ *  1. Validate the manifest, downloads, naming and publication metadata.
+ *  2. Prepare and verify a replacement copy, preserving the previous release.
+ *  3. Activate files and update catalog rows, restoring files if the transaction fails.
  */
 
 declare(strict_types=1);
@@ -29,6 +28,69 @@ use HOAKit\Db;
  */
 function submitTemplateToCatalog(int $authorId, string $templateName, string $authorfilesRoot, string $publicationsRoot): array
 {
+    $sourcePath = rtrim($authorfilesRoot, '/') . '/' . $authorId . '/templates/' . $templateName . '/' . $authorId . '_' . $templateName;
+    return submitCatalogPackage($authorId, $templateName, $sourcePath, $publicationsRoot);
+}
+
+/** Validate an unpacked release without changing catalog files or rows. */
+function catalogPackageDetails(string $sourcePath, string $templateName, bool $requireValidMetadata = false): array
+{
+    if (!isSafeCatalogFolderName($templateName) || !is_dir($sourcePath) || is_link($sourcePath)) {
+        throw new RuntimeException('Package folder not found or unsafe. Create the package first.');
+    }
+    $manifest = requirePackagedPublicationsManifest($sourcePath);
+    validatePublicationDownloadFiles($sourcePath, $manifest);
+    $error = templateIdMismatchError($manifest, $templateName);
+    if ($error !== null) throw new RuntimeException($error);
+    $catalogEntries = [];
+    $issues = [];
+    foreach (catalogPublicationsInManifest($manifest) as $publication) {
+        $error = catalogPublicationNamingError($publication);
+        if ($error !== null) throw new RuntimeException($error);
+        $yamlPath = getPublicationYamlPath($sourcePath, $publication);
+        if ($yamlPath === null) throw new RuntimeException("Missing metadata for publication {$publication['id']}.");
+        $yaml = file_get_contents($yamlPath);
+        if ($yaml === false) throw new RuntimeException('Cannot read publication metadata.');
+        $metadata = parseYamlMetadata($yaml);
+        $validation = validateTemplateMetadata($metadata, $templateName);
+        foreach ($validation['issues'] as $issue) $issues[] = $publication['label'] . ': ' . $issue;
+        $catalogEntries[] = ['publication' => $publication, 'metadata' => $metadata, 'valid' => $validation['valid']];
+    }
+    if ($requireValidMetadata && $issues) throw new RuntimeException(implode(' ', $issues));
+    return ['manifest' => $manifest, 'entries' => $catalogEntries, 'validation' => ['valid' => !$issues, 'issues' => $issues]];
+}
+
+/** Hash the files actually copied by the packager; never traverse symlinks. */
+function catalogPackageFingerprint(string $path): string
+{
+    if (is_link($path) || (file_exists($path) && !is_dir($path))) throw new RuntimeException('Unsafe catalog package path.');
+    if (!is_dir($path)) return hash('sha256', 'missing');
+    $files = [];
+    $walk = static function (string $dir, string $prefix) use (&$walk, &$files): void {
+        foreach (new FilesystemIterator($dir, FilesystemIterator::SKIP_DOTS) as $entry) {
+            if ($entry->isLink()) throw new RuntimeException('Package contains a symbolic link.');
+            if (packagePublishShouldSkipEntry($entry->getFilename())) continue;
+            $name = $prefix . $entry->getFilename();
+            if ($entry->isDir()) {
+                $files[$name . '/'] = 'directory';
+                $walk($entry->getPathname(), $name . '/');
+            } elseif ($entry->isFile()) {
+                $hash = hash_file('sha256', $entry->getPathname());
+                if ($hash === false) throw new RuntimeException('Cannot verify package file.');
+                $files[$name] = $hash;
+            } else {
+                throw new RuntimeException('Package contains a non-regular file.');
+            }
+        }
+    };
+    $walk($path, '');
+    ksort($files);
+    return hash('sha256', json_encode($files, JSON_THROW_ON_ERROR));
+}
+
+/** Shared local/CLI/remote release activation, with filesystem rollback on DB failure. */
+function submitCatalogPackage(int $authorId, string $templateName, string $sourcePath, string $publicationsRoot, ?string $backupPath = null, bool $requireValidMetadata = false): array
+{
     if ($authorId <= 0 || !isSafeCatalogFolderName($templateName)) {
         throw new RuntimeException('Invalid author or template folder name.');
     }
@@ -37,71 +99,88 @@ function submitTemplateToCatalog(int $authorId, string $templateName, string $au
 
     // The package folder is prefixed with the author id, e.g. "1_Directors_Handbook"
     $packageFolderName = $authorId . '_' . $templateName;
-    $sourcePath = rtrim($authorfilesRoot, '/') . '/' . $authorId . '/templates/' . $templateName . '/' . $packageFolderName;
-    $destBasePath = rtrim($publicationsRoot, '/') . '/authors/' . $authorId . '/templates/';
-    $destPath = $destBasePath . $templateName;
+    $destPath = catalogRetirementFolder($publicationsRoot, $authorId, $templateName, true);
+    $destBasePath = dirname($destPath) . '/';
 
     if (!is_dir($sourcePath)) {
         throw new RuntimeException('Package folder not found. Please ensure the package has been created.');
     }
 
     // 1. Validate the package before changing anything already in the catalog
-    $manifest = requirePackagedPublicationsManifest($sourcePath);
-    validatePublicationDownloadFiles($sourcePath, $manifest);
-    $templateIdError = templateIdMismatchError($manifest, $templateName);
-    if ($templateIdError !== null) {
-        throw new RuntimeException($templateIdError);
+    $sourceHash = catalogPackageFingerprint($sourcePath);
+    $details = catalogPackageDetails($sourcePath, $templateName, $requireValidMetadata);
+    if (!hash_equals($sourceHash, catalogPackageFingerprint($sourcePath))) {
+        throw new RuntimeException('Package changed during validation. Rebuild and submit it again.');
     }
-    $catalogPublications = catalogPublicationsInManifest($manifest);
-    foreach ($catalogPublications as $publication) {
-        $namingError = catalogPublicationNamingError($publication);
-        if ($namingError !== null) {
-            throw new RuntimeException($namingError);
-        }
-    }
+    $manifest = $details['manifest'];
+    $catalogEntries = $details['entries'];
+    $validation = $details['validation'];
+    $allIssues = $validation['issues'];
 
     // 2. Replace the catalog copy of this template
     if (!is_dir($destBasePath) && !mkdir($destBasePath, 0755, true)) {
         throw new RuntimeException('Failed to create author directory structure.');
     }
-    if (is_dir($destPath) && !deleteDirectoryRecursive($destPath)) {
-        throw new RuntimeException('Failed to clear existing publication folder before overwrite.');
-    }
-    if (!copyDirectoryRecursive($sourcePath, $destPath, true)) {
-        throw new RuntimeException('Failed to copy template folder to publications directory.');
-    }
-
-    // 3. Read each publication's metadata from the copied package
-    $catalogEntries = [];
-    $allIssues = [];
-    $labelIssues = count($catalogPublications) > 1;
-    foreach ($catalogPublications as $publication) {
-        $yamlPath = getPublicationYamlPath($destPath, $publication);
-        if ($yamlPath === null) {
-            throw new RuntimeException("YAML metadata for publication {$publication['id']} was not copied to the catalog.");
+    $candidate = $destBasePath . '.catalog-new-' . bin2hex(random_bytes(16));
+    $previous = $destBasePath . '.catalog-old-' . bin2hex(random_bytes(16));
+    $hadPrevious = is_dir($destPath);
+    $movedPrevious = false;
+    $activated = false;
+    try {
+        if (!copyDirectoryRecursive($sourcePath, $candidate) ||
+            !hash_equals($sourceHash, catalogPackageFingerprint($candidate)) ||
+            !hash_equals($sourceHash, catalogPackageFingerprint($sourcePath))) {
+            throw new RuntimeException('Failed to prepare and verify the catalog release.');
         }
-        $entryMetadata = parseYamlMetadata((string)file_get_contents($yamlPath));
-        $entryValidation = validateTemplateMetadata($entryMetadata, $templateName);
-        foreach ($entryValidation['issues'] as $issue) {
-            $allIssues[] = ($labelIssues ? $publication['label'] . ': ' : '') . $issue;
+        if ($backupPath !== null && $hadPrevious) {
+            $previousHash = catalogPackageFingerprint($destPath);
+            if (file_exists($backupPath) || !copyDirectoryRecursive($destPath, $backupPath) ||
+                !hash_equals($previousHash, catalogPackageFingerprint($backupPath)) ||
+                !hash_equals($previousHash, catalogPackageFingerprint($destPath))) {
+                throw new RuntimeException('Cannot preserve the previous release. Nothing was published.');
+            }
         }
-        $catalogEntries[] = [
-            'publication' => $publication,
-            'metadata' => $entryMetadata,
-            'valid' => $entryValidation['valid'],
-        ];
+        $savedEntries = Db::transaction(static function () use ($catalogEntries, $authorId, $templateName, $candidate, $previous, $destPath, $hadPrevious, &$movedPrevious, &$activated) {
+            if ($hadPrevious) {
+                if (!rename($destPath, $previous)) throw new RuntimeException('Cannot move the previous release aside.');
+                $movedPrevious = true;
+            }
+            if (!rename($candidate, $destPath)) throw new RuntimeException('Cannot activate the prepared release.');
+            $activated = true;
+            $saved = [];
+            foreach ($catalogEntries as $entry) {
+                $saved[] = upsertCatalogPublication($authorId, $templateName, $entry['publication'], $entry['metadata'], $entry['valid'])
+                    + ['title' => $entry['metadata']['title']];
+            }
+            return $saved;
+        });
+    } catch (Throwable $error) {
+        error_log('Catalog release failed: ' . $error->getMessage());
+        if ($activated && !rename($destPath, $candidate)) {
+            throw new RuntimeException('Publication failed and file recovery needs administrator attention. Previous files were preserved.', 0, $error);
+        }
+        if ($movedPrevious && !rename($previous, $destPath)) {
+            throw new RuntimeException('Publication failed and the previous release could not be restored. Contact an administrator.', 0, $error);
+        }
+        if (is_dir($candidate)) {
+            try {
+                removeCatalogDeletionTree($candidate);
+            } catch (Throwable $cleanupError) {
+                error_log('Failed catalog release cleanup: ' . $cleanupError->getMessage());
+                throw new RuntimeException('Publication failed; previous catalog files were restored, but temporary release cleanup needs administrator attention.', 0, $error);
+            }
+        }
+        throw $error;
     }
-    $validation = ['valid' => empty($allIssues), 'issues' => $allIssues];
-
-    // 4. Record one catalog row per manifest publication
-    $savedEntries = Db::transaction(static function () use ($catalogEntries, $authorId, $templateName) {
-        $saved = [];
-        foreach ($catalogEntries as $entry) {
-            $saved[] = upsertCatalogPublication($authorId, $templateName, $entry['publication'], $entry['metadata'], $entry['valid'])
-                + ['title' => $entry['metadata']['title']];
+    $warnings = [];
+    if ($movedPrevious) {
+        try {
+            removeCatalogDeletionTree($previous);
+        } catch (Throwable $error) {
+            error_log('Catalog release activated, but previous-copy cleanup failed: ' . $error->getMessage());
+            $warnings[] = 'Published successfully, but temporary previous-copy cleanup needs administrator attention.';
         }
-        return $saved;
-    });
+    }
 
     $published = !in_array(false, array_column($savedEntries, 'enabled'), true);
     $metadata = [];
@@ -143,6 +222,7 @@ function submitTemplateToCatalog(int $authorId, string $templateName, string $au
         'validation' => $validation,
         'publications' => $savedEntries,
         'message' => $message,
+        'warnings' => $warnings,
     ];
 }
 

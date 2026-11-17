@@ -127,6 +127,14 @@ Renewal is automatic via `systemctl enable --now certbot.timer` (no cron needed)
    environment variables the app reads.
 4. SSH key-based access configured for the deploying machine.
 
+## Publish a development template to the live catalog
+
+Use the official
+[Server Deployment Guide](../authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/admin/Server_Deployment_Guide.md)
+for administrator steps. Configuration, recovery, retention and regression checks
+are maintained in the
+[Server Deployment Technical Reference](../authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/admin/Server_Deployment_Technical_Reference.md#live-catalog-publishing).
+
 ## Day-One Setup (new server)
 
 ```bash

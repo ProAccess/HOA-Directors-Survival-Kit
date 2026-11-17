@@ -699,7 +699,8 @@ function removePublicationVariant(array $manifest, string $pubId): array
  */
 function getPublicationYamlPath(string $templatePath, array $publication): ?string
 {
-    $yamlFile = $publication['yaml_file'] ?? null;
+    $entryFile = $publication['entry_file'] ?? null;
+    $yamlFile = $publication['yaml_file'] ?? ($entryFile ? derivePublicationYamlFilename($entryFile) : null);
     if (!$yamlFile) {
         return null;
     }
