@@ -1,11 +1,3 @@
-The legal form {assn_name} takes is that of a {assn_type}{ifThen(incorporated, " — a " + state +" corporation")}. Our residents live in their {dwelling_type}s here {ifThen(hasText(assn_type, "condo"), ", have exclusive use of their " + objJoined(fields.restricted_commons.options, ""))} and enjoy our beautiful common areas. Our residents park {parking_residents_permitted} while guests are requested to park {parking_visitors_permitted}.
-
-{objJoined(restricted_commons, "")}
-{restricted_commons.options}
-
-{requireOnce("calculated_values.md")}
-{restricted_commons}
-
 # Welcome to our Board of Directors
 
 Welcome — and thank you for stepping forward to serve. You've taken on a role that affects the daily lives of everyone who lives at {assn_name} and helps to protect what for many members is the single largest investment they will ever make. The decisions you'll help make over the next {ifThen(yrs_dir_term<3, "year or two", "few years")} will affect what your neighbors see when they walk out their front door, how secure they feel about their largest financial asset, and how confident they are that the people running this place know what they're doing. That's not a small thing.
@@ -753,7 +745,7 @@ You'll notice the main budget table below is followed by two pie charts, importa
 
 Should we ever acquire additional assets such as carports, private roads, gates, elevators, or special mechanical systems, we should add dedicated lines for their recurring operating and repair costs, and ensure corresponding reserve components are included in the reserves study.
 
-(The format below does not contain real data but is illustrative only to show recommended formatting of a real operating budget and reserve transfer schedule. As it is only an example, the data is based upon these assumptions: Homes={num_homes}; Monthly dues per home={dues_monthly}; {new Date().getFullYear()}-{new Date().getFullYear()+1} Assessment revenue estimate ={commafy(num_homes * dues_monthly * 12)}; Budget target={commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12))})
+(The form below does not contain real data but is illustrative only to show recommended formatting of a real operating budget and reserve transfer schedule. As it is only an example, the data is based upon these assumptions: Homes={num_homes}; Monthly dues per home={dues_monthly}; {new Date().getFullYear()}-{new Date().getFullYear()+1} Assessment revenue estimate ={commafy(num_homes * dues_monthly * 12)}; Budget target={commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12))})
 
 ___
 \newpage

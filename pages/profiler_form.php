@@ -3117,26 +3117,93 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
         }
 
-        // Safari performs Undo Close Tab (and Redo) when ⌘Z reaches it with nothing on the page to undo, unexpectedly
-        // switching tabs. Undo shortcuts stay with whatever can use them: typing in a field, CodeMirror, and the Cover
-        // Builder (each handles them first); otherwise the app absorbs them.
+        // Keep plain-field history in the app; exhausted history must never reach Safari's Undo Close Tab.
+        // CodeMirror and Cover Builder still handle their own shortcuts first.
         (function guardBrowserUndoShortcuts() {
-            const TEXT_ENTRY = 'textarea, [contenteditable="true"], [contenteditable=""], input:not([type="range"]):not([type="color"])' +
+            const TEXT_ENTRY = 'textarea, input:not([type="range"]):not([type="color"])' +
                 ':not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="file"])';
-            const valueAtFocus = new WeakMap();
-            const fieldValue = field => ('value' in field ? field.value : field.textContent);
-            document.addEventListener('focusin', event => {
+            const histories = new WeakMap();
+            const restoring = new WeakSet();
+            const fieldFor = event => {
                 const field = event.target?.closest?.(TEXT_ENTRY);
-                if (field) valueAtFocus.set(field, fieldValue(field));
+                return field?.closest('.CodeMirror') ? null : field;
+            };
+            const snapshot = field => ({
+                value: field.value, start: field.selectionStart, end: field.selectionEnd,
+                direction: field.selectionDirection
+            });
+            function historyFor(field) {
+                let history = histories.get(field);
+                if (!history || history.current.value !== field.value) {
+                    history = {current: snapshot(field), undo: [], redo: [], pending: null, group: null, editedAt: 0};
+                    histories.set(field, history);
+                }
+                return history;
+            }
+            function restore(field, redo) {
+                const history = historyFor(field);
+                const from = redo ? history.redo : history.undo;
+                if (!from.length || field.readOnly || field.disabled) return;
+                const to = redo ? history.undo : history.redo;
+                to.push(snapshot(field));
+                const previous = from.pop();
+                field.value = previous.value;
+                if (Number.isInteger(previous.start) && Number.isInteger(previous.end)) {
+                    field.setSelectionRange(previous.start, previous.end, previous.direction);
+                }
+                history.current = snapshot(field);
+                history.pending = null;
+                history.group = null;
+                restoring.add(field);
+                try {
+                    field.dispatchEvent(new InputEvent('input', {
+                        bubbles: true, inputType: redo ? 'historyRedo' : 'historyUndo'
+                    }));
+                } finally {
+                    restoring.delete(field);
+                }
+            }
+            document.addEventListener('focusin', event => {
+                const field = fieldFor(event);
+                if (field) historyFor(field).group = null;
             }, true);
+            document.addEventListener('beforeinput', event => {
+                const field = fieldFor(event);
+                if (field && !restoring.has(field)) historyFor(field).pending = snapshot(field);
+            }, true);
+            document.addEventListener('input', event => {
+                const field = fieldFor(event);
+                if (!field || restoring.has(field)) return;
+                const history = histories.get(field);
+                if (!history) {
+                    historyFor(field);
+                    return;
+                }
+                const before = history.pending || history.current;
+                history.pending = null;
+                if (before.value === field.value) return;
+                const now = Date.now();
+                const grouped = ['insertText', 'deleteContentBackward', 'deleteContentForward'].includes(event.inputType) &&
+                    history.group === event.inputType && now - history.editedAt < 1000 &&
+                    before.start === before.end && before.start === history.current.start && before.end === history.current.end;
+                if (!grouped) {
+                    history.undo.push(before);
+                    if (history.undo.length > 50) history.undo.shift();
+                }
+                history.redo = [];
+                history.current = snapshot(field);
+                history.group = event.inputType;
+                history.editedAt = now;
+            });
             document.addEventListener('keydown', event => {
-                if (event.defaultPrevented || event.altKey || !(event.metaKey || event.ctrlKey)) return;
+                if (event.defaultPrevented || event.isComposing || event.altKey || !(event.metaKey || event.ctrlKey)) return;
                 const key = (event.key || '').toLowerCase();
                 if (key !== 'z' && key !== 'y') return;
-                // A field the user has typed in since focusing it has its own undo history.
-                const field = event.target?.closest?.(TEXT_ENTRY);
-                if (field && (!valueAtFocus.has(field) || valueAtFocus.get(field) !== fieldValue(field))) return;
+                const field = fieldFor(event);
                 event.preventDefault();
+                if (field) {
+                    restore(field, key === 'y' || event.shiftKey);
+                }
             });
         })();
 

@@ -23,7 +23,16 @@ try {
         http_response_code(403);
         throw new RuntimeException('HTTPS is required for remote catalog import.');
     }
-    $header = (string)($_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '');
+    $header = (string)($_SERVER['HTTP_AUTHORIZATION'] ?? '');
+    if ($header === '') $header = (string)($_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '');
+    if ($header === '') {
+        foreach (getallheaders() as $name => $value) {
+            if (strcasecmp($name, 'Authorization') === 0) {
+                $header = $value;
+                break;
+            }
+        }
+    }
     try {
         $author = requireCatalogImportAuthor($header);
     } catch (Throwable $error) {
@@ -39,7 +48,7 @@ try {
         }
         $result = $import->stage($upload['tmp_name'], (string)($_POST['templateName'] ?? ''));
     } elseif ($action === 'publish') {
-        $result = $import->publish((string)($_POST['releaseId'] ?? ''), (string)($_POST['confirmation'] ?? ''));
+        $result = $import->publish((string)($_POST['releaseId'] ?? ''), (string)($_POST['confirmation'] ?? ''), catalogDeploymentHiddenChoice($_POST));
     } elseif ($action === 'status') {
         $result = $import->status((string)($_POST['releaseId'] ?? ''));
     } else {

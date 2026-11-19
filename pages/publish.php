@@ -10898,6 +10898,10 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 throw new Error(saveResult.message || 'Failed to save YAML');
             }
 
+            if (authorProperties && window.currentTemplateData?.name === lastSelection.publicationName) {
+                setTemplatePackageReadiness(false);
+            }
+
             if (saveResult.publication) {
                 const publication = saveResult.publication;
                 const row = document.querySelector(`#publish_publications_table tr[data-pub-name="${lastSelection.publicationName}"]`);
@@ -10953,7 +10957,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         closeDialog();
 
         // Show checkmark on Package & Publish page if opened from there
-        if (typeof document.getElementById('finalizeCheckmark') !== 'undefined' && document.getElementById('finalizeCheckmark')) {
+        if (window.currentTemplateData?.name === lastSelection.publicationName && document.getElementById('finalizeCheckmark')) {
             document.getElementById('finalizeCheckmark').style.visibility = 'visible';
         }
     }

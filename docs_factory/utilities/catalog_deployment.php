@@ -6,6 +6,15 @@ use HOAKit\CatalogPackageImport;
 
 require_once __DIR__ . '/author_publication.php';
 
+function catalogDeploymentHiddenChoice(array $fields): ?bool
+{
+    if (!array_key_exists('catalogHidden', $fields)) return null;
+    if (!in_array($fields['catalogHidden'], ['0', '1'], true)) {
+        throw new RuntimeException('Invalid catalog visibility choice.');
+    }
+    return $fields['catalogHidden'] === '1';
+}
+
 function requireCatalogDeploymentAdministrator(int $uid): void
 {
     $account = $uid > 0 ? Db::fetchOne(
@@ -22,6 +31,9 @@ function requireCatalogImportAuthor(string $header): int
 {
     $expected = catalogDeploymentCredential('CATALOG_IMPORT_TOKEN');
     if (strlen($expected) < 32 || !hash_equals('Bearer ' . $expected, $header)) {
+        error_log('Catalog import authentication rejected: ' . (strlen($expected) < 32
+            ? 'receiver credential is missing or too short.'
+            : ($header === '' ? 'Authorization header is missing.' : 'Authorization credential does not match.')));
         throw new RuntimeException('Remote catalog import is disabled or the deployment credential is invalid.');
     }
     $author = filter_var(getenv('CATALOG_IMPORT_AUTHOR_ID'), FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
@@ -55,7 +67,7 @@ function catalogDeploymentCredential(string $setting): string
 
 function catalogRemoteConfiguration(): array
 {
-    $origin = rtrim((string)(getenv('CATALOG_REMOTE_URL') ?: 'https://www.hoakit.org'), '/');
+    $origin = rtrim((string)(getenv('CATALOG_REMOTE_URL') ?: 'https://hoakit.org'), '/');
     $url = parse_url($origin);
     if (!$url || ($url['scheme'] ?? '') !== 'https' || empty($url['host']) || isset($url['user']) ||
         isset($url['pass']) || isset($url['query']) || isset($url['fragment']) || !empty($url['path'])) {
@@ -65,7 +77,13 @@ function catalogRemoteConfiguration(): array
     return ['origin' => $origin, 'token' => $token, 'available' => APP_ENV === 'development' && strlen($token) >= 32];
 }
 
-function catalogRemoteRequest(array $fields, ?string $zipPath = null): array
+function catalogDeploymentStreamEvent(string $type, array $data): void
+{
+    echo json_encode(['type' => $type, $type => $data], JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES) . "\n";
+    flush();
+}
+
+function catalogRemoteRequest(array $fields, ?string $zipPath = null, ?callable $onProgress = null): array
 {
     $config = catalogRemoteConfiguration();
     if (!$config['available']) throw new RuntimeException('Remote publishing is not configured on this development installation.');
@@ -74,11 +92,17 @@ function catalogRemoteRequest(array $fields, ?string $zipPath = null): array
     $response = '';
     $curl = curl_init($config['origin'] . '/docs_factory/utilities/catalog_import.php');
     if ($curl === false) throw new RuntimeException('Cannot initialize the remote publication connection.');
+    $action = $fields['action'] ?? '';
+    $started = microtime(true);
+    $lastReport = 0.0;
+    $phase = 'connecting';
+    $sent = 0;
+    $total = 0;
     try {
         curl_setopt_array($curl, [
             CURLOPT_POST => true, CURLOPT_POSTFIELDS => $fields,
             CURLOPT_HTTPHEADER => ['Authorization: Bearer ' . $config['token'], 'Accept: application/json'],
-            CURLOPT_CONNECTTIMEOUT => 15, CURLOPT_TIMEOUT => 180,
+            CURLOPT_CONNECTTIMEOUT => 15, CURLOPT_TIMEOUT => $zipPath !== null ? 600 : ($action === 'status' ? 30 : 180),
             CURLOPT_SSL_VERIFYPEER => true, CURLOPT_SSL_VERIFYHOST => 2,
             CURLOPT_FOLLOWLOCATION => false, CURLOPT_PROTOCOLS => CURLPROTO_HTTPS, CURLOPT_PROXY => '',
             CURLOPT_WRITEFUNCTION => static function ($handle, string $chunk) use (&$response): int {
@@ -87,8 +111,41 @@ function catalogRemoteRequest(array $fields, ?string $zipPath = null): array
                 return strlen($chunk);
             },
         ]);
+        if ($zipPath !== null) {
+            curl_setopt_array($curl, [
+                CURLOPT_NOPROGRESS => false,
+                CURLOPT_XFERINFOFUNCTION => static function ($handle, $downloadTotal, $downloaded, $uploadTotal, $uploaded) use (
+                    $onProgress, $started, &$lastReport, &$phase, &$sent, &$total
+                ): int {
+                    $now = microtime(true);
+                    $nextPhase = $uploadTotal > 0 && $uploaded >= $uploadTotal ? 'validating' :
+                        ($uploadTotal > 0 ? 'uploading' : 'connecting');
+                    $changed = $nextPhase !== $phase;
+                    $phase = $nextPhase;
+                    $sent = (int)$uploaded;
+                    $total = (int)$uploadTotal;
+                    if ($onProgress !== null && ($changed || $now - $lastReport >= 0.5)) {
+                        $elapsed = max(0.001, $now - $started);
+                        $speed = $sent / $elapsed;
+                        $onProgress(['phase' => $phase, 'sent' => $sent, 'total' => $total,
+                            'elapsed' => $elapsed, 'bytesPerSecond' => $speed,
+                            'remainingSeconds' => $phase === 'uploading' && $speed > 0 ? ($total - $sent) / $speed : null]);
+                        $lastReport = $now;
+                    }
+                    return 0;
+                },
+            ]);
+        }
         if (curl_exec($curl) === false) {
-            throw new RuntimeException('Remote publication connection failed. If confirmation was sent, use Check status before preparing another release. ' . curl_error($curl));
+            $context = $zipPath === null
+                ? 'Remote publication connection failed. If confirmation was sent, use Check status before preparing another release.'
+                : ($total === 0
+                    ? 'Connection to the live website failed before upload started. Nothing was published by this preparation.'
+                    : ($phase === 'validating'
+                    ? 'Upload completed, but the live website did not return a validated release. Nothing was published by this preparation.'
+                    : sprintf('Live upload failed after sending %.1f of %.1f MB. Nothing was published by this preparation.',
+                        $sent / 1000000, $total / 1000000)));
+            throw new RuntimeException($context . ' ' . curl_error($curl));
         }
         $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
         try {

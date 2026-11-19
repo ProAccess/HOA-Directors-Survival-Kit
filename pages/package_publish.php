@@ -131,25 +131,17 @@ if (!defined('APP_ROOT')) {
     <?php if (APP_ENV === 'development' && (int)($_SESSION['user_type'] ?? 0) === USER_TYPE_ADMIN) { ?>
     <fieldset id="catalogDeploymentControls" style="margin: 20px 0;" hidden>
         <legend style="font-size: 16px;">Publication destination</legend>
-        <label style="margin-right: 20px;">
+        <label style="margin-right: 20px;" data-toggle="tooltip"
+            title="Use this computer's development catalog for testing. This does not change the live website.">
             <input type="radio" name="catalogDestination" id="catalogDestinationLocal" value="local" checked>
             Local development catalog
         </label>
-        <label>
+        <label data-toggle="tooltip"
+            title="Send the packaged template to the live website. You will review and confirm before anything is installed.">
             <input type="radio" name="catalogDestination" id="catalogDestinationLive" value="live" disabled>
             <span id="catalogLiveDestinationLabel">Live website</span>
         </label>
         <p id="catalogDeploymentSetup" style="margin-top: 8px;"></p>
-        <section id="catalogDeploymentReview" style="padding: 15px; border: 1px solid #dc3545; border-radius: 6px;" hidden>
-            <strong>This action changes the live website, not your local catalog.</strong>
-            <p id="catalogDeploymentSummary"></p>
-            <ul id="catalogDeploymentPublications"></ul>
-            <p>Existing publication IDs and visibility settings are preserved. Editable source files stay on this Mac.</p>
-            <button id="catalogDeploymentConfirm" type="button" class="dialog-button">Publish to live website</button>
-            <button id="catalogDeploymentCancel" type="button" class="dialog-button">Cancel preparation</button>
-        </section>
-        <p id="catalogDeploymentStatus" role="status" aria-live="polite"></p>
-        <button id="catalogDeploymentCheckStatus" type="button" class="dialog-button" hidden>Check live publication status</button>
     </fieldset>
     <?php } ?>
 
@@ -157,7 +149,8 @@ if (!defined('APP_ROOT')) {
     <div class="template-action-buttons" id="templateActionButtons" style="display: none; margin: 20px 0;">
         <div style="display: inline-block; text-align: center; margin-right: 15px; vertical-align: top;">
             <button id="finalizePublicationInfoBtn" class="dialog-button" onclick="finalizePublicationInfo()"
-                style="cursor: pointer;">
+                style="cursor: pointer;" data-toggle="tooltip"
+                title="Review and save the publication properties, such as title and description. Package the template again after making changes.">
                 📝 Finalize Publication Info
             </button>
             <div id="finalizeCheckmark" style="visibility: hidden; color: #28a745; font-size: 24px; margin-top: 5px; height: 29px;">✓</div>
@@ -165,20 +158,64 @@ if (!defined('APP_ROOT')) {
 
         <div style="display: inline-block; text-align: center; margin-right: 15px; vertical-align: top;">
             <button id="packageTemplateBtn" class="dialog-button" onclick="packageTemplate()"
-                style="cursor: pointer;">
+                style="cursor: pointer;" data-toggle="tooltip"
+                title="Create the package from the current template files and publication properties. This does not publish to either catalog.">
                 📦 Package Template
             </button>
             <div id="packageCheckmark" style="visibility: hidden; color: #28a745; font-size: 24px; margin-top: 5px; height: 29px;">✓</div>
         </div>
 
-        <div style="display: inline-block; text-align: center; vertical-align: top;">
-            <button id="submitPackageBtn" class="dialog-button button-default" onclick="submitPackage()"
-                style="cursor: pointer;">
-                📤 Submit Package
+        <div style="display: inline-flex; gap: 15px; align-items: flex-start; vertical-align: top; max-width: 100%;">
+        <div style="text-align: center;">
+            <button id="submitPackageBtn" class="dialog-button button-default" onclick="submitPackage()" disabled
+                style="cursor: pointer;" data-toggle="tooltip"
+                title="<?php echo APP_ENV === 'development'
+                    ? 'Install this package in this computer&#039;s development catalog. The live website is not changed.'
+                    : 'Submit the prepared package for catalog publication. Read the result to confirm whether its publications are visible.'; ?>">
+                📤 <?php echo APP_ENV === 'development' ? 'Publish to Local Catalog' : 'Submit Package'; ?>
             </button>
-            <div id="submitCheckmark" style="visibility: hidden; color: #28a745; font-size: 14px; margin-top: 5px; height: 29px;">✓ Successfully submitted</div>
+            <div id="submitCheckmark" data-processing-src="<?php echo $url_path_kit_images ?>processing.gif"
+                style="visibility: hidden; color: #28a745; font-size: 14px; margin-top: 5px; min-height: 29px;">✓ Successfully submitted</div>
+        </div>
+        <?php if (APP_ENV === 'development' && (int)($_SESSION['user_type'] ?? 0) === USER_TYPE_ADMIN) { ?>
+        <span id="catalogDeploymentVisibility" hidden>
+        <span style="display: inline-block; max-width: 280px;">
+            <label data-toggle="tooltip"
+                title="Leave unchanged to preserve each publication's visibility; new publications default to shown. Check to hide all publications in this package, or clear to show them all. A mixed mark means visibility is not yet known or differs between publications. Hiding catalog entries does not make their files private.">
+                <input type="checkbox" id="catalogDeploymentHidden" aria-describedby="catalogDeploymentVisibilityHelp">
+                Don't show in catalog yet
+            </label>
+            <span id="catalogDeploymentVisibilityHelp" style="display: block; font-size: 13px;"></span>
+        </span>
+        </span>
+        <?php } ?>
         </div>
     </div>
+
+    <?php if (APP_ENV === 'development' && (int)($_SESSION['user_type'] ?? 0) === USER_TYPE_ADMIN) { ?>
+    <section id="catalogDeploymentReview" style="padding: 15px; border: 1px solid #dc3545; border-radius: 6px;" hidden>
+        <strong>This action changes the live website, not your local catalog.</strong>
+        <p id="catalogDeploymentSummary"></p>
+        <ul id="catalogDeploymentPublications"></ul>
+        <p>Existing publication IDs are preserved. Review catalog visibility beside the publishing button above. Editable source files stay on this Mac.</p>
+        <p>To change publication information or rebuild the package, cancel this preparation first.</p>
+    </section>
+    <div id="catalogDeploymentActions" style="margin-top: 10px;" hidden>
+        <button id="catalogDeploymentConfirm" type="button" class="dialog-button" data-toggle="tooltip"
+            title="Install the reviewed package on the live website and apply the catalog visibility choice shown above. This may replace an existing live package.">Confirm Live Publication</button>
+        <button id="catalogDeploymentCheckStatus" type="button" class="dialog-button" data-toggle="tooltip"
+            title="Check whether this prepared release was published, especially after a lost connection. This does not start another publication." hidden>Check live publication status</button>
+        <button id="catalogDeploymentCancel" type="button" class="dialog-button" data-toggle="tooltip"
+            title="Dismiss this preparation without changing the live catalog.">Cancel preparation</button>
+    </div>
+    <div id="catalogDeploymentProgress" style="margin: 12px 0;" hidden>
+        <label for="catalogDeploymentProgressBar">Live website preparation — upload progress, not publication</label>
+        <progress id="catalogDeploymentProgressBar" max="100" style="display: block; width: 100%; height: 16px;"
+            aria-describedby="catalogDeploymentProgressText"></progress>
+        <div id="catalogDeploymentProgressText" role="status" aria-live="polite"></div>
+    </div>
+    <p id="catalogDeploymentStatus" role="status" aria-live="polite" style="overflow-wrap: anywhere;"></p>
+    <?php } ?>
 
     <!-- Template Validation Results -->
     <div class="validation-results" id="validationResults" style="display: none;">
@@ -216,6 +253,23 @@ if (!defined('APP_ROOT')) {
     // Package & Publish JavaScript Functions
     // Note: These functions exist in shared global scope with profiler_form.php
 
+    function setTemplatePackageReadiness(ready) {
+        if (window.currentTemplateData) {
+            window.currentTemplateData.packageReady = ready;
+            if (!ready) {
+                window.currentTemplateData.packageRevision = (window.currentTemplateData.packageRevision || 0) + 1;
+            }
+        }
+        document.getElementById('submitPackageBtn').disabled = !ready;
+        if (!ready) {
+            document.getElementById('packageCheckmark').style.visibility = 'hidden';
+            const indicator = document.getElementById('submitCheckmark');
+            indicator.textContent = '';
+            indicator.style.visibility = 'hidden';
+            window.HOACatalogDeployment?.reset();
+        }
+    }
+
     function displayPackageSubmissionOutcome(result) {
         const indicator = document.getElementById('submitCheckmark');
         const issues = result?.validation?.issues || [];
@@ -234,7 +288,7 @@ if (!defined('APP_ROOT')) {
             message = 'Your package was submitted, but its publication information needs attention. ' +
                 (issues.length ? issues.join(' ') : 'Metadata validation did not pass.') +
                 ' To correct it: open Finalize Publication Info, complete the listed fields, and click Save Publication Properties. ' +
-                'Then click Package Template again to include your changes, followed by Submit Package. ' +
+                'Then click Package Template again to include your changes, followed by the publishing button for your selected destination. ' +
                 (result.published ? 'The catalog entry is currently enabled.' :
                     'The catalog entry is disabled and is not visible to users. Resubmission preserves that setting; after validation passes, a catalog administrator must enable it.');
             type = 'warning';
@@ -258,13 +312,16 @@ if (!defined('APP_ROOT')) {
      * Initialize Package & Publish page with template from Test & Publish
      */
     async function initializePackagePublish(templateData) {
-        if (window.HOACatalogDeployment?.isBusy()) {
-            showAlert('Wait for the live publication request to finish before selecting another template.', 'Live publication in progress', 'warning');
+        if (window.HOACatalogDeployment?.isBusy() || window.currentTemplateData?.packageInProgress) {
+            showAlert('Wait for packaging or live publication to finish before selecting another template.', 'Publication in progress', 'warning');
             return;
         }
         console.log('🚀 Initializing Package & Publish with template:', templateData);
 
         if (templateData) {
+            window.currentTemplateData = templateData;
+            setTemplatePackageReadiness(false);
+            document.getElementById('finalizeCheckmark').style.visibility = 'hidden';
             // Detect available formats by checking which files exist
             // Extract just the filename without folder path or .md extension
             const fullPath = templateData.path;
@@ -293,9 +350,6 @@ if (!defined('APP_ROOT')) {
             // Show action buttons
             document.getElementById('templateActionButtons').style.display = 'block';
 
-            // Store template data for later use
-            window.currentTemplateData = templateData;
-            window.HOACatalogDeployment?.reset();
             await window.HOACatalogDeployment?.configure();
             const validate = document.getElementById('validateTemplateButton');
             if (validate) validate.hidden = fixed;
@@ -709,7 +763,11 @@ if (!defined('APP_ROOT')) {
      * Creates a ZIP package of the template
      */
     async function packageTemplate() {
-        window.HOACatalogDeployment?.reset();
+        if (window.HOACatalogDeployment?.isBusy() || window.currentTemplateData?.packageInProgress) {
+            showAlert('Wait for the current packaging or live publication request to finish.', 'Publication in progress', 'warning');
+            return;
+        }
+        setTemplatePackageReadiness(false);
         console.log('📦 ========== PACKAGE TEMPLATE START ==========');
         console.log('📦 Step 1: Checking template data...');
 
@@ -721,6 +779,15 @@ if (!defined('APP_ROOT')) {
 
         const templateName = window.currentTemplateData.name;
         const templatePath = window.currentTemplateData.path || window.currentTemplateData.markdownFile;
+        const templateData = window.currentTemplateData;
+        const revision = templateData.packageRevision;
+        templateData.packageInProgress = true;
+        const packageButton = document.getElementById('packageTemplateBtn');
+        const finalizeButton = document.getElementById('finalizePublicationInfoBtn');
+        const packageDisabled = packageButton.disabled;
+        const finalizeDisabled = finalizeButton.disabled;
+        packageButton.disabled = true;
+        finalizeButton.disabled = true;
         console.log('✅ Template data found:', {
             templateName,
             templatePath
@@ -760,7 +827,10 @@ if (!defined('APP_ROOT')) {
                 const result = await response.json();
                 console.log('📥 Parsed result:', result);
 
-                if (result.success) {
+                if (result.success === true) {
+                    if (window.currentTemplateData !== templateData || templateData.packageRevision !== revision) {
+                        throw new Error('The template selection or publication properties changed while packaging. Click Package Template again before publishing.');
+                    }
                     console.log('✅ Package created successfully!');
                     console.log('📦 Package file:', result.packageFile);
 
@@ -769,6 +839,7 @@ if (!defined('APP_ROOT')) {
                     packageCheckmark.style.color = '#28a745';
                     packageCheckmark.style.fontSize = '24px';
                     document.getElementById('finalizeCheckmark').style.visibility = 'visible';
+                    setTemplatePackageReadiness(true);
                     console.log('✅ Checkmark displayed');
                     console.log('📦 ========== PACKAGE TEMPLATE SUCCESS ==========');
                 } else {
@@ -793,8 +864,14 @@ if (!defined('APP_ROOT')) {
             // Hide processing animation on error
             packageCheckmark.style.visibility = 'hidden';
             packageCheckmark.innerHTML = '✓';
-            showAlert('Package Error', 'An error occurred while creating the package', 'error');
+            showAlert(error.message || 'An error occurred while creating the package', 'Package Error', 'error');
             console.log('📦 ========== PACKAGE TEMPLATE EXCEPTION ==========');
+        } finally {
+            templateData.packageInProgress = false;
+            if (window.currentTemplateData === templateData) {
+                packageButton.disabled = packageDisabled;
+                finalizeButton.disabled = finalizeDisabled;
+            }
         }
     }
 
@@ -803,6 +880,10 @@ if (!defined('APP_ROOT')) {
      * Sends email submission to service team
      */
     async function submitPackage() {
+        if (window.currentTemplateData?.packageReady !== true || window.currentTemplateData.packageInProgress) {
+            showAlert('Click Package Template and wait for its green check mark before publishing to either catalog.', 'Package Required', 'warning');
+            return;
+        }
         if (document.getElementById('catalogDestinationLive')?.checked) {
             if (!window.HOACatalogDeployment) {
                 showAlert('Remote publishing controls could not be loaded. Reload the page before publishing.', 'Publishing Unavailable', 'error');
@@ -833,6 +914,10 @@ if (!defined('APP_ROOT')) {
         });
 
         try {
+            const indicator = document.getElementById('submitCheckmark');
+            indicator.innerHTML = '<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24" height="24" alt="Submitting package" style="vertical-align: middle;">';
+            indicator.style.visibility = 'visible';
+
             // Step 1: Check author privileges
             console.log('📤 Step 2: Verifying author privileges...');
             const authFormData = new FormData();
@@ -1225,6 +1310,12 @@ if (!defined('APP_ROOT')) {
             console.error('❌ Error stack:', error.stack);
             showAlert('Submission Error', 'An error occurred while submitting the package', 'error');
             console.log('📤 ========== SUBMIT PACKAGE EXCEPTION ==========');
+        } finally {
+            const indicator = document.getElementById('submitCheckmark');
+            if (indicator.querySelector('img')) {
+                indicator.textContent = '';
+                indicator.style.visibility = 'hidden';
+            }
         }
     }
 

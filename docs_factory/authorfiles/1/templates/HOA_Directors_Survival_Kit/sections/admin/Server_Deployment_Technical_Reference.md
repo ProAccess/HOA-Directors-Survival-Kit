@@ -557,7 +557,7 @@ This is a site-specific text box in the MAMP Pro window, not a file to find and
 not the **Tools > Apache** area. Preserve any existing parameters and add:
 
 ```apache
-SetEnv CATALOG_REMOTE_URL https://www.hoakit.org
+SetEnv CATALOG_REMOTE_URL https://hoakit.org
 SetEnv CATALOG_REMOTE_TOKEN_FILE /Users/Shared/HOAKit-private/catalog-remote-token
 ```
 
@@ -570,28 +570,107 @@ Save the host configuration and restart MAMP's servers.
 `CATALOG_REMOTE_URL` must be an HTTPS origin without credentials, path, query or
 fragment. The browser receives the origin and setup status, never the credential.
 
+Use the hostname covered by the receiving server's TLS certificate. For this
+installation, use `https://hoakit.org`, not `https://www.hoakit.org`: the deployed
+certificate does not cover the `www` name. If a submission reports
+"no alternative certificate subject name matches target hostname", correct this
+directive in the same MAMP editor and restart MAMP's servers. A configured
+directive overrides the application's default destination, so updating application
+code alone does not correct an existing `www` setting. Do not disable certificate
+verification or rely on a redirect to fix a TLS hostname mismatch.
+
 #### Step 9: Verify without publishing (Mac)
 
 This unauthenticated request intentionally omits the credential:
 
 ```bash
-curl -sS -X POST -w '\nHTTP %{http_code}\n' https://www.hoakit.org/docs_factory/utilities/catalog_import.php
+curl -sS -X POST -w '\nHTTP %{http_code}\n' https://hoakit.org/docs_factory/utilities/catalog_import.php
 ```
 
 Expect HTTP `403` and a JSON credential-rejection message. An HTML page, redirect,
 `404`, or TLS failure needs investigation. A `403` confirms only the rejection
 path; it does not prove authenticated publishing works.
 
-In the local browser, sign in as an administrator with author/publishing permission,
-enable Author Mode, and reload the app. Test Publish a publication, then open
-**Template Ready for Packaging**. **Live website** should be selectable and show
-`https://www.hoakit.org`. If not, read the setup error before proceeding.
+In the local browser:
 
-Selecting the destination alone changes nothing on the VPS. After creating a
-package, **Prepare live publication** uploads and validates it privately but does
-not activate it. Test that step only with an approved template. Review the live
-author account and publications; **Publish to live website** is the separate
-action that changes the catalog.
+1. Sign in as an administrator with author/publishing permission, enable
+   **Author Mode**, and reload the app.
+2. Open **Publish**. Run **Test Publish** for the intended customized publication,
+   then click **Publish…** in that publication's row. Fixed-download publications
+   use the app's download-readiness check instead.
+3. The app switches to the packaging screen headed **Template Ready for Packaging**.
+   This is a heading, not a control to click or a separate menu item. Confirm the
+   displayed template name and path.
+4. Under **Publication destination**, confirm that
+   **Live website — https://hoakit.org** is selectable. If it is disabled,
+   read the setup message before proceeding. **Local development catalog** is the
+   default selection, with **Publish to Local Catalog** on the rightmost button.
+
+These checks do not publish anything. To test the authenticated upload, continue
+only with an approved template:
+
+1. Click **Finalize Publication Info**, review the dialog, and save any changes
+   with **Save Publication Properties**.
+2. Click **Package Template** and wait for its green check mark. Repackage if
+   template files or publication properties change afterward.
+   Both local and live publishing remain disabled until this step succeeds in
+   the current template selection. Failed or in-progress packaging does not
+   enable submission. Selecting another template or saving publication properties
+   invalidates the package-ready state; an existing ZIP alone is not sufficient.
+3. Select **Live website — https://hoakit.org**. The rightmost button changes
+   to **Publish to Live Website…**, with **Don't show in catalog yet** beside it.
+4. Click **Publish to Live Website…** to upload and validate privately. Successful
+   preparation reveals a review panel on this same screen, including the receiving
+   author account and publications. A spinner beneath the publishing button
+   runs during preparation, confirmation, and status checks. The upload progress
+   bar reports actual PHP cURL transfer measurements from this Mac to the VPS:
+   percentage, decimal MB sent and total, average speed, elapsed time, and an
+   estimated remaining upload time. The total includes multipart request overhead.
+   After upload reaches 100%, the page reports that it is waiting for validation;
+   this is not publication success. Progress, errors, and results appear beneath
+   the action controls. A ready review is not a completed catalog publication.
+5. Review the details and the visibility checkbox. Unless you have already changed
+   it, preparation sets it to reflect existing visibility. Checked
+   means hidden, unchecked means shown, and mixed means the package has both.
+   Leaving it unchanged preserves each existing publication's settings; new
+   publications default to shown. Checking it explicitly hides all publications
+   in the package; clearing it explicitly shows them all.
+   **Cancel preparation** dismisses the review without
+   publishing. **Confirm Live Publication** is the separate confirmation that
+   changes the live catalog; click it only when that change is authorized.
+   **Check live publication status** follows confirmation in the same action row,
+   with cancellation last. Finalize, Package, and Publish stay disabled while a
+   prepared release awaits confirmation, including after an uncertain response.
+   Cancel preparation or obtain a successful publication result to unlock them.
+   Status checking remains available after success.
+
+The check marks beneath **Finalize Publication Info** and **Package Template**
+do not establish live publication. Read the final submission result. The
+**Check live publication status** button becomes available after a release is
+prepared; use it to check the release if the confirmation response is lost.
+**Return to Publish** returns to the publication list.
+
+Preparation allows up to 10 minutes for upload and the validation response;
+the connection must be established within 15 seconds. Status checks allow
+30 seconds, while final confirmation retains its three-minute limit. A 92 MB
+package needs more than three minutes on an upload connection slower than about
+4.1 Mbps. At 2 Mbps, upload alone takes about 6.1 minutes; at 1.5 Mbps,
+about 8.2 minutes, leaving less time for validation. Below roughly 1.23 Mbps,
+upload alone exceeds the ten-minute limit. Time estimates fluctuate on shared Wi-Fi, and a network or server
+timeout can still end a request before the application's limit.
+
+Progress streams from the authenticated local PHP endpoint as newline-delimited
+JSON; it does not expose the server credential. Local PHP output buffering and
+compression are disabled for this stream, and the response requests that a
+reverse proxy not buffer it. If progress arrives all at once, check buffering
+and compression in the local web-server/proxy configuration. No live receiver
+changes are needed for this progress feature.
+
+An upload or validation failure before a review appears does not activate the
+package. The page retains the last reported measurements to help identify where
+preparation stopped. Retry preparation when the connection is suitable. After
+an uncertain final confirmation, use **Check live publication status** instead
+of immediately preparing another release.
 
 An external secret manager may inject `CATALOG_IMPORT_TOKEN` and
 `CATALOG_REMOTE_TOKEN` directly instead of using files. Direct values take
@@ -601,9 +680,25 @@ account prevents further imports.
 
 ### Activation, recovery and retention
 
-Updates preserve catalog IDs, administrator visibility, author withdrawal, and
-pin ordering. A hidden entry stays hidden; the result explicitly distinguishes
-installation from public visibility. Live releases must have valid metadata,
+If an authenticated request reports an invalid deployment credential, do not
+print the token or immediately regenerate it. Compare the Mac and VPS credential
+files using SHA-256 fingerprints and check for a nonempty direct-token environment
+setting, which overrides the file. The receiver checks the standard PHP
+authorization variables, then the original request headers when those variables
+are empty; some Apache installations expose bearer credentials only through the
+original headers. Keep the receiver PHP code current. Its authentication log
+distinguishes a missing/short receiver credential, a missing Authorization header,
+and a mismatched credential without recording the token.
+
+Updates preserve catalog IDs and pin ordering. Administrator visibility and author
+withdrawal are also preserved unless the administrator explicitly changes the
+live visibility checkbox. A hide choice sets author withdrawal without clearing
+administrator approval. A show choice enables the entry and clears author
+withdrawal. The visibility change and package activation share one database
+transaction; repeated confirmation returns the original receipt without changing
+visibility again. The result explicitly distinguishes installation from public
+visibility. Hiding catalog entries is not access protection for installed files.
+Live releases must have valid metadata,
 must retain existing catalog publication keys, and cannot replace a template
 frozen for retirement. A changed local ZIP or changed live catalog requires
 fresh preparation and review.
@@ -613,6 +708,23 @@ preparing another release. Repeating a completed confirmation returns its stored
 receipt instead of republishing. An interrupted `applying` release is not retried
 automatically: an administrator must check the catalog, database, and preserved
 files before deciding how to recover.
+
+Release-copy verification follows the same exclusions as the copy operation:
+system metadata, names containing " copy", and Finder/iCloud numbered conflict
+copies whose base sibling exists (for example, `examples 2` beside `examples`).
+Numbered files without a base sibling remain included. These exclusions do not
+permit changes to retained publication files; their contents are still verified.
+Resource copying, including the image/CSS copies under `examples`, uses the same
+exclusions and prunes excluded directory subtrees. The final ZIP pass also applies
+them, so Finder metadata recreated after copying is not archived. If an older
+package is rejected for a hidden path such as `images-md/.DS_Store`, click
+**Package Template** again with the updated packager before retrying the upload.
+Do not relax the receiver's hidden-path checks.
+
+When repackaging, macOS Finder may recreate `.DS_Store` while the old package
+folder is being removed. Cleanup makes at most three directory-removal attempts,
+removing only newly appeared OS metadata between attempts. Unexpected files or
+directories stop cleanup rather than being silently deleted.
 
 Uploads and release records are private under
 `catalog-import/<author>/<release>` within the retirement mount. ZIP validation
@@ -639,6 +751,7 @@ php docs_factory/tests/catalog_package_import_test.php
 php docs_factory/tests/catalog_deployment_endpoints_test.php
 node docs_factory/tests/catalog_deployment_ui_test.js
 php docs_factory/tests/package_manifest_test.php
+php docs_factory/tests/package_cleanup_test.php
 php docs_factory/tests/publication_catalog_test.php
 php docs_factory/tests/catalog_freeze_endpoints_test.php
 node docs_factory/tests/package_submission_status_test.js
@@ -679,6 +792,14 @@ start the app with the previous `docker-compose.prod.yml` (from git history).
   packages, templates. Promote individual templates with `deploy-template.sh`; never sync
   this folder wholesale.
 - `.env`, `certs/`, `node_modules/`, `vendor/` (server installs its own via Composer)
+- Temporary test sandboxes at the repository root (`.author-catalog-test-*`,
+  `.catalog-freeze-*`, `.catalog-submit-*`, `.package-manifest-*`) and hidden
+  `.ai_usage_fixture_*` folders beneath the test directory. Test source files
+  remain deployable.
+- Generated ZIP downloads directly under `docs_factory/gendocs/`, OS metadata,
+  `_notes/` editor folders, and the legacy `docs_factory/images copy delete this/`
+  backup. Existing excluded copies on the server are preserved, not cleaned up
+  by a code deploy.
 - Transient Jurisdiction Context Engine caches — `cache/source_discovery_progress/`,
   `cache/last_saved/`, `dependency_index_*.json` and `*.lock`. These are per-run scratch
   that regenerates itself, and the server must keep its own rather than receive a
@@ -706,6 +827,11 @@ server too on the next deploy — including anything hand-created directly on th
 outside the excluded paths (a stray file dropped straight into `/var/www/html` for a
 quick test will vanish on the next deploy). Always run `--dry-run` first if unsure what a
 deploy will remove.
+
+Dry-run lines can describe metadata changes rather than changed code: `p` marks
+permissions, `t` timestamps, and `+++++++++` a new item. Permission-only differences
+can recur because deployment normalizes the VPS file permissions after syncing.
+Review the actual paths and the deletion summary, not just the length of the list.
 
 `deploy.sh` refuses to run if any of `docs_factory/userfiles/`, `docs_factory/publications/`,
 or `docs_factory/authorfiles/` is missing from `deploy-exclude.txt`. After relocation the

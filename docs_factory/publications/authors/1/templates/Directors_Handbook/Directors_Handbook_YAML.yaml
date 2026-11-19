@@ -1,9 +1,9 @@
 ---
-title: '{assn_name} Directors Handbook'
+title: '{assn_name} Director’s Handbook'
 subtitle: An orientation and guide for operating {assn_name}
 author: George Markle
 author_id: '1'
-date: Rev. July 22, 2026
+date: Rev. November 1, 2026
 titlepage: false
 titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
@@ -102,38 +102,21 @@ author_complete: George Markle, Author, HOA Directors Survival Kit
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: html
+preferred_format: pdf
 accent_color: '#5cac34'
 accent_palette:
   accent-darkest: '#294d17'
-  accent-darker: '#448026'
-  accent-dark: '#5fb336'
-  accent-medium: '#6dcc3d'
+  accent-darker: '#3d7322'
+  accent-dark: '#52992e'
+  accent-medium: '#5fb336'
   accent: '#5cac34'
-  accent-light: '#99e673'
-  accent-lighter: '#d2f2c2'
+  accent-light: '#9fd982'
+  accent-lighter: '#daf2ce'
   accent-lightest: '#eeffe6'
 author_omit_byline_permission: true
 cover_enabled: true
 byline: George Markle, Author, HOA Directors Survival Kit
 author_byline: George Markle, Author, HOA Directors Survival Kit
-cover:
-  template: cover-example-1.svg
-  template_source: author
-  export_format: jpeg-high
-  export_quality: 0.9
-  author_omit_byline_permission: true
-  photo_path: templates/Directors_Handbook/images-md/meadow.jpg
-  photo_href: https://proaccess:8890/docs_factory/utilities/file_functions.php?action=getFile&assn_ID=1&path=templates/Directors_Handbook/images-md/meadow.jpg
-  photo_id: photo-1
-  photo_local_path: templates/Directors_Handbook/images-md/meadow.jpg
-  byline: George Markle, Author, HOA Directors Survival Kit
-  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.png
-  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
-  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.pdf
-  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
-  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
 special_author_overrides:
   enabled: false
   budget:
@@ -146,5 +129,112 @@ special_author_overrides:
     garbage: 18
     gas: 9
     telecom: 3
+customized: true
+available_formats:
+  - docx
+  - pdf
+cover:
+  template: cover-example-1.svg
+  template_source: author
+  export_format: jpeg-high
+  export_quality: 0.9
+  author_omit_byline_permission: true
+  photo_path: docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
+  photo_id: photo-1
+  byline: George Markle, Author, HOA Directors Survival Kit
+  photo_href: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
+  photo_local_path: docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
+  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.png
+  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
+  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.pdf
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
+  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
+allow_ai_enhancement: true
+template_settings:
+  version: 1
+  definition: template-settings.json
+  definition_id: handbook_financial_examples
+  values:
+    operating_pct: 65
+    reserves_pct: 35
+    reserve_base_pct: 33
+    electricity: 6
+    water: 10
+    sewer: 8
+    garbage: 6
+    gas: 3
+    telecom: 1
+    ytd_months: 6
+    other_income_rate: 0.02
+    operating_cash_months: 1.5
+    reserve_cash_years: 2.2
+    receivable_ratio: 0.08
+    prepaid_expense_ratio: 0.05
+    payable_ratio: 0.12
+    prepaid_assessment_ratio: 0.18
+    roofs_life: 25
+    roofs_remaining: 18
+    roofs_allocation: 14
+    siding_life: 30
+    siding_remaining: 20
+    siding_allocation: 10
+    balconies_life: 25
+    balconies_remaining: 16
+    balconies_allocation: 6
+    asphalt_life: 20
+    asphalt_remaining: 12
+    asphalt_allocation: 10
+    sidewalks_life: 35
+    sidewalks_remaining: 25
+    sidewalks_allocation: 8
+    pipes_life: 40
+    pipes_remaining: 30
+    pipes_allocation: 8
+    pool_pump_life: 15
+    pool_pump_remaining: 10
+    pool_pump_allocation: 4
+    pool_filter_life: 12
+    pool_filter_remaining: 8
+    pool_filter_allocation: 3
+    pool_furniture_life: 12
+    pool_furniture_remaining: 7
+    pool_furniture_allocation: 2
+    pool_replaster_life: 15
+    pool_replaster_remaining: 12
+    pool_replaster_allocation: 6
+    tennis_surface_life: 10
+    tennis_surface_remaining: 6
+    tennis_surface_allocation: 4
+    tennis_replace_life: 30
+    tennis_replace_remaining: 20
+    tennis_replace_allocation: 3
+    club_roof_life: 30
+    club_roof_remaining: 20
+    club_roof_allocation: 5
+    club_siding_life: 25
+    club_siding_remaining: 15
+    club_siding_allocation: 4
+    club_refurbish_life: 20
+    club_refurbish_remaining: 15
+    club_refurbish_allocation: 6
+    fences_life: 25
+    fences_remaining: 18
+    fences_allocation: 7
+    elevators_life: 30
+    elevators_remaining: 20
+    elevators_allocation: 6
+    laundry_life: 15
+    laundry_remaining: 10
+    laundry_allocation: 4
+    lighting_life: 20
+    lighting_remaining: 12
+    lighting_allocation: 6
+    irrigation_life: 25
+    irrigation_remaining: 15
+    irrigation_allocation: 8
+    signage_life: 20
+    signage_remaining: 12
+    signage_allocation: 4
 
 ---

@@ -46,14 +46,42 @@ function deleteDirectoryRecursive($dir)
         }
     }
 
-    if (!rmdir($dir)) {
+    for ($attempt = 0; $attempt < 3; $attempt++) {
+        error_clear_last();
+        if (@rmdir($dir)) {
+            error_log("deleteDirectoryRecursive: Successfully removed directory: " . $dir);
+            return true;
+        }
         $lastError = error_get_last();
-        error_log("deleteDirectoryRecursive: Failed to remove directory: " . $dir . " - Error: " . ($lastError ? $lastError['message'] : 'Unknown error'));
-        return false;
+        // Finder can recreate metadata after the initial directory scan.
+        $remaining = scandir($dir);
+        if ($remaining === false) {
+            error_log("deleteDirectoryRecursive: Cannot inspect remaining entries: " . $dir);
+            return false;
+        }
+        $remaining = array_values(array_diff($remaining, ['.', '..']));
+        if (!$remaining || $attempt === 2) {
+            error_log("deleteDirectoryRecursive: Failed to remove directory: " . $dir . " - Error: " . ($lastError ? $lastError['message'] : 'Unknown error'));
+            return false;
+        }
+        foreach ($remaining as $name) {
+            $path = $dir . DIRECTORY_SEPARATOR . $name;
+            if (($name !== '.DS_Store' && $name !== 'Thumbs.db' && !str_starts_with($name, '._')) ||
+                (is_dir($path) && !is_link($path))) {
+                error_log("deleteDirectoryRecursive: Unexpected entry appeared during cleanup: " . $path);
+                return false;
+            }
+        }
+        error_log("deleteDirectoryRecursive: Retrying removal after OS metadata reappeared: " . $dir);
+        foreach ($remaining as $name) {
+            $path = $dir . DIRECTORY_SEPARATOR . $name;
+            if (!unlink($path)) {
+                error_log("deleteDirectoryRecursive: Failed to remove recreated metadata: " . $path);
+                return false;
+            }
+        }
     }
-
-    error_log("deleteDirectoryRecursive: Successfully removed directory: " . $dir);
-    return true;
+    return false;
 }
 
 /**
@@ -89,6 +117,25 @@ function packagePublishIsConflictCopyWithBaseSibling(string $fullPath): bool
     return file_exists(dirname($fullPath) . DIRECTORY_SEPARATOR . $base . $ext);
 }
 
+function packagePublishShouldSkipCopyEntry(string $fullPath): bool
+{
+    $name = basename($fullPath);
+    return packagePublishShouldSkipEntry($name)
+        || stripos($name, ' copy') !== false
+        || packagePublishIsConflictCopyWithBaseSibling($fullPath);
+}
+
+function packagePublishDirectoryIterator(string $path, int $mode = RecursiveIteratorIterator::SELF_FIRST): RecursiveIteratorIterator
+{
+    return new RecursiveIteratorIterator(
+        new RecursiveCallbackFilterIterator(
+            new RecursiveDirectoryIterator($path, RecursiveDirectoryIterator::SKIP_DOTS),
+            static fn(SplFileInfo $entry): bool => !packagePublishShouldSkipCopyEntry($entry->getPathname())
+        ),
+        $mode
+    );
+}
+
 function copyDirectoryRecursive($src, $dst, $replaceExisting = false)
 {
     require_once __DIR__ . '/publication_retirement.php';
@@ -117,18 +164,8 @@ function copyDirectoryRecursive($src, $dst, $replaceExisting = false)
 
     $files = array_diff(scandir($src), array('.', '..'));
     foreach ($files as $file) {
-        if (packagePublishShouldSkipEntry($file)) {
-            continue;
-        }
-
-        // Skip backup/duplicate files and folders containing " copy"
-        if (stripos($file, ' copy') !== false) {
-            continue;
-        }
         $srcPath = $src . DIRECTORY_SEPARATOR . $file;
-
-        // Ignore iCloud/Finder conflict copies like "examples 2" when base sibling exists.
-        if (packagePublishIsConflictCopyWithBaseSibling($srcPath)) {
+        if (packagePublishShouldSkipCopyEntry($srcPath)) {
             continue;
         }
 
@@ -377,19 +414,11 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
             }
 
             // Copy all files from images-md folder recursively
-            $images_iterator = new RecursiveIteratorIterator(
-                new RecursiveDirectoryIterator($images_md_path, RecursiveDirectoryIterator::SKIP_DOTS),
-                RecursiveIteratorIterator::SELF_FIRST
-            );
+            $images_iterator = packagePublishDirectoryIterator($images_md_path);
 
             foreach ($images_iterator as $file) {
                 $relative_path = substr($file->getRealPath(), strlen($images_md_path) + 1);
                 $destination = $package_images_path . '/' . $relative_path;
-
-                // Skip backup/duplicate files/folders containing " copy"
-                if (stripos($file->getFilename(), ' copy') !== false) {
-                    continue;
-                }
 
                 if ($file->isDir()) {
                     if (!is_dir($destination)) {
@@ -423,19 +452,11 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
             }
 
             // Copy all files from css-md folder recursively
-            $css_iterator = new RecursiveIteratorIterator(
-                new RecursiveDirectoryIterator($css_md_path, RecursiveDirectoryIterator::SKIP_DOTS),
-                RecursiveIteratorIterator::SELF_FIRST
-            );
+            $css_iterator = packagePublishDirectoryIterator($css_md_path);
 
             foreach ($css_iterator as $file) {
                 $relative_path = substr($file->getRealPath(), strlen($css_md_path) + 1);
                 $destination = $package_css_path . '/' . $relative_path;
-
-                // Skip backup/duplicate files/folders containing " copy"
-                if (stripos($file->getFilename(), ' copy') !== false) {
-                    continue;
-                }
 
                 if ($file->isDir()) {
                     // Create directory
@@ -467,10 +488,7 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
             if (!copyDirectoryRecursive($template_examples_path, $package_examples_path)) {
                 error_log("Packaging: Failed to copy existing " . $examplesFolderName . " folder");
             } else {
-                $examples_iterator = new RecursiveIteratorIterator(
-                    new RecursiveDirectoryIterator($package_examples_path, RecursiveDirectoryIterator::SKIP_DOTS),
-                    RecursiveIteratorIterator::LEAVES_ONLY
-                );
+                $examples_iterator = packagePublishDirectoryIterator($package_examples_path, RecursiveIteratorIterator::LEAVES_ONLY);
                 foreach ($examples_iterator as $file) {
                     if ($file->isFile()) {
                         $relative_path = substr($file->getRealPath(), strlen($package_examples_path) + 1);
@@ -521,10 +539,7 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
                     error_log("Packaging: Successfully copied resource folder: $item -> " . $examplesFolderName . "/$item");
 
                     // Track the moved folder and its contents
-                    $resource_iterator = new RecursiveIteratorIterator(
-                        new RecursiveDirectoryIterator($package_resource_path, RecursiveDirectoryIterator::SKIP_DOTS),
-                        RecursiveIteratorIterator::LEAVES_ONLY
-                    );
+                    $resource_iterator = packagePublishDirectoryIterator($package_resource_path, RecursiveIteratorIterator::LEAVES_ONLY);
 
                     foreach ($resource_iterator as $file) {
                         $relative_path = substr($file->getRealPath(), strlen($package_resource_path) + 1);
@@ -548,19 +563,11 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
             }
 
             // Copy all files from images-md folder to examples/images-md
-            $images_iterator = new RecursiveIteratorIterator(
-                new RecursiveDirectoryIterator($images_md_path, RecursiveDirectoryIterator::SKIP_DOTS),
-                RecursiveIteratorIterator::SELF_FIRST
-            );
+            $images_iterator = packagePublishDirectoryIterator($images_md_path);
 
             foreach ($images_iterator as $file) {
                 $relative_path = substr($file->getRealPath(), strlen($images_md_path) + 1);
                 $destination = $examples_images_path . '/' . $relative_path;
-
-                // Skip backup/duplicate files/folders containing " copy"
-                if (stripos($file->getFilename(), ' copy') !== false) {
-                    continue;
-                }
 
                 if ($file->isDir()) {
                     if (!is_dir($destination)) {
@@ -595,19 +602,11 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
             }
 
             // Copy all files from css-md folder to examples/css-md
-            $css_iterator = new RecursiveIteratorIterator(
-                new RecursiveDirectoryIterator($css_md_path, RecursiveDirectoryIterator::SKIP_DOTS),
-                RecursiveIteratorIterator::SELF_FIRST
-            );
+            $css_iterator = packagePublishDirectoryIterator($css_md_path);
 
             foreach ($css_iterator as $file) {
                 $relative_path = substr($file->getRealPath(), strlen($css_md_path) + 1);
                 $destination = $examples_css_path . '/' . $relative_path;
-
-                // Skip backup/duplicate files/folders containing " copy"
-                if (stripos($file->getFilename(), ' copy') !== false) {
-                    continue;
-                }
 
                 if ($file->isDir()) {
                     // Create directory
@@ -641,10 +640,7 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
                 error_log("Packaging: Failed to copy cover folder");
             } else {
                 // Track copied cover files
-                $cover_iterator = new RecursiveIteratorIterator(
-                    new RecursiveDirectoryIterator($package_cover_path, RecursiveDirectoryIterator::SKIP_DOTS),
-                    RecursiveIteratorIterator::LEAVES_ONLY
-                );
+                $cover_iterator = packagePublishDirectoryIterator($package_cover_path, RecursiveIteratorIterator::LEAVES_ONLY);
                 foreach ($cover_iterator as $file) {
                     if ($file->isFile()) {
                         $relative_path = substr($file->getRealPath(), strlen($package_cover_path) + 1);
@@ -672,10 +668,7 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
         $zip = new ZipArchive();
         if ($zip->open($zip_path, ZipArchive::CREATE | ZipArchive::OVERWRITE) === TRUE) {
             // Add all files from package folder to zip
-            $package_iterator = new RecursiveIteratorIterator(
-                new RecursiveDirectoryIterator($package_path, RecursiveDirectoryIterator::SKIP_DOTS),
-                RecursiveIteratorIterator::SELF_FIRST
-            );
+            $package_iterator = packagePublishDirectoryIterator($package_path);
 
             foreach ($package_iterator as $file) {
                 $file_path = $file->getRealPath();

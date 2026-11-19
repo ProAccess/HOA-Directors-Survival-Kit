@@ -89,6 +89,8 @@ try {
     putenv('CATALOG_REMOTE_URL=https://example.invalid');
     putenv('CATALOG_REMOTE_TOKEN=');
     importCheck(!catalogRemoteConfiguration()['available'], 'Missing credential must disable live publishing.');
+    putenv('CATALOG_REMOTE_URL');
+    importCheck(catalogRemoteConfiguration()['origin'] === 'https://hoakit.org', 'Default receiving hostname must match the deployed TLS certificate.');
 
     $manifest = json_encode([
         'template_id' => 'deploy', 'template_label' => 'Deploy', 'primary_publication' => 'guide',
@@ -106,6 +108,7 @@ try {
     $dir = $root . '/private/catalog-import/' . $author . '/' . $ready['releaseId'];
     $destination = $root . '/publications/authors/' . $author . '/templates/Deploy';
     importCheck($ready['status'] === 'ready' && $ready['authorId'] === $author, 'Stage must return a bound release review.');
+    importCheck($ready['publications'][0]['enabled'] === true, 'New publications must default to visible in review.');
     importCheck(!file_exists($destination) && !Db::fetchAll('SELECT pub_id FROM publications'), 'Staging must not publish files or rows.');
     importCheck(!file_exists($dir . '/upload.zip') && is_file($dir . '/package/_publications.json'), 'ZIP must be deleted after verified extraction.');
     importCheck((fileperms($dir) & 0777) === 0700 && (fileperms($dir . '/release.json') & 0777) === 0600, 'Private release permissions must be restrictive.');
@@ -125,6 +128,7 @@ try {
     importReject(fn() => $import->publish($stale['releaseId'], $stale['confirmation']), 'catalog changed after review');
     importCheck(file_get_contents($destination . '/Guide.md') === '# Version one', 'Stale review must leave live files untouched.');
     $replacement = $import->stage($zipPath, 'Deploy');
+    importCheck($replacement['publications'][0]['enabled'] === false, 'Review must reflect existing hidden visibility.');
     $replaced = $import->publish($replacement['releaseId'], $replacement['confirmation']);
     $row = Db::fetchOne('SELECT pub_id, pub_enable, pub_author_withdrawn FROM publications');
     importCheck((int)$row['pub_id'] === $id && (int)$row['pub_enable'] === 0 && (int)$row['pub_author_withdrawn'] === 1,
@@ -132,6 +136,24 @@ try {
     importCheck(!$replaced['result']['published'], 'Hidden catalog entries must not be reported as publicly published.');
     $backup = $root . '/private/catalog-import/' . $author . '/' . $replacement['releaseId'] . '/previous/Guide.md';
     importCheck(file_get_contents($backup) === '# Version one', 'Previous release must remain privately recoverable.');
+
+    $show = $import->stage($zipPath, 'Deploy');
+    $shown = $import->publish($show['releaseId'], $show['confirmation'], false);
+    $row = Db::fetchOne('SELECT pub_id, pub_enable, pub_author_withdrawn FROM publications');
+    importCheck($shown['result']['published'] && (int)$row['pub_id'] === $id && (int)$row['pub_enable'] === 1 && (int)$row['pub_author_withdrawn'] === 0,
+        'Explicit show must restore visibility without changing catalog identity.');
+    $hide = $import->stage($zipPath, 'Deploy');
+    $hidden = $import->publish($hide['releaseId'], $hide['confirmation'], true);
+    $row = Db::fetchOne('SELECT pub_enable, pub_author_withdrawn FROM publications');
+    importCheck(!$hidden['result']['published'] && (int)$row['pub_author_withdrawn'] === 1 && (int)$row['pub_enable'] === 1,
+        'Explicit hide must withdraw the publication without clearing administrator approval.');
+    importCheck($import->publish($hide['releaseId'], $hide['confirmation'], false) === $hidden,
+        'A completed release must not change visibility on repeated confirmation.');
+    importCheck(catalogDeploymentHiddenChoice([]) === null && catalogDeploymentHiddenChoice(['catalogHidden' => '0']) === false &&
+        catalogDeploymentHiddenChoice(['catalogHidden' => '1']) === true, 'Visibility choices must retain preserve/show/hide states.');
+    foreach (['true', '', 1, [], '2'] as $invalidChoice) {
+        importReject(fn() => catalogDeploymentHiddenChoice(['catalogHidden' => $invalidChoice]), 'Invalid catalog visibility choice');
+    }
 
     $tampered = $import->stage($zipPath, 'Deploy');
     file_put_contents($root . '/private/catalog-import/' . $author . '/' . $tampered['releaseId'] . '/package/Guide.md', 'tampered');
@@ -192,6 +214,8 @@ try {
         importZip($zipPath, [$path => 'bad']);
         importReject(fn() => $import->stage($zipPath, 'Deploy'), str_contains($path, '.php') ? 'executable' : ($path === '.env' || str_contains($path, '.htaccess') ? 'hidden' : (str_starts_with($path, '..') ? 'hidden' : 'unsafe path')));
     }
+    importZip($zipPath, ['images-md/.DS_Store' => 'Finder metadata']);
+    importReject(fn() => $import->stage($zipPath, 'Deploy'), 'hidden or traversing path: "images-md/.DS_Store"');
     importZip($zipPath, ['Guide.md' => 'one', 'guide.md' => 'two']);
     importReject(fn() => $import->stage($zipPath, 'Deploy'), 'case-conflicting');
     importZip($zipPath, ['Assets/one.md' => 'one', 'assets/two.md' => 'two']);
@@ -219,7 +243,40 @@ try {
     $zip->addFile($root . '/expanded-source', 'large.md');
     importCheck($zip->close(), 'Cannot finish expanded-size fixture.');
     importReject(fn() => $import->stage($zipPath, 'Deploy'), '512 MiB');
-    echo "PASS {$checks} archive, credential binding, staging, confirmation, recovery, identity and retry checks\n";
+    $multiManifest = json_decode($manifest, true, 512, JSON_THROW_ON_ERROR);
+    $multiManifest['template_id'] = 'multi';
+    $multiManifest['publications'][] = ['id' => 'second', 'label' => 'Second', 'entry_file' => 'Second.md', 'yaml_file' => 'Second_YAML.yaml'];
+    $multiFiles = $files;
+    $multiFiles['_publications.json'] = json_encode($multiManifest, JSON_THROW_ON_ERROR);
+    $multiFiles['Second.md'] = '# Second';
+    $multiFiles['Second_YAML.yaml'] = "title: Second\ndescription: Valid.\ncustomized: false\navailable_formats: [pdf]\n";
+    $multiFiles['examples/Second.pdf'] = '%PDF-1.4 fixture';
+    importZip($zipPath, $multiFiles);
+    $newHidden = $import->stage($zipPath, 'Multi');
+    $multiHidden = $import->publish($newHidden['releaseId'], $newHidden['confirmation'], true);
+    importCheck(!$multiHidden['result']['published'] && count($multiHidden['result']['publications']) === 2 &&
+        !in_array(false, array_column($multiHidden['result']['publications'], 'author_withdrawn'), true),
+        'A new multi-publication package must support hiding every entry on its first installation.');
+    Db::execute("UPDATE publications SET pub_author_withdrawn = 0 WHERE pub_template_folder = 'Multi' AND pub_publication_key = 'guide'");
+    $mixedReady = $import->stage($zipPath, 'Multi');
+    importCheck(array_column($mixedReady['publications'], 'enabled') === [true, false], 'Review must retain per-publication mixed visibility.');
+    $mixedResult = $import->publish($mixedReady['releaseId'], $mixedReady['confirmation']);
+    importCheck(array_column($mixedResult['result']['publications'], 'enabled') === [true, false], 'Default publication must preserve mixed visibility.');
+    $allShown = $import->stage($zipPath, 'Multi');
+    $allShownResult = $import->publish($allShown['releaseId'], $allShown['confirmation'], false);
+    importCheck($allShownResult['result']['published'], 'Explicit show must apply to every entry in a multi-publication package.');
+    $multiFiles['Second_YAML.yaml'] = "title: " . str_repeat('X', 10000) . "\ndescription: Valid.\ncustomized: false\navailable_formats: [pdf]\n";
+    importZip($zipPath, $multiFiles);
+    $visibilityRollback = $import->stage($zipPath, 'Multi');
+    $visibilityBefore = Db::fetchAll("SELECT pub_id, pub_enable, pub_author_withdrawn FROM publications WHERE pub_template_folder = 'Multi' ORDER BY pub_id");
+    try {
+        $import->publish($visibilityRollback['releaseId'], $visibilityRollback['confirmation'], true);
+        throw new RuntimeException('Visibility rollback fixture did not fail.');
+    } catch (mysqli_sql_exception $expected) {
+        importCheck(Db::fetchAll("SELECT pub_id, pub_enable, pub_author_withdrawn FROM publications WHERE pub_template_folder = 'Multi' ORDER BY pub_id") === $visibilityBefore,
+            'A failed multi-publication update must roll back earlier visibility changes in the same release.');
+    }
+    echo "PASS {$checks} archive, credential binding, staging, confirmation, visibility, recovery, identity and retry checks\n";
 } finally {
     foreach ($savedEnv as $key => $value) putenv($value === false ? $key : $key . '=' . $value);
     foreach (array_merge($tables, ['publication_retirements']) as $table) Db::execute("DROP TEMPORARY TABLE IF EXISTS $table");

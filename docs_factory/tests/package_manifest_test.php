@@ -36,11 +36,52 @@ $settingsDefinition = json_encode(['version' => 1, 'id' => 'example', 'title' =>
     'inputs' => [], 'fields' => [['id' => 'amount', 'label' => 'Amount', 'type' => 'number', 'default_value' => 1]],
     'tables' => [], 'checks' => []]);
 file_put_contents($root . '/Binder/template-settings.json', $settingsDefinition);
+foreach (['images-md', 'css-md'] as $folder) {
+    $assetRoot = $root . '/Binder/' . $folder;
+    mkdir($assetRoot . '/nested', 0755, true);
+    file_put_contents($assetRoot . '/asset.txt', 'retained resource');
+    file_put_contents($assetRoot . '/Standalone 2.txt', 'retained numbered resource');
+    foreach (['.DS_Store', 'Thumbs.db', '._asset.txt', '~$asset.txt', '.template-settings.lock'] as $metadataFile) {
+        file_put_contents($assetRoot . '/' . $metadataFile, 'metadata');
+        file_put_contents($assetRoot . '/nested/' . $metadataFile, 'nested metadata');
+    }
+    foreach (['assets', 'assets 2', 'assets copy', '._metadata'] as $directory) {
+        mkdir($assetRoot . '/' . $directory);
+        file_put_contents($assetRoot . '/' . $directory . '/resource.txt', 'resource');
+    }
+}
 
 // Catalog metadata functions (no database or HTTP dispatcher is involved)
 require_once dirname(__DIR__) . '/utilities/catalog_submission.php';
 $catalog = file_get_contents(dirname(__DIR__) . '/utilities/catalog_submission.php');
 try {
+    $copySource = $root . '/copy-source-fixture';
+    $copyDestination = $root . '/copy-destination-fixture';
+    mkdir($copySource);
+    mkdir($copySource . '/examples');
+    file_put_contents($copySource . '/examples/Guide.pdf', 'original PDF');
+    mkdir($copySource . '/examples 2');
+    file_put_contents($copySource . '/examples 2/Guide.pdf', 'Finder conflict PDF');
+    mkdir($copySource . '/assets copy');
+    file_put_contents($copySource . '/assets copy/image.png', 'backup image');
+    file_put_contents($copySource . '/Guide.md', 'original guide');
+    file_put_contents($copySource . '/Guide 2.md', 'Finder conflict guide');
+    file_put_contents($copySource . '/Standalone 2.md', 'numbered file without a base sibling');
+    file_put_contents($copySource . '/Guide copy.md', 'backup guide');
+    file_put_contents($copySource . '/.DS_Store', 'system metadata');
+    file_put_contents($copySource . '/._Guide.md', 'AppleDouble metadata');
+    checkPackage(copyDirectoryRecursive($copySource, $copyDestination), 'catalog copy succeeds with Finder conflicts and backup entries');
+    checkPackage(catalogPackageFingerprint($copySource) === catalogPackageFingerprint($copyDestination),
+        'catalog verification uses the same exclusions as copying, including examples 2');
+    checkPackage(!file_exists($copyDestination . '/examples 2') && !file_exists($copyDestination . '/Guide 2.md')
+        && !file_exists($copyDestination . '/assets copy') && !file_exists($copyDestination . '/Guide copy.md')
+        && !file_exists($copyDestination . '/.DS_Store') && !file_exists($copyDestination . '/._Guide.md'),
+        'catalog copy preserves existing duplicate and system-file exclusions');
+    checkPackage(is_file($copyDestination . '/Standalone 2.md'), 'numbered files without base siblings are retained');
+    $copyHash = catalogPackageFingerprint($copySource);
+    file_put_contents($copyDestination . '/examples/Guide.pdf', 'corrupted PDF');
+    checkPackage($copyHash !== catalogPackageFingerprint($copyDestination), 'catalog verification still rejects changed publication content');
+
     $missingMetadata = validateTemplateMetadata(['title' => '', 'description' => ''], 'Binder');
     checkPackage(str_contains($missingMetadata['issues'][0], 'Enter a Title in Finalize Publication Info'), 'missing title identifies the author field to complete');
     checkPackage(str_contains($missingMetadata['issues'][1], 'Enter a Description in Finalize Publication Info')
@@ -61,7 +102,34 @@ try {
     checkPackage($zip->getFromName('Cover_Inserts_YAML.yaml') === $yaml, 'ZIP preserves complete source YAML');
     checkPackage($zip->getFromName('Spine_YAML.yaml') !== false, 'ZIP includes secondary publication YAML');
     checkPackage($zip->getFromName('template-settings.json') === $settingsDefinition, 'ZIP includes the validated settings definition without modification');
+    foreach (['images-md', 'css-md', 'examples/images-md', 'examples/css-md'] as $folder) {
+        checkPackage($zip->getFromName($folder . '/asset.txt') === 'retained resource' &&
+            $zip->getFromName($folder . '/Standalone 2.txt') === 'retained numbered resource' &&
+            $zip->getFromName($folder . '/assets/resource.txt') === 'resource', "$folder retains required resources");
+        checkPackage($zip->locateName($folder . '/.DS_Store') === false &&
+            $zip->locateName($folder . '/nested/.DS_Store') === false &&
+            $zip->locateName($folder . '/nested/Thumbs.db') === false &&
+            $zip->locateName($folder . '/nested/._asset.txt') === false &&
+            $zip->locateName($folder . '/nested/~$asset.txt') === false &&
+            $zip->locateName($folder . '/nested/.template-settings.lock') === false &&
+            $zip->locateName($folder . '/assets copy/resource.txt') === false &&
+            $zip->locateName($folder . '/assets 2/resource.txt') === false &&
+            $zip->locateName($folder . '/._metadata/resource.txt') === false,
+            "$folder excludes metadata and prunes excluded directory subtrees");
+        checkPackage(!file_exists($package . '/' . $folder . '/.DS_Store') &&
+            !is_dir($package . '/' . $folder . '/assets copy'), "$folder is clean in the unpacked local catalog package too");
+    }
     $zip->close();
+    HOAKit\CatalogPackageImport::extractArchive($result['zip_path'], $root . '/received-package');
+    checkPackage(file_get_contents($root . '/received-package/images-md/asset.txt') === 'retained resource',
+        'generated ZIP passes the real live-import extractor without relaxing hidden-path validation');
+    file_put_contents($package . '/images-md/.DS_Store', 'late Finder metadata');
+    file_put_contents($package . '/examples/images-md/._asset.txt', 'late AppleDouble metadata');
+    $zipCandidates = [];
+    foreach (packagePublishDirectoryIterator($package) as $entry) $zipCandidates[] = $entry->getPathname();
+    checkPackage(!in_array($package . '/images-md/.DS_Store', $zipCandidates, true) &&
+        !in_array($package . '/examples/images-md/._asset.txt', $zipCandidates, true),
+        'final ZIP iterator also excludes metadata arriving after resources were copied');
 
     mkdir($root . '/Binder/examples');
     file_put_contents($root . '/Binder/examples/Cover Inserts.pdf', 'Ready PDF');

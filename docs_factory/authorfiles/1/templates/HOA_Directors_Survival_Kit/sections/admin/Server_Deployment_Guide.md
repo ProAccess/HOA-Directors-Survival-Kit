@@ -161,26 +161,80 @@ passwords or run commands each time you publish.
 2. Open **Publish**, select the updated publication, and run **Test Publish**.
    Customized publications must pass testing before packaging. Publications with
    fixed downloads use the app's download-readiness check instead.
-3. Click **Publish…** to open **Template Ready for Packaging**.
-4. Complete **Finalize Publication Info**, then click **Package Template**.
-5. Choose the destination:
-   - **Local development catalog** updates only the catalog on this computer.
-     Click **Submit Package**.
-   - **Live website** prepares an update for the website shown beside that choice.
-     Click **Prepare live publication**.
-6. For a live update, review the website address, author account, publications, and
-   whether an existing package will be replaced. Nothing is published during this
-   preparation step. Click **Publish to live website** only when the details are right.
+3. In the publication's row, click **Publish…**. This switches to the packaging
+   screen, identified by the heading **Template Ready for Packaging**; that heading
+   is not a button or menu item. Confirm the template name and path shown below it.
+4. Click **Finalize Publication Info**. Review the publication properties in the
+   dialog and click **Save Publication Properties** to save any changes.
+   In text fields, use **Command-Z** to undo and **Shift-Command-Z** to redo on
+   a Mac; on Windows or Linux, use **Ctrl-Z** and **Ctrl-Y**.
+   Undo and redo apply to the active text field. Each field retains up to
+   50 edit groups while the form remains open.
+5. Back on the packaging screen, click **Package Template** and wait for the green
+   check mark beneath that button. This creates the package on the development
+   computer; it does not submit it to either catalog. If you change publication
+   properties or template files afterward, create the package again.
+   The publishing button stays disabled until packaging succeeds for the selected
+   template. Selecting another template, starting a repackage, or saving its
+   publication properties disables publishing again; an older ZIP on disk does
+   not bypass this step.
+6. Under **Publication destination**, choose where the package should go:
+   - **Local development catalog** is selected by default. The rightmost button
+     reads **Publish to Local Catalog**. Click it to submit to this computer's catalog.
+     A spinner appears beneath the button while the request is processing;
+     wait for the submission result before continuing.
+   - **Live website — https://hoakit.org** selects the live destination. The
+     same rightmost button changes to **Publish to Live Website…**, and
+     **Don't show in catalog yet** appears beside it. Click the publishing button
+     to upload and validate the package privately on the live site; it does not
+     activate the release yet. A spinner identifies the current activity. During
+     upload, a progress bar shows the measured percentage, MB sent and total,
+     average upload speed, elapsed time, and estimated time remaining for the
+     upload. At 100%, the message changes to waiting for live website validation;
+     **100% uploaded does not mean published**. Read the ready-for-confirmation
+     message or error beneath the controls.
+7. After live preparation succeeds, a review panel appears on the same screen.
+   Check the website address, receiving author account, publications, and whether
+   an existing package will be replaced. Review **Don't show in catalog yet**:
+   unless you have already changed it, it reflects existing visibility after
+   preparation; new publications default to visible. A mixed checkbox means
+   the package contains both shown and hidden
+   publications. Leave the checkbox unchanged to preserve those individual
+   settings, check it to hide every publication in the package, or clear it to
+   show every publication, including previously hidden entries.
+   Nothing has been published yet.
+   Click **Confirm Live Publication** to activate the reviewed release, or
+   **Cancel preparation** to dismiss the review without publishing.
+   The action row reads **Confirm Live Publication**, **Check live publication
+   status**, then **Cancel preparation**. The top three preparation buttons stay
+   disabled while this release awaits confirmation. Cancel preparation before
+   editing publication information or rebuilding the package. Successful
+   publication also unlocks those buttons; an uncertain result keeps them locked
+   so you can check status first. After success, the status button remains available.
+   Confirmation and status checks also show a spinner while running. Wait for
+   the final result; a ready-for-confirmation message is not publication success.
+
+The check marks beneath **Finalize Publication Info** and **Package Template**
+are not evidence of a live publication. Read the submission result after the final
+action. Use **Return to Publish** above the template summary to return to the
+publication list.
+
+Hover over the destination labels, action buttons, or **Don't show in catalog yet**
+for a tooltip explaining what each control does. The publishing button's tooltip
+changes with the selected destination.
 
 If **Live website** is unavailable, ask your technical contact to complete
 "Live Catalog Publishing" in the
 [Server Deployment Technical Reference](Server_Deployment_Technical_Reference.md).
 Local publishing remains available.
 
-**A hidden publication stays hidden.** Updating a package does not override an
-administrator's visibility setting or an author's decision to hide it. Read the
-completion message: installing a package and making it visible to members are
-separate things.
+**A hidden publication stays hidden unless you explicitly change live visibility.**
+Local updates preserve administrator and author visibility settings. Live updates
+also preserve them by default; changing the live checkbox applies your choice
+to every publication in that package. Clearing it can restore both administrator
+approval and author visibility, so review that choice carefully. Read the completion
+message: installing a package and making it visible to members are separate things.
+Hiding a catalog listing does not make the installed files private.
 
 **If the connection drops after you confirm, do not immediately publish again.**
 Click **Check live publication status** first. If the result says the operation

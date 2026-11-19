@@ -10,6 +10,20 @@
 .vscode/
 .DS_Store
 */.DS_Store
+._*
+Thumbs.db
+_notes/
+
+# Temporary test sandboxes, not application code or production runtime data.
+/.author-catalog-test-*/
+/.catalog-freeze-*/
+/.catalog-submit-*/
+/.package-manifest-*/
+/docs_factory/tests/.ai_usage_fixture_*/
+
+# Generated download archives and a legacy local image backup.
+/docs_factory/gendocs/*.zip
+/docs_factory/images copy delete this/
 
 # Local diagnostics and logs
 phpinfo.php

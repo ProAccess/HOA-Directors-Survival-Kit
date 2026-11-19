@@ -54,6 +54,7 @@ final class CatalogPackageImport
                 if (!in_array($entry['pub_publication_key'], $keys, true)) {
                     throw new \RuntimeException('This release omits an existing catalog publication. Retain its manifest entry or remove it from the catalog before replacing the package.');
                 }
+                $existingByKey = array_column($existing, null, 'pub_publication_key');
             }
             $job = [
                 'id' => $id, 'authorId' => $this->authorId, 'templateName' => $templateName,
@@ -63,6 +64,9 @@ final class CatalogPackageImport
                 'publications' => array_map(static fn(array $entry): array => [
                     'id' => $entry['publication']['id'], 'title' => $entry['metadata']['title'],
                     'entryFile' => $entry['publication']['entry_file'],
+                    'enabled' => !isset($existingByKey[$entry['publication']['id']]) ||
+                        ((int)$existingByKey[$entry['publication']['id']]['pub_enable'] === 1 &&
+                        (int)$existingByKey[$entry['publication']['id']]['pub_author_withdrawn'] === 0),
                 ], $details['entries']),
                 'replacing' => count($existing) > 0 || is_dir($this->destination($templateName)),
             ];
@@ -96,7 +100,7 @@ final class CatalogPackageImport
                 $parts = explode('/', $path);
                 $prefix = '';
                 foreach ($parts as $partIndex => $part) {
-                    if ($part === '' || str_starts_with($part, '.')) throw new \RuntimeException('ZIP contains a hidden or traversing path.');
+                    if ($part === '' || str_starts_with($part, '.')) throw new \RuntimeException('ZIP contains a hidden or traversing path: "' . $name . '".');
                     $prefix .= ($prefix === '' ? '' : '/') . $part;
                     $nodeKey = strtolower($prefix);
                     $directory = $partIndex < count($parts) - 1 || str_ends_with($name, '/');
@@ -158,7 +162,7 @@ final class CatalogPackageImport
         return $this->publicStatus($this->read($this->directory($id)));
     }
 
-    public function publish(string $id, string $confirmation): array
+    public function publish(string $id, string $confirmation, ?bool $catalogHidden = null): array
     {
         $dir = $this->directory($id);
         $lock = fopen($dir . '/lock', 'c');
@@ -182,7 +186,7 @@ final class CatalogPackageImport
             $job['status'] = 'applying';
             $this->write($dir, $job);
             try {
-                $result = \submitCatalogPackage($this->authorId, $job['templateName'], $dir . '/package', $this->publicationsRoot, $dir . '/previous', true);
+                $result = \submitCatalogPackage($this->authorId, $job['templateName'], $dir . '/package', $this->publicationsRoot, $dir . '/previous', true, $catalogHidden);
             } catch (\Throwable $error) {
                 $job['status'] = 'failed';
                 $job['message'] = $error->getMessage();

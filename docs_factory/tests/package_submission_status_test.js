@@ -33,7 +33,7 @@ context.displayPackageSubmissionOutcome({
 assert.match(indicator.textContent, /validation issues/);
 assert.match(alerts.at(-1).message, /Missing description/);
 assert.match(alerts.at(-1).message, /Your package was submitted/);
-assert.match(alerts.at(-1).message, /Finalize Publication Info.*Save Publication Properties.*Package Template.*Submit Package/);
+assert.match(alerts.at(-1).message, /Finalize Publication Info.*Save Publication Properties.*Package Template.*publishing button for your selected destination/);
 assert.match(alerts.at(-1).message, /not visible to users/);
 assert.match(alerts.at(-1).message, /catalog administrator must enable it/);
 context.displayPackageSubmissionOutcome({
@@ -58,3 +58,158 @@ assert.equal(alerts.length, alertCount);
 assert.ok(source.indexOf('displayPackageSubmissionOutcome(publishResult ||') < source.indexOf('// Step 5: Send email notification'));
 assert.doesNotMatch(source, /disabled due to validation issues/);
 console.log('PASS disabled, validation-failed, enabled, failed, and notification-independent submission statuses');
+
+const submitStart = source.indexOf('    async function submitPackage()');
+const submitEnd = source.indexOf('\n    /**', submitStart);
+assert.ok(submitStart >= 0 && submitEnd > submitStart);
+
+async function checkSubmissionSpinner(response, reject = false) {
+    let markup = '';
+    const status = {
+        style: {},
+        get innerHTML() { return markup; },
+        set innerHTML(value) { markup = value; },
+        set textContent(value) { markup = value; },
+        querySelector: () => markup.includes('<img') ? {} : null,
+    };
+    let finish;
+    const request = new Promise((resolve, fail) => { finish = reject ? fail : resolve; });
+    const sandbox = vm.createContext({
+        document: {getElementById: id => id === 'submitCheckmark' ? status : null},
+        window: {currentTemplateData: {name: 'Guide', packageReady: true}, HOA_CONFIG: {session: {authorId: 1}}},
+        FormData,
+        console: {log() {}, warn() {}, error() {}},
+        hoaFetch: () => request,
+        showAlert() {},
+    });
+    vm.runInContext(source.slice(submitStart, submitEnd), sandbox);
+    const submitting = sandbox.submitPackage();
+    assert.match(status.innerHTML, /processing\.gif/);
+    assert.match(status.innerHTML, /alt="Submitting package"/);
+    assert.equal(status.style.visibility, 'visible');
+    finish(response);
+    await submitting;
+    assert.doesNotMatch(status.innerHTML, /processing\.gif/);
+    assert.equal(status.style.visibility, 'hidden');
+}
+
+(async () => {
+    const readinessStart = source.indexOf('    function setTemplatePackageReadiness(');
+    const packageStart = source.indexOf('    async function packageTemplate(');
+    const packageEnd = source.indexOf('\n    /**', packageStart);
+    const initializeStart = source.indexOf('    async function initializePackagePublish(');
+    const initializeEnd = source.indexOf('\n    /**', initializeStart);
+    assert.ok(readinessStart >= 0 && packageStart >= 0 && packageEnd > packageStart && initializeStart >= 0);
+    const packageSource = source.slice(readinessStart, start) +
+        source.slice(initializeStart, initializeEnd) + source.slice(packageStart, packageEnd) +
+        source.slice(submitStart, submitEnd);
+    function packageFixture() {
+        const nodes = Object.fromEntries(['submitPackageBtn', 'packageTemplateBtn', 'finalizePublicationInfoBtn',
+            'packageCheckmark', 'finalizeCheckmark', 'submitCheckmark', 'selectedTemplateInfo',
+            'templateActionButtons', 'validateTemplateButton', 'catalogDestinationLive'].map(id =>
+            [id, {style: {}, disabled: false, checked: false, innerHTML: '', textContent: ''}]));
+        let finish;
+        const request = new Promise((resolve, reject) => { finish = {resolve, reject}; });
+        const calls = [];
+        const notices = [];
+        let livePrepares = 0;
+        const fixture = vm.createContext({
+            window: {
+                currentTemplateData: {name: 'Guide', path: 'Guide/Guide.md'},
+                HOACatalogDeployment: {reset() {}, configure: async () => {}, isBusy: () => false,
+                    prepare: async () => { livePrepares++; }},
+            },
+            document: {getElementById: id => nodes[id], querySelector: () => null},
+            console: {log() {}, error() {}},
+            detectAvailableFormats: async () => 'PDF',
+            hoaFetch: (...args) => { calls.push(args); return request; },
+            showAlert: (...args) => notices.push(args),
+        });
+        vm.runInContext(packageSource, fixture);
+        return {nodes, calls, notices, finish, fixture, livePrepares: () => livePrepares};
+    }
+
+    for (const live of [false, true]) {
+        const f = packageFixture();
+        f.nodes.catalogDestinationLive.checked = live;
+        await f.fixture.submitPackage();
+        assert.equal(f.calls.length, 0, 'Unpackaged templates must not start local requests.');
+        assert.equal(f.livePrepares(), 0, 'Unpackaged templates must not start a live upload.');
+        assert.equal(f.notices.at(-1)[1], 'Package Required');
+    }
+
+    const f = packageFixture();
+    f.fixture.setTemplatePackageReadiness(false);
+    assert.equal(f.nodes.submitPackageBtn.disabled, true);
+    const packaging = f.fixture.packageTemplate();
+    assert.equal(f.nodes.submitPackageBtn.disabled, true, 'Publishing must stay disabled while packaging.');
+    assert.equal(f.fixture.window.currentTemplateData.packageInProgress, true);
+    await f.fixture.packageTemplate();
+    assert.equal(f.calls.length, 1, 'Repeated packaging clicks must not start overlapping requests.');
+    await f.fixture.submitPackage();
+    assert.equal(f.calls.length, 1, 'Submission while packaging must not start a request.');
+    f.finish.resolve({ok: true, json: async () => ({success: true, packageFile: 'Guide.zip'})});
+    await packaging;
+    assert.equal(f.fixture.window.currentTemplateData.packageReady, true);
+    assert.equal(f.fixture.window.currentTemplateData.packageInProgress, false);
+    assert.equal(f.nodes.submitPackageBtn.disabled, false, 'Only successful packaging enables publishing.');
+    assert.equal(f.nodes.packageTemplateBtn.disabled, false);
+    assert.equal(f.nodes.finalizePublicationInfoBtn.disabled, false);
+    f.nodes.catalogDestinationLive.checked = true;
+    await f.fixture.submitPackage();
+    assert.equal(f.livePrepares(), 1, 'A successfully packaged template can proceed to live preparation.');
+    f.fixture.setTemplatePackageReadiness(false);
+    assert.equal(f.nodes.submitPackageBtn.disabled, true, 'Saving publication changes must require repackaging.');
+    assert.equal(f.nodes.packageCheckmark.style.visibility, 'hidden');
+    await f.fixture.submitPackage();
+    assert.equal(f.livePrepares(), 1);
+    f.fixture.setTemplatePackageReadiness(true);
+    await f.fixture.initializePackagePublish({name: 'Second', path: 'Second/Second.md'});
+    assert.equal(f.nodes.submitPackageBtn.disabled, true, 'A new selection must not inherit the previous package success.');
+    assert.equal(f.fixture.window.currentTemplateData.packageReady, false);
+    assert.equal(f.nodes.finalizeCheckmark.style.visibility, 'hidden');
+
+    for (const failure of ['backend', 'http', 'json', 'network', 'properties-changed']) {
+        const failed = packageFixture();
+        failed.fixture.setTemplatePackageReadiness(true);
+        const run = failed.fixture.packageTemplate();
+        assert.equal(failed.nodes.submitPackageBtn.disabled, true, 'Repackaging must immediately invalidate an earlier successful ZIP.');
+        if (failure === 'network') {
+            failed.finish.reject(new Error('Disconnected'));
+        } else {
+            if (failure === 'properties-changed') failed.fixture.setTemplatePackageReadiness(false);
+            failed.finish.resolve({ok: failure !== 'http', json: async () => {
+                if (failure === 'json') throw new Error('Invalid JSON');
+                return {success: failure === 'properties-changed', message: 'Package failed'};
+            }});
+        }
+        await run;
+        assert.equal(failed.nodes.submitPackageBtn.disabled, true, `${failure} must not enable publishing.`);
+        assert.equal(failed.fixture.window.currentTemplateData.packageReady, false);
+        assert.equal(failed.fixture.window.currentTemplateData.packageInProgress, false);
+        assert.ok(failed.notices.length > 0, `${failure} must surface an explicit error.`);
+    }
+    const publishSource = fs.readFileSync(path.join(__dirname, '../../pages/publish.php'), 'utf8');
+    assert.match(publishSource, /if \(authorProperties && window\.currentTemplateData\?\.name === lastSelection\.publicationName\) \{\s*setTemplatePackageReadiness\(false\);/,
+        'Saving the selected template publication properties must invalidate its package.');
+    console.log('PASS package prerequisite for local/live, successful packaging, in-flight/failure guards, selection reset and metadata invalidation');
+
+    await checkSubmissionSpinner({ok: false, status: 403});
+    await checkSubmissionSpinner(new Error('Network failed'), true);
+    // The existing outcome renderer must replace the spinner, not leave it below the result.
+    let markup = '<img src="processing.gif">';
+    const outcomeStatus = {
+        style: {},
+        get innerHTML() { return markup; },
+        set textContent(value) { markup = value; },
+    };
+    const sandbox = vm.createContext({
+        document: {getElementById: () => outcomeStatus},
+        showAlert() {},
+    });
+    vm.runInContext(source.slice(start, end), sandbox);
+    sandbox.displayPackageSubmissionOutcome({success: true, published: true, validation: {valid: true}});
+    assert.equal(outcomeStatus.innerHTML, '✓ Submitted and enabled');
+    assert.equal(outcomeStatus.style.visibility, 'visible');
+    console.log('PASS submission spinner appears while pending, clears on early/network failure, and is replaced by success');
+})().catch(error => { console.error(error); process.exitCode = 1; });

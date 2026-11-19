@@ -35,6 +35,14 @@ foreach ($rows as $row) {
 $path_publications = getenv('FIXTURE_ROOT') . '/publications/';
 $path_authorfiles = getenv('FIXTURE_ROOT') . '/authorfiles/';
 if (!empty($_POST['fixtureRemoteAddress'])) $_SERVER['REMOTE_ADDR'] = '198.51.100.1';
+if (!empty($_POST['fixtureOriginalHeadersOnly'])) {
+    unset($_SERVER['HTTP_AUTHORIZATION'], $_SERVER['REDIRECT_HTTP_AUTHORIZATION']);
+}
+if (!empty($_POST['fixtureRedirectedHeader'])) {
+    $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] = $_SERVER['HTTP_AUTHORIZATION'] ?? '';
+    $_SERVER['HTTP_AUTHORIZATION'] = '';
+}
+if (!empty($_POST['fixtureConflictingHeader'])) $_SERVER['HTTP_AUTHORIZATION'] = 'Bearer incorrect';
 if (!empty($_POST['fixturePending'])) {
     $_SESSION['catalog_deployments']['fixture-release'] = ['author' => 98, 'origin' => 'https://example.invalid'];
 }
@@ -66,8 +74,18 @@ $request = static function (string $endpoint, array $post, bool $https = true, ?
         CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 20, CURLOPT_PROXY => '']);
     $body = curl_exec($curl);
     $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
+    $contentType = (string)curl_getinfo($curl, CURLINFO_CONTENT_TYPE);
     curl_close($curl);
-    $result = json_decode($body ?: '', true);
+    if (str_contains($contentType, 'application/x-ndjson')) {
+        $events = array_map(fn($line) => json_decode($line, true, 512, JSON_THROW_ON_ERROR), explode("\n", trim($body)));
+        endpointCheck($events[0]['type'] === 'progress' && $events[0]['progress']['phase'] === 'preparing',
+            'Streaming must begin with a preparation event.');
+        $last = $events[array_key_last($events)];
+        endpointCheck($last['type'] === 'result', 'Streaming must end with a structured result, including on failure.');
+        $result = $last['result'];
+    } else {
+        $result = json_decode($body ?: '', true);
+    }
     endpointCheck(is_array($result), "Endpoint returned non-JSON HTTP $status: $body");
     return [$status, $result];
 };
@@ -94,6 +112,15 @@ try {
     $zip->addFromString('Guide_YAML.yaml', "title: Guide\ndescription: Useful.\ncustomized: false\navailable_formats: [pdf]\n");
     $zip->addFromString('examples/Guide.pdf', '%PDF-1.4 fixture');
     $zip->close();
+    foreach (['fixtureOriginalHeadersOnly', 'fixtureRedirectedHeader'] as $headerPath) {
+        [$status, $probe] = $request('catalog_import.php', ['action' => 'status', 'releaseId' => 'diagnostic', $headerPath => '1']);
+        endpointCheck($status === 409 && str_contains($probe['error'] ?? '', 'Invalid release identifier'),
+            'Valid bearer authentication must survive the ' . $headerPath . ' Apache header path.');
+        [$status, $probe] = $request('catalog_import.php', ['action' => 'status', 'releaseId' => 'diagnostic', $headerPath => '1'], true, 'wrong');
+        endpointCheck($status === 403 && !$probe['success'], 'Header fallback must still reject an incorrect credential.');
+    }
+    [$status, $probe] = $request('catalog_import.php', ['action' => 'status', 'releaseId' => 'diagnostic', 'fixtureConflictingHeader' => '1']);
+    endpointCheck($status === 403 && !$probe['success'], 'Raw headers must not override a nonempty conflicting server Authorization value.');
     [$status, $ready] = $request('catalog_import.php', ['action' => 'stage', 'authorId' => '1', 'templateName' => 'Deploy',
         'package' => new CURLFile("$root/package.zip", 'application/zip', 'package.zip')]);
     endpointCheck($status === 200 && ($ready['status'] ?? '') === 'ready' && $ready['authorId'] === 99, 'Multipart staging failed: ' . ($ready['error'] ?? "HTTP $status"));
@@ -105,6 +132,21 @@ try {
     endpointCheck($status === 200 && $retry === $completed, 'Receiver retries must return the stored completion receipt.');
     [$status, $receipt] = $request('catalog_import.php', ['action' => 'status', 'releaseId' => $ready['releaseId']]);
     endpointCheck($status === 200 && $receipt === $completed, 'Receiver status must recover the exact receipt after uncertain transport.');
+    [$status, $hiddenReady] = $request('catalog_import.php', ['action' => 'stage', 'templateName' => 'Deploy',
+        'package' => new CURLFile("$root/package.zip", 'application/zip', 'package.zip')]);
+    endpointCheck($status === 200 && $hiddenReady['publications'][0]['enabled'] === true, 'Live review must report current visibility.');
+    [$status, $badChoice] = $request('catalog_import.php', ['action' => 'publish', 'releaseId' => $hiddenReady['releaseId'],
+        'confirmation' => $hiddenReady['confirmation'], 'catalogHidden' => 'false']);
+    endpointCheck($status === 409 && !$badChoice['success'], 'Invalid visibility must be rejected before activation.');
+    [$status, $hiddenReceipt] = $request('catalog_import.php', ['action' => 'publish', 'releaseId' => $hiddenReady['releaseId'],
+        'confirmation' => $hiddenReady['confirmation'], 'catalogHidden' => '1']);
+    endpointCheck($status === 200 && !$hiddenReceipt['result']['published'], 'HTTP confirmation must apply the hidden choice.');
+    [$status, $showReady] = $request('catalog_import.php', ['action' => 'stage', 'templateName' => 'Deploy',
+        'package' => new CURLFile("$root/package.zip", 'application/zip', 'package.zip')]);
+    endpointCheck($status === 200 && $showReady['publications'][0]['enabled'] === false, 'Review must preserve hidden defaults.');
+    [$status, $shownReceipt] = $request('catalog_import.php', ['action' => 'publish', 'releaseId' => $showReady['releaseId'],
+        'confirmation' => $showReady['confirmation'], 'catalogHidden' => '0']);
+    endpointCheck($status === 200 && $shownReceipt['result']['published'], 'HTTP confirmation must apply the shown choice.');
     [$status, $disabled] = $request('catalog_import.php', ['action' => 'status'], true, null, 'author', 'development');
     endpointCheck($status === 403 && !$disabled['success'], 'Import receiver must be disabled on developer installations.');
     foreach ([
@@ -118,6 +160,10 @@ try {
     }
     [$status, $config] = $request('catalog_deployment_actions.php', ['action' => 'configuration', 'csrf' => 'fixture-csrf'], true, null, 'author', 'development');
     endpointCheck($status === 200 && !$config['available'] && !isset($config['token']), 'Unconfigured proxy must report setup without exposing credentials.');
+    [$status, $streamedError] = $request('catalog_deployment_actions.php', ['action' => 'stage', 'csrf' => 'fixture-csrf',
+        'progress' => '1', 'templateName' => 'Missing'], true, null, 'author', 'development');
+    endpointCheck($status === 200 && !$streamedError['success'] && !empty($streamedError['error']),
+        'An error after flushed progress must remain an explicit terminal failure rather than a false success.');
     [$status, $foreign] = $request('catalog_deployment_actions.php', ['action' => 'status', 'csrf' => 'fixture-csrf',
         'releaseId' => 'fixture-release', 'fixturePending' => '1'], true, null, 'author', 'development');
     endpointCheck($status === 409 && str_contains($foreign['error'], 'current login'), 'Proxy must reject releases bound to another local account.');

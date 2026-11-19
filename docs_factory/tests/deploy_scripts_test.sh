@@ -37,6 +37,27 @@ echo '{"template_id":"guide"}' > "$GUIDE/_publications.json"
 echo "# Guide" > "$GUIDE/Guide.md"
 echo "local package" > "$GUIDE/1_Guide/stale.txt"
 echo "zip" > "$GUIDE/1_Guide.zip"
+FIXTURE_DIRS=(
+    ".author-catalog-test-fixture"
+    ".catalog-freeze-fixture"
+    ".catalog-submit-fixture"
+    ".package-manifest-fixture"
+    "docs_factory/tests/.ai_usage_fixture_fixture"
+    "docs_factory/images copy delete this"
+    "images/_notes"
+)
+for fixture in "${FIXTURE_DIRS[@]}"; do
+    mkdir -p "$LOCAL/$fixture/local-only"
+    echo "local fixture" > "$LOCAL/$fixture/local-only/marker.txt"
+done
+mkdir -p "$LOCAL/docs_factory/src" "$LOCAL/docs_factory/utilities" "$LOCAL/js" \
+    "$LOCAL/docs_factory/gendocs/legal_packages/cache"
+echo "receiver v2" > "$LOCAL/docs_factory/src/CatalogPackageImport.php"
+echo "packager v2" > "$LOCAL/docs_factory/utilities/package_publish.php"
+echo "publisher v2" > "$LOCAL/js/catalog-deployment.js"
+echo "test source" > "$LOCAL/docs_factory/tests/catalog_deployment_ui_test.js"
+echo "generated zip" > "$LOCAL/docs_factory/gendocs/hoakit_untitled.zip"
+echo '{"seed":1}' > "$LOCAL/docs_factory/gendocs/legal_packages/cache/extraction_calibration.json"
 
 # --- Server: code tree with runtime data still inside it ------------------------------
 mkdir -p "$CODE/pages" "$CODE/docs_factory/userfiles/assoc9" \
@@ -51,6 +72,12 @@ echo "other author" > "$CODE/docs_factory/publications/authors/2/templates/Other
 echo "author 2 profile" > "$CODE/docs_factory/authorfiles/2/profile.json"
 echo "edited on server" > "$CODE/docs_factory/authorfiles/1/templates/Guide/server-only.md"
 echo "server package" > "$CODE/docs_factory/authorfiles/1/templates/Guide/1_Guide/keep.txt"
+for fixture in "${FIXTURE_DIRS[@]}"; do
+    mkdir -p "$CODE/$fixture"
+    echo "already on server" > "$CODE/$fixture/server-marker.txt"
+done
+mkdir -p "$CODE/docs_factory/gendocs"
+echo "server zip" > "$CODE/docs_factory/gendocs/hoakit_untitled.zip"
 cat > "$CODE/.env" <<'ENV'
 DB_HOST=127.0.0.1
 DB_NAME=hoa_kit
@@ -80,6 +107,10 @@ case "$args" in
     *"migrate.php apply"*)
         [[ -z "${FAKE_MIGRATE_FAIL:-}" ]] || exit 1
         echo "All pending migrations applied." ;;
+    *catalog_rsync_cli.php*)
+        while [[ "$1" != "docs_factory/utilities/catalog_rsync_cli.php" ]]; do shift; done
+        shift 3
+        exec rsync "$@" ;;
     *submit_template_cli.php*) echo "Template submitted (fake)." ;;
     *render_check.php*)
         [[ "$args" == *"-u www-data web env -u HOME php"* ]] || exit 1
@@ -114,6 +145,12 @@ out=$("$LOCAL/deploy.sh" --dry-run)
 check '[[ "$(tree_state)" == "$before" ]]' 'dry run changes nothing on the server'
 check 'grep -q "pages/stray.php" <<<"$out"' 'dry run lists files that would be deleted'
 check '! grep -q "assoc9\|authors/2" <<<"$out"' 'dry run never plans to delete runtime data'
+for fixture in "${FIXTURE_DIRS[@]}"; do
+    check '! grep -qF "$fixture" <<<"$out"' "dry run excludes $fixture"
+done
+check '! grep -qF "hoakit_untitled.zip" <<<"$out"' 'dry run excludes generated download ZIPs'
+check 'grep -qF "CatalogPackageImport.php" <<<"$out" && grep -qF "package_publish.php" <<<"$out" && grep -qF "catalog-deployment.js" <<<"$out"' 'dry run still includes the publishing implementation'
+check 'grep -qF "catalog_deployment_ui_test.js" <<<"$out" && grep -qF "extraction_calibration.json" <<<"$out"' 'real test source and calibration seed remain deployable'
 sed -i.bak '/^docs_factory\/publications\/$/d' "$LOCAL/deploy-exclude.txt"
 if out=$("$LOCAL/deploy.sh" --live --yes 2>&1); then fail 'live deploy refused without data excludes'; fi
 check 'grep -q "docs_factory/publications/" <<<"$out" && [[ "$(tree_state)" == "$before" ]]' 'live deploy refused when a data folder is not excluded'
@@ -128,6 +165,11 @@ check '[[ "$(cat "$CODE/pages/app.php")" == v2 && -f "$CODE/pages/new.php" && ! 
 check '[[ "$(cat "$CODE/docs_factory/userfiles/assoc9/doc.md")" == "member document" ]]' 'member documents untouched'
 check '[[ -f "$CODE/docs_factory/publications/authors/2/templates/Other/Other.md" && -f "$CODE/docs_factory/authorfiles/2/profile.json" ]]' 'other authors'"'"' publications and files untouched'
 check '[[ ! -e "$CODE/docs_factory/userfiles/local-assoc" ]]' 'local runtime data never reaches the server'
+for fixture in "${FIXTURE_DIRS[@]}"; do
+    check '[[ ! -e "$CODE/$fixture/local-only" && "$(cat "$CODE/$fixture/server-marker.txt")" == "already on server" ]]' "sync excludes local $fixture and preserves existing server copies"
+done
+check '[[ "$(cat "$CODE/docs_factory/gendocs/hoakit_untitled.zip")" == "server zip" ]]' 'generated ZIP exclusion preserves the server copy'
+check '[[ "$(cat "$CODE/docs_factory/src/CatalogPackageImport.php")" == "receiver v2" && "$(cat "$CODE/docs_factory/utilities/package_publish.php")" == "packager v2" ]]' 'current receiver and packager code are deployed together'
 snap1=$(newest_snapshot)
 check '[[ -f "$snap1/COMPLETE" && -f "$snap1/data/userfiles/assoc9/doc.md" && -f "$snap1/data/publications/authors/2/templates/Other/Other.md" ]]' 'backup snapshot holds the server data'
 check 'gunzip -c "$snap1/database.sql.gz" | grep -q "dump of hoa_kit"' 'backup snapshot holds the database dump'
@@ -179,7 +221,10 @@ echo "E: template promotion"
 before=$(tree_state)
 out=$("$LOCAL/deploy-template.sh" Guide --dry-run)
 check '[[ "$(tree_state)" == "$before" ]] && grep -q "server-only.md" <<<"$out"' 'template dry run changes nothing and lists deletions'
-"$LOCAL/deploy-template.sh" Guide --yes > "$SANDBOX/out6" 2>&1
+if ! "$LOCAL/deploy-template.sh" Guide --yes > "$SANDBOX/out6" 2>&1; then
+    cat "$SANDBOX/out6" >&2
+    fail 'template promotion executes successfully'
+fi
 TPL="$DATA/authorfiles/1/templates/Guide"
 check '[[ -f "$TPL/Guide.md" && ! -e "$TPL/server-only.md" ]]' 'template folder mirrors the local source'
 check '[[ -f "$TPL/1_Guide/keep.txt" && ! -e "$TPL/1_Guide/stale.txt" && ! -e "$TPL/1_Guide.zip" ]]' 'package folder and ZIP are not synced'

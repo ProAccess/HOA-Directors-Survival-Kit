@@ -69,7 +69,7 @@ function catalogPackageFingerprint(string $path): string
     $walk = static function (string $dir, string $prefix) use (&$walk, &$files): void {
         foreach (new FilesystemIterator($dir, FilesystemIterator::SKIP_DOTS) as $entry) {
             if ($entry->isLink()) throw new RuntimeException('Package contains a symbolic link.');
-            if (packagePublishShouldSkipEntry($entry->getFilename())) continue;
+            if (packagePublishShouldSkipCopyEntry($entry->getPathname())) continue;
             $name = $prefix . $entry->getFilename();
             if ($entry->isDir()) {
                 $files[$name . '/'] = 'directory';
@@ -89,7 +89,7 @@ function catalogPackageFingerprint(string $path): string
 }
 
 /** Shared local/CLI/remote release activation, with filesystem rollback on DB failure. */
-function submitCatalogPackage(int $authorId, string $templateName, string $sourcePath, string $publicationsRoot, ?string $backupPath = null, bool $requireValidMetadata = false): array
+function submitCatalogPackage(int $authorId, string $templateName, string $sourcePath, string $publicationsRoot, ?string $backupPath = null, bool $requireValidMetadata = false, ?bool $catalogHidden = null): array
 {
     if ($authorId <= 0 || !isSafeCatalogFolderName($templateName)) {
         throw new RuntimeException('Invalid author or template folder name.');
@@ -140,7 +140,7 @@ function submitCatalogPackage(int $authorId, string $templateName, string $sourc
                 throw new RuntimeException('Cannot preserve the previous release. Nothing was published.');
             }
         }
-        $savedEntries = Db::transaction(static function () use ($catalogEntries, $authorId, $templateName, $candidate, $previous, $destPath, $hadPrevious, &$movedPrevious, &$activated) {
+        $savedEntries = Db::transaction(static function () use ($catalogEntries, $authorId, $templateName, $candidate, $previous, $destPath, $hadPrevious, $catalogHidden, &$movedPrevious, &$activated) {
             if ($hadPrevious) {
                 if (!rename($destPath, $previous)) throw new RuntimeException('Cannot move the previous release aside.');
                 $movedPrevious = true;
@@ -149,8 +149,16 @@ function submitCatalogPackage(int $authorId, string $templateName, string $sourc
             $activated = true;
             $saved = [];
             foreach ($catalogEntries as $entry) {
-                $saved[] = upsertCatalogPublication($authorId, $templateName, $entry['publication'], $entry['metadata'], $entry['valid'])
+                $publication = upsertCatalogPublication($authorId, $templateName, $entry['publication'], $entry['metadata'], $entry['valid'])
                     + ['title' => $entry['metadata']['title']];
+                if ($catalogHidden !== null) {
+                    if (!$entry['valid']) throw new RuntimeException('Catalog visibility cannot be changed for invalid publication metadata.');
+                    Db::execute('UPDATE publications SET pub_enable = IF(?, pub_enable, 1), pub_author_withdrawn = ? WHERE pub_id = ?',
+                        [$catalogHidden ? 1 : 0, $catalogHidden ? 1 : 0, $publication['pub_id']]);
+                    $publication['enabled'] = !$catalogHidden;
+                    $publication['author_withdrawn'] = $catalogHidden;
+                }
+                $saved[] = $publication;
             }
             return $saved;
         });
@@ -192,6 +200,8 @@ function submitCatalogPackage(int $authorId, string $templateName, string $sourc
 
     if (!$validation['valid']) {
         $message = 'Template submitted to catalog with validation issues: ' . implode(', ', $allIssues);
+    } elseif ($catalogHidden === true) {
+        $message = 'Package installed on the live website. Its publications are hidden from the catalog as requested. This does not make the files private.';
     } elseif (!$published) {
         $message = 'Your package was submitted and its publication information passed all checks. ';
         foreach ($savedEntries as $entry) {
