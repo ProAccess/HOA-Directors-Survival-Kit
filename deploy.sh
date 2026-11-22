@@ -46,7 +46,9 @@ for dir in $DATA_DIRS; do
     fi
 done
 
-RSYNC_BASE=(rsync -az --delete --exclude-from="${EXCLUDE_FILE}" -e "$DEPLOY_SSH")
+start_deploy_connection
+RSYNC_BASE=(rsync -az --delete --exclude-from="${EXCLUDE_FILE}" -e "$(rsync_ssh)"
+    --rsync-path="$(rsync_receiver)")
 
 preview_sync() {
     "${RSYNC_BASE[@]}" -n --itemize-changes "${SRC_DIR}" "${DEPLOY_HOST}:${DEPLOY_PATH}"
@@ -105,14 +107,19 @@ remote "find $(printf '%q' "$DEPLOY_PATH") -name '.env*' -type f -exec chmod 600
 remote_script "$SCRIPT_DIR/scripts/vps_ai_state.sh" "$DEPLOY_PATH" "$HOAKIT_DATA_ROOT" "$HOAKIT_WEB_OWNER"
 
 echo "Applying database migrations..."
-if ! remote_compose ps --status running --services | grep -qx web; then
+if ! running_services=$(remote_compose ps --status running --services); then
+    echo "Could not check the app container over SSH. Code was synced, but migrations and final checks were not run." >&2
+    exit 1
+fi
+if ! grep -qx web <<<"$running_services"; then
     echo "The app container is not running, so migrations were not applied. On a new server" >&2
     echo "this is expected: start the app (see Day-One Setup), then run ./deploy.sh --live again." >&2
     exit 1
 fi
 if ! remote_compose exec -T web php migrate.php apply; then
     echo "Migrations FAILED. The code is deployed; fix the migration and run:" >&2
-    echo "  ssh ${DEPLOY_HOST} \"cd ${DEPLOY_PATH} && ${COMPOSE_CMD} exec web php migrate.php apply\"" >&2
+    echo "  From an appropriately privileged shell on ${DEPLOY_HOST}:" >&2
+    echo "  cd $(printf '%q' "$DEPLOY_PATH") && ${COMPOSE_CMD} exec web php migrate.php apply" >&2
     exit 1
 fi
 

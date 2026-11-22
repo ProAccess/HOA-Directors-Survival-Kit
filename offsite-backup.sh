@@ -32,7 +32,8 @@ case "${1:-}" in
         echo
         echo "IMPORTANT: copy the repository password into your password manager. Without it the"
         echo "off-site backups cannot be restored. Show it once with:"
-        echo "  ssh ${DEPLOY_HOST} cat /root/.hoakit-restic-password"
+        echo "  From an appropriately privileged shell on ${DEPLOY_HOST}:"
+        echo "  cat /root/.hoakit-restic-password"
         ;;
     run)
         remote "$(q "$SERVER_SCRIPTS/vps_offsite_backup.sh") 2>&1 | tee -a /var/log/hoakit-offsite-backup.log"

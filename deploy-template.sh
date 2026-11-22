@@ -76,10 +76,11 @@ then
 fi
 
 # Before relocation the server's data is still inside the code tree.
+start_deploy_connection
 AUTHORFILES_ROOT=$(remote "if [ -d $(printf '%q' "$HOAKIT_DATA_ROOT/authorfiles") ]; then echo $(printf '%q' "$HOAKIT_DATA_ROOT/authorfiles"); else echo $(printf '%q' "${DEPLOY_PATH}docs_factory/authorfiles"); fi")
 TARGET="$AUTHORFILES_ROOT/$AUTHOR/templates/$TEMPLATE"
 
-RSYNC_TEMPLATE=(rsync -az --delete -e "$DEPLOY_SSH"
+RSYNC_TEMPLATE=(rsync -az --delete -e "$(rsync_ssh)"
     --exclude="/${AUTHOR}_${TEMPLATE}/"
     --exclude="/${AUTHOR}_${TEMPLATE}*.zip"
     --exclude=".DS_Store")
@@ -93,7 +94,7 @@ if ! remote "test -d $(printf '%q' "$TEMPLATES_PARENT")"; then
     fi
     remote "mkdir -p $(printf '%q' "$TEMPLATES_PARENT")"
 fi
-output=$("${RSYNC_TEMPLATE[@]}" -n --itemize-changes "$SOURCE/" "${DEPLOY_HOST}:$TARGET/")
+output=$("${RSYNC_TEMPLATE[@]}" --rsync-path="$(rsync_receiver)" -n --itemize-changes "$SOURCE/" "${DEPLOY_HOST}:$TARGET/")
 if [[ "$DRY_RUN" == "1" ]]; then
     echo "DRY RUN (nothing is changed):"
     printf '%s\n' "$output"
@@ -116,6 +117,9 @@ echo "Syncing template source..."
 # This includes --source-only: submission validation alone is too late to freeze rsync.
 # Run the receiver itself inside the container under the application's writer lock.
 RSYNC_RECEIVER="cd $(printf '%q' "$DEPLOY_PATH") && $COMPOSE_CMD$(quote_args exec -T -u www-data web php docs_factory/utilities/catalog_rsync_cli.php "$AUTHOR" "$TEMPLATE")"
+if [[ "$DEPLOY_SUDO" == "1" ]]; then
+    RSYNC_RECEIVER="sudo -n docker compose --project-directory $(printf '%q' "$DEPLOY_PATH") -f $(printf '%q' "${DEPLOY_PATH}docker-compose.prod.yml")$(quote_args exec -T -u www-data web php docs_factory/utilities/catalog_rsync_cli.php "$AUTHOR" "$TEMPLATE")"
+fi
 "${RSYNC_TEMPLATE[@]}" --rsync-path="$RSYNC_RECEIVER" "$SOURCE/" "${DEPLOY_HOST}:$TARGET/"
 # The app runs as www-data; it writes the package folder and ZIP into this folder.
 remote "chown -R $HOAKIT_WEB_OWNER $(printf '%q' "$TARGET") && chmod -R u+rwX,go+rX $(printf '%q' "$TARGET")"

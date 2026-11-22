@@ -252,7 +252,19 @@ try {
     checkVector($zip->open($dir . '/body.docx') === true, 'real Word package opens');
     $rels = new DOMDocument();
     $rels->loadXML($zip->getFromName('word/_rels/document.xml.rels'));
-    $documentXml = embed_cover_svg_in_docx($zip, $rels, $zip->getFromName('word/document.xml'), $prepared);
+    $contentTypes = new DOMDocument();
+    checkVector($contentTypes->loadXML($zip->getFromName('[Content_Types].xml')), 'Word content types load');
+    $ctXPath = new DOMXPath($contentTypes);
+    $ctXPath->registerNamespace('ct', 'http://schemas.openxmlformats.org/package/2006/content-types');
+    $pngType = $ctXPath->query('/ct:Types/ct:Default[@Extension="png"]')->item(0);
+    if ($pngType !== null) {
+        $pngType->parentNode->removeChild($pngType);
+    }
+    $replacement = $contentTypes->createElementNS('http://schemas.openxmlformats.org/package/2006/content-types', 'Default');
+    $replacement->setAttribute('Extension', 'png');
+    $replacement->setAttribute('ContentType', 'image/png');
+    $contentTypes->documentElement->appendChild($replacement);
+    $documentXml = embed_cover_svg_in_docx($zip, $rels, $contentTypes, $zip->getFromName('word/document.xml'), $prepared);
     $zip->addFromString('word/document.xml', $documentXml);
     $zip->addFromString('word/_rels/document.xml.rels', $rels->saveXML());
     $zip->close();
@@ -274,6 +286,12 @@ try {
     $rasterRid = $xp->query('//a:blip')->item(0)->getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'embed');
     checkVector($rx->query('/pr:Relationships/pr:Relationship[@Id="' . $rasterRid . '"]')->length === 1, 'legacy raster fallback relationship remains');
     checkVector(str_contains($zip->getFromName('[Content_Types].xml'), 'image/svg+xml'), 'SVG content type registered');
+    $savedTypes = new DOMDocument();
+    checkVector($savedTypes->loadXML($zip->getFromName('[Content_Types].xml')), 'updated Word content types remain valid');
+    $savedXPath = new DOMXPath($savedTypes);
+    $savedXPath->registerNamespace('ct', 'http://schemas.openxmlformats.org/package/2006/content-types');
+    checkVector($savedXPath->query('/ct:Types/ct:Default[@Extension="png" and @ContentType="image/png"]')->length === 1,
+        'new raster content type is preserved alongside SVG');
     $zip->close();
 
     file_put_contents($dir . '/cover/broken.svg', str_replace('../photo.png', 'missing.png', $svg));

@@ -137,13 +137,23 @@ Renewal is automatic via `systemctl enable --now certbot.timer` (no cron needed)
 
 ## Prerequisites (one-time, per server)
 
+These deployment steps are independent of the VPS provider. The provider determines
+the server address, initial login, and access or recovery options; its Linux image and
+permissions must still support the paths, services, and commands used below. Examples
+of usernames or paths are not requirements to use a particular hosting company.
+
 1. A Linux VPS with Docker and the Docker Compose plugin installed.
-2. Native MySQL 8.0 installed and running, with the application database and user created.
+2. Native MySQL 8.0 installed and running, with the application database and user created,
+   and the MySQL client tools including `mysqldump` installed on the host. The pre-deploy
+   backup requires a working database even for the first live deployment.
 3. `.env` provisioned manually on the server (never via git) with restrictive permissions
    (`chmod 600`), containing at minimum `DB_NAME`, `DB_USER`, `DB_PASSWORD`, and any
    `AI_*` keys the app needs. See `docs_factory/config.php` for the full list of
    environment variables the app reads.
-4. SSH key-based access configured for the deploying machine.
+4. SSH key-based access configured for the deploying machine. The code destination must
+   be accessible to `rsync`, and the remote login must have the privileges needed by the
+   scripts, including access to the `.env`, backup and data directories, Docker, and
+   ownership changes.
 5. A private Backblaze B2 bucket and an application key limited to it, for off-site backups
    (see "Backups"). The host's MySQL client tools provide `mysqldump`; restic is installed
    by `./offsite-backup.sh setup`.
@@ -152,7 +162,64 @@ Software installed on the host, outside the Docker image, must be installed by a
 run from the deploying machine so a new server is reproducible — as `restic` is by
 `./offsite-backup.sh setup`. Software the app itself uses belongs in `Dockerfile.web`.
 
+### Selecting and checking the deployment target
+
+Run `deploy.sh` from the development computer, not from an SSH session on the server.
+Unless `DEPLOY_HOST` is set, the shared settings in `scripts/deploy_common.sh` select
+`ubuntu@208.113.215.158` with non-interactive sudo. This default applies to all four
+scripts below. An SSH login to another server does not change it.
+
+In the development computer's Terminal, set the intended SSH login and address for the
+session before using `deploy.sh`, `deploy-template.sh`, `offsite-backup.sh`, or
+`server-ops.sh`:
+
+```bash
+export DEPLOY_HOST=login@new-server-address
+```
+
+Replace the example with the actual login and address. This export lasts only in the
+current shell; repeat it in each new Terminal window. Inspect the target printed by
+`./deploy.sh --dry-run` and review all proposed changes and deletions before a live
+run. A dry run requires `rsync` on both machines and an accessible destination; it
+does not establish that the account can carry out privileged live operations.
+The live sync uses `rsync --delete` in the destination, so never proceed against an
+unverified host or path. `DEPLOY_PATH` can override the default code destination;
+it must match the server setup.
+
+For the configured default host, sudo is on by default. When `DEPLOY_HOST` is explicitly
+set, sudo defaults to off (`DEPLOY_SUDO=0`), so remote commands and rsync run as the
+SSH user. For an explicitly selected non-root administrator account with non-interactive
+sudo access, enable remote sudo in the local shell:
+
+```bash
+export DEPLOY_HOST=login@new-server-address
+export DEPLOY_SUDO=1
+ssh -T "$DEPLOY_HOST" 'sudo -n id -u'
+```
+
+Replace the example host; the final command should print `0` without prompting.
+`DEPLOY_SUDO=1` uses `sudo -n` for remote shell commands, streamed scripts, and rsync
+receivers, including the template's locked receiver. It fails instead of prompting
+when elevation is unavailable. The setting
+also applies to template, off-site backup, and server-operations commands in the same
+shell. Use `export DEPLOY_SUDO=0` to disable it, and verify the host and mode in every
+new shell. These scripts can perform root-level operations: use only a trusted login
+and reviewed destination. Docker access is itself highly privileged. Do not loosen
+secret permissions or enable root SSH merely to make the scripts work.
+
 ## Day-One Setup (new server)
+
+Complete the prerequisites and select and verify the target as described above before
+following these steps. The commands below assume the selected remote account has the
+required privileges. A code deploy does not migrate the old server's database, runtime
+files, or catalog. Restore and verify those separately, and plan a final synchronized
+copy with writes paused before changing production DNS.
+
+For a private SSH-tunnel test before HTTPS is configured, the application container
+may be given `ALLOW_LOCAL_HTTP=1`. This only prevents the profile page's browser-side
+HTTPS redirect for the exact hostname `localhost`; it does not secure an exposed web
+server. Bind the test listener and tunnel to loopback, and leave this setting unset
+for normal deployments.
 
 ```bash
 # 1. On the server: create the code folder and provision .env (see Prerequisites #3).
@@ -165,8 +232,11 @@ cd /path/to/HOA-Directors-Survival-Kit
 ./deploy.sh --dry-run
 ./deploy.sh --live
 
-# 3. Create the data folders in /srv/hoakit-data and start the app. --relocate-data
-#    builds the image if needed, starts the container, and confirms each mount. Its
+# 3. Before relocation, provision the required retirement and operations mount
+#    directories and build the image on the server:
+#    cd /var/www/html && docker compose -f docker-compose.prod.yml build
+#    Then from the local machine, create the runtime folders and start the app.
+#    --relocate-data starts the container and confirms each mount. Its
 #    final "site did not respond" warning is expected until step 4 installs PHP packages.
 ./deploy.sh --relocate-data
 
@@ -195,12 +265,25 @@ curl -fsS http://127.0.0.1/index.php >/dev/null && echo OK
 ./server-ops.sh setup
 ```
 
+The first live run reaches the expected "app container is not running" message only
+after its backup and code sync succeed. A missing database or `.env`, a failed backup,
+or a permission error is not that expected condition; resolve it before continuing.
+Provision the additional bind-mount directories required by `docker-compose.prod.yml`
+before starting the container, including the retirement and operations directories.
+
 Then run the smoke tests in "Post-Deploy Verification" below.
 
 ## Routine Deploys (code-only changes)
 
 Most changes don't touch `Dockerfile.web`, so no rebuild is needed — the running container
-already sees the new code via the bind mount:
+already sees the new code via the bind mount. In the local shell, select and verify
+`DEPLOY_HOST` as described above before running either command:
+
+The code and template deployment scripts reuse one SSH connection per invocation,
+including rsync, to avoid triggering the server's connection-rate limit. They close
+the connection when the command ends. An SSH or container-status failure after the
+sync leaves the code deployed but skips migrations and final checks; investigate the
+reported failure before continuing.
 
 ```bash
 cd /path/to/HOA-Directors-Survival-Kit
@@ -936,8 +1019,14 @@ gunzip -c "$snapshot/database.sql.gz" | mysql -u hoa_kit_user -p hoa_kit
 **Nightly, off-server.** Pre-deploy snapshots share a disk with the data, so a nightly job
 also sends encrypted snapshots to Backblaze B2 using restic (Ubuntu package, 0.16).
 
-- **Schedule:** `/etc/cron.d/hoakit-offsite-backup` runs `scripts/vps_offsite_backup.sh` at
-  2:30 a.m. server time. It dumps the database to plain SQL
+- **Schedule:** `hoakit-offsite-backup.timer` runs `scripts/vps_offsite_backup.sh` at
+  2:30 a.m. in the server timezone, or in the timezone specified by `OFFSITE_TIMEZONE`
+  in the off-site settings. Set it to `America/Los_Angeles` for Pacific time; on the
+  spring clock-change day, the Pacific backup runs at 3:00 a.m. instead. For other
+  timezones, 2:30 a.m. may not occur on the spring transition day. A persistent timer
+  catches up after downtime. Rerun setup after changing the timezone; setup replaces the
+  original unmodified backup cron job with the timer and refuses to remove a customized
+  cron job. The backup dumps the database to plain SQL
   (`/var/lib/hoakit-offsite/database.sql`; restic compresses and deduplicates it), then
   backs up `/srv/hoakit-data/` and that dump.
 - **Retention:** 14 daily, 8 weekly, and 12 monthly snapshots (`restic forget --prune`
@@ -948,7 +1037,7 @@ also sends encrypted snapshots to Backblaze B2 using restic (Ubuntu package, 0.1
   because without it the backups can't be restored by anyone, including Backblaze.
 - **Storage settings:** `/root/.hoakit-offsite.env` (mode 600, entered on the server, never
   in git) holds `RESTIC_REPOSITORY=s3:https://<endpoint>/<bucket>`, `AWS_ACCESS_KEY_ID`,
-  `AWS_SECRET_ACCESS_KEY`, and optionally `ALERT_EMAIL`. restic uses B2's S3-compatible
+  `AWS_SECRET_ACCESS_KEY`, and optionally `ALERT_EMAIL` and `OFFSITE_TIMEZONE`. restic uses B2's S3-compatible
   interface, which its documentation recommends over the native B2 one. The bucket is
   private, with "keep only the last version" lifecycle and Object Lock off (restic
   manages versions itself), and the application key is limited to that bucket.

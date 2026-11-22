@@ -71,6 +71,7 @@ export HOAKIT_CODE_PATH="$CODE" HOAKIT_DATA_ROOT="$DATA" OFFSITE_STATE="$STATE" 
 cat > "$OFFSITE_ENV_FILE" <<ENV
 RESTIC_REPOSITORY="$SANDBOX/repo"
 ALERT_EMAIL=alerts@example.test
+OFFSITE_TIMEZONE=America/Los_Angeles
 UNRELATED_KEY=\$(touch $SANDBOX/executed)
 ENV
 
@@ -85,6 +86,7 @@ check '[[ -s "$OFFSITE_PASSWORD_FILE" && "$(stat -f %Lp "$OFFSITE_PASSWORD_FILE"
 check '! grep -qF "$(cat "$OFFSITE_PASSWORD_FILE")" <<<"$out"' 'setup never prints the password'
 check 'grep -q "Creating the repository" <<<"$out" && [[ -f "$SANDBOX/repo/config" ]]' 'repository created'
 check '[[ ! -e "$SANDBOX/executed" ]]' 'settings file is read as text, never executed'
+check '(source "$CODE/scripts/vps_offsite_lib.sh"; load_offsite_env; [[ "$OFFSITE_TIMEZONE" == America/Los_Angeles ]])' 'configured timezone is loaded from the settings file'
 password=$(cat "$OFFSITE_PASSWORD_FILE")
 out=$(OFFSITE_SKIP_SYSTEM=1 "$CODE/scripts/vps_offsite_setup.sh" 2>&1)
 check 'grep -q "already set up" <<<"$out" && [[ "$(cat "$OFFSITE_PASSWORD_FILE")" == "$password" ]]' 're-running setup keeps the password and repository'
@@ -92,6 +94,44 @@ printf 'not-the-password' > "$OFFSITE_PASSWORD_FILE"
 if out=$(OFFSITE_SKIP_SYSTEM=1 "$CODE/scripts/vps_offsite_setup.sh" 2>&1); then fail 'wrong password refused'; fi
 check 'grep -q "doesn.t open it" <<<"$out" && [[ -f "$SANDBOX/repo/config" ]]' 'wrong password is reported; the repository is not re-created'
 printf '%s' "$password" > "$OFFSITE_PASSWORD_FILE"
+
+echo
+echo "A2: scheduling"
+source "$CODE/scripts/vps_offsite_schedule.sh"
+UNITS="$SANDBOX/units"
+CRON="$SANDBOX/cron"
+mkdir -p "$UNITS" "$CRON"
+cat > "$FAKE/systemctl" <<'SH'
+#!/bin/bash
+echo "systemctl: $*" >> "$FAKE_LOG"
+[[ -z "${FAKE_SYSTEMCTL_FAIL:-}" ]]
+SH
+cat > "$FAKE/systemd-analyze" <<'SH'
+#!/bin/bash
+echo "systemd-analyze: $*" >> "$FAKE_LOG"
+SH
+chmod +x "$FAKE/systemctl" "$FAKE/systemd-analyze"
+printf '30 2 * * * root %s/vps_offsite_backup.sh >> %s 2>&1\n' "$CODE/scripts" "$OFFSITE_LOG" > "$CRON/hoakit-offsite-backup"
+if FAKE_SYSTEMCTL_FAIL=1 install_offsite_schedule "$CODE/scripts" "$OFFSITE_LOG" America/Los_Angeles "$UNITS" "$CRON"; then
+    fail 'failed timer installation exits non-zero'
+fi
+check '[[ -f "$CRON/hoakit-offsite-backup" ]]' 'failed timer installation preserves the old schedule'
+install_offsite_schedule "$CODE/scripts" "$OFFSITE_LOG" America/Los_Angeles "$UNITS" "$CRON"
+check '[[ ! -e "$CRON/hoakit-offsite-backup" ]] && grep -q "^OnCalendar=\\*-\\*-\\* 02:30:00 America/Los_Angeles$" "$UNITS/hoakit-offsite-backup.timer"' 'old cron migrated to Pacific timer'
+check 'grep -q "^OnCalendar=Sun \\*-03-08..14 03:00:00 America/Los_Angeles$" "$UNITS/hoakit-offsite-backup.timer" && grep -q "^Persistent=true$" "$UNITS/hoakit-offsite-backup.timer"' 'spring clock change and missed runs are covered'
+install_offsite_schedule "$CODE/scripts" "$OFFSITE_LOG" America/Los_Angeles "$UNITS" "$CRON"
+check '[[ ! -e "$CRON/hoakit-offsite-backup" ]] && [[ $(grep -c "^OnCalendar=" "$UNITS/hoakit-offsite-backup.timer") == 2 ]]' 'rerunning setup does not recreate cron or duplicate timer entries'
+printf '0 4 * * * root custom-backup\n' > "$CRON/hoakit-offsite-backup"
+if install_offsite_schedule "$CODE/scripts" "$OFFSITE_LOG" America/Los_Angeles "$UNITS" "$CRON"; then
+    fail 'custom cron job refused'
+fi
+check 'grep -q custom-backup "$CRON/hoakit-offsite-backup"' 'custom cron job is preserved for review'
+rm "$CRON/hoakit-offsite-backup"
+if install_offsite_schedule "$CODE/scripts" "$OFFSITE_LOG" 'Invalid/Timezone' "$UNITS" "$CRON"; then
+    fail 'invalid timezone refused'
+fi
+install_offsite_schedule "$CODE/scripts" "$OFFSITE_LOG" UTC "$UNITS" "$CRON"
+check '[[ $(grep -c "^OnCalendar=" "$UNITS/hoakit-offsite-backup.timer") == 1 ]] && grep -q "02:30:00 UTC" "$UNITS/hoakit-offsite-backup.timer"' 'other timezones do not acquire the Pacific fallback'
 
 echo
 echo "B: nightly backup"

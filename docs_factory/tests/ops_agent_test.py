@@ -57,7 +57,8 @@ try:
     for folder in (code / "scripts", fake):
         folder.mkdir(parents=True)
     for script in ["vps_ops_agent.py", "vps_ops_setup.sh", "vps_offsite_lib.sh", "vps_offsite_backup.sh",
-                   "vps_offsite_admin.sh", "vps_offsite_setup.sh", "vps_db_dump_lib.sh", "vps_backup.sh"]:
+                   "vps_offsite_admin.sh", "vps_offsite_setup.sh", "vps_offsite_schedule.sh",
+                   "vps_db_dump_lib.sh", "vps_backup.sh"]:
         shutil.copy2(REPO / "scripts" / script, code / "scripts" / script)
     (code / "docker-compose.prod.yml").write_text("# mounts /var/hoakit-ops\n")
     (code / ".env").write_text("DB_NAME=hoa_kit\nDB_USER=u\nDB_PASSWORD=p\n")

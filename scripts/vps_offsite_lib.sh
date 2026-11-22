@@ -10,6 +10,7 @@ HOAKIT_DATA_ROOT="${HOAKIT_DATA_ROOT%/}"
 #   AWS_ACCESS_KEY_ID=<keyID>
 #   AWS_SECRET_ACCESS_KEY=<applicationKey>
 #   ALERT_EMAIL=<address>        (optional; defaults to $admin_email in config.php)
+#   OFFSITE_TIMEZONE=America/Los_Angeles  (optional; defaults to server timezone)
 OFFSITE_ENV_FILE="${OFFSITE_ENV_FILE:-/root/.hoakit-offsite.env}"
 # Encryption password for the repository. Without it the backups cannot be restored,
 # so the administrator keeps a copy in a password manager.
@@ -39,7 +40,7 @@ load_offsite_env() {
             value="${value:1:${#value}-2}"
         fi
         case "$key" in
-            RESTIC_REPOSITORY | AWS_ACCESS_KEY_ID | AWS_SECRET_ACCESS_KEY | ALERT_EMAIL)
+            RESTIC_REPOSITORY | AWS_ACCESS_KEY_ID | AWS_SECRET_ACCESS_KEY | ALERT_EMAIL | OFFSITE_TIMEZONE)
                 export "$key=$value" ;;
         esac
     done < "$OFFSITE_ENV_FILE"

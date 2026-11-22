@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Runs ON THE SERVER: nightly from cron (/etc/cron.d/hoakit-offsite-backup, installed by
+# Runs ON THE SERVER: nightly from systemd (hoakit-offsite-backup.timer, installed by
 # ./offsite-backup.sh setup), or on demand with ./offsite-backup.sh run.
 #
 # 1. Dumps the database to plain SQL (restic compresses and deduplicates it).

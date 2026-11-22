@@ -812,7 +812,10 @@
                     });
                 }, 100);
 
-                $('#publications [data-toggle="tooltip"]').tooltip({ container: 'body', trigger: 'hover focus' });
+                $('#publications [data-toggle="tooltip"]').tooltip({
+                    container: 'body',
+                    trigger: 'hover focus'
+                });
 
                 // Check profile status after publications are loaded
                 updateTemplateAvailability();
@@ -2990,14 +2993,14 @@
     </style>
 
     <div style="padding-top:15px; display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px;">
-    <h6 style="flex:1 1 320px; margin:0;">
-        <span id="generateModeDescription">
-            <span class="normal-mode-text">Select a template</span>
-            <!-- <span class="author-mode-text" style="display: none;">Select a publication template to customize and export</span> -->
-        </span>
-        <span id="profileWarningIcon" style="display: none;">⚠️</span>
-        <span id="profileWarningMessage" style="display: none; font-size: inherit; font-weight: normal;">You must have created a valid profile in order to select a template</span>
-    </h6>
+        <h6 style="flex:1 1 320px; margin:0;">
+            <span id="generateModeDescription">
+                <span class="normal-mode-text">Select a template</span>
+                <!-- <span class="author-mode-text" style="display: none;">Select a publication template to customize and export</span> -->
+            </span>
+            <span id="profileWarningIcon" style="display: none;">⚠️</span>
+            <span id="profileWarningMessage" style="display: none; font-size: inherit; font-weight: normal;">You must have created a valid profile and clicked the'Check Entries' button in each section in order to select a template.</span>
+        </h6>
 
         <!-- Top-right Create Document button with error messaging -->
         <div style="margin-left:auto; max-width:100%; text-align:right; display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:10px;">
@@ -3006,11 +3009,11 @@
             <?php } ?>
             <?php if (isset($_SESSION['user_type']) && (int)$_SESSION['user_type'] === USER_TYPE_ADMIN) { ?>
                 <span class="author-mode-text">
-                <button class="dialog-button topic-test-trigger" type="button" onclick="showTopicTestDialog()"
-                    data-toggle="tooltip"
-                    data-placement="bottom"
-                    title="Run a fast single-topic extraction test without full document generation.">Test Topic/Subtopic</button>
-                <span id="topicTestSpinnerTop" style="display:none; color:#2c5ea4;" title="Loading topic test..."><i class="fa fa-spinner fa-spin" aria-hidden="true"></i></span>
+                    <button class="dialog-button topic-test-trigger" type="button" onclick="showTopicTestDialog()"
+                        data-toggle="tooltip"
+                        data-placement="bottom"
+                        title="Run a fast single-topic extraction test without full document generation.">Test Topic/Subtopic</button>
+                    <span id="topicTestSpinnerTop" style="display:none; color:#2c5ea4;" title="Loading topic test..."><i class="fa fa-spinner fa-spin" aria-hidden="true"></i></span>
                 </span>
             <?php } ?>
         </div>
@@ -3053,11 +3056,11 @@
         <?php } ?>
         <?php if (isset($_SESSION['user_type']) && (int)$_SESSION['user_type'] === USER_TYPE_ADMIN) { ?>
             <span class="author-mode-text">
-            <button class="dialog-button topic-test-trigger" type="button" onclick="showTopicTestDialog()"
-                data-toggle="tooltip"
-                data-placement="bottom"
-                title="Run a fast single-topic extraction test without full document generation.">Test Topic/Subtopic</button>
-            <span id="topicTestSpinnerBottom" style="display:none; color:#2c5ea4;" title="Loading topic test..."><i class="fa fa-spinner fa-spin" aria-hidden="true"></i></span>
+                <button class="dialog-button topic-test-trigger" type="button" onclick="showTopicTestDialog()"
+                    data-toggle="tooltip"
+                    data-placement="bottom"
+                    title="Run a fast single-topic extraction test without full document generation.">Test Topic/Subtopic</button>
+                <span id="topicTestSpinnerBottom" style="display:none; color:#2c5ea4;" title="Loading topic test..."><i class="fa fa-spinner fa-spin" aria-hidden="true"></i></span>
             </span>
         <?php } ?>
     </div>

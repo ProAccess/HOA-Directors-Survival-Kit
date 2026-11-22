@@ -4,7 +4,16 @@
 # Override any setting through the environment, e.g.
 #   DEPLOY_HOST=root@203.0.113.10 ./deploy.sh --dry-run
 
-DEPLOY_HOST="${DEPLOY_HOST:-root@104.250.109.41}"
+if [[ -z "${DEPLOY_HOST:-}" ]]; then
+    DEPLOY_HOST="ubuntu@208.113.215.158"
+    DEPLOY_SUDO="${DEPLOY_SUDO:-1}"
+else
+    DEPLOY_SUDO="${DEPLOY_SUDO:-0}"
+fi
+case "$DEPLOY_SUDO" in
+    0|1) ;;
+    *) echo "Error: DEPLOY_SUDO must be 0 or 1." >&2; exit 1 ;;
+esac
 DEPLOY_PATH="${DEPLOY_PATH:-/var/www/html/}"
 DEPLOY_PATH="${DEPLOY_PATH%/}/"
 # Runtime data (userfiles, publications, authorfiles) lives here on the server,
@@ -18,6 +27,7 @@ HOAKIT_OFFSITE_STATE="${HOAKIT_OFFSITE_STATE:-/var/lib/hoakit-offsite}"
 # Debian/Ubuntu host and inside the php:apache container.
 HOAKIT_WEB_OWNER="${HOAKIT_WEB_OWNER:-33:33}"
 DEPLOY_SSH="${DEPLOY_SSH:-ssh}"
+DEPLOY_SSH_CONTROL=""
 
 COMPOSE_CMD="docker compose -f docker-compose.prod.yml"
 DATA_DIRS="userfiles publications authorfiles"
@@ -32,15 +42,67 @@ quote_args() {
     printf '%s' "$quoted"
 }
 
+start_deploy_connection() {
+    local control_dir
+    control_dir=$(mktemp -d /tmp/hoakit-ssh.XXXXXXXX) || return 1
+    DEPLOY_SSH_CONTROL="$control_dir/socket"
+    if ! "$DEPLOY_SSH" -M -S "$DEPLOY_SSH_CONTROL" -o ControlPersist=no -N -f "$DEPLOY_HOST"; then
+        rmdir "$control_dir"
+        DEPLOY_SSH_CONTROL=""
+        echo "Error: could not establish the deployment SSH connection." >&2
+        return 1
+    fi
+    trap 'stop_deploy_connection' EXIT
+}
+
+stop_deploy_connection() {
+    if [[ -n "$DEPLOY_SSH_CONTROL" ]]; then
+        if ! "$DEPLOY_SSH" -S "$DEPLOY_SSH_CONTROL" -O exit "$DEPLOY_HOST" >/dev/null 2>&1; then
+            echo "Warning: could not close the deployment SSH connection." >&2
+        fi
+        if [[ -S "$DEPLOY_SSH_CONTROL" ]]; then
+            rm "$DEPLOY_SSH_CONTROL"
+        fi
+        rmdir "$(dirname "$DEPLOY_SSH_CONTROL")" || echo "Warning: could not remove the SSH control directory." >&2
+    fi
+}
+
+rsync_ssh() {
+    if [[ -n "$DEPLOY_SSH_CONTROL" ]]; then
+        printf '%s -S %s -o ControlMaster=no' "$DEPLOY_SSH" "$DEPLOY_SSH_CONTROL"
+    else
+        printf '%s' "$DEPLOY_SSH"
+    fi
+}
+
 remote() {
-    "$DEPLOY_SSH" "$DEPLOY_HOST" "$@"
+    if [[ -n "$DEPLOY_SSH_CONTROL" ]]; then
+        if [[ "$DEPLOY_SUDO" == "1" ]]; then
+            "$DEPLOY_SSH" -S "$DEPLOY_SSH_CONTROL" -o ControlMaster=no "$DEPLOY_HOST" "sudo -n bash -c $(printf '%q' "$*")"
+        else
+            "$DEPLOY_SSH" -S "$DEPLOY_SSH_CONTROL" -o ControlMaster=no "$DEPLOY_HOST" "$@"
+        fi
+    elif [[ "$DEPLOY_SUDO" == "1" ]]; then
+        "$DEPLOY_SSH" "$DEPLOY_HOST" "sudo -n bash -c $(printf '%q' "$*")"
+    else
+        "$DEPLOY_SSH" "$DEPLOY_HOST" "$@"
+    fi
 }
 
 # Run a local script on the server, passing it arguments.
 remote_script() {
     local script="$1"
     shift
-    "$DEPLOY_SSH" "$DEPLOY_HOST" "bash -s --$(quote_args "$@")" < "$script"
+    remote "bash -s --$(quote_args "$@")" < "$script"
+}
+
+# Remote rsync runs under sudo when requested.
+rsync_receiver() {
+    if [[ "$DEPLOY_SUDO" == "1" ]]; then
+        printf 'sudo -n rsync'
+    else
+        printf 'rsync'
+    fi
 }
 
 # Run a docker compose command in the server's code folder.
@@ -63,7 +125,7 @@ remote_backup() {
     echo "Backing up server data and database..."
     # The dump helper is streamed with the script, so a new server needs no deployed copy.
     cat "$SCRIPT_DIR/scripts/vps_db_dump_lib.sh" "$SCRIPT_DIR/scripts/vps_backup.sh" |
-        "$DEPLOY_SSH" "$DEPLOY_HOST" "bash -s --$(quote_args \
+        remote "bash -s --$(quote_args \
             "$DEPLOY_PATH" "$HOAKIT_DATA_ROOT" "$HOAKIT_BACKUP_ROOT" "$HOAKIT_BACKUP_KEEP" "$1")"
 }
 

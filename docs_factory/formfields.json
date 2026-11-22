@@ -2882,7 +2882,7 @@
       "options": {
         "has_seal": false
       },
-      "hlpMsg": "This box should be checked if {ifThen(valueExists(assn_name), assn_name, \"your association\")} has a corporate seal for embossing important documents."
+      "hlpMsg": "Check this if {ifThen(valueExists(assn_name), assn_name, \"your association\")} has a corporate seal for embossing important documents. If you don't know, leave unchecked."
     },
     "arc_name": {
       "starts_new_group": true,
@@ -3180,7 +3180,7 @@
   },
   "ar_Assets_fields": {
     "section_descrip": "Assets & Financial",
-    "section_proof": "{assn_name} has {conditionalPlural('clubhouses', 2, clubhouse_ref, ', ')}{conditionalPlural('pools', 2, 'swimming pool', ', ')}{conditionalPlural('tennis_courts', 2, 'tennis court', ', ')}{conditionalPlural('pickle_ball_courts', 2, 'pickle-ball court', ', ')}{conditionalPlural('hot_tubs', 2, 'hot tub', ', ')}{conditionalPlural('laundry_rooms', 2, 'laundry room', ', ')}{conditionalPlural('streets', 2, 'streets', ', ')}{conditionalPlural('driveways', 2, 'driveway', ', ')}{conditionalPlural('parking_lots', 2, 'parking lot', ', ')}{conditionalPlural('elevators', 2, 'elevator', ', ')} and other amenities and assets.",
+    "section_proof": "{assn_name} has {conditionalPlural('clubhouses', 2, clubhouse_ref, ', ')}{conditionalPlural('pools', 2, 'swimming pool', ', ')}{conditionalPlural('tennis_courts', 2, 'tennis court', ', ')}{conditionalPlural('pickle_ball_courts', 2, 'pickle-ball court', ', ')}{conditionalPlural('hot_tubs', 2, 'hot tub', ', ')}{conditionalPlural('laundry_rooms', 2, 'laundry room', ', ')}{conditionalPlural('streets', 2, 'street', ', ')}{conditionalPlural('driveways', 2, 'driveway', ', ')}{conditionalPlural('parking_lots', 2, 'parking lot', ', ')}{conditionalPlural('elevators', 2, 'elevator', ', ')} and other amenities and assets.",
     "section_hue": 265,
     "section_appearance": {
       "section_background_img": "linear-gradient(hsl({section_hue}, 80% , 94% ), hsl({section_hue}, 80%, 98% ), hsl({section_hue}, 80%, 94% ), hsl({section_hue}, 80% , 87% )",

@@ -27,11 +27,46 @@ it to start.
 Do this section once, the first time the app is set up on a server. If the server is
 already running the app, skip to "Everyday Tasks" below.
 
-### Step 1: Confirm the server has what it needs
+These steps are not tied to a particular VPS company. Your provider supplies the
+server address, SSH login, and access instructions; the application setup is the same
+in principle. The commands in this guide assume the server has been prepared for the
+paths and services described in the technical reference.
 
-Connect to the server (your technical contact will give you the command for this, usually
-something like `ssh root@your-server-address`). Once connected, paste this and press
-Enter:
+### Step 1: Choose the server and confirm access
+
+The deployment commands run on the **development computer**, not in a server SSH
+session. They connect to the server over SSH. By default, the shared settings in
+`scripts/deploy_common.sh` target `ubuntu@208.113.215.158` using non-interactive sudo.
+This default also applies to the template, backup, and server-operations scripts.
+Do not assume that a successful SSH login changes that target.
+
+Ask your technical contact for the new server's SSH login and address. On the
+development computer, in the project folder, set the target for this Terminal window:
+
+```bash
+export DEPLOY_HOST=login@new-server-address
+```
+
+Replace `login` and `new-server-address` with the values supplied by the hosting provider.
+The setting lasts only in this Terminal window; set it again in a new window. It also
+selects the target for the template, backup, and server-operations scripts. Check the
+address each time before running one of them.
+
+If the SSH login is a non-root administrator that uses passwordless `sudo`, the
+technical contact may enable remote elevation in that same window:
+
+```bash
+export DEPLOY_SUDO=1
+```
+
+This setting gives the scripts root privileges on the selected server; use it only
+with a trusted administrator account. When you explicitly set `DEPLOY_HOST`, sudo
+defaults to off unless `DEPLOY_SUDO=1` is also set. For a server whose SSH login
+already has the required privileges, use `export DEPLOY_SUDO=0` instead. Neither
+setting changes the server's SSH configuration.
+
+Connect to that server using the provider's SSH instructions. Once connected, check
+Docker:
 
 ```bash
 docker --version && docker compose version
@@ -41,86 +76,74 @@ You should see two lines of version information, no error messages. If you see
 "command not found," stop here and contact technical support — the server needs Docker
 installed before continuing.
 
-### Step 2: Get the app's files onto the server
+### Step 2: Prepare the server before deploying
 
-This is normally done from a developer's computer, not the server itself, using a
-one-word command:
+The technical contact must prepare MySQL, its application database and user, the
+`mysqldump` tool, the code folder, and the secret settings file on the new server.
+The deployment script backs up the database **before** it copies code, so these must be
+ready first, even on a brand-new server.
 
-```bash
-./deploy.sh --live
-```
+The script also needs permission to manage server files and Docker. An SSH login may
+need administrator privileges; `DEPLOY_SUDO=1` explicitly requests them without an
+interactive password prompt. For example, a provider may supply an `ubuntu` login
+instead of a root login. Ask the technical contact to establish and verify a suitable
+access method before a live deployment. A dry run succeeding does not prove that the
+live deployment has enough permission.
 
-This copies the app's code onto the server. It does **not** touch anything member
-associations have already saved (documents, profiles) — those are kept in a separate
-folder on the server that code updates can't reach.
+### Step 3: Preview the code transfer
 
-On a brand-new server, the first run ends with a message that the app isn't running yet.
-That's expected; continue with the next steps. Your technical contact follows the
-"Day-One Setup" steps in the
-[Server Deployment Technical Reference](Server_Deployment_Technical_Reference.md), which
-also create that separate data folder.
-
-### Step 3: Provide the secret settings file
-
-The app needs a small file named `.env` on the server, containing passwords and keys
-that must never be stored in the app's regular files. Your technical contact will provide
-this file's contents; save it at `/var/www/html/.env` on the server, then lock it down so
-only the server itself can read it:
-
-```bash
-chmod 600 /var/www/html/.env
-```
-
-### Step 4: Build and start the app
-
-From the app's folder on the server (`/var/www/html`), run:
-
-```bash
-cd /var/www/html
-docker compose -f docker-compose.prod.yml build
-docker compose -f docker-compose.prod.yml up -d
-```
-
-The first command (`build`) assembles the recipe — expect this to take several minutes
-the first time. The second command (`up -d`) starts the app running in the background.
-Then install the app's add-ons, as described in Step 4 of "Rebuilding the app" below:
-
-```bash
-docker compose -f docker-compose.prod.yml exec web composer install --no-dev --optimize-autoloader
-```
-
-### Step 5: Set up the database (first time only)
-
-The app stores every association's records in a database that lives separately from the
-site's files. On a brand-new server, this needs to be created once, then loaded with a
-starting copy of the data. Your technical contact normally does this step — connecting
-to the database and running a short list of commands they'll provide, then transferring
-a data file from a development computer onto the server and loading it in. Once they
-confirm this is done, move to the next step to verify everything is working.
-
-### Step 6: Confirm it worked
-
-```bash
-docker compose -f docker-compose.prod.yml ps
-```
-
-Look for a line that says the app's container `Status` is `Up` (or `healthy`). Then visit
-the website's address in a browser and confirm the login page appears, and that you can
-actually log in.
-
-## Everyday Tasks
-
-### Publishing a code update
-
-When a developer has new changes ready, most updates only need this (run from a
-developer's computer, not the server):
+Back on the development computer, in the same Terminal window where you set
+`DEPLOY_HOST`, run:
 
 ```bash
 ./deploy.sh --dry-run
 ```
 
-This shows you what *would* change, without changing anything — always look this over
-first. If it looks right, run the real update:
+Read the destination shown at the start and the proposed changes, including any
+deletions. Stop if the address or destination folder is wrong or if anything is
+unexpected. The preview makes no deployment changes, but it needs SSH access, `rsync`,
+and an accessible destination directory.
+
+### Step 4: Complete setup with your technical contact
+
+Follow "Day-One Setup" in the
+[Server Deployment Technical Reference](Server_Deployment_Technical_Reference.md).
+The live deployment backs up the database, copies code, and performs further setup; it
+does not install all server prerequisites. On a new server it can stop after copying
+code because the app has not started yet. Continue only after confirming the reported
+reason; another error, such as a failed backup or permission error, needs attention.
+
+The code transfer does **not** copy existing member documents, profiles, or catalog
+data from the old server. The technical contact must separately restore and verify the
+database and runtime data from a suitable backup. Before switching domains, plan a
+final synchronized copy so changes made on the old site during testing aren't lost.
+
+### Step 5: Confirm it worked
+
+```bash
+docker compose -f docker-compose.prod.yml ps
+```
+
+Run this on the server from `/var/www/html`. Look for a line that says the app's
+container `Status` is `Up` (or `healthy`). Then visit the test website's address and
+confirm you can log in and publish a document. Confirm the restored data and off-site
+backups with your technical contact before directing members to the new site.
+
+## Everyday Tasks
+
+### Publishing a code update
+
+When a developer has new changes ready, run these from the development computer, not
+the server. In each new Terminal window, first set `DEPLOY_HOST` to the intended
+server as described above; otherwise the scripts use their configured default. Then:
+
+```bash
+./deploy.sh --dry-run
+```
+
+This shows you what *would* change, without changing anything. Confirm the destination
+and review the list, especially deletions. If it looks right, run the real update in
+the same Terminal window:
 
 ```bash
 ./deploy.sh --live
@@ -448,11 +471,12 @@ docker compose -f docker-compose.prod.yml restart
 the server, in the `/srv/hoakit-backups/` folder. The 10 most recent are kept. Restoring
 one is a job for your technical contact.
 
-**Automatic, every night, kept off the server.** At 2:30 a.m. the server also sends an
+**Automatic, every night, kept off the server.** Around 2:30 a.m. in the configured
+backup timezone, the server also sends an
 encrypted copy of the database and all member files to a separate storage service
 (Backblaze), so they survive even if the server itself fails. Two weeks of daily copies,
 two months of weekly copies, and a year of monthly copies are kept. If a nightly backup
-fails, the administrator receives an email.
+fails, the administrator receives an email if backup alerts have been configured and tested.
 
 To check on it, open **Site Administration** and look at **Backups & Server Health**: the
 **Last off-site backup** card should say `OK` with last night's date. The same panel can

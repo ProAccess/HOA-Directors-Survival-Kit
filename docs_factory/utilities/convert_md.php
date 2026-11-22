@@ -621,12 +621,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         return 'data:image/svg+xml;base64,' . base64_encode($svgXml);
     }
 
-    function embed_cover_svg_in_docx($zip, $relsDom, $coverXml, $svgXml)
+    function embed_cover_svg_in_docx($zip, $relsDom, $ctDom, $coverXml, $svgXml)
     {
-        $ctDom = new DOMDocument();
-        if (!$ctDom->loadXML($zip->getFromName('[Content_Types].xml'))) {
-            throw new RuntimeException('Cannot read DOCX content types for SVG cover.');
-        }
         $ctXpath = new DOMXPath($ctDom);
         $ctXpath->registerNamespace('ct', 'http://schemas.openxmlformats.org/package/2006/content-types');
         if (!$ctXpath->query('/ct:Types/ct:Default[translate(@Extension,"SVG","svg")="svg"]')->length) {
@@ -3229,23 +3225,22 @@ $(document).ready(function() {
                                             if ($coverImageBytes !== false && $zip->addFromString($mediaTarget, $coverImageBytes)) {
                                                 // Ensure content type exists for image extension.
                                                 $ctXml = $zip->getFromName('[Content_Types].xml');
-                                                if ($ctXml !== false) {
-                                                    $ctDom = new DOMDocument();
-                                                    if (@$ctDom->loadXML($ctXml)) {
-                                                        $ctx = new DOMXPath($ctDom);
-                                                        $ctx->registerNamespace('ct', 'http://schemas.openxmlformats.org/package/2006/content-types');
-                                                        $exists = $ctx->query('/ct:Types/ct:Default[translate(@Extension,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="' . $mediaExt . '"]')->item(0);
-                                                        if (!$exists) {
-                                                            $types = $ctx->query('/ct:Types')->item(0);
-                                                            if ($types) {
-                                                                $d = $ctDom->createElementNS('http://schemas.openxmlformats.org/package/2006/content-types', 'Default');
-                                                                $d->setAttribute('Extension', $mediaExt);
-                                                                $d->setAttribute('ContentType', $mediaExt === 'png' ? 'image/png' : 'image/jpeg');
-                                                                $types->appendChild($d);
-                                                                $zip->addFromString('[Content_Types].xml', $ctDom->saveXML());
-                                                            }
-                                                        }
+                                                $ctDom = new DOMDocument();
+                                                if ($ctXml === false || !@$ctDom->loadXML($ctXml)) {
+                                                    throw new RuntimeException('Cannot read DOCX content types for cover.');
+                                                }
+                                                $ctx = new DOMXPath($ctDom);
+                                                $ctx->registerNamespace('ct', 'http://schemas.openxmlformats.org/package/2006/content-types');
+                                                $exists = $ctx->query('/ct:Types/ct:Default[translate(@Extension,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="' . $mediaExt . '"]')->item(0);
+                                                if (!$exists) {
+                                                    $types = $ctx->query('/ct:Types')->item(0);
+                                                    if (!$types) {
+                                                        throw new RuntimeException('Cannot find DOCX content types for cover.');
                                                     }
+                                                    $d = $ctDom->createElementNS('http://schemas.openxmlformats.org/package/2006/content-types', 'Default');
+                                                    $d->setAttribute('Extension', $mediaExt);
+                                                    $d->setAttribute('ContentType', $mediaExt === 'png' ? 'image/png' : 'image/jpeg');
+                                                    $types->appendChild($d);
                                                 }
 
                                                 // Add relationship.
@@ -3288,9 +3283,12 @@ $(document).ready(function() {
 
                                                 $coverXml = '<w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline><wp:extent cx="' . $cx . '" cy="' . $cy . '"/><wp:docPr id="7001" name="Cover" descr="Cover"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="7002" name="Cover"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="' . $coverRid . '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' . $cx . '" cy="' . $cy . '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
                                                 if ($coverSvgXml !== null) {
-                                                    $coverXml = embed_cover_svg_in_docx($zip, $relsDom, $coverXml, $coverSvgXml);
+                                                    $coverXml = embed_cover_svg_in_docx($zip, $relsDom, $ctDom, $coverXml, $coverSvgXml);
                                                     cover_log('DOCX vector cover embedded: ' . $coverSvgPath);
                                                 } else {
+                                                    if (!$zip->addFromString('[Content_Types].xml', $ctDom->saveXML())) {
+                                                        throw new RuntimeException('Cannot register DOCX raster cover content type.');
+                                                    }
                                                     cover_log('DOCX vector cover unavailable; using raster fallback.');
                                                 }
                                                 $coverPara = $docDom->createDocumentFragment();

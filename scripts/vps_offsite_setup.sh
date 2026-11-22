@@ -4,11 +4,12 @@
 # 1. Installs restic (Ubuntu package).
 # 2. Creates the repository password file if it doesn't exist. It is never printed.
 # 3. Creates the repository in the bucket if it isn't there yet.
-# 4. Installs the nightly cron job (2:30 a.m. server time) and log rotation.
+# 4. Installs the nightly systemd timer (2:30 a.m. configured time) and log rotation.
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$here/vps_offsite_lib.sh"
+source "$here/vps_offsite_schedule.sh"
 umask 077
 
 if [[ "${OFFSITE_SKIP_SYSTEM:-}" != "1" && $EUID -ne 0 ]]; then
@@ -48,13 +49,8 @@ if [[ "${OFFSITE_SKIP_SYSTEM:-}" == "1" ]]; then
     exit 0
 fi
 
-cron_file=/etc/cron.d/hoakit-offsite-backup
-cat > "$cron_file.new" <<CRON
-# Nightly off-site backup of HOA Kit data and database (./offsite-backup.sh setup)
-30 2 * * * root $here/vps_offsite_backup.sh >> $OFFSITE_LOG 2>&1
-CRON
-chmod 644 "$cron_file.new"
-mv "$cron_file.new" "$cron_file"
+timezone="${OFFSITE_TIMEZONE:-$(timedatectl show -p Timezone --value)}"
+install_offsite_schedule "$here" "$OFFSITE_LOG" "$timezone" /etc/systemd/system /etc/cron.d
 
 cat > /etc/logrotate.d/hoakit-offsite-backup <<ROTATE
 $OFFSITE_LOG {
@@ -66,4 +62,3 @@ $OFFSITE_LOG {
 }
 ROTATE
 chmod 644 /etc/logrotate.d/hoakit-offsite-backup
-echo "Nightly job: $cron_file (2:30 a.m. $(cat /etc/timezone 2>/dev/null || date +%Z))"

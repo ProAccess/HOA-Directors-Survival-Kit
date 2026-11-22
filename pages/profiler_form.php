@@ -60,10 +60,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
     <meta charset="UTF-8">
     <script>
         window.HOA_WORKSPACE_BOOTSTRAP = <?php echo json_encode([
-            'mode' => hoaIsAuthorMode() ? 'author' : 'normal',
-            'account' => $_SESSION['uid'] ?? null,
-            'association' => $_SESSION['assn_ID'] ?? null,
-        ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
+                                                'mode' => hoaIsAuthorMode() ? 'author' : 'normal',
+                                                'account' => $_SESSION['uid'] ?? null,
+                                                'association' => $_SESSION['assn_ID'] ?? null,
+                                            ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
     </script>
     <script src="/js/workspace-context.js?v=<?php echo filemtime(__DIR__ . '/../js/workspace-context.js'); ?>"></script>
     <title>Directors' Survival Kit - Create Your HOA's Profile</title>
@@ -1150,7 +1150,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 closeDialog();
                 checkbox.disabled = true;
                 try {
-                    await HOAWorkspace.switchMode(isAuthorMode, {discardProfile: profileChanges});
+                    await HOAWorkspace.switchMode(isAuthorMode, {
+                        discardProfile: profileChanges
+                    });
                 } catch (error) {
                     checkbox.checked = wasAuthorMode;
                     checkbox.disabled = false;
@@ -1228,9 +1230,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // Ensure checkbox is synchronized with actual mode state
             if (authorModeToggle) {
                 authorModeToggle.checked = isAuthorMode;
-                authorModeToggle.style.accentColor = isAuthorMode
-                    ? '<?php echo $color_medium_dev; ?>'
-                    : '<?php echo $color_medium_norm; ?>';
+                authorModeToggle.style.accentColor = isAuthorMode ?
+                    '<?php echo $color_medium_dev; ?>' :
+                    '<?php echo $color_medium_norm; ?>';
             }
 
             // Apply theme colors to the page
@@ -2483,11 +2485,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             color: <?php echo $color_text_light; ?>;
         }
 
-        .normal-mode #publish_publications_table tr.publication-properties-active > td {
+        .normal-mode #publish_publications_table tr.publication-properties-active>td {
             background: <?php echo $color_lightest_norm; ?> !important;
         }
 
-        .author-mode #publish_publications_table tr.publication-properties-active > td {
+        .author-mode #publish_publications_table tr.publication-properties-active>td {
             background: <?php echo $color_lightest_dev; ?> !important;
         }
 
@@ -2792,7 +2794,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         const profileValidation = HOAProfileValidation.create({
             snapshot: () => HOAProfileHelp.snapshot(fields, formsdata).values,
             context: () => [isAuthorMode(), testProfileLoadVersion, normalProfileLoadVersion, normalProfileLoadActive,
-                getCurrentTestProfile()?.filename ?? null, activeTestProfileLoad !== null],
+                getCurrentTestProfile()?.filename ?? null, activeTestProfileLoad !== null
+            ],
             fetch: (...args) => hoaFetch(...args),
             onChange: state => {
                 const status = document.getElementById('profileValidationStatus');
@@ -2816,11 +2819,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         profileFieldsReady.then(() => {
             app.$watch(() => JSON.stringify([
                 HOAProfileHelp.snapshot(fields, formsdata),
-                typeof selectedTemplateProfile !== 'undefined' && selectedTemplateProfile
-                    ? HOAProfileHelp.snapshot(selectedTemplateProfile, formsdata) : null,
+                typeof selectedTemplateProfile !== 'undefined' && selectedTemplateProfile ?
+                HOAProfileHelp.snapshot(selectedTemplateProfile, formsdata) : null,
                 Object.values(formsdata).flatMap(section => Object.values(section || {})
                     .filter(field => field && typeof field.hlpMsg === 'string').map(field => field.hlpMsg)),
-            ]), () => HOAProfileHelp.refresh(), {immediate: true});
+            ]), () => HOAProfileHelp.refresh(), {
+                immediate: true
+            });
         }).catch(error => console.error('Profile help initialization failed:', error));
         document.addEventListener("DOMContentLoaded", function() {
             let attempts = 0;
@@ -2958,6 +2963,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                 <div style="clear: both" id="form-fields">
                     <div class="accordion" id="accordion1" role="tablist">
+                        <p style="font-size: .8em;"><em>Information entered onto these forms will be used solely to customize documents you create and your experience on this site. It will never be shared without your express consent.</em></p>
                         <span v-for="(section, n) in formsdata"> <!-- Display  each section, omitting setup section -->
                             <input-section v-if="true" :id="n" :name="n" :section="section" :section_key="section.section_key" ref="theSection">
                             </input-section>
@@ -3069,7 +3075,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
     <script language="JavaScript">
         // ========================== Setup and initialization ==============================
-        if (location.protocol !== 'https:') { // If not https, redirect to https
+        if (location.protocol !== 'https:' &&
+            !(<?php echo getenv('ALLOW_LOCAL_HTTP') === '1' ? 'true' : 'false'; ?> && location.hostname === 'localhost')) {
             location.replace(`https:${location.href.substring(location.protocol.length)}`);
         }
 
@@ -3129,17 +3136,28 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 return field?.closest('.CodeMirror') ? null : field;
             };
             const snapshot = field => ({
-                value: field.value, start: field.selectionStart, end: field.selectionEnd,
+                value: field.value,
+                start: field.selectionStart,
+                end: field.selectionEnd,
                 direction: field.selectionDirection
             });
+
             function historyFor(field) {
                 let history = histories.get(field);
                 if (!history || history.current.value !== field.value) {
-                    history = {current: snapshot(field), undo: [], redo: [], pending: null, group: null, editedAt: 0};
+                    history = {
+                        current: snapshot(field),
+                        undo: [],
+                        redo: [],
+                        pending: null,
+                        group: null,
+                        editedAt: 0
+                    };
                     histories.set(field, history);
                 }
                 return history;
             }
+
             function restore(field, redo) {
                 const history = historyFor(field);
                 const from = redo ? history.redo : history.undo;
@@ -3157,7 +3175,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 restoring.add(field);
                 try {
                     field.dispatchEvent(new InputEvent('input', {
-                        bubbles: true, inputType: redo ? 'historyRedo' : 'historyUndo'
+                        bubbles: true,
+                        inputType: redo ? 'historyRedo' : 'historyUndo'
                     }));
                 } finally {
                     restoring.delete(field);
@@ -3461,491 +3480,495 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         request.open('GET', '../docs_factory/formfields.json', true);
         request.onload = function() { // Load forms info
             try {
-            if (request.status >= 200 && request.status < 400) {
-                formsdata = JSON.parse(request.responseText); // Success			
-                HOAProfileFormInitializer.initialize(formsdata, fields, sectionNames, buildSmartSelectFieldOpts);
-                window.hoaEdOrgCapture.applyToFields(fields);
-                numFieldEntries = Object.keys(fields).length; // Get number of field entries
-                HOAWorkspace.markProfileBaseline();
-                resolveProfileFieldsReady();
-                formsdata["setup"]["_section_errors"] = 0; // Mark as validated (no errors) so ignored on form validation
+                if (request.status >= 200 && request.status < 400) {
+                    formsdata = JSON.parse(request.responseText); // Success			
+                    HOAProfileFormInitializer.initialize(formsdata, fields, sectionNames, buildSmartSelectFieldOpts);
+                    window.hoaEdOrgCapture.applyToFields(fields);
+                    numFieldEntries = Object.keys(fields).length; // Get number of field entries
+                    HOAWorkspace.markProfileBaseline();
+                    resolveProfileFieldsReady();
+                    formsdata["setup"]["_section_errors"] = 0; // Mark as validated (no errors) so ignored on form validation
 
-                let assn_ID = loadCookie(); // Load association ID from cookie, if it exists
-                if (assn_ID && !isAuthorMode()) {
-                    loadJsonProfile(assn_ID).then(success => { // Assuming loadJsonProfile is async or returns a Promise
-                        if (success) {
-                            checkSectionsVerified(false); // This will update isProfileComplete if forms are valid
-                            genVerify(assn_ID); // This will update isDocGenerated
-                        } else if (success === false) {
-                            // If profile load failed, ensure states reflect this
-                            isProfileComplete = false; // Or re-evaluate based on empty form
+                    let assn_ID = loadCookie(); // Load association ID from cookie, if it exists
+                    if (assn_ID && !isAuthorMode()) {
+                        loadJsonProfile(assn_ID).then(success => { // Assuming loadJsonProfile is async or returns a Promise
+                            if (success) {
+                                checkSectionsVerified(false); // This will update isProfileComplete if forms are valid
+                                genVerify(assn_ID); // This will update isDocGenerated
+                            } else if (success === false) {
+                                // If profile load failed, ensure states reflect this
+                                isProfileComplete = false; // Or re-evaluate based on empty form
+                                isDocGenerated = false;
+                                updateButtonStates(currentActiveActivity); // Refresh based on failed load
+                            }
+                        }).catch(error => {
+                            console.error("Error during initial profile load processing:", error);
+                            isProfileComplete = false;
                             isDocGenerated = false;
-                            updateButtonStates(currentActiveActivity); // Refresh based on failed load
-                        }
-                    }).catch(error => {
-                        console.error("Error during initial profile load processing:", error);
+                            updateButtonStates(currentActiveActivity);
+                        });
+                    } else {
+                        // No cookie, so profile is not complete, no docs generated
                         isProfileComplete = false;
                         isDocGenerated = false;
-                        updateButtonStates(currentActiveActivity);
-                    });
-                } else {
-                    // No cookie, so profile is not complete, no docs generated
-                    isProfileComplete = false;
-                    isDocGenerated = false;
-                    // activateCollapsible("profile") called earlier will handle the initial UI update.
-                    // Or, to be certain:
-                    updateButtonStates("profile");
-                }
+                        // activateCollapsible("profile") called earlier will handle the initial UI update.
+                        // Or, to be certain:
+                        updateButtonStates("profile");
+                    }
 
 
-                // ======================= Vue components ================================================
+                    // ======================= Vue components ================================================
 
-                HOAProfileFormComponents.registerSection(Vue);
+                    HOAProfileFormComponents.registerSection(Vue);
 
-                HOAProfileFormComponents.registerRow(Vue);
+                    HOAProfileFormComponents.registerRow(Vue);
 
-                HOAProfileFormComponents.registerInput(Vue);
+                    HOAProfileFormComponents.registerInput(Vue);
 
-                HOAProfileFormComponents.registerTooltip(Vue);
+                    HOAProfileFormComponents.registerTooltip(Vue);
 
-                // ============================================================
-                // SECTION 5: VUE.JS INSTANCE CREATION
-                // ============================================================
-                // 
-                // Creates the main Vue.js application instance for profile
-                // forms. This binds all the components defined above to the
-                // DOM and manages the profile data state.
-                // ============================================================
+                    // ============================================================
+                    // SECTION 5: VUE.JS INSTANCE CREATION
+                    // ============================================================
+                    // 
+                    // Creates the main Vue.js application instance for profile
+                    // forms. This binds all the components defined above to the
+                    // DOM and manages the profile data state.
+                    // ============================================================
 
-                window.app = new Vue({ // App vue object, for input entry form
-                    el: "#app",
-                    components: {
-                        //InputSection: InputSection,
-                    },
-                    methods: {
-                        profileControlName(fieldName) {
-                            return 'input_' + fieldName;
+                    window.app = new Vue({ // App vue object, for input entry form
+                        el: "#app",
+                        components: {
+                            //InputSection: InputSection,
                         },
-                        profileControlId(fieldName) {
-                            return 'input_' + fieldName;
-                        },
-                        profileSectionCollapseId(sectionKey) {
-                            return 'accordion-' + sectionKey;
-                        },
-                        profileMarkerId(prefix, key) {
-                            return prefix + key;
-                        },
-                        getProfileComboPortalContainer() {
-                            return document.body;
-                        },
-                        substituteProfileAppearance(component, text) {
-                            return (function(str) {
-                                let vars = str.match(/\{(.*?)\}/g);
-                                if (vars !== null) {
-                                    for (let i = 0; i < vars.length; i++) {
-                                        str = str.replace(vars[i], eval("this." + vars[i].match(/\w/g).join("")));
-                                    }
-                                }
-                                return str;
-                            }).call(component, text);
-                        },
-                        showProfileSectionVerified(section) {
-                            let proofText = evalExpressionsSync("", "Section '" + section.section_descrip + "' Proof text in the form configuration file 'formfields.json'", section.section_proof ?? "Warning: No proof text has been provided for this section.");
-                            showDialog({
-                                modal: false,
-                                title: '✅ Section Verified',
-                                dialogMsg: "<span style='font-size: 92%'>All required entries in this <em>" + section.section_descrip + "</em> section have been completed. Please review the following <em>proof text</em> to ensure it makes sense and, if necessary, revise your entries:<br><hr></span>" +
-                                    "<h4>Proof text:</h4>" + proofText,
-                                buttons: [{
-                                    class: "dialog-button button-default",
-                                    text: "Okay",
-                                    onClick: "closeDialog(event)"
-                                }]
-                            });
-                            confetti({
-                                particleCount: 15,
-                                spread: 5,
-                                origin: {y: 0.8},
-                                zIndex: 1060
-                            });
-                            console.log("Section " + section.section_descrip + " has been validated.");
-                        },
-                        getProfileComponentValidation() {
-                            return getCurrentProfileValidation();
-                        },
-                        isProfileComponentValidationCurrent(state) {
-                            return profileValidation.current() === state;
-                        },
-                        recheckProfileAfterSectionValidation() {
-                            checkSectionsVerified(false);
-                        },
-                        recheckProfileAfterFieldValidation() {
-                            if (formVerifiedAtLeastOnce) checkSectionsVerified(false);
-                        },
-                        readProfileFieldHelp(text) {
-                            return HOAProfileHelp.read(text, fields, formsdata);
-                        },
-                        handleProfileFieldEdit(fieldName) {
-                            window.hoaEdOrgCapture?.handleFieldEdit(fields, fieldName);
-                        },
-                        async uploadProfileDocument(component, file) {
-                            const accept = (component.fld.accept || '').toLowerCase();
-                            if (accept.length > 0) {
-                                const allowed = accept.split(',').map(x => x.trim()).filter(Boolean);
-                                const lowerName = file.name.toLowerCase();
-                                const matchesAllowed = allowed.some(ext => lowerName.endsWith(ext));
-                                if (!matchesAllowed) {
-                                    component.$set(component.fld, 'uploadStatus', 'Unsupported format. Use PDF, DOCX, RTF, or TXT.');
-                                    return;
-                                }
-                            }
-
-                            const assn_ID = (typeof getAssnID === 'function') ? getAssnID() : '';
-                            if (!assn_ID) {
-                                component.$set(component.fld, 'uploadStatus', 'Cannot upload: association ID unavailable. Save profile first.');
-                                return;
-                            }
-
-                            const formData = new FormData();
-                            formData.append('action', 'uploadFile');
-                            formData.append('assn_ID', assn_ID);
-                            formData.append('pathFile', component.fld.upload_target || 'governing_docs/');
-                            formData.append('fileToUpload', file);
-
-                            const fileUtilsUrl = window.HOA_CONFIG?.url_path_file_utils || '../docs_factory/utilities/file_functions.php';
-                            component.$set(component.fld, 'uploading', true);
-                            component.$set(component.fld, 'uploadStatus', 'Uploading...');
-
-                            try {
-                                const response = await hoaFetch(fileUtilsUrl, {
-                                    method: 'POST',
-                                    body: formData
-                                });
-
-                                const result = await response.json();
-                                const target = (component.fld.upload_target || 'governing_docs/').replace(/^\//, '');
-                                component.fld.value = target + file.name;
-                                if (!response.ok) {
-                                    const duplicateExists = response.status === 409 || String(result.error || '').toLowerCase().includes('already exists');
-                                    if (!duplicateExists) {
-                                        throw new Error(result.error || ('Upload failed (' + response.status + ')'));
-                                    }
-                                }
-
-                                component.$set(component.fld, 'uploadStatus', response.ok ? 'Processing...' : 'File exists already. Processing existing file...');
-
-                                const processResult = await this.processProfileGoverningDocumentByPath(component.fld.value, fileUtilsUrl, assn_ID);
-                                if (Array.isArray(processResult.suggestions) && processResult.suggestions.length > 0 && typeof this.addGoverningSuggestions === 'function') {
-                                    this.addGoverningSuggestions(processResult.suggestions);
-                                }
-                                if (typeof this.persistProfileIfReady === 'function') {
-                                    this.persistProfileIfReady();
-                                }
-                                if (typeof this.fetchGoverningDocsRetentionStatus === 'function') {
-                                    this.fetchGoverningDocsRetentionStatus();
-                                }
-
-                                component.$set(component.fld, 'uploading', false);
-                                component.$set(component.fld, 'uploadStatus', 'Analyzed (' + (processResult.characters || 0) + ' chars). Review the form below.');
-                            } catch (error) {
-                                component.$set(component.fld, 'uploading', false);
-                                component.$set(component.fld, 'uploadStatus', error.message || 'Upload failed.');
-                            }
-                        },
-
-                        async processProfileGoverningDocumentByPath(relativePath, fileUtilsUrl, assn_ID) {
-                            const processForm = new FormData();
-                            processForm.append('action', 'processGoverningDocument');
-                            processForm.append('assn_ID', assn_ID);
-                            processForm.append('pathFile', relativePath);
-                            // Pass AIEnhance checkbox state so backend can gate the health check.
-                            const aiEnhance = (typeof window.isCreateAiEnhanceEnabled === 'function') ?
-                                window.isCreateAiEnhanceEnabled() :
-                                false;
-                            processForm.append('ai_enhance_enabled', aiEnhance ? '1' : '0');
-
-                            const processResponse = await hoaFetch(fileUtilsUrl, {
-                                method: 'POST',
-                                body: processForm
-                            });
-
-                            const processResult = await processResponse.json();
-                            if (!processResponse.ok || processResult.error) {
-                                throw new Error(processResult.error || ('Processing failed (' + processResponse.status + ')'));
-                            }
-                            return processResult;
-                        },
-
-                        executeProfileButtonAction(component) {
-                            return (function() {
-                                let result = eval(this.fld.function);
-                                return result;
-                            }).call(component);
-                        },
-                        buildProfileSmartSelectOptions(field, parentValue) {
-                            return buildSmartSelectFieldOpts(field, parentValue);
-                        },
-                        reportProfileSmartSelectRefreshError(component, error) {
-                            console.warn("Error refreshing dependents of '" + component.fldname + "': " + error);
-                        },
-                        logProfileDebug(message) {
-                            Logger.debug(message);
-                        },
-                        evaluateProfileDisableCondition(component, rule, disableRules) {
-                            return (function(rule, disableRules) {
-                                return eval(rule.condition);
-                            }).call(component, rule, disableRules);
-                        },
-                        // Complete EMPTY profile fields from an AI analysis of the
-                        // user's uploaded governing documents. Never overwrites a
-                        // value already present (user-entered or completed from a
-                        // prior document). Records each completed field so the
-                        // review banner can prompt the user to verify.
-                        addGoverningSuggestions(suggestions) {
-                            if (!Array.isArray(suggestions) || suggestions.length === 0) return;
-                            const minConfidence = Number(this.governingMinConfidence ?? 0.5);
-                            const completedThisCall = [];
-
-                            for (const s of suggestions) {
-                                if (!s || !s.field || typeof fields[s.field] === 'undefined') continue;
-
-                                const targetField = fields[s.field];
-                                const confidence = Number(s.confidence || 0);
-                                const incomingValue = (s.value == null) ? '' : s.value;
-                                const isCheckboxField = (targetField.type === 'checkbox' || targetField.type === 'checkbox_h');
-                                const currentValue = (targetField.value == null) ? '' : String(targetField.value);
-                                const hasExistingCheckboxSelection = isCheckboxField && targetField.options && typeof targetField.options === 'object' ?
-                                    Object.values(targetField.options).some(v => !!v) :
-                                    false;
-
-                                // Only complete empty fields; never overwrite existing input.
-                                if (currentValue !== '' || hasExistingCheckboxSelection) continue;
-                                // Respect the confidence floor (empty is safer than wrong).
-                                if (confidence < minConfidence) continue;
-                                if (String(incomingValue) === '') continue;
-
-                                let changed = false;
-                                if (isCheckboxField) {
-                                    const boolValue = (typeof incomingValue === 'boolean') ?
-                                        incomingValue : ['true', 'yes', '1', 'y', 'on', 'checked'].includes(String(incomingValue).trim().toLowerCase());
-
-                                    if (targetField.options && typeof targetField.options === 'object') {
-                                        const optionKeys = Object.keys(targetField.options);
-                                        if (optionKeys.length === 1) {
-                                            targetField.options[optionKeys[0]] = boolValue;
-                                            changed = true;
-                                        } else if (typeof incomingValue === 'string' && optionKeys.includes(incomingValue)) {
-                                            for (const k of optionKeys) targetField.options[k] = false;
-                                            targetField.options[incomingValue] = boolValue;
-                                            changed = true;
+                        methods: {
+                            profileControlName(fieldName) {
+                                return 'input_' + fieldName;
+                            },
+                            profileControlId(fieldName) {
+                                return 'input_' + fieldName;
+                            },
+                            profileSectionCollapseId(sectionKey) {
+                                return 'accordion-' + sectionKey;
+                            },
+                            profileMarkerId(prefix, key) {
+                                return prefix + key;
+                            },
+                            getProfileComboPortalContainer() {
+                                return document.body;
+                            },
+                            substituteProfileAppearance(component, text) {
+                                return (function(str) {
+                                    let vars = str.match(/\{(.*?)\}/g);
+                                    if (vars !== null) {
+                                        for (let i = 0; i < vars.length; i++) {
+                                            str = str.replace(vars[i], eval("this." + vars[i].match(/\w/g).join("")));
                                         }
                                     }
-                                    targetField.value = boolValue;
-                                    changed = changed || boolValue === true;
-                                } else {
-                                    targetField.value = s.value;
-                                    changed = true;
-                                }
-
-                                if (changed) {
-                                    completedThisCall.push(s.field);
-                                }
-
-                                const label = targetField.placeholder || targetField.label || s.field;
-                                if (!this.aiCompletedFields.some(f => f.field === s.field)) {
-                                    this.aiCompletedFields.push({
-                                        field: s.field,
-                                        label
-                                    });
-                                }
-                            }
-
-                            // Second pass: replay the form's native auto-fills for each
-                            // field we just completed. Programmatic value assignment does
-                            // NOT trigger the auto-fills that a user's dropdown selection
-                            // would (e.g., state_abbr -> full state name, which the unique
-                            // association ID depends on). Done after all AI values are set
-                            // so parent fields (e.g., country) are available to dependents.
-                            for (const name of completedThisCall) {
-                                this.applyFieldAutoFills(name);
-                            }
-                        },
-
-                        // Apply the form's native auto-fills for a single select_smart
-                        // field whose value was just set programmatically (e.g., by AI).
-                        // Mirrors the auto-fill behavior of the InputSection's
-                        // process_smart_select, reusing buildSmartSelectFieldOpts to build
-                        // the option column matrix, so completing a field also populates
-                        // its declared dependent fields. Only fills empty destinations
-                        // unless the auto_fill sets overwrite. Returns the fields filled.
-                        applyFieldAutoFills(fieldName) {
-                            const fld = fields[fieldName];
-                            if (!fld || fld.type !== 'select_smart' || !fld.options) return [];
-                            const value = (fld.value == null) ? '' : String(fld.value);
-                            if (value === '') return [];
-
-                            // Resolve parent value (for depends_on grouping) and (re)build
-                            // the column matrix the auto-fills draw their sources from.
-                            let parentValue = '';
-                            if (fld.depends_on) {
-                                const parent = fields[fld.depends_on];
-                                parentValue = parent ? (parent.value || parent.default_value || '') : '';
-                            }
-                            if (typeof buildSmartSelectFieldOpts === 'function') {
-                                try {
-                                    buildSmartSelectFieldOpts(fld, parentValue);
-                                } catch (e) {}
-                            }
-                            const cols = (fld.options && fld.options._columns) ? fld.options._columns : [];
-                            const recordCol = (fld.options && fld.options._record_column) ?? 0;
-
-                            // Locate the column row for the current recorded value.
-                            let rowIndex = -1;
-                            for (let r = 0; r < cols.length; r++) {
-                                if (cols[r][recordCol] === value || cols[r][0] === value) {
-                                    rowIndex = r;
-                                    break;
-                                }
-                            }
-                            if (rowIndex === -1) return [];
-                            const key = cols[rowIndex][0];
-
-                            // Read this option's auto_fills (handle depends_on grouping).
-                            let optionEntry;
-                            if (fld.depends_on) {
-                                const group = fld.options[String(parentValue).toLowerCase()];
-                                optionEntry = (group && typeof group === 'object') ? group[key] : undefined;
-                            } else {
-                                optionEntry = fld.options[key];
-                            }
-                            const autofills = (optionEntry && Array.isArray(optionEntry.auto_fills)) ? optionEntry.auto_fills : [];
-
-                            const filled = [];
-                            for (const af of autofills) {
-                                const dest = af.dest_field ?? '';
-                                const overwrite = !!af.overwrite;
-                                if (dest === '' || typeof fields[dest] === 'undefined') continue;
-                                const source = cols[rowIndex][af.source_column];
-                                if (source === undefined) continue;
-                                const destCurrent = (fields[dest].value == null) ? '' : String(fields[dest].value);
-                                if (destCurrent === '' || overwrite) {
-                                    fields[dest].value = source;
-                                    filled.push({
-                                        field: dest,
-                                        value: source
-                                    });
-                                }
-                            }
-                            return filled;
-                        },
-
-
-                        // After AI completes empty fields from an uploaded document,
-                        // persist the profile automatically IF it is already saveable
-                        // (a unique association ID can be formed from address + zip +
-                        // formal name + state). Governing documents such as CC&Rs
-                        // rarely contain a street address or ZIP, so this is often
-                        // deferred until the user completes the remaining fields and
-                        // saves — the review banner guides them to do exactly that.
-                        persistProfileIfReady() {
-                            if (!this.aiCompletedFields || this.aiCompletedFields.length === 0) return;
-                            // Author mode uses named test profiles (with prompts); skip.
-                            if (typeof isAuthorMode === 'function' && isAuthorMode()) return;
-                            const id = (typeof create_assn_ID === 'function') ? create_assn_ID() : '';
-                            if (!id || id.length < 14) return; // Not enough info yet to form a unique ID.
-                            if (typeof saveJsonProfile === 'function') saveJsonProfile(fields);
-                        },
-
-                        async fetchGoverningDocsRetentionStatus() {
-                            try {
-                                if (typeof isAuthorMode === 'function' && isAuthorMode()) {
-                                    this.governingRetentionWarning = '';
-                                    return;
+                                    return str;
+                                }).call(component, text);
+                            },
+                            showProfileSectionVerified(section) {
+                                let proofText = evalExpressionsSync("", "Section '" + section.section_descrip + "' Proof text in the form configuration file 'formfields.json'", section.section_proof ?? "Warning: No proof text has been provided for this section.");
+                                showDialog({
+                                    modal: false,
+                                    title: '✅ Section Verified',
+                                    dialogMsg: "<span style='font-size: 92%'>All required entries in this <em>" + section.section_descrip + "</em> section have been completed. Please review the following <em>proof text</em> to ensure it makes sense and, if necessary, revise your entries:<br><hr></span>" +
+                                        "<h4>Proof text:</h4>" + proofText,
+                                    buttons: [{
+                                        class: "dialog-button button-default",
+                                        text: "Okay",
+                                        onClick: "closeDialog(event)"
+                                    }]
+                                });
+                                confetti({
+                                    particleCount: 15,
+                                    spread: 5,
+                                    origin: {
+                                        y: 0.8
+                                    },
+                                    zIndex: 1060
+                                });
+                                console.log("Section " + section.section_descrip + " has been validated.");
+                            },
+                            getProfileComponentValidation() {
+                                return getCurrentProfileValidation();
+                            },
+                            isProfileComponentValidationCurrent(state) {
+                                return profileValidation.current() === state;
+                            },
+                            recheckProfileAfterSectionValidation() {
+                                checkSectionsVerified(false);
+                            },
+                            recheckProfileAfterFieldValidation() {
+                                if (formVerifiedAtLeastOnce) checkSectionsVerified(false);
+                            },
+                            readProfileFieldHelp(text) {
+                                return HOAProfileHelp.read(text, fields, formsdata);
+                            },
+                            handleProfileFieldEdit(fieldName) {
+                                window.hoaEdOrgCapture?.handleFieldEdit(fields, fieldName);
+                            },
+                            async uploadProfileDocument(component, file) {
+                                const accept = (component.fld.accept || '').toLowerCase();
+                                if (accept.length > 0) {
+                                    const allowed = accept.split(',').map(x => x.trim()).filter(Boolean);
+                                    const lowerName = file.name.toLowerCase();
+                                    const matchesAllowed = allowed.some(ext => lowerName.endsWith(ext));
+                                    if (!matchesAllowed) {
+                                        component.$set(component.fld, 'uploadStatus', 'Unsupported format. Use PDF, DOCX, RTF, or TXT.');
+                                        return;
+                                    }
                                 }
 
                                 const assn_ID = (typeof getAssnID === 'function') ? getAssnID() : '';
                                 if (!assn_ID) {
-                                    this.governingRetentionWarning = '';
+                                    component.$set(component.fld, 'uploadStatus', 'Cannot upload: association ID unavailable. Save profile first.');
                                     return;
                                 }
 
                                 const formData = new FormData();
-                                formData.append('action', 'getGoverningDocsStatus');
+                                formData.append('action', 'uploadFile');
                                 formData.append('assn_ID', assn_ID);
-                                formData.append('pathFile', 'governing_docs/');
+                                formData.append('pathFile', component.fld.upload_target || 'governing_docs/');
+                                formData.append('fileToUpload', file);
 
                                 const fileUtilsUrl = window.HOA_CONFIG?.url_path_file_utils || '../docs_factory/utilities/file_functions.php';
-                                const response = await hoaFetch(fileUtilsUrl, {
+                                component.$set(component.fld, 'uploading', true);
+                                component.$set(component.fld, 'uploadStatus', 'Uploading...');
+
+                                try {
+                                    const response = await hoaFetch(fileUtilsUrl, {
+                                        method: 'POST',
+                                        body: formData
+                                    });
+
+                                    const result = await response.json();
+                                    const target = (component.fld.upload_target || 'governing_docs/').replace(/^\//, '');
+                                    component.fld.value = target + file.name;
+                                    if (!response.ok) {
+                                        const duplicateExists = response.status === 409 || String(result.error || '').toLowerCase().includes('already exists');
+                                        if (!duplicateExists) {
+                                            throw new Error(result.error || ('Upload failed (' + response.status + ')'));
+                                        }
+                                    }
+
+                                    component.$set(component.fld, 'uploadStatus', response.ok ? 'Processing...' : 'File exists already. Processing existing file...');
+
+                                    const processResult = await this.processProfileGoverningDocumentByPath(component.fld.value, fileUtilsUrl, assn_ID);
+                                    if (Array.isArray(processResult.suggestions) && processResult.suggestions.length > 0 && typeof this.addGoverningSuggestions === 'function') {
+                                        this.addGoverningSuggestions(processResult.suggestions);
+                                    }
+                                    if (typeof this.persistProfileIfReady === 'function') {
+                                        this.persistProfileIfReady();
+                                    }
+                                    if (typeof this.fetchGoverningDocsRetentionStatus === 'function') {
+                                        this.fetchGoverningDocsRetentionStatus();
+                                    }
+
+                                    component.$set(component.fld, 'uploading', false);
+                                    component.$set(component.fld, 'uploadStatus', 'Analyzed (' + (processResult.characters || 0) + ' chars). Review the form below.');
+                                } catch (error) {
+                                    component.$set(component.fld, 'uploading', false);
+                                    component.$set(component.fld, 'uploadStatus', error.message || 'Upload failed.');
+                                }
+                            },
+
+                            async processProfileGoverningDocumentByPath(relativePath, fileUtilsUrl, assn_ID) {
+                                const processForm = new FormData();
+                                processForm.append('action', 'processGoverningDocument');
+                                processForm.append('assn_ID', assn_ID);
+                                processForm.append('pathFile', relativePath);
+                                // Pass AIEnhance checkbox state so backend can gate the health check.
+                                const aiEnhance = (typeof window.isCreateAiEnhanceEnabled === 'function') ?
+                                    window.isCreateAiEnhanceEnabled() :
+                                    false;
+                                processForm.append('ai_enhance_enabled', aiEnhance ? '1' : '0');
+
+                                const processResponse = await hoaFetch(fileUtilsUrl, {
                                     method: 'POST',
-                                    body: formData
+                                    body: processForm
                                 });
-                                const result = await response.json();
-                                if (!response.ok || !result || result.success === false) {
-                                    return;
+
+                                const processResult = await processResponse.json();
+                                if (!processResponse.ok || processResult.error) {
+                                    throw new Error(processResult.error || ('Processing failed (' + processResponse.status + ')'));
+                                }
+                                return processResult;
+                            },
+
+                            executeProfileButtonAction(component) {
+                                return (function() {
+                                    let result = eval(this.fld.function);
+                                    return result;
+                                }).call(component);
+                            },
+                            buildProfileSmartSelectOptions(field, parentValue) {
+                                return buildSmartSelectFieldOpts(field, parentValue);
+                            },
+                            reportProfileSmartSelectRefreshError(component, error) {
+                                console.warn("Error refreshing dependents of '" + component.fldname + "': " + error);
+                            },
+                            logProfileDebug(message) {
+                                Logger.debug(message);
+                            },
+                            evaluateProfileDisableCondition(component, rule, disableRules) {
+                                return (function(rule, disableRules) {
+                                    return eval(rule.condition);
+                                }).call(component, rule, disableRules);
+                            },
+                            // Complete EMPTY profile fields from an AI analysis of the
+                            // user's uploaded governing documents. Never overwrites a
+                            // value already present (user-entered or completed from a
+                            // prior document). Records each completed field so the
+                            // review banner can prompt the user to verify.
+                            addGoverningSuggestions(suggestions) {
+                                if (!Array.isArray(suggestions) || suggestions.length === 0) return;
+                                const minConfidence = Number(this.governingMinConfidence ?? 0.5);
+                                const completedThisCall = [];
+
+                                for (const s of suggestions) {
+                                    if (!s || !s.field || typeof fields[s.field] === 'undefined') continue;
+
+                                    const targetField = fields[s.field];
+                                    const confidence = Number(s.confidence || 0);
+                                    const incomingValue = (s.value == null) ? '' : s.value;
+                                    const isCheckboxField = (targetField.type === 'checkbox' || targetField.type === 'checkbox_h');
+                                    const currentValue = (targetField.value == null) ? '' : String(targetField.value);
+                                    const hasExistingCheckboxSelection = isCheckboxField && targetField.options && typeof targetField.options === 'object' ?
+                                        Object.values(targetField.options).some(v => !!v) :
+                                        false;
+
+                                    // Only complete empty fields; never overwrite existing input.
+                                    if (currentValue !== '' || hasExistingCheckboxSelection) continue;
+                                    // Respect the confidence floor (empty is safer than wrong).
+                                    if (confidence < minConfidence) continue;
+                                    if (String(incomingValue) === '') continue;
+
+                                    let changed = false;
+                                    if (isCheckboxField) {
+                                        const boolValue = (typeof incomingValue === 'boolean') ?
+                                            incomingValue : ['true', 'yes', '1', 'y', 'on', 'checked'].includes(String(incomingValue).trim().toLowerCase());
+
+                                        if (targetField.options && typeof targetField.options === 'object') {
+                                            const optionKeys = Object.keys(targetField.options);
+                                            if (optionKeys.length === 1) {
+                                                targetField.options[optionKeys[0]] = boolValue;
+                                                changed = true;
+                                            } else if (typeof incomingValue === 'string' && optionKeys.includes(incomingValue)) {
+                                                for (const k of optionKeys) targetField.options[k] = false;
+                                                targetField.options[incomingValue] = boolValue;
+                                                changed = true;
+                                            }
+                                        }
+                                        targetField.value = boolValue;
+                                        changed = changed || boolValue === true;
+                                    } else {
+                                        targetField.value = s.value;
+                                        changed = true;
+                                    }
+
+                                    if (changed) {
+                                        completedThisCall.push(s.field);
+                                    }
+
+                                    const label = targetField.placeholder || targetField.label || s.field;
+                                    if (!this.aiCompletedFields.some(f => f.field === s.field)) {
+                                        this.aiCompletedFields.push({
+                                            field: s.field,
+                                            label
+                                        });
+                                    }
                                 }
 
-                                this.governingRetentionWarning = result.requires_reupload ? (result.warning_message || '') : '';
-                            } catch (error) {
-                                // Non-blocking UI enhancement; ignore transient failures.
+                                // Second pass: replay the form's native auto-fills for each
+                                // field we just completed. Programmatic value assignment does
+                                // NOT trigger the auto-fills that a user's dropdown selection
+                                // would (e.g., state_abbr -> full state name, which the unique
+                                // association ID depends on). Done after all AI values are set
+                                // so parent fields (e.g., country) are available to dependents.
+                                for (const name of completedThisCall) {
+                                    this.applyFieldAutoFills(name);
+                                }
+                            },
+
+                            // Apply the form's native auto-fills for a single select_smart
+                            // field whose value was just set programmatically (e.g., by AI).
+                            // Mirrors the auto-fill behavior of the InputSection's
+                            // process_smart_select, reusing buildSmartSelectFieldOpts to build
+                            // the option column matrix, so completing a field also populates
+                            // its declared dependent fields. Only fills empty destinations
+                            // unless the auto_fill sets overwrite. Returns the fields filled.
+                            applyFieldAutoFills(fieldName) {
+                                const fld = fields[fieldName];
+                                if (!fld || fld.type !== 'select_smart' || !fld.options) return [];
+                                const value = (fld.value == null) ? '' : String(fld.value);
+                                if (value === '') return [];
+
+                                // Resolve parent value (for depends_on grouping) and (re)build
+                                // the column matrix the auto-fills draw their sources from.
+                                let parentValue = '';
+                                if (fld.depends_on) {
+                                    const parent = fields[fld.depends_on];
+                                    parentValue = parent ? (parent.value || parent.default_value || '') : '';
+                                }
+                                if (typeof buildSmartSelectFieldOpts === 'function') {
+                                    try {
+                                        buildSmartSelectFieldOpts(fld, parentValue);
+                                    } catch (e) {}
+                                }
+                                const cols = (fld.options && fld.options._columns) ? fld.options._columns : [];
+                                const recordCol = (fld.options && fld.options._record_column) ?? 0;
+
+                                // Locate the column row for the current recorded value.
+                                let rowIndex = -1;
+                                for (let r = 0; r < cols.length; r++) {
+                                    if (cols[r][recordCol] === value || cols[r][0] === value) {
+                                        rowIndex = r;
+                                        break;
+                                    }
+                                }
+                                if (rowIndex === -1) return [];
+                                const key = cols[rowIndex][0];
+
+                                // Read this option's auto_fills (handle depends_on grouping).
+                                let optionEntry;
+                                if (fld.depends_on) {
+                                    const group = fld.options[String(parentValue).toLowerCase()];
+                                    optionEntry = (group && typeof group === 'object') ? group[key] : undefined;
+                                } else {
+                                    optionEntry = fld.options[key];
+                                }
+                                const autofills = (optionEntry && Array.isArray(optionEntry.auto_fills)) ? optionEntry.auto_fills : [];
+
+                                const filled = [];
+                                for (const af of autofills) {
+                                    const dest = af.dest_field ?? '';
+                                    const overwrite = !!af.overwrite;
+                                    if (dest === '' || typeof fields[dest] === 'undefined') continue;
+                                    const source = cols[rowIndex][af.source_column];
+                                    if (source === undefined) continue;
+                                    const destCurrent = (fields[dest].value == null) ? '' : String(fields[dest].value);
+                                    if (destCurrent === '' || overwrite) {
+                                        fields[dest].value = source;
+                                        filled.push({
+                                            field: dest,
+                                            value: source
+                                        });
+                                    }
+                                }
+                                return filled;
+                            },
+
+
+                            // After AI completes empty fields from an uploaded document,
+                            // persist the profile automatically IF it is already saveable
+                            // (a unique association ID can be formed from address + zip +
+                            // formal name + state). Governing documents such as CC&Rs
+                            // rarely contain a street address or ZIP, so this is often
+                            // deferred until the user completes the remaining fields and
+                            // saves — the review banner guides them to do exactly that.
+                            persistProfileIfReady() {
+                                if (!this.aiCompletedFields || this.aiCompletedFields.length === 0) return;
+                                // Author mode uses named test profiles (with prompts); skip.
+                                if (typeof isAuthorMode === 'function' && isAuthorMode()) return;
+                                const id = (typeof create_assn_ID === 'function') ? create_assn_ID() : '';
+                                if (!id || id.length < 14) return; // Not enough info yet to form a unique ID.
+                                if (typeof saveJsonProfile === 'function') saveJsonProfile(fields);
+                            },
+
+                            async fetchGoverningDocsRetentionStatus() {
+                                try {
+                                    if (typeof isAuthorMode === 'function' && isAuthorMode()) {
+                                        this.governingRetentionWarning = '';
+                                        return;
+                                    }
+
+                                    const assn_ID = (typeof getAssnID === 'function') ? getAssnID() : '';
+                                    if (!assn_ID) {
+                                        this.governingRetentionWarning = '';
+                                        return;
+                                    }
+
+                                    const formData = new FormData();
+                                    formData.append('action', 'getGoverningDocsStatus');
+                                    formData.append('assn_ID', assn_ID);
+                                    formData.append('pathFile', 'governing_docs/');
+
+                                    const fileUtilsUrl = window.HOA_CONFIG?.url_path_file_utils || '../docs_factory/utilities/file_functions.php';
+                                    const response = await hoaFetch(fileUtilsUrl, {
+                                        method: 'POST',
+                                        body: formData
+                                    });
+                                    const result = await response.json();
+                                    if (!response.ok || !result || result.success === false) {
+                                        return;
+                                    }
+
+                                    this.governingRetentionWarning = result.requires_reupload ? (result.warning_message || '') : '';
+                                } catch (error) {
+                                    // Non-blocking UI enhancement; ignore transient failures.
+                                }
                             }
+                        },
+
+                        data: {
+                            formsdata: formsdata, // Make forms data available to Vue instance
+                            fields: fields, // Make fields available to Vue instance
+                            // Fields completed from an AI analysis of uploaded governing
+                            // documents (drives the review banner), plus AI-fill config.
+                            aiCompletedFields: [],
+                            authorModeActive: (typeof isAuthorMode === 'function') ? isAuthorMode() : false,
+                            governingMinConfidence: Number(window.HOA_CONFIG?.governingSuggestions?.min_confidence ?? 0.5),
+                            governingBannerMessage: window.HOA_CONFIG.governingSuggestions.banner_message,
+                            governingRetentionWarning: '',
+                            default_label_width: "",
+                            lastSaved: null, // Record time of profile save
+                            lastSavedDate: null,
+                            lastSavedTime: null,
+                            //layout: layout // Make layout available to Vue instance
+                        },
+                        mounted: function() {
+                            // Setup panel should start hidden; authorized users can toggle it with Ctrl-Shift-P.
+                            showAccordionTab("setup", false);
+                            this.fetchGoverningDocsRetentionStatus();
+                            this.$watch(
+                                () => JSON.stringify(Object.entries(this.fields).map(([name, field]) => [
+                                    name, field.value,
+                                    field.type === 'checkbox' || field.type === 'checkbox_h' ? field.options : null
+                                ]).concat([
+                                    ['authorMode', this.authorModeActive]
+                                ])),
+                                () => {
+                                    profileValidation.current();
+                                    if (formVerifiedAtLeastOnce) checkSectionsVerified(false);
+                                }
+                            );
+                            // Cover the default/no-profile-loaded case; profile loads refresh this separately.
+                            this.$nextTick(() => refreshAllFieldDisableStates());
                         }
-                    },
+                    })
 
-                    data: {
-                        formsdata: formsdata, // Make forms data available to Vue instance
-                        fields: fields, // Make fields available to Vue instance
-                        // Fields completed from an AI analysis of uploaded governing
-                        // documents (drives the review banner), plus AI-fill config.
-                        aiCompletedFields: [],
-                        authorModeActive: (typeof isAuthorMode === 'function') ? isAuthorMode() : false,
-                        governingMinConfidence: Number(window.HOA_CONFIG?.governingSuggestions?.min_confidence ?? 0.5),
-                        governingBannerMessage: window.HOA_CONFIG.governingSuggestions.banner_message,
-                        governingRetentionWarning: '',
-                        default_label_width: "",
-                        lastSaved: null, // Record time of profile save
-                        lastSavedDate: null,
-                        lastSavedTime: null,
-                        //layout: layout // Make layout available to Vue instance
-                    },
-                    mounted: function() {
-                        // Setup panel should start hidden; authorized users can toggle it with Ctrl-Shift-P.
-                        showAccordionTab("setup", false);
-                        this.fetchGoverningDocsRetentionStatus();
-                        this.$watch(
-                            () => JSON.stringify(Object.entries(this.fields).map(([name, field]) => [
-                                name, field.value,
-                                field.type === 'checkbox' || field.type === 'checkbox_h' ? field.options : null
-                            ]).concat([['authorMode', this.authorModeActive]])),
-                            () => {
-                                profileValidation.current();
-                                if (formVerifiedAtLeastOnce) checkSectionsVerified(false);
-                            }
-                        );
-                        // Cover the default/no-profile-loaded case; profile loads refresh this separately.
-                        this.$nextTick(() => refreshAllFieldDisableStates());
-                    }
-                })
+                    // ============================================================
+                    // SECTION 6: ADDITIONAL JAVASCRIPT & INITIALIZATION
+                    // ============================================================
+                    //
+                    // This section contains additional JavaScript functions,
+                    // DOM initialization, event listeners, and final setup
+                    // that runs after all components are loaded.
+                    //
+                    // INCLUDES:
+                    // - Extended JavaScript utilities
+                    // - DOM initialization and event handlers  
+                    // - Bootstrap tooltip setup
+                    // - Author mode initialization
+                    // - Final cleanup and error handling
+                    // ============================================================
 
-                // ============================================================
-                // SECTION 6: ADDITIONAL JAVASCRIPT & INITIALIZATION
-                // ============================================================
-                //
-                // This section contains additional JavaScript functions,
-                // DOM initialization, event listeners, and final setup
-                // that runs after all components are loaded.
-                //
-                // INCLUDES:
-                // - Extended JavaScript utilities
-                // - DOM initialization and event handlers  
-                // - Bootstrap tooltip setup
-                // - Author mode initialization
-                // - Final cleanup and error handling
-                // ============================================================
-
-            } else {
-                // Reached target server but returned  error
-                rejectProfileFieldsReady(new Error('Cannot load profile field configuration (HTTP ' + request.status + '). Reload the application.'));
-            }
+                } else {
+                    // Reached target server but returned  error
+                    rejectProfileFieldsReady(new Error('Cannot load profile field configuration (HTTP ' + request.status + '). Reload the application.'));
+                }
             } catch (error) {
                 rejectProfileFieldsReady(error);
                 console.error('Cannot initialize profile fields:', error);
@@ -4272,7 +4295,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     </div>
                     <h4>Create your association's profile by completing the forms below</h4>
                     <p>Once you have completed all five sections below and verified each by clicking its <em>Check Entries</em> button, you may proceed to the <em>Create Document</em> section, which contains a menu of documents you may have customized for your community association.</p>
-                    <p style="font-size: 12px; color: #999;">(Information entered here will be used <em>exclusively</em> to generate your documents. It will never be sold or disclosed to any other party.)</p>
+                    <p style="font-size: 12px; color: #999;">(Information entered onto these forms will be used solely to customize documents you create and your experience on this site. It will never be shared without your express consent.)</p>
                 `
                     },
                     author: {
@@ -5475,7 +5498,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         async function getCurrentProfileValidation() {
             await profileFieldsReady;
-            if (normalProfileLoadActive || activeTestProfileLoad) return {status: 'stale'};
+            if (normalProfileLoadActive || activeTestProfileLoad) return {
+                status: 'stale'
+            };
             const state = profileValidation.current();
             return state.status === 'ready' ? state : profileValidation.validate();
         }
@@ -6559,7 +6584,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     }
                     const varValue = window._symphonyRuntimeVars[varName];
                     window.fields = window.fields || {};
-                    window.fields[varName] = { value: varValue };
+                    window.fields[varName] = {
+                        value: varValue
+                    };
                     templateData[varName] = varValue;
                     if (window._fullTemplateData) {
                         window._fullTemplateData[varName] = varValue;
@@ -6596,7 +6623,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         expression: expression,
                         method: 'symfony-error',
                         error: message,
-                        ...(detail ? {authorFriendlyError: detail} : {})
+                        ...(detail ? {
+                            authorFriendlyError: detail
+                        } : {})
                     };
                 }
 
@@ -6857,7 +6886,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 if (!window.fields) window.fields = {};
                                 for (const varName in response.runtimeVariables) {
                                     if (!(varName in window.fields)) {
-                                        window.fields[varName] = {value: response.runtimeVariables[varName]};
+                                        window.fields[varName] = {
+                                            value: response.runtimeVariables[varName]
+                                        };
                                     }
                                 }
                             }
@@ -6918,8 +6949,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         reject({
                             error: xhr?.responseJSON?.error || `Symfony AJAX error: ${error || status || 'request failed'}`,
                             serviceUnavailable: !xhr?.responseJSON?.usingSymfony &&
-                                ((xhr?.status === 0 && (status === 'error' || status === 'timeout')) ||
-                                    [502, 503, 504].includes(xhr?.status))
+                                ((xhr?.status === 0 && (status === 'error' || status === 'timeout')) || [502, 503, 504].includes(xhr?.status))
                         });
                     }
                 });
@@ -11010,7 +11040,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
             const resolved = {};
             for (const key of ['title', 'subtitle', 'description', 'author', 'author_prefix',
-                'author_suffix', 'author_position', 'author_organization', 'author_complete', 'date']) {
+                    'author_suffix', 'author_position', 'author_organization', 'author_complete', 'date'
+                ]) {
                 const raw = String(fields[`pub_${key}`].value ?? '');
                 let value = '';
                 let offset = 0;
@@ -11043,9 +11074,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             try {
                 const assn_ID = fields.assn_ID.value;
                 const yamlFileName = `${publicationName}_YAML.yaml`;
-                const yamlPathToFetch = entryPath && typeof resolveYamlPathForMarkdown === 'function'
-                    ? resolveYamlPathForMarkdown(entryPath.replace(/^(?:templates|documents)\//, ''))
-                    : `${publicationName}/${yamlFileName}`;
+                const yamlPathToFetch = entryPath && typeof resolveYamlPathForMarkdown === 'function' ?
+                    resolveYamlPathForMarkdown(entryPath.replace(/^(?:templates|documents)\//, '')) :
+                    `${publicationName}/${yamlFileName}`;
 
                 // Fetch YAML data from server
                 const formData = new FormData();
@@ -11227,9 +11258,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         function countUnicodeCodePoints(text) {
             const characters = Array.from(text);
             if (characters.some(character => {
-                const code = character.codePointAt(0);
-                return code >= 0xD800 && code <= 0xDFFF;
-            })) {
+                    const code = character.codePointAt(0);
+                    return code >= 0xD800 && code <= 0xDFFF;
+                })) {
                 throw new TypeError('Character counting requires valid Unicode text.');
             }
             return characters.length;
@@ -12464,7 +12495,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             const version = ++testProfileLoadVersion;
             profileValidation.invalidate();
             const promise = loadTestProfileIntoFields(filename, showError, version);
-            activeTestProfileLoad = {filename, promise};
+            activeTestProfileLoad = {
+                filename,
+                promise
+            };
             promise.then(() => {
                 if (activeTestProfileLoad?.promise === promise) {
                     activeTestProfileLoad = null;
@@ -13370,7 +13404,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     <repTitle>Profile for ${formal_name}, ${reportFields.city.value}, ${reportFields.state.value}</repTitle>
                     <contact>https://www.proaccess.com</contact><br>
                     <repSubtitle>Association ID: ${assn_ID}</repSubtitle>
-                    <explanation>Information in this profile will never be sold or disclosed for any purpose other than generation of documents customized for this homeowners association.&nbsp;&nbsp;<span style="font-size: 6pt">proaccess.com</span></span></explanation>
+                    <explanation>Information entered onto these forms will be used solely to customize documents you create and your experience on this site. It will never be shared without your express consent.&nbsp;&nbsp;<span style="font-size: 6pt">proaccess.com</span></span></explanation>
                     <br><br><hr>
                     <table>
                         <thead>
