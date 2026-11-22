@@ -774,7 +774,11 @@ position where it should appear. No other code change is needed.
 
 Keep chapter links in Markdown source form, relative to the chapter containing
 the link (for example, `Technical_Guide.md#layer-separation`). During generation
-and Test Publish, included chapters receive invisible source-boundary comments.
+and Test Publish, included chapters receive source-boundary comments. After assembly,
+the system removes pairs that are not needed to resolve existing chapter links, and
+removes leading blank lines. It keeps both the source and destination boundaries
+for links to Markdown chapters, including reference-style links and nested includes.
+The cleanup uses the same Pandoc link parser and path resolution as publishing.
 The publishing converter runs `docs_factory/gendocs/chapter-links.lua` before
 heading-formatting filters. It uses Pandoc's heading IDs to turn links to chapters
 actually included in that publication into internal links. A link without a
@@ -789,8 +793,10 @@ still need an independently published destination; publishing does not invent
 one. An unknown fragment in an included chapter produces a Pandoc warning rather
 than silently redirecting to the wrong heading.
 
-Source-boundary comments are removed from published output. Do not delete them
-from generated Markdown that will be published again. Existing generated
+Remaining source-boundary comments are removed from published output. Do not delete them
+from generated Markdown that will be published again; they are needed for existing
+chapter links. New links to headings in an assembled document can use ordinary
+fragment links. Existing generated
 documents need to be regenerated from their master template (or Test Published
 again) to obtain the source context and corrected links; merely reopening old
 HTML does not update it.

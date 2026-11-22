@@ -115,6 +115,8 @@
 
         reset() {
             this.cancelAccentUpdate();
+            this.previewObjectUrls?.forEach(url => global.URL.revokeObjectURL(url));
+            this.previewObjectUrls = new Set();
             const state = HOACoverEditor.createState();
             let dirty = false;
             Object.defineProperty(state, 'dirty', {
@@ -139,6 +141,7 @@
             this.hueAdjusted = false;
             this.originalSvgText = '';
             this.savedDesigns = { document: null, template: null };
+            this.initializingCover = false;
             this.drag = {
                 active: false, id: null, mode: 'move', startX: 0, startY: 0,
                 origX: 0, origY: 0, origW: 0, origH: 0, moved: false

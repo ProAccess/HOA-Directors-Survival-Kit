@@ -4926,7 +4926,8 @@
             });
 
             const svgString = new XMLSerializer().serializeToString(doc.documentElement);
-            const dataUrl = 'data:image/svg+xml;utf8,' + encodeURIComponent(svgString);
+            const dataUrl = URL.createObjectURL(new Blob([svgString], { type: 'image/svg+xml' }));
+            publicationCoverEditor.previewObjectUrls.add(dataUrl);
 
             // Keep cached original in sync so subsequent rebuilds start from latest positions
             publicationCoverEditor.originalSvgText = svgString;
@@ -5959,6 +5960,7 @@
                         method: 'HEAD',
                         credentials: 'same-origin'
                     });
+                    if (!isCurrent()) return;
                     if (resp.ok) {
                         coverRebuildBackgroundSvg(persistedHref, null, 'persisted-photo-swap');
                     } else if (window?.HOA_CONFIG?.debug) {
@@ -5974,6 +5976,7 @@
                         });
                     }
                 }
+                if (!isCurrent()) return;
             }
             // Ensure a selectable background photo proxy exists when a photo frame is present
             (function ensurePhotoProxy() {
@@ -6015,7 +6018,7 @@
             await maybeApplyAccentPaletteToElements();
             if (!isCurrent()) return;
 
-            renderCoverOverlay(bg);
+            renderCoverOverlay(publicationCoverEditor.state.background);
             renderCoverElementList();
             ensureCoverHistoryInitialized();
             publicationCoverEditor.state.dirty = false; // loading a template is not a user edit

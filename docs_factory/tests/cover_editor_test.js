@@ -60,6 +60,15 @@ assert.notEqual(first.state.selectedIds, second.state.selectedIds);
     assert.equal(watched.state.dirty, false, 'a failing listener does not block editing');
     assert.deepEqual(warnings, ['warned'], 'a failing listener is reported');
 }
+{
+    const revoked = [];
+    context.URL = { revokeObjectURL: url => revoked.push(url) };
+    const editor = new Editor();
+    editor.previewObjectUrls.add('blob:preview');
+    editor.reset();
+    assert.deepEqual(revoked, ['blob:preview'], 'rebuilt preview URLs are released when the editor resets');
+    assert.equal(editor.previewObjectUrls.size, 0);
+}
 first.currentTemplate = 'first.svg';
 first.savedTemplate = 'first-saved.svg';
 first.templateSource = 'author';
@@ -691,6 +700,88 @@ setImmediate(() => assert.deepEqual(routing.calls.filter(call => call.startsWith
     console.log('PASS unchanged lazy geometry, real rotation/resizing, and completed back-load baseline');
 }
 
+async function testFrontInitializationBaseline() {
+    for (const scenario of ['saved', 'missing-pdf', 'new-template', 'closed']) {
+        const editor = new Editor();
+        editor.root = { isConnected: true };
+        editor.element = () => ({ dataset: {}, title: 'Save' });
+        editor.currentTemplate = scenario === 'new-template' ? 'new.svg' : 'saved.svg';
+        editor.state.background = { dataUrl: 'initial-artwork' };
+        editor.state.savedSvgUrl = 'saved.svg';
+        editor.initializingCover = true;
+        const yaml = { cover: { output_svg: 'saved.svg', output_pdf: scenario === 'missing-pdf' ? '' : 'saved.pdf' } };
+        let resumePreview;
+        const preview = new Promise(resolve => { resumePreview = resolve; });
+        const scope = vm.createContext({
+            publicationCoverEditor: editor, publicationCoverBackEditor: {},
+            fullYamlObjectForModal: yaml,
+            refreshCoverAssetsFromFolder: async () => {},
+            updateCoverTemplatePreview: async () => {
+                editor.state.dirty = false;
+                await preview;
+                editor.originalSvgText = 'final-artwork';
+                editor.state.dirty = false;
+            },
+            updateCoverTemplateStatusLabel() {}, updateCoverDownloadButtons() {},
+            validateCoverDownloadSources: async () => {}
+        });
+        vm.runInContext(publishFunction('updateCoverSaveButton'), scope);
+        vm.runInContext(`async ${publishFunction('finalizePublicationCoverInitialization')}`, scope);
+        editor.onStateChanged = () => scope.updateCoverSaveButton(editor);
+        const pending = scope.finalizePublicationCoverInitialization(editor);
+        await Promise.resolve();
+        assert.equal(editor.savedDesigns.document, null, `${scenario}: loading cannot establish an early baseline`);
+        if (scenario === 'closed') editor.root.isConnected = false;
+        resumePreview();
+        await pending;
+        if (scenario === 'saved' || scenario === 'missing-pdf') {
+            assert.equal(editor.savedDesigns.document, editor.designSignature(), `${scenario}: baseline uses completed artwork`);
+            assert.equal(!!editor.state.savedOutputsMissing, scenario === 'missing-pdf', `${scenario}: missing PDF enables Save`);
+            editor.initializingCover = false;
+            editor.state.elements.push({ id: 'title', text: 'edited' });
+            editor.state.dirty = true;
+            assert.notEqual(editor.savedDesigns.document, editor.designSignature(), `${scenario}: a subsequent edit remains unsaved`);
+        } else {
+            assert.equal(editor.savedDesigns.document, null, `${scenario}: no saved baseline is fabricated`);
+        }
+    }
+    console.log('PASS asynchronous front initialization, missing output, real edits, and closed or new designs');
+}
+testFrontInitializationBaseline().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+});
+
+{
+    const calls = [];
+    const scope = vm.createContext({
+        document: {
+            getElementById: id => id === 'modal_accentColor' ? { value: '#448026' } : null,
+            querySelectorAll: () => []
+        },
+        ACCENT_DEFAULT: '#448026',
+        buildAccentPalette: () => ({}),
+        renderCoverColorSwatches: () => calls.push('front swatches'),
+        scheduleAccentCoverReapply: () => calls.push('front recolor'),
+        publicationCoverBackEditor: { actions: {
+            renderCoverColorSwatches: () => calls.push('back swatches'),
+            scheduleAccentCoverReapply: () => calls.push('back recolor')
+        } }
+    });
+    vm.runInContext(publishFunction('updateAccentSwatches'), scope);
+    scope.updateAccentSwatches(false);
+    assert.deepEqual(calls, ['front swatches', 'back swatches'], 'initial swatches do not schedule an edit');
+    calls.length = 0;
+    scope.updateAccentSwatches();
+    assert.deepEqual(calls, ['front swatches', 'back swatches', 'front recolor', 'back recolor'],
+        'user accent changes still recolor both covers');
+    const init = publishFunction('initializePublicationPropertiesForm');
+    assert.equal((init.match(/updateAccentSwatches\(false\)/g) || []).length, 2, 'both initial swatch updates avoid recoloring');
+    assert.match(publishing, /setTimeout\(\(\) => updateAccentSwatches\(false\), 600\)/,
+        'the delayed initialization swatch refresh does not mark covers dirty');
+    console.log('PASS initialization swatches do not schedule dirty recoloring; user accent changes still do');
+}
+
 async function testTemplateSaveDestinations() {
     for (const side of ['front', 'back']) {
         for (const succeeds of [true, false]) {
@@ -855,6 +946,14 @@ testTemplateSaveDestinations().catch(error => {
     assert.equal(downloads.requests.length, 0, 'unsaved designs are not downloaded');
     assert.ok(/front cover has unsaved changes/.test(downloads.alerts[0].message) &&
         /back cover has unsaved changes/.test(downloads.alerts[0].message), 'the user is told which design to save');
+    vm.runInContext(`backChecked = true; requests.length = 0; alerts.length = 0;
+        publicationCoverEditor.state.dirty = false; publicationCoverBackEditor.state.dirty = false;
+        publicationCoverBackEditor.currentTemplate = resolveCoverBackAssetUrl('cover/back.svg');
+        fullYamlObjectForModal.cover.output_pdf = ''; fullYamlObjectForModal.cover_pages[0].output_pdf = '';`, downloads);
+    await downloads.downloadCoverPdf();
+    assert.equal(downloads.requests.length, 0, 'missing PDF metadata blocks download');
+    assert.match(downloads.alerts[0].message, /No saved front cover PDF/);
+    assert.match(downloads.alerts[0].message, /No saved back cover PDF/);
     console.log('PASS per-design Save buttons, retired raster controls, and Download Cover PDF');
 })().catch(error => {
     console.error(error);
@@ -1080,6 +1179,27 @@ console.log('PASS independent action closures, DOM ownership, zoom, history, asp
     await backgroundOnlyContext.updateCoverTemplatePreview();
     assert.equal(renderedBackground?.dataUrl, backgroundOnlyUrl,
         'global templates with explicit overlays use the group-preserving import path');
+    backgroundOnlyContext.parseCoverTemplateLocation = () => ({ source: 'author' });
+    backgroundOnlyContext.extractOverlayElements = () => [{ id: 'title', type: 'text' }];
+    backgroundOnlyContext.applyCoverTextFromDialog = async () => {};
+    backgroundOnlyContext.hydratePhotoFrameFromSvg = () => null;
+    backgroundOnlyContext.filterElementsAgainstBackground = elements => elements;
+    backgroundOnlyContext.maybeApplyAccentPaletteToElements = async () => {};
+    backgroundOnlyContext.ensureCoverHistoryInitialized = () => {};
+    backgroundOnlyContext.hoaFetch = async () => ({ ok: true });
+    backgroundOnlyContext.coverRebuildBackgroundSvg = () => {
+        backgroundOnlyEditor.state.background = { dataUrl: 'reconstructed-photo' };
+    };
+    backgroundOnlyEditor.state.photoHref = 'saved-photo.jpg';
+    await backgroundOnlyContext.updateCoverTemplatePreview();
+    assert.equal(renderedBackground.dataUrl, 'reconstructed-photo',
+        'preview renders the rebuilt background with the saved photo, not the original template background');
+    backgroundOnlyEditor.state.photoHref = '';
+    backgroundOnlyEditor.state.elements = [];
+    backgroundOnlyContext.parseCoverTemplateLocation = () => ({ source: 'shared' });
+    assert.match(publishFunction('initializePublicationPropertiesForm'),
+        /state\.photoHref = storedHref \|\| docLocalHref/,
+        'a saved photo URL is preferred over an incompatible file proxy');
     let legacySeeded = false;
     backgroundOnlyContext.seedElementsFromSvg = async () => {
         legacySeeded = true;

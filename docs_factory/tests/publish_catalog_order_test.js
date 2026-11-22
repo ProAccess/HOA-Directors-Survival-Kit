@@ -23,11 +23,13 @@ function sorted(author) {
         publicationMetadata: {},
         // This is the rendered catalog order, not alphabetical folder or manifest order.
         pubContainers: [
-            {dataset: {templateFolderName: 'Zulu', templateFilename: 'Second.md'}},
-            {dataset: {templateFolderName: 'Alpha', templateFilename: 'Main.md'}},
-            {dataset: {templateFolderName: 'Zulu', templateFilename: 'First.md'}}
+            {dataset: {templateFolderName: 'Zulu', templateFilename: 'Second.md', generatedDocFolderBase: 'Second'}},
+            {dataset: {templateFolderName: 'Alpha', templateFilename: 'Main.md', generatedDocFolderBase: 'Main'}},
+            {dataset: {templateFolderName: 'Zulu', templateFilename: 'First.md', generatedDocFolderBase: 'First'}}
         ],
-        publications: ['Beta draft', 'Alpha', 'Zulu', 'Another draft'].map(name => ({name})),
+        publications: (author
+            ? ['Beta draft', 'Alpha', 'Zulu', 'Another draft']
+            : ['Beta draft', 'First', 'Main', 'Second', 'Another draft']).map(name => ({name})),
         pubName: 'Zulu',
         manifestVariants: ['Draft.md', 'First.md', 'Second.md', 'Other draft.md']
             .map(entry_file => ({entry_file}))
@@ -43,15 +45,19 @@ assert.deepEqual(sorted(true), {
     variants: ['Second.md', 'First.md', 'Draft.md', 'Other draft.md']
 });
 assert.deepEqual(sorted(false), {
-    folders: ['Alpha', 'Another draft', 'Beta draft', 'Zulu'],
+    folders: ['Second', 'Main', 'First', 'Another draft', 'Beta draft'],
     variants: ['Draft.md', 'First.md', 'Second.md', 'Other draft.md']
 });
 
 const emptyCatalog = vm.createContext({
-    catalogFolderOrder: new Map(), isAuthorMode: true,
+    catalogFolderOrder: new Map(), catalogDocumentOrder: new Map(), isAuthorMode: true,
     publications: [{name: 'Zulu'}, {name: 'Alpha'}]
 });
 vm.runInContext(folderCode, emptyCatalog);
 assert.deepEqual(Array.from(emptyCatalog.publications, item => item.name), ['Alpha', 'Zulu']);
+emptyCatalog.isAuthorMode = false;
+emptyCatalog.publications = [{name: 'Zulu'}, {name: 'Alpha'}];
+vm.runInContext(folderCode, emptyCatalog);
+assert.deepEqual(Array.from(emptyCatalog.publications, item => item.name), ['Alpha', 'Zulu']);
 assert.ok(source.includes('if (!publicationsResponse.ok)'));
-console.log('PASS author catalog folder/variant order, uncataloged work, empty catalog, and unchanged normal ordering');
+console.log('PASS catalog order in both modes, author variants, uncataloged work and empty catalog');

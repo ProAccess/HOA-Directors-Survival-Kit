@@ -515,6 +515,8 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
     async function refreshCoverAssetsFromFolder() {
         try {
+            const editorState = publicationCoverEditor.state;
+            const editorRoot = publicationCoverEditor.root;
             const sel = getLastPublicationSelection();
             if (!sel || !sel.publicationName) return;
             const ctx = getCoverRuntimeContext();
@@ -543,6 +545,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             });
             if (!resp.ok) return;
             const data = await resp.json();
+            if (publicationCoverEditor.state !== editorState || publicationCoverEditor.root !== editorRoot) return;
             const files = Array.isArray(data.files) ? data.files : [];
             // Reset cached existence and known URLs before re-seeding from folder
             publicationCoverEditor.assetExistenceCache.clear();
@@ -2768,6 +2771,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             const pubContainers = tempDiv.querySelectorAll('.pub-container');
             const catalogFolderOrder = new Map();
             const catalogEntryOrder = new Map();
+            const catalogDocumentOrder = new Map();
 
             pubContainers.forEach((container, catalogIndex) => {
                 const folder = container.dataset.templateFolderName;
@@ -2781,6 +2785,9 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 const pubId = container.dataset.pubId;
                 const pubTitle = container.dataset.pubTitle;
                 const generatedDocFolderBase = container.dataset.generatedDocFolderBase;
+                if (generatedDocFolderBase && !catalogDocumentOrder.has(generatedDocFolderBase)) {
+                    catalogDocumentOrder.set(generatedDocFolderBase, catalogIndex);
+                }
 
                 publicationMetadata[generatedDocFolderBase] = {
                     id: pubId,
@@ -2812,11 +2819,10 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 !item.name.toLowerCase().startsWith('untitled')
             );
             publications.sort((a, b) => {
-                if (isAuthorMode) {
-                    const aOrder = catalogFolderOrder.get(a.name) ?? Infinity;
-                    const bOrder = catalogFolderOrder.get(b.name) ?? Infinity;
-                    if (aOrder !== bOrder) return aOrder - bOrder;
-                }
+                const order = isAuthorMode ? catalogFolderOrder : catalogDocumentOrder;
+                const aOrder = order.get(a.name) ?? Infinity;
+                const bOrder = order.get(b.name) ?? Infinity;
+                if (aOrder !== bOrder) return aOrder - bOrder;
                 return a.name.localeCompare(b.name);
             });
 
@@ -10362,6 +10368,14 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 const dlgEl = document.getElementById('modal_dialog');
                 if (dlgEl) {
                     const body = dlgEl.querySelector('.modal-body');
+                    const footerSave = dlgEl.querySelector('.modal-footer .button-default');
+                    const loadingNotice = document.createElement('span');
+                    loadingNotice.textContent = 'Loading publication properties and cover designs...';
+                    loadingNotice.setAttribute('role', 'status');
+                    dlgEl.querySelector('.modal-header').appendChild(loadingNotice);
+                    body.inert = true;
+                    if (footerSave) footerSave.disabled = true;
+                    publicationCoverEditor.initializingCover = true;
                     const returnButton = document.createElement('button');
                     returnButton.type = 'button';
                     returnButton.id = 'publicationPropertiesReturn';
@@ -10421,18 +10435,37 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 renderCoverColorSwatches();
 
                 // Initialize form elements after modal is shown
-                setTimeout(() => {
+                setTimeout(async () => {
                     if (publicationCoverEditor.root !== dlgEl || !dlgEl.isConnected) return;
-                    initializePublicationPropertiesForm(yamlData);
-                    initializeCoverBackEditor().catch(error => {
-                        console.error('Cover back initialization failed:', error);
-                        const status = document.getElementById('coverBackLoadStatus');
-                        if (status) status.textContent = error.message;
-                    });
-                    attachCoverUndoListeners();
-                    refreshCatalogSyncBadgeFromForm();
-                    // Re-render swatches after async cover template load may have settled
-                    setTimeout(() => updateAccentSwatches(), 600);
+                    let loaded = false;
+                    try {
+                        await initializePublicationPropertiesForm(yamlData);
+                        if (publicationCoverEditor.root !== dlgEl || !dlgEl.isConnected) return;
+                        await initializeCoverBackEditor();
+                        if (publicationCoverEditor.root !== dlgEl || !dlgEl.isConnected) return;
+                        attachCoverUndoListeners();
+                        refreshCatalogSyncBadgeFromForm();
+                        setTimeout(() => updateAccentSwatches(false), 600);
+                        loaded = true;
+                    } catch (error) {
+                        console.error('Publication properties initialization failed:', error);
+                        if (dlgEl.isConnected) {
+                            showAlert({ title: 'Publication Properties', message: 'Could not load the cover designs. Close and reopen Publication Properties to try again.', type: 'danger' });
+                        }
+                    } finally {
+                        if (dlgEl.isConnected && publicationCoverEditor.root === dlgEl) {
+                            publicationCoverEditor.initializingCover = false;
+                            if (loaded) {
+                                dlgEl.querySelector('.modal-body').inert = false;
+                                const footerSave = dlgEl.querySelector('.modal-footer .button-default');
+                                if (footerSave) footerSave.disabled = false;
+                                dlgEl.querySelector('.modal-header [role="status"]')?.remove();
+                                updateCoverSaveButton(publicationCoverEditor);
+                            } else {
+                                dlgEl.querySelector('.modal-header [role="status"]').textContent = 'Loading failed. Close and reopen Publication Properties to try again.';
+                            }
+                        }
+                    }
                 }, 100);
 
                 console.log(`✅ Publication properties modal opened for template: ${templateName}`);
@@ -12147,7 +12180,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
     /**
      * Initialize the publication properties form with existing data
      */
-    function initializePublicationPropertiesForm(yamlData) {
+    async function initializePublicationPropertiesForm(yamlData) {
         console.log('🔧 Initializing publication properties form with data:', yamlData);
 
         if (!yamlData) return;
@@ -12272,7 +12305,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 ACCENT_DEFAULT;
             accentEl.value = /^#[0-9a-fA-F]{6}$/.test(savedAccent) ? savedAccent : ('#' + savedAccent.replace('#', '').slice(0, 6).padEnd(6, '0'));
             // Render swatches immediately now that the value is set
-            updateAccentSwatches();
+            updateAccentSwatches(false);
         }
 
         HOATemplateSettingsPreview.initialize(
@@ -12353,7 +12386,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             publicationCoverEditor.state.photoLocalPath = storedPath || '';
             // Prefer doc-local served URL when a path exists; otherwise fall back to stored href
             const docLocalHref = storedPath ? buildServedPhotoUrl(storedPath) : '';
-            publicationCoverEditor.state.photoHref = docLocalHref || storedHref;
+            publicationCoverEditor.state.photoHref = storedHref || docLocalHref;
             publicationCoverEditor.state.photoId = fullYamlObjectForModal.cover.photo_id || '';
             publicationCoverEditor.state.exportFormat = fullYamlObjectForModal.cover.export_format || publicationCoverEditor.state.exportFormat || 'jpeg-high';
             publicationCoverEditor.state.exportQuality = fullYamlObjectForModal.cover.export_quality || getExportQualityForFormat(publicationCoverEditor.state.exportFormat);
@@ -12471,30 +12504,16 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             }
         }
 
-        updateCoverTemplatePreview();
         updateCoverTemplateStatusLabel();
-
-        // Seed undo/redo history for cover builder after template load
-        ensureCoverHistoryInitialized();
-        publicationCoverEditor.state.dirty = false; // initial history seed is not a user edit
 
         // Refresh accent swatches after fields are set (accent input is already
         // assigned above, so this will render the correct palette immediately)
-        updateAccentSwatches();
+        updateAccentSwatches(false);
         renderCoverColorSwatches();
 
         // Show saved palette from YAML if present
         if (fullYamlObjectForModal && fullYamlObjectForModal.accent_palette) {
             renderPaletteInspector('modal_accentPaletteInspector', fullYamlObjectForModal.accent_palette, 'Palette saved in YAML');
-        }
-
-        // Reapply saved cover text (including Byline) to overlays after fields are populated
-        try {
-            applyCoverTextFromDialog().then(() => {
-                renderCoverOverlay(publicationCoverEditor.state.background);
-            });
-        } catch (e) {
-            console.warn('cover text reapply failed', e);
         }
 
         // Handle checkboxes
@@ -12559,22 +12578,6 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             }
         });
 
-        // Final refresh after all state is seeded: preview and download buttons
-        (async () => {
-            try {
-                publicationCoverEditor.assetExistenceCache.clear();
-                await refreshCoverAssetsFromFolder();
-                await updateCoverTemplatePreview();
-                updateCoverTemplateStatusLabel();
-                updateCoverDownloadButtons();
-                await validateCoverDownloadSources();
-            } catch (e) {
-                if (window?.HOA_CONFIG?.debug) {
-                    console.debug('cover refresh after init failed', e);
-                }
-            }
-        })();
-
         // Update dependent controls after populating
         updateTocControls();
         updateIndexControls();
@@ -12602,7 +12605,27 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             });
         }, 50);
 
+        await finalizePublicationCoverInitialization(publicationCoverEditor);
         console.log('✅ Publication properties form initialized with existing data');
+    }
+
+    async function finalizePublicationCoverInitialization(editor) {
+        const state = editor.state;
+        const root = editor.root;
+        const isCurrent = () => editor.state === state && editor.root === root && root?.isConnected;
+        editor.assetExistenceCache.clear();
+        await refreshCoverAssetsFromFolder();
+        if (!isCurrent()) return;
+        await updateCoverTemplatePreview();
+        if (!isCurrent()) return;
+        const savedSvg = fullYamlObjectForModal?.cover?.output_svg;
+        if (savedSvg && editor.currentTemplate === savedSvg && editor.state.background?.dataUrl && !editor.state.loadError) {
+            editor.state.savedOutputsMissing = !fullYamlObjectForModal.cover.output_pdf;
+            editor.markDesignSaved('document');
+        }
+        updateCoverTemplateStatusLabel();
+        updateCoverDownloadButtons();
+        await validateCoverDownloadSources();
     }
 
     /**
@@ -12888,7 +12911,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         input.dispatchEvent(new Event('change', { bubbles: true }));
     }
 
-    function updateAccentSwatches() {
+    function updateAccentSwatches(reapplyCover = true) {
         const input = document.getElementById('modal_accentColor');
         if (!input) return;
         const base = input.value || ACCENT_DEFAULT;
@@ -12919,8 +12942,10 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         publicationCoverBackEditor.actions.renderCoverColorSwatches();
 
         // Recolor the active front and back covers after the accent changes
-        scheduleAccentCoverReapply();
-        publicationCoverBackEditor.actions.scheduleAccentCoverReapply();
+        if (reapplyCover) {
+            scheduleAccentCoverReapply();
+            publicationCoverBackEditor.actions.scheduleAccentCoverReapply();
+        }
     }
 
     // Cover template helpers
@@ -15204,7 +15229,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             }
             if (editor.savedDesigns.document !== null) {
                 needsSave = editor.state.savedOutputsMissing || editor.savedDesigns.document !== signature;
-            } else if (!needsSave) {
+            } else if (!needsSave && !editor.initializingCover) {
                 editor.savedDesigns.document = signature;
             }
         }
@@ -15331,15 +15356,19 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         const problems = [];
         if (!front.currentTemplate || !front.state.background) {
             problems.push('Select a front cover design.');
-        } else if ((front.savedDesigns?.document != null ?
-            front.savedDesigns.document !== front.designSignature() : front.state.dirty) || !frontPdf) {
+        } else if (!frontPdf) {
+            problems.push('No saved front cover PDF is available. Click Save under the front cover.');
+        } else if (front.savedDesigns?.document != null ?
+            front.savedDesigns.document !== front.designSignature() : front.state.dirty) {
             problems.push('The front cover has unsaved changes. Click Save under the front cover.');
         }
         if (includeBack) {
             if (!back.currentTemplate || !back.state.background) {
                 problems.push('Select a back cover design, or uncheck Include cover back.');
+            } else if (!backPdf) {
+                problems.push('No saved back cover PDF is available. Click Save under the back cover.');
             } else if ((back.savedDesigns?.document != null ?
-                back.savedDesigns.document !== back.designSignature() : back.state.dirty) || !backPdf ||
+                back.savedDesigns.document !== back.designSignature() : back.state.dirty) ||
                 (back.savedDesigns?.document == null &&
                     new URL(resolveCoverBackAssetUrl(backPage.template), window.location.origin).href !==
                     new URL(back.currentTemplate, window.location.origin).href)) {

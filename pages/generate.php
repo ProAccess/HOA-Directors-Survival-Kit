@@ -2556,6 +2556,36 @@
             }
         }
 
+        // Keep source boundaries only where the publishing link resolver needs them.
+        if (String(textMarkup || '').includes('<!--hoa-source:')) {
+            try {
+                const sourceData = new FormData();
+                sourceData.append('markdown', textMarkup);
+                const sourceResponse = await hoaFetch(<?php echo json_encode($url_base . $url_utilities_relative . 'cleanup_publication_sources.php'); ?>, {
+                    method: 'POST',
+                    body: sourceData
+                });
+                const sourceResult = await sourceResponse.json();
+                if (!sourceResponse.ok || !sourceResult.success || typeof sourceResult.markdown !== 'string') {
+                    throw new Error(sourceResult.error || 'Source analysis failed.');
+                }
+                if (textDisplay === textMarkup) {
+                    textDisplay = sourceResult.markdown;
+                }
+                textMarkup = sourceResult.markdown;
+            } catch (sourceError) {
+                console.error('Publication source cleanup failed:', sourceError);
+                genErrors.push('Could not analyze included chapter links. Source markers were retained; check the server log.');
+                genErrNum++;
+            }
+        } else {
+            const withoutLeadingBlankLines = String(textMarkup || '').replace(/^(?:[ \t]*\r?\n)+/, '');
+            if (textDisplay === textMarkup) {
+                textDisplay = withoutLeadingBlankLines;
+            }
+            textMarkup = withoutLeadingBlankLines;
+        }
+
         // Author Mode Validation: Check for errors and decide whether to continue
         if (isAuthorModeTestPublish && validationMode) {
             const trackedExpressionErrors = Array.isArray(genErrors) ? genErrors.filter(Boolean) : [];
