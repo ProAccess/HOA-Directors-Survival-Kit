@@ -1,0 +1,2 @@
+[23-Nov-2026 01:25:07 UTC] PHP Warning:  Invalid "memory_limit" setting. Invalid quantity "MAMP_memory_limit_MAMP": no valid leading digits, interpreting as "0" for backwards compatibility in Unknown on line 0
+[23-Nov-2026 01:25:07 UTC] PHP Warning:  Failed to set memory limit to 0 bytes (Current memory usage is 2097152 bytes) in Unknown on line 0

@@ -4904,14 +4904,10 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                         await addDocumentPreviewForAuthorMode(result, selectedPublication, errMsgEl, isTemplateSpecificCall, previewWindow);
 
                     } else {
-                        // Normal mode: Create embedded preview containers same as author mode
                         console.log("Publish successful - creating preview/download interface for normal mode");
-
-                        // 🎯 UX ENHANCEMENT: Normal mode now gets same embedded preview containers as author mode
-                        // This provides consistent preview experience for all users
                         stopTimedStatus();
                         updatePubDocStatus('Preparing preview...');
-                        await addDocumentPreviewForAuthorMode(result, selectedPublication, errMsgEl, isTemplateSpecificCall);
+                        await addDocumentPreviewForAuthorMode(result, selectedPublication, errMsgEl, isTemplateSpecificCall, previewWindow);
                     }
 
                     return {
@@ -8179,27 +8175,19 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 // Container will be created on-demand by ensureHtmlPreviewContainer()
             }
 
-            if (previewWindow && currentMode === 'author' && ['html', 'pdf'].includes(format.toLowerCase())) {
+            if (previewWindow && ['html', 'pdf'].includes(format.toLowerCase())) {
                 if (format.toLowerCase() === 'html' && !await verifyHtmlFilesExist(filePath, fileName)) {
                     showAlert({ title: 'Preview delayed', message: 'The HTML preview is not ready. Use the Preview button when processing has finished.', type: 'warning' });
                     return;
                 }
-                const outputUrl = new URL(filePath, window.location.origin);
-                outputUrl.searchParams.set('cb', Date.now());
-                let previewUrl = outputUrl.href;
-                if (format.toLowerCase() === 'pdf') {
-                    const viewerUrl = new URL('pdf_preview.html', window.location.href);
-                    viewerUrl.searchParams.set('file', outputUrl.href);
-                    viewerUrl.searchParams.set('name', fileName);
-                    previewUrl = viewerUrl.href;
-                }
+                const previewUrl = HOAPreviewWindow.publicationUrl(filePath, fileName, format);
                 if (!previewWindow.show(previewUrl)) {
-                    showAlert({ title: 'Preview window unavailable', message: 'The preview window was blocked or closed. Allow popups for this site and run Test Publish again, or use the Preview button below the publication.', type: 'warning' });
+                    showPopupBlockedDialog(previewUrl);
                 }
                 return;
             }
 
-            // Auto-trigger document preview based on format
+            // Retain the previous embedded-preview path for callers without a reserved window.
             setTimeout(async () => {
                 const format = selectedPublication.format.toLowerCase();
                 console.log(`🚀 Auto-triggering preview for format: ${format}`);
@@ -8263,7 +8251,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
     }
 
     /**
-     * AUTHOR MODE ONLY: Verify HTML file and dependencies exist before preview
+     * Verify the generated HTML file is complete before preview.
      * Retries with exponential backoff to handle file system write delays
      */
     async function verifyHtmlFilesExist(filePath, fileName, maxRetries = 5) {
@@ -8292,6 +8280,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 formData.append('action', 'openFile');
                 formData.append('assn_ID', assnID);
                 formData.append('pathFile', relativePath);
+                appendExplicitModeFlags(formData, currentMode === 'author');
 
                 const response = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                     method: 'POST',
@@ -16474,7 +16463,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             const templateRow = document.querySelector(`tr[data-pub-name="${templateName}"]`);
             const formatSelect = templateRow.querySelector('.publish-format-select');
             const selectedFormat = formatSelect ? formatSelect.value : 'html';
-            if (isAuthorMode && ['html', 'pdf'].includes(selectedFormat.toLowerCase())) {
+            if (['html', 'pdf'].includes(selectedFormat.toLowerCase())) {
                 previewWindow = HOAPreviewWindow.reserve();
             }
 
@@ -16911,23 +16900,26 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
         const templateId = templateName.replace(/[^a-zA-Z0-9]/g, '_');
 
+        let previewWindow = null;
         try {
             // Get the selected format for this template
             const templateRow = document.querySelector(`tr[data-pub-name="${templateName}"]`);
             const formatSelect = templateRow.querySelector('.publish-format-select');
             const selectedFormat = formatSelect ? formatSelect.value : 'html';
+            if (['html', 'pdf'].includes(selectedFormat.toLowerCase())) {
+                previewWindow = HOAPreviewWindow.reserve();
+            }
 
             console.log(`🔍 Looking for generated file: ${templateName} (${selectedFormat})`);
 
             const fileInfo = await findTemplateOutputFileInfo(templateName, rootMdFile, selectedFormat);
 
             if (fileInfo) {
-                // Show the template-specific preview (may throw error if file doesn't actually exist)
+                // Open the template-specific output or start its download.
                 try {
-                    if (selectedFormat === 'html') {
-                        await showTemplateHtmlPreview(fileInfo.filePath, fileInfo.fileName, templateName);
-                    } else if (selectedFormat === 'pdf') {
-                        await showTemplatePdfPreview(fileInfo.filePath, fileInfo.fileName, templateName);
+                    if (['html', 'pdf'].includes(selectedFormat.toLowerCase())) {
+                        const previewUrl = HOAPreviewWindow.publicationUrl(fileInfo.filePath, fileInfo.fileName, selectedFormat);
+                        if (!previewWindow.show(previewUrl)) showPopupBlockedDialog(previewUrl);
                     } else if (selectedFormat === 'docx') {
                         // DOCX format - auto-download (browsers cannot auto-open external apps)
                         console.log(`📄 DOCX format - triggering auto-download`);
@@ -16949,9 +16941,8 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                             '#dc3545');
                     }
                 } catch (previewError) {
-                    // File info was stored but actual file doesn't exist (cleanup/deletion)
-                    console.error('❌ Preview failed - file may have been deleted:', previewError);
-                    showFileNotFoundInRow(templateId, selectedFormat, 'preview');
+                    console.error('❌ Preview failed:', previewError);
+                    showProcessingStatusInTemplateRow(templateId, `Error previewing: ${escapeHtml(previewError.message)}`, '#dc3545');
                 }
             } else {
                 console.log('❌ No generated file found for this template/format combination');
@@ -16963,6 +16954,8 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         } catch (error) {
             console.error('Preview template error:', error);
             showProcessingStatusInTemplateRow(templateId, `Error previewing: ${escapeHtml(error.message)}`, '#dc3545');
+        } finally {
+            previewWindow?.closePending();
         }
     }
 
@@ -17000,15 +16993,12 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             const fileInfo = JSON.parse(storedFileInfo);
             console.log(`✅ Found current file info:`, fileInfo);
 
-            // Call appropriate preview function based on format
+            // The embedded preview functions remain available for restoring the previous UI.
             switch (format.toLowerCase()) {
                 case 'html':
-                    console.log(`🌐 Calling previewHtmlEmbedded with: ${fileInfo.filePath}, ${fileInfo.fileName}`);
-                    await previewHtmlEmbedded(fileInfo.filePath, fileInfo.fileName, false);
-                    break;
                 case 'pdf':
-                    console.log(`📄 Calling previewPdfEmbedded with: ${fileInfo.filePath}, ${fileInfo.fileName}`);
-                    await previewPdfEmbedded(fileInfo.filePath, fileInfo.fileName);
+                    const previewUrl = HOAPreviewWindow.publicationUrl(fileInfo.filePath, fileInfo.fileName, format);
+                    if (!HOAPreviewWindow.open(previewUrl)) showPopupBlockedDialog(previewUrl);
                     break;
                 default:
                     console.log(`ℹ️ Format ${format} does not support preview`);

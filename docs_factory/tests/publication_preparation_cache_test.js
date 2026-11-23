@@ -37,6 +37,7 @@ const context = vm.createContext({
         restricted_commons: { value: '', type: 'checkbox_h', options: { patios: false, balconies: false } },
     },
     HOA_CONFIG: {},
+    HOAPreviewWindow: { reserve: () => ({ show: () => true, closePending() {} }) },
     document: {
         getElementById: id => id.startsWith('rebuildPreparation_') ? rebuild :
             id.startsWith('legalOpt_') ? legal : id === 'publish_pubGenErrMsg' ? errorArea : null,
@@ -209,6 +210,15 @@ async function run() {
     const storedContext = JSON.parse(saved.fingerprint)[0];
     assert.ok(!('another_calculated_value' in storedContext.fields) && !('budget_base_example' in storedContext.fields),
         'runtime additions and removals never enter cache input fingerprints');
+    context.getCurrentModeForStorage = () => 'normal';
+    context.convertSinglePublication = async () => ({ success: true });
+    const previewArguments = [];
+    context.addDocumentPreviewForAuthorMode = async (...args) => previewArguments.push(args);
+    const reservedWindow = { show() {}, closePending() {} };
+    await context.pubDoc('Test', 'source.md', 'pdf', null, 'Test', false, reservedWindow);
+    assert.equal(previewArguments[0][4], reservedWindow, 'normal publishing forwards the reserved window');
+    await context.pubDoc('Test', 'source.md', 'pdf');
+    assert.equal(previewArguments[1][4], null, 'packaging conversion does not reserve a preview window');
     assert.ok(source.includes("prepareMdFormData.append('forceRebuild'"), 'rebuild reaches Rmd preparation');
     assert.ok(source.includes('publication-rebuild-checkbox'), 'rebuild control is present in publishing rows');
     console.log('PASS preparation reuse through actual author publish/validation routing, both render orders, rebuilds, input changes, and errors');

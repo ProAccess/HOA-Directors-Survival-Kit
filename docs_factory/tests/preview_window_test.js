@@ -28,9 +28,17 @@ async function run() {
         close() { calls.push('close'); this.closed = true; } };
     const window = { screen: { availLeft: 100, availTop: 25, availWidth: 1920, availHeight: 1000 },
         HOA_CONFIG: { url_path_kit_images: 'https://example.test/docs_factory/images/' },
+        location: { origin: 'https://example.test', href: 'https://example.test/pages/profiler_form.php' },
         focus: () => calls.push('parent-focus'),
         open: (...args) => { calls.push(args); return child; } };
-    vm.runInNewContext(script, { window });
+    vm.runInNewContext(script, { window, URL });
+    const pdfUrl = new URL(window.HOAPreviewWindow.publicationUrl('/folder/file name.pdf', 'file name.pdf', 'pdf'));
+    assert.equal(pdfUrl.pathname, '/pages/pdf_preview.html');
+    assert.equal(pdfUrl.searchParams.get('name'), 'file name.pdf');
+    assert.match(pdfUrl.searchParams.get('file'), /file%20name\.pdf\?cb=/);
+    const htmlUrl = new URL(window.HOAPreviewWindow.publicationUrl('/folder/file name.html', 'file name.html', 'html'));
+    assert.equal(htmlUrl.pathname, '/folder/file%20name.html');
+    assert.ok(htmlUrl.searchParams.has('cb'));
     const reservation = window.HOAPreviewWindow.reserve();
     assert.match(calls[0][2], /width=1100,height=800/);
     assert.match(calls[0][2], /left=920,top=25/, 'position uses the available screen upper-right');
@@ -191,7 +199,8 @@ async function run() {
     for (const [mode, format, ready, blocked] of [
         ['author', 'html', true, false], ['author', 'pdf', true, false],
         ['author', 'html', false, false], ['author', 'pdf', true, true],
-        ['author', 'docx', true, false], ['normal', 'html', true, false]
+        ['author', 'docx', true, false], ['normal', 'html', true, false],
+        ['normal', 'pdf', true, false], ['normal', 'pdf', true, true], ['normal', 'html', false, false]
     ]) {
         const shown = [], alerts = [], timers = [], stored = [];
         const scope = {
@@ -203,6 +212,8 @@ async function run() {
             storeGeneratedFileInfo: (...args) => stored.push(args),
             verifyHtmlFilesExist: async () => ready,
             showAlert: message => alerts.push(message),
+            showPopupBlockedDialog: url => alerts.push({ title: 'Popup blocked', url }),
+            HOAPreviewWindow: window.HOAPreviewWindow,
             setTimeout: fn => timers.push(fn)
         };
         vm.runInNewContext(source('addDocumentPreviewForAuthorMode'), scope);
@@ -210,28 +221,29 @@ async function run() {
         await scope.addDocumentPreviewForAuthorMode(
             { outputFile: `Fixture/Output.${format}` }, { name: 'Fixture', format }, null, true, controller);
         assert.equal(stored.length, 1, 'conversion result remains available to row controls');
-        if (mode === 'author' && ['html', 'pdf'].includes(format) && ready) {
+        if (['html', 'pdf'].includes(format) && ready) {
             assert.equal(shown.length, 1);
             const url = new URL(shown[0]);
             if (format === 'pdf') {
                 assert.equal(url.pathname, '/pages/pdf_preview.html');
                 assert.match(url.searchParams.get('file'), /Output\.pdf\?cb=/);
             } else {
-                assert.equal(url.pathname, '/docs_factory/authorfiles/1/templates/Fixture/Output.html');
+                assert.equal(url.pathname, mode === 'author' ? '/docs_factory/authorfiles/1/templates/Fixture/Output.html' :
+                    '/docs_factory/userfiles/association/documents/Fixture/Output.html');
                 assert.ok(url.searchParams.has('cb'));
             }
             assert.equal(alerts.length, blocked ? 1 : 0);
             assert.equal(timers.length, 0, 'author HTML/PDF no longer auto-embed');
-        } else if (mode === 'author' && format === 'html') {
+        } else if (format === 'html') {
             assert.equal(shown.length, 0);
             assert.match(alerts[0].title, /delayed/i);
         } else {
             assert.equal(shown.length, 0);
-            assert.equal(timers.length, 1, 'DOCX and normal-mode preview retain their existing handling');
+            assert.equal(timers.length, 1, 'DOCX retains its existing handling');
         }
     }
     for (const [mode, format, expected] of [['author', 'html', true], ['author', 'pdf', true],
-        ['author', 'docx', false], ['normal', 'html', false]]) {
+        ['author', 'docx', false], ['normal', 'html', true], ['normal', 'pdf', true], ['normal', 'docx', false]]) {
         const events = [];
         const scope = {
             console, isCurrentlyInAuthorMode: () => mode === 'author',

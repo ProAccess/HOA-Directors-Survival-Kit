@@ -24326,7 +24326,7 @@ You can test various expressions:
 
             notification.innerHTML = `
                 <div style="margin-bottom:15px; font-weight:bold; font-size: 18px;">${title}</div>
-                <p>Your browser blocked the ${actionText} window. You may...</p>
+                <p>The ${actionText} window was blocked or closed. You may...</p>
                 <ol style="text-align: left; margin-left:30px; padding-left:0;">
                      <li>Click the button below each time to open the ${actionText}, or</li>
                    <li>Alter your browser's <em>popup blocker</em> settings to permit <em>popups</em> from this website</li>

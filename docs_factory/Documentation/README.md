@@ -118,16 +118,16 @@ visible between expression evaluation and preview preparation. If the destinatio
 already exists, the small window closes before the overwrite confirmation and is
 reserved again when the user chooses Replace Existing. Browsers may impose a
 minimum size or restrict resizing and positioning. If the reservation is blocked
-or closed, use the offered Open Preview button. Normal-mode Edit previews
-and author-mode Test Publish HTML/PDF results also open in separate browser windows.
+or closed, use the offered Open Preview button. Normal-mode Edit previews and
+Publish HTML/PDF previews in both modes also open in separate browser windows.
 The app requests the upper-right of the available screen; browser and operating
 system window-management settings may override that placement. Desktop Safari may
 report the window size rather than the display size, so the app requests a far-right
 position and relies on Safari to clamp it to a screen edge. On multiple monitors this
 may select a different screen from the one containing the app. Allow popups for
 the site if the browser blocks them.
-Test Publish Word output still downloads, and normal-mode Publish retains its
-embedded preview. Run `node docs_factory/tests/preview_window_test.js` for the
+Word output still downloads. The previous embedded preview implementation is retained
+for possible restoration. Run `node docs_factory/tests/preview_window_test.js` for the
 window and format-handling checks.
 Run `node docs_factory/tests/generation_progress_test.js` for creation-status
 continuity and progress-ticker cleanup.
@@ -408,6 +408,18 @@ text `CairoFont-*` instead of the family name. To verify,
 publish a cover and confirm that `pdffonts` lists the cover font rather than
 Helvetica, then check the weight visually. A check from a terminal is not enough;
 render through the web server.
+
+Cover composition also requires the PHP Imagick extension. In MAMP PRO, enable
+`extension=imagick.so` in **File > Open Template > PHP (php.ini)** for the PHP
+version serving the site, save the template, and restart the servers. For PHP
+8.4.27, the template uses a `MAMP_Imagick_MAMP` placeholder rather than a
+commented extension line; replace that placeholder line with `extension=imagick.so`
+to enable it explicitly. MAMP PRO
+regenerates its active configuration at startup, so editing the generated
+`/Library/Application Support/appsolute/MAMP PRO/conf/php<version>.ini` alone
+is not a persistent fix. After a PHP or MAMP upgrade, check the selected version's
+template again; each PHP version has its own settings. The Docker web image
+installs and enables Imagick separately.
 
 [`publish.php`](../../pages/publish.php) creates `publicationCoverEditor` and
 binds its actions to the existing single-cover function names for compatibility

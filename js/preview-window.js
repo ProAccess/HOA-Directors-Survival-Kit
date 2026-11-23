@@ -20,6 +20,15 @@
     }
 
     global.HOAPreviewWindow = {
+        publicationUrl(filePath, fileName, format) {
+            const outputUrl = new URL(filePath, global.location.origin);
+            outputUrl.searchParams.set('cb', Date.now());
+            if (format.toLowerCase() !== 'pdf') return outputUrl.href;
+            const viewerUrl = new URL('pdf_preview.html', global.location.href);
+            viewerUrl.searchParams.set('file', outputUrl.href);
+            viewerUrl.searchParams.set('name', fileName);
+            return viewerUrl.href;
+        },
         reserve({ compact = false } = {}) {
             const preview = global.open('', '_blank', features(compact));
             let displayed = false;
