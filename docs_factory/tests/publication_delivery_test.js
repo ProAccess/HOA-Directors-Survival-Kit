@@ -109,7 +109,7 @@ try {
     check(!str_contains($html, 'Download:'), 'Customized cards do not download samples as final documents');
     $data['cover_only'] = true;
     ob_start(); renderPublicationEntry($data, ''); $html = ob_get_clean();
-    check(str_contains($html, "data-cover-only='true'") && str_contains($html, 'Create &amp; Customize Cover')
+    check(str_contains($html, "data-cover-only='true'") && str_contains($html, 'Create &amp; Customize</button>')
         && !str_contains($html, 'AI Enhance'), 'Customized cover-only card offers cover editing without AI enhancement');
     $data['cover_only'] = false;
     $data['allow_ai_enhancement'] = false;

@@ -1064,7 +1064,7 @@ if (!isset($imageFormats)) {
             </div>
 
             <div style="float:right; padding-right:10px; display: flex; align-items: flex-start; gap: 0px;" id="previewButtonContainer">
-                <button class="dialog-button" onclick="previewDocument()"
+                <button class="dialog-button button-default" onclick="previewDocument()"
                     data-toggle="tooltip"
                     data-placement="top"
                     title="Click to view how your document should appear when published. This may be affected by some of the html Publication Properties you have set in the Publish section."><i class="fa" style="font-size:1.0em; position: relative; top: 1px;">&#xf1ea;&nbsp;</i>Preview</button>
@@ -3370,6 +3370,7 @@ setTimeout(() => {
             const previewButton = document.querySelector('button[onclick="previewDocument()"]');
 
             if (previewButton) {
+                previewButton.classList.toggle('button-default', !authorModeOn);
                 if (authorModeOn) {
                     // Find the text node inside the button (after the icon)
                     const textNodes = Array.from(previewButton.childNodes).filter(node => node.nodeType === Node.TEXT_NODE);
@@ -15063,18 +15064,30 @@ setTimeout(() => {
             console.log("🖼️ Preview images base URL set to:", baseTag.href, "(Author mode:", isCurrentlyAuthorMode + ")");
         }
 
-        async function previewDocument() {
+        async function previewDocument(options = {}) {
             // Prevent multiple simultaneous preview requests
             if (window.previewInProgress) {
                 console.log("Preview already in progress, skipping duplicate request");
+                if (options.prepareOnly) throw new Error('Another preview is already being prepared.');
                 return;
             }
             window.previewInProgress = true;
 
             const assn_ID = fields.assn_ID.value;
+            const authorModeOn = !options.prepareOnly && isAuthorModeEnabled();
+            const previewWindow = authorModeOn || options.prepareOnly ? null : HOAPreviewWindow.reserve();
 
             // Auto-save document if needed before preview
-            if (!(await ensureDocumentSaved("document preview"))) {
+            let saved;
+            try {
+                saved = options.prepareOnly || await ensureDocumentSaved("document preview");
+            } catch (error) {
+                previewWindow?.closePending();
+                window.previewInProgress = false;
+                throw error;
+            }
+            if (!saved) {
+                previewWindow?.closePending();
                 window.previewInProgress = false;
                 return;
             }
@@ -15083,10 +15096,12 @@ setTimeout(() => {
             await new Promise(resolve => setTimeout(resolve, 200));
 
             // Handle author mode template testing
-            const authorModeOn = isAuthorModeEnabled();
             if (authorModeOn) {
-                await testTemplate();
-                window.previewInProgress = false;
+                try {
+                    await testTemplate();
+                } finally {
+                    window.previewInProgress = false;
+                }
                 return;
             }
 
@@ -15107,7 +15122,7 @@ setTimeout(() => {
 
             try {
                 // Save changes if needed before previewing
-                if (isDocumentChanged) {
+                if (!options.prepareOnly && isDocumentChanged) {
                     if (!await saveFile(assn_ID)) {
                         throw new Error("Failed to save document changes");
                     }
@@ -15271,13 +15286,18 @@ setTimeout(() => {
                             result.output_file;
                     }
 
+                    const freshPreviewUrl = new URL(htmlFileUrl, window.location.origin);
+                    freshPreviewUrl.searchParams.set('cb', Date.now());
+                    htmlFileUrl = freshPreviewUrl.href;
                     console.log("Opening HTML preview:", htmlFileUrl);
 
+                    if (options.prepareOnly) return htmlFileUrl;
+
                     // Try to open the window
-                    const newWindow = window.open(htmlFileUrl, '_blank');
+                    const opened = previewWindow.show(htmlFileUrl);
 
                     // Check if popup was blocked
-                    if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+                    if (!opened) {
                         const notification = document.createElement('div'); // Create a semi-transparent overlay
                         const overlay = document.createElement('div');
                         overlay.style.position = 'fixed';
@@ -15322,7 +15342,11 @@ setTimeout(() => {
 
                         // Function to handle opening preview and cleanup
                         function openPreviewAndClose() {
-                            window.open(htmlFileUrl, '_blank');
+                            const opened = HOAPreviewWindow.open(htmlFileUrl);
+                            if (!opened) {
+                                alert('Unable to open the preview window. Please allow popups for this site and try again.');
+                                return;
+                            }
                             document.body.removeChild(notification);
                             document.body.removeChild(overlay);
                             // Reset preview flag when user manually opens preview
@@ -15363,6 +15387,7 @@ setTimeout(() => {
                         window.previewInProgress = false;
                     }
                 } else {
+                    if (options.prepareOnly) throw new Error(result.message || 'Unknown error');
                     alert(`Failed to generate proof: ${result.message || 'Unknown error'}`);
                 }
             } catch (error) {
@@ -15371,8 +15396,10 @@ setTimeout(() => {
                     document.body.removeChild(statusElement);
                 }
                 console.error('Error generating proof:', error);
+                if (options.prepareOnly) throw error;
                 alert('Failed to generate HTML proof: ' + error.message);
             } finally {
+                previewWindow?.closePending();
                 // Always reset the preview flag to allow future requests
                 window.previewInProgress = false;
             }
@@ -24255,7 +24282,7 @@ You can test various expressions:
                 console.log("Opening template test preview:", htmlFileUrl);
 
                 // Open preview window
-                const newWindow = window.open(htmlFileUrl, '_blank');
+                const newWindow = HOAPreviewWindow.open(htmlFileUrl);
 
                 // Handle popup blocking (same logic as standard preview)
                 if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
@@ -24314,7 +24341,10 @@ You can test various expressions:
 
             // Event handlers
             function openPreviewAndClose() {
-                window.open(htmlFileUrl, '_blank');
+                if (!HOAPreviewWindow.open(htmlFileUrl)) {
+                    alert('Unable to open the preview window. Please allow popups for this site and try again.');
+                    return;
+                }
                 document.body.removeChild(notification);
                 document.body.removeChild(overlay);
             }

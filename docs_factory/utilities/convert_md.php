@@ -2112,7 +2112,7 @@ LUA;
                 if ($isProof) {
                     $rExpression = sprintf(
                         "tryCatch({
-                    rmarkdown::render('%s', output_options = list(
+                    rmarkdown::render('%s', output_format = 'html_document', output_options = list(
                         self_contained = FALSE,
                         pandoc_args = chapter_link_args,
                         toc = TRUE,
@@ -2561,9 +2561,12 @@ LUA;
             if ($format == "html_document" || $outputFileExtension == "html") {
                 // Full path to the actual output file
                 $htmlFilePath = dirname($markdown_path_file) . '/' . $actualOutputFileName;
-                // RMarkdown may have written with hyphens instead of spaces
+                // RMarkdown may have written with hyphens instead of spaces.
                 $hyphenHtmlPath = dirname($markdown_path_file) . '/' . $baseNameWithHyphens . '.' . $outputFileExtension;
-                if (!file_exists($htmlFilePath) && file_exists($hyphenHtmlPath)) {
+                // Previously: !file_exists($htmlFilePath) && file_exists($hyphenHtmlPath).
+                // The later filename restoration prefers the hyphenated output even when
+                // an older spaced output exists, so post-process that same file.
+                if ($hyphenHtmlPath !== $htmlFilePath && file_exists($hyphenHtmlPath)) {
                     $htmlFilePath = $hyphenHtmlPath;
                     $actualOutputFileName = basename($hyphenHtmlPath);
                 }

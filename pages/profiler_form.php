@@ -66,6 +66,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                             ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
     </script>
     <script src="/js/workspace-context.js?v=<?php echo filemtime(__DIR__ . '/../js/workspace-context.js'); ?>"></script>
+    <script src="/js/preview-window.js?v=<?php echo filemtime(__DIR__ . '/../js/preview-window.js'); ?>"></script>
     <title>Directors' Survival Kit - Create Your HOA's Profile</title>
     <link rel="icon" href="/images/favicon_kit.ico" type="image/x-icon" />
     <title>HOA Directors' Survival Kit</title>
@@ -153,6 +154,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         window.HOA_CONFIG = {
             url_base: "<?php echo $url_base; ?>",
             url_path_file_utils: "<?php echo $url_path_file_utils; ?>",
+            url_path_kit_images: <?php echo json_encode($url_path_kit_images); ?>,
             imageFormats: <?php echo json_encode($imageFormats); ?>,
             editableFormats: <?php echo json_encode($editableFormats); ?>, // Formats that can be edited in the editor
             sideBySideSizeLimitKB: <?php echo (int)$side_by_side_size_limit; ?>, // Max file size (KB) before auto-disabling side-by-side preview
@@ -5289,25 +5291,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         'Currently viewing: Publish' :
                         'Publish';
                 } else {
-                    // Normal Mode behavior
-                    if (isDocGenerated) {
-                        publishTooltip = activeButtonPosition === 'publish' ?
-                            'Currently viewing: Publish your documents to PDF, Word and HTML.' :
-                            'Click to publish your documents to PDF, Word and HTML.';
-                    } else {
-                        publishTooltip = 'No documents generated yet - generate a document first to have content to publish';
-                    }
+                    publishTooltip = activeButtonPosition === 'publish' ?
+                        'Currently viewing: Publish your documents to PDF, Word and HTML.' :
+                        'Click to view and publish your documents.';
                 }
 
                 const publishSvg = publishImgEl.querySelector('.progress-img');
                 if (publishSvg) {
-                    // In normal mode, dim only when no doc is generated; otherwise use outline/active
-                    let state = 'outline';
-                    if (activeButtonPosition === 'publish') {
-                        state = 'active';
-                    } else if (!isAuthor && !isDocGenerated) {
-                        state = 'disabled';
-                    }
+                    const state = activeButtonPosition === 'publish' ? 'active' : 'outline';
 
                     // Remove all state classes
                     publishSvg.classList.remove('active', 'outline', 'disabled');
@@ -8988,7 +8979,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             {
                 const statusCtx = window._genStatusContext || null;
                 Logger.debug(`Expression finalization complete.`);
-                updateGenerationProgressStatus('');
+                updateGenerationProgressStatus(statusCtx && !statusCtx.isAuthorModeTestPublish
+                    ? 'Assembling components and evaluating expressions...'
+                    : '');
             }
 
             // Reset evaluation timer so subsequent runs start fresh instead of accumulating elapsed time

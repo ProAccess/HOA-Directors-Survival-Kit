@@ -4581,7 +4581,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
     }
 
     // Main publishing function
-    async function pubDoc(templateName = null, rootMdFile = null, selectedFormat = null, preProcessedContent = null, templateRowId = null, aiOptimizationEnabled = null) {
+    async function pubDoc(templateName = null, rootMdFile = null, selectedFormat = null, preProcessedContent = null, templateRowId = null, aiOptimizationEnabled = null, previewWindow = null) {
         const errMsgEl = document.getElementById('publish_pubGenErrMsg');
         const assn_ID = fields.assn_ID.value;
         const propsContainer = document.getElementById('yamlEditorControlsContainer');
@@ -4818,7 +4818,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                             console.log("🎉 Template conversion successful - proceeding with preview setup");
                             stopTimedStatus();
                             updatePubDocStatus('Preparing preview...');
-                            await addDocumentPreviewForAuthorMode(convertResult, selectedPublication, errMsgEl, isTemplateSpecificCall);
+                            await addDocumentPreviewForAuthorMode(convertResult, selectedPublication, errMsgEl, isTemplateSpecificCall, previewWindow);
 
                             if (!isTemplateSpecificCall) {
                                 // Test & Debug: Package button available in template row
@@ -4901,7 +4901,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                         // Show success message with preview options but no packaging info
                         stopTimedStatus();
                         updatePubDocStatus('Preparing preview...');
-                        await addDocumentPreviewForAuthorMode(result, selectedPublication, errMsgEl, isTemplateSpecificCall);
+                        await addDocumentPreviewForAuthorMode(result, selectedPublication, errMsgEl, isTemplateSpecificCall, previewWindow);
 
                     } else {
                         // Normal mode: Create embedded preview containers same as author mode
@@ -8031,7 +8031,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         }
     }
 
-    async function addDocumentPreviewForAuthorMode(convertResult, selectedPublication, errMsgEl, skipTableCreation = false) {
+    async function addDocumentPreviewForAuthorMode(convertResult, selectedPublication, errMsgEl, skipTableCreation = false, previewWindow = null) {
         try {
             const format = selectedPublication.format;
 
@@ -8179,6 +8179,26 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 // Container will be created on-demand by ensureHtmlPreviewContainer()
             }
 
+            if (previewWindow && currentMode === 'author' && ['html', 'pdf'].includes(format.toLowerCase())) {
+                if (format.toLowerCase() === 'html' && !await verifyHtmlFilesExist(filePath, fileName)) {
+                    showAlert({ title: 'Preview delayed', message: 'The HTML preview is not ready. Use the Preview button when processing has finished.', type: 'warning' });
+                    return;
+                }
+                const outputUrl = new URL(filePath, window.location.origin);
+                outputUrl.searchParams.set('cb', Date.now());
+                let previewUrl = outputUrl.href;
+                if (format.toLowerCase() === 'pdf') {
+                    const viewerUrl = new URL('pdf_preview.html', window.location.href);
+                    viewerUrl.searchParams.set('file', outputUrl.href);
+                    viewerUrl.searchParams.set('name', fileName);
+                    previewUrl = viewerUrl.href;
+                }
+                if (!previewWindow.show(previewUrl)) {
+                    showAlert({ title: 'Preview window unavailable', message: 'The preview window was blocked or closed. Allow popups for this site and run Test Publish again, or use the Preview button below the publication.', type: 'warning' });
+                }
+                return;
+            }
+
             // Auto-trigger document preview based on format
             setTimeout(async () => {
                 const format = selectedPublication.format.toLowerCase();
@@ -8236,7 +8256,9 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
         } catch (error) {
             console.error("Error adding document preview:", error);
-            // Don't fail the entire process - just log the error
+            if (previewWindow) {
+                showAlert({ title: 'Preview unavailable', message: `The document was published, but its preview could not be opened: ${error.message}`, type: 'warning' });
+            }
         }
     }
 
@@ -8671,9 +8693,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
         console.log('🔗 Opening HTML in new window:', htmlUrl);
 
-        // Open in a new window (not a tab) with specific dimensions
-        const windowFeatures = 'width=1200,height=900,menubar=yes,toolbar=yes,location=yes,status=yes,scrollbars=yes,resizable=yes';
-        const newWindow = window.open(htmlUrl, '_blank', windowFeatures);
+        const newWindow = HOAPreviewWindow.open(htmlUrl);
 
         if (!newWindow) {
             alert('Unable to open new window. Please check your popup blocker settings.');
@@ -16402,6 +16422,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
      */
     async function testPublishTemplate(templateName, rootMdFile, legalOptimizationEnabledOverride = null) {
         const isAuthorMode = isCurrentlyInAuthorMode();
+        let previewWindow = null;
         const modeLabel = isAuthorMode ? 'Test publishing' : 'Publishing';
         console.log(`${isAuthorMode ? '🧪' : '📄'} ${modeLabel}: ${templateName}/${rootMdFile}`);
 
@@ -16453,6 +16474,9 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             const templateRow = document.querySelector(`tr[data-pub-name="${templateName}"]`);
             const formatSelect = templateRow.querySelector('.publish-format-select');
             const selectedFormat = formatSelect ? formatSelect.value : 'html';
+            if (isAuthorMode && ['html', 'pdf'].includes(selectedFormat.toLowerCase())) {
+                previewWindow = HOAPreviewWindow.reserve();
+            }
 
             const selectedMdFile = `${templateName}/${rootMdFile}`;
             console.log(`📝 Template: ${templateName} -> ${selectedMdFile} (${selectedFormat})`);
@@ -16531,7 +16555,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 '#007bff');
 
             if (templateRow.dataset.customized === 'false') {
-                return await pubDoc(templateName, rootMdFile, selectedFormat, null, templateId, false);
+                return await pubDoc(templateName, rootMdFile, selectedFormat, null, templateId, false, previewWindow);
             }
 
             // PHASE 1: Template validation (AUTHOR MODE ONLY)
@@ -16681,7 +16705,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
             const processedContent = validationResult?.result?.processedContent || validationResult?.processedContent || null;
             window.Logger.debug(`Calling pubDoc() with template: ${templateName}/${rootMdFile}, format: ${selectedFormat}, processedContent: ${processedContent ? 'provided' : 'will load fresh'}`);
-            const pubDocResult = await pubDoc(templateName, rootMdFile, selectedFormat, processedContent, templateId, legalOptimizationEnabled);
+            const pubDocResult = await pubDoc(templateName, rootMdFile, selectedFormat, processedContent, templateId, legalOptimizationEnabled, previewWindow);
             if (!pubDocResult || pubDocResult.success !== true) {
                 throw new Error('Publish pipeline did not complete successfully.');
             }
@@ -16799,6 +16823,8 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     errMsgEl.innerHTML = `Test Publish failed: ${error.message}`;
                 }
             }
+        } finally {
+            previewWindow?.closePending();
         }
     }
 

@@ -110,6 +110,31 @@ remain available afterward alphabetically, and uncataloged variants retain their
 manifest order after cataloged variants. Normal-mode Publish ordering is unchanged.
 Run `node docs_factory/tests/publish_catalog_order_test.js` to check these rules.
 
+Normal-mode Create Document prepares an HTML proof with a floating table of contents
+before opening the editor and displaying its preview. Create Document reserves a
+small preview window on the user's click and expands it after preparation and
+editor handoff, leaving creation prompts more visible. The assembly status remains
+visible between expression evaluation and preview preparation. If the destination
+already exists, the small window closes before the overwrite confirmation and is
+reserved again when the user chooses Replace Existing. Browsers may impose a
+minimum size or restrict resizing and positioning. If the reservation is blocked
+or closed, use the offered Open Preview button. Normal-mode Edit previews
+and author-mode Test Publish HTML/PDF results also open in separate browser windows.
+The app requests the upper-right of the available screen; browser and operating
+system window-management settings may override that placement. Desktop Safari may
+report the window size rather than the display size, so the app requests a far-right
+position and relies on Safari to clamp it to a screen edge. On multiple monitors this
+may select a different screen from the one containing the app. Allow popups for
+the site if the browser blocks them.
+Test Publish Word output still downloads, and normal-mode Publish retains its
+embedded preview. Run `node docs_factory/tests/preview_window_test.js` for the
+window and format-handling checks.
+Run `node docs_factory/tests/generation_progress_test.js` for creation-status
+continuity and progress-ticker cleanup.
+Run `php docs_factory/tests/preview_html_postprocess_test.php` to verify that
+repeated HTML previews retain their cover and floating table of contents when
+R Markdown converts spaces in output filenames to hyphens.
+
 Author test profiles hydrate through `loadTestProfile` in the main entry point.
 The editor delegates to that loader; repeated requests for the same in-flight
 selection share a promise, and older responses cannot replace a newer selection.

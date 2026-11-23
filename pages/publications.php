@@ -294,7 +294,7 @@ function renderPublicationEntry(array $entry, string $url_path_kit_images): void
             echo "<label for='aiEnhanceCreate_$pub_id' data-toggle='tooltip' title='$tip'><input type='checkbox' class='ai-enhance-checkbox' id='aiEnhanceCreate_$pub_id' checked> AI Enhance</label>";
         }
         $disabled = empty($_SESSION['login']) ? ' disabled' : '';
-        $createLabel = $coverOnly ? 'Create &amp; Customize Cover' : 'Create &amp; Edit';
+        $createLabel = $coverOnly ? 'Create &amp; Customize' : 'Create &amp; Edit';
         echo "<div><button type='button' class='dialog-button button-default publication-create-button' onclick='genDoc(this.closest(\".pub-container\"))'$disabled>$createLabel</button></div>";
     } else {
         $pdfOnly = count($available_formats) === 1 && in_array('pdf', $available_formats, true);

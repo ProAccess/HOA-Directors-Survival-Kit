@@ -469,7 +469,16 @@
             window.focus(); // Return focus to main window so dialog can receive it
         }
 
-        genDoc1(sel_pub_folder, sel_pub_filename, newDocWindow); // 5. Proceed to the next step, passing window handle
+        const previewState = sel_pub_div?.dataset?.coverOnly === 'true' ? null : {
+            window: HOAPreviewWindow.reserve({ compact: true })
+        };
+        genDoc1(sel_pub_folder, sel_pub_filename, newDocWindow, previewState)
+            .catch(error => {
+                console.error('Document creation failed:', error);
+                clearProcessingState();
+                updateErrorMessage(`Error creating document: ${error.message}`);
+            })
+            .finally(() => previewState?.window?.closePending());
     };
 
     function registerAgree(agreed) {
@@ -615,6 +624,7 @@
         let elapsedSecs = 0;
         let inFlight = false;
         let lastProgress = null;
+        let active = true;
 
         let status = buildCompositionFinalizeStatus(markup, lastProgress);
         const publishRowActive = typeof window._publishStartTimedStatus === 'function' &&
@@ -636,7 +646,7 @@
                     const progress = await fetchCompositionProgress(assnId, docFolder, runId);
                     if (progress) {
                         lastProgress = progress;
-                        if (publishRowActive) {
+                        if (active && publishRowActive) {
                             window._publishStartTimedStatus(buildPublishRowAiStatus(lastProgress));
                         }
                     }
@@ -645,6 +655,7 @@
                 }
             }
 
+            if (!active) return;
             status = buildCompositionFinalizeStatus(markup, lastProgress);
             showProcessingMessage(
                 status.headline,
@@ -654,6 +665,7 @@
         }, 1000);
 
         return () => {
+            active = false;
             clearInterval(timerId);
             if (publishRowActive) {
                 window._publishStartTimedStatus('Assembling components and evaluating expressions...');
@@ -924,7 +936,7 @@
     }
 
     // Generate document
-    async function genDoc1(sel_pub_folder_param, sel_pub_filename_param, newDocWindow_param) { // Use distinct parameter names
+    async function genDoc1(sel_pub_folder_param, sel_pub_filename_param, newDocWindow_param, previewState = null) { // Use distinct parameter names
         if (!canCreateDocument || !profileValidationIsCurrent()) {
             if (newDocWindow_param && !newDocWindow_param.closed) newDocWindow_param.close();
             disableGenDocsButton();
@@ -997,7 +1009,12 @@
 
                 // If directory already exists, ask user what to do
                 if (!copyResult.success && copyResult.message.includes('already exists')) {
-                    // DON'T open the document window yet - just show dialog
+                    // Closing the focused popup lets the overwrite dialog receive the first click.
+                    if (previewState) {
+                        previewState.window?.closePending();
+                        previewState.window = null;
+                        window.focus();
+                    }
 
                     // Show dialog to user
                     await new Promise((resolve, reject) => {
@@ -1005,6 +1022,10 @@
                         window.tempReplaceExisting = async function(event) {
                             // Close dialog immediately to provide feedback
                             closeDialog(event);
+
+                            if (previewState) {
+                                previewState.window = HOAPreviewWindow.reserve({ compact: true });
+                            }
 
                             // Show processing message
                             const processingMsg = '<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> Processing...</span>';
@@ -1202,7 +1223,8 @@
                         // Pass the USER'S template folder path (where files were copied)
                         // This ensures include() statements resolve from the user's directory
                         const generationResult = await genDoc2(userTemplatePath, data, newDocWindow_param, {
-                            publicationEntryPath: `${templateFolderName}/${sel_pub_filename_param}`
+                            publicationEntryPath: `${templateFolderName}/${sel_pub_filename_param}`,
+                            previewWindow: previewState?.window || null
                         });
                         if (generationResult?.success === false) {
                             throw new Error(generationResult.message || 'Document generation failed.');
@@ -2203,6 +2225,7 @@
 
                 // Provide eval loop with live status context so it can report
                 // per-topic progress (e.g., legal content topic [n/total]).
+                const previousGenStatusContext = window._genStatusContext;
                 window._genStatusContext = {
                     docWindow: docWindow_param,
                     passNumber,
@@ -2211,7 +2234,11 @@
                 };
 
                 const preExpressionContent = processedContent;
-                textMarkup = await resolveExpressions(processedContent); // textMarkup is global
+                try {
+                    textMarkup = await resolveExpressions(processedContent); // textMarkup is global
+                } finally {
+                    window._genStatusContext = previousGenStatusContext;
+                }
 
                 // Collapse excessive blank runs globally after expression evaluation.
                 // Markdown treats multiple blank lines as one paragraph break, and this prevents
@@ -2842,11 +2869,30 @@
                     docWindow_param.focus();
                 }
 
-                // Hand off to the editor before clearing status, so the spinner never
-                // disappears into a blank pause.
+                let previewUrl = '';
+                let previewError = null;
+                if (authorModeOptions?.previewWindow) {
+                    lockProcessingStatusMessage('Preparing your document preview...');
+                    try {
+                        previewUrl = await previewDocument({ prepareOnly: true });
+                    } catch (error) {
+                        console.error('Document created, but preview preparation failed:', error);
+                        previewError = error;
+                    }
+                }
+
                 await handoffDocumentToEditor(textMarkup, gen_doc_folder);
 
                 clearProcessingState();
+                if (previewError) {
+                    showAlert({
+                        title: 'Preview unavailable',
+                        message: `Your document was created, but its preview could not be prepared: ${previewError.message}. Use Preview in the editor to try again.`,
+                        type: 'warning'
+                    });
+                } else if (previewUrl && !authorModeOptions.previewWindow.show(previewUrl)) {
+                    showPopupBlockedDialog(previewUrl);
+                }
             } else if (filesWithErrors.length > 0 && genErrors.length === 0) {
                 // Files with errors but main document processed
                 const filesWithErrorsList = filesWithErrors.map(f => `<code>${f}</code>`).join(', ');
@@ -3020,14 +3066,25 @@
             transform-origin: center;
             cursor: pointer;
         }
+
+        .create-documents-layout .pub-actions .dialog-button.publication-create-button,
+        .create-documents-layout .pub-actions .dialog-button.publication-download-button {
+            background: #fff !important;
+            border-color: var(--btn-text, #183F71) !important;
+            font-size: calc(.8rem + 2pt);
+        }
+
+        .create-documents-layout .pub-actions .dialog-button.publication-create-button:hover:not(:disabled),
+        .create-documents-layout .pub-actions .dialog-button.publication-create-button:focus-visible,
+        .create-documents-layout .pub-actions .dialog-button.publication-download-button:hover,
+        .create-documents-layout .pub-actions .dialog-button.publication-download-button:focus-visible {
+            background: var(--btn-hover-bg, #7fbbff) !important;
+            border-color: var(--btn-text, #183F71) !important;
+        }
     </style>
 
     <div style="padding-top:15px; display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px;">
         <h6 style="flex:1 1 320px; margin:0;">
-            <span id="generateModeDescription">
-                <span class="normal-mode-text">Select a template</span>
-                <!-- <span class="author-mode-text" style="display: none;">Select a publication template to customize and export</span> -->
-            </span>
             <span id="profileWarningIcon" style="display: none;">⚠️</span>
             <span id="profileWarningMessage" style="display: none; font-size: inherit; font-weight: normal;">You must have created a valid profile and clicked the'Check Entries' button in each section in order to select a template.</span>
         </h6>
