@@ -17,10 +17,21 @@
         }
 
         function cleanCoverArtworkName(name) {
-            return (name || '').toString().replace(/_x200b_|\u200b/gi, '').trim();
+            return (name || '').toString().replace(/_x(?:200b|0a|0d|09)_|[\u200b\r\n\t]/gi, '').trim();
         }
 
         function normalizeCoverSvgNames(doc) {
+            const root = doc.documentElement;
+            // Illustrator can export its only layer as the SVG root rather than a group.
+            if (root?.localName === 'svg' && root.getAttribute('id') === 'hoakit-overlays') {
+                const overlay = doc.createElementNS('http://www.w3.org/2000/svg', 'g');
+                overlay.setAttribute('id', 'hoakit-overlays');
+                root.removeAttribute('id');
+                Array.from(root.children).forEach(node => {
+                    if (!['defs', 'style', 'title', 'desc', 'metadata'].includes(node.localName)) overlay.appendChild(node);
+                });
+                root.appendChild(overlay);
+            }
             // Older merges retained root artwork after promoting it into the editable overlay.
             const overlayIds = new Set(Array.from(doc.querySelectorAll('#hoakit-overlays > [id]'))
                 .map(node => node.getAttribute('id')));
@@ -52,15 +63,27 @@
             // Illustrator encodes invisible zero-width spaces in object names as _x200B_.
             let base = cleanCoverArtworkName(name);
             const rules = {};
+            let fit = null;
             const suffix = /-(?:(fill|stroke)-)?(accent(?:-(?:darkest|darker|dark|medium|lightest|lighter|light))?|hex-[0-9a-f]{6}|none)$/i;
             let match;
-            while ((match = base.match(suffix))) {
+            while (true) {
+                const fitting = base.match(/-fit-([^-]*)$/i);
+                if (fitting) {
+                    const mode = fitting[1].toLowerCase();
+                    if (!['wrap', 'shrink', 'line', 'grow'].includes(mode)) throw new Error(`Unknown cover text fitting instruction: ${name}`);
+                    if (fit) throw new Error(`Conflicting cover text fitting instructions: ${name}`);
+                    fit = mode;
+                    base = base.slice(0, fitting.index);
+                    continue;
+                }
+                match = base.match(suffix);
+                if (!match) break;
                 if (match[2].toLowerCase() === 'none' && !match[1]) break;
                 const paints = match[1] ? [match[1].toLowerCase()] : ['fill', 'stroke'];
                 paints.forEach(paint => { if (!rules[paint]) rules[paint] = match[2].toLowerCase(); });
                 base = base.slice(0, match.index);
             }
-            return { base, rules };
+            return { base, rules, fit };
         }
 
         function coverColorRuleValue(rule, palette) {
@@ -167,7 +190,8 @@
             const shorthand = rule !== 'none' && el.type !== 'group' && otherAbsent && !rules[otherPaint];
             el.displayId = parsed.base + (shorthand ? `-${rule}` :
                 rules.fill && rules.fill !== 'none' && rules.fill === rules.stroke ? `-${rules.fill}` :
-                ['fill', 'stroke'].filter(key => rules[key]).map(key => `-${key}-${rules[key]}`).join(''));
+                ['fill', 'stroke'].filter(key => rules[key]).map(key => `-${key}-${rules[key]}`).join('')) +
+                (parsed.fit ? `-fit-${parsed.fit}` : '');
         }
 
         function findCoverPhotoNode(doc) {
@@ -225,7 +249,7 @@
             return value === key || value === `${key}:` || value === `{${key}}` || value === `{${key}_complete}`;
         }
 
-        const coverPublicationFields = ['title', 'subtitle', 'date', 'byline'];
+        const coverPublicationFields = ['title', 'subtitle', 'date', 'byline', 'author', 'position'];
 
         function coverTemplatePlaceholder(el) {
             if (el.templatePlaceholder != null) return el.templatePlaceholder;
@@ -611,6 +635,10 @@
                 const tag = (node.tagName || '').toLowerCase();
                 const idRaw = node.getAttribute('id') || `${tag}_${z}`;
                 const authoredName = node.getAttribute('data-name') || idRaw;
+                const fitting = parseCoverColorName(authoredName).fit;
+                if (fitting && tag !== 'text') {
+                    throw new Error(`Cover text fitting requires an editable text element with a matching container: ${authoredName}`);
+                }
                 const id = idRaw.toLowerCase();
                 const opacity = pickOpacity(node);
                 const styles = styleMap(node);
@@ -680,9 +708,16 @@
                         if (Number.isFinite(gap) && gap > 0) leading = +(gap * shape.sizeScale).toFixed(2);
                     }
                     const savedContainer = ['x', 'y', 'width', 'height'].map(k => toNum(node.getAttribute(`data-container-${k}`), NaN));
-                    let container = savedContainer.every(Number.isFinite) && savedContainer[2] > 0 ?
+                    let container = savedContainer.every(Number.isFinite) && savedContainer[2] > 0 && savedContainer[3] > 0 ?
                         { x: savedContainer[0], y: savedContainer[1], width: savedContainer[2], height: savedContainer[3] } : null;
                     const box = containers.get(parseCoverColorName(authoredName).base.toLowerCase());
+                    const fitMode = node.getAttribute('data-fit-mode') || fitting;
+                    if (fitMode && !['wrap', 'shrink', 'line', 'grow'].includes(fitMode)) {
+                        throw new Error(`Unknown cover text fitting mode: ${fitMode}`);
+                    }
+                    if (fitMode && !(container || (box && box.width > 0 && box.height > 0))) {
+                        throw new Error(`Cover text fitting requires a matching container: ${authoredName}`);
+                    }
                     const fsEff = transformedType ? +(fs * shape.sizeScale).toFixed(2) : fs;
                     if (transformedType) {
                         // The box is laid out unrotated and turned about its center, so place it from the point where
@@ -756,6 +791,12 @@
                         savedX = align === 'center' ? anchorX - savedW / 2 : align === 'right' ? anchorX - savedW : anchorX;
                         savedY = baselineY - fs;
                     }
+                    if (fitMode && !isBuilderExport && container) {
+                        savedX = container.x;
+                        savedY = container.y;
+                        savedW = container.width;
+                        savedH = container.height;
+                    }
                     const finalW = savedW || (w || Math.max(fs * 2, (textContent.length ? fs * 0.6 * textContent.length : 0), 20));
                     const finalH = savedH || (h || fs * 1.2);
                     if (Number.isFinite(savedX)) x = savedX;
@@ -791,6 +832,7 @@
                         letterSpacing: letterSpacing * (isBuilderExport ? 1 : shape.sizeScale),
                         align: align || 'left',
                         autoFit,
+                        fitMode,
                         leading,
                         textCase: ['capital', 'upper'].includes(node.getAttribute('data-text-case')) ? node.getAttribute('data-text-case') : null,
                         container,
@@ -1077,18 +1119,24 @@
                 fullYamlObjectForModal?.cover?.byline ||
                 ''
             ).trim();
-            const [title, subtitle, date, byline] = await Promise.all([
+            const rawAuthor = (getElementValue('modal_yamlAuthor') || fullYamlObjectForModal?.author || '').trim();
+            const rawPosition = (getElementValue('modal_yamlAuthorPosition') || fullYamlObjectForModal?.author_position || '').trim();
+            const [title, subtitle, date, byline, author, position] = await Promise.all([
                 evaluateCoverExpression(rawTitle),
                 evaluateCoverExpression(rawSubtitle),
                 evaluateCoverExpression(rawDate),
-                evaluateCoverExpression(rawByline)
+                evaluateCoverExpression(rawByline),
+                evaluateCoverExpression(rawAuthor),
+                evaluateCoverExpression(rawPosition)
             ]);
             if (!isCurrent()) return;
             const map = {
                 title,
                 subtitle,
                 date,
-                byline
+                byline,
+                author,
+                position
             };
             const groupUpdates = await Promise.all(publicationCoverEditor.state.elements
                 .filter(el => el?.type === 'group' && el.groupSvg)
@@ -5084,6 +5132,12 @@
             const rotation = Number(el.rotation) || 0;
             const glyphScaleX = Number(el.glyphScaleX) > 0 ? Number(el.glyphScaleX) : 1;
             const designSpacing = Number(el.letterSpacing) || 0;
+            const fitMode = el.fitMode;
+            if (fitMode && (!['wrap', 'shrink', 'line', 'grow'].includes(fitMode) ||
+                !el.container || !(w > 0 && h > 0))) {
+                throw new Error(`Invalid fitting mode or missing text container for ${el.displayId || el.id}`);
+            }
+            const singleLine = fitMode === 'line' || fitMode === 'grow';
             const spacingAt = size => designSpacing * size / designSize;
             // Absolute leading shrinks proportionally with auto-fit; otherwise it is 1.2 x font size.
             const lineHeightAt = size => leading ? leading * size / designSize : size * 1.2;
@@ -5095,6 +5149,10 @@
                 Math.max(0, Array.from(text).length - 1) * spacingAt(size);
             const wrapAt = size => {
                 ctx.font = `${fst} ${fw} ${size}px ${fam}`;
+                if (singleLine) {
+                    const line = coverDisplayText(el).replace(/\s+/g, ' ').trim();
+                    return { wrapped: [line], fits: measureAt(line, size) * glyphScaleX <= w && size * 1.2 <= h };
+                }
                 const wrapped = [];
                 let tooWide = false;
                 for (const rawLine of coverDisplayText(el).split(/\r?\n/)) {
@@ -5115,12 +5173,32 @@
             };
             let fs = designSize;
             let { wrapped: lines, fits } = wrapAt(fs);
-            // Auto-fit only shrinks; the designed size is kept so shorter values render full-size.
-            while (el.autoFit && w > 0 && !fits && fs > 4) {
-                fs = Math.max(4, fs - 0.5);
+            if (fitMode && fitMode !== 'wrap') {
+                // Height bounds growth; binary search also handles unbroken names without
+                // a four-point floor that could leave encoded fitting overflowing.
+                let low = 0;
+                let high = fitMode === 'grow' ? h / 1.2 : Math.min(designSize, h / 1.2);
+                if (wrapAt(high).fits) {
+                    fs = high;
+                } else {
+                    for (let step = 0; step < 40; step++) {
+                        const mid = (low + high) / 2;
+                        if (wrapAt(mid).fits) low = mid;
+                        else high = mid;
+                    }
+                    fs = low;
+                }
                 ({ wrapped: lines, fits } = wrapAt(fs));
+                if (!(fs > 0) || !fits) throw new Error(`Cover text cannot fit its container: ${el.displayId || el.id}`);
+                if (fs < 4) console.warn('Fitted cover text is smaller than four points; enlarge its container', { id: el.id });
+            } else if (!fitMode) {
+                // Preserve the previous auto-fit behavior for artwork without instructions.
+                while (el.autoFit && w > 0 && !fits && fs > 4) {
+                    fs = Math.max(4, fs - 0.5);
+                    ({ wrapped: lines, fits } = wrapAt(fs));
+                }
             }
-            if (el.autoFit && !fits) console.warn('Cover text does not fit its text box', { id: el.id, text: el.text });
+            if ((fitMode === 'wrap' || el.autoFit) && !fits) console.warn('Cover text does not fit its text box', { id: el.id, text: el.text });
             const anchorX = align === 'center' ? x + w / 2 : align === 'right' ? x + w : x;
             const text = doc.createElementNS(svgNS, 'text');
             const attrs = {
@@ -5142,8 +5220,9 @@
                 'font-family': fam,
                 'text-anchor': align === 'center' ? 'middle' : align === 'right' ? 'end' : 'start'
             };
-            if (el.autoFit) {
-                attrs['data-autofit'] = '1';
+            if (fitMode) attrs['data-fit-mode'] = fitMode;
+            if (el.autoFit || fitMode) {
+                if (el.autoFit) attrs['data-autofit'] = '1';
                 attrs['data-font-size'] = designSize;
             }
             if (leading) attrs['data-leading'] = leading;
@@ -5278,6 +5357,7 @@
                 let doc;
                 if (bg?.svgDoc) {
                     doc = bg.svgDoc.cloneNode(true);
+                    normalizeCoverSvgNames(doc);
                     doc.querySelectorAll('[id], [data-name]').forEach(node => {
                         if (/-container$/i.test(parseCoverColorName(node.getAttribute('data-name') || node.id).base)) node.remove();
                     });

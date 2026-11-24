@@ -81,12 +81,22 @@ header-includes:
 editor_options:
   markdown:
     wrap: 90
-title: <formal_name>
-subtitle: ''
+title: '{formal_name}'
+subtitle: '{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + " • " + mg_address1 + " • " + ifThen(valueExists(mg_address2), mg_address2 + " • ") + mg_city + ", " + mg_state + " " + mg_zip + " " +  ifThen(valueExists(mg_email), " • " + mg_email), address1 + " • " + ifThen(valueExists(address2), address2) + " • " + city + ", " + state + " " + zip)}'
 author: George Markle
 author_id: '1'
 date: November 23, 2026
-cover: {}
+cover:
+  template: Business%20cards.svg
+  template_source: author
+  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Business_Cards/cover/Business%20cards.png
+  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Business_Cards/cover/Business cards.jpg
+  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Business_Cards/cover/Business%20cards.pdf
+  export_format: jpeg-high
+  export_quality: 0.9
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Business_Cards/cover/Business%20cards.svg
+  author_omit_byline_permission: false
+  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Business_Cards/cover/Business%20cards.jpg
 description: ''
 author_prefix: ''
 author_suffix: ''
@@ -117,6 +127,6 @@ index:
   columns: 2
   headings: true
   heading_style: ''
-cover_template: ''
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Business_Cards/cover/Business%20cards.svg
 
 ---

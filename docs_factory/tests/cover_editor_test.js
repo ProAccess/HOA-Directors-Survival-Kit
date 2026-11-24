@@ -202,6 +202,31 @@ assert.equal(first.originalSvgText, '');
 console.log('PASS per-instance debounce, close cleanup, disposal, and reset defaults');
 
 const publishing = fs.readFileSync(path.join(root, 'pages/publish.php'), 'utf8');
+{
+    const editor = new Editor();
+    const callbacks = [];
+    const saveContext = vm.createContext({
+        publicationCoverEditor: editor,
+        elementsSnapshot: [{ id: 'title', type: 'text', text: 'Saved title', width: 100, height: 20 }],
+        normalizeCoverElements: normalize,
+        renderCoverElementList() {},
+        renderCoverOverlay() {},
+        setTimeout: callback => callbacks.push(callback)
+    });
+    vm.runInContext(publishing.slice(publishing.indexOf('            // Restore element visibility/state from snapshot'),
+        publishing.indexOf('            // Update proof with latest composed PNG')), saveContext);
+    // The saved SVG importer supplies metadata absent from the pre-save snapshot.
+    editor.state.elements[0].svgId = 'title';
+    editor.markDesignSaved('document');
+    callbacks.forEach(callback => callback());
+    assert.equal(editor.designSignature(), editor.savedDesigns.document,
+        'late pre-save snapshots cannot invalidate a successful cover save');
+    editor.state.elements[0].text = 'A new edit';
+    callbacks.forEach(callback => callback());
+    assert.equal(editor.state.elements[0].text, 'A new edit', 'save completion cannot overwrite later edits');
+    assert.notEqual(editor.designSignature(), editor.savedDesigns.document, 'real edits still require saving');
+    console.log('PASS completed cover saves remain clean without delayed snapshot overwrites');
+}
 const actionSource = fs.readFileSync(path.join(root, 'js/cover-editor-actions.js'), 'utf8');
 const actionFunction = name => {
     const from = actionSource.indexOf(`function ${name}(`);
@@ -249,6 +274,82 @@ const actionFunction = name => {
         assert.equal(text.attributes['data-align'], align, 'saved SVG preserves editor alignment for reload');
     }
     console.log('PASS explicit left, center, and right line positions preserve alignment metadata');
+}
+
+{
+    const warnings = [];
+    const canvas = {
+        font: '',
+        measureText(text) { return { width: text.length * Number(this.font.match(/([\d.e+-]+)px/)[1]) * .6 }; }
+    };
+    const context = vm.createContext({
+        document: {
+            createElement: () => ({ getContext: () => canvas }),
+            createElementNS: () => ({
+                attributes: {}, children: [],
+                setAttribute(key, value) { this.attributes[key] = String(value); },
+                appendChild(child) { this.children.push(child); }
+            })
+        },
+        canonicalizeFontFamilyForSvg: value => value,
+        coverDisplayText: el => el.text,
+        coverTemplatePlaceholder: () => 'Title',
+        writeCoverColorMetadata() {},
+        console: { warn: (...args) => warnings.push(args) }
+    });
+    for (const name of ['cleanCoverArtworkName', 'parseCoverColorName', 'coverFieldKey',
+        'setCoverElementColorRule', 'createCoverTextSvgElement']) {
+        vm.runInContext(actionFunction(name), context);
+    }
+    for (const mode of ['wrap', 'shrink', 'line', 'grow']) {
+        for (const name of [`Title-2-accent-dark-fit-${mode}`, `Title-2-fit-${mode}-accent-dark`]) {
+            const parsed = context.parseCoverColorName(name);
+            assert.equal(parsed.base, 'Title-2');
+            assert.equal(parsed.fit, mode);
+            assert.equal(parsed.rules.fill, 'accent-dark');
+            assert.equal(context.coverFieldKey(name), 'title');
+        }
+    }
+    assert.throws(() => context.parseCoverColorName('Title-fit-line-accent-dark-fit-grow'), /Conflicting/);
+    assert.throws(() => context.parseCoverColorName('Title-fit-width'), /Unknown/);
+    assert.throws(() => context.parseCoverColorName('Title-fit-line2'), /Unknown/);
+    assert.throws(() => context.parseCoverColorName('Title-fit-'), /Unknown/);
+    for (const whitespace of ['_x0A_', '_x0D_', '_x09_', '\n', '\r', '\t']) {
+        const parsed = context.parseCoverColorName(`Subtitle-accent-dark-fit-shrink${whitespace}`);
+        assert.equal(parsed.base, 'Subtitle');
+        assert.equal(parsed.fit, 'shrink', 'Illustrator invisible whitespace does not invalidate fitting');
+        assert.equal(parsed.rules.fill, 'accent-dark');
+    }
+    const renamed = { id: 'title', displayId: 'Title-accent-dark-fit-line', type: 'text', color: '#fff', stroke: 'none' };
+    context.setCoverElementColorRule(renamed, 'fill', 'hex-888888');
+    assert.equal(renamed.displayId, 'Title-hex-888888-fit-line', 'recoloring preserves fitting instructions');
+    const render = (fitMode, text, overrides = {}) => context.createCoverTextSvgElement({
+        id: 'title', x: 10, y: 20, width: 100, height: 30, font: { size: 20, family: 'serif' },
+        text, fitMode, container: { x: 10, y: 20, width: 100, height: 30 }, ...overrides
+    });
+    for (const mode of ['shrink', 'line', 'grow']) {
+        for (const wording of ['Redwood Acres Homeowners Association', 'X'.repeat(500)]) {
+            const node = render(mode, wording);
+            const size = Number(node.attributes['font-size']);
+            const lines = new Map();
+            node.children.forEach(span => lines.set(span.attributes.y,
+                (lines.get(span.attributes.y) || '') + span.textContent));
+            assert.ok([...lines.values()].every(line => line.length * size * .6 <= 100 + 1e-6),
+                `${mode} fits even unbroken text within width`);
+            assert.ok(size * 1.2 * lines.size <= 30 + 1e-6, `${mode} fits height`);
+            if (mode !== 'grow') assert.ok(size <= 20, `${mode} never enlarges`);
+            if (mode !== 'shrink') assert.equal(lines.size, 1, `${mode} never wraps`);
+            assert.equal(node.attributes['data-font-size'], '20', 'fitting retains the design font size');
+            assert.equal(node.attributes['data-fit-mode'], mode);
+        }
+    }
+    assert.equal(Number(render('line', 'Short').attributes['font-size']), 20);
+    assert.equal(Number(render('grow', 'Short').attributes['font-size']), 25, 'growth is bounded by height');
+    const wrap = render('wrap', 'Redwood Acres Homeowners Association', { autoFit: true });
+    assert.equal(Number(wrap.attributes['font-size']), 20, 'wrap overrides legacy auto-fit without shrinking');
+    assert.ok(warnings.length > 0, 'overflow or unreadably small text is diagnosed');
+    assert.throws(() => render('line', 'Title', { container: null }), /missing text container/);
+    console.log('PASS fitting suffix order, diagnostics, recoloring, measurable width/height limits and design-size persistence');
 }
 const assetUrlContext = vm.createContext({
     URL,
@@ -1215,6 +1316,55 @@ console.log('PASS independent action closures, DOM ownership, zoom, history, asp
 
     const pending = [];
     context.fullYamlObjectForModal = {};
+    context.getElementValue = id => ({
+        modal_yamlAuthor: 'Jane Director', modal_yamlAuthorPosition: 'Board President',
+        modal_yamlAuthorPreview: 'Jane Director, Board President'
+    })[id] || '';
+    front.state.elements = ['author', 'position', 'byline'].map(field => ({
+        id: field, field, type: 'text', text: field[0].toUpperCase() + field.slice(1)
+    }));
+    await front.actions.applyCoverTextFromDialog();
+    assert.deepEqual(front.state.elements.map(el => el.text),
+        ['Jane Director', 'Board President', 'Jane Director, Board President']);
+    assert.deepEqual(front.actions.coverElementsForTemplate(front.state.elements).map(el => el.text),
+        ['Author', 'Position', 'Byline'], 'new publication fields restore reusable placeholders');
+    const listeners = new Map();
+    let bylineVersion = 0;
+    let rendered = 0;
+    let refreshed = 0;
+    const liveEditors = [0, 1].map(() => ({
+        state: { background: {}, elements: [{ text: '' }], dirty: false },
+        actions: {
+            async applyCoverTextFromDialog() {
+                assert.ok(bylineVersion > 0, 'composite byline updates before cover substitution');
+                this.editor.state.elements[0].text = `Byline ${bylineVersion}`;
+            },
+            renderCoverOverlay() { rendered++; }
+        }
+    }));
+    liveEditors.forEach(editor => { editor.actions.editor = editor; });
+    const liveContext = vm.createContext({
+        document: { getElementById: id => ({ addEventListener: (event, callback) => listeners.set(id, callback) }) },
+        publicationCoverEditor: liveEditors[0], publicationCoverBackEditor: liveEditors[1],
+        updateAuthorPreview() { bylineVersion++; },
+        refreshCatalogSyncBadgeFromForm() { refreshed++; }
+    });
+    vm.runInContext(publishing.slice(publishing.indexOf('                const textFields ='),
+        publishing.indexOf('                // Explicit palette instructions')), liveContext);
+    for (const field of ['Author', 'AuthorPosition', 'AuthorPrefix', 'AuthorSuffix', 'AuthorOrganization']) {
+        liveEditors.forEach(editor => { editor.state.dirty = false; });
+        await listeners.get(`modal_yaml${field}`)();
+        assert.ok(liveEditors.every(editor => editor.state.dirty), `${field} updates both cover designs`);
+    }
+    assert.equal(rendered, 10);
+    assert.equal(refreshed, 5);
+    liveEditors.forEach(editor => { editor.state.dirty = false; });
+    await listeners.get('modal_yamlTitle')();
+    assert.ok(liveEditors.every(editor => !editor.state.dirty), 'unchanged metadata keeps covers clean');
+    liveEditors[1].state.background = null;
+    await listeners.get('modal_yamlAuthor')();
+    assert.equal(liveEditors[1].state.dirty, false, 'a cover that has not been loaded stays clean');
+    console.log('PASS Author/Position and composite byline live updates preserve independent cover dirty state');
     context.getElementValue = id => id === 'modal_yamlTitle' ? '{assn_name}' : '';
     context.evalExpressions = () => new Promise(resolve => pending.push(resolve));
     front.state.elements = [{ id: 'title', type: 'text', text: 'Front' }];

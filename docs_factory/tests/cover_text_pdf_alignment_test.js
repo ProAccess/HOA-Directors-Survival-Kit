@@ -25,12 +25,14 @@ const context = vm.createContext({
     document: {
         createElement: () => ({ getContext: () => ({
             // A 50px monospace font advances approximately 30 units per character.
-            measureText: text => ({ width: text.length * 30 })
+            font: '',
+            measureText(text) { return { width: text.length * Number(this.font.match(/([\d.e+-]+)px/)[1]) * .6 }; }
         }) }),
         createElementNS: (_ns, tag) => node(tag)
     },
     canonicalizeFontFamilyForSvg: value => value,
     coverDisplayText: element => element.text,
+    coverTemplatePlaceholder: () => null,
     writeCoverColorMetadata() {}, console
 });
 vm.runInContext(source.slice(start, end), context);
@@ -57,6 +59,32 @@ try {
         const errorAtLetterSize = Math.abs(actual - expected) * 612 / pageWidth;
         assert.ok(errorAtLetterSize < 2, `${align} title error ${errorAtLetterSize.toFixed(2)}pt exceeds 2pt`);
         console.log(`PASS actual ${align} PDF title position within ${errorAtLetterSize.toFixed(2)}pt`);
+    }
+    for (const mode of ['line', 'shrink', 'grow']) {
+        const wording = mode === 'grow' ? 'Acres' : 'Redwood Acres Homeowners Association';
+        const element = context.createCoverTextSvgElement({
+            id: 'title', x: 25, y: 100, width: 168, height: 22, align: 'left',
+            text: wording, font: { size: 18, family: 'monospace' }, fitMode: mode,
+            container: { x: 25, y: 100, width: 168, height: 22 }
+        });
+        const svg = path.join(dir, `${mode}.svg`);
+        const pdf = path.join(dir, `${mode}.pdf`);
+        fs.writeFileSync(svg, '<svg xmlns="http://www.w3.org/2000/svg" width="612" height="792" viewBox="0 0 612 792">' +
+            element.serialize() + '</svg>');
+        execFileSync('rsvg-convert', ['-f', 'pdf', '-o', pdf, svg]);
+        const bbox = execFileSync('pdftotext', ['-bbox', pdf, '-'], { encoding: 'utf8' });
+        const pageWidth = Number(bbox.match(/<page width="([^"]+)"/)[1]);
+        const ratio = pageWidth / 612;
+        const words = [...bbox.matchAll(/<word xMin="([^"]+)" yMin="([^"]+)" xMax="([^"]+)" yMax="([^"]+)"/g)]
+            .map(word => word.slice(1).map(Number));
+        assert.ok(words.length, 'fitted PDF retains searchable text');
+        const tolerance = 1 * ratio;
+        assert.ok(words.every(([left, top, right, bottom]) => left >= 25 * ratio - tolerance &&
+            right <= 193 * ratio + tolerance && top >= 100 * ratio - tolerance && bottom <= 122 * ratio + tolerance),
+            `${mode}: PDF ink stays inside the text area to within 1pt`);
+        if (mode !== 'shrink') assert.equal(new Set(words.map(word => word[1].toFixed(2))).size, 1,
+            `${mode}: PDF retains a single line`);
+        console.log(`PASS ${mode} actual PDF text fits its 168 x 22 container`);
     }
 } finally {
     for (const file of fs.readdirSync(dir)) fs.unlinkSync(path.join(dir, file));

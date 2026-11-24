@@ -1,3 +1,96 @@
+// Run in a signed-in application page; only an independent scratch editor is used.
+async function runCoverTextFittingTests(factory = HOACreateCoverEditorActions) {
+    const editor = new HOACoverEditor();
+    editor.actions = factory(editor);
+    const parse = svg => new DOMParser().parseFromString(svg, 'image/svg+xml');
+    let checks = 0;
+    const check = (ok, message) => {
+        if (!ok) throw new Error(message);
+        checks++;
+    };
+    const fixture = (name, container = true) => parse(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 100"><g id="hoakit-overlays">' +
+        (container ? '<rect id="Title-container" x="20" y="10" width="168" height="22" fill="none"/>' : '') +
+        `<g id="${name}"><text font-family="serif" font-size="18" transform="translate(20 28)">Title</text></g>` +
+        '</g></svg>');
+    try {
+        for (const mode of ['wrap', 'shrink', 'line', 'grow']) {
+            const elements = editor.actions.extractOverlayElements(fixture(`Title-fit-${mode}-accent-dark`));
+            const el = elements[0];
+            check(el.type === 'text' && el.field === 'title' && el.fitMode === mode &&
+                Math.abs(el.width - 168) < .001 && Math.abs(el.height - 22) < .001 && Math.abs(el.y - 10) < .001,
+                `${mode}: wrapper uses the exact container bounds before first rendering`);
+            el.text = 'Redwood Acres Homeowners Association';
+            el.align = 'center';
+            editor.state.elements = [el];
+            const markup = editor.actions.buildOverlaySvgString(elements);
+            const saved = parse(`<svg xmlns="http://www.w3.org/2000/svg">${markup}</svg>`);
+            const text = saved.querySelector('text');
+            const size = Number(text.getAttribute('font-size'));
+            const lines = new Map();
+            text.querySelectorAll('tspan').forEach(span => lines.set(span.getAttribute('y'),
+                (lines.get(span.getAttribute('y')) || '') + span.textContent));
+            if (mode !== 'wrap') {
+                const ctx = document.createElement('canvas').getContext('2d');
+                ctx.font = `normal normal ${size}px serif`;
+                check([...lines.values()].every(line => ctx.measureText(line).width <= 168 + .001) &&
+                    size * 1.2 * lines.size <= 22 + .001, `${mode}: rendered text fits both dimensions`);
+            }
+            if (mode === 'line' || mode === 'grow') check(lines.size === 1, `${mode}: no automatic wrapping`);
+            if (mode !== 'grow') check(size <= 18, `${mode}: never grows above the designed size`);
+            const reopened = editor.actions.extractOverlayElements(saved)[0];
+            check(reopened.fitMode === mode && reopened.font.size === 18 && reopened.text === el.text &&
+                reopened.width === el.width && reopened.height === el.height,
+                `${mode}: fitting, design size, wording and dimensions survive reopen`);
+            const reusable = editor.actions.coverElementsForTemplate(elements)[0];
+            check(reusable.text === 'Title' && reusable.fitMode === mode,
+                `${mode}: reusable template restores the placeholder without losing fitting`);
+            editor.state.elements = [reopened];
+            editor.state.selectedId = reopened.id;
+            editor.state.selectedIds = [reopened.id];
+            editor.actions.updateCoverElementField('color', '#888888');
+            check(reopened.displayId.endsWith(`-fit-${mode}`), `${mode}: recoloring preserves encoded fitting`);
+        }
+        for (const name of ['Title-fit-line-fit-shrink', 'Title-fit-width']) {
+            let message = '';
+            try { editor.actions.extractOverlayElements(fixture(name)); } catch (error) { message = error.message; }
+            check(/Conflicting|Unknown/.test(message), `${name}: invalid instructions are diagnosed`);
+        }
+        let missing = '';
+        try { editor.actions.extractOverlayElements(fixture('Title-fit-line', false)); } catch (error) { missing = error.message; }
+        check(missing.includes('matching container'), 'Missing text container is diagnosed');
+        const encoded = fixture('Title-accent-dark-fit-line_x0A_');
+        encoded.documentElement.setAttribute('fill', 'url(#Title-accent-dark-fit-line_x0A_)');
+        const normalized = editor.actions.extractOverlayElements(encoded)[0];
+        check(normalized.fitMode === 'line' && normalized.field === 'title',
+            'Illustrator encoded newline does not break text fitting or field recognition');
+        check(encoded.documentElement.getAttribute('fill') === 'url(#Title-accent-dark-fit-line)',
+            'SVG references follow names normalized for encoded whitespace');
+        const rootOverlay = fixture('Title-fit-line');
+        const outer = rootOverlay.documentElement;
+        const group = outer.querySelector('#hoakit-overlays');
+        outer.setAttribute('id', 'hoakit-overlays');
+        while (group.firstChild) outer.appendChild(group.firstChild);
+        group.remove();
+        const defs = rootOverlay.createElementNS('http://www.w3.org/2000/svg', 'defs');
+        defs.setAttribute('id', 'retained-definitions');
+        outer.prepend(defs);
+        const rootElements = editor.actions.extractOverlayElements(rootOverlay);
+        check(outer.getAttribute('id') !== 'hoakit-overlays' &&
+            outer.querySelector('g#hoakit-overlays') && outer.querySelector('#retained-definitions') === defs,
+            'Illustrator root-layer export becomes a nested overlay while retaining definitions');
+        const merged = await editor.actions.buildMergedSvg({ svgDoc: rootOverlay, width: 300, height: 100 }, rootElements, true);
+        const mergedDoc = parse(merged);
+        check(!!merged && !mergedDoc.querySelector('parsererror') &&
+            mergedDoc.documentElement.localName === 'svg' && mergedDoc.querySelector('#hoakit-overlays text') &&
+            mergedDoc.querySelector('#retained-definitions'),
+            'Root-layer artwork merges into a complete saved SVG with fitted text and definitions');
+        return `${checks} browser text-fitting checks passed.`;
+    } finally {
+        editor.dispose();
+    }
+}
+
 // Run in a signed-in application page with Publication Properties open; no files are saved.
 async function runCoverEditorInstanceTests() {
     const source = publicationCoverEditor.element('modal_coverBuilder');

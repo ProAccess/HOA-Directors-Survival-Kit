@@ -10411,12 +10411,15 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 }
 
                 // Update cover text when dialog fields change; a changed cover needs saving again.
-                const textFields = ['modal_yamlTitle', 'modal_yamlSubtitle', 'modal_yamlDate', 'modal_yamlDescription'];
+                const textFields = ['modal_yamlTitle', 'modal_yamlSubtitle', 'modal_yamlDate', 'modal_yamlDescription',
+                    'modal_yamlAuthor', 'modal_yamlAuthorPosition', 'modal_yamlAuthorPrefix',
+                    'modal_yamlAuthorSuffix', 'modal_yamlAuthorOrganization'];
                 const coverTexts = editor => JSON.stringify((editor.state.elements || []).map(el => [el.text, el.resolvedGroupSvg]));
                 textFields.forEach(id => {
                     const el = document.getElementById(id);
                     if (el) {
                         el.addEventListener('input', async () => {
+                            if (id.startsWith('modal_yamlAuthor')) updateAuthorPreview();
                             for (const editor of [publicationCoverEditor, publicationCoverBackEditor]) {
                                 if (!editor.state.background) continue;
                                 const before = coverTexts(editor);
@@ -15097,18 +15100,6 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             // Restore element visibility/state from snapshot so hidden elements persist after compose
             publicationCoverEditor.state.elements = normalizeCoverElements(elementsSnapshot);
             renderCoverElementList();
-            // Guard against any late mutations; reapply snapshot on next tick
-            setTimeout(() => {
-                publicationCoverEditor.state.elements = normalizeCoverElements(elementsSnapshot);
-                renderCoverElementList();
-                if (publicationCoverEditor.state.background) renderCoverOverlay(publicationCoverEditor.state.background);
-            }, 0);
-            // Extra guard after async preview refresh completes
-            setTimeout(() => {
-                publicationCoverEditor.state.elements = normalizeCoverElements(elementsSnapshot);
-                renderCoverElementList();
-                if (publicationCoverEditor.state.background) renderCoverOverlay(publicationCoverEditor.state.background);
-            }, 300);
             // Update proof with latest composed PNG (higher quality look than vector dialog)
             const proofBody = publicationCoverEditor.element('coverBuilderProofBody');
             if (proofBody) {

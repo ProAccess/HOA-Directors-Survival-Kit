@@ -1,6 +1,6 @@
 # Cover Builder: Designing Cover Artwork
 
-The Cover section of Publication Properties includes the **Cover Builder**, an editor that turns an SVG design into a cover that fills itself in from the publication's Title, Subtitle, Date, and Byline. A well-prepared design adapts to every association's profile without anyone touching the artwork again.
+The Cover section of Publication Properties includes the **Cover Builder**, an editor that turns an SVG design into artwork that fills itself in from the publication's Title, Subtitle, Date, Byline, Author, and Position. A well-prepared design adapts to every association's profile without anyone touching the artwork again.
 
 This section explains how to prepare that artwork. **Adobe Illustrator** (or a similar vector design app) is a great place to compose the design and follow the layer and naming rules below. However, Illustrator may not include required text formatting information in its SVG exports. Therefore, after exporting to SVG, open the design SVG file in the Cover Builder, check each editable text field and adjust its attributes like alignment, leading, etc., and save it as a template before distributing it.
 
@@ -11,6 +11,9 @@ Each front or back design has two independent save destinations. **Save** saves 
 When you save a reusable template, its publication-field placeholders are restored instead of saving the current publication's values. This also applies when you have edited a linked field's text for the current cover: **Save** keeps that edit for the publication, while **Save as Template** restores the placeholder so the field can fill in for another publication. Fixed text that was not linked to a publication field remains as you designed it.
 
 After a successful save, only that destination's button becomes disabled. Changing the design enables whichever buttons have changes to save. Saving to both destinations disables both buttons until you make another change. Undoing a change can also return the design to its saved state.
+
+**Download Cover PDF** uses the saved publication cover. After **Save** succeeds,
+you can download it immediately; a later design change requires another Save.
 
 ## How the Cover Builder Reads Your Artwork
 
@@ -23,7 +26,7 @@ A few behaviors follow from this:
 
 * The Elements list shows items topmost first, matching Illustrator's Layers panel.
 * A group inside `hoakit-overlays` stays one element. Its contents, positions, and colors are preserved exactly, and it moves and resizes as a single piece.
-* Text fields named Title, Subtitle, Date, or Byline receive their values from Publication Properties.
+* Text fields named Title, Subtitle, Date, Byline, Author, or Position receive their values from Publication Properties.
 * Rectangles whose names end in `-container` define text areas. They never print and never appear in the Elements list.
 
 Older templates with text and matching container rectangles directly at the SVG root also use those rectangles for layout. The rectangles are omitted from the editor's element list and the exported cover artwork.
@@ -44,7 +47,7 @@ Elements                     top-level layer
 
 Follow these rules:
 
-* **Keep `hoakit-overlays` inside a top-level layer**, such as Elements. Illustrator can export a file's only top-level layer as the SVG itself, which would leave no `hoakit-overlays` group for the Cover Builder to find.
+* **Keep `hoakit-overlays` inside a top-level layer**, such as Elements. Illustrator can export a file's only top-level layer as the SVG itself. The importer also accepts an SVG root named `hoakit-overlays` and creates the nested editable group automatically.
 * **Put text fields and their containers directly inside `hoakit-overlays`.** Illustrator sometimes exports a named text field as a group containing one unnamed text element. When that group has a matching container, the Cover Builder imports it as editable text and uses the container for wrapping. A group containing other artwork, separately named text, or clipping effects remains a group; its text receives field values but does not use a separate container.
 * **Group everything else.** Items placed directly in `hoakit-overlays` must be text, rectangles, ellipses, polygons, paths, lines, images, or groups. Circles, polylines, and symbols placed there on their own are dropped, so put them inside a group. Grouping is also the safest way to keep complex artwork exactly as drawn.
 * **Anything that should never change can stay outside `hoakit-overlays`** as background artwork.
@@ -57,13 +60,14 @@ The Cover Builder identifies items by the names you give them in Illustrator's L
 * Use letters, numbers, and hyphens. Avoid spaces.
 * Make every name unique. When two items share a name, Illustrator renames one of them. To repeat a field, number it instead: `Subtitle-1`, `Subtitle-2`.
 * Capitalization doesn't matter: `Subtitle` and `subtitle` are the same field.
+* The importer removes invisible line breaks, tabs, and zero-width spaces from names, including Illustrator's encoded forms such as `_x0A_`. Keep names on one line in Illustrator to avoid confusion.
 
 These names have special meanings:
 
 | Name                                          | Meaning                                                                                   |
 | --------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | `hoakit-overlays`                           | The editable layer                                                                        |
-| `Title`, `Subtitle`, `Date`, `Byline` | Text fields filled from Publication Properties. A number may follow, such as `Title-2`. |
+| `Title`, `Subtitle`, `Date`, `Byline`, `Author`, `Position` | Text fields filled from Publication Properties. A number may follow, such as `Title-2`. |
 | *field name*`-container`                  | The text area for that field, such as `Subtitle-1-container`                            |
 | `photo-1`                                   | The replaceable photo (see **Photos** below)                                        |
 
@@ -77,6 +81,8 @@ Each text field's value comes from Publication Properties:
 | Subtitle   | Subtitle         |
 | Date       | Date             |
 | Byline     | Author byline    |
+| Author     | Author name only |
+| Position   | Author position/title |
 
 The words you type into a field in your artwork are placeholders. They establish the font, size, color, and position; the Cover Builder replaces them with the publication's value. Every numbered copy of a field receives the same value.
 
@@ -92,7 +98,43 @@ Because the artwork itself never changes, the same design works for every associ
 Two cautions:
 
 * **Don't type template expressions (brace notation) into artwork text.** Keep variables and expressions in Publication Properties.
-* **Avoid the words Title, Subtitle, Date, or Byline as decorative text inside a group.** Inside a group, text that consists of just a field name is treated as that field and replaced.
+* **Avoid the words Title, Subtitle, Date, Byline, Author, or Position as decorative text inside a group.** Inside a group, text that consists of just a field name is treated as that field and replaced.
+
+### Choosing How Text Fits
+
+For designs such as business cards, set the fitting behavior in the artwork name
+so the first customized draft stays within the space you designed. Add one of
+these optional suffixes to a text element or its simple text-wrapper group:
+
+| Suffix | Behavior |
+| ------ | -------- |
+| `-fit-wrap` | Keep the designed font size and wrap at the container width. Overflow produces a console warning rather than smaller text. |
+| `-fit-shrink` | Wrap and reduce font size only as necessary to fit the width and height. Never enlarge above the designed size. |
+| `-fit-line` | Keep one line and shrink only as necessary to fit both dimensions. |
+| `-fit-grow` | Keep one line and enlarge or shrink to fit both dimensions. |
+
+For example, use `Title-accent-dark-fit-line` for an association name,
+`Subtitle-accent-dark-fit-shrink` for an address, and
+`Author-hex-888888-fit-line` and `Position-hex-888888-fit-line` for a person's
+name and role. Color and fitting suffixes may appear in either order. Containers
+keep their plain matching names, such as `Title-container`.
+
+Every fitting instruction requires a matching container with positive width
+and height. Missing containers, unsupported fitting names, and multiple fitting
+instructions on one element are reported as errors. Complex artwork groups
+cannot use text fitting; keep the fitted text separate from decorative artwork.
+The container's right edge must stop before any decoration the text should avoid.
+
+Fitting changes font size proportionally, not the shape of the letters. Single-line
+modes turn line breaks into spaces. Growth is limited by container height;
+shrinking can produce very small text for unusually long values, so test the
+longest names you expect and check readability. A console warning flags fitted
+sizes below four points. The designed size is retained separately from the
+rendered size so another association's shorter name can return to the design size.
+
+The fitting choice survives Save and Save as Template, and the preview and exported
+artwork use the same text layout. Existing artwork without fitting suffixes keeps
+its previous behavior.
 
 ## Text Areas (Containers)
 
@@ -104,7 +146,7 @@ Illustrator's area-type frames and guides are not included in an SVG export. To 
 4. Position the placeholder text where the first line should begin.
 5. To give the Cover Builder a starting point for leading, type the placeholder as two lines (press Return between them) and set the leading you want. The SVG doesn't record leading for a single line, so the Cover Builder reads it from the spacing between the first two lines. The second line must contain at least one character, because Illustrator leaves empty lines out of the export. A single vertical bar (|) works well. The placeholder lines themselves are replaced. Check the Leading control after import.
 
-When the cover loads, the Cover Builder:
+For artwork without a fitting suffix, the Cover Builder retains its existing layout behavior:
 
 * Keeps the first line where you placed it, wraps text to the container's width, and stops at the container's bottom edge.
 * Tries to infer alignment from your placement when the SVG has no explicit alignment. Text placed flush against the container's left or right edge is treated as left- or right-aligned; otherwise it is treated as centered. Font measurements can affect that inference, so check the **Align** control for every editable field.
@@ -113,12 +155,16 @@ When the cover loads, the Cover Builder:
 
 The container's position is saved with the text, so the alignment buttons described below continue to work after the cover is saved and reopened.
 
+For newly imported artwork with a fitting suffix, the entire container defines
+the text area, starting at its top edge. The chosen fitting mode governs wrapping
+and font-size changes as described above.
+
 ## Fonts
 
 Cover text falls into two kinds, and each has its own rule.
 
 * **Fixed lettering** never changes, such as the name on a binder spine. Convert it to outlines in Illustrator (**Type > Create Outlines**). Outlined lettering reproduces exactly, with no font required.
-* **Field text** (Title, Subtitle, Date, and Byline) must remain live text. **Set it in one of the cover fonts below.**
+* **Field text** (Title, Subtitle, Date, Byline, Author, and Position) must remain live text. **Set it in one of the cover fonts below.**
 * **Rotated or condensed live text** keeps its rotation and horizontal scale from Illustrator, such as spine lettering turned 90° and set at 70% width. It appears in the Cover Builder and the published cover exactly where the SVG places it. Keep condensed live text inside `hoakit-overlays` (or outline it): the PDF converter spaces horizontally scaled background text too widely, and only text in `hoakit-overlays` is corrected for this.
 
 **Positioning live lettering.** The Cover Builder and the publishing server space letters with the font's built-in spacing, which matches Illustrator when **Kerning** is **Auto** and **Tracking** is **0** in the Character panel. Export with **Decimal** set to **4** (see the export settings below) to preserve text and photo scaling. To center lettering between guides, turn on **Align To Glyph Bounds** in the Align panel's options; it centers the visible letters rather than the text's full line height. Outlined lettering avoids these concerns.
