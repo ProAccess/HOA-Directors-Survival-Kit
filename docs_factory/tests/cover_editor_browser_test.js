@@ -112,9 +112,9 @@ async function runCoverTextFittingTests(factory = HOACreateCoverEditorActions) {
         editor.state.selectedIds = [fixed.id];
         const render = () => parse('<svg xmlns="http://www.w3.org/2000/svg">' +
             editor.actions.buildOverlaySvgString(editor.state.elements) + '</svg>');
-        const before = Number(render().querySelector('tspan').getAttribute('y'));
+        const before = Number(render().querySelector('text').getAttribute('data-first-baseline'));
         editor.actions.updateCoverElementField('baselineFixed', true);
-        const offset = fixed.baselineOffset;
+        let offset = fixed.baselineOffset;
         check(Math.abs(Number(render().querySelector('tspan').getAttribute('y')) - before) < .001,
             'Checking fixed baseline preserves the current line position');
         for (const wording of ['Redwood Acres', 'gy', 'A very long homeowners association name']) {
@@ -126,12 +126,23 @@ async function runCoverTextFittingTests(factory = HOACreateCoverEditorActions) {
             const size = Number(node.getAttribute('font-size'));
             ctx.font = `normal normal ${size}px ${node.getAttribute('font-family')}`;
             const metrics = ctx.measureText(wording);
-            check(metrics.actualBoundingBoxAscent <= offset + .001 &&
-                metrics.actualBoundingBoxDescent <= fixed.height - offset + .001, 'Fixed-baseline ink fits both sides');
+            check(metrics.actualBoundingBoxDescent <= fixed.height - offset + .001, 'Fixed-baseline descenders fit below the line');
         }
         const reloaded = editor.actions.extractOverlayElements(render())[0];
         check(reloaded.baselineFixed && reloaded.baselineOffset === offset &&
             reloaded.displayId.includes('-baseline-fixed'), 'Baseline choice and offset survive SVG reopen');
+        editor.actions.updateCoverElementField('fitMode', 'grow');
+        editor.actions.updateCoverElementField('text', 'Hi');
+        const grown = render().querySelector('text');
+        check(Number(grown.getAttribute('font-size')) > fixed.font.size,
+            'Fixed-baseline grow mode enlarges short text above the text box');
+        editor.actions.updateCoverElementField('baselineFixed', false);
+        editor.actions.updateCoverElementField('text', 'A longer association name');
+        const newBaseline = Number(render().querySelector('text').getAttribute('data-first-baseline'));
+        editor.actions.updateCoverElementField('baselineFixed', true);
+        check(Math.abs(fixed.y + fixed.baselineOffset - newBaseline) < .001,
+            'Rechecking captures the new current baseline');
+        offset = fixed.baselineOffset;
         const template = editor.actions.coverElementsForTemplate([fixed])[0];
         check(template.baselineFixed && template.baselineOffset === offset, 'Reusable template preserves baseline settings');
         editor.actions.updateCoverElementField('color', '#888888');
@@ -171,6 +182,27 @@ async function runCoverTextFittingTests(factory = HOACreateCoverEditorActions) {
         editor.actions.updateCoverElementField('baselineFixed', true);
         check(Number.isFinite(editor.state.elements[0].baselineOffset),
             'An empty centered text field can capture a baseline without visible spans');
+        const custom = editor.state.elements[0];
+        custom.id = 'fixed-label';
+        custom.displayId = 'Fixed-label-fit-line-baseline-fixed';
+        custom.field = 'fixed-label';
+        custom.originalText = 'Original label';
+        editor.state.selectedId = custom.id;
+        editor.state.selectedIds = [custom.id];
+        editor.actions.updateCoverElementField('text', 'Override label');
+        editor.actions.updateCoverElementField('text', '');
+        const cleared = editor.actions.extractOverlayElements(render())[0];
+        check(!cleared.textOverride && cleared.originalText === 'Original label',
+            'Cleared override and original wording survive SVG export/reopen');
+        editor.state.elements = [cleared];
+        await editor.actions.applyCoverTextFromDialog();
+        check(cleared.text === 'Original label', 'Reloading cleared unlinked text restores original wording');
+        const legacy = fixture('Title-fit-line');
+        const legacyText = legacy.querySelector('text');
+        legacyText.setAttribute('data-text', '');
+        legacyText.setAttribute('data-text-override', '1');
+        const legacyElement = editor.actions.extractOverlayElements(legacy)[0];
+        check(!legacyElement.textOverride, 'Importer releases an empty override saved by older versions');
         return `${checks} browser text-fitting checks passed.`;
     } finally {
         editor.dispose();

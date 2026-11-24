@@ -361,9 +361,12 @@ const actionFunction = name => {
             const node = render(mode, wording, { baselineFixed: true, baselineOffset: 12 });
             const size = Number(node.attributes['font-size']);
             assert.ok(node.children.every(span => Number(span.attributes.y) === 32), 'fixed baseline never shifts');
-            assert.ok(size * .7 <= 12 + 1e-8 && size * .2 <= 18 + 1e-8, 'fitting respects space on both sides');
+            assert.ok(size * .2 <= 18 + 1e-8, 'fixed fitting respects space below the baseline');
             assert.equal(node.attributes['data-baseline-offset'], '12');
         }
+        const enlarged = render('grow', 'Hi', { baselineFixed: true, baselineOffset: 12 });
+        assert.ok(Number(enlarged.attributes['font-size']) > 20, 'fixed baseline allows growth above the box');
+        assert.ok(Number(enlarged.attributes['font-size']) * .7 > 12, 'growth is not capped by space above the baseline');
     }
     assert.throws(() => render('line', 'Short', { baselineFixed: true, baselineOffset: 40 }), /inside/);
     for (const mode of ['line', 'grow']) {
@@ -1443,6 +1446,26 @@ console.log('PASS independent action closures, DOM ownership, zoom, history, asp
         ['Jane Director', 'Board President', 'Jane Director, Board President']);
     assert.deepEqual(front.actions.coverElementsForTemplate(front.state.elements).map(el => el.text),
         ['Author', 'Position', 'Byline'], 'new publication fields restore reusable placeholders');
+    front.state.selectedId = 'author';
+    front.state.selectedIds = ['author'];
+    front.actions.updateCoverElementField('text', 'An override');
+    assert.equal(front.state.elements[0].textOverride, true);
+    front.actions.updateCoverElementField('text', '');
+    assert.equal(front.state.elements[0].textOverride, false, 'clearing releases a publication-field override');
+    await front.actions.applyCoverTextFromDialog();
+    assert.equal(front.state.elements[0].text, 'Jane Director', 'reloading text restores the publication value');
+    front.state.elements[0].text = '';
+    front.state.elements[0].textOverride = true;
+    await front.actions.applyCoverTextFromDialog();
+    assert.equal(front.state.elements[0].text, 'Jane Director', 'legacy empty overrides restore the publication value');
+    assert.equal(front.state.elements[0].textOverride, false);
+    front.state.elements.push({ id: 'fixed-text', type: 'text', text: 'Original artwork text' });
+    front.state.selectedId = 'fixed-text';
+    front.state.selectedIds = ['fixed-text'];
+    front.actions.updateCoverElementField('text', 'Replacement');
+    front.actions.updateCoverElementField('text', '   ');
+    await front.actions.applyCoverTextFromDialog();
+    assert.equal(front.state.elements.at(-1).text, 'Original artwork text', 'clearing restores unlinked artwork text');
     const listeners = new Map();
     let bylineVersion = 0;
     let rendered = 0;

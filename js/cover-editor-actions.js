@@ -853,7 +853,8 @@
                         container,
                         field: coverFieldKey(node.getAttribute('data-name') || idRaw),
                         text: textContent,
-                        textOverride: node.getAttribute('data-text-override') === '1',
+                        textOverride: node.getAttribute('data-text-override') === '1' && textContent.trim().length > 0,
+                        originalText: node.getAttribute('data-cover-original-text') ?? textContent,
                         templatePlaceholder: node.getAttribute('data-cover-template-placeholder'),
                         z: zVal,
                         locked,
@@ -1187,7 +1188,9 @@
                     const placeholder = coverTemplatePlaceholder(el);
                     if (placeholder !== null) el.templatePlaceholder = placeholder;
                 }
-                if (el.textOverride) return;
+                if (el.textOverride && (el.text || '').trim()) return;
+                el.textOverride = false;
+                if (!(el.text || '').trim() && el.originalText != null) el.text = el.originalText;
                 const key = el.field || coverFieldKey(el.displayId || el.id);
                 const mapped = map[key];
                 if (mapped) {
@@ -3287,8 +3290,9 @@
                         el.displayId = el.displayId.replace(/-baseline-fixed/gi, '');
                     }
                 } else if (field === 'text') {
+                    if (el.originalText == null) el.originalText = el.text || '';
                     el.text = value;
-                    el.textOverride = true;
+                    el.textOverride = value.trim().length > 0;
                 } else if (field === 'align') {
                     el.align = ['center', 'right'].includes(value) ? value : 'left';
                 } else if (field === 'leading') {
@@ -5255,7 +5259,7 @@
                         throw new Error(`Unable to measure cover font baseline bounds: ${fam}`);
                     }
                     return { wrapped: [line], fits: measureAt(line, size) * glyphScaleX <= w &&
-                        (fixedBaseline ? ascent <= baselineOffset && descent <= h - baselineOffset : size * 1.2 <= h) };
+                        (fixedBaseline ? descent <= h - baselineOffset : size * 1.2 <= h) };
                 }
                 const wrapped = [];
                 let tooWide = false;
@@ -5282,6 +5286,17 @@
                 // a four-point floor that could leave encoded fitting overflowing.
                 let low = 0;
                 let high = fitMode === 'grow' ? h / 1.2 : Math.min(designSize, h / 1.2);
+                if (fixedBaseline) {
+                    ctx.font = `${fst} ${fw} ${designSize}px ${fam}`;
+                    const line = coverDisplayText(el).replace(/\s+/g, ' ').trim();
+                    const descent = Math.max(ctx.measureText('Hg').actualBoundingBoxDescent,
+                        ctx.measureText(line).actualBoundingBoxDescent);
+                    const width = measureAt(line, designSize) * glyphScaleX;
+                    const widthLimit = width > 0 ? w * designSize / width : Infinity;
+                    const heightLimit = descent > 0 ? (h - baselineOffset) * designSize / descent : Infinity;
+                    high = fitMode === 'grow' ? Math.min(widthLimit, heightLimit) : designSize;
+                    if (!Number.isFinite(high)) high = designSize;
+                }
                 if (wrapAt(high).fits) {
                     fs = high;
                 } else {
@@ -5354,6 +5369,7 @@
             // The typed text, so manual line breaks reload without turning automatic wraps into hard breaks.
             attrs['data-text'] = (el.text || '').toString();
             if (el.textOverride) attrs['data-text-override'] = '1';
+            if (el.originalText != null) attrs['data-cover-original-text'] = el.originalText;
             const placeholder = coverTemplatePlaceholder(el);
             if (placeholder !== null) attrs['data-cover-template-placeholder'] = placeholder;
             if (el.container) {

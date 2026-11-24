@@ -128,8 +128,11 @@ try {
             const ink = pixels.subarray(header[0].length);
             const first = ink.findIndex(value => value < 160);
             const last = ink.findLastIndex(value => value < 160);
-            assert.ok(first >= 0 && Math.floor(first / width) / pixelsPerUnit >= 99,
-                'Fixed-baseline PDF capital ink stays above its baseline and within the box');
+            assert.ok(first >= 0, 'Fixed-baseline PDF contains visible lettering');
+            if (mode === 'grow' && index === 1) {
+                assert.ok(Math.floor(first / width) / pixelsPerUnit < 100,
+                    'Fixed-baseline growth is allowed above the original text box');
+            }
             const inkBottom = (Math.floor(last / width) + 1) / pixelsPerUnit;
             assert.ok(Math.abs(inkBottom - 112) <= 1,
                 `Fixed-baseline PDF capital bottom ${inkBottom} stays at 112 (${mode}, ${index})`);

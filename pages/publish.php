@@ -11739,7 +11739,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                                                 <option value="line">Single line &amp; shrink</option>
                                                 <option value="grow">Single line &amp; grow/shrink</option>
                                             </select>
-                                            <label style="margin:0; font-size:0.8em; white-space:nowrap;" title="Keep the current baseline as single-line text resizes. Moving the text box moves the baseline with it.">
+                                            <label style="margin:0; font-size:0.8em; white-space:nowrap;" title="Keep the baseline at its position when checked. Text may grow above the box; width and space below the baseline still limit fitting. Moving the text box moves the baseline with it.">
                                                 <input id="coverInputBaselineFixed" type="checkbox" disabled onchange="HOACoverEditor.forElement(this).actions.updateCoverElementField('baselineFixed', this.checked)"> Keep baseline fixed
                                             </label>
                                             </div>
@@ -11748,7 +11748,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                                         </div>
                                         <div>
                                             <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
-                                                <label for="coverInputText" style="font-weight:600; margin:0;">Text (edits override cover text only)</label>
+                                                <label for="coverInputText" style="font-weight:600; margin:0;" title="Clear the override to restore the publication value or original artwork text the next time the template loads.">Text (clear to restore on next load)</label>
                                                 <div style="display:flex; align-items:center; gap:8px;">
                                                     <div id="coverTextCase" role="group" aria-label="Text case" style="display:flex; gap:2px;">
                                                         <button type="button" class="btn btn-light btn-sm" data-text-case="capital" aria-pressed="false" style="padding:0 6px; font-weight:600; font-size:0.8em; line-height:1.6;" title="Capital Case: capitalize the first letter of each word (click again to turn off)" aria-label="Capital Case: capitalize the first letter of each word (click again to turn off)" onclick="HOACoverEditor.forElement(this).actions.setCoverTextCase('capital')">Aa</button>

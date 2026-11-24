@@ -1,27 +1,53 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg id="hoakit-overlays" xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 612 792">
+<!-- HOA-Kit cover edited 2026-11-24T19:01:17.391Z elements=6 -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" viewBox="0 0 612 792" xml:base="https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/"><defs><style id="hoakit-font-fallbacks">
+    @font-face { font-family:GaramondFallback; src: local('Garamond'), local('Apple Garamond'), local('EB Garamond'), local('Garamond Premr Pro'), local('GARA'), local('EBGaramond-Regular'), local('Times New Roman'), local('Georgia'); }
+    @font-face { font-family:Open Sans; src: local('Open Sans'), local('Open Sans'), local('Arial'), local('Helvetica'); }
+    @font-face { font-family:ArialFallback; src: local('Arial'), local('Helvetica'); }
+    @font-face { font-family:HelveticaFallback; src: local('Helvetica'), local('Arial'); }
+    @font-face { font-family:TimesFallback; src: local('Times New Roman'), local('Times'), local('Georgia'); }
+    @font-face { font-family:GeorgiaFallback; src: local('Georgia'), local('Times New Roman'), local('Times'); }
+    @font-face { font-family:CourierFallback; src: local('Courier New'), local('Courier'), local('Menlo'), local('Monaco'), local('Consolas'), local('Liberation Mono'); }
+    @font-face { font-family:VerdanaFallback; src: local('Verdana'), local('Arial'), local('Helvetica'); }
+
+    text[font-family*="Garamond"], tspan[font-family*="Garamond"] {
+        font-family:Garamond, GaramondFallback, Apple Garamond, EB Garamond, Times New Roman, Georgia, serif;
+    }
+    text[font-family*="Open Sans"], tspan[font-family*="Open Sans"] {
+        font-family:Open Sans;
+    }
+    text[font-family*="Arial"], tspan[font-family*="Arial"] {
+        font-family:Arial, ArialFallback, Helvetica, sans-serif;
+    }
+    text[font-family*="Helvetica"], tspan[font-family*="Helvetica"] {
+        font-family:Helvetica, HelveticaFallback, Arial, sans-serif;
+    }
+    text[font-family*="Times New Roman"], tspan[font-family*="Times New Roman"] {
+        font-family:Times New Roman, TimesFallback, Georgia, serif;
+    }
+    text[font-family*="Georgia"], tspan[font-family*="Georgia"] {
+        font-family:Georgia, GeorgiaFallback, Times New Roman, Times, serif;
+    }
+    text[font-family*="Courier"], tspan[font-family*="Courier"] {
+        font-family:Courier New, CourierFallback, Courier, Menlo, Monaco, Consolas, monospace;
+    }
+    text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
+        font-family:Verdana, VerdanaFallback, Arial, Helvetica, sans-serif;
+    }
+    </style></defs>
   <!-- Generator: Adobe Illustrator 31.0.0, SVG Export Plug-In . SVG Version: 2.1.5 Build 84)  -->
-  <g id="Lines-accent-dark">
-    <polyline points="95.6406 71.1321 274.6211 71.1321 285.4658 60.2874 296.3105 71.1321 287.585 71.1321 276.7617 60.3086 261.1997 75.8721 95.6406 75.8721" style="fill: none; stroke: #44813d; stroke-width: .6px;"/>
-  </g>
-  <g>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+<g id="hoakit-overlays"><g xmlns="http://www.w3.org/2000/svg" id="Lines-accent-dark" data-z="0" data-locked="0" opacity="1"><g transform="translate(195.97554779052734,68.07975006103516) rotate(0) scale(1,1) translate(-195.97554779052734,-68.07975006103516)"><g xmlns="http://www.w3.org/2000/svg" data-z="0" data-locked="0"><g transform="translate(195.97554779052734,68.07975006103516) rotate(0) scale(1,1) translate(-195.97554779052734,-68.07975006103516)"><g xmlns="http://www.w3.org/2000/svg" data-z="0" data-locked="0"><g transform="translate(195.97554779052734,68.07975006103516) rotate(0) scale(1,1) translate(-195.97554779052734,-68.07975006103516)"><g xmlns="http://www.w3.org/2000/svg" data-z="0" data-locked="0"><g transform="translate(195.97554779052734,68.07975006103516) rotate(0) scale(1,1) translate(-195.97554779052734,-68.07975006103516)"><g xmlns="http://www.w3.org/2000/svg">
+    <polyline points="95.6406 71.1321 274.6211 71.1321 285.4658 60.2874 296.3105 71.1321 287.585 71.1321 276.7617 60.3086 261.1997 75.8721 95.6406 75.8721" style="fill: none; stroke: rgb(82, 153, 46); stroke-width: 0.6px;" data-cover-stroke-painted="1" stroke="#52992e"/>
+  </g></g></g></g></g></g></g></g></g><g xmlns="http://www.w3.org/2000/svg" id="g_1" data-z="1" data-locked="0" opacity="1"><g transform="translate(77.89895248413086,81.2331485748291) rotate(0) scale(1,1) translate(-77.89895248413086,-81.2331485748291)"><g xmlns="http://www.w3.org/2000/svg" data-z="1" data-locked="0"><g transform="translate(77.89895248413086,81.2331485748291) rotate(0) scale(1,1) translate(-77.89895248413086,-81.2331485748291)"><g xmlns="http://www.w3.org/2000/svg" data-z="1" data-locked="0"><g transform="translate(77.89895248413086,81.2331485748291) rotate(0) scale(1,1) translate(-77.89895248413086,-81.2331485748291)"><g xmlns="http://www.w3.org/2000/svg" data-z="1" data-locked="0"><g transform="translate(77.89895248413086,81.2331485748291) rotate(0) scale(1,1) translate(-77.89895248413086,-81.2331485748291)"><g xmlns="http://www.w3.org/2000/svg">
     <polygon points="80.9971 57.7373 75.6858 63.0483 75.6858 58.9766 72.6763 58.9766 72.6763 66.0581 68.9585 69.7756 68.9585 81.9028 72.6763 78.1851 72.6763 71.1035 75.6858 71.1035 75.6858 75.1753 80.9971 69.8643 86.8394 75.6179 86.8394 63.491 80.9971 57.7373" style="fill: #006bb6;"/>
     <polygon points="80.9971 80.5635 75.6858 85.8748 75.6858 81.8027 72.6763 81.8027 72.6763 88.884 68.9585 92.6021 68.9585 104.729 72.6763 101.0112 72.6763 93.9297 75.6858 93.9297 75.6858 98.0017 80.9971 92.6904 86.8394 98.4441 86.8394 86.3171 80.9971 80.5635" style="fill: #96b2dd;"/>
-  </g>
-  <rect id="Position-container" x="79.6087" y="140.6578" width="203.1418" height="9.5871" style="fill: none;"/>
-  <g id="Position-hex-888888">
-    <text transform="translate(163.019 145.1228)" style="fill: gray; font-family: CormorantSC-Medium, &apos;Cormorant SC&apos;; font-size: 9.5px; font-weight: 500;"><tspan x="0" y="0">Position</tspan></text>
-  </g>
-  <rect id="Author-container" x="79.6087" y="122.9395" width="203.1418" height="13.979" style="fill: none;"/>
-  <g id="Author-hex-888888">
-    <text transform="translate(161.5121 128.1091)" style="fill: gray; font-family: CormorantSC-Medium, &apos;Cormorant SC&apos;; font-size: 11px; font-weight: 500;"><tspan x="0" y="0">Author</tspan></text>
-  </g>
-  <rect id="Subtitle-container" x="97.7185" y="80.5635" width="198.592" height="17.2484" style="fill: none;"/>
-  <g id="Subtitle-accent-dark-fit-shrink_x0A_">
-    <text transform="translate(97.7184 84.3231)" style="fill: #44813d; font-family: CormorantSC-Medium, &apos;Cormorant SC&apos;; font-size: 8px; font-weight: 500;"><tspan x="0" y="0">Subtitle</tspan></text>
-  </g>
-  <rect id="Title-container" x="96.2996" y="60.2874" width="168.145" height="21.6154" style="fill: none;"/>
-  <g id="Title-accent-dark-fit-line">
-    <text transform="translate(95.6405 66.3974)" style="fill: #44813d; font-family: CormorantSC-Medium, &apos;Cormorant SC&apos;; font-size: 13px; font-weight: 500;"><tspan x="0" y="0">Title</tspan></text>
-  </g>
-</svg>
+  </g></g></g></g></g></g></g></g></g><text id="Position-hex-888888" data-z="2" data-locked="0" data-x="79.60870361328125" data-y="135.622802734375" data-width="203.1417999267578" data-height="14.622103691101074" data-align="center" fill="#888888" stroke="none" stroke-width="0" fill-opacity="1" font-size="9.5" font-weight="500" font-style="normal" font-family="Cormorant SC" text-anchor="middle" data-autofit="1" data-font-size="9.5" data-text="Position" data-cover-template-placeholder="Position" data-container-x="79.60870361328125" data-container-y="140.65780639648438" data-container-width="203.1417999267578" data-container-height="9.5871000289917" data-first-baseline="145.122802734375" data-cover-fill-painted="1" style="fill: rgb(136, 136, 136);"><tspan x="163.405" letter-spacing="0" y="145.122802734375" text-anchor="start" data-cover-fill-painted="1" fill="#888888" style="fill: rgb(136, 136, 136);">P</tspan><tspan x="168.478" letter-spacing="0" y="145.122802734375" text-anchor="start" data-cover-fill-painted="1" fill="#888888" style="fill: rgb(136, 136, 136);">o</tspan><tspan x="173.931" letter-spacing="0" y="145.122802734375" text-anchor="start" data-cover-fill-painted="1" fill="#888888" style="fill: rgb(136, 136, 136);">s</tspan><tspan x="177.75" letter-spacing="0" y="145.122802734375" text-anchor="start" data-cover-fill-painted="1" fill="#888888" style="fill: rgb(136, 136, 136);">i</tspan><tspan x="180.562" letter-spacing="0" y="145.122802734375" text-anchor="start" data-cover-fill-painted="1" fill="#888888" style="fill: rgb(136, 136, 136);">t</tspan><tspan x="185.293" letter-spacing="0" y="145.122802734375" text-anchor="start" data-cover-fill-painted="1" fill="#888888" style="fill: rgb(136, 136, 136);">i</tspan><tspan x="188.105" letter-spacing="0" y="145.122802734375" text-anchor="start" data-cover-fill-painted="1" fill="#888888" style="fill: rgb(136, 136, 136);">o</tspan><tspan x="193.558" letter-spacing="0" y="145.122802734375" text-anchor="start" data-cover-fill-painted="1" fill="#888888" style="fill: rgb(136, 136, 136);">n</tspan></text><text id="Author-hex-888888" data-z="3" data-locked="0" data-x="79.60870361328125" data-y="117.10910034179688" data-width="203.1417999267578" data-height="19.809398651123047" data-align="center" fill="#888888" stroke="none" stroke-width="0" fill-opacity="1" font-size="11" font-weight="500" font-style="normal" font-family="Cormorant SC" text-anchor="middle" data-autofit="1" data-font-size="11" data-text="Author" data-cover-template-placeholder="Author" data-container-x="79.60870361328125" data-container-y="122.93949890136719" data-container-width="203.1417999267578" data-container-height="13.979000091552734" data-first-baseline="128.10910034179688" data-cover-fill-painted="1" style="fill: rgb(136, 136, 136);"><tspan x="161.842" letter-spacing="0" y="128.10910034179688" text-anchor="start" data-cover-fill-painted="1" fill="#888888" style="fill: rgb(136, 136, 136);">A</tspan><tspan x="169.608" letter-spacing="0" y="128.10910034179688" text-anchor="start" data-cover-fill-painted="1" fill="#888888" style="fill: rgb(136, 136, 136);">u</tspan><tspan x="175.933" letter-spacing="0" y="128.10910034179688" text-anchor="start" data-cover-fill-painted="1" fill="#888888" style="fill: rgb(136, 136, 136);">t</tspan><tspan x="181.411" letter-spacing="0" y="128.10910034179688" text-anchor="start" data-cover-fill-painted="1" fill="#888888" style="fill: rgb(136, 136, 136);">h</tspan><tspan x="188.286" letter-spacing="0" y="128.10910034179688" text-anchor="start" data-cover-fill-painted="1" fill="#888888" style="fill: rgb(136, 136, 136);">o</tspan><tspan x="194.6" letter-spacing="0" y="128.10910034179688" text-anchor="start" data-cover-fill-painted="1" fill="#888888" style="fill: rgb(136, 136, 136);">r</tspan></text><text id="Subtitle-accent-dark-fit-shrink" data-z="4" data-locked="0" data-x="97.71849822998047" data-y="80.5634994506836" data-width="198.5919952392578" data-height="17.24839973449707" data-align="left" fill="#52992e" stroke="none" stroke-width="0" fill-opacity="1" font-size="8" font-weight="500" font-style="normal" font-family="Cormorant SC" text-anchor="start" data-fit-mode="shrink" data-autofit="1" data-font-size="8" data-text="Subtitle" data-cover-template-placeholder="Subtitle" data-container-x="97.71849822998047" data-container-y="80.5634994506836" data-container-width="198.5919952392578" data-container-height="17.24839973449707" data-first-baseline="88.5634994506836" data-cover-fill-painted="1" style="fill: rgb(82, 153, 46);"><tspan x="97.71849822998047" text-anchor="start" y="88.5634994506836" data-cover-fill-painted="1" fill="#52992e" style="fill: rgb(82, 153, 46);">Subtitle</tspan></text><text id="Title-accent-dark-baseline-fixed-fit-grow" data-z="5" data-locked="0" data-x="96.29959869384766" data-y="60.28739929199219" data-width="168.14500427246094" data-height="21.615400314331055" data-align="left" fill="#52992e" stroke="none" stroke-width="0" fill-opacity="1" font-size="72.32043559616938" font-weight="500" font-style="normal" font-family="Cormorant SC" text-anchor="start" data-fit-mode="grow" data-baseline-fixed="1" data-baseline-offset="5.637908875940525" data-autofit="1" data-font-size="13" data-text="Title" data-cover-template-placeholder="Title" data-container-x="96.29959869384766" data-container-y="60.28739929199219" data-container-width="168.14500427246094" data-container-height="21.615400314331055" data-first-baseline="65.92530816793271" data-cover-fill-painted="1" style="fill: rgb(82, 153, 46);"><tspan x="96.29959869384766" text-anchor="start" y="65.92530816793271" data-cover-fill-painted="1" fill="#52992e" style="fill: rgb(82, 153, 46);">Title</tspan></text></g></svg>
