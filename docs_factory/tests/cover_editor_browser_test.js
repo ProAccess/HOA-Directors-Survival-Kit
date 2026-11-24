@@ -2,6 +2,8 @@
 async function runCoverTextFittingTests(factory = HOACreateCoverEditorActions) {
     const editor = new HOACoverEditor();
     editor.actions = factory(editor);
+    const controls = document.createElement('div');
+    controls.hidden = true;
     const parse = svg => new DOMParser().parseFromString(svg, 'image/svg+xml');
     let checks = 0;
     const check = (ok, message) => {
@@ -85,9 +87,94 @@ async function runCoverTextFittingTests(factory = HOACreateCoverEditorActions) {
             mergedDoc.documentElement.localName === 'svg' && mergedDoc.querySelector('#hoakit-overlays text') &&
             mergedDoc.querySelector('#retained-definitions'),
             'Root-layer artwork merges into a complete saved SVG with fitted text and definitions');
+        for (const mode of ['line', 'grow']) {
+            for (const wording of ['Redwood Acres', 'Redwood Acres Homeowners Association', 'gy lowercase']) {
+                const el = editor.actions.extractOverlayElements(fixture(`Title-fit-${mode}`))[0];
+                el.text = wording;
+                el.leading = 100;
+                const rendered = parse('<svg xmlns="http://www.w3.org/2000/svg">' +
+                    editor.actions.buildOverlaySvgString([el]) + '</svg>').querySelector('text');
+                const size = Number(rendered.getAttribute('font-size'));
+                const ctx = document.createElement('canvas').getContext('2d');
+                ctx.font = `normal normal 1000px ${rendered.getAttribute('font-family')}`;
+                const ascent = ctx.measureText('H').actualBoundingBoxAscent * size / 1000;
+                check(Math.abs(Number(rendered.querySelector('tspan').getAttribute('y')) - ascent - el.y) < .001,
+                    `${mode}: capital-reference top stays fixed for ${wording}, regardless of leading`);
+            }
+        }
+        const fixed = editor.actions.extractOverlayElements(fixture('Title-fit-line'))[0];
+        const authoredFixed = editor.actions.extractOverlayElements(fixture('Title-fit-line-baseline-fixed'))[0];
+        check(authoredFixed.baselineFixed && Math.abs(authoredFixed.y + authoredFixed.baselineOffset - 28) < .001,
+            'Author suffix preserves the baseline positioned in the original artwork');
+        fixed.text = 'Redwood Acres Homeowners Association';
+        editor.state.elements = [fixed];
+        editor.state.selectedId = fixed.id;
+        editor.state.selectedIds = [fixed.id];
+        const render = () => parse('<svg xmlns="http://www.w3.org/2000/svg">' +
+            editor.actions.buildOverlaySvgString(editor.state.elements) + '</svg>');
+        const before = Number(render().querySelector('tspan').getAttribute('y'));
+        editor.actions.updateCoverElementField('baselineFixed', true);
+        const offset = fixed.baselineOffset;
+        check(Math.abs(Number(render().querySelector('tspan').getAttribute('y')) - before) < .001,
+            'Checking fixed baseline preserves the current line position');
+        for (const wording of ['Redwood Acres', 'gy', 'A very long homeowners association name']) {
+            editor.actions.updateCoverElementField('text', wording);
+            const node = render().querySelector('text');
+            check(Math.abs(Number(node.querySelector('tspan').getAttribute('y')) - before) < .001,
+                'Text changes resize around a fixed baseline');
+            const ctx = document.createElement('canvas').getContext('2d');
+            const size = Number(node.getAttribute('font-size'));
+            ctx.font = `normal normal ${size}px ${node.getAttribute('font-family')}`;
+            const metrics = ctx.measureText(wording);
+            check(metrics.actualBoundingBoxAscent <= offset + .001 &&
+                metrics.actualBoundingBoxDescent <= fixed.height - offset + .001, 'Fixed-baseline ink fits both sides');
+        }
+        const reloaded = editor.actions.extractOverlayElements(render())[0];
+        check(reloaded.baselineFixed && reloaded.baselineOffset === offset &&
+            reloaded.displayId.includes('-baseline-fixed'), 'Baseline choice and offset survive SVG reopen');
+        const template = editor.actions.coverElementsForTemplate([fixed])[0];
+        check(template.baselineFixed && template.baselineOffset === offset, 'Reusable template preserves baseline settings');
+        editor.actions.updateCoverElementField('color', '#888888');
+        check(fixed.displayId.includes('-baseline-fixed'), 'Recoloring preserves fixed baseline suffix');
+        editor.actions.updateCoverElementField('y', 20);
+        check(Math.abs(Number(render().querySelector('tspan').getAttribute('y')) - offset - 20) < .001,
+            'Moving the text box moves the baseline with it');
+        editor.actions.updateCoverElementField('fitMode', 'wrap');
+        check(!fixed.baselineFixed && !fixed.displayId.includes('-baseline-fixed'),
+            'Wrapped fitting clears the single-line baseline instruction');
+        editor.actions.undoCoverChange();
+        check(editor.state.elements[0].baselineFixed, 'Undo restores fixed baseline');
+        editor.actions.redoCoverChange();
+        check(!editor.state.elements[0].baselineFixed, 'Redo restores wrapped fitting');
+        controls.innerHTML = '<input id="coverInputBaselineFixed" type="checkbox" ' +
+            'onchange="HOACoverEditor.forElement(this).actions.updateCoverElementField(\'baselineFixed\', this.checked)">' +
+            '<select id="coverInputFitMode"><option value="wrap">wrap</option><option value="line">line</option></select>' +
+            '<small id="coverFitStatus"></small><div id="coverElementTree"></div>';
+        document.body.appendChild(controls);
+        editor.bind(controls);
+        editor.actions.syncCoverElementControls();
+        const checkbox = controls.querySelector('input');
+        check(checkbox.disabled, 'Checkbox is disabled for wrapped text');
+        editor.actions.updateCoverElementField('fitMode', 'line');
+        check(!checkbox.disabled && !checkbox.checked, 'Checkbox enables for single-line text');
+        checkbox.checked = true;
+        checkbox.dispatchEvent(new Event('change', { bubbles: true }));
+        check(editor.state.elements[0].baselineFixed && checkbox.checked,
+            'Checkbox change handler captures a fixed baseline in the owning editor');
+        editor.state.elements[0].locked = true;
+        editor.actions.syncCoverElementControls();
+        check(checkbox.disabled, 'Locked text disables baseline checkbox');
+        editor.state.elements[0].locked = false;
+        editor.actions.updateCoverElementField('baselineFixed', false);
+        editor.actions.updateCoverElementField('text', '');
+        editor.state.elements[0].align = 'center';
+        editor.actions.updateCoverElementField('baselineFixed', true);
+        check(Number.isFinite(editor.state.elements[0].baselineOffset),
+            'An empty centered text field can capture a baseline without visible spans');
         return `${checks} browser text-fitting checks passed.`;
     } finally {
         editor.dispose();
+        controls.remove();
     }
 }
 

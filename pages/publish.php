@@ -11729,7 +11729,23 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                                                 </select>
                                             </div>
                                         </div>
-                                        <div style="display:flex; gap:6px; flex-wrap:wrap;"></div>
+                                        <div>
+                                            <label for="coverInputFitMode" style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Text Fitting</label>
+                                            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                            <select id="coverInputFitMode" class="form-control form-control-sm" style="flex:1; min-width:150px;" aria-describedby="coverFitHelp coverFitStatus" onchange="HOACoverEditor.forElement(this).actions.updateCoverElementField('fitMode', this.value)">
+                                                <option value="">Default (legacy)</option>
+                                                <option value="wrap">Wrap only</option>
+                                                <option value="shrink">Wrap &amp; shrink</option>
+                                                <option value="line">Single line &amp; shrink</option>
+                                                <option value="grow">Single line &amp; grow/shrink</option>
+                                            </select>
+                                            <label style="margin:0; font-size:0.8em; white-space:nowrap;" title="Keep the current baseline as single-line text resizes. Moving the text box moves the baseline with it.">
+                                                <input id="coverInputBaselineFixed" type="checkbox" disabled onchange="HOACoverEditor.forElement(this).actions.updateCoverElementField('baselineFixed', this.checked)"> Keep baseline fixed
+                                            </label>
+                                            </div>
+                                            <small id="coverFitHelp" class="text-muted">Font Size is the design size. Fitting uses the text box width and height.</small>
+                                            <small id="coverFitStatus" role="status" aria-live="polite" style="display:block;"></small>
+                                        </div>
                                         <div>
                                             <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
                                                 <label for="coverInputText" style="font-weight:600; margin:0;">Text (edits override cover text only)</label>

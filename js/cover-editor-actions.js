@@ -64,9 +64,16 @@
             let base = cleanCoverArtworkName(name);
             const rules = {};
             let fit = null;
+            let baselineFixed = false;
             const suffix = /-(?:(fill|stroke)-)?(accent(?:-(?:darkest|darker|dark|medium|lightest|lighter|light))?|hex-[0-9a-f]{6}|none)$/i;
             let match;
             while (true) {
+                if (/-baseline-fixed$/i.test(base)) {
+                    if (baselineFixed) throw new Error(`Conflicting cover baseline instructions: ${name}`);
+                    baselineFixed = true;
+                    base = base.slice(0, -'-baseline-fixed'.length);
+                    continue;
+                }
                 const fitting = base.match(/-fit-([^-]*)$/i);
                 if (fitting) {
                     const mode = fitting[1].toLowerCase();
@@ -83,7 +90,7 @@
                 paints.forEach(paint => { if (!rules[paint]) rules[paint] = match[2].toLowerCase(); });
                 base = base.slice(0, match.index);
             }
-            return { base, rules, fit };
+            return { base, rules, fit, baselineFixed };
         }
 
         function coverColorRuleValue(rule, palette) {
@@ -191,7 +198,7 @@
             el.displayId = parsed.base + (shorthand ? `-${rule}` :
                 rules.fill && rules.fill !== 'none' && rules.fill === rules.stroke ? `-${rules.fill}` :
                 ['fill', 'stroke'].filter(key => rules[key]).map(key => `-${key}-${rules[key]}`).join('')) +
-                (parsed.fit ? `-fit-${parsed.fit}` : '');
+                (parsed.fit ? `-fit-${parsed.fit}` : '') + (parsed.baselineFixed ? '-baseline-fixed' : '');
         }
 
         function findCoverPhotoNode(doc) {
@@ -712,6 +719,11 @@
                         { x: savedContainer[0], y: savedContainer[1], width: savedContainer[2], height: savedContainer[3] } : null;
                     const box = containers.get(parseCoverColorName(authoredName).base.toLowerCase());
                     const fitMode = node.getAttribute('data-fit-mode') || fitting;
+                    const baselineFixed = node.getAttribute('data-baseline-fixed') === '1' ||
+                        parseCoverColorName(authoredName).baselineFixed;
+                    if (baselineFixed && !['line', 'grow'].includes(fitMode)) {
+                        throw new Error(`A fixed baseline requires single-line fitting: ${authoredName}`);
+                    }
                     if (fitMode && !['wrap', 'shrink', 'line', 'grow'].includes(fitMode)) {
                         throw new Error(`Unknown cover text fitting mode: ${fitMode}`);
                     }
@@ -791,6 +803,7 @@
                         savedX = align === 'center' ? anchorX - savedW / 2 : align === 'right' ? anchorX - savedW : anchorX;
                         savedY = baselineY - fs;
                     }
+                    const authoredBaseline = savedY + fsEff;
                     if (fitMode && !isBuilderExport && container) {
                         savedX = container.x;
                         savedY = container.y;
@@ -833,6 +846,8 @@
                         align: align || 'left',
                         autoFit,
                         fitMode,
+                        baselineFixed,
+                        baselineOffset: baselineFixed ? toNum(node.getAttribute('data-baseline-offset'), authoredBaseline - savedY) : null,
                         leading,
                         textCase: ['capital', 'upper'].includes(node.getAttribute('data-text-case')) ? node.getAttribute('data-text-case') : null,
                         container,
@@ -2337,6 +2352,7 @@
             updateAddElementAvailability();
             applyCoverPreviewZoom();
             rerenderAfterCoverFontsLoad();
+            updateCoverFitStatus();
             // Every load, edit, undo, and clear ends with a render; let Save buttons follow the design now shown.
             publicationCoverEditor.notifyStateChanged?.();
         }
@@ -2930,12 +2946,39 @@
             return false;
         }
 
+        function updateCoverFitStatus() {
+            const status = publicationCoverEditor.element('coverFitStatus');
+            if (!status) return;
+            const id = publicationCoverEditor.state.selectedIds?.[0] || publicationCoverEditor.state.selectedId;
+            const el = publicationCoverEditor.state.elements.find(element => element.id === id);
+            status.textContent = '';
+            if (el?.type !== 'text') return;
+            const rendered = createCoverTextSvgElement(el);
+            const size = Number(rendered.getAttribute('font-size'));
+            const overflow = rendered.getAttribute('data-fit-overflow') === '1';
+            status.textContent = `Rendered size: ${+size.toFixed(2)} pt.` +
+                (overflow ? ' Text overflows; enlarge the text box or choose a shrinking mode.' :
+                    size < 4 ? ' Text is very small; enlarge the text box and check readability.' : '');
+            status.className = overflow || size < 4 ? 'text-warning' : 'text-muted';
+        }
+
         function syncCoverElementControls() {
             const primaryId = Array.isArray(publicationCoverEditor.state.selectedIds) ? publicationCoverEditor.state.selectedIds[0] : publicationCoverEditor.state.selectedId;
             publicationCoverEditor.state.selectedId = primaryId || publicationCoverEditor.state.selectedId;
             const el = publicationCoverEditor.state.elements.find(e => e.id === primaryId);
             const textControls = publicationCoverEditor.element('coverTextControls');
             if (textControls) textControls.style.display = el?.type === 'text' ? 'contents' : 'none';
+            const fittingInput = publicationCoverEditor.element('coverInputFitMode');
+            if (fittingInput) {
+                fittingInput.value = el?.fitMode || '';
+                fittingInput.disabled = !el || el.type !== 'text' || !!el.locked;
+            }
+            const baselineInput = publicationCoverEditor.element('coverInputBaselineFixed');
+            if (baselineInput) {
+                baselineInput.checked = !!el?.baselineFixed;
+                baselineInput.disabled = el?.type !== 'text' || !!el?.locked || !['line', 'grow'].includes(el?.fitMode);
+            }
+            updateCoverFitStatus();
             const containerAlign = publicationCoverEditor.element('coverContainerAlign');
             if (containerAlign) containerAlign.style.display = el?.type === 'text' && el.container ? 'flex' : 'none';
             const setVal = (id, val) => {
@@ -3167,6 +3210,33 @@
         function updateCoverElementField(field, value, paletteKey = null) {
             const ids = Array.isArray(publicationCoverEditor.state.selectedIds) && publicationCoverEditor.state.selectedIds.length ? publicationCoverEditor.state.selectedIds : (publicationCoverEditor.state.selectedId ? [publicationCoverEditor.state.selectedId] : []);
             if (!ids.length) return;
+            if (field === 'baselineFixed') {
+                const selected = publicationCoverEditor.state.elements.filter(el => ids.includes(el.id) && !el.locked);
+                if (selected.some(el => el.type !== 'text' || !['line', 'grow'].includes(el.fitMode))) {
+                    alert('A fixed baseline is available only for single-line text fitting.');
+                    syncCoverElementControls();
+                    return;
+                }
+            }
+            if (field === 'fitMode') {
+                if (!['', 'wrap', 'shrink', 'line', 'grow'].includes(value)) {
+                    alert('Select a valid text fitting mode.');
+                    syncCoverElementControls();
+                    return;
+                }
+                const selected = publicationCoverEditor.state.elements.filter(el => ids.includes(el.id) && !el.locked);
+                if (selected.some(el => el.type !== 'text')) {
+                    alert('Text fitting is available only for editable text. Select text elements only.');
+                    syncCoverElementControls();
+                    return;
+                }
+                if (value && selected.some(el => !el.container)) {
+                    if (!confirm('This text has no container. Use its current text box as the fitting area?')) {
+                        syncCoverElementControls();
+                        return;
+                    }
+                }
+            }
             if (field === 'color' || field === 'stroke') {
                 if (publicationCoverEditor.state.elements.some(el => ids.includes(el.id) && el.type === 'image')) {
                     alert('Images cannot be recolored. Select text, a shape, or an artwork group.');
@@ -3195,6 +3265,27 @@
                     const rng = publicationCoverEditor.element('coverInputOpacity');
                     if (num) num.value = op;
                     if (rng && rng.value != op) rng.value = op;
+                } else if (field === 'baselineFixed') {
+                    if (value && !el.baselineFixed) {
+                        const rendered = createCoverTextSvgElement(el);
+                        el.baselineOffset = Number(rendered.getAttribute('data-first-baseline')) - el.y;
+                    }
+                    el.baselineFixed = !!value;
+                    if (!value) el.baselineOffset = null;
+                    el.displayId = cleanCoverArtworkName(el.displayId || el.id).replace(/-baseline-fixed/gi, '') +
+                        (value ? '-baseline-fixed' : '');
+                } else if (field === 'fitMode') {
+                    if (value && !el.container) {
+                        el.container = { x: el.x, y: el.y, width: el.width, height: el.height };
+                    }
+                    el.displayId = cleanCoverArtworkName(el.displayId || el.id).replace(/-fit-[^-]+/i, '') +
+                        (value ? `-fit-${value}` : '');
+                    el.fitMode = value || null;
+                    if (!['line', 'grow'].includes(value)) {
+                        el.baselineFixed = false;
+                        el.baselineOffset = null;
+                        el.displayId = el.displayId.replace(/-baseline-fixed/gi, '');
+                    }
                 } else if (field === 'text') {
                     el.text = value;
                     el.textOverride = true;
@@ -3279,7 +3370,7 @@
                 coverRebuildBackgroundSvg(publicationCoverEditor.state.photoHref || proxy.imagePath || '', proxy, 'updateField:proxy-edit');
             }
             if (publicationCoverEditor.state.background) renderCoverOverlay(publicationCoverEditor.state.background);
-            if (field === 'color' || field === 'stroke') renderCoverElementList();
+            if (['color', 'stroke', 'fitMode', 'baselineFixed'].includes(field)) renderCoverElementList();
             pushCoverHistory();
         }
 
@@ -5138,6 +5229,11 @@
                 throw new Error(`Invalid fitting mode or missing text container for ${el.displayId || el.id}`);
             }
             const singleLine = fitMode === 'line' || fitMode === 'grow';
+            const baselineOffset = Number(el.baselineOffset);
+            const fixedBaseline = singleLine && el.baselineFixed;
+            if (fixedBaseline && (!Number.isFinite(baselineOffset) || baselineOffset <= 0 || baselineOffset >= h)) {
+                throw new Error(`Fixed cover baseline must be inside its text box: ${el.displayId || el.id}`);
+            }
             const spacingAt = size => designSpacing * size / designSize;
             // Absolute leading shrinks proportionally with auto-fit; otherwise it is 1.2 x font size.
             const lineHeightAt = size => leading ? leading * size / designSize : size * 1.2;
@@ -5151,7 +5247,15 @@
                 ctx.font = `${fst} ${fw} ${size}px ${fam}`;
                 if (singleLine) {
                     const line = coverDisplayText(el).replace(/\s+/g, ' ').trim();
-                    return { wrapped: [line], fits: measureAt(line, size) * glyphScaleX <= w && size * 1.2 <= h };
+                    const metrics = ctx.measureText(line || 'H');
+                    const reference = ctx.measureText('Hg');
+                    const ascent = Math.max(reference.actualBoundingBoxAscent, metrics.actualBoundingBoxAscent);
+                    const descent = Math.max(reference.actualBoundingBoxDescent, metrics.actualBoundingBoxDescent);
+                    if (fixedBaseline && (!Number.isFinite(ascent) || !Number.isFinite(descent))) {
+                        throw new Error(`Unable to measure cover font baseline bounds: ${fam}`);
+                    }
+                    return { wrapped: [line], fits: measureAt(line, size) * glyphScaleX <= w &&
+                        (fixedBaseline ? ascent <= baselineOffset && descent <= h - baselineOffset : size * 1.2 <= h) };
                 }
                 const wrapped = [];
                 let tooWide = false;
@@ -5221,6 +5325,11 @@
                 'text-anchor': align === 'center' ? 'middle' : align === 'right' ? 'end' : 'start'
             };
             if (fitMode) attrs['data-fit-mode'] = fitMode;
+            if (el.baselineFixed) {
+                attrs['data-baseline-fixed'] = '1';
+                attrs['data-baseline-offset'] = baselineOffset;
+            }
+            if (!fits) attrs['data-fit-overflow'] = '1';
             if (el.autoFit || fitMode) {
                 if (el.autoFit) attrs['data-autofit'] = '1';
                 attrs['data-font-size'] = designSize;
@@ -5259,10 +5368,23 @@
             // them. Its font-run widths also differ from the browser during page resizing; explicit letter
             // positions preserve centered/right alignment as well as tracked and horizontally scaled text.
             const placeEachLetter = glyphScaleX !== 1 || designSpacing !== 0 || align !== 'left';
-            if (placeEachLetter) ctx.font = `${fst} ${fw} ${fs}px ${fam}`;
+            let firstBaseline = y + fs;
+            if (fixedBaseline) {
+                firstBaseline = y + baselineOffset;
+            } else if (singleLine) {
+                // A fixed capital reference avoids wording-dependent jumps and size-dependent top padding.
+                ctx.font = `${fst} ${fw} 1000px ${fam}`;
+                const ascent = ctx.measureText('H').actualBoundingBoxAscent;
+                if (!Number.isFinite(ascent) || ascent <= 0) {
+                    throw new Error(`Unable to measure the cover font's capital height: ${fam}`);
+                }
+                firstBaseline = y + fs * ascent / 1000;
+            }
+            if (placeEachLetter || singleLine) ctx.font = `${fst} ${fw} ${fs}px ${fam}`;
+            text.setAttribute('data-first-baseline', firstBaseline);
             lines.forEach((line, index) => {
                 // Element coordinates are the text-box origin, not the first baseline.
-                const baseline = y + fs + index * lineHeightAt(fs);
+                const baseline = firstBaseline + index * lineHeightAt(fs);
                 if (!placeEachLetter) {
                     const span = doc.createElementNS(svgNS, 'tspan');
                     // Resolve alignment before export: librsvg can offset centered/ended text chunks incorrectly.

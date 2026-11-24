@@ -26,7 +26,11 @@ const context = vm.createContext({
         createElement: () => ({ getContext: () => ({
             // A 50px monospace font advances approximately 30 units per character.
             font: '',
-            measureText(text) { return { width: text.length * Number(this.font.match(/([\d.e+-]+)px/)[1]) * .6 }; }
+            measureText(text) {
+                const size = Number(this.font.match(/([\d.e+-]+)px/)[1]);
+                return { width: text.length * size * .6, actualBoundingBoxAscent: size * .73,
+                    actualBoundingBoxDescent: size * .21 };
+            }
         }) }),
         createElementNS: (_ns, tag) => node(tag)
     },
@@ -79,12 +83,58 @@ try {
             .map(word => word.slice(1).map(Number));
         assert.ok(words.length, 'fitted PDF retains searchable text');
         const tolerance = 1 * ratio;
+        // PDF text boxes include font ascenders above the capital top, not just visible ink.
+        const topAllowance = mode === 'shrink' ? 0 : Number(element.attributes['font-size']) * .3 * ratio;
         assert.ok(words.every(([left, top, right, bottom]) => left >= 25 * ratio - tolerance &&
-            right <= 193 * ratio + tolerance && top >= 100 * ratio - tolerance && bottom <= 122 * ratio + tolerance),
-            `${mode}: PDF ink stays inside the text area to within 1pt`);
+            right <= 193 * ratio + tolerance && top >= 100 * ratio - topAllowance - tolerance && bottom <= 122 * ratio + tolerance),
+            `${mode}: PDF text extents respect the container and font ascenders`);
+        if (mode !== 'shrink') {
+            const prefix = path.join(dir, `${mode}-pixels`);
+            execFileSync('pdftoppm', ['-r', '144', '-gray', '-singlefile', pdf, prefix]);
+            const pixels = fs.readFileSync(prefix + '.pgm');
+            const header = pixels.subarray(0, 100).toString('ascii').match(/^P5\s+(\d+)\s+(\d+)\s+255\s/);
+            assert.ok(header, 'PDF raster is a grayscale PGM');
+            const width = Number(header[1]);
+            const firstInk = pixels.subarray(header[0].length).findIndex(value => value < 160);
+            assert.ok(firstInk >= 0, 'PDF raster contains visible lettering');
+            const inkTop = Math.floor(firstInk / width) / (2 * ratio);
+            assert.ok(Math.abs(inkTop - 100) <= 1, `${mode}: visible capital top ${inkTop} stays at 100 within 1pt`);
+        }
         if (mode !== 'shrink') assert.equal(new Set(words.map(word => word[1].toFixed(2))).size, 1,
             `${mode}: PDF retains a single line`);
         console.log(`PASS ${mode} actual PDF text fits its 168 x 22 container`);
+    }
+    for (const mode of ['line', 'grow']) {
+        for (const [index, wording] of ['H'.repeat(35), 'HH'].entries()) {
+            const element = context.createCoverTextSvgElement({
+                id: 'title', x: 25, y: 100, width: 168, height: 22, align: 'left',
+                text: wording, font: { size: 18, family: 'monospace' }, fitMode: mode,
+                baselineFixed: true, baselineOffset: 12,
+                container: { x: 25, y: 100, width: 168, height: 22 }
+            });
+            assert.ok(element.children.every(span => span.attributes.y === 112), 'PDF SVG retains the fixed baseline');
+            const svg = path.join(dir, `fixed-${mode}-${index}.svg`);
+            const pdf = path.join(dir, `fixed-${mode}-${index}.pdf`);
+            fs.writeFileSync(svg, '<svg xmlns="http://www.w3.org/2000/svg" width="612" height="792" viewBox="0 0 612 792">' +
+                element.serialize() + '</svg>');
+            execFileSync('rsvg-convert', ['-f', 'pdf', '-o', pdf, svg]);
+            const prefix = path.join(dir, `fixed-${mode}-${index}-pixels`);
+            execFileSync('pdftoppm', ['-r', '144', '-gray', '-singlefile', pdf, prefix]);
+            const pixels = fs.readFileSync(prefix + '.pgm');
+            const header = pixels.subarray(0, 100).toString('ascii').match(/^P5\s+(\d+)\s+(\d+)\s+255\s/);
+            assert.ok(header);
+            const width = Number(header[1]);
+            const pixelsPerUnit = width / 612;
+            const ink = pixels.subarray(header[0].length);
+            const first = ink.findIndex(value => value < 160);
+            const last = ink.findLastIndex(value => value < 160);
+            assert.ok(first >= 0 && Math.floor(first / width) / pixelsPerUnit >= 99,
+                'Fixed-baseline PDF capital ink stays above its baseline and within the box');
+            const inkBottom = (Math.floor(last / width) + 1) / pixelsPerUnit;
+            assert.ok(Math.abs(inkBottom - 112) <= 1,
+                `Fixed-baseline PDF capital bottom ${inkBottom} stays at 112 (${mode}, ${index})`);
+        }
+        console.log(`PASS ${mode} actual PDF fixed baseline across shrinking and enlargement`);
     }
 } finally {
     for (const file of fs.readdirSync(dir)) fs.unlinkSync(path.join(dir, file));

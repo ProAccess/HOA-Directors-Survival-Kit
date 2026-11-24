@@ -126,7 +126,10 @@ cannot use text fitting; keep the fitted text separate from decorative artwork.
 The container's right edge must stop before any decoration the text should avoid.
 
 Fitting changes font size proportionally, not the shape of the letters. Single-line
-modes turn line breaks into spaces. Growth is limited by container height;
+modes turn line breaks into spaces and anchor the font's capital-letter top to
+the text box's top edge. Shorter names can enlarge without adding top padding.
+Lowercase letters naturally sit below that capital reference; accents may extend
+above it. Leading is retained but affects only wrapped lines. Growth is limited by container height;
 shrinking can produce very small text for unusually long values, so test the
 longest names you expect and check readability. A console warning flags fitted
 sizes below four points. The designed size is retained separately from the
@@ -135,6 +138,38 @@ rendered size so another association's shorter name can return to the design siz
 The fitting choice survives Save and Save as Template, and the preview and exported
 artwork use the same text layout. Existing artwork without fitting suffixes keeps
 its previous behavior.
+
+### Changing Fitting in the Cover Builder
+
+Select editable text, then use **Text Fitting** below the Weight, Style, and
+Align controls. The dropdown shows the instruction imported from your artwork:
+Wrap only, Wrap & shrink, Single line & shrink, or Single line & grow/shrink.
+**Default (legacy)** removes the explicit instruction and restores the element's
+existing automatic-fit behavior.
+
+Changes update the preview and the artwork's fitting suffix together. **Font Size**
+remains the design size; **Rendered size** shows the size used for the current
+wording. A warning identifies overflow or text smaller than four points. Enlarge
+the text box or choose a different mode, then check readability.
+
+If the text has no container, the editor asks before using its current text box
+as the fitting area. Canceling leaves the design unchanged. Fitting is available
+only for editable, unlocked text, not artwork groups. Undo and Redo include
+fitting changes, and Save and Save as Template preserve your choice.
+
+For either single-line mode, **Keep baseline fixed** captures the line's current
+baseline without moving it. Changes to wording, font size, or typeface then
+resize around that line rather than keeping the capital top fixed. Fitting
+checks the available space above the baseline and below it for descenders;
+this can limit enlargement. Moving the text box moves its baseline too.
+Unchecking returns to top-anchored lettering. Switching to wrapped or default
+fitting clears the fixed-baseline setting.
+
+Authors can add `-baseline-fixed` to a single-line fitting name, such as
+`Title-accent-dark-fit-line-baseline-fixed`. The importer uses the baseline
+positioned in the artwork, which must lie inside its matching container.
+Color, fitting, and baseline suffixes may appear in either order. Save and
+Save as Template retain the baseline offset; Undo and Redo restore it as well.
 
 ## Text Areas (Containers)
 

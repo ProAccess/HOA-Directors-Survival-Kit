@@ -280,7 +280,11 @@ const actionFunction = name => {
     const warnings = [];
     const canvas = {
         font: '',
-        measureText(text) { return { width: text.length * Number(this.font.match(/([\d.e+-]+)px/)[1]) * .6 }; }
+        measureText(text) {
+            const size = Number(this.font.match(/([\d.e+-]+)px/)[1]);
+            return { width: text.length * size * .6, actualBoundingBoxAscent: size * .7,
+                actualBoundingBoxDescent: size * .2 };
+        }
     };
     const context = vm.createContext({
         document: {
@@ -288,6 +292,7 @@ const actionFunction = name => {
             createElementNS: () => ({
                 attributes: {}, children: [],
                 setAttribute(key, value) { this.attributes[key] = String(value); },
+                getAttribute(key) { return this.attributes[key] ?? null; },
                 appendChild(child) { this.children.push(child); }
             })
         },
@@ -314,6 +319,12 @@ const actionFunction = name => {
     assert.throws(() => context.parseCoverColorName('Title-fit-width'), /Unknown/);
     assert.throws(() => context.parseCoverColorName('Title-fit-line2'), /Unknown/);
     assert.throws(() => context.parseCoverColorName('Title-fit-'), /Unknown/);
+    for (const name of ['Title-accent-dark-fit-line-baseline-fixed', 'Title-baseline-fixed-fit-line-accent-dark']) {
+        const parsed = context.parseCoverColorName(name);
+        assert.equal(parsed.base, 'Title');
+        assert.equal(parsed.fit, 'line');
+        assert.equal(parsed.baselineFixed, true);
+    }
     for (const whitespace of ['_x0A_', '_x0D_', '_x09_', '\n', '\r', '\t']) {
         const parsed = context.parseCoverColorName(`Subtitle-accent-dark-fit-shrink${whitespace}`);
         assert.equal(parsed.base, 'Subtitle');
@@ -345,10 +356,67 @@ const actionFunction = name => {
     }
     assert.equal(Number(render('line', 'Short').attributes['font-size']), 20);
     assert.equal(Number(render('grow', 'Short').attributes['font-size']), 25, 'growth is bounded by height');
+    for (const mode of ['line', 'grow']) {
+        for (const wording of ['Short', 'A much longer association name', 'gy']) {
+            const node = render(mode, wording, { baselineFixed: true, baselineOffset: 12 });
+            const size = Number(node.attributes['font-size']);
+            assert.ok(node.children.every(span => Number(span.attributes.y) === 32), 'fixed baseline never shifts');
+            assert.ok(size * .7 <= 12 + 1e-8 && size * .2 <= 18 + 1e-8, 'fitting respects space on both sides');
+            assert.equal(node.attributes['data-baseline-offset'], '12');
+        }
+    }
+    assert.throws(() => render('line', 'Short', { baselineFixed: true, baselineOffset: 40 }), /inside/);
+    for (const mode of ['line', 'grow']) {
+        for (const wording of ['Short', 'Redwood Acres Homeowners Association', 'gy lowercase']) {
+            for (const align of ['left', 'center', 'right']) {
+                const node = render(mode, wording, { align, leading: 100 });
+                const size = Number(node.attributes['font-size']);
+                assert.ok(node.children.every(span => Math.abs(Number(span.attributes.y) - size * .7 - 20) < 1e-8),
+                    `${mode}: capital top stays at box top across sizes, wording and alignment; leading is irrelevant`);
+            }
+        }
+    }
     const wrap = render('wrap', 'Redwood Acres Homeowners Association', { autoFit: true });
     assert.equal(Number(wrap.attributes['font-size']), 20, 'wrap overrides legacy auto-fit without shrinking');
     assert.ok(warnings.length > 0, 'overflow or unreadably small text is diagnosed');
     assert.throws(() => render('line', 'Title', { container: null }), /missing text container/);
+    const status = { textContent: '', className: '' };
+    const element = { id: 'title', text: 'X'.repeat(500), type: 'text', x: 0, y: 0,
+        width: 100, height: 30, font: { size: 20, family: 'serif' },
+        container: { x: 0, y: 0, width: 100, height: 30 }, fitMode: 'line' };
+    context.publicationCoverEditor = {
+        element: () => status,
+        state: { selectedId: 'title', elements: [element] }
+    };
+    vm.runInContext(actionFunction('updateCoverFitStatus'), context);
+    context.updateCoverFitStatus();
+    assert.match(status.textContent, /Rendered size:.*very small/);
+    element.fitMode = 'wrap';
+    context.updateCoverFitStatus();
+    assert.match(status.textContent, /overflows/);
+    element.text = 'Short';
+    element.fitMode = 'line';
+    context.updateCoverFitStatus();
+    assert.equal(status.textContent, 'Rendered size: 20 pt.');
+    assert.equal(status.className, 'text-muted');
+    const input = { value: '', disabled: false };
+    context.publicationCoverEditor.element = id => id === 'coverInputFitMode' ? input :
+        id === 'coverFitStatus' ? status : null;
+    for (const name of ['ensureCoverElementBases', 'syncCoverHexField', 'updateFontWeightOptionsForFamily',
+        'updateAspectLockUI', 'populateFontFamilyOptions', 'updateCoverColorModeUI', 'renderCoverColorSwatches']) {
+        context[name] = () => {};
+    }
+    vm.runInContext(actionFunction('syncCoverElementControls'), context);
+    context.publicationCoverEditor.state.selectedIds = ['title'];
+    context.syncCoverElementControls();
+    assert.equal(input.value, 'line', 'the dropdown shows the imported fitting mode');
+    element.locked = true;
+    context.syncCoverElementControls();
+    assert.equal(input.disabled, true, 'locked text disables the fitting dropdown');
+    context.publicationCoverEditor.state.elements = [];
+    context.syncCoverElementControls();
+    assert.equal(input.value, '');
+    assert.equal(status.textContent, '', 'deselecting clears the fitting feedback');
     console.log('PASS fitting suffix order, diagnostics, recoloring, measurable width/height limits and design-size persistence');
 }
 const assetUrlContext = vm.createContext({
@@ -1069,6 +1137,53 @@ const front = new Editor();
 const back = new Editor();
 front.actions = context.HOACreateCoverEditorActions(front);
 back.actions = context.HOACreateCoverEditorActions(back);
+{
+    const fitting = new Editor();
+    context.normalizeCoverElements = normalize;
+    fitting.actions = context.HOACreateCoverEditorActions(fitting);
+    const text = { id: 'title', displayId: 'Title-fit-wrap-accent-dark', type: 'text',
+        x: 10, y: 20, width: 100, height: 30, text: 'Title', font: { size: 18 }, fitMode: 'wrap' };
+    fitting.state.elements = [text];
+    fitting.state.selectedId = text.id;
+    fitting.state.selectedIds = [text.id];
+    context.confirm = () => false;
+    fitting.actions.updateCoverElementField('fitMode', 'line');
+    assert.equal(text.fitMode, 'wrap', 'declining container creation preserves the fitting mode');
+    assert.equal(text.container, undefined);
+    context.confirm = () => true;
+    for (const mode of ['line', 'shrink', 'grow', 'wrap', '']) {
+        fitting.actions.updateCoverElementField('fitMode', mode);
+        assert.equal(text.fitMode, mode || null);
+        assert.equal(text.displayId, 'Title-accent-dark' + (mode ? `-fit-${mode}` : ''));
+        assert.equal(text.font.size, 18, 'changing fitting retains the design size');
+        assert.deepEqual(copy(text.container), { x: 10, y: 20, width: 100, height: 30 });
+    }
+    assert.equal(back.state.elements.length, 0, 'front fitting changes do not affect the back editor');
+    fitting.markDesignSaved('document');
+    fitting.actions.updateCoverElementField('fitMode', 'line');
+    assert.notEqual(fitting.designSignature(), fitting.savedDesigns.document, 'a fitting change requires saving');
+    fitting.actions.undoCoverChange();
+    assert.equal(fitting.state.elements[0].fitMode, null, 'undo restores the previous fitting mode');
+    fitting.actions.redoCoverChange();
+    assert.equal(fitting.state.elements[0].fitMode, 'line', 'redo restores fitting and its suffix');
+    const alerts = [];
+    context.alert = message => alerts.push(message);
+    fitting.state.elements[0].locked = true;
+    fitting.actions.updateCoverElementField('fitMode', 'grow');
+    assert.equal(fitting.state.elements[0].fitMode, 'line', 'locked text cannot change fitting');
+    fitting.state.elements[0].locked = false;
+    fitting.actions.updateCoverElementField('fitMode', 'width');
+    assert.ok(alerts.length >= 2, 'invalid modes and locked selections are reported');
+    delete context.confirm;
+    delete context.alert;
+    fitting.dispose();
+    assert.ok(publishing.indexOf('id="coverInputFitMode"') > publishing.indexOf('id="coverInputAlign"'),
+        'Text Fitting is below the Weight/Style/Align row');
+    for (const mode of ['wrap', 'shrink', 'line', 'grow']) {
+        assert.ok(publishing.includes(`<option value="${mode}">`), `the UI includes ${mode}`);
+    }
+    console.log('PASS fitting UI changes, container confirmation, suffixes, isolation, undo/redo and save state');
+}
 const bindingEnd = publishing.indexOf('} = publicationCoverEditor.actions');
 const bindingStart = publishing.lastIndexOf('const {', bindingEnd) + 'const {'.length;
 const bindings = publishing.slice(bindingStart, bindingEnd).split(',').map(name => name.trim()).filter(Boolean);
