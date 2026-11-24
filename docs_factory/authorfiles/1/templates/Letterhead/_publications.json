@@ -1,0 +1,16 @@
+{
+    "template_id": "letterhead",
+    "template_label": "Letterhead",
+    "primary_publication": "letterhead",
+    "publications": [
+        {
+            "id": "letterhead",
+            "label": "Letterhead",
+            "entry_file": "Letterhead.md",
+            "yaml_file": "Letterhead_YAML.yaml",
+            "type": "companion",
+            "special_label": "Letterhead",
+            "special_description": ""
+        }
+    ]
+}

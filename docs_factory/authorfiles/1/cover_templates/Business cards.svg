@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" viewBox="0 0 612 792">
+  <!-- Generator: Adobe Illustrator 31.0.0, SVG Export Plug-In . SVG Version: 2.1.5 Build 84)  -->
+  <defs>
+    <style>
+      .st0, .st1, .st2, .st3 {
+        fill: none;
+      }
+
+      .st1 {
+        stroke: #007550;
+      }
+
+      .st1, .st2 {
+        stroke-width: .2px;
+      }
+
+      .st4 {
+        font-size: 9.5px;
+      }
+
+      .st4, .st5 {
+        fill: gray;
+      }
+
+      .st4, .st5, .st6, .st7 {
+        font-family: CormorantSC-Medium, 'Cormorant SC';
+        font-weight: 500;
+      }
+
+      .st5 {
+        font-size: 11px;
+      }
+
+      .st8 {
+        fill: #96b2dd;
+      }
+
+      .st9 {
+        fill: #006bb6;
+      }
+
+      .st2 {
+        stroke: #006bb6;
+      }
+
+      .st3 {
+        stroke: #44813d;
+        stroke-width: .6px;
+      }
+
+      .st6 {
+        font-size: 8px;
+      }
+
+      .st6, .st7 {
+        fill: #44813d;
+      }
+
+      .st7 {
+        font-size: 13px;
+      }
+    </style>
+  </defs>
+  <g id="Unprinted">
+    <g id="Crop_marks">
+      <g id="Crop-BL">
+        <line class="st2" x1="32" y1="757" x2="51" y2="757"/>
+        <line class="st2" x1="55" y1="780" x2="55" y2="761"/>
+      </g>
+      <g id="Crop-BR">
+        <line class="st2" x1="559" y1="780" x2="559" y2="761"/>
+        <line class="st2" x1="582" y1="757" x2="563" y2="757"/>
+      </g>
+      <g id="Crop-TR">
+        <line class="st2" x1="582" y1="37" x2="563" y2="37"/>
+        <line class="st2" x1="559" y1="14" x2="559" y2="33"/>
+      </g>
+      <g id="Crop-TL">
+        <line class="st1" x1="55" y1="14" x2="55" y2="33"/>
+        <line class="st1" x1="32" y1="37" x2="51" y2="37"/>
+      </g>
+    </g>
+  </g>
+  <g id="hoakit-overlays">
+    <g id="Lines-accent-dark">
+      <polyline class="st3" points="95.6406 71.1321 274.6211 71.1321 285.4658 60.2874 296.3105 71.1321 287.585 71.1321 276.7617 60.3086 261.1997 75.8721 95.6406 75.8721"/>
+    </g>
+    <g>
+      <polygon class="st9" points="80.9971 57.7373 75.6858 63.0483 75.6858 58.9766 72.6763 58.9766 72.6763 66.0581 68.9585 69.7756 68.9585 81.9028 72.6763 78.1851 72.6763 71.1035 75.6858 71.1035 75.6858 75.1753 80.9971 69.8643 86.8394 75.6179 86.8394 63.491 80.9971 57.7373"/>
+      <polygon class="st8" points="80.9971 80.5635 75.6858 85.8748 75.6858 81.8027 72.6763 81.8027 72.6763 88.884 68.9585 92.6021 68.9585 104.729 72.6763 101.0112 72.6763 93.9297 75.6858 93.9297 75.6858 98.0017 80.9971 92.6904 86.8394 98.4441 86.8394 86.3171 80.9971 80.5635"/>
+    </g>
+    <rect id="Position-container" class="st0" x="79.6087" y="140.6578" width="203.1418" height="9.5871"/>
+    <g id="Position-hex-888888">
+      <text class="st4" transform="translate(163.019 145.1228)"><tspan x="0" y="0">Position</tspan></text>
+    </g>
+    <rect id="Author-container" class="st0" x="79.6087" y="122.9395" width="203.1418" height="13.979"/>
+    <g id="Author-hex-888888">
+      <text class="st5" transform="translate(161.5121 128.1091)"><tspan x="0" y="0">Author</tspan></text>
+    </g>
+    <rect id="Subtitle-container" class="st0" x="97.7185" y="80.5635" width="198.592" height="17.2484"/>
+    <g id="Subtitle-accent-dark">
+      <text class="st6" transform="translate(97.7184 84.3231)"><tspan x="0" y="0">Subtitle</tspan></text>
+    </g>
+    <rect id="Title-container" class="st0" x="96.2996" y="60.2874" width="168.145" height="21.6154"/>
+    <g id="Title-accent_x200B_-dark">
+      <text class="st7" transform="translate(95.6405 66.3974)"><tspan x="0" y="0">Title</tspan></text>
+    </g>
+  </g>
+</svg>

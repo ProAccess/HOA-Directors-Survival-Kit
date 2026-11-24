@@ -267,6 +267,50 @@ async function runCoverEditorInstanceTests() {
             check(imported.find(el => el.id === 'panel').z < Math.min(...imported.filter(el => el.type === 'text').map(el => el.z)),
                 'Re-rendering the list keeps global-template text above the panel it sits on');
             const fields = imported.filter(el => el.type === 'text');
+            const wrappedDoc = new DOMParser().parseFromString(
+                '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 466.1909 64.8509"><defs><style>' +
+                '.letterhead { fill:#007550; font-family:CormorantSC-Medium, "Cormorant SC"; font-size:8px; font-weight:500; }' +
+                '</style></defs><g id="hoakit-overlays">' +
+                '<rect id="Subtitle-container" x="42.9138" y="46.8423" width="423.277" height="17.2484" fill="none"/>' +
+                '<g id="Subtitle-accent_x200B_-dark" transform="translate(2 3)" opacity=".5">' +
+                '<text class="letterhead" transform="translate(40.9142 47.6018)" opacity=".8"><tspan x="0" y="0">Subtitle</tspan></text></g>' +
+                '<rect id="Decoration-container" width="100" height="50" fill="none"/>' +
+                '<g id="Decoration"><rect width="100" height="50"/><text>Fixed lettering</text></g>' +
+                '<rect id="Clipped-container" width="100" height="50" fill="none"/>' +
+                '<g id="Clipped"><text clip-path="url(#clip)">Fixed lettering</text></g>' +
+                '<rect id="Named-container" width="100" height="50" fill="none"/>' +
+                '<g id="Named"><text id="Separate-text">Fixed lettering</text></g>' +
+                '<g id="Without-container"><text>Fixed lettering</text></g>' +
+                '</g></svg>', 'image/svg+xml');
+            const wrappedElements = front.actions.extractOverlayElements(wrappedDoc, 'letterhead-text-wrapper');
+            const wrappedSubtitle = wrappedElements.find(el => el.id === 'subtitle-accent-dark');
+            check(wrappedSubtitle?.type === 'text' && wrappedSubtitle.field === 'subtitle' &&
+                Math.abs(wrappedSubtitle.width - 423.277) < .001 && Math.abs(wrappedSubtitle.container.height - 17.2484) < .001,
+                'A single-text Illustrator wrapper uses its named container instead of the placeholder bounds');
+            check(wrappedSubtitle.font.size === 8 && String(wrappedSubtitle.font.weight) === '500' &&
+                wrappedSubtitle.font.family === 'Cormorant SC' && Math.abs(wrappedSubtitle.opacity - .4) < .001 &&
+                Math.abs(wrappedSubtitle.y + wrappedSubtitle.font.size - 50.6018) < .001,
+                'Wrapper import retains CSS typography, combined opacity, and parent/child transforms');
+            check(wrappedElements.filter(el => el.id !== wrappedSubtitle.id).every(el => el.type === 'group'),
+                'Mixed artwork, clipped or separately named text, and groups without containers remain intact');
+            front.state.elements = [wrappedSubtitle];
+            subtitleInput.value = 'Community Management Services; 505 Sixth Street; Springfield, California 94051';
+            await front.actions.applyCoverTextFromDialog();
+            check(wrappedSubtitle.text === subtitleInput.value, 'Promoted text follows Publication Properties');
+            wrappedSubtitle.width = 160;
+            wrappedSubtitle.height = 40;
+            wrappedSubtitle.autoFit = false;
+            const wrappedSaved = front.actions.buildOverlaySvgString([wrappedSubtitle]);
+            const wrappedSavedDoc = new DOMParser().parseFromString(
+                `<svg xmlns="http://www.w3.org/2000/svg">${wrappedSaved}</svg>`, 'image/svg+xml');
+            check(new Set([...wrappedSavedDoc.querySelectorAll('tspan')].map(span => span.getAttribute('y'))).size > 1 &&
+                Number(wrappedSavedDoc.querySelector('text').getAttribute('font-size')) === 8,
+                'A promoted text area wraps at its edited width without scaling its designed type');
+            const reopenedSubtitle = front.actions.extractOverlayElements(wrappedSavedDoc, 'letterhead-round-trip')[0];
+            check(reopenedSubtitle.type === 'text' && reopenedSubtitle.width === 160 && reopenedSubtitle.height === 40 &&
+                Math.abs(reopenedSubtitle.container.width - 423.277) < .001 && reopenedSubtitle.text === wrappedSubtitle.text,
+                'Text dimensions, reference container, and substituted text survive save and reopen');
+            front.state.elements = imported;
             const leadingDoc = new DOMParser().parseFromString(
                 '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612.5 792.2"><g id="hoakit-overlays">' +
                 '<rect id="Title-container" x="50" y="50" width="200" height="100" fill="none"/>' +

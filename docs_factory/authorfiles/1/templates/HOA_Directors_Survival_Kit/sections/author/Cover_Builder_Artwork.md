@@ -45,7 +45,7 @@ Elements                     top-level layer
 Follow these rules:
 
 * **Keep `hoakit-overlays` inside a top-level layer**, such as Elements. Illustrator can export a file's only top-level layer as the SVG itself, which would leave no `hoakit-overlays` group for the Cover Builder to find.
-* **Put text fields and their containers directly inside `hoakit-overlays`**, not inside a group. Text inside a group still receives its value, but it stays on one line and cannot use a container.
+* **Put text fields and their containers directly inside `hoakit-overlays`.** Illustrator sometimes exports a named text field as a group containing one unnamed text element. When that group has a matching container, the Cover Builder imports it as editable text and uses the container for wrapping. A group containing other artwork, separately named text, or clipping effects remains a group; its text receives field values but does not use a separate container.
 * **Group everything else.** Items placed directly in `hoakit-overlays` must be text, rectangles, ellipses, polygons, paths, lines, images, or groups. Circles, polylines, and symbols placed there on their own are dropped, so put them inside a group. Grouping is also the safest way to keep complex artwork exactly as drawn.
 * **Anything that should never change can stay outside `hoakit-overlays`** as background artwork.
 * **Stack editable items in the order you want them painted.** The Cover Builder follows the exported SVG's drawing order, even when Illustrator retains old Cover Builder layer metadata. Legacy field placeholders recognized by their text, such as Date, also retain that order; place them above a shape when the text should appear on it.

@@ -565,12 +565,47 @@
             };
             const isContainer = node => /-container$/i.test(parseCoverColorName(
                 node.getAttribute('data-name') || node.getAttribute('id')).base);
-            const nodeList = Array.from(overlay.children).filter(node => !isContainer(node));
             // Author-drawn text areas: "Subtitle-1" wraps within the box drawn as "Subtitle-1-container".
             const containers = new Map(Array.from(overlay.children).filter(isContainer).map(node => [
                 parseCoverColorName(node.getAttribute('data-name') || node.getAttribute('id')).base.toLowerCase().replace(/-container$/, ''),
                 measureWithContext(node)
             ]));
+            // Illustrator wraps named point text in a group. A matching container makes that
+            // simple wrapper a text field, not a piece of artwork to scale as a whole.
+            Array.from(overlay.children).forEach(group => {
+                const name = group.getAttribute('data-name') || group.getAttribute('id');
+                const box = containers.get(parseCoverColorName(name).base.toLowerCase());
+                if (group.localName !== 'g' || !box || box.width <= 0 || box.height <= 0 ||
+                    group.children.length !== 1 || group.firstElementChild.localName !== 'text') return;
+                const child = group.firstElementChild;
+                if (child.hasAttribute('id') || child.hasAttribute('data-name') ||
+                    [group, child].some(node => ['clip-path', 'mask', 'filter', 'transform']
+                        .some(attr => (attr !== 'transform' && node.hasAttribute(attr)) || styleMap(node)[attr]))) return;
+                const text = child.cloneNode(true);
+                const inheritedProperties = ['fill', 'stroke', 'stroke-width', 'fill-opacity', 'stroke-opacity',
+                    'font-family', 'font-size', 'font-weight', 'font-style', 'letter-spacing', 'text-anchor', 'visibility'];
+                const groupStyles = styleMap(group);
+                const childStyles = styleMap(child);
+                inheritedProperties.forEach(key => {
+                    if (child.hasAttribute(key) || childStyles[key]) return;
+                    const value = groupStyles[key] || group.getAttribute(key);
+                    if (value) text.style.setProperty(key, value);
+                });
+                Array.from(group.attributes).forEach(attr => {
+                    if (attr.name === 'id' || attr.name === 'data-name' || attr.name.startsWith('data-')) {
+                        if (!text.hasAttribute(attr.name)) text.setAttribute(attr.name, attr.value);
+                    }
+                });
+                const transform = [group.getAttribute('transform'), child.getAttribute('transform')].filter(Boolean).join(' ');
+                if (transform) text.setAttribute('transform', transform);
+                const opacityOf = node => toNum(styleMap(node).opacity || node.getAttribute('opacity'), 1);
+                const opacity = opacityOf(group) * opacityOf(child);
+                text.setAttribute('opacity', opacity);
+                text.style.setProperty('opacity', opacity);
+                if ((groupStyles.display || group.getAttribute('display')) === 'none') text.style.setProperty('display', 'none');
+                group.replaceWith(text);
+            });
+            const nodeList = Array.from(overlay.children).filter(node => !isContainer(node));
             nodeList.forEach(node => {
                 if (!node || node.nodeType !== 1) return;
                 const tag = (node.tagName || '').toLowerCase();
