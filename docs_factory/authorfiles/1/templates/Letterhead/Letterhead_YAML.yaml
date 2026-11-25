@@ -35,7 +35,7 @@ output:
       - '--lua-filter=../../../../gendocs/place-image.lua'
       - '--lua-filter=../../../../gendocs/facelift.lua'
       - '--lua-filter=../../../../gendocs/sectionator.lua'
-    toc: true
+    toc: false
     toc_depth: 3
     toc_float: true
     css: css-md/mdstyles.css
@@ -82,7 +82,7 @@ editor_options:
   markdown:
     wrap: 90
 title: '{formal_name}'
-subtitle: '{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + " • " + mg_address1 + " • " + ifThen(valueExists(mg_address2), mg_address2 + " • ") + mg_city + ", " + mg_state + " " + mg_zip + " " +  ifThen(valueExists(mg_email), " • " + mg_email), address1 + " • " + ifThen(valueExists(address2), address2) + " • " + city + ", " + state + " " + zip)}'
+subtitle: '{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + " • " + mg_address1 + " • " + ifThen(valueExists(mg_address2), mg_address2 + " • ") + mg_city + ", " + mg_state + " " + mg_zip + " " +  ifThen(valueExists(mg_email), " • " + mg_email) +  ifThen(valueExists(mg_phone), " • " + mg_phone), address1 + " • " + ifThen(valueExists(address2), address2) + " • " + city + ", " + state + " " + zip)}'
 author: George Markle
 author_id: '1'
 date: November 23, 2026
@@ -117,13 +117,17 @@ index:
   headings: true
   heading_style: ''
 cover:
-  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead%20graphic.svg
-  template: Letterhead%20graphic.svg
+  template: Letterhead_complete.svg
   template_source: author
   author_omit_byline_permission: true
-  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead%20graphic.png
-  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead%20graphic.jpg
-  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead%20graphic.pdf
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead%20graphic.svg
+  export_format: jpeg-high
+  export_quality: 0.9
+  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.jpg
+  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.pdf
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.svg
+  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.png
+  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.jpg
+  byline: George Markle, Author, HOA Directors Survival Kit
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.svg
 
 ---

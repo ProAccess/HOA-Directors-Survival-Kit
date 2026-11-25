@@ -1738,7 +1738,7 @@ if (!isset($imageFormats)) {
             // Add search shortcuts via CodeMirror extraKeys (more reliable than document-level events)
             // Override browser defaults by returning true to signal event was handled
             // 🔧 SET TO false TO USE NATIVE EASYMDE SEARCH/REPLACE
-            const USE_CUSTOM_SEARCH = false; // Toggle: true = custom dialog, false = native EasyMDE
+            const USE_CUSTOM_SEARCH = true; // The bundled editor has no native CodeMirror search commands.
             
             if (USE_CUSTOM_SEARCH) {
                 codeMirror.options.extraKeys["Cmd-F"] = function(cm) {
@@ -1774,7 +1774,17 @@ if (!isset($imageFormats)) {
                     return true;
                 };
             } else {
-                // Use native CodeMirror/EasyMDE search (no override)
+                Object.assign(codeMirror.options.extraKeys, {
+                    "Cmd-F": "find",
+                    "Ctrl-F": "find",
+                    "Cmd-Alt-F": "replace",
+                    "Cmd-Shift-F": "replace",
+                    "Ctrl-H": "replace",
+                    "Cmd-G": "findNext",
+                    "Ctrl-G": "findNext",
+                    "Cmd-Shift-G": "findPrev",
+                    "Ctrl-Shift-G": "findPrev"
+                });
                 console.log("Using native EasyMDE search/replace (Cmd+F, Cmd+Option+F, Ctrl+H)");
             }
             
@@ -2777,6 +2787,7 @@ if (!isset($imageFormats)) {
             // This prevents conflicts with future EasyMDE/CodeMirror updates
 
             // Store reference for cleanup if needed
+            window.hoaKitSearchShortcuts?.cleanup?.();
             window.hoaKitSearchShortcuts = {
                 installed: false,
                 handler: null
@@ -2784,7 +2795,10 @@ if (!isset($imageFormats)) {
 
             // Install upgrade-safe keyboard shortcuts
             window.hoaKitSearchShortcuts.handler = function(e) {
+                const editPage = document.getElementById('page_edit');
+                if (!editPage || editPage.classList.contains('hidden') || e.defaultPrevented || e.isComposing) return;
                 const cm = theEditor?.codemirror;
+                if (!cm) return;
                 const isMac = navigator.platform.toUpperCase().indexOf('MAC') >= 0;
                 const cmdKey = isMac ? e.metaKey : e.ctrlKey;
                 
@@ -2794,13 +2808,14 @@ if (!isset($imageFormats)) {
                 // Check for search/replace shortcuts FIRST (before focus check)
                 // This allows us to intercept Cmd+F even when editor doesn't have focus
                 const isSearchShortcut = cmdKey && !e.altKey && !e.shiftKey && e.key.toLowerCase() === 'f';
-                const isReplaceShortcut = (isMac && e.metaKey && e.shiftKey && !e.altKey && e.key.toLowerCase() === 'f') ||
+                const isReplaceShortcut = (isMac && e.metaKey && (e.shiftKey !== e.altKey) && e.key.toLowerCase() === 'f') ||
                     (!isMac && e.ctrlKey && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'h');
                 
                 if (isSearchShortcut || isReplaceShortcut) {
                     // Prevent browser's Find dialog
                     e.preventDefault();
                     e.stopPropagation();
+                    e.stopImmediatePropagation();
                     
                     // Ensure editor exists and give it focus
                     if (!theEditor || !theEditor.codemirror) {
@@ -2813,9 +2828,11 @@ if (!isset($imageFormats)) {
                     
                     // Then show appropriate dialog
                     if (isSearchShortcut) {
-                        window.editorSearchFunctions.customFind(cm);
+                        if (USE_CUSTOM_SEARCH) window.editorSearchFunctions.customFind(cm);
+                        else cm.execCommand('find');
                     } else {
-                        window.editorSearchFunctions.customReplace(cm);
+                        if (USE_CUSTOM_SEARCH) window.editorSearchFunctions.customReplace(cm);
+                        else cm.execCommand('replace');
                     }
                     return;
                 }
@@ -2830,7 +2847,8 @@ if (!isset($imageFormats)) {
                     (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && e.key === 'F3')) {
                     e.preventDefault();
                     e.stopPropagation();
-                    window.editorSearchFunctions.findNext(cm);
+                    if (USE_CUSTOM_SEARCH) window.editorSearchFunctions.findNext(cm);
+                    else cm.execCommand('findNext');
                     return;
                 }
 
@@ -2839,7 +2857,8 @@ if (!isset($imageFormats)) {
                     (!e.ctrlKey && !e.metaKey && e.shiftKey && !e.altKey && e.key === 'F3')) {
                     e.preventDefault();
                     e.stopPropagation();
-                    window.editorSearchFunctions.findPrev(cm);
+                    if (USE_CUSTOM_SEARCH) window.editorSearchFunctions.findPrev(cm);
+                    else cm.execCommand('findPrev');
                     return;
                 }
             };

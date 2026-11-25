@@ -56,6 +56,24 @@
             }
             doc.querySelectorAll('[data-name]').forEach(node =>
                 node.setAttribute('data-name', cleanCoverArtworkName(node.getAttribute('data-name'))));
+            // Illustrator retains duplicate layer names but appends a copy number to each unique ID.
+            const names = new Map();
+            doc.querySelectorAll('[id]').forEach(node => {
+                const name = node.getAttribute('data-name') || node.getAttribute('id');
+                names.set(name, (names.get(name) || 0) + 1);
+            });
+            doc.querySelectorAll('[data-name][id]').forEach(node => {
+                const name = node.getAttribute('data-name');
+                const id = node.getAttribute('id');
+                if (names.get(name) < 2 || !id.startsWith(name)) return;
+                const copy = id.slice(name.length).match(/^_?(\d+)$/);
+                if (!copy) return;
+                const parsed = parseCoverColorName(name);
+                const base = parsed.base;
+                const numbered = /-container$/i.test(base) ?
+                    base.replace(/-container$/i, `-${copy[1]}-container`) : `${base}-${copy[1]}`;
+                node.setAttribute('data-name', numbered + name.slice(base.length));
+            });
             rewriteCoverSvgReferences(doc, renamed);
         }
 
@@ -304,13 +322,14 @@
             return !!node?.closest?.(COVER_TEXT_ENTRY);
         }
 
-        // A field's value as last applied to the design (on focus, after a change, after undo/redo). Typing beyond it
-        // is the field's own to undo; otherwise the browser has no undo left for the field, since updating the design
-        // rewrites its value, and Safari would treat Cmd-Z as Undo Close Tab.
+        // Pending typing uses the main page's field history; applied changes use cover history.
         const committedFieldValues = new WeakMap();
 
         function rememberCommittedFieldValue(field) {
-            if (isCoverTextEntry(field) && 'value' in field) committedFieldValues.set(field, field.value);
+            if (isCoverTextEntry(field) && 'value' in field) {
+                committedFieldValues.set(field, field.value);
+                HOAPlainFieldHistory.reset(field);
+            }
         }
 
         function hasUncommittedTyping(field) {
@@ -372,8 +391,7 @@
             const key = keyRaw.toLowerCase();
             const keyCode = evt.keyCode;
             const isDeleteKey = key === 'delete' || key === 'backspace' || keyCode === 46 || keyCode === 8;
-            // Fields keep their own typing keys; their Cmd-Z/Y/S reach the Cover Builder once their edit is applied.
-            if (isCoverTextEntry(evt.target) && (isDeleteKey || hasUncommittedTyping(evt.target))) return;
+            if (isCoverTextEntry(evt.target) && isDeleteKey) return;
 
             // Delete/backspace should work without a modifier key.
             if (isDeleteKey) {
@@ -403,6 +421,11 @@
                 evt.preventDefault();
                 evt.stopPropagation();
                 evt.stopImmediatePropagation();
+                if (isCoverTextEntry(evt.target) &&
+                    (hasUncommittedTyping(evt.target) || (isRedo && HOAPlainFieldHistory.canRedo(evt.target)))) {
+                    HOAPlainFieldHistory.restore(evt.target, isRedo);
+                    return;
+                }
                 ensureCoverHistoryInitialized();
                 if (isRedo) {
                     redoCoverChange();
@@ -1815,6 +1838,7 @@
 
         function handleCoverElementClick(evt, id) {
             if (!id) return;
+            evt?.stopPropagation();
             const multi = evt && (evt.metaKey || evt.ctrlKey || evt.shiftKey);
 
             async function toDataUrl(href) {
@@ -1834,9 +1858,8 @@
             if (selTarget && selTarget.locked) return; // locked elements are not selectable
 
             const ids = Array.isArray(publicationCoverEditor.state.selectedIds) ? [...publicationCoverEditor.state.selectedIds] : [];
-            if (multi && publicationCoverEditor.drag.moved) {
-                // A modified drag (Command constrains the move to one axis) ends with a click; keep the moved
-                // element selected instead of toggling it.
+            if (publicationCoverEditor.drag.moved) {
+                // The click following a drag must not collapse or toggle the moved selection.
                 if (!ids.includes(id)) ids.push(id);
                 publicationCoverEditor.state.selectedIds = ids;
             } else if (multi) {
@@ -1956,10 +1979,24 @@
             pushCoverHistory();
             // A Shift-, Command-, or Control-click adds or removes the element in handleCoverElementClick, which runs
             // after this; replacing the selection here would discard the elements already selected.
-            if (!(evt.shiftKey || evt.metaKey || evt.ctrlKey)) {
+            const selectedIds = publicationCoverEditor.state.selectedIds || [];
+            if (!(evt.shiftKey || evt.metaKey || evt.ctrlKey) && !(mode === 'move' && selectedIds.includes(id))) {
                 publicationCoverEditor.state.selectedIds = [id];
                 publicationCoverEditor.state.selectedId = id;
             }
+            const moveIds = mode === 'move' && selectedIds.includes(id) ? selectedIds : [id];
+            publicationCoverEditor.drag.moveOrigins = publicationCoverEditor.state.elements
+                .filter(element => moveIds.includes(element.id) && !element.locked)
+                .map(element => ({
+                    id: element.id,
+                    x: Number(element.x) || 0,
+                    y: Number(element.y) || 0,
+                    x1: Number.isFinite(element.x1) ? element.x1 : 0,
+                    y1: Number.isFinite(element.y1) ? element.y1 : 0,
+                    x2: Number.isFinite(element.x2) ? element.x2 : 0,
+                    y2: Number.isFinite(element.y2) ? element.y2 : 0,
+                    points: Array.isArray(element.points) ? element.points.map(point => ({ ...point })) : null
+                }));
             publicationCoverEditor.drag.active = true;
             publicationCoverEditor.drag.id = id;
             publicationCoverEditor.drag.mode = mode;
@@ -1992,9 +2029,9 @@
             if (!pos) return;
             let dx = pos.x - publicationCoverEditor.drag.startX;
             let dy = pos.y - publicationCoverEditor.drag.startY;
-            // If Cmd/Meta is held while moving, lock movement to the dominant axis (horizontal or vertical)
+            // Shift or Command locks movement to the dominant axis (horizontal or vertical).
             if (publicationCoverEditor.drag.mode === 'move') {
-                if (evt?.metaKey) {
+                if (evt?.shiftKey || evt?.metaKey) {
                     if (!publicationCoverEditor.drag.axisLock) {
                         publicationCoverEditor.drag.axisLock = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
                     }
@@ -2014,36 +2051,37 @@
                 }
             };
             if (publicationCoverEditor.drag.mode === 'move') {
-                el.x = publicationCoverEditor.drag.origX + dx;
-                el.y = publicationCoverEditor.drag.origY + dy;
                 markMoved();
-                if (el.shape === 'line') {
-                    const ox1 = Number.isFinite(publicationCoverEditor.drag.origX1) ? publicationCoverEditor.drag.origX1 : el.x1;
-                    const oy1 = Number.isFinite(publicationCoverEditor.drag.origY1) ? publicationCoverEditor.drag.origY1 : el.y1;
-                    const ox2 = Number.isFinite(publicationCoverEditor.drag.origX2) ? publicationCoverEditor.drag.origX2 : el.x2;
-                    const oy2 = Number.isFinite(publicationCoverEditor.drag.origY2) ? publicationCoverEditor.drag.origY2 : el.y2;
-                    el.x1 = (Number.isFinite(ox1) ? ox1 : 0) + dx;
-                    el.y1 = (Number.isFinite(oy1) ? oy1 : 0) + dy;
-                    el.x2 = (Number.isFinite(ox2) ? ox2 : 0) + dx;
-                    el.y2 = (Number.isFinite(oy2) ? oy2 : 0) + dy;
-                    // Update bbox so hitboxes/selection stay aligned
-                    const minX = Math.min(el.x1, el.x2);
-                    const minY = Math.min(el.y1, el.y2);
-                    const maxX = Math.max(el.x1, el.x2);
-                    const maxY = Math.max(el.y1, el.y2);
-                    el.x = minX;
-                    el.y = minY;
-                    el.width = Math.max(1, maxX - minX);
-                    el.height = Math.max(1, maxY - minY);
-                }
-                if (el.shape === 'polygon' && Array.isArray(publicationCoverEditor.drag.origPoints)) {
-                    el.points = translatePolygon(publicationCoverEditor.drag.origPoints, dx, dy);
-                    const bb = getPolygonBBox(el.points);
-                    if (bb) {
-                        el.x = bb.x;
-                        el.y = bb.y;
-                        el.width = bb.width;
-                        el.height = bb.height;
+                for (const origin of publicationCoverEditor.drag.moveOrigins) {
+                    const moving = publicationCoverEditor.state.elements.find(element => element.id === origin.id);
+                    if (!moving || moving.locked) continue;
+                    ensureCoverElementBases(moving);
+                    moving.x = origin.x + dx;
+                    moving.y = origin.y + dy;
+                    if (moving.shape === 'line') {
+                        moving.x1 = origin.x1 + dx;
+                        moving.y1 = origin.y1 + dy;
+                        moving.x2 = origin.x2 + dx;
+                        moving.y2 = origin.y2 + dy;
+                        // Update bbox so hitboxes/selection stay aligned
+                        const minX = Math.min(moving.x1, moving.x2);
+                        const minY = Math.min(moving.y1, moving.y2);
+                        const maxX = Math.max(moving.x1, moving.x2);
+                        const maxY = Math.max(moving.y1, moving.y2);
+                        moving.x = minX;
+                        moving.y = minY;
+                        moving.width = Math.max(1, maxX - minX);
+                        moving.height = Math.max(1, maxY - minY);
+                    }
+                    if (moving.shape === 'polygon' && Array.isArray(origin.points)) {
+                        moving.points = translatePolygon(origin.points, dx, dy);
+                        const bb = getPolygonBBox(moving.points);
+                        if (bb) {
+                            moving.x = bb.x;
+                            moving.y = bb.y;
+                            moving.width = bb.width;
+                            moving.height = bb.height;
+                        }
                     }
                 }
             } else {
@@ -2150,13 +2188,15 @@
         function endCoverDrag() {
             if (!publicationCoverEditor.drag.active) return;
             publicationCoverEditor.drag.active = false;
-            const finishedId = publicationCoverEditor.drag.id;
+            const finishedIds = publicationCoverEditor.drag.mode === 'move'
+                ? publicationCoverEditor.drag.moveOrigins.map(origin => origin.id)
+                : [publicationCoverEditor.drag.id];
             publicationCoverEditor.drag.id = null;
             // Only commit and rebuild if there was real movement
             if (publicationCoverEditor.drag.moved) {
                 pushCoverHistory();
-                if (finishedId) {
-                    applyProxyToBackgroundById(finishedId);
+                for (const finishedId of finishedIds) {
+                    if (finishedId) applyProxyToBackgroundById(finishedId);
                 }
             }
         }

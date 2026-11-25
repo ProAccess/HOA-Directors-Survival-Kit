@@ -225,3 +225,29 @@ function catalogEntryStatus(array $entry, string $publicationsRoot): array
     }
     return ['listed' => true, 'reason' => 'Listed in Create Documents.'];
 }
+
+function catalogAdminPublicationName(array $entry, string $publicationsRoot): string
+{
+    $folder = (string)($entry['pub_template_folder'] ?? '');
+    $file = (string)($entry['pub_filename'] ?? '');
+    $key = (string)($entry['pub_publication_key'] ?? '');
+    if (isSafeCatalogFolderName($folder)) {
+        $templatePath = rtrim($publicationsRoot, '/') . '/authors/' . (int)$entry['pub_author_ID']
+            . '/templates/' . $folder;
+        $manifest = loadPublicationsManifest($templatePath);
+        if ($manifest === null && is_file($templatePath . '/_publications.json')) {
+            error_log('Cannot read publication labels from manifest: ' . $templatePath . '/_publications.json');
+        }
+        foreach (($manifest['publications'] ?? []) as $publication) {
+            if (!is_array($publication)) continue;
+            $matches = $key !== ''
+                ? ($publication['id'] ?? '') === $key
+                : ($publication['entry_file'] ?? '') === $file;
+            if ($matches && is_string($publication['label'] ?? null) && trim($publication['label']) !== '') {
+                return trim($publication['label']);
+            }
+        }
+    }
+    $filename = pathinfo(basename($file), PATHINFO_FILENAME);
+    return str_replace(['_', '-'], ' ', $filename !== '' ? $filename : $folder);
+}

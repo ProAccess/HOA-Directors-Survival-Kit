@@ -50,3 +50,33 @@ The system tries cover files in this order:
 * Use the status line in the Cover section as your confirmation.
 * Keep your final cover files in the document cover folder when possible:
   + docs_factory/userfiles/[assn_ID]/documents/[Document_Name]/cover/
+
+## Adjusting Text in the Cover Builder
+
+Select an editable text element to display its controls. **Text Fitting**, below
+Weight, Style, and Align, offers these choices:
+
+* **Wrap only:** keep the chosen font size and wrap; warn when text overflows.
+* **Wrap & shrink:** wrap and shrink as needed, without enlarging.
+* **Single line & shrink:** keep one line and shrink as needed.
+* **Single line & grow/shrink:** keep one line and enlarge or shrink to fit.
+* **Default (legacy):** use the design's existing automatic-fit behavior.
+
+**Font Size** is the design size. **Rendered size** shows the size used for the
+current wording. Check readability when the editor warns about very small text.
+If no text container exists, the editor asks before using the current text box
+as the fitting area.
+
+For single-line text, **Keep baseline fixed** holds the line at its position
+when checked. Larger lettering can grow above the box, so check for overlap.
+Moving the box moves the baseline with it. Uncheck to return to top-anchored
+text; checking again captures the new baseline.
+
+Editing **Text** overrides that cover element only. Clear it to restore the
+Publication Properties value on the next load, or the original artwork wording
+for unlinked text. Save the cleared override to keep that reset when reopening.
+
+Undo and Redo include fitting and baseline changes. Click **Save** under the
+changed design to update its cover PDF, then use **Download Cover PDF**.
+Saving Publication Properties or publishing the document alone does not
+regenerate an edited cover PDF.

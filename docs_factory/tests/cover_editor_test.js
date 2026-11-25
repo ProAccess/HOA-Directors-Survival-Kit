@@ -457,6 +457,12 @@ const textEntryRule = actionSource.match(/const COVER_TEXT_ENTRY = [^;]+;/);
 assert.ok(textEntryRule, 'text-entry selector exists');
 vm.runInContext(textEntryRule[0].replace('const ', 'var '), integration);
 vm.runInContext('var committedFieldValues = new WeakMap();', integration);
+const fieldRestores = [];
+integration.HOAPlainFieldHistory = {
+    reset() {},
+    canRedo: () => false,
+    restore: (field, redo) => { fieldRestores.push({ field, redo }); }
+};
 for (const name of ['resetCoverHistory', 'ensureCoverHistoryInitialized', 'captureCoverState',
     'pushCoverHistory', 'restoreCoverState', 'undoCoverChange', 'redoCoverChange', 'isCoverTextEntry',
     'rememberCommittedFieldValue', 'hasUncommittedTyping', 'handleCoverEditorKeydown']) {
@@ -489,12 +495,13 @@ assert.equal(textDelete.prevented, undefined, 'text editing retains its Delete k
 input.value = '151.5';
 const textUndo = keyEvent('z', input);
 integration.handleCoverEditorKeydown(textUndo);
-assert.equal(textUndo.prevented, undefined, 'a field whose value was never applied keeps its own undo');
+assert.equal(textUndo.prevented, true, 'a field whose value was never applied cannot send undo to the browser');
 integration.rememberCommittedFieldValue(input);
 input.value = '151';
 const typingUndo = keyEvent('z', input);
 integration.handleCoverEditorKeydown(typingUndo);
-assert.equal(typingUndo.prevented, undefined, 'unapplied typing in a field is undone by the field');
+assert.equal(typingUndo.prevented, true, 'unapplied typing is handled without invoking browser undo');
+assert.equal(fieldRestores.length, 2, 'pending edits use the centralized field history');
 input.value = '151.5';
 const appliedUndo = keyEvent('z', input);
 integration.handleCoverEditorKeydown(appliedUndo);
@@ -1305,9 +1312,83 @@ assert.equal(backLabel.textContent, '80%');
     assert.deepEqual([...multi.state.selectedIds], ['line-a', 'title'], 'a Command-drag keeps the dragged element selected');
     press('line-b');
     assert.deepEqual([...multi.state.selectedIds], ['line-b'], 'a plain canvas click selects only that element');
+    multi.state.elements = [
+        { id: 'text', type: 'text', x: 10, y: 20, width: 40, height: 20, text: 'Title', font: { size: 16 } },
+        { id: 'line', type: 'shape', shape: 'line', x: 20, y: 30, width: 20, height: 10, x1: 20, y1: 30, x2: 40, y2: 40 },
+        { id: 'polygon', type: 'shape', shape: 'polygon', x: 30, y: 40, width: 10, height: 10,
+            points: [{ x: 30, y: 40 }, { x: 40, y: 40 }, { x: 30, y: 50 }] },
+        { id: 'image', type: 'image', x: 40, y: 50, width: 20, height: 30 },
+        { id: 'path', type: 'shape', shape: 'path', x: 50, y: 60, width: 20, height: 30,
+            pathData: 'M0 0L20 30', pathViewW: 20, pathViewH: 30 },
+        { id: 'group', type: 'group', x: 60, y: 70, width: 20, height: 30 },
+        { id: 'locked', type: 'shape', shape: 'rect', x: 70, y: 80, width: 10, height: 10, locked: true },
+        { id: 'other', type: 'shape', shape: 'rect', x: 80, y: 90, width: 10, height: 10 }
+    ];
+    multi.state.selectedIds = multi.state.elements.slice(0, -1).map(el => el.id);
+    multi.state.selectedId = 'text';
+    multi.history = [];
+    multi.historyIndex = -1;
+    const beforeMove = copy(multi.state.elements);
+    const selectedBefore = [...multi.state.selectedIds];
+    multi.actions.startCoverDrag(event(), 'polygon');
+    assert.deepEqual([...multi.state.selectedIds], selectedBefore, 'pressing a selected element preserves the whole selection');
+    multi.actions.handleCoverPointerMove(event({ clientX: 15, clientY: 12 }));
+    multi.actions.handleCoverPointerMove(event({ clientX: 25, clientY: 17 }));
+    const afterMove = copy(multi.state.elements);
+    for (let i = 0; i < 6; i++) {
+        assert.equal(afterMove[i].x, beforeMove[i].x + 20, `${afterMove[i].id} moves by the same horizontal delta`);
+        assert.equal(afterMove[i].y, beforeMove[i].y + 12, `${afterMove[i].id} moves by the same vertical delta`);
+        assert.equal(afterMove[i].width, beforeMove[i].width);
+        assert.equal(afterMove[i].height, beforeMove[i].height);
+    }
+    assert.deepEqual([afterMove[1].x1, afterMove[1].y1, afterMove[1].x2, afterMove[1].y2], [40, 42, 60, 52]);
+    assert.deepEqual(afterMove[2].points, [{ x: 50, y: 52 }, { x: 60, y: 52 }, { x: 50, y: 62 }]);
+    assert.equal(afterMove[4].pathData, beforeMove[4].pathData);
+    assert.equal(afterMove[6].x, beforeMove[6].x, 'locked elements do not move');
+    assert.deepEqual(afterMove[7], beforeMove[7], 'unselected elements do not change');
+    multi.actions.endCoverDrag();
+    multi.actions.handleCoverElementClick(event(), 'polygon');
+    assert.deepEqual([...multi.state.selectedIds], selectedBefore, 'the trailing click does not collapse a dragged selection');
+    multi.actions.undoCoverChange();
+    assert.deepEqual(copy(multi.state.elements).map(el => [el.x, el.y]), beforeMove.map(el => [el.x, el.y]), 'one undo restores the entire move');
+    multi.actions.redoCoverChange();
+    assert.deepEqual(copy(multi.state.elements).map(el => [el.x, el.y]), afterMove.map(el => [el.x, el.y]), 'one redo restores the entire move');
+    multi.actions.startCoverDrag(event({ metaKey: true }), 'text');
+    multi.actions.handleCoverPointerMove(event({ clientX: 25, clientY: 9, metaKey: true }));
+    multi.actions.endCoverDrag();
+    for (let i = 0; i < 6; i++) {
+        assert.equal(multi.state.elements[i].x, afterMove[i].x + 20, 'Command constrains the entire selection horizontally');
+        assert.equal(multi.state.elements[i].y, afterMove[i].y);
+    }
+    const beforeShift = copy(multi.state.elements);
+    multi.actions.startCoverDrag(event({ shiftKey: true }), 'polygon');
+    multi.actions.handleCoverPointerMove(event({ clientX: 8, clientY: 25, shiftKey: true }));
+    for (let i = 0; i < 6; i++) {
+        assert.equal(multi.state.elements[i].x, beforeShift[i].x, 'Shift constrains the whole selection vertically');
+        assert.equal(multi.state.elements[i].y, beforeShift[i].y + 20);
+    }
+    multi.actions.handleCoverPointerMove(event({ clientX: 35, clientY: 26, shiftKey: true }));
+    assert.equal(multi.state.elements[0].x, beforeShift[0].x, 'the chosen axis stays fixed while Shift is held');
+    multi.actions.handleCoverPointerMove(event({ clientX: 35, clientY: 26 }));
+    assert.equal(multi.state.elements[0].x, beforeShift[0].x + 30, 'releasing Shift restores free movement');
+    multi.actions.handleCoverPointerMove(event({ clientX: 35, clientY: 26, shiftKey: true }));
+    assert.equal(multi.state.elements[0].y, beforeShift[0].y, 'pressing Shift again chooses the current dominant axis');
+    multi.actions.endCoverDrag();
+    multi.actions.handleCoverElementClick(event({ shiftKey: true }), 'polygon');
+    assert.deepEqual([...multi.state.selectedIds], selectedBefore, 'Shift-drag keeps the entire selection');
+    const beforeResize = copy(multi.state.elements);
+    multi.actions.startCoverDrag(event(), 'text', 'se');
+    multi.actions.handleCoverPointerMove(event({ clientX: 15, clientY: 10 }));
+    multi.actions.endCoverDrag();
+    assert.equal(multi.state.elements[0].width, beforeResize[0].width + 10, 'resize handles resize only their own element');
+    assert.deepEqual(copy(multi.state.elements.slice(1)), beforeResize.slice(1));
+    multi.actions.startCoverDrag(event(), 'other');
+    multi.actions.handleCoverPointerMove(event({ clientX: 15, clientY: 10 }));
+    multi.actions.endCoverDrag();
+    assert.deepEqual([...multi.state.selectedIds], ['other'], 'dragging an unselected element starts a new selection');
     context.console = priorConsole;
     multi.unbind();
-    console.log('PASS several elements can be selected and recolored together');
+    console.log('PASS multi-selection recoloring, dragging, geometry, axis constraint, resize and undo/redo');
 }
 assert.equal(front.state.previewZoom, 1.5);
 assert.equal(back.state.previewZoom, 0.8);

@@ -10,7 +10,9 @@ assert.ok(start >= 0 && end > start);
 const handlers = {};
 let clock = 0;
 const notifications = [];
+const historyScope = {};
 vm.runInNewContext(source.slice(start, end + 5), {
+    globalThis: historyScope,
     Date: {now: () => clock},
     InputEvent: class {
         constructor(type, options) { Object.assign(this, {type}, options); }
@@ -125,6 +127,19 @@ number.value = '2';
 handlers.input({target: number, inputType: 'insertText'});
 key(number);
 assert.equal(number.value, '1');
+historyScope.HOAPlainFieldHistory.reset(number);
+number.value = '3';
+handlers.input({target: number, inputType: 'insertText'});
+assert.equal(historyScope.HOAPlainFieldHistory.restore(number, false), true,
+    'A reset seeds the pre-edit value even when number inputs omit beforeinput.');
+assert.equal(number.value, '1');
+assert.equal(historyScope.HOAPlainFieldHistory.canRedo(number), true);
+assert.equal(historyScope.HOAPlainFieldHistory.restore(number, true), true);
+assert.equal(number.value, '3');
+historyScope.HOAPlainFieldHistory.reset(number);
+assert.equal(historyScope.HOAPlainFieldHistory.canRedo(number), false);
+assert.equal(historyScope.HOAPlainFieldHistory.restore(number, false), false,
+    'Applied field edits clear typing history and report exhaustion.');
 const codeMirror = field('Editor text');
 codeMirror.closest = selector => selector === '.CodeMirror' ? {} : codeMirror;
 focus(codeMirror);

@@ -16,9 +16,13 @@ let body = '';
 let reads = 0;
 const context = vm.createContext({
     loadTemplateContent: async () => { reads++; return body; },
+    getCurrentModeForStorage: () => 'author',
+    normalizeValidationPath: value => value.replace(/^templates\//, ''),
+    HOAWorkspaceStorage: { getItem: () => null },
 });
 vm.runInContext(section(generate, '    function markdownBodyIsEmpty(', '    async function handoffCoverOnlyPublication('), context);
 vm.runInContext(section(publish, '    async function resolvePublicationAiEnhancementAllowed(', '    async function openPublicationInfoModal('), context);
+vm.runInContext(section(publish, '    function getLegalOptimizationStorageKey(', '    function applyPublicationAvailableFormats('), context);
 vm.runInContext(section(publish, '    function applyPublicationAvailableFormats(', '    async function requestFixedPublicationReadiness('), context);
 
 async function run() {
@@ -45,7 +49,7 @@ async function run() {
         closest: () => ({ classList: { toggle: (name, hidden) => { optimization.hidden = hidden; } } })
     };
     const row = {
-        dataset: {},
+        dataset: { pubName: 'Guide', selectedMdFile: 'Guide/Main.md' },
         querySelector: selector => selector === '.legal-optimization-checkbox' ? optimization : null,
         querySelectorAll: () => []
     };
@@ -60,6 +64,48 @@ async function run() {
         assert.equal(optimization.hidden, disabled, 'Publish hides disallowed optimization after save or variant load');
         if (disabled) assert.equal(optimization.checked, false);
     }
+    const preferences = new Map();
+    context.HOAWorkspaceStorage = {
+        getItem: key => preferences.get(key) ?? null,
+        setItem: (key, value) => preferences.set(key, value)
+    };
+    let change;
+    const table = { dataset: {}, addEventListener: (type, listener) => { change = listener; } };
+    context.document = { getElementById: () => table };
+    context.showAlert = (title, message) => { throw new Error(message); };
+    vm.runInContext(section(publish, '    function bindPublicationVariantSelectionHandlers(', '    async function '), context);
+    context.bindPublicationVariantSelectionHandlers();
+    context.applyPublicationAvailableFormats(row, { allow_ai_enhancement: true });
+    assert.equal(optimization.checked, true, 'a new variant keeps the existing checked default');
+    const event = { target: { closest: selector => selector === '.legal-optimization-checkbox' ? {
+        checked: optimization.checked, disabled: false, closest: () => row
+    } : null } };
+    optimization.checked = false;
+    event.target.closest = selector => selector === '.legal-optimization-checkbox' ? {
+        checked: optimization.checked, disabled: optimization.disabled, closest: () => row
+    } : null;
+    await change(event);
+    optimization.checked = true;
+    context.restoreLegalOptimizationPreference(row);
+    assert.equal(optimization.checked, false, 'an unchecked preference survives a rebuilt checkbox');
+    row.dataset.selectedMdFile = 'Guide/Other.md';
+    context.applyPublicationAvailableFormats(row, { allow_ai_enhancement: true });
+    assert.equal(optimization.checked, true, 'another variant has an independent default');
+    await change(event);
+    context.applyPublicationAvailableFormats(row, { allow_ai_enhancement: false });
+    assert.equal(optimization.checked, false);
+    context.applyPublicationAvailableFormats(row, { allow_ai_enhancement: true });
+    assert.equal(optimization.checked, true, 'disallowing optimization does not erase its saved true preference');
+    row.dataset.selectedMdFile = 'Guide/Main.md';
+    context.applyPublicationAvailableFormats(row, { allow_ai_enhancement: true });
+    assert.equal(optimization.checked, false, 'switching back restores the first variant');
+    context.getCurrentModeForStorage = () => 'normal';
+    context.restoreLegalOptimizationPreference(row);
+    assert.equal(optimization.checked, true, 'operating modes do not share preferences');
+    context.getCurrentModeForStorage = () => 'author';
+    preferences.set(context.getLegalOptimizationStorageKey(row), 'invalid');
+    assert.throws(() => context.restoreLegalOptimizationPreference(row), /invalid/);
+    preferences.delete(context.getLegalOptimizationStorageKey(row));
     const testPublishChoice = section(publish, '        const legalOptimizationEnabled =', "        console.log('🔧 Test Publish checkbox state:");
     const generationChoice = section(publish, '                const legalOptimizationEnabledForGeneration =', "                console.log('🔧 Legal optimization handoff:");
     const conversionChoice = section(publish, '            const legalOptEnabled =', "            convertFormData.append('legal_optimization'");

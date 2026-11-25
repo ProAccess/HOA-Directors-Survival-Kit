@@ -89,6 +89,25 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         return downloads;
     }
 
+    function getLegalOptimizationStorageKey(row) {
+        const templateName = row.dataset.pubName;
+        const entryPath = row.dataset.selectedMdFile;
+        if (!templateName || !entryPath) {
+            throw new Error('Cannot remember legal optimization without a selected publication.');
+        }
+        return `legalOptimization_${JSON.stringify([getCurrentModeForStorage(), templateName, normalizeValidationPath(entryPath)])}`;
+    }
+
+    function restoreLegalOptimizationPreference(row) {
+        const optimization = row.querySelector('.legal-optimization-checkbox');
+        if (!optimization) return;
+        const saved = HOAWorkspaceStorage.getItem(getLegalOptimizationStorageKey(row));
+        if (saved !== null && saved !== 'true' && saved !== 'false') {
+            throw new Error('The saved legal optimization setting is invalid.');
+        }
+        optimization.checked = !optimization.disabled && saved !== 'false';
+    }
+
     function applyPublicationAvailableFormats(row, yamlData) {
         row.dataset.customized = String(yamlData.customized !== false);
         row.dataset.allowAiEnhancement = String(yamlData.allow_ai_enhancement !== false);
@@ -98,7 +117,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         const optimization = row.querySelector('.legal-optimization-checkbox');
         if (optimization) {
             optimization.disabled = yamlData.customized === false || yamlData.allow_ai_enhancement === false;
-            if (optimization.disabled) optimization.checked = false;
+            restoreLegalOptimizationPreference(row);
             optimization.closest('.author-mode-text').classList.toggle('publication-fixed-optimization',
                 optimization.disabled);
         }
@@ -2693,6 +2712,19 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         if (!table || table.dataset.variantHandlersBound === '1') return;
 
         table.addEventListener('change', async (e) => {
+            const optimization = e.target.closest('.legal-optimization-checkbox');
+            if (optimization) {
+                try {
+                    if (!optimization.disabled) {
+                        HOAWorkspaceStorage.setItem(getLegalOptimizationStorageKey(optimization.closest('tr[data-pub-name]')),
+                            String(optimization.checked));
+                    }
+                } catch (error) {
+                    console.error('Could not remember legal optimization:', error);
+                    showAlert('Legal optimization', error.message);
+                }
+                return;
+            }
             const radio = e.target.closest('.publish-variant-radio');
             if (!radio) return;
             try {
@@ -3240,7 +3272,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                                        title="Rerun publication preparation instead of reusing unchanged content. Existing customization and AI tools keep their own cache rules. Each format is always rendered anew.">Rebuild prepared document</label>
                             </div>
                             <div class="author-mode-text" style="margin: 0 0 6px 0; display: flex; align-items: center; gap: 6px;">
-                                <input type="checkbox" class="legal-optimization-checkbox" id="legalOpt_${templateId}" checked style="cursor: pointer; transform: scale(1.1);" data-toggle="tooltip" data-placement="top" title="When checked, optimizes language for a specific jurisdiction before publishing. Uncheck for faster test output without jurisdiction optimization.">
+                                <input type="checkbox" class="legal-optimization-checkbox" id="legalOpt_${templateId}" style="cursor: pointer; transform: scale(1.1);" data-toggle="tooltip" data-placement="top" title="When checked, optimizes language for a specific jurisdiction before publishing. Uncheck for faster test output without jurisdiction optimization. Your last choice is remembered for this publication.">
                                 <label for="legalOpt_${templateId}" style="margin: 0; font-size: 12px; cursor: pointer; color: #555;" data-toggle="tooltip" data-placement="top" title="When checked, optimizes language for a specific jurisdiction before publishing. Uncheck for faster test output without jurisdiction optimization.">Legal optimization</label>
                             </div>
                             <button class="dialog-button button-default" style="padding: 8px; font-size: 13px; width: 100%; box-sizing: border-box; margin: 0 0 8px 0; display: block;" 
@@ -3325,6 +3357,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             // Initialize format dropdowns with tooltips and events
             initFormatDropdowns();
             bindPublicationVariantSelectionHandlers();
+            document.querySelectorAll('#publish_publications_table tr[data-pub-name]').forEach(restoreLegalOptimizationPreference);
 
             // Template row buttons don't require selection restoration - each button works independently
 
@@ -7961,6 +7994,15 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
      * Store generated file information in sessionStorage for Preview/Download buttons
      * Works for both author mode and normal mode
      */
+    function getTemplateOutputStorageKey(templateName, markdownFile, format) {
+        const entryPath = normalizeValidationPath(markdownFile);
+        if (!templateName || !entryPath || !format) {
+            throw new Error('Publication output requires a template, Markdown entry, and format.');
+        }
+        const fullEntryPath = entryPath.includes('/') ? entryPath : `${templateName}/${entryPath}`;
+        return `templateFile_${JSON.stringify([templateName, fullEntryPath, format.toLowerCase()])}`;
+    }
+
     function storeGeneratedFileInfo(convertResult, selectedPublication) {
         try {
             const format = selectedPublication.format;
@@ -8005,6 +8047,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             // Store file information in sessionStorage for Preview/Download button access
             const templateFileInfo = {
                 templateName: templateName,
+                markdownFile: selectedPublication.markdownFile,
                 format: format,
                 filePath: downloadFilePath, // Full HTTP path for preview
                 relativePath: downloadRelativePath, // Relative path for download
@@ -8012,7 +8055,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 timestamp: Date.now()
             };
 
-            const storageKey = `templateFile_${templateName}_${format}`;
+            const storageKey = getTemplateOutputStorageKey(templateName, selectedPublication.markdownFile, format);
             HOAWorkspaceStorage.setItem(storageKey, JSON.stringify(templateFileInfo));
 
             console.log(`💾 Stored file info for ${templateName} (${format}):`, templateFileInfo);
@@ -16824,39 +16867,8 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         }
     }
 
-    /**
-     * Store generated file information for template-specific preview/download buttons
-     */
-    async function storeTemplateGeneratedFiles(templateName, selectedFormat) {
-        try {
-            const currentMode = getCurrentModeForStorage();
-            const authorId = getAuthorID();
-
-            if (currentMode === 'author' && authorId) {
-                // Construct the expected file path based on the conversion pattern
-                const fileExtension = selectedFormat === 'html' ? 'html' : selectedFormat;
-                const fileName = `${templateName.replace(/[^a-zA-Z0-9]/g, '_')}.${fileExtension}`;
-                const filePath = `/docs_factory/authorfiles/${authorId}/templates/${templateName}/${fileName}`;
-
-                // Store in sessionStorage for this template
-                const templateFileInfo = {
-                    templateName: templateName,
-                    format: selectedFormat,
-                    filePath: filePath,
-                    fileName: fileName,
-                    timestamp: Date.now()
-                };
-
-                HOAWorkspaceStorage.setItem(`templateFile_${templateName}_${selectedFormat}`, JSON.stringify(templateFileInfo));
-                console.log(`💾 Stored file info for ${templateName} (${selectedFormat}):`, templateFileInfo);
-            }
-        } catch (error) {
-            console.error('Error storing template file info:', error);
-        }
-    }
-
     async function findTemplateOutputFileInfo(templateName, rootMdFile, selectedFormat) {
-        const storageKey = `templateFile_${templateName}_${selectedFormat}`;
+        const storageKey = getTemplateOutputStorageKey(templateName, rootMdFile, selectedFormat);
         const storedFileInfo = HOAWorkspaceStorage.getItem(storageKey);
         if (storedFileInfo) return JSON.parse(storedFileInfo);
 
@@ -16889,6 +16901,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
         const fileInfo = {
             templateName,
+            markdownFile: normalizeValidationPath(rootMdFile),
             format: selectedFormat,
             filePath: `/docs_factory/${ctx.isAuthorMode ? 'authorfiles' : 'userfiles'}/${ctx.fileUserId}/${ctx.isAuthorMode ? 'templates' : 'documents'}/${relativePath}`,
             relativePath,
@@ -16975,8 +16988,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             console.log(`🔍 Dynamic preview: Looking up current document for format: ${format}`);
 
             // Get current publication selection
-            const currentMode = getCurrentModeForStorage();
-            const publicationData = JSON.parse(HOAWorkspaceStorage.getItem(`publication_selection_${currentMode}`) || '{}');
+            const publicationData = getLastPublicationSelection() || {};
 
             if (!publicationData.publicationName) {
                 console.error('❌ No current publication selected');
@@ -16985,7 +16997,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             }
 
             const publicationName = publicationData.publicationName;
-            const sessionKey = `templateFile_${publicationName}_${format}`;
+            const sessionKey = getTemplateOutputStorageKey(publicationName, publicationData.selectedMdFile, format);
             console.log(`🔑 Looking for sessionStorage key: ${sessionKey}`);
 
             const storedFileInfo = HOAWorkspaceStorage.getItem(sessionKey);
@@ -17026,8 +17038,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             console.log(`⬇️ Looking up current document for download: ${format}`);
 
             // Get current publication selection
-            const currentMode = getCurrentModeForStorage();
-            const publicationData = JSON.parse(HOAWorkspaceStorage.getItem(`publication_selection_${currentMode}`) || '{}');
+            const publicationData = getLastPublicationSelection() || {};
 
             if (!publicationData.publicationName) {
                 console.error('❌ No current publication selected');
@@ -17036,7 +17047,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             }
 
             const publicationName = publicationData.publicationName;
-            const sessionKey = `templateFile_${publicationName}_${format}`;
+            const sessionKey = getTemplateOutputStorageKey(publicationName, publicationData.selectedMdFile, format);
             const storedFileInfo = HOAWorkspaceStorage.getItem(sessionKey);
 
             if (!storedFileInfo) {

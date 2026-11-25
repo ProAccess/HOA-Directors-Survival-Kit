@@ -41,7 +41,50 @@ In `docs_factory/utilities/convert_md.php` , DOCX cover logic now:
 4. Uses ZIP-level DOCX prepend for deterministic first-page placement.
 5. Uses a dedicated zero-margin cover section to maximize cover occupancy.
 
-## Known Related Risks
+## Text Layout, Naming, and Persistence
+
+Cover actions are instance-scoped in `js/cover-editor-actions.js` for front and
+back designs. `createCoverTextSvgElement()` supplies the preview, saved SVG,
+and export layout; do not introduce separate fitting calculations.
+
+The shared name parser accepts `-fit-wrap`, `-fit-shrink`, `-fit-line`, and
+`-fit-grow`, plus `-baseline-fixed` for either single-line mode. Color and layout
+suffixes may be ordered interchangeably. Fitting requires a positive-size
+matching container or persisted container metadata. Recoloring and UI fitting
+changes preserve compatible suffixes. Unknown or conflicting fitting modes are
+errors.
+
+Without fixed-baseline behavior, single-line text uses the selected font's
+capital-height reference to anchor its top. With a fixed baseline, the renderer
+uses the persisted offset from the text-box origin. UI activation captures the
+current rendered baseline; an authored suffix starts at the SVG's positioned
+baseline. Fixed-baseline growth may extend above the box; width and descender
+space below the baseline remain constraints. Wrapped text keeps its existing
+baseline and leading behavior.
+
+Saved text metadata includes `data-fit-mode`, `data-font-size` (design size),
+`data-baseline-fixed`, `data-baseline-offset`, `data-first-baseline`, container
+bounds, raw `data-text`, and `data-cover-original-text`. Original-baseline
+metadata from the superseded behavior is not used. Save as Template preserves
+layout settings while restoring publication-field placeholders.
+
+Nonempty Text edits set `data-text-override`; clearing releases the override.
+The importer also releases stale empty overrides in older SVGs. Linked fields
+resume Publication Properties substitution; unlinked text can restore its
+persisted original wording. Older files without original wording cannot recover
+wording that was already overwritten; use the source artwork for that case.
+
+Illustrator's invisible encoded newline, tab, and zero-width-space characters
+are normalized in names. An SVG root named `hoakit-overlays` is normalized into
+a nested editable group so merging never removes the document root.
+
+Verification: run `node docs_factory/tests/cover_editor_test.js` and
+`node docs_factory/tests/cover_text_pdf_alignment_test.js`. In a signed-in page,
+run `runCoverTextFittingTests()` from the browser test script. These checks cover
+fitting limits, baseline capture, upward growth, persistence, override resets,
+and actual PDF alignment. Do not save real cover assets during browser checks.
+
+## Other Related Risks
 
 * If UI state and YAML diverge (unsaved modal state), publish may still use old YAML values.
 * Duplicate legacy save functions in `publish.php` require mirrored fixes when behavior changes.

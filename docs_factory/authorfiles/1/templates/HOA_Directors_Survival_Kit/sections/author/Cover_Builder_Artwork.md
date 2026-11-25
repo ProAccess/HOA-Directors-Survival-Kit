@@ -68,26 +68,44 @@ The Cover Builder identifies items by the names you give them in Illustrator's L
 * Capitalization doesn't matter: `Subtitle` and `subtitle` are the same field.
 * The importer removes invisible line breaks, tabs, and zero-width spaces from names, including Illustrator's encoded forms such as `_x0A_`. Keep names on one line in Illustrator to avoid confusion.
 
+### Repeating Artwork on a Sheet
+
+For a ten-card business-card sheet, duplicate each card's text together with its
+matching containers. Every copy of Title, Subtitle, Author, and Position receives
+the same Publication Properties value, while retaining its own position and
+fitting settings.
+
+Illustrator may retain a repeated layer name in `data-name` while appending a
+number to its unique SVG ID. The importer pairs those numbered copies with their
+corresponding containers and gives them distinct editable names automatically.
+For manually named copies, use `Title-1-accent-dark-fit-line` with
+`Title-1-container`, then `Title-2-accent-dark-fit-line` with
+`Title-2-container`, and so on. Keep text and containers directly inside
+`hoakit-overlays`. Check all ten cards after loading and in the saved PDF;
+print at actual size when checking alignment against your card stock.
+
+### Special Names
+
 These names have special meanings:
 
-| Name                                          | Meaning                                                                                   |
-| --------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `hoakit-overlays`                           | The editable layer                                                                        |
+| Name                                                                    | Meaning                                                                                   |
+| ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| `hoakit-overlays`                                                     | The editable layer                                                                        |
 | `Title`, `Subtitle`, `Date`, `Byline`, `Author`, `Position` | Text fields filled from Publication Properties. A number may follow, such as `Title-2`. |
-| *field name*`-container`                  | The text area for that field, such as `Subtitle-1-container`                            |
-| `photo-1`                                   | The replaceable photo (see **Photos** below)                                        |
+| *field name*`-container`                                            | The text area for that field, such as `Subtitle-1-container`                            |
+| `photo-1`                                                             | The replaceable photo (see **Photos** below)                                        |
 
 ## Text Fields and Variables
 
 Each text field's value comes from Publication Properties:
 
-| Field name | Value comes from |
-| ---------- | ---------------- |
-| Title      | Title            |
-| Subtitle   | Subtitle         |
-| Date       | Date             |
-| Byline     | Author byline    |
-| Author     | Author name only |
+| Field name | Value comes from      |
+| ---------- | --------------------- |
+| Title      | Title                 |
+| Subtitle   | Subtitle              |
+| Date       | Date                  |
+| Byline     | Author byline         |
+| Author     | Author name only      |
 | Position   | Author position/title |
 
 The words you type into a field in your artwork are placeholders. They establish the font, size, color, and position; the Cover Builder replaces them with the publication's value. Every numbered copy of a field receives the same value.
@@ -112,12 +130,14 @@ For designs such as business cards, set the fitting behavior in the artwork name
 so the first customized draft stays within the space you designed. Add one of
 these optional suffixes to a text element or its simple text-wrapper group:
 
-| Suffix | Behavior |
-| ------ | -------- |
-| `-fit-wrap` | Keep the designed font size and wrap at the container width. Overflow produces a console warning rather than smaller text. |
-| `-fit-shrink` | Wrap and reduce font size only as necessary to fit the width and height. Never enlarge above the designed size. |
-| `-fit-line` | Keep one line and shrink only as necessary to fit both dimensions. |
-| `-fit-grow` | Keep one line and enlarge or shrink to fit both dimensions. |
+| Suffix              | Text Fitting control      | Behavior                                                                                                                                              |
+| ------------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| No fitting suffix   | Default (legacy)          | Retain the element's existing automatic-fit behavior.                                                                                                 |
+| `-fit-wrap`       | Wrap only                 | Keep the designed font size and wrap at the container width. Warn on overflow rather than shrink.                                                     |
+| `-fit-shrink`     | Wrap & shrink             | Wrap and reduce font size as necessary to fit width and height. Never enlarge above the design size.                                                  |
+| `-fit-line`       | Single line & shrink      | Keep one line and shrink as necessary. Never enlarge above the design size.                                                                           |
+| `-fit-grow`       | Single line & grow/shrink | Keep one line and enlarge or shrink to fit.                                                                                                           |
+| `-baseline-fixed` | Keep baseline fixed       | Combine with `-fit-line` or `-fit-grow` to keep a fixed baseline; allow growth above the box while respecting width and space below the baseline. |
 
 For example, use `Title-accent-dark-fit-line` for an association name,
 `Subtitle-accent-dark-fit-shrink` for an address, and
@@ -135,7 +155,7 @@ Fitting changes font size proportionally, not the shape of the letters. Single-l
 modes turn line breaks into spaces and anchor the font's capital-letter top to
 the text box's top edge. Shorter names can enlarge without adding top padding.
 Lowercase letters naturally sit below that capital reference; accents may extend
-above it. Leading is retained but affects only wrapped lines. Growth is limited by container height;
+above it. Leading is retained but affects only wrapped lines. Without a fixed baseline, growth is limited by container height;
 shrinking can produce very small text for unusually long values, so test the
 longest names you expect and check readability. A console warning flags fitted
 sizes below four points. The designed size is retained separately from the

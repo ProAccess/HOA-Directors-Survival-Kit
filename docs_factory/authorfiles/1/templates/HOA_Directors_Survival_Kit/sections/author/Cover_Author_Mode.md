@@ -40,6 +40,67 @@ This reduces confusion when multiple versions of similarly named covers exist.
 
 To prepare new cover artwork, see **Cover Builder: Designing Cover Artwork**.
 
+## Moving Several Elements Together
+
+Select several elements with Command-click (Mac), Control-click, or Shift-click.
+In the Elements list, Shift-click selects a range. Drag any selected element in
+the preview to move the whole selection, keeping the spacing between elements.
+Hold Shift while dragging to constrain the move horizontally or vertically.
+The initial movement chooses the axis; release Shift to move freely again.
+Command-drag remains available for the same constraint.
+
+Locked elements do not move. Dragging an unselected element starts a new selection;
+a plain click without dragging selects only that element. Resize handles still
+resize their own element, not the whole selection. Undo restores the entire move
+in one step.
+
+In a Cover Builder field, Command-Z (Mac) or Control-Z undoes pending typing
+first. After the field change is applied, it undoes the design operation.
+Shift-Command-Z or Shift-Control-Z redoes it. These shortcuts stay inside
+Cover Builder even when there is nothing left to undo.
+
+## Text Fitting and Author Defaults
+
+Select editable text in the Cover Builder and use **Text Fitting** below Weight,
+Style, and Align. The modes are Wrap only, Wrap & shrink, Single line & shrink,
+and Single line & grow/shrink. **Default (legacy)** removes the explicit fitting
+instruction. Font Size remains the design size; Rendered size shows the size
+used for the current wording. Check the warning when text overflows or becomes
+very small.
+
+Encode the same defaults in your SVG element names:
+
+| Name example | Default |
+| ------------ | ------- |
+| `Title-accent-dark-fit-line` | One line; shrink but never grow above the design size. |
+| `Subtitle-accent-dark-fit-shrink` | Wrap and shrink within its text area. |
+| `Author-hex-888888-fit-grow` | One line; grow or shrink. |
+| `Position-hex-888888-fit-wrap` | Wrap at the design size; warn on overflow. |
+| `Title-accent-dark-fit-line-baseline-fixed` | One line with the baseline positioned in the artwork held fixed. |
+
+Keep matching containers plain, such as `Title-container` or
+`Subtitle-container`. Color, fitting, and baseline suffixes may appear in either
+order. Use one fitting instruction per text element. The baseline suffix
+requires a single-line mode. Complex artwork groups cannot use text fitting;
+a simple named group containing one unnamed text child and a matching container
+can be imported as editable text.
+
+In the UI, **Keep baseline fixed** captures the baseline when checked. Larger
+text may extend above the box, so check for overlap with decoration. Unchecking
+returns to top-anchored lettering; checking again captures the new position.
+The artwork suffix instead starts from the baseline placed in the SVG.
+
+Title, Subtitle, Date, Byline, Author, and Position receive values from
+Publication Properties. Keep profile expressions in those properties, not
+in the artwork. Clear the Text override to restore the linked property on the
+next load, or the original wording for unlinked text. Save the cleared override
+to retain the reset when reopening the cover.
+
+**Save** updates the publication cover and its PDF. **Save as Template**
+preserves reusable fitting and baseline settings and restores linked field
+placeholders. Undo and Redo include these settings. After a successful Save,
+**Download Cover PDF** is available immediately unless you change the design.
+
 ## If the Wrong Cover Is Published
 1. Reopen Publication Properties.
 2. Click Select Cover and choose the intended cover again.

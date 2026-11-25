@@ -3163,7 +3163,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             function restore(field, redo) {
                 const history = historyFor(field);
                 const from = redo ? history.redo : history.undo;
-                if (!from.length || field.readOnly || field.disabled) return;
+                if (!from.length || field.readOnly || field.disabled) return false;
                 const to = redo ? history.undo : history.redo;
                 to.push(snapshot(field));
                 const previous = from.pop();
@@ -3183,7 +3183,16 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 } finally {
                     restoring.delete(field);
                 }
+                return true;
             }
+            globalThis.HOAPlainFieldHistory = {
+                restore,
+                canRedo: field => historyFor(field).redo.length > 0,
+                reset: field => {
+                    histories.delete(field);
+                    historyFor(field);
+                }
+            };
             document.addEventListener('focusin', event => {
                 const field = fieldFor(event);
                 if (field) historyFor(field).group = null;

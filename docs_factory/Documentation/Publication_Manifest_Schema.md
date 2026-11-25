@@ -3,6 +3,32 @@
 ## Overview
 The `_publications.json` file in a template folder defines all publication variants available for that template. Each variant can have distinct output configurations, intended audiences, and publication metadata.
 
+### Registering and selecting publications
+
+A variant is a separately publishable Markdown master, not necessarily a revision
+of another document. To add one in author mode, save its Markdown master in the
+same template folder, then check **Primary Publication** in the editor and confirm.
+This registers the entry and creates its separate YAML properties if needed.
+The checkbox distinguishes a publishable master from an included chapter; it
+does not make every checked file the manifest's default.
+
+Select the variant on the Publish page before editing its publication properties
+or using Test Publish, Preview, or Download. The manifest's `primary_publication`
+sets the default selection; it does not override a different selected entry.
+New YAML properties may be seeded from the default publication, so review the
+title, subtitle, description, and cover before publishing.
+
+Generated-output records are scoped to the template, Markdown entry, and format.
+Preview and Download must not reuse another variant's output. Older folder-only
+output records are ignored; existing output files can still be discovered for
+the selected entry without republishing.
+
+The Publish page remembers the last **Legal optimization** choice separately
+for each variant in workspace storage, including across reloads. A publication
+without a saved choice starts checked. If its properties disallow AI enhancement
+or mark it as a fixed download, optimization stays off without erasing the saved
+choice; that choice is restored when optimization becomes available again.
+
 ## Publication types
 
 Each manifest publication has a `type` (omitted means `publication`):

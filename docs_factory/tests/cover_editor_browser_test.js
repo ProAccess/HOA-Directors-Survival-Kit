@@ -1,4 +1,112 @@
-// Run in a signed-in application page; only an independent scratch editor is used.
+// Run in a signed-in application page; only independent scratch editors are used.
+async function runCoverFieldUndoTests(factory = HOACreateCoverEditorActions) {
+    const editor = new HOACoverEditor();
+    editor.actions = factory(editor);
+    const root = document.createElement('div');
+    root.innerHTML = '<div id="modal_coverBuilder"><input id="coverInputX" type="number">' +
+        '<input id="coverInputColorHex" type="text"><textarea id="coverInputText"></textarea></div>';
+    document.body.append(root);
+    editor.bind(root);
+    let checks = 0;
+    const check = (ok, message) => { if (!ok) throw new Error(message); checks++; };
+    const key = (field, redo = false) => {
+        const event = new KeyboardEvent('keydown', {
+            key: 'z', metaKey: true, ctrlKey: true, shiftKey: redo, bubbles: true, cancelable: true
+        });
+        field.dispatchEvent(event);
+        check(event.defaultPrevented, 'Undo/Redo must never reach browser tab history');
+    };
+    try {
+        editor.state.elements = [{ id: 'rect', type: 'shape', shape: 'rect', x: 10, y: 20, width: 30, height: 40 }];
+        editor.state.selectedId = 'rect';
+        editor.state.selectedIds = ['rect'];
+        editor.actions.attachCoverUndoListeners();
+        const number = editor.element('coverInputX');
+        number.value = '10';
+        number.addEventListener('change', () => editor.actions.updateCoverElementField('x', number.value));
+        for (const field of [number, editor.element('coverInputColorHex'), editor.element('coverInputText')]) {
+            field.value = field === number ? '10' : 'Original';
+            field.focus();
+            field.dispatchEvent(new InputEvent('beforeinput', { bubbles: true, inputType: 'insertText' }));
+            field.value = field === number ? '25' : 'Changed';
+            field.dispatchEvent(new InputEvent('input', { bubbles: true, inputType: 'insertText' }));
+            key(field);
+            check(field.value === (field === number ? '10' : 'Original'), 'Pending typing is undone in every field type');
+            key(field, true);
+            check(field.value === (field === number ? '25' : 'Changed'), 'Pending typing can be redone');
+            key(field);
+            key(field);
+        }
+        number.focus();
+        number.value = '35';
+        number.dispatchEvent(new Event('change', { bubbles: true }));
+        await new Promise(resolve => setTimeout(resolve, 0));
+        key(number);
+        check(editor.state.elements[0].x === 10, 'Applied numeric edit is undone in cover history');
+        key(number, true);
+        check(editor.state.elements[0].x === 35, 'Applied numeric edit can be redone');
+        key(number);
+        key(number);
+        check(editor.state.elements[0].x === 10, 'Exhausted cover history stays inside Cover Builder');
+        return { passed: true, checks };
+    } finally {
+        editor.dispose();
+        root.remove();
+    }
+}
+
+async function runCoverMultiDragTests(factory = HOACreateCoverEditorActions) {
+    const editor = new HOACoverEditor();
+    editor.actions = factory(editor);
+    const root = document.createElement('div');
+    root.style.cssText = 'position:fixed;left:-1000px;top:0;width:300px;height:300px;';
+    root.innerHTML = '<div id="coverBuilderPreview"></div>';
+    document.body.append(root);
+    editor.bind(root);
+    const check = (ok, message) => { if (!ok) throw new Error(message); };
+    try {
+        editor.state.elements = [
+            { id: 'drag-a', type: 'shape', shape: 'rect', x: 10, y: 10, width: 30, height: 20, color: '#333333', z: 1 },
+            { id: 'drag-b', type: 'shape', shape: 'rect', x: 60, y: 60, width: 30, height: 20, color: '#666666', z: 2 }
+        ];
+        editor.state.selectedIds = ['drag-a', 'drag-b'];
+        editor.state.selectedId = 'drag-a';
+        editor.state.background = {
+            width: 100, height: 100,
+            dataUrl: 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"/>')
+        };
+        editor.actions.renderCoverOverlay(editor.state.background);
+        editor.actions.ensureCoverDragListeners();
+        const svg = root.querySelector('#coverBuilderOverlaySvg');
+        const rect = svg.getBoundingClientRect();
+        const vb = svg.viewBox.baseVal;
+        const pointer = (name, x, y) => new PointerEvent(name, {
+            bubbles: true, cancelable: true, pointerId: 1,
+            clientX: rect.left + x / vb.width * rect.width,
+            clientY: rect.top + y / vb.height * rect.height
+        });
+        const hitbox = root.querySelector('rect[onpointerdown*="drag-b"][onpointerdown*="move"]');
+        check(!!hitbox, 'Actual rendered selection has a move hitbox');
+        hitbox.dispatchEvent(pointer('pointerdown', 70, 70));
+        window.dispatchEvent(pointer('pointermove', 80, 76));
+        window.dispatchEvent(pointer('pointerup', 80, 76));
+        root.querySelector('rect[onclick*="drag-b"]').dispatchEvent(new MouseEvent('click', { bubbles: true }));
+        check(editor.state.elements[0].x === 20 && editor.state.elements[0].y === 16,
+            'The first selected element moves through actual pointer handlers');
+        check(editor.state.elements[1].x === 70 && editor.state.elements[1].y === 66,
+            'The grabbed element moves by the same delta');
+        check(editor.state.selectedIds.length === 2, 'The trailing click retains the selection');
+        editor.actions.undoCoverChange();
+        check(editor.state.elements[0].x === 10 && editor.state.elements[1].x === 60, 'One undo restores both elements');
+        editor.actions.redoCoverChange();
+        check(editor.state.elements[0].x === 20 && editor.state.elements[1].x === 70, 'One redo restores both elements');
+        return { passed: true, checks: 6 };
+    } finally {
+        editor.dispose();
+        root.remove();
+    }
+}
+
 async function runCoverTextFittingTests(factory = HOACreateCoverEditorActions) {
     const editor = new HOACoverEditor();
     editor.actions = factory(editor);
@@ -203,6 +311,32 @@ async function runCoverTextFittingTests(factory = HOACreateCoverEditorActions) {
         legacyText.setAttribute('data-text-override', '1');
         const legacyElement = editor.actions.extractOverlayElements(legacy)[0];
         check(!legacyElement.textOverride, 'Importer releases an empty override saved by older versions');
+        const sheet = parse('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 792">' +
+            '<g id="hoakit-overlays">' + Array.from({ length: 10 }, (_, index) => {
+                const suffix = index ? String(index) : '';
+                const x = 20 + (index % 2) * 260;
+                const y = 20 + Math.floor(index / 2) * 144;
+                return ['Title', 'Subtitle', 'Author', 'Position'].map((field, row) => {
+                    const name = `${field}-accent-dark-fit-line`;
+                    return `<rect id="${field}-container${suffix}" data-name="${field}-container" x="${x}" y="${y + row * 24}" width="200" height="22"/>` +
+                        `<g id="${name}${suffix}" data-name="${name}"><text x="${x}" y="${y + row * 24 + 16}" font-size="16">${field}</text></g>`;
+                }).join('');
+            }).join('') + '</g></svg>');
+        const sheetElements = editor.actions.extractOverlayElements(sheet);
+        check(sheetElements.length === 40, 'Ten-card sheet imports all forty text fields');
+        for (const field of ['title', 'subtitle', 'author', 'position']) {
+            const copies = sheetElements.filter(el => el.field === field);
+            check(copies.length === 10 && new Set(copies.map(el => `${el.x},${el.y}`)).size === 10,
+                `${field}: every copy has its own matching container position`);
+            copies.forEach(el => { el.text = `${field} customized`; });
+        }
+        const sheetMerged = await editor.actions.buildMergedSvg({ svgDoc: sheet, width: 612, height: 792 }, sheetElements, true);
+        const sheetDoc = parse(sheetMerged);
+        const sheetIds = Array.from(sheetDoc.querySelectorAll('[id]')).map(node => node.id);
+        check(new Set(sheetIds).size === sheetIds.length, 'Merged repeated artwork has unique SVG IDs');
+        const reopenedSheet = editor.actions.extractOverlayElements(sheetDoc);
+        check(reopenedSheet.length === 40 && reopenedSheet.every(el => el.text.endsWith(' customized')),
+            'All forty repeated fields retain wording and positions through merge/reopen');
         return `${checks} browser text-fitting checks passed.`;
     } finally {
         editor.dispose();
@@ -327,7 +461,9 @@ async function runCoverEditorInstanceTests() {
         heightInput.dispatchEvent(new Event('input', { bubbles: true }));
         const typingUndo = new KeyboardEvent('keydown', { key: 'z', metaKey: true, ctrlKey: true, bubbles: true, cancelable: true });
         heightInput.dispatchEvent(typingUndo);
-        check(!typingUndo.defaultPrevented, 'Cmd-Z while typing in a field is left for the field to undo');
+        check(typingUndo.defaultPrevented && Number(heightInput.value) === heightBefore,
+            'Cmd-Z while typing restores the field without reaching browser undo');
+        heightInput.value = String(heightBefore + 20);
         heightInput.dispatchEvent(new Event('change', { bubbles: true }));
         await new Promise(resolve => setTimeout(resolve, 0));
         check(front.state.elements[0].height === heightBefore + 20, 'Applying a field changes the design');

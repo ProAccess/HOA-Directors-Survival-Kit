@@ -4,10 +4,28 @@ This folder orginally was intended to contain all architectural, operational, an
 
 ## Local and live catalog publishing
 
+The Site Administration Dashboard names catalog publications by their matching
+distributed manifest Label, falling back to the Markdown entry filename without
+its extension and with underscores/hyphens shown as spaces. Legacy entries
+without a publication key can match by entry filename. Document Title is shown
+as secondary information; the template folder and entry file remain visible.
+This display does not rename files or alter document metadata.
+
 The official administrator instructions are in the
 [Server Deployment Guide](../authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/admin/Server_Deployment_Guide.md).
 One-time setup, recovery, retention and regression checks are in its companion
 [Server Deployment Technical Reference](../authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/admin/Server_Deployment_Technical_Reference.md#live-catalog-publishing).
+
+## Editor search shortcuts
+
+On the active Edit page, Command-F (Mac) or Control-F opens our custom Find box,
+including when focus is outside the text area. Command-Option-F or
+Command-Shift-F (Mac), or Control-H, opens Replace. Command/Control-G finds the
+next match; adding Shift finds the previous match while the editor is focused.
+Other activity pages retain browser Find. The bundled editor has no native
+CodeMirror search commands, so custom search is enabled. Shortcut handling
+cleans up old listeners on editor reinitialization.
+Run `node docs_factory/tests/editor_search_shortcuts_test.js` for regression checks.
 
 ## Special template catalog text
 
@@ -370,6 +388,17 @@ The author-facing rules—layer organization, naming, fields and variables,
 containers, fonts, colors, photos, page size, Illustrator export settings, and
 the editor controls—are documented in the Authors Guide section
 [Cover Builder: Designing Cover Artwork](../authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/author/Cover_Builder_Artwork.md).
+
+Text Fitting below Weight/Style/Align maps to artwork suffixes: Wrap only
+(`-fit-wrap`), Wrap & shrink (`-fit-shrink`), Single line & shrink (`-fit-line`),
+and Single line & grow/shrink (`-fit-grow`). Default (legacy) removes explicit
+fitting. `-baseline-fixed` is supported with either single-line mode. The UI
+checkbox captures the baseline when checked; the authored suffix uses the SVG
+baseline. Fixed-baseline text may grow above the box, while width and space for
+descenders below the baseline constrain fitting. Color and fitting suffixes
+may appear in either order, and containers retain plain matching names.
+Save, Save as Template, and Undo/Redo preserve layout settings. Author and Position
+are publication fields alongside Title, Subtitle, Date, and Byline.
 Cover PDFs are produced by `rsvg-convert`, which uses only fonts installed on the
 server and ignores SVG `@font-face` embedding; a missing font is silently
 substituted (for example, Helvetica). The supported cover fonts are listed in
@@ -754,7 +783,7 @@ other guide — without renaming anything.
   + `AI_Phase0_Operator_Runbook.md` — Checklist for verifying AI Phase 0 configuration and connectivity.
   + `Cover_Normal_Mode.md`,  `Cover_Author_Mode.md`,  `Cover_System_Internal_Reference.md` — Cover subsystem: end-user guides for both modes, plus an internal troubleshooting reference.
 
-  Cover Builder text uses one SVG renderer for the editor, saved SVG, and export fallback. Text coordinates identify the text-box origin; the first baseline is one font size below it. Saved SVGs retain the box coordinates so reopening a cover does not shift its text. Editing an element's Text creates a cover-only override, stored as `data-text-override` in the saved SVG; later publication-field refreshes preserve it without changing the publication or catalog title. Unedited linked text continues to follow publication fields. To verify preview/export alignment, wrapping, zoom, and save/reopen stability, open `docs_factory/tests/cover_text_layout_test.html` on the application host while signed in. The test does not save profiles or cover assets.
+  Cover Builder text uses one SVG renderer for the editor, saved SVG, and export fallback. Text coordinates identify the text-box origin. Legacy/wrapped text places the first baseline one font size below it; single-line fitting anchors the font's capital top or uses a captured fixed baseline. Saved SVGs retain box coordinates and baseline offsets. Nonempty Text edits create a cover-only override, stored as `data-text-override`; clearing releases it, including stale empty overrides in older SVGs. Linked text resumes publication-field substitution on load; unlinked text restores `data-cover-original-text` when available. To verify fitting, baseline capture, and save/reopen behavior, run `node docs_factory/tests/cover_editor_test.js` and the scratch `runCoverTextFittingTests()` browser checks. For preview/export alignment, wrapping, and zoom, open `docs_factory/tests/cover_text_layout_test.html` on the application host while signed in. These checks do not save profiles or cover assets.
 
   Cover composition generates the downloadable PDF from the saved SVG first, preserving vector text and artwork. Text alignment is resolved into explicit line-start coordinates in the shared SVG renderer, avoiding PDF-renderer text-anchor offsets for centered and right-aligned lines. Raster-to-PDF is a logged fallback only when vector generation is unavailable or fails. Previously composed PDFs must be regenerated by saving the design in Cover Builder to pick up renderer changes; publishing the document alone does not refresh these download assets. Run `php docs_factory/tests/compose_cover_pdf_test.php` to verify downloadable PDF text, photos, page size, and raster fallback.
   Image localization and saved-photo URL rewriting preserve the editor's image position, dimensions, transforms, clipping, and fitting mode. They must not reset `x` to zero or impose right-aligned fill. The composition test also compares rendered pixels before and after front/portable SVG persistence; `cover_saved_photo_test.php` checks geometry preservation for linked and embedded background images.

@@ -89,21 +89,20 @@ author: George Markle
 author_id: '1'
 date: Rev. November 1, 2026
 cover:
-  template: cover-author-guide.svg
+  template: Author & Administrators guide.svg
   template_source: author
   export_format: jpeg-high
   export_quality: 0.9
   author_omit_byline_permission: false
   photo_href: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/images-md/meadow.jpg
   photo_path: templates/HOA_Directors_Survival_Kit/images-md/meadow.jpg
-  photo_local_path: docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/images-md/meadow.jpg
+  photo_local_path: templates/HOA_Directors_Survival_Kit/images-md/meadow.jpg
   photo_id: photo-1
   byline: George Markle, Author, HOA Directors Survival Kit
-  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-author-guide.jpg
-  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-author-guide.pdf
-  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-author-guide.svg
-  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-author-guide.png
-  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-author-guide.jpg
+  output_svg: https://proaccess:8890/docs_factory/utilities/file_functions.php?action=getFile&assn_ID=1&path=HOA_Directors_Survival_Kit%2Fcover%2FAuthor+%26+Administrators+guide.svg&hoa_mode=author&hoa_context=1&hoa_account=1&hoa_assn=940437866123REDWOO
+  output_png: https://proaccess:8890/docs_factory/utilities/file_functions.png?action=getFile&assn_ID=1&path=HOA_Directors_Survival_Kit%2Fcover%2FAuthor+%26+Administrators+guide.svg&hoa_mode=author&hoa_context=1&hoa_account=1&hoa_assn=940437866123REDWOO
+  output_jpg: https://proaccess:8890/docs_factory/utilities/file_functions.jpg?action=getFile&assn_ID=1&path=HOA_Directors_Survival_Kit%2Fcover%2FAuthor+%26+Administrators+guide.svg&hoa_mode=author&hoa_context=1&hoa_account=1&hoa_assn=940437866123REDWOO
+  output_pdf: https://proaccess:8890/docs_factory/utilities/file_functions.pdf?action=getFile&assn_ID=1&path=HOA_Directors_Survival_Kit%2Fcover%2FAuthor+%26+Administrators+guide.svg&hoa_mode=author&hoa_context=1&hoa_account=1&hoa_assn=940437866123REDWOO
 description: The Homeowners Association Directors Survival Kit also contains tools that allow attorneys and other HOA industry professionals to create their own customizable templates. They can be displayed in the menu of templates from which HOA directors and managers can select for publishing for their own associations.
 author_prefix: ''
 author_suffix: ''
@@ -118,14 +117,14 @@ preferred_format: html
 accent_color: '#5cac34'
 accent_palette:
   accent-darkest: '#294d17'
-  accent-darker: '#448026'
-  accent-dark: '#5fb336'
-  accent-medium: '#6dcc3d'
+  accent-darker: '#3d7322'
+  accent-dark: '#52992e'
+  accent-medium: '#5fb336'
   accent: '#5cac34'
-  accent-light: '#99e673'
-  accent-lighter: '#d2f2c2'
+  accent-light: '#9fd982'
+  accent-lighter: '#daf2ce'
   accent-lightest: '#eeffe6'
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/cover-author-guide.svg
+cover_template: https://proaccess:8890/docs_factory/utilities/file_functions.php?action=getFile&assn_ID=1&path=HOA_Directors_Survival_Kit%2Fcover%2FAuthor+%26+Administrators+guide.svg&hoa_mode=author&hoa_context=1&hoa_account=1&hoa_assn=940437866123REDWOO
 cover_enabled: true
 byline: George Markle, Author, HOA Directors Survival Kit
 special_author_overrides:
@@ -145,5 +144,7 @@ index:
   columns: 2
   headings: true
   heading_style: ''
+customized: true
+allow_ai_enhancement: true
 
 ---
