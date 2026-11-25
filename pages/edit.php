@@ -6859,7 +6859,7 @@ setTimeout(() => {
             const converterHTML = `
                 <div style="padding: 20px;">
                     <!--<h4>Word Converter</h4>-->
-                    <p>Import a .docx file and convert to Markdown. Handles most Word field code expressions</p>
+                    <p>Import a .docx file and convert to Markdown. Handles most Word field code expressions. Word field names are retained; review them against your profile variables before using the result as a customizable template.</p>
                     
                     <div style="margin-bottom: 15px;">
                         <label style="display: block; margin-bottom: 5px; font-weight: bold;">Import .docx File:</label>
@@ -6951,14 +6951,12 @@ setTimeout(() => {
 
         // Load the enhanced Word-to-Markdown converter
         let wordConverterClass = null;
-        let fieldMappingData = null;
 
-        // Load the WordToMarkdownConverter class and field mapping
+        // Load the converter without depending on any author's development files.
         async function loadWordConverter() {
-            if (wordConverterClass && fieldMappingData) {
+            if (wordConverterClass) {
                 return {
-                    converter: wordConverterClass,
-                    fieldMapping: fieldMappingData
+                    converter: wordConverterClass
                 };
             }
 
@@ -6967,34 +6965,28 @@ setTimeout(() => {
                 if (!window.WordToMarkdownConverter) {
                     const script = document.createElement('script');
                     script.src = '<?php echo $url_base . $docs_factory_segment; ?>utilities/word_to_markdown_converter.js';
-                    document.head.appendChild(script);
-
-                    // Wait for script to load
                     await new Promise((resolve, reject) => {
-                        script.onload = resolve;
-                        script.onerror = reject;
-                        setTimeout(reject, 5000); // 5 second timeout
+                        const timer = setTimeout(() => {
+                            script.remove();
+                            reject(new Error('Loading the Word converter timed out. Please try again.'));
+                        }, 10000);
+                        script.onload = () => { clearTimeout(timer); resolve(); };
+                        script.onerror = () => {
+                            clearTimeout(timer);
+                            script.remove();
+                            reject(new Error('Failed to load the Word converter script.'));
+                        };
+                        document.head.appendChild(script);
                     });
                 }
 
-            // Load field mapping CSV
-            if (!fieldMappingData) {
-                const authorId = (typeof getAuthorID === 'function') ? getAuthorID() : '<?php echo $_SESSION["author_id"] ?? ""; ?>';
-                if (!authorId) {
-                    throw new Error('You must be a registered author to access Word document conversion features.');
-                }
-                const response = await hoaFetch('<?php echo $url_base . $authorfiles_segment; ?>' + authorId + '/templates/dev_Directors_Handbook/field_mapping.csv');
-                if (!response.ok) throw new Error('Failed to load field mapping');
-                fieldMappingData = await response.text();
-            }                // Create converter instance
                 if (!wordConverterClass) {
-                    wordConverterClass = new window.WordToMarkdownConverter(fieldMappingData);
+                    wordConverterClass = new window.WordToMarkdownConverter();
                 }
 
                 console.log('✅ Enhanced Word converter loaded successfully');
                 return {
-                    converter: wordConverterClass,
-                    fieldMapping: fieldMappingData
+                    converter: wordConverterClass
                 };
 
             } catch (error) {
@@ -7554,15 +7546,20 @@ setTimeout(() => {
 
                 // Load the JSZip library if not already loaded
                 if (typeof JSZip === 'undefined') {
+                    updateUnifiedProgress(15, 'Loading DOCX archive reader...');
                     await loadJSZip();
                 }
 
+                updateUnifiedProgress(20, 'Reading DOCX archive...');
                 const arrayBuffer = await file.arrayBuffer();
                 const zip = new JSZip();
                 const zipContent = await zip.loadAsync(arrayBuffer);
 
                 // Extract the main document content
-                const documentXml = await zipContent.file('word/document.xml').async('text');
+                const documentEntry = zipContent.file('word/document.xml');
+                if (!documentEntry) throw new Error('The DOCX archive does not contain word/document.xml.');
+                const documentXml = await documentEntry.async('text');
+                updateUnifiedProgress(30, 'Extracting Word text and field codes...');
                 console.log('Extracted document.xml');
 
                 // Parse the XML using server-side processing for accurate field code extraction
@@ -7743,8 +7740,16 @@ setTimeout(() => {
 
                 const script = document.createElement('script');
                 script.src = 'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';
-                script.onload = resolve;
-                script.onerror = () => reject(new Error('Failed to load JSZip library'));
+                const timer = setTimeout(() => {
+                    script.remove();
+                    reject(new Error('Loading the DOCX archive reader timed out. Please try again.'));
+                }, 15000);
+                script.onload = () => { clearTimeout(timer); resolve(); };
+                script.onerror = () => {
+                    clearTimeout(timer);
+                    script.remove();
+                    reject(new Error('Failed to load JSZip library'));
+                };
                 document.head.appendChild(script);
             });
         }
@@ -8205,11 +8210,7 @@ setTimeout(() => {
                 progressText.textContent = `Error: ${error.message}`;
                 progressText.style.color = '#f44336';
 
-                // Auto-hide progress after error
-                setTimeout(() => {
-                    hideUnifiedProgressBar();
-                    alert(`Step 2 conversion failed: ${error.message}`);
-                }, 3000);
+                showAlert(`Step 2 conversion failed: ${error.message}`, 'Word conversion', 'error');
             }
         }
 

@@ -16,6 +16,14 @@ The official administrator instructions are in the
 One-time setup, recovery, retention and regression checks are in its companion
 [Server Deployment Technical Reference](../authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/admin/Server_Deployment_Technical_Reference.md#live-catalog-publishing).
 
+## Publication preview progress
+
+While Publish prepares an HTML or PDF document, its reserved Preview window
+mirrors the publication row's live status text, including elapsed time. The
+existing processing animation remains visible. Synchronization stops when the
+document opens or the pending preview is closed; popup-blocked publishing is
+unchanged. Run `node docs_factory/tests/preview_window_test.js` for coverage.
+
 ## Editor search shortcuts
 
 On the active Edit page, Command-F (Mac) or Control-F opens our custom Find box,
@@ -26,6 +34,20 @@ Other activity pages retain browser Find. The bundled editor has no native
 CodeMirror search commands, so custom search is enabled. Shortcut handling
 cleans up old listeners on editor reinitialization.
 Run `node docs_factory/tests/editor_search_shortcuts_test.js` for regression checks.
+
+## Word document import
+
+The editor's Word Converter imports DOCX text and field codes, then prepares
+Markdown using the shared converter. Import does not require a field-mapping
+CSV in an author's development handbook folder. With no mapping supplied, Word
+field names are retained; authors should review them against profile variables
+before publishing a customizable template. Explicit CSV mappings remain
+supported by the converter class.
+
+Progress identifies archive loading, reading, extraction, and template conversion.
+Library loads have timeouts and conversion errors remain visible instead of
+silently disappearing. Import prepares text in the dialog; only **Copy to Editor**
+changes the editor document.
 
 ## Special template catalog text
 

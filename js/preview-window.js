@@ -29,9 +29,10 @@
             viewerUrl.searchParams.set('name', fileName);
             return viewerUrl.href;
         },
-        reserve({ compact = false } = {}) {
+        reserve({ compact = false, progressElement = null } = {}) {
             const preview = global.open('', '_blank', features(compact));
             let displayed = false;
+            let progressObserver = null;
             if (preview && !preview.closed) {
                 preview.document.title = 'Preparing preview';
                 const status = preview.document.createElement('div');
@@ -46,6 +47,19 @@
                 message.textContent = 'Preparing preview...';
                 status.append(message, spinner);
                 preview.document.body.replaceChildren(status);
+                if (progressElement) {
+                    const updateProgress = () => {
+                        if (preview.closed || displayed) {
+                            progressObserver?.disconnect();
+                            return;
+                        }
+                        const text = progressElement.textContent.trim();
+                        if (text) message.textContent = text;
+                    };
+                    progressObserver = new global.MutationObserver(updateProgress);
+                    progressObserver.observe(progressElement, { childList: true, subtree: true, characterData: true });
+                    updateProgress();
+                }
                 if (compact) {
                     preview.blur();
                     global.focus();
@@ -53,6 +67,7 @@
             }
             return {
                 show(url) {
+                    progressObserver?.disconnect();
                     if (!preview || preview.closed) return false;
                     if (compact) {
                         const { width, height, left, top } = geometry();
@@ -69,6 +84,7 @@
                     return true;
                 },
                 closePending() {
+                    progressObserver?.disconnect();
                     if (preview && !preview.closed && !displayed) preview.close();
                 }
             };

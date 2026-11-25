@@ -1,0 +1,136 @@
+---
+titlepage: 'no'
+titlepage-background: ../../../../publications/images-common/title-page.pdf
+titlepage-rule-color: 1b75bb
+titlepage-rule-height: '3'
+toc: true
+toc_depth: 3
+toc-own-page: 'no'
+book: 'no'
+papersize: Letter
+geometry: left=1in,right=1in,top=1in,bottom=1in,footskip=0.4in
+colorlinks: 'yes'
+linkcolor: blue
+urlcolor: blue
+citecolor: blue
+imageplacement:
+  cap_label: ''
+  cap_text_style: italic
+  cap_h_position: center
+  cap_text_align: center
+  h_padding: .2in
+  cap_text_size: small
+sectionator:
+  numbering: false
+  hdg_label: Section
+  hdg_sep: \_--\_
+  hdg_label_size: normal
+  section_hdg_label: Section
+  section_hdg_sep: \_--\_
+  section_hdg_size: normal
+  section_hdg_style: normal
+output:
+  html_document:
+    pandoc_args:
+      - '--lua-filter=../../../../gendocs/place-image.lua'
+      - '--lua-filter=../../../../gendocs/facelift.lua'
+      - '--lua-filter=../../../../gendocs/sectionator.lua'
+    toc: true
+    toc_depth: 3
+    toc_float: true
+    css: css-md/mdstyles.css
+    self_contained: false
+    df_print: paged
+    keep_md: false
+    template: ../../../../gendocs/templates/default.html5
+  pdf_document:
+    pandoc_args:
+      - '--lua-filter=../../../../gendocs/place-image.lua'
+      - '--lua-filter=../../../../gendocs/facelift.lua'
+      - '--lua-filter=../../../../gendocs/sectionator.lua'
+    toc: true
+    toc_depth: 3
+    keep_tex: false
+    template: ../../../../gendocs/templates/eisvogel.latex
+    includes:
+      in_header: css-md/pdf.tex
+  word_document:
+    pandoc_args:
+      - '--lua-filter=../../../../gendocs/place-image.lua'
+      - '--lua-filter=../../../../gendocs/facelift.lua'
+      - '--lua-filter=../../../../gendocs/sectionator.lua'
+    reference_docx: ../../../../gendocs/templates/reference_template.dotx
+    toc: true
+    toc_depth: 3
+  latex_document:
+    pandoc_args:
+      - '--lua-filter=../../../../gendocs/place-image.lua'
+      - '--lua-filter=../../../../gendocs/facelift.lua'
+      - '--lua-filter=../../../../gendocs/sectionator.lua'
+    toc: true
+    toc_depth: 3
+    template: ../../../../gendocs/templates/eisvogel.latex
+    includes:
+      in_header: css-md/pdf.tex
+header-includes:
+  - \usepackage{fontawesome5}
+  - \definecolor{accent}{HTML}{5CAC34}
+  - \addtokomafont{section}{\color{accent}}
+  - \addtokomafont{subsection}{\color{accent}}
+  - \addtokomafont{subsubsection}{\color{accent}}
+editor_options:
+  markdown:
+    wrap: 90
+title: '{assn_name} Committees’ Handbook'
+subtitle: An orientation and guide for operating {assn_name} committees
+author: George Markle
+author_id: '1'
+date: November 25, 2026
+cover:
+  template: cover-example-1.svg
+  template_source: author
+  photo_href: https://proaccess:8890/docs_factory/authorfiles/1/templates/Committees_Handbook/images-md/meadow.jpg
+  photo_path: docs_factory/authorfiles/1/templates/Committees_Handbook/images-md/meadow.jpg
+  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Committees_Handbook/cover/cover-example-1.png
+  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Committees_Handbook/cover/cover-example-1.jpg
+  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Committees_Handbook/cover/cover-example-1.pdf
+  export_format: jpeg-high
+  export_quality: 0.9
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Committees_Handbook/cover/cover-example-1.svg
+  author_omit_byline_permission: false
+  photo_local_path: docs_factory/authorfiles/1/templates/Committees_Handbook/images-md/meadow.jpg
+  photo_id: photo-1
+  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Committees_Handbook/cover/cover-example-1.jpg
+description: Newly appointed committee members need onboarding orientation. <em>Just what am I supposed to do?</em> The Committees’ Handbook contains charters for some common community association committees, providing a framework for activities. Existing material can easily be integrated to provide a customized reference committee members. This will become key document infrastructure, that you can edit and augment as your compendium of invaluable institutional knowledge essential for a successful business.
+author_prefix: ''
+author_suffix: ''
+author_position: Author
+author_organization: HOA Directors Survival Kit
+author_byline: George Markle, Author, HOA Directors Survival Kit
+author_omit_byline_permission: false
+toc_separate: false
+toc_float: true
+number_sections: false
+preferred_format: pdf
+accent_color: '#5cac34'
+accent_palette:
+  accent-darkest: '#294d17'
+  accent-darker: '#3d7322'
+  accent-dark: '#52992e'
+  accent-medium: '#5fb336'
+  accent: '#5cac34'
+  accent-light: '#9fd982'
+  accent-lighter: '#daf2ce'
+  accent-lightest: '#eeffe6'
+customized: true
+allow_ai_enhancement: true
+byline: George Markle, Author, HOA Directors Survival Kit
+cover_enabled: true
+index:
+  enabled: false
+  columns: 2
+  headings: true
+  heading_style: ''
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Committees_Handbook/cover/cover-example-1.svg
+
+---

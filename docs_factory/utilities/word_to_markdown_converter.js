@@ -5,7 +5,7 @@
  */
 
 class WordToMarkdownConverter {
-    constructor(fieldMappingCSV) {
+    constructor(fieldMappingCSV = 'external_name,field_name,type\n') {
         this.fieldMap = new Map();
         this.loadFieldMapping(fieldMappingCSV);
     }

@@ -16514,7 +16514,9 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             const formatSelect = templateRow.querySelector('.publish-format-select');
             const selectedFormat = formatSelect ? formatSelect.value : 'html';
             if (['html', 'pdf'].includes(selectedFormat.toLowerCase())) {
-                previewWindow = HOAPreviewWindow.reserve();
+                previewWindow = HOAPreviewWindow.reserve({
+                    progressElement: document.getElementById(`template-status-${templateId}`)
+                });
             }
 
             const selectedMdFile = `${templateName}/${rootMdFile}`;

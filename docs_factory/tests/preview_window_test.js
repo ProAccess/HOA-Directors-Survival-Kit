@@ -55,6 +55,37 @@ async function run() {
     pending.closePending();
     assert.ok(child.closed, 'a cancelled or failed operation closes its pending window');
     child.closed = false;
+    const observers = [];
+    window.MutationObserver = class {
+        constructor(callback) { this.callback = callback; observers.push(this); }
+        observe(element, options) { this.element = element; this.options = options; }
+        disconnect() { this.disconnected = true; }
+    };
+    const progressElement = { textContent: 'Checking publication manifest...' };
+    const progressing = window.HOAPreviewWindow.reserve({ progressElement });
+    const progressMessage = body.child.children[0];
+    assert.equal(progressMessage.textContent, progressElement.textContent);
+    progressElement.textContent = '  Converting to PDF... (12s)  ';
+    observers[0].callback();
+    assert.equal(progressMessage.textContent, 'Converting to PDF... (12s)');
+    progressElement.textContent = '';
+    observers[0].callback();
+    assert.equal(progressMessage.textContent, 'Converting to PDF... (12s)', 'empty status does not erase progress');
+    progressing.show('/document');
+    assert.equal(observers[0].disconnected, true, 'document navigation stops progress synchronization');
+    progressElement.textContent = 'Late update';
+    observers[0].callback();
+    assert.equal(progressMessage.textContent, 'Converting to PDF... (12s)', 'finished preview is not updated');
+    const cancelledProgress = window.HOAPreviewWindow.reserve({ progressElement });
+    cancelledProgress.closePending();
+    assert.equal(observers[1].disconnected, true, 'failure/cancellation releases the observer');
+    child.closed = false;
+    const closedProgress = window.HOAPreviewWindow.reserve({ progressElement });
+    child.closed = true;
+    observers[2].callback();
+    assert.equal(observers[2].disconnected, true, 'a user-closed popup stops synchronization');
+    closedProgress.closePending();
+    child.closed = false;
     calls.length = 0;
     const compact = window.HOAPreviewWindow.reserve({ compact: true });
     assert.match(calls[0][2], /width=1,height=1,left=2019,top=25/, 'compact reservation starts at the screen edge');
@@ -273,6 +304,7 @@ async function run() {
     assert.match(editor, /authorModeOn \|\| options\.prepareOnly \? null : HOAPreviewWindow\.reserve\(\)/);
     assert.match(editor, /HOAPreviewWindow\.open\(htmlFileUrl\)/);
     assert.match(publish, /finally \{\s*previewWindow\?\.closePending\(\);\s*\}\s*\n    \}/);
+    assert.match(source('testPublishTemplate'), /progressElement: document\.getElementById\(`template-status-\$\{templateId\}`\)/);
     console.log('PASS preview windows: popup handling, HTML/PDF, DOCX and normal-mode behavior');
 }
 
