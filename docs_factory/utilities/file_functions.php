@@ -4782,7 +4782,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
 
-        $result = convertWordXmlToFieldCodes($xmlContent, $sessionId);
+        $result = convertWordXmlToFieldCodes($xmlContent, $sessionId, $_POST['numberingXml'] ?? '', $_POST['stylesXml'] ?? '');
         echo json_encode($result);
         exit;
     } elseif ($action === 'convertFieldCodesToMarkdownTemplate') {
@@ -6228,7 +6228,7 @@ function preprocess_images_for_pandoc_php($markdownContent)
  * @param string $sessionId Optional session ID for progress tracking
  * @return array Result with extracted field codes
  */
-function convertWordXmlToFieldCodes($xmlContent, $sessionId = null)
+function convertWordXmlToFieldCodes($xmlContent, $sessionId = null, $numberingXml = '', $stylesXml = '')
 {
 
     if ($sessionId) {
@@ -6245,7 +6245,7 @@ function convertWordXmlToFieldCodes($xmlContent, $sessionId = null)
 
     try {
         // Parse XML and extract text with field codes from instruction areas
-        $extractedContent = extractTextFromWordXmlWithFieldCodes($xmlContent, $sessionId);
+        $extractedContent = extractTextFromWordXmlWithFieldCodes($xmlContent, $sessionId, $numberingXml, $stylesXml);
 
         $result['content'] = $extractedContent['content'];
         $result['extractedFields'] = $extractedContent['fields'];
@@ -6269,7 +6269,7 @@ function convertWordXmlToFieldCodes($xmlContent, $sessionId = null)
  * Extract text from Word XML while preserving field codes from instruction areas
  * Based on the working approach from edit copy 47.php
  */
-function extractTextFromWordXmlWithFieldCodes($xmlContent, $sessionId = null)
+function extractTextFromWordXmlWithFieldCodes($xmlContent, $sessionId = null, $numberingXml = '', $stylesXml = '')
 {
     $log = [];
     $warnings = [];
@@ -6305,6 +6305,8 @@ function extractTextFromWordXmlWithFieldCodes($xmlContent, $sessionId = null)
     // Find all paragraphs and tables in document order
     $xpath = new DOMXPath($dom);
     $xpath->registerNamespace('w', 'http://schemas.openxmlformats.org/wordprocessingml/2006/main');
+    $listDefinitions = parseWordListDefinitions($numberingXml, $stylesXml);
+    normalizeWordComplexFields($dom, $xpath);
 
     $paragraphs = $xpath->query('//w:p');
     $tables = $xpath->query('//w:tbl');
@@ -6320,7 +6322,10 @@ function extractTextFromWordXmlWithFieldCodes($xmlContent, $sessionId = null)
     foreach ($bodyElements as $element) {
         if ($element->nodeName === 'w:p') {
             // Process paragraph
-            $paragraphResult = buildParagraphWithFieldCodes($element, $xpath);
+            $paragraphResult = buildParagraphWithFieldCodes($element, $xpath, $listDefinitions);
+            if (!empty($paragraphResult['listInfo']['warning'])) {
+                $warnings[] = $paragraphResult['listInfo']['warning'];
+            }
 
             if (!empty($paragraphResult['text'])) {
                 if (!empty($markdownContent)) {
@@ -6333,7 +6338,7 @@ function extractTextFromWordXmlWithFieldCodes($xmlContent, $sessionId = null)
                     $markdownContent .= $hashMarks . ' ' . trim($paragraphResult['text']);
                 } elseif ($paragraphResult['listInfo']['isList']) {
                     // Apply list formatting
-                    $indent = str_repeat('  ', $paragraphResult['listInfo']['level']);
+                    $indent = str_repeat('    ', $paragraphResult['listInfo']['level']);
                     $marker = $paragraphResult['listInfo']['isOrdered'] ? '1. ' : '- ';
                     $markdownContent .= $indent . $marker . trim($paragraphResult['text']);
                 } else {
@@ -6379,15 +6384,139 @@ function extractTextFromWordXmlWithFieldCodes($xmlContent, $sessionId = null)
         'content' => $markdownContent,
         'fields' => $extractedFields,
         'log' => $log,
-        'warnings' => $warnings
+        'warnings' => array_values(array_unique($warnings))
     ];
+}
+
+function normalizeWordComplexFields(DOMDocument $dom, DOMXPath $xpath): void
+{
+    $ns = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+    // Split control runs so text before a begin or after an end retains its position.
+    foreach (iterator_to_array($xpath->query('//w:body//w:r[w:fldChar][not(ancestor::w:fldSimple)]')) as $run) {
+        $properties = $xpath->query('w:rPr', $run)->item(0);
+        foreach (iterator_to_array($run->childNodes) as $child) {
+            if ($child->nodeType !== XML_ELEMENT_NODE || $child === $properties) continue;
+            $part = $run->cloneNode(false);
+            if ($properties) $part->appendChild($properties->cloneNode(true));
+            $part->appendChild($child->cloneNode(true));
+            $run->parentNode->insertBefore($part, $run);
+        }
+        $run->parentNode->removeChild($run);
+    }
+
+    $stack = [];
+    $previousParagraph = null;
+    $nodes = iterator_to_array($xpath->query('//w:body//w:r[not(ancestor::w:fldSimple)] | //w:body//w:fldSimple[not(ancestor::w:fldSimple)]'));
+    foreach ($nodes as $node) {
+        $paragraph = $xpath->query('ancestor::w:p[1]', $node)->item(0);
+        if ($stack && $paragraph !== $previousParagraph && !$stack[count($stack) - 1]['result']) {
+            $stack[count($stack) - 1]['instruction'] .= "\n\n";
+        }
+        $previousParagraph = $paragraph;
+        if ($node->localName === 'fldSimple') {
+            if ($stack) {
+                if (!$stack[count($stack) - 1]['result']) {
+                    $stack[count($stack) - 1]['instruction'] .= '{' . trim($node->getAttributeNS($ns, 'instr')) . '}';
+                }
+                $node->parentNode->removeChild($node);
+            }
+            continue;
+        }
+        $control = $xpath->query('w:fldChar', $node)->item(0);
+        $type = $control ? $control->getAttributeNS($ns, 'fldCharType') : '';
+        if ($type === 'begin') {
+            $placeholder = null;
+            if (!$stack) {
+                $placeholder = $dom->createElementNS($ns, 'w:fldSimple');
+                $node->parentNode->insertBefore($placeholder, $node);
+            }
+            $stack[] = ['instruction' => '', 'result' => false, 'placeholder' => $placeholder];
+        } elseif ($type === 'separate' || $type === 'end') {
+            if (!$stack) throw new Exception('Word field has an unmatched ' . $type . ' marker.');
+            if ($type === 'separate') {
+                $stack[count($stack) - 1]['result'] = true;
+            } else {
+                $field = array_pop($stack);
+                $instruction = trim($field['instruction']);
+                if ($stack) {
+                    if (!$stack[count($stack) - 1]['result']) {
+                        $stack[count($stack) - 1]['instruction'] .= '{' . $instruction . '}';
+                    }
+                } else {
+                    $field['placeholder']->setAttributeNS($ns, 'w:instr', $instruction);
+                }
+            }
+        } elseif ($stack && !$stack[count($stack) - 1]['result']) {
+            foreach ($xpath->query('w:instrText | w:t | w:br | w:cr | w:tab', $node) as $text) {
+                $stack[count($stack) - 1]['instruction'] .= match ($text->localName) {
+                    'br', 'cr' => "\n",
+                    'tab' => "\t",
+                    default => $text->textContent
+                };
+            }
+        }
+        if ($stack || $type !== '') {
+            $node->parentNode->removeChild($node);
+        }
+    }
+    if ($stack) throw new Exception('Word document contains an unclosed field. Its instruction cannot be extracted safely.');
+}
+
+function parseWordListDefinitions($numberingXml, $stylesXml)
+{
+    $ns = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+    $result = ['numbers' => [], 'styles' => []];
+    foreach (['numbering' => $numberingXml, 'styles' => $stylesXml] as $kind => $xml) {
+        if ($xml === '') {
+            continue;
+        }
+        $dom = new DOMDocument();
+        if (!$dom->loadXML($xml, LIBXML_NONET)) {
+            throw new Exception("Invalid Word $kind XML.");
+        }
+        $xp = new DOMXPath($dom);
+        $xp->registerNamespace('w', $ns);
+        $attr = static function ($node, $name) use ($ns) {
+            return $node ? $node->getAttributeNS($ns, $name) : '';
+        };
+        if ($kind === 'numbering') {
+            $abstracts = [];
+            foreach ($xp->query('/w:numbering/w:abstractNum') as $abstract) {
+                $id = $attr($abstract, 'abstractNumId');
+                foreach ($xp->query('w:lvl', $abstract) as $level) {
+                    $abstracts[$id][$attr($level, 'ilvl')] = $attr($xp->query('w:numFmt', $level)->item(0), 'val');
+                }
+            }
+            foreach ($xp->query('/w:numbering/w:num') as $num) {
+                $id = $attr($num, 'numId');
+                $abstractId = $attr($xp->query('w:abstractNumId', $num)->item(0), 'val');
+                $result['numbers'][$id] = $abstracts[$abstractId] ?? [];
+                foreach ($xp->query('w:lvlOverride', $num) as $override) {
+                    $format = $attr($xp->query('w:lvl/w:numFmt', $override)->item(0), 'val');
+                    if ($format !== '') {
+                        $result['numbers'][$id][$attr($override, 'ilvl')] = $format;
+                    }
+                }
+            }
+        } else {
+            foreach ($xp->query('/w:styles/w:style') as $style) {
+                $id = $attr($style, 'styleId');
+                $result['styles'][$id] = [
+                    'base' => $attr($xp->query('w:basedOn', $style)->item(0), 'val'),
+                    'numId' => $attr($xp->query('w:pPr/w:numPr/w:numId', $style)->item(0), 'val'),
+                    'level' => $attr($xp->query('w:pPr/w:numPr/w:ilvl', $style)->item(0), 'val')
+                ];
+            }
+        }
+    }
+    return $result;
 }
 
 /**
  * Build paragraph content with field codes extracted from instruction areas
  * This is the core function that distinguishes instruction areas from result areas
  */
-function buildParagraphWithFieldCodes($paragraph, $xpath)
+function buildParagraphWithFieldCodes($paragraph, $xpath, $listDefinitions = ['numbers' => [], 'styles' => []])
 {
     $paragraphText = '';
     $headingLevel = 0;
@@ -6410,24 +6539,32 @@ function buildParagraphWithFieldCodes($paragraph, $xpath)
             }
         }
 
-        // Check for list numbering
+        // Resolve paragraph numbering and inherited paragraph styles.
         $numPr = $xpath->query('w:numPr', $pPr)->item(0);
-        if ($numPr) {
-            $listInfo['isList'] = true;
-
-            // Get list level
-            $ilvl = $xpath->query('w:ilvl', $numPr)->item(0);
-            if ($ilvl) {
-                $listInfo['level'] = intval($ilvl->getAttribute('w:val'));
-            }
-
-            // Try to determine if it's ordered or unordered
-            // This is a simplified detection - Word's numbering is complex
-            $numId = $xpath->query('w:numId', $numPr)->item(0);
-            if ($numId) {
-                $numIdVal = $numId->getAttribute('w:val');
-                // Simple heuristic: even numbers tend to be ordered lists
-                $listInfo['isOrdered'] = (intval($numIdVal) % 2 === 0);
+        $ns = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+        $numIdNode = $numPr ? $xpath->query('w:numId', $numPr)->item(0) : null;
+        $levelNode = $numPr ? $xpath->query('w:ilvl', $numPr)->item(0) : null;
+        $numId = $numIdNode ? $numIdNode->getAttributeNS($ns, 'val') : '';
+        $level = $levelNode ? $levelNode->getAttributeNS($ns, 'val') : '';
+        $styleId = $pStyle ? $pStyle->getAttributeNS($ns, 'val') : '';
+        $visited = [];
+        while ($styleId !== '' && !isset($visited[$styleId]) && isset($listDefinitions['styles'][$styleId])) {
+            $visited[$styleId] = true;
+            $style = $listDefinitions['styles'][$styleId];
+            if ($numId === '') $numId = $style['numId'];
+            if ($level === '') $level = $style['level'];
+            $styleId = $style['base'];
+        }
+        if ($numId !== '' && $numId !== '0') {
+            $listInfo['level'] = max(0, min(8, intval($level)));
+            $format = $listDefinitions['numbers'][$numId][$listInfo['level']] ?? '';
+            if ($format === 'bullet') {
+                $listInfo['isList'] = true;
+            } elseif ($format !== '' && $format !== 'none') {
+                $listInfo['isList'] = true;
+                $listInfo['isOrdered'] = true;
+            } elseif ($format === '') {
+                $listInfo['warning'] = "Could not determine list formatting for Word numbering ID $numId; review affected paragraphs.";
             }
         }
     }
@@ -6474,37 +6611,23 @@ function buildParagraphWithFieldCodes($paragraph, $xpath)
             if ($simpleFields->length > 0) {
                 foreach ($simpleFields as $field) {
                     $instr = $field->getAttribute('w:instr');
-                    if (strpos($instr, 'MERGEFIELD') !== false) {
-                        if (preg_match('/MERGEFIELD\s+([^\s\\\\]+)/', $instr, $matches)) {
-                            $fieldName = $matches[1];
-                            $fieldCode = "{ MERGEFIELD $fieldName }";
-                            $paragraphText .= $fieldCode;
-                            $fields[] = $fieldCode;
-                        }
-                    }
+                    $fieldCode = '{' . trim($instr) . '}';
+                    $paragraphText .= $fieldCode;
+                    $fields[] = $fieldCode;
                 }
             } else {
                 // Extract regular text from this run with formatting
                 $runText = extractFormattedTextFromRun($child, $xpath);
                 if (!empty($runText)) {
-                    // Add space before run if paragraph already has content and doesn't end with whitespace
-                    if (!empty($paragraphText) && !preg_match('/\s$/', $paragraphText) && !preg_match('/^\s/', $runText)) {
-                        $paragraphText .= ' ';
-                    }
                     $paragraphText .= $runText;
                 }
             }
         } elseif ($child->nodeName === 'w:fldSimple') {
             // This is a simple field at paragraph level
             $instr = $child->getAttribute('w:instr');
-            if (strpos($instr, 'MERGEFIELD') !== false) {
-                if (preg_match('/MERGEFIELD\s+([^\s\\\\]+)/', $instr, $matches)) {
-                    $fieldName = $matches[1];
-                    $fieldCode = "{ MERGEFIELD $fieldName }";
-                    $paragraphText .= $fieldCode;
-                    $fields[] = $fieldCode;
-                }
-            }
+            $fieldCode = '{' . trim($instr) . '}';
+            $paragraphText .= $fieldCode;
+            $fields[] = $fieldCode;
         }
         // For other elements (w:pPr, w:commentRangeStart, etc.), just skip them
 
@@ -7032,7 +7155,7 @@ function reconstructFieldInstructionFromChildren($children, $startIndex, $endInd
             if ($nestedBegin->length > 0) {
                 // Handle nested complex field recursively
                 $nestedResult = processComplexFieldWithAllChildren($children, $i, $xpath);
-                $instruction .= ' ' . $nestedResult['fieldCode'];
+                $instruction .= $nestedResult['fieldCode'];
                 $i = $nestedResult['nextChildIndex'];
                 continue;
             }
@@ -7059,15 +7182,7 @@ function reconstructFieldInstructionFromChildren($children, $startIndex, $endInd
         } elseif ($child->nodeName === 'w:fldSimple') {
             // Handle simple field (like MERGEFIELD) - this is the key fix!
             $instr = $child->getAttribute('w:instr');
-            if (strpos($instr, 'MERGEFIELD') !== false) {
-                if (preg_match('/MERGEFIELD\s+([^\s\\\\]+)/', $instr, $matches)) {
-                    $fieldName = $matches[1];
-                    $instruction .= ' { MERGEFIELD ' . $fieldName . ' }';
-                }
-            } else {
-                // For non-MERGEFIELD simple fields, include the raw instruction
-                $instruction .= ' { ' . trim($instr) . ' }';
-            }
+            $instruction .= '{' . trim($instr) . '}';
         }
 
         $i++;

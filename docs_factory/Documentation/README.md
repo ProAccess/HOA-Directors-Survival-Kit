@@ -44,10 +44,49 @@ field names are retained; authors should review them against profile variables
 before publishing a customizable template. Explicit CSV mappings remain
 supported by the converter class.
 
+For DOCX imports, list markers and nesting are derived from Word's numbering
+and paragraph styles. Supported Word IF fields become `ifThen(...)`
+expressions, including nested IFs and merge fields in their result text.
+Complex fields are reconstructed across Word paragraph boundaries before
+conversion, excluding cached display results. Straight and paired curly double
+quotes are recognized as field delimiters; curly punctuation inside ordinary
+quoted prose is retained. An omitted IF false result becomes an empty string.
+Comparisons with the text "true" or "false" remain explicit and receive a
+field-type advisory rather than assuming an old Word field is a Boolean profile
+variable. Missing field boundaries or genuinely damaged instructions are not
+repaired by guessing at missing prose.
+Other Word instructions and unsupported switches are preserved and reported
+for manual review rather than guessed. When numbering definitions are missing,
+the importer warns that affected list markers could not be determined. Always
+review the converted Markdown, field names, comparisons, and conditional text
+against the original before publishing.
+
 Progress identifies archive loading, reading, extraction, and template conversion.
 Library loads have timeouts and conversion errors remain visible instead of
 silently disappearing. Import prepares text in the dialog; only **Copy to Editor**
 changes the editor document.
+
+Word conversion warnings appear in a separate, reusable browser window so authors
+can reference them while editing. Conversion opens the window from the author's
+click, requesting the standard alert width and placement at the screen's right
+edge. It combines warnings from both conversion stages and keeps its header and
+Close footer visible while the warning list scrolls. A new conversion replaces
+the previous report. **Open Warnings Window** reopens the retained report after
+the author closes it. Browsers may adjust window placement or use a tab instead;
+if popups are blocked, warnings remain available in an alert with a retry button.
+
+Field advisories group by the complete original Word instruction, without
+truncation. Each group shows its occurrence count, and each occurrence shows the
+original Markdown line and nearby text. After **Copy Template to Editor**, click
+an occurrence to select it and scroll the editor to it. Locations track edits
+above the issue. If the issue is removed or the editor document is replaced, the
+report explains that the old location is no longer available rather than jumping
+to an unrelated match. Extraction warnings without a recorded location remain
+informational.
+
+Other warning alerts retain their scrollable message area and fixed header and
+OK footer. Browser regression coverage is in
+`docs_factory/tests/alert_dialog_scroll_browser_test.js`.
 
 ## Special template catalog text
 

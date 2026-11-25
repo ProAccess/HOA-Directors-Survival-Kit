@@ -636,6 +636,39 @@ button.button-default {
 	height: 100%;
 }
 
+/* Alerts scroll their message, not the header and action footer. */
+.modal[data-alert-dialog="true"] {
+	overflow: hidden !important;
+}
+
+.modal[data-alert-dialog="true"] .modal-dialog {
+	display: flex;
+	flex-direction: column;
+	max-height: calc(100vh - 8px) !important;
+	max-height: calc(100dvh - 8px) !important;
+	overflow: hidden !important;
+}
+
+.modal[data-alert-dialog="true"] .modal-content {
+	height: auto;
+	min-height: 0;
+	max-height: calc(100vh - 8px);
+	max-height: calc(100dvh - 8px);
+	overflow: hidden !important;
+}
+
+.modal[data-alert-dialog="true"] .modal-header,
+.modal[data-alert-dialog="true"] .modal-footer {
+	flex: 0 0 auto;
+}
+
+.modal[data-alert-dialog="true"] .modal-body {
+	min-height: 0 !important;
+	overflow: auto !important;
+	overscroll-behavior: contain;
+	overflow-wrap: anywhere;
+}
+
 /* Modal and dialog footer styling */
 .modal-footer,
 .dialog-footer {

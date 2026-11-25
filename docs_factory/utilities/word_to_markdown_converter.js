@@ -1031,72 +1031,167 @@ class WordToMarkdownConverter {
      * @returns {string} Converted markdown content
      */
     convertDocument(wordContent) {
-        let markdownContent = wordContent;
-
-        console.log('Starting Word to Markdown conversion...');
-
-        // Step 1: HIGHEST PRIORITY - Convert highly complex Word expressions with nested logic
-        markdownContent = this.convertComplexWordExpression(markdownContent);
-
-        // Step 2: PRIORITY - Convert .docx ternary expressions
-        markdownContent = this.convertDocxTernaryExpressions(markdownContent);
-
-        // Step 3: Convert INCLUDETEXT fields to {include("filename")} expressions  
-        markdownContent = this.convertIncludeFields(markdownContent);
-
-        // Step 4: Convert advanced expressions and formulas
-        markdownContent = this.convertAdvancedExpressions(markdownContent);
-
-        // Step 5: Convert nested IF statements (process from inside out)
-        markdownContent = this.convertNestedConditionals(markdownContent);
-
-        // Step 6: Convert IF conditionals (they may contain merge fields)
-        markdownContent = this.convertConditional(markdownContent);
-
-        // Step 7: Convert ASK and FILLIN fields to input prompts
-        markdownContent = this.convertInputFields(markdownContent);
-
-        // Step 8: Convert table-related fields
-        markdownContent = this.convertTableFields(markdownContent);
-
-        // Step 9: Convert remaining merge fields (including Unicode markers)
-        markdownContent = markdownContent.replace(/[«»]/g, ''); // Remove merge field markers
-
-        // Clean up triple braces (malformed expressions)
-        markdownContent = markdownContent.replace(/\{\{\{/g, '{{');
-        markdownContent = markdownContent.replace(/\}\}\}/g, '}}');
-
-        // Handle MERGEFIELD still present in ternary conditions
-        // Pattern: {{MERGEFIELD field === value ? "true" : "false"}}
-        markdownContent = markdownContent.replace(/\{\{MERGEFIELD\s+([^\s}]+)\s+(===?|!==?|>=?|<=?)\s*([^?]+)\s*\?/gi, (match, fieldName, operator, value) => {
-            const mapping = this.fieldMap.get(fieldName.trim());
-            const mappedField = mapping ? mapping.fieldName : fieldName.trim();
-            return `{{${mappedField} ${operator} ${value.trim()} ?`;
-        });
-
-        markdownContent = markdownContent.replace(/\{\s*MERGEFIELD\s+([^\s\\}]+)(\s*\\\*[^}]*)?\s*\}/gi, (match, fieldName) => {
-            return this.mapFieldName(fieldName.trim());
-        });
-
-        // Step 10: Convert other Word field types
-        markdownContent = this.convertOtherFields(markdownContent);
-
-        // Step 11: Convert basic formatting to markdown
-        markdownContent = this.convertFormatting(markdownContent);
-
-        // Step 12: Clean up and format
-        markdownContent = this.cleanupContent(markdownContent);
-
-        console.log('Word to Markdown conversion completed');
-
-        // Analyze any remaining unconverted expressions for future enhancement
-        const analysis = this.analyzeCommonDocxExpressions(markdownContent);
-        if (analysis.potentialConversions > 0) {
-            console.log(`Found ${analysis.potentialConversions} additional expressions that could be converted:`);
-            analysis.suggestions.forEach(suggestion => console.log(`- ${suggestion}`));
+        this.conversionWarnings = [];
+        this.conversionAdvisories = [];
+        const content = wordContent.replace(/[«≪]([^»≫]+)[»≫]/g, '{ MERGEFIELD $1 }');
+        const fieldStart = /\{\s*(?:(?:IF|MERGEFIELD|INCLUDETEXT|HYPERLINK|REF|DOCPROPERTY|DATE|TIME|PAGE|NUMPAGES|SET|COMPARE|ASK|FILLIN|STYLEREF|TOC|XE)\b|=)/gi;
+        let output = '';
+        let position = 0;
+        let match;
+        while ((match = fieldStart.exec(content))) {
+            output += content.slice(position, match.index);
+            const end = this.wordFieldEnd(content, match.index);
+            if (end < 0) {
+                const message = 'An unclosed Word field was preserved for manual review.';
+                this.conversionWarnings.push(message);
+                this.conversionAdvisories.push({ message, field: content.slice(match.index), start: output.length, text: content.slice(match.index) });
+                output += content.slice(match.index);
+                position = content.length;
+                break;
+            }
+            const field = content.slice(match.index, end + 1);
+            const warningStart = this.conversionWarnings.length;
+            const converted = this.wordFieldExpression(field);
+            const start = output.length;
+            if (converted === null) {
+                this.conversionWarnings.push(`A Word field could not be converted and was preserved for manual review: ${field}`);
+                output += field;
+            } else {
+                output += converted.markdown !== undefined ? converted.markdown : `{${converted.expression}}`;
+            }
+            for (const message of new Set(this.conversionWarnings.slice(warningStart))) {
+                this.conversionAdvisories.push({ message, field, start, text: output.slice(start) });
+            }
+            position = end + 1;
+            fieldStart.lastIndex = position;
         }
+        output += content.slice(position);
+        for (const advisory of this.conversionAdvisories) {
+            advisory.before = output.slice(Math.max(0, advisory.start - 80), advisory.start);
+            advisory.after = output.slice(advisory.start + advisory.text.length, advisory.start + advisory.text.length + 80);
+            advisory.line = output.slice(0, advisory.start).split('\n').length;
+        }
+        return output;
+    }
 
-        return markdownContent;
+    wordFieldEnd(text, start) {
+        let depth = 0;
+        for (let i = start; i < text.length; i++) {
+            if (text[i] === '{') depth++;
+            if (text[i] === '}' && --depth === 0) return i;
+        }
+        return -1;
+    }
+
+    wordFieldTokens(text) {
+        const tokens = [];
+        let i = 0;
+        while (i < text.length) {
+            if (/\s/.test(text[i])) { i++; continue; }
+            if (text[i] === '{') {
+                const end = this.wordFieldEnd(text, i);
+                if (end < 0) return null;
+                tokens.push({ type: 'field', value: text.slice(i, end + 1) });
+                i = end + 1;
+            } else if (text[i] === '"' || text[i] === '\u201c') {
+                const closingQuote = text[i] === '\u201c' ? '\u201d' : '"';
+                i++;
+                let value = '';
+                let closed = false;
+                while (i < text.length) {
+                    if (text[i] === '{') {
+                        const end = this.wordFieldEnd(text, i);
+                        if (end < 0) return null;
+                        value += text.slice(i, end + 1);
+                        i = end + 1;
+                    } else if (text[i] === '\\' && text[i + 1] === '"') {
+                        value += '"';
+                        i += 2;
+                    } else if (text[i] === closingQuote) {
+                        i++;
+                        closed = true;
+                        break;
+                    } else {
+                        value += text[i++];
+                    }
+                }
+                if (!closed) return null;
+                tokens.push({ type: 'text', value });
+            } else {
+                const found = text.slice(i).match(/^(?:<>|<=|>=|==|!=|[=<>?:]|[^\s{}"\u201c\u201d=<>?:]+)/);
+                if (!found) return null;
+                tokens.push({ type: 'word', value: found[0] });
+                i += found[0].length;
+            }
+        }
+        return tokens;
+    }
+
+    wordTextExpression(text) {
+        const pieces = [];
+        let position = 0;
+        while (position < text.length) {
+            const start = text.indexOf('{', position);
+            if (start < 0) break;
+            const end = this.wordFieldEnd(text, start);
+            if (end < 0) return null;
+            if (start > position) pieces.push(JSON.stringify(text.slice(position, start)));
+            const field = this.wordFieldExpression(text.slice(start, end + 1));
+            if (!field || field.expression === undefined) return null;
+            pieces.push(field.expression);
+            position = end + 1;
+        }
+        if (position < text.length) pieces.push(JSON.stringify(text.slice(position)));
+        return pieces.length ? pieces.join(' + ') : '""';
+    }
+
+    wordFieldExpression(field) {
+        const tokens = this.wordFieldTokens(field.slice(1, -1).trim());
+        if (!tokens || !tokens.length || tokens[0].type !== 'word') return null;
+        const kind = tokens[0].value.toUpperCase();
+        if (kind === 'MERGEFIELD') {
+            if (tokens.length < 2 || !['word', 'text'].includes(tokens[1].type)) return null;
+            if (tokens.length > 2 && !(tokens.length === 4 && tokens[2].value === '\\*' && /^MERGEFORMAT$/i.test(tokens[3].value))) return null;
+            const mapping = this.fieldMap.get(tokens[1].value);
+            const name = mapping ? mapping.fieldName : tokens[1].value;
+            return /^[A-Za-z_][A-Za-z0-9_]*$/.test(name) ? { expression: name } : null;
+        }
+        if (kind === 'IF') {
+            let args = tokens.slice(1);
+            if (args.length >= 2 && args[args.length - 2].value === '\\*' && /^MERGEFORMAT$/i.test(args[args.length - 1].value)) {
+                args = args.slice(0, -2);
+            }
+            if (args.length === 7 && args[3].value === '?' && args[5].value === ':') {
+                args = [args[0], args[1], args[2], args[4], args[6]];
+            }
+            if (args.length === 4) args.push({ type: 'text', value: '' });
+            if (args.length !== 5) return null;
+            const operators = { '=': '==', '==': '==', '<>': '!=', '!=': '!=', '<': '<', '>': '>', '<=': '<=', '>=': '>=' };
+            const operator = operators[args[1].value];
+            if (!operator) return null;
+            const operand = token => {
+                if (token.type === 'field') {
+                    const nested = this.wordFieldExpression(token.value);
+                    return nested && nested.expression !== undefined ? nested.expression : null;
+                }
+                if (token.type === 'text') return this.wordTextExpression(token.value);
+                if (/^-?\d+(?:\.\d+)?$/.test(token.value)) return token.value;
+                return token.type === 'word' ? JSON.stringify(token.value) : null;
+            };
+            const parts = [operand(args[0]), operand(args[2]), operand(args[3]), operand(args[4])];
+            if (parts.some(part => part === null)) return null;
+            if ([args[0], args[2]].some(token => token.type === 'text' && /^(?:true|false)$/i.test(token.value))) {
+                this.conversionWarnings.push('A Word IF compares text with "true" or "false"; verify the profile field type and comparison before publishing.');
+            }
+            return { expression: `ifThen(${parts[0]} ${operator} ${parts[1]}, ${parts[2]}, ${parts[3]})` };
+        }
+        if (kind === 'INCLUDETEXT' && tokens.length === 2 && tokens[1].type === 'text') {
+            return { expression: `include(${JSON.stringify(tokens[1].value)})` };
+        }
+        if (kind === 'HYPERLINK' && tokens.length === 3 && tokens[1].type === 'text' && tokens[2].type === 'text') {
+            return { markdown: `[${tokens[2].value}](${tokens[1].value})` };
+        }
+        return null;
     }
 
     /**
@@ -1265,7 +1360,7 @@ class WordToMarkdownConverter {
 
         const templateExpressionCount = (convertedContent.match(/\{[^}]+\}/g) || []).length;
         const includeExpressionCount = (convertedContent.match(/\{include\(/g) || []).length;
-        const conditionalExpressionCount = (convertedContent.match(/\{[^}]*\?[^}]*:[^}]*\}/g) || []).length;
+        const conditionalExpressionCount = (convertedContent.match(/\{ifThen\s*\(/g) || []).length;
         const docxTernaryCount = (originalContent.match(/[^{}]+\s*\?\s*"[^"]+"\s*:\s*"[^"]+"/g) || []).length;
 
         // Extract unique field names that were converted
@@ -1319,27 +1414,7 @@ class WordToMarkdownConverter {
      * @returns {Array} Array of warning messages
      */
     generateWarnings(originalContent, convertedContent) {
-        const warnings = [];
-
-        // Check for unconverted field patterns
-        const unconvertedFields = originalContent.match(/\{[^}]*\}/g) || [];
-        const remainingFields = convertedContent.match(/\{[^}]*\}/g) || [];
-
-        if (remainingFields.length > 0) {
-            warnings.push(`${remainingFields.length} field(s) may not have been converted properly: ${remainingFields.slice(0, 3).join(', ')}`);
-        }
-
-        // Check for nested conditionals that might need manual review
-        const nestedIfCount = (originalContent.match(/\{\s*IF[^}]*\{[^}]*IF/gi) || []).length;
-        if (nestedIfCount > 0) {
-            warnings.push(`${nestedIfCount} nested conditional(s) detected - please review for accuracy`);
-        }
-
-        // Check for complex expressions that might need manual review
-        const complexExpressions = (convertedContent.match(/\$\{[^}]{50,}\}/g) || []).length;
-        if (complexExpressions > 0) {
-            warnings.push(`${complexExpressions} complex expression(s) generated - please review for correctness`);
-        }
+        const warnings = [...(this.conversionWarnings || [])];
 
         // Check for unmapped fields - calculate directly without recursive call
         const convertedFieldNames = new Set();

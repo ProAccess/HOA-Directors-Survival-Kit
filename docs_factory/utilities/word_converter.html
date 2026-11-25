@@ -281,33 +281,29 @@ Example Word conditional: {IF {MERGEFIELD has_manager}= &quot;true&quot; ? &quot
             // Create stats
             statsContainer.innerHTML = `
                 <div class="stat-item">
-                    <div class="stat-number">${report.originalMergeFields}</div>
+                    <div class="stat-number">${report.original.mergeFields}</div>
                     <div class="stat-label">Word Merge Fields</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-number">${report.originalConditionals}</div>
+                    <div class="stat-number">${report.original.conditionals}</div>
                     <div class="stat-label">Word Conditionals</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-number">${report.convertedExpressions}</div>
-                    <div class="stat-label">JS Template Expressions</div>
+                    <div class="stat-number">${report.converted.templateExpressions}</div>
+                    <div class="stat-label">Template Expressions</div>
                 </div>
                 <div class="stat-item">
-                    <div class="stat-number">${report.fieldsUsed.length}</div>
+                    <div class="stat-number">${report.fieldMappings.available.length}</div>
                     <div class="stat-label">Available Field Mappings</div>
                 </div>
             `;
             
             // Show available field mappings
-            reportDetails.innerHTML = `
-                <h4>Available Field Mappings:</h4>
-                <p style="font-size: 12px; color: #666; line-height: 1.4;">
-                    ${report.fieldsUsed.join(', ')}
-                </p>
-                <p style="font-size: 12px; color: #666; margin-top: 10px;">
-                    <strong>Conversion completed at:</strong> ${new Date(report.timestamp).toLocaleString()}
-                </p>
-            `;
+            reportDetails.textContent = [
+                'Available field mappings: ' + report.fieldMappings.available.join(', '),
+                ...report.warnings,
+                'Conversion completed at: ' + new Date(report.timestamp).toLocaleString()
+            ].join('\n');
             
             reportDiv.style.display = 'block';
         }

@@ -6844,6 +6844,188 @@ setTimeout(() => {
             }, autoSaveInterval);
         }
 
+        const wordConversionWarnings = {
+            popup: null,
+            messages: [],
+            groups: [],
+            template: null,
+            editor: null,
+            status: '',
+            start() {
+                this.clearLocations();
+                this.messages = [];
+                this.groups = [];
+                this.template = null;
+                this.status = 'Converting Word document...';
+                this.open();
+            },
+            open() {
+                if (!this.popup || this.popup.closed) {
+                    const screen = window.screen;
+                    const width = Math.min(parseFloat('<?php echo $dlg_width_normal; ?>'), screen.availWidth);
+                    const height = Math.min(800, screen.availHeight);
+                    const left = (screen.availLeft || 0) + screen.availWidth - width;
+                    const top = screen.availTop || 0;
+                    this.popup = window.open('', '_blank',
+                        `popup=yes,width=${width},height=${height},left=${left},top=${top},scrollbars=yes,resizable=yes`);
+                    if (!this.popup) {
+                        console.warn('The Word conversion warnings window was blocked by the browser.');
+                        return false;
+                    }
+                    const doc = this.popup.document;
+                    doc.title = 'Word conversion warnings';
+                    doc.documentElement.lang = 'en';
+                    const style = doc.createElement('style');
+                    style.textContent = `
+                        * { box-sizing: border-box; }
+                        html, body { height: 100%; margin: 0; }
+                        body { display: flex; flex-direction: column; font: 16px/1.5 Arial, sans-serif; color: #222; background: white; }
+                        header { padding: 14px 18px; background: #875000; color: white; }
+                        h1 { margin: 0; font-size: 22px; }
+                        header, footer { flex: 0 0 auto; }
+                        main { flex: 1 1 auto; min-height: 0; overflow: auto; overflow-wrap: anywhere; padding: 16px 20px; }
+                        li { margin-bottom: 14px; white-space: pre-wrap; }
+                        footer { padding: 10px 18px; background: #f4f4f4; border-top: 1px solid #ddd; text-align: right; }
+                        button { padding: 8px 18px; font: inherit; cursor: pointer; }
+                        .occurrence { display: block; width: 100%; margin-top: 8px; text-align: left; white-space: pre-wrap; overflow-wrap: anywhere; }
+                        pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+                    `;
+                    doc.head.append(style);
+                    const header = doc.createElement('header');
+                    const title = doc.createElement('h1');
+                    title.textContent = 'Word conversion warnings';
+                    header.append(title);
+                    const main = doc.createElement('main');
+                    const footer = doc.createElement('footer');
+                    const close = doc.createElement('button');
+                    close.textContent = 'Close';
+                    close.addEventListener('click', () => this.popup.close());
+                    footer.append(close);
+                    doc.body.replaceChildren(header, main, footer);
+                }
+                this.render();
+                this.popup.focus();
+                return true;
+            },
+            render() {
+                if (!this.popup || this.popup.closed) return;
+                const doc = this.popup.document;
+                const main = doc.querySelector('main');
+                const scrollTop = main.scrollTop;
+                const status = doc.createElement('p');
+                const occurrences = this.groups.reduce((total, group) => total + group.occurrences.length, 0);
+                status.textContent = this.status + (this.groups.length ?
+                    ` ${this.groups.length} distinct Word field(s), ${occurrences} occurrence(s).` : '');
+                const list = doc.createElement('ol');
+                for (const message of this.messages) {
+                    const item = doc.createElement('li');
+                    item.textContent = message;
+                    list.append(item);
+                }
+                for (const group of this.groups) {
+                    const item = doc.createElement('li');
+                    const heading = doc.createElement('strong');
+                    heading.textContent = `${group.occurrences.length} occurrence(s): ${group.reasons.join(' ')}`;
+                    const field = doc.createElement('pre');
+                    field.textContent = group.field;
+                    item.append(heading, field);
+                    group.occurrences.forEach((occurrence, index) => {
+                        const link = doc.createElement('button');
+                        link.className = 'occurrence';
+                        link.textContent = `Occurrence ${index + 1}, original Markdown line ${occurrence.line}\n` +
+                            `${occurrence.before}[ISSUE]${occurrence.after}`;
+                        link.addEventListener('click', () => this.goTo(occurrence));
+                        item.append(link);
+                    });
+                    list.append(item);
+                }
+                const notice = doc.createElement('p');
+                notice.setAttribute('role', 'status');
+                notice.id = 'word-warning-navigation-status';
+                notice.textContent = this.editor ? 'Click an occurrence to select it in the editor.' :
+                    'Copy Template to Editor to enable navigation to each occurrence.';
+                main.replaceChildren(status, list, notice);
+                main.scrollTop = scrollTop;
+            },
+            setAdvisories(advisories, template) {
+                this.clearLocations();
+                this.template = template;
+                const groups = new Map();
+                for (const advisory of advisories) {
+                    let group = groups.get(advisory.field);
+                    if (!group) {
+                        group = { field: advisory.field, reasons: [], occurrences: [] };
+                        groups.set(advisory.field, group);
+                    }
+                    const reason = advisory.message.includes('could not be converted') ?
+                        'Word field preserved for manual review.' : advisory.message;
+                    if (!group.reasons.includes(reason)) group.reasons.push(reason);
+                    if (!group.occurrences.some(item => item.start === advisory.start)) {
+                        group.occurrences.push({ ...advisory, marker: null });
+                    }
+                }
+                this.groups = [...groups.values()];
+                this.render();
+                if ((!this.popup || this.popup.closed) && advisories.length) {
+                    this.add([]);
+                }
+            },
+            clearLocations() {
+                for (const group of this.groups) {
+                    for (const occurrence of group.occurrences) occurrence.marker?.clear();
+                }
+                this.editor = null;
+            },
+            bindEditor(cm, template) {
+                this.clearLocations();
+                if (template !== this.template) {
+                    this.render();
+                    return;
+                }
+                this.editor = cm;
+                for (const group of this.groups) {
+                    for (const occurrence of group.occurrences) {
+                        occurrence.marker = cm.markText(cm.posFromIndex(occurrence.start),
+                            cm.posFromIndex(occurrence.start + occurrence.text.length));
+                    }
+                }
+                this.render();
+            },
+            goTo(occurrence) {
+                const notice = this.popup.document.getElementById('word-warning-navigation-status');
+                const location = occurrence.marker?.find();
+                if (!this.editor || !location || theEditor?.codemirror !== this.editor) {
+                    notice.textContent = 'This occurrence is not available in the editor. Copy the converted template to the editor first; removed issues or replaced documents cannot be located.';
+                    return;
+                }
+                this.editor.setSelection(location.from, location.to);
+                this.editor.scrollIntoView(location, 100);
+                window.focus();
+                this.editor.focus();
+                notice.textContent = 'Selected occurrence in the editor.';
+            },
+            add(messages) {
+                this.messages = [...new Set([...this.messages, ...messages])];
+                this.render();
+                if (!this.popup || this.popup.closed) {
+                    showAlert(
+                        this.messages.map(escapeHtml).join('<br>') +
+                        this.groups.map(group => '<p>' + escapeHtml(`${group.occurrences.length} occurrence(s): ${group.reasons.join(' ')}`) +
+                            '</p><pre style="white-space:pre-wrap;overflow-wrap:anywhere;">' + escapeHtml(group.field) + '</pre>' +
+                            group.occurrences.map(item => '<p>' + escapeHtml(`Original Markdown line ${item.line}: ${item.before}[ISSUE]${item.after}`) + '</p>').join('')
+                        ).join('') +
+                        '<p>Allow popups for this site to keep warnings beside the editor.</p>' +
+                        '<button type="button" class="dialog-button" onclick="wordConversionWarnings.open()">Open warnings window</button>',
+                        'Word conversion warnings', 'warning');
+                }
+            },
+            finish(status = 'Conversion complete.') {
+                this.status = status + (this.messages.length || this.groups.length ? ' Keep this window open while editing.' :
+                    status === 'Conversion complete.' ? ' No conversion warnings.' : '');
+                this.render();
+            }
+        };
+
         // Open Word to Markdown Converter in a dialog
         function openWordConverter() {
             // Close the main file dropdown first
@@ -6874,7 +7056,7 @@ setTimeout(() => {
                         </button>
                         <div id="manualXmlSection" style="display: none; border: 1px solid #ddd; border-radius: 4px; padding: 15px; background: #f8f9fa;">
                             <textarea id="wordContent" style="width: 100%; height: 150px; padding: 10px; border: 1px solid #ccc; border-radius: 4px; margin-bottom: 10px;" placeholder="Paste Word document XML here for manual processing..."></textarea>
-                            <button onclick="createMarkdownTemplate()" class="dialog-button" style="margin-right: 10px;">Create Markdown Template</button>
+                            <button onclick="createMarkdownTemplate(true)" class="dialog-button" style="margin-right: 10px;">Create Markdown Template</button>
                         </div>
                     </div>
                     
@@ -6896,6 +7078,7 @@ setTimeout(() => {
                     <div style="margin-bottom: 15px;">
                         <button onclick="copyToEditor()" class="dialog-button" style="margin-right: 10px;">Copy Template to Editor</button>
                         <button onclick="clearConverter()" class="dialog-button" style="margin-right: 10px;">Clear All</button>
+                        <button onclick="wordConversionWarnings.open()" class="dialog-button">Open Warnings Window</button>
                     </div>
                 </div>
             `;
@@ -7011,6 +7194,8 @@ setTimeout(() => {
                 return;
             }
 
+            wordConversionWarnings.start();
+
             // Show unified progress bar for Step 1
             const progressResult = createUnifiedProgressBar();
             const progressContainer = progressResult.container;
@@ -7072,6 +7257,9 @@ setTimeout(() => {
                             if (data.conversionLog && data.conversionLog.length > 0) {
                                 console.log('Conversion log:', data.conversionLog);
                             }
+                            if (data.warnings && data.warnings.length) {
+                                wordConversionWarnings.add(data.warnings);
+                            }
 
                             updateUnifiedProgress(55, 'Preparing Step 2: JavaScript template conversion...');
 
@@ -7082,12 +7270,14 @@ setTimeout(() => {
                             }, 500);
                         } else {
                             console.error('Server error:', data.error);
+                            wordConversionWarnings.finish('Extraction failed: ' + (data.error || 'Unknown server error'));
                             alert('Error during field codes extraction: ' + (data.error || 'Unknown server error'));
                         }
                     })
                     .catch(error => {
                         updateUnifiedProgress(0, 'Error during field code extraction');
                         console.error('AJAX error:', error);
+                        wordConversionWarnings.finish('Extraction failed: ' + error.message);
                         alert('Error during field codes extraction: ' + error.message);
                     });
 
@@ -7116,6 +7306,7 @@ setTimeout(() => {
                     } catch (error) {
                         hideUnifiedProgressBar();
                         console.error('Extraction error:', error);
+                        wordConversionWarnings.finish('Extraction failed: ' + error.message);
                         alert('Error during field codes extraction: ' + error.message);
                     }
                 }, 50);
@@ -7533,6 +7724,8 @@ setTimeout(() => {
                 return;
             }
 
+            wordConversionWarnings.start();
+
             // Start unified progress or show simple indicator if not in unified flow
             if (document.getElementById('unifiedProgressContainer')) {
                 updateUnifiedProgress(60, `Importing "${file.name}"...`);
@@ -7559,6 +7752,10 @@ setTimeout(() => {
                 const documentEntry = zipContent.file('word/document.xml');
                 if (!documentEntry) throw new Error('The DOCX archive does not contain word/document.xml.');
                 const documentXml = await documentEntry.async('text');
+                const numberingEntry = zipContent.file('word/numbering.xml');
+                const stylesEntry = zipContent.file('word/styles.xml');
+                const numberingXml = numberingEntry ? await numberingEntry.async('text') : '';
+                const stylesXml = stylesEntry ? await stylesEntry.async('text') : '';
                 updateUnifiedProgress(30, 'Extracting Word text and field codes...');
                 console.log('Extracted document.xml');
 
@@ -7569,6 +7766,8 @@ setTimeout(() => {
                 const formData = new FormData();
                 formData.append('action', 'convertWordXmlToFieldCodes');
                 formData.append('xmlContent', documentXml);
+                formData.append('numberingXml', numberingXml);
+                formData.append('stylesXml', stylesXml);
 
                 try {
                     // Make AJAX request to server-side processor
@@ -7586,6 +7785,9 @@ setTimeout(() => {
                     Logger.debug('DOCX Import - Full server response keys:', Object.keys(data));
 
                     if (data.success) {
+                        if (data.warnings && data.warnings.length) {
+                            wordConversionWarnings.add(data.warnings);
+                        }
                         // Server returns 'content' field, not 'result'  
                         const extractedText = data.content || data.result || '';
                         console.log('Server-side XML processing successful');
@@ -7635,6 +7837,7 @@ setTimeout(() => {
                     } else {
                         // Server-side processing failed, fall back to client-side
                         console.warn('Server-side processing failed:', data.error);
+                        wordConversionWarnings.add(['Word extraction failed: ' + (data.error || 'Unknown error') + '. Basic fallback extraction may lose list formatting and field codes; review the output carefully.']);
                         console.log('Falling back to client-side processing...');
 
                         const extractedText = extractTextFromDocumentXml(documentXml);
@@ -7669,6 +7872,7 @@ setTimeout(() => {
                 } catch (serverError) {
                     // AJAX or server error, fall back to client-side processing
                     console.warn('Server request failed:', serverError);
+                    wordConversionWarnings.add(['Word extraction failed: ' + serverError.message + '. Basic fallback extraction may lose list formatting and field codes; review the output carefully.']);
                     console.log('Falling back to client-side processing...');
 
                     const extractedText = extractTextFromDocumentXml(documentXml);
@@ -7704,6 +7908,7 @@ setTimeout(() => {
 
             } catch (error) {
                 console.error('Error importing DOCX file:', error);
+                wordConversionWarnings.finish('Import failed: ' + error.message);
 
                 // Update progress if we're in a unified progress flow
                 if (document.getElementById('unifiedProgressContainer')) {
@@ -8087,6 +8292,7 @@ setTimeout(() => {
 
                 // Insert into the editor
                 theEditor.value(template);
+                wordConversionWarnings.bindEditor(theEditor.codemirror, template);
 
                 // Mark document as changed
                 isDocumentChanged = true;
@@ -8101,8 +8307,6 @@ setTimeout(() => {
                         theEditor.focus();
                     }
                 }, 100);
-
-                showAlert('Template copied to editor successfully!', 'Success', 'success');
 
             } catch (error) {
                 console.error('Error copying to editor:', error);
@@ -8123,7 +8327,7 @@ setTimeout(() => {
         }
 
         // Two-step Word document conversion with unified progress tracking
-        async function createMarkdownTemplate() {
+        async function createMarkdownTemplate(startNewReport = false) {
             console.log('🔄 Starting enhanced client-side Word document conversion...');
 
             // Get converted content from textarea
@@ -8132,6 +8336,7 @@ setTimeout(() => {
                 alert('Please convert a Word document first using the conversion dialog.');
                 return;
             }
+            if (startNewReport) wordConversionWarnings.start();
 
             // Check if unified progress is already running (from Step 1)
             let progressContainer = document.getElementById('unifiedProgressContainer');
@@ -8179,6 +8384,8 @@ setTimeout(() => {
 
                 // Update the Markdown Template textarea with the converted result
                 markdownTemplateTextarea.value = convertedResult;
+                wordConversionWarnings.setAdvisories(converter.conversionAdvisories, convertedResult);
+                wordConversionWarnings.finish();
 
                 updateProgress(95, 'Template ready!');
 
@@ -8204,6 +8411,7 @@ setTimeout(() => {
 
             } catch (error) {
                 console.error('❌ Enhanced conversion failed:', error);
+                wordConversionWarnings.finish('Conversion failed: ' + error.message);
 
                 // Show error state
                 progressFill.style.background = '#f44336';

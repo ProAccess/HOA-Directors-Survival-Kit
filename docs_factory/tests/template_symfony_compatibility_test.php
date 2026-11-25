@@ -22,6 +22,8 @@ foreach ([
     ['"3" + "2"', '32'],
     ['0.135 + ifThen((pools + hot_tubs) > 0, 0.02, 0) + ifThen((tennis_courts + pickle_ball_courts) > 0, 0.005, 0)', 0.14],
     ['ifThen(true, "Address: ", "") + dwelling_type + " HOA"', 'Address: home HOA'],
+    ['ifThen(dwelling_type == "home", "Hello " + dwelling_type + "!", "")', 'Hello home!'],
+    ['ifThen(dwelling_type != "home", ifThen(pickle_ball_courts == 1, "One", "Many"), "California")', 'California'],
     ['ifThen(true, 2, 0) + ifThen(false, 5, 3)', 5],
     ['pools * 12', 0],
     ['requireFieldMin(pools, 0, "required")', 'required'],
