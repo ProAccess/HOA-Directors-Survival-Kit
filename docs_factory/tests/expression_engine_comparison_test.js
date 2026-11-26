@@ -37,7 +37,36 @@ context.appendClientAdaptiveTopicTrace = () => {};
 // Each case includes the authoritative Symfony outcome. Disagreements are
 // reported, not treated as desired behavior; later fixes can make them match.
 const cases = [
+    {name: 'numeric negation call', expression: 'ifThen(!hasText(value, "self"), "managed", "")', values: {value: 'professional'}, expected: 'managed'},
+    {name: 'numeric negation false', expression: 'ifThen(!hasText(value, "self"), "managed", "")', values: {value: 'self-managed'}, expected: ''},
+    {name: 'numeric repeated negation', expression: '!!hasText(value, "self")', values: {value: 'self-managed'}, expected: true},
+    {name: 'numeric negation prose', expression: 'ifThen(!false, "Keep ! and !=!", "")', values: {}, expected: 'Keep ! and !=!'},
+    {name: 'numeric negation grouping', expression: '!(true && false)', values: {}, expected: true},
+    {name: 'text edge left', expression: 'left(3, "Redwood")', values: {}, expected: 'Red'},
+    {name: 'text edge right', expression: 'right(4, "Redwood")', values: {}, expected: 'wood'},
+    {name: 'text edge zero', expression: 'right(0, "Redwood")', values: {}, expected: ''},
+    {name: 'text edge oversized', expression: 'left(99, "Redwood")', values: {}, expected: 'Redwood'},
+    {name: 'text edge right oversized', expression: 'right(99, "Redwood")', values: {}, expected: 'Redwood'},
+    {name: 'text edge left zero', expression: 'left(0, "Redwood")', values: {}, expected: ''},
+    {name: 'text edge empty', expression: 'right(2, "")', values: {}, expected: ''},
+    {name: 'text edge Unicode left', expression: 'left(2, "é😀Z")', values: {}, expected: 'é😀'},
+    {name: 'text edge Unicode right', expression: 'right(2, "Aé😀")', values: {}, expected: 'é😀'},
+    {name: 'text edge spaces', expression: 'left(2, " A ")', values: {}, expected: ' A'},
+    {name: 'text edge newline', expression: 'right(2, "A\\nB")', values: {}, expected: '\nB'},
+    {name: 'text edge number', expression: 'right(2, 2025)', values: {}, expected: '25'},
+    {name: 'text edge null', expression: 'left(2, null)', values: {}, expected: ''},
+    {name: 'text edge false', expression: 'left(2, false)', values: {}, expected: ''},
+    {name: 'text edge padding', expression: 'right(2, "00" + (6 - 1))', values: {}, expected: '05'},
+    {name: 'text edge previous year', expression: 'right(2, "00" + (new Date().getFullYear() - 1))', values: {}, expected: String(new Date().getFullYear() - 1).slice(-2)},
+    {name: 'text edge negative', expression: 'left(-1, "abc")', values: {}, error: true},
+    {name: 'text edge fractional', expression: 'right(1.5, "abc")', values: {}, error: true},
+    {name: 'text edge text count', expression: 'right("2", "abc")', values: {}, error: true},
+    {name: 'text edge bool count', expression: 'left(true, "abc")', values: {}, error: true},
+    {name: 'text edge unsafe count', expression: 'left(9007199254740992, "abc")', values: {}, error: true},
+    {name: 'text edge array', expression: 'right(2, value)', values: {value: ['a']}, error: true},
     {name: 'arithmetic', expression: '3 + 2', values: {}, expected: 5},
+    {name: 'numeric Word current year minus two', expression: 'new Date().getFullYear() - 2', values: {}, expected: new Date().getFullYear() - 2},
+    {name: 'numeric Word year in conditional text', expression: 'ifThen(true, "Year: " + (new Date().getFullYear() - 2) + ".", "")', values: {}, expected: 'Year: ' + (new Date().getFullYear() - 2) + '.'},
     {name: 'numeric strings', expression: 'a + b', values: {a: '14', b: '10'}, types: {a: 'number', b: 'number'}, expected: 24},
     {name: 'untyped numeric strings', expression: 'a + b', values: {a: '14', b: '10'}, expected: 24},
     {name: 'numeric formatted field', expression: 'amount + 1', values: {amount: ' $1,200.50% '}, types: {amount: 'number'}, expected: 1201.5},
@@ -92,6 +121,16 @@ const cases = [
     {name: 'chained conditional zero', expression: 'ifThenElse("0", "first", true, "second", "last")', values: {}, expected: 'second'},
     {name: 'chained conditional fallback', expression: 'ifThenElse(false, "first", "0", "second", "last")', values: {}, expected: 'last'},
     {name: 'chained conditional no fallback', expression: 'ifThenElse(false, "first")', values: {}, expected: ''},
+    {name: 'firstMatch first match wins', expression: 'firstMatch(true, "first", true, "second", "last")', values: {}, expected: 'first'},
+    {name: 'firstMatch later match', expression: 'firstMatch(false, "first", true, "second", "last")', values: {}, expected: 'second'},
+    {name: 'firstMatch fallback', expression: 'firstMatch(false, "first", false, "second", "last")', values: {}, expected: 'last'},
+    {name: 'firstMatch no fallback', expression: 'firstMatch(false, "first", false, "second")', values: {}, expected: ''},
+    {name: 'firstMatch zero condition', expression: 'firstMatch("0", "first", true, "second")', values: {}, expected: 'second'},
+    {name: 'firstMatch single pair', expression: 'firstMatch(true, "first")', values: {}, expected: 'first'},
+    {name: 'firstMatch zero result', expression: 'firstMatch(true, 0, true, 4, 9)', values: {}, expected: 0},
+    {name: 'firstMatch nested alias', expression: 'firstMatch(true, ifThenElse(false, "first", true, "second"), "last")', values: {}, expected: 'second'},
+    {name: 'firstMatch alias nesting', expression: 'ifThenElse(true, firstMatch(false, "first", true, "second"), "last")', values: {}, expected: 'second'},
+    {name: 'firstMatch arithmetic', expression: 'firstMatch(false, 2, true, 3, 0) + 2', values: {}, expected: 5},
     {name: 'nested conditionals', expression: 'ifThen(true, ifThenElse("0", "first", true, "second"), "no")', values: {}, expected: 'second'},
     {name: 'negative rounding', expression: 'round(-1.5)', values: {}, expected: -2},
     {name: 'positive rounding', expression: 'round(1.5)', values: {}, expected: 2},
@@ -144,6 +183,26 @@ const cases = [
     {name: 'required minimum null error', expression: 'requireFieldMin(value, 3, null)', values: {value: '2'}, expected: null},
     {name: 'required range null error', expression: 'requireFieldRange(value, 2, 4, null)', values: {value: '5'}, expected: null},
 ];
+for (const test of cases.filter(test => test.name.startsWith('firstMatch '))) {
+    cases.push({...test, name: test.name.replace('firstMatch ', 'firstMatch compatibility '),
+        expression: test.expression.replace(/\bfirstMatch\(/g, 'ifThenElse(')});
+}
+assert.ok(source.includes("['{firstMatch("), 'The insertion picker must offer firstMatch.');
+assert.ok(source.includes('Backward-compatible alias of firstMatch()'), 'The picker must explain the old name.');
+const catalogStart = source.indexOf('        const _functions = [');
+const catalogEnd = source.indexOf('\n        ]', catalogStart) + '\n        ]'.length;
+const pickerContext = vm.createContext({});
+vm.runInContext(source.slice(catalogStart, catalogEnd) + '\nthis.catalog = _functions;', pickerContext);
+const preferredEntry = pickerContext.catalog.find(entry => entry[0].startsWith('{firstMatch('));
+assert.ok(preferredEntry, 'The function catalog must parse and expose the preferred insertion signature.');
+assert.match(preferredEntry[1], /first true condition/);
+assert.match(preferredEntry[1], /fallback/);
+assert.match(preferredEntry[1], /specific conditions first/);
+for (const name of ['left', 'right']) {
+    const entry = pickerContext.catalog.find(entry => entry[0] === `{${name}(count, text)}`);
+    assert.ok(entry, `The picker must expose ${name} with count first.`);
+    assert.match(entry[1], /Zero returns empty text/);
+}
 
 for (const [label, value, valid] of [
     ['blank', '', false], ['whitespace', '  ', false], ['null', null, false],
@@ -201,6 +260,17 @@ for (const [scenario, overrides] of [
 const backend = spawnSync(php, ['-r', `
     require 'vendor/autoload.php';
     require 'docs_factory/config.php';
+    $catalog = getUnifiedTemplateFunctions();
+    if (!isset($catalog['firstMatch'], $catalog['ifThenElse'])) {
+        throw new RuntimeException('Conditional aliases must both be in the catalog.');
+    }
+    if ($catalog['firstMatch']['jsImplementation'] !== $catalog['ifThenElse']['jsImplementation']) {
+        throw new RuntimeException('Conditional aliases must share the catalog implementation.');
+    }
+    $available = (new HOAKit\\TemplateExpressionHandler())->getAvailableFunctions();
+    foreach (['firstMatch', 'ifThenElse', 'left', 'right'] as $name) {
+        if (!in_array($name, $available, true)) throw new RuntimeException("Missing function: $name");
+    }
     $cases = json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
     $results = [];
     foreach ($cases as $case) {
@@ -267,7 +337,7 @@ for (const [index, test] of cases.entries()) {
     }
     const differs = symfony.success !== js.success ||
         (symfony.success && !Object.is(symfony.result, js.result));
-    if (matched.has(test.name) || test.name.startsWith('profile ') || test.name.startsWith('numeric ')) {
+    if (matched.has(test.name) || test.name.startsWith('profile ') || test.name.startsWith('numeric ') || test.name.startsWith('firstMatch ') || test.name.startsWith('text edge ')) {
         assert.equal(differs, false, `${test.name}: JavaScript must match Symfony`);
     }
     if (differs) {
@@ -281,6 +351,10 @@ for (const [index, test] of cases.entries()) {
 context.fields = {amount: {type: 'number'}};
 assert.throws(() => context.evaluateWithJavaScript('requireFieldLength(value, 1, "short")', {value: '\ud800'}),
     /valid Unicode text/, 'Unpaired surrogates must not be counted as valid characters.');
+assert.throws(() => context.right(1, '\ud800'), /valid Unicode text/);
+for (const count of [NaN, Infinity, -Infinity]) {
+    assert.throws(() => context.left(count, 'abc'), /nonnegative whole-number count/);
+}
 for (const value of [Infinity, -Infinity, NaN]) {
     assert.equal(context.requireFieldMin(value, 0, 'invalid'), 'invalid');
     assert.equal(context.requireFieldRange(value, 0, 10, 'invalid'), 'invalid');

@@ -110,6 +110,9 @@
   },
   "suggestions": {
     "common_typos": {
+      "left": ["Left", "LEFT"],
+      "right": ["Right", "RIGHT"],
+      "firstMatch": ["firstmatch", "first_match", "FirstMatch"],
       "assn_name": ["asn_name", "assoc_name", "association_name"],
       "yearsSince": ["years_since", "yearSince", "yearsFrom"],
       "numberToWords": ["number_to_words", "numToWords", "toWords"],

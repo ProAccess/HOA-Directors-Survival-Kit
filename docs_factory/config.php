@@ -1860,7 +1860,7 @@ function findIncludeFile(string $filename, string $currentTemplateDir = ''): arr
  */
 function getUnifiedTemplateFunctions(): array
 {
-    return [
+    $functions = [
         'conditional' => [
             'name' => 'conditional',
             'signature' => 'expression ? "Text_if_true" : "Text_if_false"',
@@ -2012,11 +2012,11 @@ function getUnifiedTemplateFunctions(): array
             'jsImplementation' => 'return "[numberToWords requires full template processing]";'
         ],
 
-        'ifThenElse' => [
-            'name' => 'ifThenElse',
-            'signature' => 'ifThenElse(cond1, value1, cond2, value2, ..., elseValue)',
-            'description' => 'Checks condition/value pairs in order and returns the first matching value, with optional final else value.',
-            'example' => 'ifThenElse(zip > 94000, "Northern CA", zip > 90000, "Central CA", "Southern CA")',
+        'firstMatch' => [
+            'name' => 'firstMatch',
+            'signature' => 'firstMatch(cond1, value1, cond2, value2, ..., fallback)',
+            'description' => 'Tests condition/value pairs from left to right and returns the first matching value. Put specific conditions first. Returns the optional final fallback, or empty text if omitted. Prefer ifThen() for a single condition.',
+            'example' => 'firstMatch(zip > 94000, "Northern CA", zip > 90000, "Central CA", "Southern CA")',
             'parameters' => [
                 ['name' => 'cond1', 'type' => 'boolean', 'description' => 'First condition'],
                 ['name' => 'value1', 'type' => 'any', 'description' => 'Returned when first condition is true'],
@@ -2024,10 +2024,32 @@ function getUnifiedTemplateFunctions(): array
                 ['name' => 'value2', 'type' => 'any', 'description' => 'Returned when second condition is true'],
                 ['name' => 'elseValue', 'type' => 'any', 'description' => 'Optional fallback when no conditions match']
             ],
-            'phpImplementation' => 'ifThenElse',
+            'phpImplementation' => 'firstMatch',
             'jsImplementation' => 'if (arguments.length < 2) return ""; const args = Array.from(arguments); const hasElse = args.length % 2 === 1; const pairLimit = hasElse ? args.length - 1 : args.length; for (let i = 0; i < pairLimit; i += 2) { if (args[i]) return args[i + 1]; } return hasElse ? args[args.length - 1] : "";'
         ]
     ];
+    foreach (['left' => 'first', 'right' => 'last'] as $name => $direction) {
+        $functions[$name] = [
+            'name' => $name,
+            'signature' => "$name(count, text)",
+            'description' => "Returns the $direction count Unicode characters, preserving spaces. Count comes first and must be a nonnegative whole number. Zero returns empty text; oversized counts return all text.",
+            'example' => $name === 'left' ? 'left(3, "Redwood")' : 'right(2, "00" + (new Date().getFullYear() - 1))',
+            'parameters' => [
+                ['name' => 'count', 'type' => 'number', 'description' => 'Nonnegative whole-number character count'],
+                ['name' => 'text', 'type' => 'string', 'description' => 'Text from which to take characters']
+            ],
+            'phpImplementation' => $name,
+            'jsImplementation' => "return templateTextEdge(count, text, '$name');"
+        ];
+    }
+    $functions['ifThenElse'] = array_replace($functions['firstMatch'], [
+        'name' => 'ifThenElse',
+        'signature' => 'ifThenElse(cond1, value1, cond2, value2, ..., elseValue)',
+        'description' => 'Backward-compatible alias of firstMatch(), with identical arguments and results. Existing templates do not need changes; prefer firstMatch() for new expressions.',
+        'example' => 'ifThenElse(zip > 94000, "Northern CA", zip > 90000, "Central CA", "Southern CA")',
+        'phpImplementation' => 'ifThenElse'
+    ]);
+    return $functions;
 }
 
 /**

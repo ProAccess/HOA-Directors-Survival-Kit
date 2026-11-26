@@ -1136,9 +1136,10 @@ class WordToMarkdownConverter {
             const end = this.wordFieldEnd(text, start);
             if (end < 0) return null;
             if (start > position) pieces.push(JSON.stringify(text.slice(position, start)));
-            const field = this.wordFieldExpression(text.slice(start, end + 1));
+            const sourceField = text.slice(start, end + 1);
+            const field = this.wordFieldExpression(sourceField);
             if (!field || field.expression === undefined) return null;
-            pieces.push(field.expression);
+            pieces.push(/^\{\s*=/.test(sourceField) ? `(${field.expression})` : field.expression);
             position = end + 1;
         }
         if (position < text.length) pieces.push(JSON.stringify(text.slice(position)));
@@ -1146,9 +1147,22 @@ class WordToMarkdownConverter {
     }
 
     wordFieldExpression(field) {
-        const tokens = this.wordFieldTokens(field.slice(1, -1).trim());
+        const instruction = field.slice(1, -1).trim();
+        if (instruction.startsWith('=')) {
+            const expression = this.wordArithmeticExpression(instruction.slice(1));
+            return expression === null ? null : { expression };
+        }
+        const tokens = this.wordFieldTokens(instruction);
         if (!tokens || !tokens.length || tokens[0].type !== 'word') return null;
         const kind = tokens[0].value.toUpperCase();
+        if (kind === 'DATE') {
+            const args = tokens.slice(1);
+            if (args.length === 4 && args[2].value === '\\*' && /^MERGEFORMAT$/i.test(args[3].value)) {
+                args.splice(2);
+            }
+            return args.length === 2 && args[0].value === '\\@' && args[1].type === 'text' &&
+                args[1].value.toLowerCase() === 'yyyy' ? { expression: 'new Date().getFullYear()' } : null;
+        }
         if (kind === 'MERGEFIELD') {
             if (tokens.length < 2 || !['word', 'text'].includes(tokens[1].type)) return null;
             if (tokens.length > 2 && !(tokens.length === 4 && tokens[2].value === '\\*' && /^MERGEFORMAT$/i.test(tokens[3].value))) return null;
@@ -1192,6 +1206,58 @@ class WordToMarkdownConverter {
             return { markdown: `[${tokens[2].value}](${tokens[1].value})` };
         }
         return null;
+    }
+
+    wordArithmeticExpression(text) {
+        let position = 0;
+        let expectOperand = true;
+        let depth = 0;
+        const parts = [];
+        while (position < text.length) {
+            const remaining = text.slice(position);
+            const whitespace = remaining.match(/^\s+/);
+            if (whitespace) {
+                position += whitespace[0].length;
+                continue;
+            }
+            const char = text[position];
+            if (expectOperand) {
+                if (char === '+' || char === '-' || char === '(') {
+                    if (char === '(') depth++;
+                    parts.push(char);
+                    position++;
+                    continue;
+                }
+                if (char === '{') {
+                    const end = this.wordFieldEnd(text, position);
+                    if (end < 0) return null;
+                    const field = text.slice(position, end + 1);
+                    // Only numeric-capable fields belong in a Word arithmetic formula.
+                    if (!/^\{\s*(?:DATE\b|MERGEFIELD\b|=)/i.test(field)) return null;
+                    const nested = this.wordFieldExpression(field);
+                    if (!nested || nested.expression === undefined) return null;
+                    parts.push(/^\{\s*=/.test(field) ? `(${nested.expression})` : nested.expression);
+                    position = end + 1;
+                } else {
+                    const number = remaining.match(/^(?:\d+(?:\.\d*)?|\.\d+)/);
+                    if (!number) return null;
+                    parts.push(String(Number(number[0])));
+                    position += number[0].length;
+                }
+                expectOperand = false;
+            } else if (char === ')' && depth > 0) {
+                parts.push(char);
+                depth--;
+                position++;
+            } else if (/[+\-*/]/.test(char)) {
+                parts.push(char);
+                expectOperand = true;
+                position++;
+            } else {
+                return null;
+            }
+        }
+        return expectOperand || depth !== 0 ? null : parts.join(' ');
     }
 
     /**

@@ -20,6 +20,9 @@
         }
         return prefix + key;
     }
+    function remembersAuthorProfile(key) {
+        return mode === 'author' && key === 'lastSelectedTestProfile';
+    }
     let transitioning = false;
     let profileBaseline = null;
     function profileFingerprint(data = typeof fields !== 'undefined' ? fields : {}) {
@@ -44,7 +47,17 @@
     window.HOAWorkspaceStorage = Object.freeze({
         getItem(key) {
             if (key === 'isAuthorMode') return String(mode === 'author');
-            return storageFor(key).getItem(storageKey(key));
+            const value = storageFor(key).getItem(storageKey(key));
+            if (!remembersAuthorProfile(key)) return value;
+            if (value !== null) {
+                if (localStorage.getItem(storageKey(key)) === null) {
+                    localStorage.setItem(storageKey(key), value);
+                }
+                return value;
+            }
+            const remembered = localStorage.getItem(storageKey(key));
+            if (remembered !== null) sessionStorage.setItem(storageKey(key), remembered);
+            return remembered;
         },
         setItem(key, value) {
             if (key === 'isAuthorMode') {
@@ -54,9 +67,13 @@
                 return;
             }
             storageFor(key).setItem(storageKey(key), String(value));
+            if (remembersAuthorProfile(key)) localStorage.setItem(storageKey(key), String(value));
         },
         removeItem(key) {
-            if (key !== 'isAuthorMode') storageFor(key).removeItem(storageKey(key));
+            if (key !== 'isAuthorMode') {
+                storageFor(key).removeItem(storageKey(key));
+                if (remembersAuthorProfile(key)) localStorage.removeItem(storageKey(key));
+            }
         }
     });
 

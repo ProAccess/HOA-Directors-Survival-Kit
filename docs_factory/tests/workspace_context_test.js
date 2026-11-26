@@ -64,6 +64,34 @@ function windowFor(mode, session = storage(), account = '1', explicit = true) {
     assert.equal(sameTabAuthor.context.HOAWorkspaceStorage.getItem('currentPathFile'), null);
     assert.throws(() => normal.context.HOAWorkspaceStorage.setItem('isAuthorMode', 'true'), /confirmed workspace/);
 
+    author.context.HOAWorkspaceStorage.setItem('lastSelectedTestProfile', 'Profile_A.json');
+    const switchingAuthor = windowFor('author', author.session);
+    await switchingAuthor.context.HOAWorkspace.switchMode(false);
+    const switchedNormal = windowFor('normal', author.session);
+    assert.equal(switchedNormal.context.HOAWorkspaceStorage.getItem('lastSelectedTestProfile'), null,
+        'Normal mode must not restore an author test profile.');
+    await switchedNormal.context.HOAWorkspace.switchMode(true);
+    const returnedAuthor = windowFor('author', author.session);
+    assert.equal(returnedAuthor.context.HOAWorkspaceStorage.getItem('lastSelectedTestProfile'), 'Profile_A.json',
+        'Checkbox mode-switch navigation preserves the author selection.');
+    const newAuthorTab = windowFor('author');
+    assert.equal(newAuthorTab.context.HOAWorkspaceStorage.getItem('lastSelectedTestProfile'), 'Profile_A.json',
+        'A new tab or browser session restores the remembered author profile.');
+    author.context.HOAWorkspaceStorage.setItem('lastSelectedTestProfile', 'Profile_B.json');
+    assert.equal(newAuthorTab.context.HOAWorkspaceStorage.getItem('lastSelectedTestProfile'), 'Profile_A.json',
+        'Another window selecting a profile must not replace this tab selection.');
+    assert.equal(windowFor('author', storage(), '2').context.HOAWorkspaceStorage.getItem('lastSelectedTestProfile'), null,
+        'Remembered profiles are account scoped.');
+    author.context.HOAWorkspaceStorage.removeItem('lastSelectedTestProfile');
+    assert.equal(windowFor('author').context.HOAWorkspaceStorage.getItem('lastSelectedTestProfile'), null,
+        'Explicit deselection clears the remembered preference.');
+    const oldSession = storage();
+    oldSession.setItem('hoa.workspace.v1:1:author:lastSelectedTestProfile', 'Legacy.json');
+    assert.equal(windowFor('author', oldSession).context.HOAWorkspaceStorage.getItem('lastSelectedTestProfile'), 'Legacy.json');
+    assert.equal(windowFor('author').context.HOAWorkspaceStorage.getItem('lastSelectedTestProfile'), 'Legacy.json',
+        'An existing tab selection migrates to the persistent preference.');
+    windowFor('author', oldSession).context.HOAWorkspaceStorage.removeItem('lastSelectedTestProfile');
+
     await Promise.all([normal, author].map(({context}) =>
         context.hoaFetch('/docs_factory/utilities/file_functions.php', {method: 'POST', body: 'action=getFileList'})));
     for (const fixture of [normal, author]) {

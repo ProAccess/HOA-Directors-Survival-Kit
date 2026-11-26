@@ -19,6 +19,8 @@ let publicationLoads = 0;
 const context = vm.createContext({
     console: { log() {}, error() {} },
     HOAProfileHelp: {refresh() {}},
+    profileValidation: {invalidate() {}},
+    checkSectionsVerified() {},
     FormData,
     fields: { assn_ID: { value: 'test' }, assn_name: { value: '' } },
     HOAWorkspaceStorage: {
@@ -58,6 +60,7 @@ vm.runInContext(section(profiler, '        let resolveProfileFieldsReady;', '   
 vm.runInContext(section(profiler, '        function loadTestProfile(filename', '        function clearFormForNewTestProfile()'), context);
 vm.runInContext(section(publish, '    async function onPublishTabActivated()', '    /**\n     * Download a file securely'), context);
 vm.runInContext(section(editor, '        async function loadProfileData(filename)', '        // Ensure Dev-profiles'), context);
+vm.runInContext(section(profiler, '        async function populateGlobalProfileSelector()', '        /**\n         * Update display to show currently loaded profile'), context);
 const tick = () => new Promise(resolve => setImmediate(resolve));
 const respond = (request, name) => request.resolve({
     ok: true, json: async () => ({ success: true, profileData: { assn_name: { value: name } } })
@@ -108,6 +111,26 @@ async function run() {
     respond(requests[5], 'Association D');
     await editorLoad;
     assert.equal(context.fields.assn_name.value, 'Association D', 'editor uses authoritative field hydration');
+    const dropdown = {
+        value: '',
+        innerHTML: '',
+        appendChild(option) {
+            if (option.selected) this.value = option.value;
+        }
+    };
+    context.document = {
+        getElementById: id => id === 'globalTestProfileSelect' ? dropdown : null,
+        createElement: () => ({})
+    };
+    context.getTestProfiles = async () => [{filename: 'D.json', displayName: 'Association D'}];
+    vm.runInContext('hydratedTestProfileFilename = null', context);
+    const restoration = context.populateGlobalProfileSelector();
+    await tick();
+    assert.equal(dropdown.value, 'D.json', 'selector restores the remembered profile after author-mode entry');
+    respond(requests[6], 'Restored Association D');
+    await restoration;
+    assert.equal(context.fields.assn_name.value, 'Restored Association D', 'restoration hydrates the actual form, not just the dropdown');
+    assert.equal(context.currentProfile.filename, 'D.json');
     console.log('PASS profile initialization barrier, shared promises, Publish readiness, unsaved edits, stale loads, failures, and editor hydration');
 }
 run().catch(error => { console.error(error); process.exitCode = 1; });

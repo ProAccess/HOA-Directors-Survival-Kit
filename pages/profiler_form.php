@@ -7198,10 +7198,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 }
 
                 /**
-                 * ifThenElse() - Chained conditional logic with optional final else value
-                 * Usage: ifThenElse(cond1, val1, cond2, val2, ..., elseValue)
+                 * firstMatch() - First matching condition/value pair, with optional fallback
+                 * Usage: firstMatch(cond1, val1, cond2, val2, ..., fallback)
                  */
-                function ifThenElse(...args) {
+                function firstMatch(...args) {
                     if (!args || args.length < 2) {
                         return '';
                     }
@@ -7213,6 +7213,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         }
                     }
                     return hasElse ? args[args.length - 1] : '';
+                }
+
+                function ifThenElse(...args) {
+                    return firstMatch(...args);
                 }
                 
                 /**
@@ -10901,7 +10905,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         const _functions = [
             ['{ifThen(condition, "Text_if_true", "Text_if_false")}', 'Conditional text. If condition evaluates to true, returns first text; if false, returns second text. The third parameter is optional (defaults to empty string). E.g., {ifThen(state_abbr == "CA", "the Davis-Stirling Act", "our state regulations governing residential common interest developments")} or simply {ifThen(has_pool, "Pool maintenance is required")} for true-only conditions.'],
-            ['{ifThenElse(cond1, "value1", cond2, "value2", ..., "else_value")}', 'Use condition/value pairs in left-to-right order. Returns the value paired with the first true condition. If no condition is true, returns the optional final else value (or empty string if omitted). E.g., {ifThenElse(state_abbr == "CA", "the Davis-Stirling Act", state_abbr == "FL", "Florida statutes", "our state regulations")}.'],
+            ['{firstMatch(cond1, "value1", cond2, "value2", ..., "fallback")}', 'Choose among several alternatives. Tests condition/value pairs from left to right and returns the value for the first true condition; later matches do not override it. If none match, returns the optional final fallback (or empty text if omitted). Put more specific conditions first. E.g., {firstMatch(state_abbr == "CA", "the Davis-Stirling Act", state_abbr == "FL", "Florida statutes", "our state regulations")}. Use ifThen() for a single condition. This is the preferred name for ifThenElse().'],
+            ['{ifThenElse(cond1, "value1", cond2, "value2", ..., "else_value")}', 'Backward-compatible alias of firstMatch(), with identical arguments and results. Existing templates do not need changes. For new expressions, prefer firstMatch(): it returns the value for the first true condition, or the optional final fallback (empty text if omitted).'],
             ['{include("filename")}', 'Includes the contents of a file at this location. Always includes even if duplicate. Silent if file not found. E.g., include("myfile.md")'],
             ['{includeOnce("filename")}', 'Includes the contents of a file only once per evaluation. If already included, skips silently. Silent if file not found. Useful for shared value definitions. E.g., includeOnce("shared_values.md")'],
             ['{require("filename")}', 'Includes the contents of a file at this location. Always includes even if duplicate. Shows ERROR if file not found. E.g., require("required_section.md")'],
@@ -10930,6 +10935,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             ['{hasText(address1, "Cherry Lane")}', "Returns true if a field contains a specific string. Pass the field value directly as first parameter."],
             ['{digitCount(mg_phone)}', 'Counts ASCII digits in a value, ignoring spaces and punctuation. Useful for validating formatted phone numbers.'],
             ['{textCharacterCount(mg_name)}', 'Counts Unicode characters after removing surrounding whitespace.'],
+            ['{left(count, text)}', 'Returns the first count Unicode characters of text, preserving spaces. Count comes first and must be a nonnegative whole number. Zero returns empty text; a count longer than the text returns all of it. E.g., {left(3, "Redwood")} returns "Red".'],
+            ['{right(count, text)}', 'Returns the last count Unicode characters of text, preserving spaces. Count comes first and must be a nonnegative whole number. Zero returns empty text; a count longer than the text returns all of it. E.g., {right(2, "00" + (new Date().getFullYear() - 1))} displays the previous calendar year as two digits. Parenthesize arithmetic before joining it to text.'],
             ['{objJoined(fieldname, ", ")}', 'Joins selected options from a multi-option checkbox field with an optional divider (defaults to ", "). For example, {objJoined(restricted_commons, ", ")} can return "patios, garages". Single-option checkbox fields are true or false.'],
             ['{pluralize(number, "any word")}', 'If number is 1, returns "word". If not, returns "words". E.g., if we have 2 tennis courts, the expression \'We have {pluralize(tennis_courts, "tennis court")\' would yield, \'We have tennis courts\''],
             ['{conditionalPlural(fieldname, format, "any word", "post")}', 'If number of items in field is greater than 1, adds "s" to string. If "format" number is not 0, includes number of items before string. If "format" number is 2, the number of items is spelled out. Adds "post" string if it exists. E.g., \'We have {conditionalPlural("num_homes", 2, "home", ". ")}\' If the number of homes is 21, the result would be \"We have twenty-one homes. \")'],
@@ -11274,6 +11281,28 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
             const text = value == null || value === false ? '' : value === true ? '1' : String(value);
             return countUnicodeCodePoints(text.trim());
+        }
+
+        function templateTextEdge(count, value, side) {
+            if (!Number.isSafeInteger(count) || count < 0) {
+                throw new TypeError(`${side} requires a nonnegative whole-number count.`);
+            }
+            if (value !== null && !['string', 'number', 'boolean'].includes(typeof value)) {
+                throw new TypeError(`${side} requires a scalar text value.`);
+            }
+            const text = value == null || value === false ? '' : value === true ? '1' : String(value);
+            countUnicodeCodePoints(text);
+            if (count === 0) return '';
+            const characters = Array.from(text);
+            return (side === 'right' ? characters.slice(-count) : characters.slice(0, count)).join('');
+        }
+
+        function left(count, text) {
+            return templateTextEdge(count, text, 'left');
+        }
+
+        function right(count, text) {
+            return templateTextEdge(count, text, 'right');
         }
 
         function insertFile(file) { // Insert template file into document

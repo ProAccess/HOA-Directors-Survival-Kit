@@ -21689,10 +21689,10 @@ You can test various expressions:
         //
         async function evaluateExpressionForLiveValidation(expression) {
             try {
-                // Clean the expression - ensure it has proper wrapper
-                let wrappedExpression = expression.trim();
-                if (!wrappedExpression.startsWith('{')) {
-                    wrappedExpression = `{${wrappedExpression}}`;
+                // The unified evaluator's Symfony caller adds the template braces.
+                let innerExpression = expression.trim();
+                if (innerExpression.startsWith('{') && innerExpression.endsWith('}')) {
+                    innerExpression = innerExpression.slice(1, -1).trim();
                 }
 
                 // Use the same unified evaluation system from profiler_form.php
@@ -21750,14 +21750,14 @@ You can test various expressions:
                     } else {
                         // No profile available - show error
                         console.error("❌ OLD EVAL: NO PROFILE DATA - cannot validate expression");
-                        return "[ERROR: No profile loaded - please load a profile to test expressions]";
+                        return "[LIVE_ERROR: No profile loaded - please load a profile to test expressions]";
                     }
 
                     console.log("🔍 Template data yr_assn value:", templateData.yr_assn);
                     console.log("🔍 About to call evaluateExpression...");
 
                     // Call evaluateExpression with proper parameters
-                    const result = await evaluateExpression(wrappedExpression, templateData);
+                    const result = await evaluateExpression(innerExpression, templateData);
                     console.log("🔍 evaluateExpression returned:", result);
                     console.log("🔍 Result success:", result?.success);
                     console.log("🔍 Result error:", result?.error);
@@ -21765,7 +21765,7 @@ You can test various expressions:
 
                     if (result && result.success) {
                         console.log("🔍 RETURNING SUCCESS:", result.value);
-                        return result.value || "";
+                        return result.value ?? "";
                     } else {
                         console.log("🔍 RETURNING ERROR:", result?.error);
                         return `[LIVE_ERROR: ${result?.error || 'Evaluation failed'}]`;

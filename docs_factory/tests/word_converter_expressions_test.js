@@ -3,6 +3,19 @@ const { WordToMarkdownConverter } = require('../utilities/word_to_markdown_conve
 
 const converter = new WordToMarkdownConverter('external_name,field_name,type\nCommunity,assn_name,text\n');
 const cases = [
+    ['{={DATE \\@ "yyyy"} - 2}', '{new Date().getFullYear() - 2}'],
+    ['{ = { DATE \\@ \u201cyyyy\u201d } + 1 }', '{new Date().getFullYear() + 1}'],
+    ['{ DATE \\@ "yyyy" \\* MERGEFORMAT }', '{new Date().getFullYear()}'],
+    ['{={DATE \\@ "yyyy"}-{MERGEFIELD yr_assn}}', '{new Date().getFullYear() - yr_assn}'],
+    ['{ = ({DATE \\@ "yyyy"} - 2) * 3 }', '{( new Date().getFullYear() - 2 ) * 3}'],
+    ['{ IF {={DATE \\@ "yyyy"} - 2} > 2020 "Recent" "Older" }',
+        '{ifThen(new Date().getFullYear() - 2 > 2020, "Recent", "Older")}'],
+    ['Year: { IF {MERGEFIELD count} > 0 "{={DATE \\@ "yyyy"} - 2}" "" }',
+        'Year: {ifThen(count > 0, (new Date().getFullYear() - 2), "")}'],
+    ['{ IF {MERGEFIELD count} > 0 "Year: {={DATE \\@ "yyyy"} - 2}." "" }',
+        '{ifThen(count > 0, "Year: " + (new Date().getFullYear() - 2) + ".", "")}'],
+    ['{ = { MERGEFIELD count } + 1 }', '{count + 1}'],
+    ['{ = 3 + 2 }', '{3 + 2}'],
     ['{ IF { MERGEFIELD Community } = "Redwood" "Yes" "No" }',
         '{ifThen(assn_name == "Redwood", "Yes", "No")}'],
     ['{ IF { MERGEFIELD count } >= 3 "Hello { MERGEFIELD Community }!" "" }',
@@ -40,7 +53,12 @@ assert.match(converter.conversionWarnings[0], /profile field type/);
 for (const source of [
     '{ IF { MERGEFIELD state } = "CA" "{ DATE }" "No" }',
     '{ MERGEFIELD count \\# "0.00" }',
-    '{ = { MERGEFIELD count } + 1 }',
+    '{ = SUM(ABOVE) }',
+    '{ = {DATE \\@ "yy"} - 2 }',
+    '{ = {DATE \\@ "yyyy"} - }',
+    '{ = ({DATE \\@ "yyyy"} - 2 }',
+    '{ = {DATE \\@ "yyyy"} - 2 \\# "0.00" }',
+    '{ = {DATE \\@ "yyyy"} - 2 garbage }',
     '{ IF { MERGEFIELD state } = "CA" "Yes" ',
     '{IF { MERGEFIELD mg_has }= "true" "Administrative insulation {MERGEFIELD mg_reference 1 provides. "',
     '{ IF { MERGEFIELD state } = \u201cCA" "Mixed quotes must be reviewed" "" }',

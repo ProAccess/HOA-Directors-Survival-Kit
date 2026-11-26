@@ -207,6 +207,15 @@ class TemplateExpressionHandler
         );
         $this->availableFunctions[] = 'textCharacterCount';
 
+        foreach (['left', 'right'] as $name) {
+            $this->expressionLanguage->register(
+                $name,
+                fn($count, $text) => sprintf('\\HOAKit\\TemplateExpressionHandler::textEdge(%s, %s, %s)', $count, $text, var_export($name, true)),
+                fn($arguments, $count, $text) => self::textEdge($count, $text, $name)
+            );
+            $this->availableFunctions[] = $name;
+        }
+
         // DEPRECATED: 'contains' alias for backward compatibility
         // NOTE: 'contains' may conflict with Symfony ExpressionLanguage internals  
         // Use 'hasText' instead in new templates
@@ -411,49 +420,46 @@ class TemplateExpressionHandler
         );
         $this->availableFunctions[] = 'ifThen';
 
-        // ifThenElse function - chained conditional logic with optional final else
-        // Usage: ifThenElse(cond1, val1, cond2, val2, ..., elseValue?)
-        // Example: ifThenElse(zip > 94000, "Northern CA", zip > 90000, "Central CA", "Southern CA")
-        $this->expressionLanguage->register(
-            'ifThenElse',
-            function (...$args) {
-                $argCount = count($args);
-                if ($argCount < 2) {
-                    return '""';
-                }
-
-                $hasElse = ($argCount % 2) === 1;
-                $elseExpr = $hasElse ? $args[$argCount - 1] : '""';
-                $pairLimit = $hasElse ? $argCount - 1 : $argCount;
-
-                $compiled = $elseExpr;
-                for ($i = $pairLimit - 2; $i >= 0; $i -= 2) {
-                    $condition = $args[$i];
-                    $value = $args[$i + 1];
-                    $compiled = sprintf('(%s ? %s : %s)', $condition, $value, $compiled);
-                }
-
-                return $compiled;
-            },
-            function ($arguments, ...$args) {
-                $argCount = count($args);
-                if ($argCount < 2) {
-                    return '';
-                }
-
-                $hasElse = ($argCount % 2) === 1;
-                $pairLimit = $hasElse ? $argCount - 1 : $argCount;
-
-                for ($i = 0; $i < $pairLimit; $i += 2) {
-                    if ($args[$i]) {
-                        return $args[$i + 1];
-                    }
-                }
-
-                return $hasElse ? $args[$argCount - 1] : '';
+        $compileFirstMatch = function (...$args) {
+            $argCount = count($args);
+            if ($argCount < 2) {
+                return '""';
             }
-        );
-        $this->availableFunctions[] = 'ifThenElse';
+
+            $hasElse = ($argCount % 2) === 1;
+            $elseExpr = $hasElse ? $args[$argCount - 1] : '""';
+            $pairLimit = $hasElse ? $argCount - 1 : $argCount;
+
+            $compiled = $elseExpr;
+            for ($i = $pairLimit - 2; $i >= 0; $i -= 2) {
+                $condition = $args[$i];
+                $value = $args[$i + 1];
+                $compiled = sprintf('(%s ? %s : %s)', $condition, $value, $compiled);
+            }
+
+            return $compiled;
+        };
+        $evaluateFirstMatch = function ($arguments, ...$args) {
+            $argCount = count($args);
+            if ($argCount < 2) {
+                return '';
+            }
+
+            $hasElse = ($argCount % 2) === 1;
+            $pairLimit = $hasElse ? $argCount - 1 : $argCount;
+
+            for ($i = 0; $i < $pairLimit; $i += 2) {
+                if ($args[$i]) {
+                    return $args[$i + 1];
+                }
+            }
+
+            return $hasElse ? $args[$argCount - 1] : '';
+        };
+        foreach (['firstMatch', 'ifThenElse'] as $name) {
+            $this->expressionLanguage->register($name, $compileFirstMatch, $evaluateFirstMatch);
+            $this->availableFunctions[] = $name;
+        }
 
         // include function - includes the contents of a file
         $this->expressionLanguage->register(
@@ -1244,6 +1250,25 @@ class TemplateExpressionHandler
         $number = self::parseRequiredNumericValue($value);
         if (func_num_args() < 4) $errorMessage = "This value must be between $minimum and $maximum.";
         return $number !== null && $number >= $minimum && $number <= $maximum ? '' : $errorMessage;
+    }
+
+    public static function textEdge($count, $value, string $side): string
+    {
+        if ((!is_int($count) && !is_float($count)) || !is_finite((float)$count) ||
+            $count < 0 || floor($count) != $count || $count > 9007199254740991) {
+            throw new \InvalidArgumentException("$side requires a nonnegative whole-number count.");
+        }
+        if ($value !== null && !is_scalar($value)) {
+            throw new \InvalidArgumentException("$side requires a scalar text value.");
+        }
+        $text = (string)$value;
+        if (preg_match_all('/./us', $text, $matches) === false) {
+            throw new \InvalidArgumentException("$side requires valid Unicode text.");
+        }
+        $characters = $matches[0];
+        $length = min($count, count($characters));
+        if ($length === 0) return '';
+        return implode('', array_slice($characters, $side === 'right' ? -$length : 0, $length));
     }
 
     public static function textCharacterCount($value): int

@@ -35,6 +35,55 @@ CodeMirror search commands, so custom search is enabled. Shortcut handling
 cleans up old listeners on editor reinitialization.
 Run `node docs_factory/tests/editor_search_shortcuts_test.js` for regression checks.
 
+## Choosing conditional text
+
+Use `!` before a condition to mean "not", for example
+`ifThen(!hasText(mg_type, "self"), "Managed association", "")`.
+Both Symfony and the JavaScript fallback support unary `!`; no replacement
+operator is needed. Inequality operators (`!=` and `!==`) and exclamation marks
+in quoted text are unchanged.
+The Test/Debug live correction helper removes optional outer template braces
+before calling the shared evaluator; only the Symfony caller adds the wrapper.
+This avoids falsely rejecting valid expressions because of doubled braces.
+
+Use `ifThen(condition, trueText, falseText)` for one condition. The false text is
+optional; omit it to insert nothing when the condition is false.
+
+Use `firstMatch(condition1, text1, condition2, text2, ..., fallback)` to choose
+among several alternatives. Conditions are checked from left to right, and the
+first true condition determines the returned value. Put specific conditions
+before broader ones. If none match, the function returns the final fallback, or
+empty text when no fallback is supplied.
+
+```text
+{firstMatch(state_abbr == "CA", "California guidance", state_abbr == "FL", "Florida guidance", "General guidance")}
+```
+
+The Variables/Expressions insertion picker lists both names and their usage.
+`ifThenElse()` remains a backward-compatible alias of `firstMatch()` with
+identical arguments and results. Existing templates do not need to be changed.
+
+## Taking characters from text
+
+`left(count, text)` returns the first characters; `right(count, text)` returns
+the last. Count comes first and must be a nonnegative whole number. A zero count
+returns empty text, and a count longer than the text returns all of it. Spaces
+are preserved. Characters are Unicode code points, so an emoji is not split into
+UTF-16 surrogate halves; combining marks remain separate code points.
+
+```text
+{left(3, "Redwood")}
+{right(4, "Redwood")}
+{right(2, "00" + (new Date().getFullYear() - 1))}
+```
+
+These return `Red`, `wood`, and the previous calendar year's final two digits.
+Parenthesize arithmetic before concatenating it with padding text. Subtracting
+from the full year before taking its final digits also handles century changes:
+the previous year of 2100 displays as `99`. This intentionally differs from
+subtracting one from Word's already shortened `00`, which yields a negative
+number. Both functions are available in the Variables/Expressions picker.
+
 ## Word document import
 
 The editor's Word Converter imports DOCX text and field codes, then prepares
@@ -55,6 +104,12 @@ Comparisons with the text "true" or "false" remain explicit and receive a
 field-type advisory rather than assuming an old Word field is a Boolean profile
 variable. Missing field boundaries or genuinely damaged instructions are not
 repaired by guessing at missing prose.
+Word four-digit current-year fields and arithmetic formulas are also converted:
+`{={DATE \@ "yyyy"} - 2}` becomes `{new Date().getFullYear() - 2}`.
+The year remains dynamic when the template is customized. Basic arithmetic with
+numbers, merge fields, parentheses, and four-digit DATE fields is supported,
+including formulas nested in IF fields. Other date formats, Word formula
+functions, and unsupported formatting switches remain advisories for review.
 Other Word instructions and unsupported switches are preserved and reported
 for manual review rather than guessed. When numbering definitions are missing,
 the importer warns that affected list markers could not be determined. Always
@@ -116,7 +171,14 @@ definition revisions before committing settings.
 loads it before the included activities. Working selections use account- and
 mode-namespaced sessionStorage; a small explicit list of editor preferences
 continues to use localStorage. Legal Packages editor handoffs use account-scoped
-sessionStorage so they stay in the originating tab. Do not introduce new direct
+sessionStorage so they stay in the originating tab. The last selected author test
+profile also has an account- and author-mode-scoped localStorage preference:
+an author tab without its own selection restores that preference and loads the
+profile through the existing selector. Switching modes preserves the author
+selection; normal mode does not read it, and other open author tabs retain their
+own selections. Explicit deselection or starting a new test profile clears the
+remembered preference. Existing tab selections migrate automatically.
+Do not introduce new direct
 localStorage reads for mode, current files, test profiles, or publication state.
 
 Mode-sensitive PHP endpoints resolve an immutable request context through
