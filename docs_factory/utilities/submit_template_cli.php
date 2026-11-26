@@ -42,6 +42,9 @@ try {
         throw new RuntimeException((string)($package['message'] ?? 'Packaging failed.'));
     }
     echo "Packaged {$templateName}: " . count($package['copied_files'] ?? []) . " files\n";
+    foreach ($package['package_info']['thumbnail_warnings'] ?? [] as $warning) {
+        fwrite(STDERR, "Catalog thumbnail advisory: {$warning}\n");
+    }
 
     $result = submitTemplateToCatalog($authorId, $templateName, $path_authorfiles, $path_publications);
     foreach ($result['publications'] as $entry) {

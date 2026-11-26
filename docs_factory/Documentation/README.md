@@ -11,6 +11,12 @@ without a publication key can match by entry filename. Document Title is shown
 as secondary information; the template folder and entry file remain visible.
 This display does not rename files or alter document metadata.
 
+Catalog titles and subtitles can contain template expressions longer than 255
+bytes. Migration `0010_expand_publication_title_subtitle.sql` widens both
+columns to `TEXT` without truncating existing values; run `php migrate.php apply`
+on each database before submitting publications that use longer expressions.
+New catalog entries still need a title and description to be enabled.
+
 The official administrator instructions are in the
 [Server Deployment Guide](../authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/admin/Server_Deployment_Guide.md).
 One-time setup, recovery, retention and regression checks are in its companion
@@ -156,6 +162,31 @@ column so descriptions align consistently regardless of their length.
 Create and download actions share compact button sizing, colors, and hover styling.
 Run `node docs_factory/tests/special_publication_test.js` for rendering and
 persistence coverage.
+
+## Catalog cover and first-page thumbnails
+
+Normal-mode catalog entries show a 100 px-wide thumbnail beside the description,
+with automatic proportional height and a faint shadow below and to the right.
+The cover named by the publication's YAML is preferred. SVG-linked raster images
+are embedded from the published template's own assets, avoiding dependencies on
+an author's private files or an old hostname. Author-mode entries are unchanged.
+If an SVG has unavailable linked photos, the catalog logs the problem and uses
+its matching saved JPEG or PNG cover export when available.
+
+For a publication without an enabled, available cover, packaging renders page 1
+of `examples/<entry-file-stem>.pdf` into
+`examples/<entry-file-stem>.first-page.jpg`, at 200 px wide. Each publication in a
+multi-publication template gets its own thumbnail. Repackaging regenerates it;
+the catalog only reads the saved asset and never renders PDFs on page load.
+Existing coverless catalog packages need repackaging and resubmission to acquire
+the fallback. Missing PDFs or rendering failures produce packaging advisories
+without blocking the otherwise usable publication. Create a PDF example and
+repackage to resolve them.
+
+The renderer is poppler's `pdftoppm` (included in Docker's `poppler-utils`;
+locally, `brew install poppler`). Override its location with `PDFTOPPM_BIN`.
+Run `php docs_factory/tests/publication_thumbnails_test.php` with
+`PDFTOPPM_BIN` set when it is not at the test's default Homebrew path.
 
 ## Independent normal and author windows
 

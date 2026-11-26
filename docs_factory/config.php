@@ -7,7 +7,7 @@ $site_name = "Directors' Survival Kit"; // Name of site
 define('OUR_AUTHOR_ID', '1');  // Our own author ID for published templates
 $service_email = "service@hoakit.com"; // Service email
 $noreply_email = "no-reply@hoakit.com"; // No reply email
-$admin_email = "admin@hoakit.com"; // Legacy contact/admin email (no longer used for role authorization).
+$admin_email = "service@hoakit.org"; // Legacy contact/admin email (no longer used for role authorization).
 
 // Site globals used to set up the site and provide security.
 $app_version = "1.0.0"; // Version of the site
@@ -60,7 +60,7 @@ if (PHP_OS_FAMILY === 'Darwin' && (string)getenv('PANGOCAIRO_BACKEND') === '') {
 
 // --- External binary paths (env-overridable for production/Docker; MAMP/Homebrew paths as fallback) ---
 // Resolution order: explicit env var -> `command -v` on PATH -> known install locations.
-// Set R_BIN/PANDOC_BIN/RSVG_BIN/GS_BIN/PHP_CLI_BIN in .env to override on hosts where none of this applies.
+// Set R_BIN/PANDOC_BIN/RSVG_BIN/GS_BIN/PDFTOPPM_BIN/PHP_CLI_BIN in .env to override on hosts where none of this applies.
 function resolveExternalBinary(string $envVar, string $binaryName, array $fallbackPaths): string
 {
     $envVal = trim((string)(getenv($envVar) ?: ''));
@@ -97,6 +97,9 @@ if (!defined('GS_BIN')) {
 // poppler's pdftotext reads statute PDFs in reading order; Ghostscript's txtwrite emits positioned word fragments.
 if (!defined('PDFTOTEXT_BIN')) {
     define('PDFTOTEXT_BIN', resolveExternalBinary('PDFTOTEXT_BIN', 'pdftotext', ['/opt/homebrew/bin/pdftotext', '/usr/local/bin/pdftotext', '/usr/bin/pdftotext']));
+}
+if (!defined('PDFTOPPM_BIN')) {
+    define('PDFTOPPM_BIN', resolveExternalBinary('PDFTOPPM_BIN', 'pdftoppm', ['/opt/homebrew/bin/pdftoppm', '/usr/local/bin/pdftoppm', '/usr/bin/pdftoppm']));
 }
 // TeX for PDFs. TinyTeX comes first because it is what the server runs, pinned in
 // Dockerfile.web, and developer machines should match it (an older MacTeX may also be

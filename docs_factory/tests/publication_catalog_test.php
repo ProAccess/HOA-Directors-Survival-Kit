@@ -111,6 +111,20 @@ try {
     $check(!$again['enabled'] && (int)$row['pub_enable'] === 0, 'resubmission keeps the disabled setting');
     $check($row['pub_title'] === 'New' && $row['pub_filename'] === 'Renamed Inserts.md', 'resubmission refreshes metadata and entry file');
 
+    $longSubtitle = '{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + " • " + mg_address1 + " • " + ifThen(valueExists(mg_address2), mg_address2 + " • ") + mg_city + ", " + mg_state + " " + mg_zip + " " + ifThen(valueExists(mg_email), " • " + mg_email) + ifThen(valueExists(mg_phone), " • " + mg_phone), address1 + " • " + ifThen(valueExists(address2), address2) + " • " + city + ", " + state + " " + zip)}';
+    $longTitle = '{ifThen(true, "' . str_repeat('Community ', 35) . '", "")}';
+    $longMeta = ['title' => $longTitle, 'subtitle' => $longSubtitle, 'description' => 'A useful guide.'];
+    $check(strlen($longSubtitle) > 255 && strlen($longTitle) > 255, 'long template expressions exceed old TINYTEXT limit');
+    $longEntry = upsertCatalogPublication(1, 'Long_Metadata_Test', ['id' => 'guide', 'entry_file' => 'Guide.md'], $longMeta, true);
+    $longRow = Db::fetchOne('SELECT pub_title, pub_subtitle FROM publications WHERE pub_id = ?', [$longEntry['pub_id']]);
+    $check($longRow['pub_title'] === $longTitle && $longRow['pub_subtitle'] === $longSubtitle,
+        'catalog insertion preserves long title and multibyte subtitle expressions exactly');
+    $longMeta['subtitle'] .= ' Updated.';
+    upsertCatalogPublication(1, 'Long_Metadata_Test', ['id' => 'guide', 'entry_file' => 'Guide.md'], $longMeta, true);
+    $longRow = Db::fetchOne('SELECT pub_title, pub_subtitle FROM publications WHERE pub_id = ?', [$longEntry['pub_id']]);
+    $check($longRow['pub_title'] === $longTitle && $longRow['pub_subtitle'] === $longMeta['subtitle'],
+        'catalog resubmission preserves long expressions exactly');
+
     $invalid = upsertCatalogPublication(1, 'Binder', ['id' => 'spine', 'entry_file' => 'Spine.md'], $meta, false);
     $check($invalid['created'] && !$invalid['enabled'] && $invalid['pub_id'] !== $first['pub_id'], 'second publication in a template gets its own disabled row');
     $other = upsertCatalogPublication(2, 'Binder', $binder, $meta, true);
@@ -164,7 +178,7 @@ try {
     ];
     file_put_contents("$package/_publications.json", json_encode($manifest));
     file_put_contents("$package/Cover Inserts.md", "# Cover\n");
-    file_put_contents("$package/Cover_Inserts_YAML.yaml", "title: '{assn_name} Binder'\nsubtitle: Inserts\ndescription: Binder art.\n");
+    file_put_contents("$package/Cover_Inserts_YAML.yaml", "title: '{assn_name} Binder'\nsubtitle: '$longSubtitle'\ndescription: Binder art.\n");
     file_put_contents("$package/Binder_YAML.yaml", "title: Stale\ndescription: ''\n");
     // Each submission runs in its own process (the endpoint and CLI declare functions and
     // exit) against a temporary table seeded with the previous run's rows, and sandbox folders.
@@ -240,6 +254,7 @@ include "docs_factory/utilities/publish_to_catalog.php";
         $row = $catalogRows[0];
         $check(!empty($result['success']) && $result['published'] === true && $result['validation']['valid'], 'first submission creates an enabled entry');
         $check($row['pub_filename'] === 'Cover Inserts.md' && $row['pub_publication_key'] === 'cover-inserts' && $row['pub_description'] === 'Binder art.', 'entry uses manifest identity and primary YAML, not the stale folder-named YAML');
+        $check($row['pub_subtitle'] === $longSubtitle, 'publication endpoint saves the complete long conditional subtitle');
         $catalogRows[0]['pub_enable'] = 0;
         $result = $submit();
         $check(!empty($result['success']) && $result['published'] === false && $result['publications'][0]['pub_id'] === (int)$row['pub_id'], 'resubmission keeps pub_id and disabled setting');

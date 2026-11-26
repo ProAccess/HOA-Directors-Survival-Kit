@@ -7918,6 +7918,9 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 // Store package info for Package & Publish tab (don't show packaging message on Test Publish page)
                 // The packaging success message will appear on the Package & Publish tab instead
                 window.currentPackageInfo = result.package_info;
+                if (result.package_info.thumbnail_warnings?.length) {
+                    showAlert(result.package_info.thumbnail_warnings.map(escapeHtml).join('<br>'), 'Catalog thumbnail advisories', 'warning');
+                }
 
                 // Store the template that was successfully packaged for validation
                 window.lastSelectedPublication = {

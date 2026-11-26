@@ -7,6 +7,7 @@ include_once("../hoa_kit_db.php");  // Include database connection
 require_once(__DIR__ . '/../vendor/autoload.php');
 require_once(__DIR__ . '/../docs_factory/src/TemplateExpressionHandler.php');
 require_once(__DIR__ . '/../docs_factory/utilities/publication_catalog.php');
+require_once(__DIR__ . '/../docs_factory/utilities/publication_thumbnails.php');
 
 use HOAKit\Db;
 
@@ -195,6 +196,14 @@ foreach ($publications as $row) {
     // The user's document folder is named for the entry file, matching its YAML file name
     $generated_doc_folder_base = derivePublicationFolderStem($base_pub_filename);
 
+    $thumbnail = null;
+    if (!$isAuthorMode) {
+        try {
+            $thumbnail = publicationCatalogThumbnail($template_folder_filesystem_path, $template_folder_url, $base_pub_filename);
+        } catch (Exception $e) {
+            error_log("publications.php: thumbnail for {$pub_id}: " . $e->getMessage());
+        }
+    }
     $entries[] = compact(
         'pub_id', 'pub_title', 'pub_subtitle', 'pub_author', 'position', 'organization',
         'pub_description', 'author_id', 'template_dir_name', 'base_pub_filename',
@@ -209,6 +218,7 @@ foreach ($publications as $row) {
         'allow_ai_enhancement' => $allowAiEnhancement,
         'available_formats' => $delivery['available_formats'],
         'pin_order' => $row['pub_pin_order'] === null ? null : (int)$row['pub_pin_order'],
+        'thumbnail' => $thumbnail,
     ];
 }
 
@@ -241,8 +251,7 @@ function renderPublicationEntry(array $entry, string $url_path_kit_images): void
     $available_formats = $entry['available_formats'] ?? ['docx', 'pdf'];
     $attr = static fn($value): string => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 
-    $catalogTitle = $kind === 'companion' && trim($special_label ?? '') !== ''
-        ? trim($special_label) : $pub_title;
+    $catalogTitle = catalogDisplayTitle($kind, $pub_title, $special_label ?? '');
     $catalogSubtitle = $kind === 'companion' && trim($special_description ?? '') !== ''
         ? trim($special_description) : $pub_subtitle;
 
@@ -326,7 +335,10 @@ function renderPublicationEntry(array $entry, string $url_path_kit_images): void
     }
     echo "</div>";
 
-    echo "<div class='pub-description'>$pub_description</div>";
+    $thumbnailHtml = !empty($entry['thumbnail'])
+        ? "<img class='pub-cover-thumbnail' src='" . $attr($entry['thumbnail']) . "' alt='" . $attr($catalogTitle . ' — cover or first page') . "' loading='lazy' decoding='async'>"
+        : '';
+    echo "<div class='pub-description'>$thumbnailHtml$pub_description</div>";
     // Companion items (e.g. binder inserts) are not legal documents
     if ($kind !== 'companion') {
         echo "<div class='pub-legal'>Only an attorney specializing in HOA law can review and provide final approval for distribution and use.";

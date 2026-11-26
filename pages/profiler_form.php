@@ -101,7 +101,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
     <!-- Shared utility functions -->
     <script src="https://cdn.jsdelivr.net/npm/@tsparticles/confetti@3.0.3/tsparticles.confetti.bundle.min.js"></script>
-    <link href="/css/style_sheet.css" rel="stylesheet" type="text/css"> <!-- Local stylesheet -->
+    <link href="/css/style_sheet.css?v=<?php echo filemtime(__DIR__ . '/../css/style_sheet.css'); ?>" rel="stylesheet" type="text/css"> <!-- Local stylesheet -->
 
     <!-- ================================================================
          SECTION 1: BASE INFRASTRUCTURE & SHARED UTILITIES

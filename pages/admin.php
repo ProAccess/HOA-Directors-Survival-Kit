@@ -469,7 +469,7 @@ $catalog_entries = fetchCatalogEntriesForAdmin();
 $catalog_retirements = Db::fetchAll('SELECT * FROM publication_retirements ORDER BY active DESC, id DESC LIMIT 200');
 foreach ($catalog_entries as &$catalog_entry) {
     $catalog_entry['status'] = catalogEntryStatus($catalog_entry, $path_publications);
-    $catalog_entry['admin_display_name'] = catalogAdminPublicationName($catalog_entry, $path_publications);
+    $catalog_entry['admin_presentation'] = catalogAdminPublicationPresentation($catalog_entry, $path_publications);
 }
 unset($catalog_entry);
 
@@ -1144,12 +1144,9 @@ $stats = $dashboard->getStatistics();
                                         <tr data-pub-id="<?php echo (int)$entry['pub_id']; ?>">
                                             <td><?php echo (int)$entry['pub_id']; ?></td>
                                             <td>
-                                                <?php echo htmlspecialchars($entry['admin_display_name']); ?>
-                                                <?php if (!empty($entry['pub_title'])): ?>
-                                                    <div class="text-muted" style="font-size:0.85em;">Document title: <?php echo htmlspecialchars((string)$entry['pub_title']); ?></div>
-                                                <?php endif; ?>
-                                                <?php if (!empty($entry['pub_subtitle'])): ?>
-                                                    <div class="text-muted" style="font-size:0.85em;"><?php echo htmlspecialchars((string)$entry['pub_subtitle']); ?></div>
+                                                <?php echo htmlspecialchars($entry['admin_presentation']['name']); ?>
+                                                <?php if ($entry['admin_presentation']['subtitle'] !== ''): ?>
+                                                    <div class="text-muted" style="font-size:0.85em;"><?php echo htmlspecialchars($entry['admin_presentation']['subtitle']); ?></div>
                                                 <?php endif; ?>
                                             </td>
                                             <td>

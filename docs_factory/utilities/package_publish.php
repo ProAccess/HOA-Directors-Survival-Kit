@@ -11,6 +11,7 @@
 
 // Note: This file is included by file_functions.php, so session and config are already available
 require_once __DIR__ . '/publications_manifest.php';
+require_once __DIR__ . '/publication_thumbnails.php';
 
 /**
  * Recursively delete a directory and all its contents
@@ -648,6 +649,38 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
                         $copied_files[] = 'cover/' . $relative_path;
                     }
                 }
+            }
+        }
+
+        $package_info['thumbnail_warnings'] = [];
+        foreach ($manifest['publications'] as $publication) {
+            if (($publication['type'] ?? '') === 'internal') continue;
+            $entryFile = $publication['entry_file'];
+            try {
+                try {
+                    if (publicationCoverThumbnailSource($package_path, '', $entryFile) !== null) continue;
+                } catch (RuntimeException $e) {
+                    $warning = $entryFile . ': ' . $e->getMessage() . ' Using the PDF first page for the catalog thumbnail.';
+                    error_log('Packaging thumbnail: ' . $warning);
+                    $package_info['thumbnail_warnings'][] = $warning;
+                }
+                $relative = publicationFirstPageThumbnail($entryFile);
+                $pdf = $package_path . '/examples/' . pathinfo($entryFile, PATHINFO_FILENAME) . '.pdf';
+                if (!is_dir($package_path . '/examples') && !mkdir($package_path . '/examples', 0755, true)) {
+                    throw new RuntimeException('Cannot create catalog thumbnail folder.');
+                }
+                if (is_file($package_path . '/' . $relative) && !unlink($package_path . '/' . $relative)) {
+                    throw new RuntimeException('Cannot replace the previous catalog thumbnail.');
+                }
+                $package_info['examples'] = array_values(array_diff($package_info['examples'], [$relative]));
+                $copied_files = array_values(array_diff($copied_files, [$relative]));
+                createPublicationFirstPageThumbnail($pdf, $package_path . '/' . $relative);
+                $package_info['examples'][] = $relative;
+                $copied_files[] = $relative;
+            } catch (Exception $e) {
+                $warning = $entryFile . ': ' . $e->getMessage();
+                error_log('Packaging thumbnail: ' . $warning);
+                $package_info['thumbnail_warnings'][] = $warning;
             }
         }
 

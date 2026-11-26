@@ -86,7 +86,7 @@ subtitle: '{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + " • " + mg_addr
 author: George Markle
 author_id: '1'
 date: November 23, 2026
-description: ''
+description: Directors’ and Committee Members’ Contact Cards
 author_prefix: ''
 author_suffix: ''
 author_position: Director
@@ -127,6 +127,7 @@ cover:
   output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Business_Cards/cover/Business%20cards.svg
   author_omit_byline_permission: false
   output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Business_Cards/cover/Business%20cards.jpg
+  byline: George Markle, Director, HOA Directors Survival Kit
 cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Business_Cards/cover/Business%20cards.svg
 
 ---

@@ -1,0 +1,16 @@
+{
+    "template_id": "business_cards",
+    "template_label": "Business Cards",
+    "primary_publication": "business-cards",
+    "publications": [
+        {
+            "id": "business-cards",
+            "label": "Business Cards",
+            "entry_file": "Business Cards.md",
+            "yaml_file": "Business_Cards_YAML.yaml",
+            "type": "companion",
+            "special_label": "Business Cards",
+            "special_description": "Directors’ and Committee Members’ Contact Cards"
+        }
+    ]
+}

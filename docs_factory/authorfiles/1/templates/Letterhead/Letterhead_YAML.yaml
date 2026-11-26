@@ -86,7 +86,7 @@ subtitle: '{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + " • " + mg_addr
 author: George Markle
 author_id: '1'
 date: November 23, 2026
-description: By creating this once, a letterhead graphic will be customized and placed into your cover templates folder, suitable for including on correspondence.
+description: By creating this once, a letterhead will be customized and placed into your cover templates folder, suitable for correspondence.
 author_prefix: ''
 author_suffix: ''
 author_position: Author
@@ -108,7 +108,7 @@ accent_palette:
   accent-lighter: '#daf2ce'
   accent-lightest: '#eeffe6'
 customized: true
-allow_ai_enhancement: true
+allow_ai_enhancement: false
 byline: George Markle, Author, HOA Directors Survival Kit
 cover_enabled: true
 index:
@@ -125,9 +125,9 @@ cover:
   output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.jpg
   output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.pdf
   output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.svg
-  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.png
   output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.jpg
   byline: George Markle, Author, HOA Directors Survival Kit
+  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.png
 cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.svg
 
 ---

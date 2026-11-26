@@ -86,7 +86,7 @@ subtitle: '{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + " • " + mg_addr
 author: George Markle
 author_id: '1'
 date: November 23, 2026
-description: ''
+description: By creating this once, a letterhead graphic will be customized and placed into your cover templates folder, suitable for including on correspondence.
 author_prefix: ''
 author_suffix: ''
 author_position: Director
@@ -96,7 +96,7 @@ author_omit_byline_permission: true
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: html
+preferred_format: pdf
 accent_color: '#5cac34'
 accent_palette:
   accent-darkest: '#294d17'
@@ -109,7 +109,7 @@ accent_palette:
   accent-lightest: '#eeffe6'
 customized: true
 allow_ai_enhancement: false
-byline: George Markle, Author, HOA Directors Survival Kit
+byline: George Markle, Director, HOA Directors Survival Kit
 cover_enabled: true
 index:
   enabled: false
@@ -120,14 +120,14 @@ cover:
   template: Letterhead_design_only.svg
   template_source: author
   author_omit_byline_permission: true
-  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.jpg
-  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.pdf
   export_format: jpeg-high
   export_quality: 0.9
-  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.svg
-  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.jpg
   byline: George Markle, Director, HOA Directors Survival Kit
+  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.jpg
+  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.pdf
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.svg
   output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.png
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Business_Cards/cover/Business%20cards.svg
+  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.jpg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.svg
 
 ---

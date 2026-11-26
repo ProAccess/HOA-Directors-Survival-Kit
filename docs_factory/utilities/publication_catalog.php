@@ -226,11 +226,20 @@ function catalogEntryStatus(array $entry, string $publicationsRoot): array
     return ['listed' => true, 'reason' => 'Listed in Create Documents.'];
 }
 
-function catalogAdminPublicationName(array $entry, string $publicationsRoot): string
+function catalogDisplayTitle(string $kind, string $title, string $specialLabel): string
+{
+    return $kind === 'companion' && trim($specialLabel) !== '' ? trim($specialLabel) : $title;
+}
+
+/** @return array{name:string, subtitle:string} */
+function catalogAdminPublicationPresentation(array $entry, string $publicationsRoot): array
 {
     $folder = (string)($entry['pub_template_folder'] ?? '');
     $file = (string)($entry['pub_filename'] ?? '');
     $key = (string)($entry['pub_publication_key'] ?? '');
+    $filename = pathinfo(basename($file), PATHINFO_FILENAME);
+    $name = str_replace(['_', '-'], ' ', $filename !== '' ? $filename : $folder);
+    $subtitle = (string)($entry['pub_subtitle'] ?? '');
     if (isSafeCatalogFolderName($folder)) {
         $templatePath = rtrim($publicationsRoot, '/') . '/authors/' . (int)$entry['pub_author_ID']
             . '/templates/' . $folder;
@@ -243,11 +252,28 @@ function catalogAdminPublicationName(array $entry, string $publicationsRoot): st
             $matches = $key !== ''
                 ? ($publication['id'] ?? '') === $key
                 : ($publication['entry_file'] ?? '') === $file;
-            if ($matches && is_string($publication['label'] ?? null) && trim($publication['label']) !== '') {
-                return trim($publication['label']);
+            if ($matches) {
+                $label = is_string($publication['label'] ?? null) ? trim($publication['label']) : '';
+                $specialLabel = $key !== '' && ($publication['entry_file'] ?? '') === $file
+                    && is_string($publication['special_label'] ?? null) ? $publication['special_label'] : '';
+                $displayName = catalogDisplayTitle((string)($entry['pub_kind'] ?? 'publication'), $label, $specialLabel);
+                if ($displayName !== '') {
+                    $name = $displayName;
+                }
+                if (($entry['pub_kind'] ?? '') === 'companion' && $key !== ''
+                    && ($publication['entry_file'] ?? '') === $file
+                    && is_string($publication['special_description'] ?? null)
+                    && trim($publication['special_description']) !== '') {
+                    $subtitle = trim($publication['special_description']);
+                }
+                break;
             }
         }
     }
-    $filename = pathinfo(basename($file), PATHINFO_FILENAME);
-    return str_replace(['_', '-'], ' ', $filename !== '' ? $filename : $folder);
+    return ['name' => $name, 'subtitle' => str_contains($subtitle, '{') ? '' : $subtitle];
+}
+
+function catalogAdminPublicationName(array $entry, string $publicationsRoot): string
+{
+    return catalogAdminPublicationPresentation($entry, $publicationsRoot)['name'];
 }
