@@ -915,50 +915,44 @@ local function convert_svg_to_png(
             :match("%.svg$") then
         return nil
     end
-    local png_path =
-        src_path:gsub("%.svg$",
-            ".png")
+    local image_dir = os.getenv("HOAKIT_PDF_IMAGE_DIR")
+    local png_path
+    if image_dir and image_dir ~= "" then
+        local source = io.open(src_path, "rb")
+        if not source then
+            error("Cannot read SVG image: " .. src_path)
+        end
+        local contents = source:read("*a")
+        source:close()
+        png_path = path.join({image_dir, pandoc.sha1(src_path .. "\0" .. contents) .. ".png"})
+    else
+        local tmp = os.tmpname()
+        os.remove(tmp)
+        png_path = tmp .. ".png"
+    end
 
     log_info(string.format(
         "SVG→PNG: src=%s",
         src_path))
 
-    local RSVG_BIN =
-        "/usr/local/bin/rsvg-convert"
-    local CONVERT_BIN = "convert"
-    if not file_exists(RSVG_BIN) then
-        RSVG_BIN = "rsvg-convert" -- fallback to PATH
+    local rsvg = os.getenv("HOAKIT_RSVG_BIN") or os.getenv("RSVG_BIN")
+    if not rsvg or rsvg == "" then
+        rsvg = file_exists("/usr/local/bin/rsvg-convert") and "/usr/local/bin/rsvg-convert" or "rsvg-convert"
     end
-
-    local function try_convert(cmd)
-        local ok = os.execute(cmd)
-        return ok == true or ok ==
-                   0
-    end
-
-    -- Prefer rsvg-convert; fallback to ImageMagick convert if available
-    local cmd = string.format(
-        "%s -o %s -f png %s",
-        RSVG_BIN, png_path,
-        src_path)
-    local ok = try_convert(cmd)
+    local ok, output = pcall(pandoc.pipe, rsvg, {"-f", "png", src_path}, "")
     if not ok then
-        cmd = string.format(
-            "%s -background none %s %s",
-            CONVERT_BIN, src_path,
-            png_path)
-        ok = try_convert(cmd)
+        ok, output = pcall(pandoc.pipe, "convert", {"-background", "none", src_path, "png:-"}, "")
     end
-
-    if ok and file_exists(png_path) then
+    if ok and output and #output > 0 then
+        local file = assert(io.open(png_path, "wb"))
+        assert(file:write(output))
+        assert(file:close())
         log_info(string.format(
             "SVG→PNG success: %s",
             png_path))
         return png_path
     end
-    log_info(
-        "SVG→PNG failed (no converter found or write failed)")
-    return nil
+    error("Could not convert SVG image to PNG for PDF: " .. src_path .. ". " .. tostring(output))
 end
 
 local function get_svg_dimensions(
@@ -1396,21 +1390,11 @@ function Image(img)
             img.src = recolored
         end
 
-        -- PDF/LaTeX: convert SVG to PNG to avoid LaTeX unknown extension errors
-        if doctype == "latex" then
-            local png_path =
-                convert_svg_to_png(
-                    src)
-            if png_path then
-                src = png_path
-                img.src = png_path
-            else
-                print(
-                    "Warning: Failed to convert SVG to PNG: " ..
-                        tostring(
-                            src))
-            end
-        end
+    end
+    -- PDF/LaTeX cannot include SVG directly, including images without a fill option.
+    if doctype == "latex" and src:lower():match("%.svg$") then
+        src = convert_svg_to_png(src:gsub("%%20", " "))
+        img.src = src
     end
 
     -- ptr = 1 -- Init counter

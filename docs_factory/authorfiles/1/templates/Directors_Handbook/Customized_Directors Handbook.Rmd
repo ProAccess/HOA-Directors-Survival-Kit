@@ -5,7 +5,7 @@ author: George Markle
 author_id: '1'
 date: Rev. November 1, 2026
 titlepage: false
-# titlepage-background disabled when cover_enabled is true
+titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
 titlepage-rule-height: '3'
 toc: true
@@ -261,7 +261,7 @@ Since Redwood Acres has been in operation for twenty years, your collective expe
 
 Ideally, the person chosen as editor should be the person most intimate with the affairs, management and history of your association---possibly the President or other senior or retired Board member or other experienced and trusted association member. This editor would be responsible to submit subsequent drafts for comments and suggestions by the Board prior to its approval for publishing.
 
-![](images-md/divider-decoration.svg){width=100px fill=accent-dark}
+![](common/divider-decoration.svg){width=100px}
 
 <hr />
 
@@ -1205,20 +1205,11 @@ library(ggplot2)
 budget_data <- data.frame(
   category = c(
 
-    "Corporate (insurance,
-admin, legal)",
-    "Utilities
-(electric, water,
-gas, sewer, garbage)",
-    "Fixed Maintenance
-(landscape, pest,
-pool, security)",
-    "Repairs/Supplies
-(roof, plumbing,
-electrical, paving)",
-    "Reserves
-(replacement
-fund transfer)"
+    "Corporate (insurance,\nadmin, legal)",
+    "Utilities\n(electric, water,\ngas, sewer, garbage)",
+    "Fixed Maintenance\n(landscape, pest,\npool, security)",
+    "Repairs/Supplies\n(roof, plumbing,\nelectrical, paving)",
+    "Reserves\n(replacement\nfund transfer)"
 
   ), 
   pct = c(12, 34, 15, 6, 33)
@@ -1272,8 +1263,7 @@ utils_data <- data.frame(
     "Sewer",
     "Garbage",
     "Gas",
-    "Telephone/
-Internet"
+    "Telephone/\nInternet"
   ),
   pct = c(18, 29, 24, 18, 9, 3)
 )

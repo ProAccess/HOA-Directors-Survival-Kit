@@ -3959,9 +3959,15 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         }
         appendExplicitModeFlags(fd, state.authorMode);
         const response = await hoaFetch(FILE_UTILS_URL, { method: 'POST', body: fd });
-        const result = await response.json();
+        let result;
+        try {
+            result = await response.json();
+        } catch (error) {
+            console.error('Publication preparation returned an invalid response:', error);
+            throw new Error(`Could not verify prepared publication inputs (HTTP ${response.status}). Please retry and check the server log if the problem persists.`);
+        }
         if (!response.ok || result.success !== true) {
-            throw new Error(result.message || 'Could not verify prepared publication inputs.');
+            throw new Error(result.message || `Could not verify prepared publication inputs (HTTP ${response.status}).`);
         }
         return { ...state, ...result };
     }

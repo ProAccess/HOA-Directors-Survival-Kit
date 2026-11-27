@@ -37,6 +37,7 @@ const context = vm.createContext({
         restricted_commons: { value: '', type: 'checkbox_h', options: { patios: false, balconies: false } },
     },
     HOA_CONFIG: {},
+    HOASharedContent: {reviewRevision: async () => 'revision', markTested: async () => {}},
     HOAPreviewWindow: { reserve: () => ({ show: () => true, closePending() {} }) },
     document: {
         getElementById: id => id.startsWith('rebuildPreparation_') ? rebuild :
@@ -115,7 +116,7 @@ assert.ok(letStart >= 0 && letEnd > letStart);
 vm.runInContext(profiler.slice(letStart, letEnd), context);
 vm.runInContext(section('    function isPublicationPreparationRebuildRequested(', '    async function prepareFileForConversion('), context);
 vm.runInContext(section('    async function pubDoc(', '    /**\n     * Template Validation Tracking System'), context);
-vm.runInContext(section('    async function testPublishTemplate(', '    /**\n     * Store generated file information'), context);
+vm.runInContext(section('    async function testPublishTemplate(', '    async function findTemplateOutputFileInfo('), context);
 
 async function run() {
     await context.testPublishTemplate('Test', 'source.md', true);
@@ -188,6 +189,11 @@ async function run() {
     failCache = true;
     await assert.rejects(context.pubDoc('Test', 'variant.md', 'pdf', null, 'Test', false), /Cache unavailable/);
     failCache = false;
+    const normalFetch = context.hoaFetch;
+    context.hoaFetch = async () => ({ok: false, status: 500, json: async () => { throw new SyntaxError('Unexpected end of JSON'); }});
+    await assert.rejects(context.requestPublicationAssemblyCache('Test/source.md', true), /HTTP 500.*server log/,
+        'empty server errors report the HTTP status instead of a JSON parser error');
+    context.hoaFetch = normalFetch;
 
     const state = await context.requestPublicationAssemblyCache('Test/source.md', true);
     context.fields.assn_name.value = 'Profile changed while generating';

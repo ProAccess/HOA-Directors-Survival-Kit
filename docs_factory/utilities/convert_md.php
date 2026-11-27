@@ -212,6 +212,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $rExecutablePath = R_BIN;
     $pandocDirectory = PANDOC_DIR;
 
+    if ($outputFileExtension === 'pdf') {
+        $imageStage = tempnam(sys_get_temp_dir(), 'hoakit_pdf_images_');
+        if ($imageStage === false || !unlink($imageStage) || !mkdir($imageStage, 0700)) {
+            throw new RuntimeException('Could not create temporary storage for PDF images.');
+        }
+        $previousImageStage = getenv('HOAKIT_PDF_IMAGE_DIR');
+        $previousRsvgBin = getenv('HOAKIT_RSVG_BIN');
+        putenv('HOAKIT_PDF_IMAGE_DIR=' . $imageStage);
+        putenv('HOAKIT_RSVG_BIN=' . RSVG_BIN);
+        register_shutdown_function(static function () use ($imageStage, $previousImageStage, $previousRsvgBin): void {
+            foreach (glob($imageStage . '/*.png') ?: [] as $image) {
+                if (!unlink($image)) error_log('Cannot remove temporary PDF image: ' . $image);
+            }
+            if (!rmdir($imageStage)) error_log('Cannot remove temporary PDF image directory: ' . $imageStage);
+            $previousImageStage === false ? putenv('HOAKIT_PDF_IMAGE_DIR') : putenv('HOAKIT_PDF_IMAGE_DIR=' . $previousImageStage);
+            $previousRsvgBin === false ? putenv('HOAKIT_RSVG_BIN') : putenv('HOAKIT_RSVG_BIN=' . $previousRsvgBin);
+        });
+    }
+
     // Cleanup any orphaned R processes from previous failed attempts
     $cleanupCmd = "pkill -f " . escapeshellarg('R.*rmarkdown::render.*' . preg_quote(basename((string)$markdown_path_file))) . " 2>/dev/null || true";
     shell_exec($cleanupCmd);

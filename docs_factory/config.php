@@ -59,16 +59,31 @@ if (PHP_OS_FAMILY === 'Darwin' && (string)getenv('PANGOCAIRO_BACKEND') === '') {
 }
 
 // --- External binary paths (env-overridable for production/Docker; MAMP/Homebrew paths as fallback) ---
-// Resolution order: explicit env var -> `command -v` on PATH -> known install locations.
+// Resolution order: explicit env var -> PATH -> known install locations.
 // Set R_BIN/PANDOC_BIN/RSVG_BIN/GS_BIN/PDFTOPPM_BIN/PHP_CLI_BIN in .env to override on hosts where none of this applies.
+function findExternalBinaryOnPath(string $binaryName): string
+{
+    $path = getenv('PATH');
+    if ($path === false) {
+        return '';
+    }
+    foreach (explode(PATH_SEPARATOR, $path) as $directory) {
+        $candidate = ($directory === '' ? '.' : $directory) . DIRECTORY_SEPARATOR . $binaryName;
+        if (is_file($candidate) && is_executable($candidate)) {
+            return $candidate;
+        }
+    }
+    return '';
+}
+
 function resolveExternalBinary(string $envVar, string $binaryName, array $fallbackPaths): string
 {
     $envVal = trim((string)(getenv($envVar) ?: ''));
     if ($envVal !== '' && is_executable($envVal)) {
         return $envVal;
     }
-    $found = trim((string)@shell_exec('command -v ' . escapeshellarg($binaryName) . ' 2>/dev/null'));
-    if ($found !== '' && is_executable($found)) {
+    $found = findExternalBinaryOnPath($binaryName);
+    if ($found !== '') {
         return $found;
     }
     foreach ($fallbackPaths as $path) {
@@ -113,7 +128,7 @@ if (!defined('TEX_BIN_DIR')) {
     foreach (['/opt/TinyTeX', $texUserHome . '/Library/TinyTeX', $texUserHome . '/.TinyTeX'] as $tinyTex) {
         $texCandidates = array_merge($texCandidates, glob($tinyTex . '/bin/*/pdflatex') ?: []);
     }
-    $texCandidates[] = trim((string)@shell_exec('command -v pdflatex 2>/dev/null'));
+    $texCandidates[] = findExternalBinaryOnPath('pdflatex');
     $texCandidates[] = '/Library/TeX/texbin/pdflatex';
     $texBinDir = '';
     foreach ($texCandidates as $candidate) {
