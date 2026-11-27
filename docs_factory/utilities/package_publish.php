@@ -12,6 +12,7 @@
 // Note: This file is included by file_functions.php, so session and config are already available
 require_once __DIR__ . '/publications_manifest.php';
 require_once __DIR__ . '/publication_thumbnails.php';
+require_once __DIR__ . '/shared_content.php';
 
 /**
  * Recursively delete a directory and all its contents
@@ -245,6 +246,10 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
         $includeImagesMd = in_array('images-md', $includeFolders, true);
         $includeCssMd = in_array('css-md', $includeFolders, true);
 
+        if (sharedContentIsLibraryFolder((string)$template_folder)) {
+            throw new RuntimeException('common_content is the shared content library. Package the templates that use it instead.');
+        }
+
         // Validate template folder exists
         if (!is_dir($template_path)) {
             return [
@@ -261,6 +266,11 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
             throw new RuntimeException($templateIdError);
         }
         $primaryPublication = getPrimaryPublicationFromManifest($manifest);
+        $sharedContentIssues = sharedContentPackagingIssues($authorfiles_base, (string)$template_folder);
+        if ($sharedContentIssues) {
+            throw new RuntimeException('Shared content is not ready. Open Manage shared content for this template: '
+                . implode(' ', $sharedContentIssues));
+        }
 
         // Create package folder name: author_id + "_" + template_folder
         $package_folder_name = $author_id . "_" . $template_folder;
@@ -476,6 +486,29 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
                         $package_info['css'][] = 'css-md/' . $relative_path;
                         $copied_files[] = 'css-md/' . $relative_path;
                     }
+                }
+            }
+        }
+
+        // 2.6. Shared content copies travel with the package, keeping the release self-contained.
+        // Examples receive the non-Markdown files that HTML examples display.
+        $common_path = $template_path . '/' . SHARED_CONTENT_TEMPLATE_FOLDER;
+        foreach (sharedContentFiles($common_path) as $relative_path => $hash) {
+            $shared_destinations = [SHARED_CONTENT_TEMPLATE_FOLDER . '/' . $relative_path];
+            if (strtolower(pathinfo($relative_path, PATHINFO_EXTENSION)) !== 'md') {
+                $shared_destinations[] = $examplesFolderName . '/' . SHARED_CONTENT_TEMPLATE_FOLDER . '/' . $relative_path;
+            }
+            foreach ($shared_destinations as $shared_destination) {
+                $destination = $package_path . '/' . $shared_destination;
+                if (!is_dir(dirname($destination)) && !mkdir(dirname($destination), 0755, true) && !is_dir(dirname($destination))) {
+                    throw new RuntimeException('Failed to create package folder for shared content.');
+                }
+                if (!copy($common_path . '/' . $relative_path, $destination) || hash_file('sha256', $destination) !== $hash) {
+                    throw new RuntimeException('Failed to copy shared content file: common/' . $relative_path);
+                }
+                $copied_files[] = $shared_destination;
+                if (str_starts_with($shared_destination, $examplesFolderName . '/')) {
+                    $package_info['examples'][] = $shared_destination;
                 }
             }
         }

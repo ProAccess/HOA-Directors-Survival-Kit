@@ -8,6 +8,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalog_csrf']); ?>;
 </script>
 <script src="<?php echo $url_base; ?>js/author-publication.js?v=<?php echo (int)@filemtime(__DIR__ . '/../js/author-publication.js'); ?>"></script>
+<script src="<?php echo $url_base; ?>js/shared-content.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/shared-content.js'); ?>"></script>
 <script src="<?php echo $url_base; ?>js/form-definition-editor.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/form-definition-editor.js'); ?>"></script>
 <script src="<?php echo $url_base; ?>js/template-settings-preview.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/template-settings-preview.js'); ?>"></script>
 <?php // The ?v= modification time makes browsers fetch these scripts again whenever they change. ?>
@@ -2408,6 +2409,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                         item.type === 'directory' &&
                         item.name !== "<?php echo rtrim($miscArea, '/'); ?>" &&
                         item.name !== "temp" &&
+                        !(isAuthorMode && item.name.toLowerCase() === 'common_content') &&
                         item.name.search("<?php echo $customYAMLfileEnding ?>") === -1 &&
                         !item.name.toLowerCase().startsWith('untitled')
                     );
@@ -2422,6 +2424,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
                             // Restore saved format preferences for all templates
                             await restoreFormatPreferences(assn_ID);
+                            HOASharedContent.refresh();
 
                             return;
                         }
@@ -2847,6 +2850,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                 item.type === 'directory' &&
                 item.name !== "<?php echo rtrim($miscArea, '/'); ?>" &&
                 item.name !== "temp" &&
+                !(isAuthorMode && item.name.toLowerCase() === 'common_content') && // Shared content library, not a template
                 item.name.search("<?php echo $customYAMLfileEnding ?>") === -1 &&
                 !item.name.toLowerCase().startsWith('untitled')
             );
@@ -3239,6 +3243,9 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     }
                 }
                 publicationCellHTML += `<div style="font-size: 90%; margin-top: 5px;">Publication folder contains ${imageCount > 0 ? imageCount : 'no'} image${imageCount > 1 ? "s" : ""}.</div>`;
+                if (isAuthorMode) {
+                    publicationCellHTML += `<div class="shared-content-status author-mode-text" style="font-size: 90%; margin-top: 3px;"></div>`;
+                }
 
                 // Create action buttons for this template
                 const rootMdFile = (defaultMdFile && defaultMdFile.includes('/'))
@@ -3518,6 +3525,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             await updateAllPreviewDownloadButtonStates();
             if (document.body.classList.contains('author-mode')) {
                 await HOAAuthorPublication.refreshStatuses();
+                HOASharedContent.refresh();
             }
 
             updateConditionalFieldsVisibility(); // Call conditional field visibility

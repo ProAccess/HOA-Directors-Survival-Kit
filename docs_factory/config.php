@@ -1728,6 +1728,9 @@ function getIncludeFileSearchPaths(): array
             if (is_dir($authorTemplatesBase)) {
                 $templateDirs = array_filter(glob($authorTemplatesBase . '*'), 'is_dir');
                 foreach ($templateDirs as $templateDir) {
+                    // The shared content library is never searched directly: templates use their
+                    // own common/ copies, so author testing resolves includes as published packages do.
+                    if (strcasecmp(basename($templateDir), 'common_content') === 0) continue;
                     $searchPaths[] = $templateDir . '/';
                 }
             }

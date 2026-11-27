@@ -178,6 +178,30 @@ Create and download actions share compact button sizing, colors, and hover styli
 Run `node docs_factory/tests/special_publication_test.js` for rendering and
 persistence coverage.
 
+## Shared content library
+
+Authors keep text and images that several templates use, such as a firm's
+disclaimer or logo, in one library: `authorfiles/<author>/templates/common_content/`.
+The editor opens it like any template folder. Publish hides it from the template
+list, packaging refuses it, and the author-mode include search skips it.
+
+Each template uses its own copies in a `common/` folder and refers to them
+template-relatively, so validation, assembly, caching, packaging and Create
+Documents need no special resolution, and every release stays self-contained.
+`common/.shared-content.json` records the library version each copy last received.
+Comparing it with the copy and the library separates library updates from edits
+made in the template. **Manage shared content…** on each author Publish row adds
+library files with the shared files they reference; updates unedited copies; and
+resolves edited copies with **Save to library** or **Use library version**. Edits
+are never overwritten automatically, and overwrites must match the versions the
+author reviewed. Packaging is blocked until every copy is current and every
+referenced shared file is present; packages include `common/` and give HTML
+examples its non-Markdown files.
+
+The service is `docs_factory/utilities/shared_content.php`, its CSRF-protected
+author endpoint is `shared_content_actions.php`, and the Publish interface is
+`js/shared-content.js`. Run `php docs_factory/tests/shared_content_test.php`.
+
 ## Catalog cover and first-page thumbnails
 
 Normal-mode catalog entries show a 100 px-wide thumbnail beside the description,
