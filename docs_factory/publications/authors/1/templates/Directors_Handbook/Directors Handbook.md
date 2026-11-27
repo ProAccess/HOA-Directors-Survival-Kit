@@ -2,7 +2,7 @@
 
 {requireOnce("Directors Handbook introduction.md")}
 
-___
+<hr />
 \newpage
 
 {requireOnce("Directors Handbook core.md")}

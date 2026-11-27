@@ -10,6 +10,7 @@
  *
  * Actions (POST):
  *   update_catalog_entry { pub_id, csrf, enabled (0|1), pin_order (blank = not featured, 1-999) }
+ *   update_catalog_toggle { pub_id, csrf, setting (shown|featured), value (0|1), expected (0|1) }
  *   preview_catalog_deletion { pub_id, csrf }
  *   retire_catalog_package { pub_id, csrf, scope (unpublish|delete), confirmation }
  *   cancel_retirement / retry_retirement { retirement_id, csrf }
@@ -54,6 +55,65 @@ $action = (string)($_POST['action'] ?? '');
 if (empty($_SESSION['catalog_csrf']) || !hash_equals($_SESSION['catalog_csrf'], (string)($_POST['csrf'] ?? ''))) {
     http_response_code(403);
     respondCatalog(false, 'Your confirmation session expired. Reload the dashboard.');
+}
+if ($action === 'catalog_revision') {
+    try {
+        respondCatalog(true, 'Catalog revision retrieved.', [
+            'revision' => catalogDashboardRevision(catalogDashboardEntries($path_publications)),
+        ]);
+    } catch (Throwable $e) {
+        error_log('admin_catalog_actions revision: ' . $e->getMessage());
+        http_response_code(500);
+        respondCatalog(false, 'Unable to check for catalog changes.');
+    }
+}
+if ($action === 'update_catalog_toggle') {
+    try {
+        $pubId = (int)($_POST['pub_id'] ?? 0);
+        $setting = (string)($_POST['setting'] ?? '');
+        $value = (string)($_POST['value'] ?? '');
+        $expected = (string)($_POST['expected'] ?? '');
+        if ($pubId <= 0 || !in_array($value, ['0', '1'], true) || !in_array($expected, ['0', '1'], true)) {
+            throw new InvalidArgumentException('Invalid catalog setting.');
+        }
+        updateCatalogAdminToggle($pubId, $setting, $value === '1', $expected === '1');
+        $entry = fetchCatalogEntriesForAdmin($pubId)[0] ?? null;
+        if ($entry === null) {
+            throw new RuntimeException('The catalog entry was removed after the update.');
+        }
+        $status = catalogEntryStatus($entry, $path_publications);
+        respondCatalog(true, 'Catalog setting saved.', [
+            'enabled' => (int)$entry['pub_enable'],
+            'author_withdrawn' => (bool)$entry['pub_author_withdrawn'],
+            'pin_order' => $entry['pub_pin_order'] === null ? null : (int)$entry['pub_pin_order'],
+            'listed' => $status['listed'],
+            'status' => $status['reason'],
+        ]);
+    } catch (InvalidArgumentException $e) {
+        respondCatalog(false, $e->getMessage());
+    } catch (Throwable $e) {
+        error_log('admin_catalog_actions toggle: ' . $e->getMessage());
+        http_response_code(500);
+        respondCatalog(false, 'Unable to save the catalog setting. Reload the dashboard to confirm its current state.');
+    }
+}
+if ($action === 'reorder_catalog') {
+    try {
+        $ids = json_decode((string)($_POST['ids'] ?? ''), true, 512, JSON_THROW_ON_ERROR);
+        if (!is_array($ids) || !array_is_list($ids)) {
+            throw new InvalidArgumentException('Invalid catalog ordering.');
+        }
+        $version = reorderCatalogSection((string)($_POST['kind'] ?? ''), $ids, (string)($_POST['version'] ?? ''));
+        respondCatalog(true, 'Catalog order saved.', ['version' => $version]);
+    } catch (JsonException $e) {
+        respondCatalog(false, 'Invalid catalog ordering. Reload the dashboard and try again.');
+    } catch (InvalidArgumentException $e) {
+        respondCatalog(false, $e->getMessage());
+    } catch (Throwable $e) {
+        error_log('admin_catalog_actions reorder: ' . $e->getMessage());
+        http_response_code(500);
+        respondCatalog(false, 'Unable to save catalog order. Reload the dashboard and try again.');
+    }
 }
 if (in_array($action, ['preview_catalog_deletion', 'retire_catalog_package', 'cancel_retirement', 'retry_retirement'], true)) {
     try {

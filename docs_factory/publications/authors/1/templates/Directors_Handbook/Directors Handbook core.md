@@ -420,7 +420,7 @@ This section gets specific: it covers the *how-to* methods we, as a Board, use t
 
 Add new topics here as we learn new lessons.
 
-___
+<hr />
 \newpage
 
 # Directors' Duties{#directors_duties}
@@ -587,7 +587,7 @@ As a committee liaison, you are the committee's principal contact with the Board
 * energize and encourage the committee, and visibly demonstrate Board support for their work
 * make the Board, the Awards Committee, and the Newsletter & Website Committee aware of standout contributors who deserve recognition in the newsletter, on the website, and at the Annual Meeting
 
-___
+<hr />
 \newpage
 
 # Regular meeting agenda
@@ -620,7 +620,7 @@ An example agenda appears below. The standard sections:
 
 Consider including, regularly or occasionally, a reminder of refreshments after the meeting. (See the charter for our Social Committee.) That small touch gives attending members a chance to visit with directors and neighbors afterward in a more relaxed setting.
 
-___
+<hr />
 \newpage
 
 ## Agenda
@@ -657,13 +657,13 @@ ___
 
 01.  Adjournment
 
-___
+<hr />
 
 <br><br><br>
 
 Attendees: Welcome to a meeting of our Board of Directors. An *open forum* takes place at the beginning of each meeting to give any attendee the opportunity to speak for up to 3 minutes on any association-related topic. Please understand that, by {state} statute, directors are not permitted to make decisions on a topic not already on the agenda. Once the open forum ends, only directors may participate, unless the President calls upon a non-director — for example, a committee member, former director, or other volunteer with specific knowledge relevant to the topic being discussed.
 
-___
+<hr />
 \newpage
 
 # Activities Tracking Report{#activities_tracking_rep}
@@ -678,7 +678,7 @@ The example report below is shorter than what we'd normally expect on an active 
 
 A current copy of the Activities Tracking Report should be distributed before every Board meeting and reviewed at *every* Board meeting. The certainty of public review has a way of getting things done.
 
-___
+<hr />
 \newpage
 
 ## Example Activities Tracking Report
@@ -707,7 +707,7 @@ ___
 | 22 | 5 | | | Sarah | Deck constructed without {arc_abbrev} application. Get {arc_abbrev} application from 340{ifThen(dwelling_type === "home" || dwelling_type === "townhome", " Windmill Lane", "")}. |
 | 23 | 5 | | 3/10/{new Date().getFullYear()} | Sarah | Lamps 28, 29, 34 out. Replace. |
 | 24 | 3 | | 5/1/{new Date().getFullYear()} | Sarah | Dead plants at 147{ifThen(home_or_townhome === true, " Wildflower Lane", "")} still not removed or replaced. Send notice if not corrected by 5/31. |
-___
+<hr />
 \newpage
 
 # Financial management and reserves{#financial_management}
@@ -747,7 +747,7 @@ Should we ever acquire additional assets such as carports, private roads, gates,
 
 (The form below does not contain real data but is illustrative only to show recommended formatting of a real operating budget and reserve transfer schedule. As it is only an example, the data is based upon these assumptions: Homes={num_homes}; Monthly dues per home={dues_monthly}; {new Date().getFullYear()}-{new Date().getFullYear()+1} Assessment revenue estimate ={commafy(num_homes * dues_monthly * 12)}; Budget target={commafy(ifThen(valueExists(budget_annual), budget_annual, num_homes * dues_monthly * 12))})
 
-___
+<hr />
 \newpage
 
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
@@ -897,7 +897,7 @@ ggplot(utils_data, aes(x = 2, y = pct, fill = category)) +
   labs(title = "Utilities — Breakdown by Type")
 ```
 
-___
+<hr />
 \newpage
 
 ## Reserves and the reserves study
@@ -929,7 +929,7 @@ Were we to defer a required increase of funding to reserves, *we would be borrow
 
 Notice the **annual reserve contribution** calculated in the reserve study report is divided by 12 and transferred to one of the last lines in the budget: **Monthly Reserve Transfer.** In this example, the budgeted reserve transfer equals *${commafy(stmt_reserve_transfer_annual_example)} annually*, or about *${commafy(reserve_transfer_monthly_example)} per month* total, which is approximately *${commafy(reserve_transfer_monthly_per_home_example)} per home per month*.
 
-___
+<hr />
 \newpage
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
 
@@ -982,7 +982,7 @@ When reserves are underfunded and a major repair cannot be deferred, the Board m
 
 {adaptiveTopic("assessments/special_assessment_procedures")}
 
-___
+<hr />
 \newpage
 
 ## Reading financial statements
@@ -1035,7 +1035,7 @@ Income statement red-flag checklist:
 * Reserve transfer missed or partially funded.
 * Repeated operating deficits without a Board-approved correction plan.
 
-___
+<hr />
 \newpage
 
 ### How to read a balance sheet
@@ -1083,7 +1083,7 @@ Balance sheet red-flag checklist:
 * Accounts payable aging (old unpaid vendor balances).
 * Reserve cash reduced for non-reserve purposes without formal Board action.
 
-___
+<hr />
 \newpage
 
 ## Financial controls
@@ -1104,7 +1104,7 @@ An independent review of our finances provides credibility and catches errors th
 
 The Treasurer is responsible for engaging a qualified CPA, ensuring the report is received and reviewed by the full Board, and filing it in the Association's permanent financial records.
 
-___
+<hr />
 \newpage
 
 # Disclosures
@@ -1125,7 +1125,7 @@ Our members have a right to understand how their assessments are used. Clear fin
 
 {adaptiveTopic("disclosures/resale_disclosure")}
 
-___
+<hr />
 \newpage
 
 # Insurance{#insurance}
@@ -1207,7 +1207,7 @@ Insurance and reserves should be managed together. Insurance handles *covered su
 
 The Treasurer should present, at least annually, a short Board briefing that aligns insurance deductibles, expected uninsured exposure, and reserve funding assumptions.
 
-___
+<hr />
 \newpage
 
 # Vendor management and capital projects{#vendor_management}
@@ -1275,7 +1275,7 @@ For each vendor and capital project, maintain a file with:
 
 These records support audits, future bidding, and any dispute that might arise during the warranty period or beyond.
 
-___
+<hr />
 \newpage
 
 # Ethics — Conflict of interest{#ethics_conflicts}
@@ -1364,7 +1364,7 @@ After officers have been elected following the annual meeting, the Board should:
 
 If uncertainty exists on a specific conflict question, consult Association counsel before action is taken.
 
-___
+<hr />
 \newpage
 
 # Records retention and member access{#records_retention}
@@ -1436,7 +1436,7 @@ Member records often include sensitive information — home addresses, payment h
 
 At every Board transition, the outgoing Board ensures that records are passed forward intact. {ifThen(!hasText(mg_type, "self"), "At every change of " + mg_reference + ", insist on a documented records transfer with an inventory; recovering complete records from a departing manager has been the source of more disputes than almost any other transition issue.", "")}If the Association ever changes management arrangement (self-managed to professional, or vice versa), plan the records transition months in advance.
 
-___
+<hr />
 \newpage
 
 # Emergency preparedness{#emergency_preparedness}
@@ -1521,7 +1521,7 @@ Within a few weeks of any significant incident, conduct a brief debrief:
 
 Update the plan and the contact list. File the debrief with the Board records. Each emergency, used well, makes the next one less of one.
 
-___
+<hr />
 \newpage
 
 # Our Annual Meeting and Elections
@@ -1683,7 +1683,7 @@ Our Annual Meeting and ballot announcement mailer should include
   + It must not contain any marks that would enable the voter to be identified.
   + A separate [ballot envelope](#elections_mailer_illus) must be included for the voter to enclose and seal the ballot. Such envelope must not contain any information that would allow identification of the voter.
   + A [return envelope](#elections_mailer_illus) must be provided for mailing the sealed ballot envelope back to the designated Election Inspector(s).
-___
+<hr />
 \newpage
 
 ### Annual Meeting & Ballot Announcement
@@ -1725,7 +1725,7 @@ Sincerely,
 
 [President's name], President
 
-___
+<hr />
 \newpage
 
 ### Agenda{#example_agenda}
@@ -1774,7 +1774,7 @@ Annual Meeting — {formal_name}{style align=center}\
 
 12. Adjournment
 
-___
+<hr />
 \newpage
 
 ### Statements by Candidates for Board of Directors
@@ -1809,7 +1809,7 @@ I am presently employed as accounting supervisor for a local manufacturing firm,
 
 Jim has lived in {city} for eight years and has enjoyed watching {city} develop and the downtown area be renovated. He and Jane have two children: Linda, four years old and Janine, 16 months old. He has previously served 4 years on our Board. A registered Professional Engineer, Jim is a project manager for a nearby mechanical engineering and contracting firm. He told us "I would be pleased to fulfill my duty and take my turn helping to manage {assn_name}."
 
-___
+<hr />
 \newpage
 
 ### Secret Ballot
@@ -1841,7 +1841,7 @@ Annual Meeting — {formal_name}{style align=center}\
 | | ____ | | Write-in: |
 | **Total** | ____ | <span style='font-size:14px; '>&#8592; </span>| Total must not be more than [number of Board openings] |
 
-___
+<hr />
 
 **I/We hereby cast my/our votes for issues as follows:**
 
@@ -1854,7 +1854,7 @@ ___
 
 Seal your ballot within the envelope marked *Ballot*. Either return in the enclosed mailing envelope or hand-deliver to the Election Inspector at the Annual Meeting. *It must be received before the polls are closed at the Annual Meeting to be counted.*
 
-___
+<hr />
 \newpage
 
 ### Ballot Envelope
@@ -1909,7 +1909,7 @@ An Election Inspector must be an *independent third party*—someone not on the 
 
 * Any report made by the Election Inspector is prima facie evidence of the facts stated in the report.
 
-___
+<hr />
 \newpage
 
 ### Ballots Receipt Log{#ballots_receipt_log}
@@ -1945,7 +1945,7 @@ Using a prepared list of eligible voters helps to ensure only one vote is receiv
 | &nbsp; | | | |
 | &nbsp; | | | |
 
-___
+<hr />
 \newpage
 
 ### Ballots Tabulation Worksheet{#ballot_tab_worksheet}
@@ -1979,7 +1979,7 @@ Hint: To expedite counting, use tick marks to tally votes, e.g., 12 = ![](images
 | Issue 3 | | |
 | **Totals** | | |
 
-___
+<hr />
 \newpage
 
 # Annual report
@@ -1992,7 +1992,7 @@ Most of what a Board accomplishes in a year goes unnoticed by the broader member
 
 {ifThen(state === "California", "Note, California Corporate Code § 8321 specifically requires that an incorporated association, with more than $10, 000 in gross revenues or receipts during the fiscal year, prepare an Annual Report not later than 120 days after the close of the corporation's fiscal year. It requires that the report include\n\n- a balance sheet as of the end of the fiscal year.\n- an income statement for the fiscal year.\n- a statement of changes in financial position for the fiscal year.\n- any report by independent accountants or, if there is no report, the certificate of an officer that such statements were prepared without audit from the books and records of the corporation.\n- the address of where the names and addresses of the current members are located.")}
 
-___
+<hr />
 \newpage
 
 ## {assn_name} {new Date().getFullYear()} Annual Report
@@ -2072,7 +2072,7 @@ In April we approved a new charter for our newsletter committee. Since then we'v
 Karen Mason
 President
 
-___
+<hr />
 
 ## Treasurer's Report
 
@@ -2109,13 +2109,13 @@ Treasurer
 
 [Here, include income statement and balance sheet as of the end of the fiscal year, and a statement of changes in financial position for the fiscal year.{ifThen(state === "California", " If we received $10, 000 or more in gross revenues or receipts during the fiscal year, we must accompany our statements with any report by an independent accountant or, if there is no such report, the certificate of an authorized officer that such statements were prepared without audit from the books and records of the association.", "")} ]
 
-___
+<hr />
 
 ### Statement of Records Location
 
 Corporate books and records, including names and addresses of our current members, are located at {ifThen(!hasText(mg_type, "self"), mg_co + ", " + mg_address1 + ifThen(valueExists(mg_address2), ", " + mg_address2, "") + ", " + mg_city + ", " + mg_state + " " + mg_zip, address1 + ifThen(valueExists(address2), ", " + address2, "") + ", " + city + ", " + state + " " + zip)}. They may be examined by members by appointment during normal business hours.
 
-___
+<hr />
 \newpage
 
 # Rules creation and enforcement{#rules_enforcement}
@@ -2183,7 +2183,7 @@ If you ever defend the Association in court over a contested enforcement action,
 
 Our Bylaws, {docs_abbrev}, and state law define due process requirements for enforcement. The flowchart below (*Guidelines for Rules Enforcement*) translates those requirements into practical steps—a concise reference that is more likely to be followed consistently. Further detail follows the chart in *Enforcement tools*.
 
-___
+<hr />
 
 ## Guidelines for Rules Enforcement — {formal_name}
 
@@ -2201,7 +2201,7 @@ Our enforcement flowchart refers to the following tools we use to enforce our ru
 
 **Notice of hearing**  — to notify violators who have not complied or responded to earlier notices to attend a disciplinary hearing.
 
-___
+<hr />
 \newpage
 
 ### Courtesy Reminder and Vehicle Violation forms
@@ -2222,14 +2222,14 @@ After a Vehicle Violation notice has been issued, another form entitled *Notice 
 
 **On towing:** Towing is *not* a penalty for a parking violation—it is only a remedy for a hazardous, obstructive, or prolonged nuisance condition, and only when no other recourse is practical. {ifThen(state === "California", "California Vehicle Code § 22658 permits towing for fire lane violations, blocked access, or parking within fifteen feet of a fire hydrant. ", "")}The towing warning on our forms protects us in situations where towing is genuinely warranted—not as a routine enforcement tool. For standard violations, notices and fines are the appropriate response.
 
-___
+<hr />
 \newpage
 
 ### Request to Correct Condition
 
 We use this form for all non-vehicle rule violations. It takes an educational approach—framing the rule as protecting the recipient's own investment. If ignored, we send it again marked "2nd notice." We omit a "2nd notice" checkbox from the form itself so recipients don't assume on first receipt that another chance will automatically follow.
 
-___
+<hr />
 \newpage
 
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
@@ -2289,13 +2289,14 @@ Thank you for helping us. For correspondence or answers to questions, please con
 
 ![](images-md/divider-decoration.svg){width=60px fill=accent-dark}
 
-___
+<hr />
 \newpage
 
 ### Final notice to correct condition
 
 We send whichever one of these is appropriate should the previous *Request to correct condition* notices be ignored. We send the *Final notice to submit application* if the infraction is the construction of an exterior improvement without approval by the {arc_name}. Otherwise, we send the *Final notice to correct condition.* These notices clearly indicate that we are on the course for enforcement action if necessary to elicit compliance.
 
+<hr />
 \newpage
 
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
@@ -2339,7 +2340,7 @@ Board of Directors
 
 ![](images-md/divider-decoration.svg){width=60px fill=accent-dark}
 
-___
+<hr />
 \newpage
 
 ![](images-md/Example-sticker-200.png){width=80px position=float-right}\  
@@ -2369,14 +2370,14 @@ Board of Directors
 
 ![](images-md/divider-decoration.svg){width=60px fill=accent-dark}
 
-___
+<hr />
 \newpage
 
 ### Due Process requirements
 
 {adaptiveTopic("enforcement/due_process")}
 
-___
+<hr />
 \newpage
 
 ### Notice of hearing
@@ -2387,6 +2388,7 @@ This notice also provides the option—appropriate for many common types of viol
 
 Our Bylaws may have specific requirements for delivery of this notice. We must ensure we comply with them.
 
+<hr />
 \newpage
 
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
@@ -2423,11 +2425,12 @@ The effective date of any determined penalties will be either 15 days from the d
 ![](images-md/checkbox-24.png){width=12px .inline-icon} If this box is checked, you may elect not to contest this violation and not to attend this hearing by paying a fine of $ ![](images-md/line_1px.png){width=100px height=1px style="vertical-align:baseline" .inline-icon}. Otherwise, it is very important that you attend this hearing. Pursuant to our Bylaws and Rules Enforcement Policy, fines may be levied against your property up to $100 for *each* violation or month or partial month during which your property is in violation, and other penalties may be imposed including, but not limited to, suspension of voting rights, restrictions on use of common facilities, recovery of any damages and/or injunctive relief sought through the court. You may bear the costs for any of these enforcement actions.
 
 Sincerely, 
+
 Board of Directors
 
 ![](images-md/divider-decoration.svg){width=60px fill=accent-dark}
 
-___
+<hr />
 \newpage
 
 ### The disciplinary hearing
@@ -2451,7 +2454,7 @@ The {ifThen(!hasText(mg_type, "self"), "{mg_reference} or ", "")}Secretary shoul
 
 {adaptiveTopic("enforcement/fine_schedule")}
 
-___
+<hr />
 \newpage
 
 # Architectural review{#architectural_review}
@@ -2535,7 +2538,7 @@ When exterior work has been done without prior approval, follow the same enforce
 
 Review architectural standards every two to three years. Materials, technologies, and aesthetics evolve; standards that don't evolve produce more appeals and more variances. The {arc_abbrev} should propose updates; the Board adopts changes through the rules-modification process described in the Policies section of this binder.
 
-___
+<hr />
 \newpage
 
 # Dispute resolution{#dispute_resolution}
@@ -2608,7 +2611,7 @@ When a dispute concludes, capture any lessons learned:
 
 A Board that learns from disputes has fewer of them.
 
-___
+<hr />
 \newpage
 
 # Our {ifThen(!hasText(mg_type, "self"), mg_reference, "Management")}
@@ -2759,7 +2762,7 @@ Interviewer's overall impressions of responder and response:
 
 <br><br>
 
-___
+<hr />
 \newpage
 
 # Acknowledgments
@@ -2768,7 +2771,7 @@ This document was the product of countless hours of meetings, research, writing 
 
 Written by George Markle, [include names of additional contributors from your community here].
 
-___
+<hr />
 
 This is the end of our Director's Handbook. Remember, this is a living document. Annotate it, note lessons learned, and pass suggestions to the President or designated editor so the master file can be updated and republished periodically.
 

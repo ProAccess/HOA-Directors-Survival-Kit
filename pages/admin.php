@@ -465,13 +465,15 @@ $users_for_perms = Db::fetchAll(
 );
 
 // Template catalog: what Create Documents lists, and administrator settings for each entry
-$catalog_entries = fetchCatalogEntriesForAdmin();
+$catalog_entries = catalogDashboardEntries($path_publications);
 $catalog_retirements = Db::fetchAll('SELECT * FROM publication_retirements ORDER BY active DESC, id DESC LIMIT 200');
-foreach ($catalog_entries as &$catalog_entry) {
-    $catalog_entry['status'] = catalogEntryStatus($catalog_entry, $path_publications);
-    $catalog_entry['admin_presentation'] = catalogAdminPublicationPresentation($catalog_entry, $path_publications);
+$catalog_revision = catalogDashboardRevision($catalog_entries);
+$catalog_order_versions = [];
+foreach (['publication', 'companion'] as $kind) {
+    $catalog_order_versions[$kind] = catalogOrderVersion(array_values(array_filter(
+        $catalog_entries, static fn(array $entry): bool => $entry['pub_kind'] === $kind
+    )));
 }
-unset($catalog_entry);
 
 // Server operations (backups, restores, errors) run by the host job service; see server_ops.php
 $ops_available = opsAvailable();
@@ -509,6 +511,29 @@ $stats = $dashboard->getStatistics();
 
         .admin-container code {
             color: #4d4d4d;
+        }
+
+        .catalog-table {
+            font-size: 0.85em;
+        }
+
+        .catalog-table .catalog-author {
+            min-width: 100px;
+        }
+
+        .catalog-order-section .catalog-drag-handle,
+        .catalog-order-section .catalog-move-up,
+        .catalog-order-section .catalog-move-down {
+            font-size: 0.6125rem;
+            padding: 0.175rem 0.35rem;
+        }
+
+        .catalog-order-section tr.catalog-drop-before > td {
+            box-shadow: inset 0 3px 0 #007bff;
+        }
+
+        .catalog-order-section tr.catalog-drop-after > td {
+            box-shadow: inset 0 -3px 0 #007bff;
         }
 
         .admin-header {
@@ -1107,14 +1132,23 @@ $stats = $dashboard->getStatistics();
             <div class="col-12">
                 <div class="chart-section">
                     <h2><i class="fas fa-book"></i> Template Catalog</h2>
-                    <div id="catalogActionAlerts"></div>
+                    <div id="catalogActionAlerts" aria-live="polite"></div>
+                    <div id="catalogRefreshNotice" class="alert alert-warning" role="status" hidden>
+                        The catalog changed. Save or discard your pending edits and close any open dialogs;
+                        the dashboard will refresh automatically when it is safe.
+                    </div>
+                    <div id="catalogCheckWarning" class="alert alert-warning" role="status" hidden>
+                        Could not check for catalog changes. Refresh the dashboard after saving your work.
+                    </div>
                     <p class="text-muted" style="font-size:0.88em">
                         Entries are created and updated when authors submit templates; titles, files, and type come
                         from the template and are refreshed on each submission. The settings here belong to
                         administrators and survive resubmission.<br>
-                        <strong>Shown</strong> &mdash; Listed in Create Documents (unchecked hides the entry; nothing is deleted).<br>
-                        <strong>Featured</strong> &mdash; Position at the top of its section (1 = first) with a &#9733; Featured badge; blank = not featured.
-                        Other entries follow alphabetically by title.
+                        <strong>Shown</strong> &mdash; Listed in Create Documents (unchecked hides the entry; nothing is deleted).
+                        Shown and Featured changes save automatically.<br>
+                        Drag the handle or use the arrow buttons to reorder entries within each section; changes save automatically.
+                        New entries follow the custom order, alphabetically by title.
+                        <strong>Featured</strong> adds a &#9733; badge independently of the custom order.
                         <br><strong>Retire package</strong> &mdash; Both choices affect ALL catalog entries sharing its folder.
                         Unpublish removes the distributed package now and preserves development files for resubmission.
                         Schedule permanent deletion freezes and unlists the folder, verifies a private archive, and warns the author:
@@ -1125,23 +1159,31 @@ $stats = $dashboard->getStatistics();
                         <div class="alert alert-info" style="margin-bottom:0;">No templates have been submitted to the catalog yet.</div>
                     <?php else: ?>
                         <div class="table-responsive">
-                            <table class="table table-sm table-hover" style="font-size:0.9em">
+                            <table class="table table-sm table-hover catalog-table">
                                 <thead class="thead-light">
                                     <tr>
+                                        <th>Order</th>
                                         <th>ID</th>
                                         <th>Publication</th>
-                                        <th>Author</th>
+                                        <th class="catalog-author">Author</th>
                                         <th>Template / entry file</th>
                                         <th class="text-center">Type</th>
                                         <th class="text-center">Uses</th>
                                         <th class="text-center">Shown</th>
-                                        <th class="text-center">Featured<br>(1-999)</th>
+                                        <th class="text-center">Featured</th>
                                         <th></th>
                                     </tr>
                                 </thead>
-                                <tbody>
-                                    <?php foreach ($catalog_entries as $entry): ?>
+                                <?php foreach (['publication' => 'Publications', 'companion' => 'Companion items'] as $kind => $sectionLabel): ?>
+                                <tbody class="catalog-order-section" data-kind="<?php echo $kind; ?>" data-version="<?php echo $catalog_order_versions[$kind]; ?>">
+                                    <tr><th colspan="10" scope="rowgroup"><?php echo $sectionLabel; ?></th></tr>
+                                    <?php foreach ($catalog_entries as $entry): if ($entry['pub_kind'] !== $kind) continue; ?>
                                         <tr data-pub-id="<?php echo (int)$entry['pub_id']; ?>">
+                                            <td class="text-nowrap">
+                                                <button type="button" class="btn btn-sm btn-outline-secondary catalog-drag-handle" draggable="true" style="cursor:grab" aria-label="Drag to reorder <?php echo htmlspecialchars($entry['admin_presentation']['name'], ENT_QUOTES, 'UTF-8'); ?>" title="Drag to reorder">&#9776;</button>
+                                                <button type="button" class="btn btn-sm btn-outline-secondary catalog-move-up" aria-label="Move <?php echo htmlspecialchars($entry['admin_presentation']['name'], ENT_QUOTES, 'UTF-8'); ?> up">&#8593;</button>
+                                                <button type="button" class="btn btn-sm btn-outline-secondary catalog-move-down" aria-label="Move <?php echo htmlspecialchars($entry['admin_presentation']['name'], ENT_QUOTES, 'UTF-8'); ?> down">&#8595;</button>
+                                            </td>
                                             <td><?php echo (int)$entry['pub_id']; ?></td>
                                             <td>
                                                 <?php echo htmlspecialchars($entry['admin_presentation']['name']); ?>
@@ -1149,7 +1191,7 @@ $stats = $dashboard->getStatistics();
                                                     <div class="text-muted" style="font-size:0.85em;"><?php echo htmlspecialchars($entry['admin_presentation']['subtitle']); ?></div>
                                                 <?php endif; ?>
                                             </td>
-                                            <td>
+                                            <td class="catalog-author">
                                                 <?php echo htmlspecialchars(trim(($entry['name_first'] ?? '') . ' ' . ($entry['name_last'] ?? '')) ?: ('Author #' . (int)$entry['pub_author_ID'])); ?>
                                                 <?php if (!empty($entry['organization'])): ?>
                                                     <div class="text-muted" style="font-size:0.85em;"><?php echo htmlspecialchars((string)$entry['organization']); ?></div>
@@ -1162,20 +1204,20 @@ $stats = $dashboard->getStatistics();
                                             <td class="text-center"><?php echo $entry['pub_kind'] === 'companion' ? 'Companion' : 'Publication'; ?></td>
                                             <td class="text-center"><?php echo number_format((int)$entry['uses']); ?></td>
                                             <td class="text-center">
-                                                <input type="checkbox" class="catalog-enabled" <?php echo (int)$entry['pub_enable'] === 1 ? 'checked' : ''; ?>>
+                                                <input type="checkbox" class="catalog-enabled" aria-label="Shown: <?php echo htmlspecialchars($entry['admin_presentation']['name'], ENT_QUOTES, 'UTF-8'); ?>" <?php echo (int)$entry['pub_enable'] === 1 ? 'checked' : ''; ?>>
                                                 <small class="catalog-status-reason text-warning d-block" style="font-size:0.8em;" aria-live="polite"><?php echo ((int)$entry['pub_enable'] === 1 || !empty($entry['pub_author_withdrawn'])) && !$entry['status']['listed'] ? htmlspecialchars($entry['status']['reason']) : ''; ?></small>
                                             </td>
                                             <td class="text-center">
-                                                <input type="number" min="1" max="999" step="1" class="catalog-pin-order form-control form-control-sm" style="width:80px; display:inline-block;"
-                                                    value="<?php echo $entry['pub_pin_order'] === null ? '' : (int)$entry['pub_pin_order']; ?>">
+                                                <input type="checkbox" class="catalog-featured" aria-label="Featured: <?php echo htmlspecialchars($entry['admin_presentation']['name'], ENT_QUOTES, 'UTF-8'); ?>" <?php echo $entry['pub_pin_order'] === null ? '' : 'checked'; ?>>
                                             </td>
                                             <td>
-                                                <button type="button" class="btn btn-sm btn-outline-primary catalog-action-save">Save</button>
                                                 <button type="button" class="btn btn-sm btn-outline-danger catalog-action-delete">Retire package...</button>
+                                                <small class="catalog-save-status d-block" role="status" aria-live="polite"></small>
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>
                                 </tbody>
+                                <?php endforeach; ?>
                             </table>
                         </div>
                     <?php endif; ?>
@@ -1245,6 +1287,49 @@ $stats = $dashboard->getStatistics();
     <script src="../js/popper.min.js"></script>
     <script src="../js/bootstrap-4.4.1.js"></script>
 
+    <script>
+        const adminDashboardActivity = (() => {
+            const baseline = new WeakMap();
+            let requests = 0;
+            let dragging = false;
+            let jobBusy = false;
+            const controls = (root) => Array.from(root.querySelectorAll('input:not([type="hidden"]):not([type="button"]):not([type="submit"]), select, textarea'))
+                .filter(el => !el.closest('.modal'));
+            const value = (el) => el.type === 'checkbox' || el.type === 'radio'
+                ? String(el.checked) : el.tagName === 'SELECT' && el.multiple
+                    ? JSON.stringify(Array.from(el.selectedOptions, option => option.value)) : el.value;
+            const capture = (root) => controls(root).map(el => [el, value(el)]);
+            const markSaved = (snapshot) => snapshot.forEach(([el, saved]) => baseline.set(el, saved));
+            markSaved(capture(document));
+            document.addEventListener('focusin', (event) => {
+                const el = event.target;
+                if (el.matches('input, select, textarea') && !el.closest('.modal') && !baseline.has(el)) {
+                    baseline.set(el, value(el));
+                }
+            });
+            document.addEventListener('input', (event) => {
+                const el = event.target;
+                if (el.matches('input, select, textarea') && !el.closest('.modal') && !baseline.has(el)) {
+                    baseline.set(el, null);
+                }
+            });
+            return {
+                capture,
+                markSaved,
+                setDragging: (value) => { dragging = value; },
+                setJobBusy: (value) => { jobBusy = value; },
+                fetch: (...args) => {
+                    requests++;
+                    return fetch(...args).finally(() => { requests--; });
+                },
+                safeToRefresh: () => !requests && !dragging && !jobBusy
+                    && !document.querySelector('.modal.show')
+                    && !document.activeElement?.matches('input:not([type="checkbox"]):not([type="radio"]), select, textarea')
+                    && !controls(document).some(el => !baseline.has(el) || baseline.get(el) !== value(el))
+            };
+        })();
+    </script>
+
     <!-- User Permissions table actions (AJAX - keeps scroll position after Save/Suspend/Delete) -->
     <script>
         (function() {
@@ -1268,7 +1353,7 @@ $stats = $dashboard->getStatistics();
             }
 
             function postAction(payload) {
-                return fetch(ENDPOINT, {
+                return adminDashboardActivity.fetch(ENDPOINT, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded'
@@ -1284,6 +1369,7 @@ $stats = $dashboard->getStatistics();
 
                 if (saveBtn) {
                     const row = saveBtn.closest('tr');
+                    const savedControls = adminDashboardActivity.capture(row);
                     const uid = row.dataset.uid;
                     const select = row.querySelector('.user-type-select');
                     const payload = {
@@ -1298,6 +1384,7 @@ $stats = $dashboard->getStatistics();
                     saveBtn.disabled = true;
                     postAction(payload).then((res) => {
                         saveBtn.disabled = false;
+                        if (res.success) adminDashboardActivity.markSaved(savedControls);
                         showAlert(res.message, res.success ? 'success' : 'danger');
                     }).catch(() => {
                         saveBtn.disabled = false;
@@ -1391,9 +1478,45 @@ $stats = $dashboard->getStatistics();
         (function() {
             const ENDPOINT = '/docs_factory/utilities/admin_catalog_actions.php';
             const csrf = <?php echo json_encode($_SESSION['catalog_csrf']); ?>;
+            const initialRevision = <?php echo json_encode($catalog_revision); ?>;
             let deletion = null;
             let deleting = false;
+            let checkingRevision = false;
+            let checkFailed = false;
             const deleteModal = $('#catalogDeleteModal');
+            async function checkCatalogRevision() {
+                if (checkingRevision || document.hidden) return;
+                checkingRevision = true;
+                try {
+                    const response = await fetch(ENDPOINT, {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+                        body: new URLSearchParams({action: 'catalog_revision', csrf}).toString()
+                    });
+                    const result = await response.json();
+                    if (!response.ok || !result.success || typeof result.revision !== 'string') {
+                        throw new Error(result.message || 'Invalid catalog revision response.');
+                    }
+                    if (checkFailed) {
+                        document.getElementById('catalogCheckWarning').hidden = true;
+                        checkFailed = false;
+                    }
+                    const changed = result.revision !== initialRevision;
+                    document.getElementById('catalogRefreshNotice').hidden = !changed;
+                    if (changed && adminDashboardActivity.safeToRefresh()) window.location.reload();
+                } catch (error) {
+                    console.error('Catalog refresh check failed:', error);
+                    document.getElementById('catalogCheckWarning').hidden = false;
+                    checkFailed = true;
+                } finally {
+                    checkingRevision = false;
+                }
+            }
+            setInterval(checkCatalogRevision, 15000);
+            window.addEventListener('focus', checkCatalogRevision);
+            document.addEventListener('visibilitychange', () => {
+                if (!document.hidden) checkCatalogRevision();
+            });
             function deletionScope() {
                 return document.querySelector('input[name="catalogDeleteScope"]:checked').value;
             }
@@ -1406,7 +1529,7 @@ $stats = $dashboard->getStatistics();
                 document.getElementById('catalogDeleteConfirm').disabled = deleting || !deletion?.packageAllowed;
             }
             function deletionPost(payload) {
-                return fetch(ENDPOINT, {
+                return adminDashboardActivity.fetch(ENDPOINT, {
                     method: 'POST',
                     headers: {'Content-Type': 'application/x-www-form-urlencoded'},
                     body: new URLSearchParams({...payload, csrf}).toString()
@@ -1463,6 +1586,179 @@ $stats = $dashboard->getStatistics();
                 container.prepend(div);
             }
 
+            document.querySelectorAll('.catalog-order-section').forEach((section) => {
+                let dragged = null;
+                let markedRow = null;
+                let saving = false;
+                let scrollFrame = null;
+                let scrollSpeed = 0;
+                let lastScrollTime = null;
+                const rows = () => Array.from(section.querySelectorAll('tr[data-pub-id]'));
+                function stopEdgeScroll() {
+                    if (scrollFrame !== null) cancelAnimationFrame(scrollFrame);
+                    scrollFrame = null;
+                    scrollSpeed = 0;
+                    lastScrollTime = null;
+                }
+                function scrollAtEdge(time) {
+                    if (!dragged || !scrollSpeed) {
+                        stopEdgeScroll();
+                        return;
+                    }
+                    if (lastScrollTime !== null) {
+                        window.scrollBy(0, scrollSpeed * Math.min(time - lastScrollTime, 50) / 1000);
+                    }
+                    lastScrollTime = time;
+                    scrollFrame = requestAnimationFrame(scrollAtEdge);
+                }
+                function updateEdgeScroll(event) {
+                    const edgeSize = Math.min(80, window.innerHeight / 4);
+                    const topDistance = event.clientY;
+                    const bottomDistance = window.innerHeight - event.clientY;
+                    if (topDistance < 0 || bottomDistance < 0) {
+                        stopEdgeScroll();
+                        return;
+                    }
+                    scrollSpeed = topDistance < edgeSize
+                        ? -600 * (edgeSize - topDistance) / edgeSize
+                        : bottomDistance < edgeSize ? 600 * (edgeSize - bottomDistance) / edgeSize : 0;
+                    if (!scrollSpeed) {
+                        stopEdgeScroll();
+                    } else if (scrollFrame === null) {
+                        scrollFrame = requestAnimationFrame(scrollAtEdge);
+                    }
+                }
+                function clearDropMarker() {
+                    if (markedRow) {
+                        markedRow.classList.remove('catalog-drop-before', 'catalog-drop-after');
+                        markedRow = null;
+                    }
+                }
+                function dropAfter(event, target) {
+                    const bounds = target.getBoundingClientRect();
+                    return event.clientY > bounds.top + bounds.height / 2;
+                }
+                async function saveOrder(before, focusButton = null) {
+                    if (saving) return;
+                    saving = true;
+                    section.querySelectorAll('.catalog-drag-handle, .catalog-move-up, .catalog-move-down').forEach(el => { el.disabled = true; });
+                    try {
+                        const result = await deletionPost({
+                            action: 'reorder_catalog',
+                            kind: section.dataset.kind,
+                            version: section.dataset.version,
+                            ids: JSON.stringify(rows().map(row => Number(row.dataset.pubId)))
+                        });
+                        section.dataset.version = result.version;
+                        showCatalogAlert(result.message, 'success');
+                    } catch (error) {
+                        before.forEach(row => section.appendChild(row));
+                        console.error('Catalog reorder failed:', error);
+                        showCatalogAlert('Could not save the catalog order: ' + error.message + ' Reload the dashboard before trying again.', 'danger');
+                    } finally {
+                        saving = false;
+                        section.querySelectorAll('.catalog-drag-handle, .catalog-move-up, .catalog-move-down').forEach(el => { el.disabled = false; });
+                        if (focusButton) focusButton.focus();
+                    }
+                }
+                section.addEventListener('dragstart', (event) => {
+                    const handle = event.target.closest('.catalog-drag-handle');
+                    if (!handle || saving) { event.preventDefault(); return; }
+                    dragged = handle.closest('tr');
+                    adminDashboardActivity.setDragging(true);
+                    event.dataTransfer.effectAllowed = 'move';
+                    event.dataTransfer.setData('text/plain', dragged.dataset.pubId);
+                });
+                document.addEventListener('dragover', (event) => {
+                    if (dragged) updateEdgeScroll(event);
+                });
+                document.addEventListener('dragleave', (event) => {
+                    if (dragged && !event.relatedTarget) stopEdgeScroll();
+                });
+                section.addEventListener('dragover', (event) => {
+                    const target = event.target.closest('tr[data-pub-id]');
+                    if (!dragged || !target || target === dragged || saving) {
+                        clearDropMarker();
+                        return;
+                    }
+                    event.preventDefault();
+                    const marker = dropAfter(event, target) ? 'catalog-drop-after' : 'catalog-drop-before';
+                    if (markedRow !== target || !target.classList.contains(marker)) {
+                        clearDropMarker();
+                        markedRow = target;
+                        target.classList.add(marker);
+                    }
+                });
+                section.addEventListener('dragleave', (event) => {
+                    if (!event.relatedTarget || !section.contains(event.relatedTarget)) clearDropMarker();
+                });
+                section.addEventListener('drop', (event) => {
+                    const target = event.target.closest('tr[data-pub-id]');
+                    clearDropMarker();
+                    stopEdgeScroll();
+                    if (!dragged || !target || target === dragged || saving) return;
+                    event.preventDefault();
+                    const before = rows();
+                    const after = dropAfter(event, target);
+                    section.insertBefore(dragged, after ? target.nextSibling : target);
+                    dragged = null;
+                    if (rows().some((row, i) => row !== before[i])) saveOrder(before);
+                });
+                section.addEventListener('dragend', () => {
+                    dragged = null;
+                    clearDropMarker();
+                    stopEdgeScroll();
+                    adminDashboardActivity.setDragging(false);
+                });
+                section.addEventListener('click', (event) => {
+                    const button = event.target.closest('.catalog-move-up, .catalog-move-down');
+                    if (!button || saving) return;
+                    const before = rows();
+                    const row = button.closest('tr');
+                    const index = before.indexOf(row);
+                    const up = button.classList.contains('catalog-move-up');
+                    const target = before[index + (up ? -1 : 1)];
+                    if (!target) return;
+                    section.insertBefore(row, up ? target : target.nextSibling);
+                    saveOrder(before, button);
+                });
+            });
+
+            document.addEventListener('change', async function(e) {
+                const checkbox = e.target.closest('.catalog-enabled, .catalog-featured');
+                if (!checkbox) return;
+                const row = checkbox.closest('tr');
+                const inputs = row.querySelectorAll('.catalog-enabled, .catalog-featured');
+                const previous = !checkbox.checked;
+                const status = row.querySelector('.catalog-save-status');
+                inputs.forEach(input => { input.disabled = true; });
+                status.className = 'catalog-save-status d-block text-muted';
+                status.textContent = 'Saving...';
+                try {
+                    const res = await deletionPost({
+                        action: 'update_catalog_toggle',
+                        pub_id: row.dataset.pubId,
+                        setting: checkbox.classList.contains('catalog-enabled') ? 'shown' : 'featured',
+                        value: checkbox.checked ? '1' : '0',
+                        expected: previous ? '1' : '0'
+                    });
+                    adminDashboardActivity.markSaved([[checkbox, String(checkbox.checked)]]);
+                    row.querySelector('.catalog-status-reason').textContent =
+                        (String(res.enabled) === '1' || res.author_withdrawn) && !res.listed ? res.status : '';
+                    status.className = 'catalog-save-status d-block text-success';
+                    status.textContent = 'Saved';
+                } catch (error) {
+                    checkbox.checked = previous;
+                    status.className = 'catalog-save-status d-block text-danger';
+                    status.textContent = 'Not saved';
+                    console.error('Catalog setting save failed:', error);
+                    showCatalogAlert('Could not save this catalog setting: ' + error.message
+                        + ' Reload the dashboard to confirm its current state.', 'danger');
+                } finally {
+                    inputs.forEach(input => { input.disabled = false; });
+                }
+            });
+
             document.addEventListener('click', function(e) {
                 const retirementBtn = e.target.closest('.catalog-retirement-action');
                 if (retirementBtn) {
@@ -1501,35 +1797,6 @@ $stats = $dashboard->getStatistics();
                         .finally(() => { deleteBtn.disabled = false; });
                     return;
                 }
-                const saveBtn = e.target.closest('.catalog-action-save');
-                if (!saveBtn) return;
-                const row = saveBtn.closest('tr');
-                const payload = {
-                    csrf,
-                    action: 'update_catalog_entry',
-                    pub_id: row.dataset.pubId,
-                    enabled: row.querySelector('.catalog-enabled').checked ? '1' : '0',
-                    pin_order: row.querySelector('.catalog-pin-order').value.trim()
-                };
-                saveBtn.disabled = true;
-                fetch(ENDPOINT, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded'
-                    },
-                    body: new URLSearchParams(payload).toString()
-                }).then((r) => r.json()).then((res) => {
-                    saveBtn.disabled = false;
-                    showCatalogAlert(res.message, res.success ? 'success' : 'danger');
-                    if (!res.success) return;
-                    row.querySelector('.catalog-enabled').checked = String(res.enabled) === '1';
-                    row.querySelector('.catalog-pin-order').value = res.pin_order === null ? '' : res.pin_order;
-                    row.querySelector('.catalog-status-reason').textContent =
-                        (String(res.enabled) === '1' || res.author_withdrawn) && !res.listed ? res.status : '';
-                }).catch(() => {
-                    saveBtn.disabled = false;
-                    showCatalogAlert('Network error saving the catalog entry.', 'danger');
-                });
             });
         })();
     </script>
@@ -1556,7 +1823,7 @@ $stats = $dashboard->getStatistics();
             let busy = false;
 
             function post(payload) {
-                return fetch(ENDPOINT, {
+                return adminDashboardActivity.fetch(ENDPOINT, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded'
@@ -1744,6 +2011,7 @@ $stats = $dashboard->getStatistics();
 
             function setBusy(state) {
                 busy = state;
+                adminDashboardActivity.setJobBusy(state);
                 document.querySelectorAll('.ops-job, #restoreBrowse, #restoreRun, #opsClearErrors').forEach((button) => button.disabled = state);
             }
 

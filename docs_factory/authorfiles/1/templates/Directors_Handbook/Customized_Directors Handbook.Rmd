@@ -1,18 +1,18 @@
 ---
-title: Redwood Acres Director’s Handbook
-subtitle: An orientation and guide for operating Redwood Acres
+title: Committees Handbook
+subtitle: An orientation and guide for operating Redwood Acres committees
 author: George Markle
 author_id: '1'
-date: Rev. November 1, 2026
+date: November 25, 2026
 titlepage: false
-# titlepage-background disabled when cover_enabled is true
+titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
 titlepage-rule-height: '3'
 toc: true
 toc_depth: 3
 toc-own-page: 'no'
 index:
-  enabled: true
+  enabled: false
   columns: 2
   headings: true
   heading_style: ''
@@ -93,11 +93,11 @@ header-includes:
 editor_options:
   markdown:
     wrap: 90
-description: As a new director, where do you start? The Directors' Handbook explores key concepts as well as practical &ldquo;how to&rdquo; information in a well-organized orientation. Existing material can easily be integrated to provide a customized reference for future directors. This will become key document infrastructure, that you can edit and augment as your compendium of invaluable <em>institutional knowledge essential for a successful business.</em>
+description: ''
 author_prefix: ''
 author_suffix: ''
-author_position: Author
-author_organization: HOA Directors Survival Kit
+author_position: ''
+author_organization: ''
 author_complete: George Markle, Author, HOA Directors Survival Kit
 toc_separate: false
 toc_float: true
@@ -116,7 +116,7 @@ accent_palette:
 author_omit_byline_permission: true
 cover_enabled: true
 byline: George Markle, Author, HOA Directors Survival Kit
-author_byline: George Markle, Author, HOA Directors Survival Kit
+author_byline: ''
 special_author_overrides:
   enabled: false
   budget:
@@ -251,7 +251,7 @@ template_settings:
 <hr />
 \newpage
 
-### This is a customized draft of Redwood Acres Director’s Handbook
+### This is a customized draft of Committees Handbook
 
 Because each community is unique, it is impossible to anticipate every highly specific requirement when developing an intelligent automated document generation system. Although information provided about Redwood Acres enabled substantial customization during the generation process, this material should not be regarded as complete or final. Rather, this is a ***starter*** draft—ready for your volunteer association members to review and then further refine for your association. Your Board may wish to designate an editor to make such changes.
 
@@ -1205,20 +1205,11 @@ library(ggplot2)
 budget_data <- data.frame(
   category = c(
 
-    "Corporate (insurance,
-admin, legal)",
-    "Utilities
-(electric, water,
-gas, sewer, garbage)",
-    "Fixed Maintenance
-(landscape, pest,
-pool, security)",
-    "Repairs/Supplies
-(roof, plumbing,
-electrical, paving)",
-    "Reserves
-(replacement
-fund transfer)"
+    "Corporate (insurance,\nadmin, legal)",
+    "Utilities\n(electric, water,\ngas, sewer, garbage)",
+    "Fixed Maintenance\n(landscape, pest,\npool, security)",
+    "Repairs/Supplies\n(roof, plumbing,\nelectrical, paving)",
+    "Reserves\n(replacement\nfund transfer)"
 
   ), 
   pct = c(12, 34, 15, 6, 33)
@@ -1272,8 +1263,7 @@ utils_data <- data.frame(
     "Sewer",
     "Garbage",
     "Gas",
-    "Telephone/
-Internet"
+    "Telephone/\nInternet"
   ),
   pct = c(18, 29, 24, 18, 9, 3)
 )

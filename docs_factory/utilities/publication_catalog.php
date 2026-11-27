@@ -91,6 +91,64 @@ function updateCatalogAdminSettings(int $pubId, bool $enabled, ?int $pinOrder): 
     return true;
 }
 
+function updateCatalogAdminToggle(int $pubId, string $setting, bool $value, bool $expected): bool
+{
+    require_once __DIR__ . '/publication_retirement.php';
+    if (!in_array($setting, ['shown', 'featured'], true) || $value === $expected) {
+        throw new InvalidArgumentException('Invalid catalog setting.');
+    }
+    $entry = Db::fetchOne('SELECT pub_author_ID, pub_template_folder FROM publications WHERE pub_id = ?', [$pubId]);
+    if ($entry === null) {
+        throw new InvalidArgumentException('This catalog entry no longer exists. Reload the dashboard.');
+    }
+    assertCatalogTemplateWritable((int)$entry['pub_author_ID'], (string)$entry['pub_template_folder']);
+    if ($setting === 'shown') {
+        $updated = Db::execute('UPDATE publications SET pub_enable = ? WHERE pub_id = ? AND pub_enable = ?',
+            [$value ? 1 : 0, $pubId, $expected ? 1 : 0]);
+    } else {
+        $updated = $expected
+            ? Db::execute('UPDATE publications SET pub_pin_order = NULL WHERE pub_id = ? AND pub_pin_order IS NOT NULL', [$pubId])
+            : Db::execute('UPDATE publications SET pub_pin_order = 1 WHERE pub_id = ? AND pub_pin_order IS NULL', [$pubId]);
+    }
+    if ($updated !== 1) {
+        throw new InvalidArgumentException('This setting changed elsewhere. Reload the dashboard and try again.');
+    }
+    return true;
+}
+
+function catalogOrderVersion(array $rows): string
+{
+    $snapshot = [];
+    foreach ($rows as $row) {
+        $snapshot[(int)$row['pub_id']] = $row['pub_display_order'] === null ? null : (int)$row['pub_display_order'];
+    }
+    ksort($snapshot);
+    return hash('sha256', json_encode($snapshot, JSON_THROW_ON_ERROR));
+}
+
+function reorderCatalogSection(string $kind, array $ids, string $version): string
+{
+    if (!in_array($kind, ['publication', 'companion'], true) || !$ids
+        || count($ids) !== count(array_unique($ids))
+        || array_filter($ids, static fn($id): bool => !is_int($id) || $id <= 0)) {
+        throw new InvalidArgumentException('Invalid catalog ordering.');
+    }
+    return Db::transaction(static function () use ($kind, $ids, $version): string {
+        $rows = Db::fetchAll('SELECT pub_id, pub_display_order FROM publications WHERE pub_kind = ? ORDER BY pub_id FOR UPDATE', [$kind]);
+        $currentIds = array_map(static fn(array $row): int => (int)$row['pub_id'], $rows);
+        $requestedIds = $ids;
+        sort($requestedIds);
+        if ($currentIds !== $requestedIds || !hash_equals(catalogOrderVersion($rows), $version)) {
+            throw new InvalidArgumentException('The catalog order changed. Reload the dashboard and try again.');
+        }
+        foreach ($ids as $index => $id) {
+            Db::execute('UPDATE publications SET pub_display_order = ? WHERE pub_id = ?', [$index + 1, $id]);
+        }
+        return catalogOrderVersion(array_map(static fn(int $id, int $index): array =>
+            ['pub_id' => $id, 'pub_display_order' => $index + 1], $ids, array_keys($ids)));
+    });
+}
+
 /** The confirmation fingerprint prevents retiring a package whose entries changed. */
 function catalogDeletionPreview(int $pubId, bool $lock = false): array
 {
@@ -186,7 +244,7 @@ function upsertCatalogPublication(int $authorId, string $templateFolder, array $
 function fetchCatalogEntriesForAdmin(?int $pubId = null): array
 {
     $sql = 'SELECT p.pub_id, p.pub_title, p.pub_subtitle, p.pub_author_ID, p.pub_filename,
-                   p.pub_template_folder, p.pub_publication_key, p.pub_kind, p.pub_enable, p.pub_pin_order, p.pub_author_withdrawn,
+                   p.pub_template_folder, p.pub_publication_key, p.pub_kind, p.pub_enable, p.pub_pin_order, p.pub_display_order, p.pub_author_withdrawn,
                    ui.name_first, ui.name_last, ui.organization,
                    IFNULL(ui.enable_publishing, 0) AS enable_publishing,
                    (SELECT COUNT(*) FROM published d WHERE d.pub_id = p.pub_id) AS uses
@@ -194,7 +252,24 @@ function fetchCatalogEntriesForAdmin(?int $pubId = null): array
     if ($pubId !== null) {
         return Db::fetchAll($sql . ' WHERE p.pub_id = ?', [$pubId]);
     }
-    return Db::fetchAll($sql . ' ORDER BY p.pub_kind = \'companion\', p.pub_pin_order IS NULL, p.pub_pin_order, p.pub_title, p.pub_id');
+    return Db::fetchAll($sql . ' ORDER BY p.pub_kind = \'companion\', p.pub_display_order IS NULL, p.pub_display_order, p.pub_title, p.pub_id');
+}
+
+/** @return list<array<string,mixed>> */
+function catalogDashboardEntries(string $publicationsRoot): array
+{
+    $entries = fetchCatalogEntriesForAdmin();
+    foreach ($entries as &$entry) {
+        $entry['status'] = catalogEntryStatus($entry, $publicationsRoot);
+        $entry['admin_presentation'] = catalogAdminPublicationPresentation($entry, $publicationsRoot);
+    }
+    unset($entry);
+    return $entries;
+}
+
+function catalogDashboardRevision(array $entries): string
+{
+    return hash('sha256', json_encode($entries, JSON_THROW_ON_ERROR | JSON_UNESCAPED_UNICODE));
 }
 
 /**

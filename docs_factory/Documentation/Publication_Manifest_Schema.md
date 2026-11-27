@@ -342,14 +342,16 @@ entry, an administrator sets:
 
 - **Shown** — `pub_enable`. Unchecked hides the entry from Create Documents; nothing is
   deleted.
-- **Featured** — `pub_pin_order`, 1–999, or blank for none.
+- **Featured** — whether `pub_pin_order` is set; adds a badge independently of order.
+- **Order** — `pub_display_order`, maintained separately within each publication type.
 
-Saves go through `docs_factory/utilities/admin_catalog_actions.php` (admin-only, POST).
+Checkbox changes and row moves save automatically through
+`docs_factory/utilities/admin_catalog_actions.php` (admin-only, POST).
 When Shown is checked but the entry cannot be listed, a small warning beneath the
 checkbox explains why: the author's publishing permission (`user_info.enable_publishing`)
 is off, catalog files are missing on this server, or there is no catalog identity yet.
 Author withdrawal also appears here, including when Shown is unchecked. Other unchecked
-entries have no warning. The warning updates after Save and uses
+entries have no warning. The warning updates after a successful change and uses
 the same checks as `pages/publications.php` (`catalogEntryStatus()` in
 `publication_catalog.php`).
 

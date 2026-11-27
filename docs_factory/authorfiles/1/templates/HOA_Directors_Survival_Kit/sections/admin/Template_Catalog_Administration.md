@@ -21,8 +21,8 @@ Each publication in a template has one of three types, set by the author in the 
 - **Publication** — a document an association generates and adopts, such as the Directors
   Handbook. Users see a reminder that an attorney must review it before use.
 - **Companion** — a supporting item, such as the cover and spine inserts for the binders
-  that hold an association's documents. Companion items appear after the publications,
-  under their own "Companion items" heading, without the legal-review reminder.
+  that hold an association's documents. Companion items appear after the publications
+  without the legal-review reminder.
 - **Internal** — material that is never offered to users, such as the Authors and
   Administrators Guides. Internal publications are never added to the catalog.
 
@@ -33,17 +33,18 @@ Open **Site Administration** and scroll to **Template Catalog**. Each row is one
 | Column | What it tells you |
 |---|---|
 | **ID** | The entry's catalog number. Usage history is recorded against it. |
-| **Title** | Exactly as the author wrote it. A title that includes the association's name shows the placeholder here; each association sees its own name. |
+| **Publication** | A readable label identifying the entry. The document's customized title can differ. |
 | **Author** | Who submitted it, and their organization. |
 | **Template / entry file** | Where the entry's files live, for troubleshooting. |
 | **Type** | Publication or Companion. |
 | **Uses** | How many documents users have generated from it. |
 | **Shown** | Whether users may see it. |
-| **Featured** | Its position at the top of the menu, if any. |
-| **Status** | Whether Create Documents lists it right now, and if not, why. |
+| **Featured** | Whether the entry carries a Featured badge. |
+| **Order** | Controls for changing the entry's position within its section. |
 
-Change **Shown** or **Featured**, then click **Save** on that row. The status updates
-immediately.
+Changes to **Shown** and **Featured** save automatically. The row shows **Saving...**
+and then **Saved**. If saving fails, the checkbox returns to its previous setting and
+an error appears; reload the dashboard to confirm the current state.
 
 ### Showing and hiding an entry
 
@@ -57,22 +58,22 @@ hidden otherwise.
 
 ### Featuring an entry
 
-Most entries are listed alphabetically by title, as each association sees it. To put an
-especially important template at the top, give it a **Featured** position: 1 appears first,
-2 second, and so on. Featured entries carry a gold "Featured" badge. Clear the box to return
-an entry to the alphabetical list.
+Check **Featured** to give an entry a gold "Featured" badge, or uncheck it to remove the
+badge. This does not change its position.
 
-Featuring works within each section, so a featured companion item leads the companion items
-rather than jumping ahead of the publications.
+To change the order, drag the handle or use the arrow buttons. The order saves
+automatically. While dragging, hold the pointer near the top or bottom of the window
+to scroll. Publications and companion items are ordered separately; newly submitted
+entries follow the saved order.
 
 ### When an entry isn't listed
 
-The **Status** column explains every case:
+A warning beneath **Shown** explains why an enabled or author-withdrawn entry is not listed:
 
 | Status | What to do |
 |---|---|
 | Listed in Create Documents | Nothing; users can see it. |
-| Hidden by an administrator | Check **Shown** and save, if it should be visible. |
+| Hidden by an administrator | Check **Shown**, if it should be visible. |
 | The author's publishing permission is off | The author's account isn't permitted to publish. Turn that permission on only if they should be. |
 | The catalog files are missing on this server | The entry exists but its files don't. Ask the author to resubmit the template. |
 | Resubmit the template to give this entry its catalog identity | An entry from before the catalog's current design. Resubmitting the template fixes it. |

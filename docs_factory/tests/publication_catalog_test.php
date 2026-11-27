@@ -164,6 +164,37 @@ try {
         }
     }
     $check(updateCatalogAdminSettings(999999, true, null) === false, 'missing entry reported');
+    $sectionRows = Db::fetchAll("SELECT pub_id, pub_display_order FROM publications WHERE pub_kind = 'publication' ORDER BY pub_id");
+    $version = catalogOrderVersion($sectionRows);
+    $ids = array_reverse(array_map(static fn(array $row): int => (int)$row['pub_id'], $sectionRows));
+    $newVersion = reorderCatalogSection('publication', $ids, $version);
+    $savedRows = Db::fetchAll("SELECT pub_id, pub_display_order FROM publications WHERE pub_kind = 'publication' ORDER BY pub_display_order");
+    $check(array_map(static fn(array $row): int => (int)$row['pub_id'], $savedRows) === $ids
+        && catalogOrderVersion($savedRows) === $newVersion, 'custom order persists for the complete section');
+    try {
+        reorderCatalogSection('publication', array_reverse($ids), $version);
+        $check(false, 'stale order rejected');
+    } catch (InvalidArgumentException $e) {
+        $check(str_contains($e->getMessage(), 'changed'), 'stale order rejected without overwriting newer changes');
+    }
+    foreach ([array_slice($ids, 1), [$ids[0], $ids[0]]] as $invalidIds) {
+        try {
+            reorderCatalogSection('publication', $invalidIds, $newVersion);
+            $check(false, 'incomplete or duplicate order rejected');
+        } catch (InvalidArgumentException | RuntimeException $e) {
+            $check(true, 'incomplete or duplicate order rejected');
+        }
+    }
+    $check(array_map(static fn(array $row): int => (int)$row['pub_id'],
+        Db::fetchAll("SELECT pub_id FROM publications WHERE pub_kind = 'publication' ORDER BY pub_display_order")) === $ids,
+        'invalid reorder leaves saved order unchanged');
+    $revisionBefore = catalogDashboardRevision(catalogDashboardEntries('docs_factory/publications'));
+    Db::execute("UPDATE publications SET pub_kind = 'companion' WHERE pub_id = ?", [$ids[0]]);
+    $check(catalogDashboardRevision(catalogDashboardEntries('docs_factory/publications')) !== $revisionBefore,
+        'catalog revision changes when an entry changes section');
+    Db::execute("UPDATE publications SET pub_kind = 'publication' WHERE pub_id = ?", [$ids[0]]);
+    $check(catalogDashboardRevision(catalogDashboardEntries('docs_factory/publications')) === $revisionBefore,
+        'restoring the section restores the catalog revision');
 
     echo "\nD: catalog submission endpoint\n";
     Db::fetchOne("SELECT RELEASE_LOCK('hoakit-author-1') released");
@@ -321,6 +352,24 @@ include "docs_factory/utilities/publish_to_catalog.php";
             $result = $run('admin', [], ['HARNESS_UID' => (string)$uid, 'HARNESS_POST' => json_encode($post), 'HARNESS_METHOD' => $method]);
             return json_decode($result['output'], true) ?? throw new RuntimeException('Admin output: ' . $result['output'] . $result['errors']);
         };
+        $revisionRequest = ['action' => 'catalog_revision', 'csrf' => 'test-catalog-csrf'];
+        $revision = $admin($revisionRequest, $adminUid);
+        $check($revision['success'] && strlen($revision['revision']) === 64, 'administrator can read catalog revision');
+        $check(!$admin(array_replace($revisionRequest, ['csrf' => 'wrong']), $adminUid)['success']
+            && !$admin($revisionRequest, 98)['success'], 'catalog revision requires CSRF and administrator access');
+        $companionRows = array_values(array_filter($catalogRows, static fn(array $row): bool => $row['pub_kind'] === 'companion'));
+        $reorder = ['action' => 'reorder_catalog', 'csrf' => 'test-catalog-csrf', 'kind' => 'companion',
+            'ids' => json_encode(array_map(static fn(array $row): int => (int)$row['pub_id'], $companionRows)),
+            'version' => catalogOrderVersion($companionRows)];
+        $res = $admin(array_replace($reorder, ['csrf' => 'wrong']), $adminUid);
+        $check(!$res['success'], 'reorder endpoint requires CSRF');
+        $res = $admin($reorder, 98);
+        $check(!$res['success'], 'reorder endpoint requires administrator access');
+        $res = $admin($reorder, $adminUid);
+        $check($res['success'] && isset($res['version']), 'reorder endpoint saves order and returns a new version');
+        $check($admin($revisionRequest, $adminUid)['revision'] !== $revision['revision'], 'catalog revision changes when display order changes');
+        $res = $admin($reorder, $adminUid);
+        $check(!$res['success'] && str_contains($res['message'], 'changed'), 'reorder endpoint rejects stale version');
         $res = $admin(['action' => 'update_catalog_entry', 'pub_id' => $binderId, 'enabled' => '0', 'pin_order' => '2'], $adminUid);
         $binderRow = array_values(array_filter($catalogRows, fn($r) => (string)$r['pub_id'] === $binderId))[0];
         $check($res['success'] && (int)$binderRow['pub_enable'] === 0 && (int)$binderRow['pub_pin_order'] === 2, 'administrator hides and features an entry');
@@ -328,6 +377,22 @@ include "docs_factory/utilities/publish_to_catalog.php";
         $res = $admin(['action' => 'update_catalog_entry', 'pub_id' => $binderId, 'enabled' => '1', 'pin_order' => ''], $adminUid);
         $binderRow = array_values(array_filter($catalogRows, fn($r) => (string)$r['pub_id'] === $binderId))[0];
         $check($res['success'] && $res['pin_order'] === null && !isset($binderRow['pub_pin_order']) && (int)$binderRow['pub_enable'] === 1, 'administrator shows the entry and clears its featured position');
+        $toggle = ['action' => 'update_catalog_toggle', 'csrf' => 'test-catalog-csrf', 'pub_id' => $binderId,
+            'setting' => 'featured', 'value' => '1', 'expected' => '0'];
+        $check(!$admin(array_replace($toggle, ['csrf' => 'wrong']), $adminUid)['success']
+            && !$admin($toggle, 98)['success'], 'automatic toggle requires administrator access and CSRF');
+        $res = $admin($toggle, $adminUid);
+        $check($res['success'] && $res['pin_order'] === 1 && (int)$res['enabled'] === 1, 'automatic featured toggle saves without changing visibility');
+        $res = $admin($toggle, $adminUid);
+        $check(!$res['success'] && str_contains($res['message'], 'changed elsewhere'), 'stale toggle is rejected');
+        $res = $admin(array_replace($toggle, ['setting' => 'shown', 'value' => '0', 'expected' => '1']), $adminUid);
+        $check($res['success'] && (int)$res['enabled'] === 0 && $res['pin_order'] === 1, 'automatic shown toggle preserves featured state');
+        $res = $admin(array_replace($toggle, ['setting' => 'shown', 'value' => '1', 'expected' => '0']), $adminUid);
+        $check($res['success'] && (int)$res['enabled'] === 1 && $res['pin_order'] === 1, 'automatic shown toggle restores visibility');
+        $res = $admin(array_replace($toggle, ['value' => '0', 'expected' => '1']), $adminUid);
+        $check($res['success'] && $res['pin_order'] === null && (int)$res['enabled'] === 1, 'automatic featured toggle clears badge');
+        $check(!$admin(array_replace($toggle, ['setting' => 'bad']), $adminUid)['success']
+            && !$admin(array_replace($toggle, ['value' => 'yes']), $adminUid)['success'], 'automatic toggle rejects invalid inputs');
         $res = $admin(['action' => 'update_catalog_entry', 'pub_id' => $binderId, 'enabled' => '1', 'pin_order' => '1.5'], $adminUid);
         $check(!$res['success'] && str_contains($res['message'], 'whole number'), 'non-integer featured position rejected');
         $res = $admin(['action' => 'update_catalog_entry', 'pub_id' => $binderId, 'enabled' => 'yes', 'pin_order' => ''], $adminUid);
@@ -440,6 +505,9 @@ include "docs_factory/utilities/publish_to_catalog.php";
             [$title, $key, $pin]
         );
     }
+    Db::execute("UPDATE publications SET pub_display_order = 1 WHERE pub_publication_key = 'ordering-alpha'");
+    Db::execute("UPDATE publications SET pub_display_order = 2 WHERE pub_publication_key = 'ordering-featured-2'");
+    Db::execute("UPDATE publications SET pub_display_order = 3 WHERE pub_publication_key = 'ordering-featured-1'");
     Db::execute("INSERT INTO publications (pub_author_ID, pub_title, pub_filename, pub_template_folder, pub_publication_key, pub_enable) VALUES (1, 'Hidden', 'Directors Handbook.md', 'Directors_Handbook', 'hidden-entry', 0)");
     Db::execute("INSERT INTO publications (pub_author_ID, pub_title, pub_filename, pub_template_folder, pub_publication_key, pub_enable, pub_author_withdrawn) VALUES (1, 'Withdrawn', 'Directors Handbook.md', 'Directors_Handbook', 'withdrawn-entry', 1, 1)");
 
@@ -471,8 +539,8 @@ include "docs_factory/utilities/publish_to_catalog.php";
     $check(str_contains($binderHtml, "data-template-filename='Directors Binder Cover Inserts.md'"), 'Binder opens the manifest entry file');
     $check(str_contains($binderHtml, "data-generated-doc-folder-base='Directors_Binder_Cover_Inserts'"), 'Binder document folder matches its YAML name');
     preg_match_all("/data-pub-title='([^']*)'/", $html, $titlesInOrder);
-    $check($titlesInOrder[1] === ['Zz First Featured', 'Second Featured', 'AARDVARK Notes', 'Alpha Guide', 'Handbook', 'Your Community Association Zeta Policies', 'Binder'],
-        'featured entries first in administrator order, then titles as evaluated for the profile, companions last');
+    $check($titlesInOrder[1] === ['Alpha Guide', 'Second Featured', 'Zz First Featured', 'AARDVARK Notes', 'Handbook', 'Your Community Association Zeta Policies', 'Binder'],
+        'custom order is independent of featured badges, followed by evaluated titles and companion items');
     $check(!str_contains($html, 'pub-section-heading') && !str_contains($html, 'Companion items'),
         'shared Companion heading is replaced by per-item Special presentation');
     $binderBlock = substr($html, strpos($html, "data-pub-title='Binder'"));

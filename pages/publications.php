@@ -218,15 +218,16 @@ foreach ($publications as $row) {
         'allow_ai_enhancement' => $allowAiEnhancement,
         'available_formats' => $delivery['available_formats'],
         'pin_order' => $row['pub_pin_order'] === null ? null : (int)$row['pub_pin_order'],
+        'display_order' => $row['pub_display_order'] === null ? null : (int)$row['pub_display_order'],
         'thumbnail' => $thumbnail,
     ];
 }
 
-// Pass 2: publications before companion items; within each, featured entries in the
-// administrator's order, then the rest by title as this association sees it.
+// Pass 2: publications before companion items; custom order first, then new
+// entries by title as this association sees it.
 usort($entries, static function (array $a, array $b): int {
-    return [$a['kind'] === 'companion', $a['pin_order'] === null, $a['pin_order'] ?? 0]
-        <=> [$b['kind'] === 'companion', $b['pin_order'] === null, $b['pin_order'] ?? 0]
+    return [$a['kind'] === 'companion', $a['display_order'] === null, $a['display_order'] ?? 0]
+        <=> [$b['kind'] === 'companion', $b['display_order'] === null, $b['display_order'] ?? 0]
         ?: strnatcasecmp($a['pub_title'], $b['pub_title'])
         ?: (int)$a['pub_id'] <=> (int)$b['pub_id'];
 });

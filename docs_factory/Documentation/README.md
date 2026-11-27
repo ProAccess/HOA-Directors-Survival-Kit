@@ -7,9 +7,24 @@ This folder orginally was intended to contain all architectural, operational, an
 The Site Administration Dashboard names catalog publications by their matching
 distributed manifest Label, falling back to the Markdown entry filename without
 its extension and with underscores/hyphens shown as spaces. Legacy entries
-without a publication key can match by entry filename. Document Title is shown
-as secondary information; the template folder and entry file remain visible.
+without a publication key can match by entry filename. Companion items use their
+special label and description where available; subtitles with unevaluated
+expressions are hidden. The template folder and entry file remain visible.
 This display does not rename files or alter document metadata.
+
+Administrators can drag rows or use the arrow buttons to reorder publications
+and companion items separately. Dragging near the window's top or bottom scrolls
+the page. Each move saves automatically; Shown and
+Featured checkboxes also save immediately, independently of one another. A
+failed save restores the checkbox and reports the error. New entries follow
+the saved order alphabetically. Apply
+`0011_catalog_display_order.sql` and `0012_initialize_catalog_display_order.sql`
+with `php migrate.php apply` before deploying this feature. The second migration
+preserves the existing featured-first order using stored titles.
+An open administration dashboard checks for catalog changes every 15 seconds
+and on return to the tab. It refreshes when there are no unsaved dashboard edits,
+open dialogs, active drag operations, or pending dashboard requests or jobs;
+otherwise it shows a warning until it is safe to refresh.
 
 Catalog titles and subtitles can contain template expressions longer than 255
 bytes. Migration `0010_expand_publication_title_subtitle.sql` widens both

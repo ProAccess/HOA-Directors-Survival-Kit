@@ -17,13 +17,13 @@
             "label": "Letterhead heading only",
             "entry_file": "Letterhead heading only.md",
             "yaml_file": "Letterhead_heading_only_YAML.yaml",
-            "type": "publication",
+            "type": "companion",
             "intended_for": [],
             "version": "1.0.0",
             "last_published": null,
             "created": "2026-11-24T12:48:56-08:00",
             "created_by": 1,
-            "special_label": "",
+            "special_label": "Letterhead heading only",
             "special_description": ""
         }
     ]
