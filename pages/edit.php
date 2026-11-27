@@ -1680,6 +1680,8 @@ if (!isset($imageFormats)) {
                 previewRender: function(plainText) {
                     // First render the markdown using the default renderer
                     let htmlContent = this.parent.markdown(plainText);
+                    // Shared library files refer to library images as common/...; show them from the library.
+                    if (window.HOASharedContent) htmlContent = HOASharedContent.previewHtml(htmlContent);
                     
                     return htmlContent;
                 }
@@ -6050,6 +6052,11 @@ setTimeout(() => {
         // Show the image selection dialog for project folders
         async function showImageSelectionDialog() {
             try {
+                // A shared library file may use only shared library images.
+                if (window.HOASharedContent?.editingLibrary() && !window.imagePickerOverride) {
+                    await HOASharedContent.showLibraryImagePicker();
+                    return;
+                }
                 // Check if this is a temp workspace or untitled workspace - if so, skip HOA_CONFIG dependency
                 const pathFile = HOAWorkspaceStorage.getItem("currentPathFile") || "";
                 const isTempWorkspace = pathFile.includes('temp-workspace-') || pathFile.includes('untitled/');
@@ -6197,6 +6204,7 @@ setTimeout(() => {
                         </div>
                     `;
                 }
+                if (window.HOASharedContent) dialogHTML += await HOASharedContent.imagePickerSection();
 
                 dialogHTML += `</div></div>`;
 
@@ -8755,8 +8763,9 @@ setTimeout(() => {
                 dialogTitle = "Select download file";
                 moveMessageHTML = `<div style="padding:5px 0 10px;">Select PDF (.pdf) or Word (.docx) file for user to download:</div>`;
             } else if (mode === 'include_file_selection') {
-                dialogTitle = "Select File for include()";
-                moveMessageHTML = `<div style="padding: 5px 0 10px 0; text-align: center; font-style: italic;">Navigate to a markdown file and click 'Select' to insert it as an include() statement</div>`;
+                const includeFunction = window._includePickerFunction || 'include';
+                dialogTitle = `Select File for ${includeFunction}()`;
+                moveMessageHTML = `<div style="padding: 5px 0 10px 0; text-align: center; font-style: italic;">Navigate to a markdown file and click 'Select' to insert it in a ${includeFunction}() statement</div>`;
             }
             const existingDialog = document.querySelector(".file-browser-dialog");
             if (existingDialog) {
@@ -10468,6 +10477,16 @@ setTimeout(() => {
         // Load file into editor (similar to how files are opened from file browser)
         async function loadFileIntoEditor(assnID, pathFile) {
             try {
+                // A template's common/ copies are managed; open the shared library file they come from.
+                const libraryPath = window.HOASharedContent?.libraryPathFor(pathFile);
+                if (libraryPath) {
+                    showAlert({
+                        title: 'Opening the shared library file',
+                        message: `${pathFile.replace(/^templates\//, '')} is a managed copy of shared content, so its library file ${libraryPath.replace(/^templates\//, '')} is opened instead. After you save it, you can update the templates that use it.`,
+                        type: 'info'
+                    });
+                    pathFile = libraryPath;
+                }
                 console.log('Loading file into editor:', pathFile);
 
                 const formData = new FormData();
@@ -11125,7 +11144,7 @@ setTimeout(() => {
             // Construct the proper URL for the image preview
             const projectPath = getProjectFolderPath();
             const previewPath = imagePath.replace(/^<|>$/g, '').replace(/\\([\\() ])/g, '$1');
-            const fullImagePath = projectPath + previewPath; // e.g., "documents/1_Directors_Handbook/images-md/filename.jpg"
+            const fullImagePath = window.HOASharedContent?.libraryImagePreviewPath(previewPath) ?? (projectPath + previewPath);
             const assn_ID = getAssnID();
             const imageUrl = hoaRequestUrl(`${window.HOA_CONFIG.url_path_file_utils}?action=getFile&assn_ID=${encodeURIComponent(assn_ID)}&path=${encodeURIComponent(fullImagePath)}`);
             const safeImageName = String(imageName).replace(/[&<>"']/g, char =>
@@ -14695,7 +14714,8 @@ setTimeout(() => {
                     // Broadcast save event so publish validation state can invalidate stale entries.
                     document.dispatchEvent(new CustomEvent('hoakit:file-saved', {
                         detail: {
-                            pathFile: cleanPathFile || currentPathFile || ''
+                            pathFile: cleanPathFile || currentPathFile || '',
+                            sharedPropagation: data.sharedPropagation
                         }
                     }));
                     
@@ -14861,7 +14881,8 @@ setTimeout(() => {
                     // Broadcast save event so publish validation state can invalidate stale entries.
                     document.dispatchEvent(new CustomEvent('hoakit:file-saved', {
                         detail: {
-                            pathFile: fullPathToSave || currentPathFile || ''
+                            pathFile: fullPathToSave || currentPathFile || '',
+                            sharedPropagation: data.sharedPropagation
                         }
                     }));
 

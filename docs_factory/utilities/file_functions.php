@@ -170,6 +170,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         };
         array_walk_recursive($_POST, $collectRetirementPaths);
         guardCatalogWritePaths($retirementPaths, $path_authorfiles, hoaIsAuthorMode() ? (int)($_SESSION['author_id'] ?? $_SESSION['uid'] ?? 0) : 0);
+        // Template common/ folders hold managed copies of shared content. Authors change them only
+        // through the shared content library (templates/common_content) and Manage shared content.
+        if (hoaIsAuthorMode()) {
+            foreach ($retirementPaths as $retirementPath) {
+                $sharedCopy = sharedContentManagedCopyPath($rel_pages_base_dir, $retirementPath);
+                if ($sharedCopy !== null) {
+                    http_response_code(409);
+                    header('Content-Type: application/json');
+                    $message = 'Shared content copies in a template\'s common folder are managed for you. Edit '
+                        . ($sharedCopy === '' ? 'files in common_content' : 'common_content/' . $sharedCopy)
+                        . ' instead, then update the templates that use it.';
+                    echo json_encode(['success' => false, 'error' => $message, 'message' => $message]);
+                    exit;
+                }
+            }
+        }
     }
 
     if ($pathFile !== "") { // If a path is provided
@@ -201,7 +217,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'saveAs') {
         header('Content-Type: application/json');
         if (saveToFile($assn_ID, $rel_pages_base_dir . $pathFile, $content)) {
-            echo json_encode(['success' => true]);
+            $response = ['success' => true];
+            $libraryPrefix = SHARED_CONTENT_LIBRARY_FOLDER . '/';
+            if (hoaIsAuthorMode() && str_starts_with($pathFile, $libraryPrefix)) {
+                try {
+                    $relative = sharedContentRelativePath(substr($pathFile, strlen($libraryPrefix)));
+                    $authorId = (int)($_SESSION['author_id'] ?? $_SESSION['uid'] ?? 0);
+                    $response['sharedPropagation'] = sharedContentPropagate($rel_pages_base_dir, $relative,
+                        static fn(string $folder) => assertCatalogTemplateWritable($authorId, $folder));
+                } catch (Throwable $e) {
+                    error_log('Shared content propagation after save failed: ' . $e->getMessage());
+                    $response['sharedPropagation'] = ['updated' => [], 'skipped' => [],
+                        'error' => 'The master was saved, but template copies could not be updated: ' . $e->getMessage()];
+                }
+            }
+            echo json_encode($response);
         } else {
             http_response_code(500);
             echo json_encode(['error' => 'Failed to save the file.']);
@@ -8129,11 +8159,17 @@ function getFileList($fullPathToList)
     }
 
     if (is_dir($fullPathToList)) { // Check if the target directory exists
+        // Author mode hides each template's managed common/ folder; shared files are edited in common_content.
+        $hideSharedCopies = hoaIsAuthorMode() && $realBasePath !== false && $realFullPath !== false
+            && dirname($realFullPath) === $realBasePath && !sharedContentIsLibraryFolder(basename($realFullPath));
         if ($handle = opendir($fullPathToList)) {  // Open the target directory
             while (false !== ($entry = readdir($handle))) {
                 // Skip the current and parent directory entries and hidden files
                 // Also skip files starting with underscore or containing "INVISIBLE"
                 $isDir = is_dir(rtrim($fullPathToList, '/') . '/' . $entry);
+                if ($hideSharedCopies && $isDir && strcasecmp($entry, SHARED_CONTENT_TEMPLATE_FOLDER) === 0) {
+                    continue;
+                }
 
                 if (
                     $entry != "." && $entry != ".." &&

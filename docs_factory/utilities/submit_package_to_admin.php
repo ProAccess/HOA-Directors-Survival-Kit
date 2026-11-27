@@ -58,6 +58,15 @@ try {
         echo json_encode(['success' => false, 'message' => 'Zip file not found']);
         exit;
     }
+    require_once __DIR__ . '/shared_content.php';
+    $authorId = (int)($_SESSION['author_id'] ?? $_SESSION['uid'] ?? 0);
+    $templatePath = catalogRetirementFolder($path_authorfiles, $authorId, $templateName);
+    $packageName = $authorId . '_' . $templateName;
+    $expectedZip = $templatePath . '/' . $packageName . '.zip';
+    if (is_link($fullZipPath) || realpath($fullZipPath) !== realpath($expectedZip)) {
+        throw new RuntimeException('The selected ZIP is not this template’s package. Package the template again.');
+    }
+    sharedContentAssertPackageCurrent($templatePath, $templatePath . '/' . $packageName, $expectedZip);
 
     $destination = $admin_email;
     $subject = 'SUBMISSION: ' . $templateName . '; ' . $authorEmail;

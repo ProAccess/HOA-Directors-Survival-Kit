@@ -29,6 +29,7 @@ mkdir -p "$LOCAL/scripts" "$LOCAL/pages" "$LOCAL/docs_factory/userfiles/local-as
     "$LOCAL/docs_factory/authorfiles/1/templates/Guide/1_Guide"
 cp "$REPO/deploy.sh" "$REPO/deploy-template.sh" "$REPO/deploy-exclude.txt" "$REPO/docker-compose.prod.yml" "$LOCAL/"
 cp "$REPO"/scripts/*.sh "$LOCAL/scripts/"
+cp "$REPO/scripts/deploy_shared_content.php" "$LOCAL/scripts/"
 echo "v2" > "$LOCAL/pages/app.php"
 echo "new" > "$LOCAL/pages/new.php"
 echo "local only" > "$LOCAL/docs_factory/userfiles/local-assoc/doc.md"
@@ -144,8 +145,10 @@ case "$args" in
         [[ -z "${FAKE_MIGRATE_FAIL:-}" ]] || exit 1
         echo "All pending migrations applied." ;;
     *catalog_rsync_cli.php*)
+        [[ -z "${FAKE_RSYNC_FAIL:-}" ]] || { echo "receiver failed" >&2; exit 1; }
         while [[ "$1" != "docs_factory/utilities/catalog_rsync_cli.php" ]]; do shift; done
         shift 3
+        if [[ "${1:-}" == "--for-template" ]]; then shift 2; fi
         exec rsync "$@" ;;
     *submit_template_cli.php*) echo "Template submitted (fake)." ;;
     *render_check.php*)
@@ -261,6 +264,9 @@ check 'grep -q "copied from $DATA/userfiles" "$SANDBOX/out5" && [[ -f "$DATA/use
 
 echo
 echo "E: template promotion"
+for dependency in shared_content.php publications_manifest.php package_publish.php publication_thumbnails.php; do
+    cp "$REPO/docs_factory/utilities/$dependency" "$LOCAL/docs_factory/utilities/$dependency"
+done
 before=$(tree_state)
 out=$("$LOCAL/deploy-template.sh" Guide --dry-run)
 check '[[ "$(tree_state)" == "$before" ]] && grep -q "server-only.md" <<<"$out"' 'template dry run changes nothing and lists deletions'
@@ -289,6 +295,60 @@ if "$LOCAL/deploy-template.sh" ../Guide --yes >/dev/null 2>&1; then fail 'unsafe
 ok 'unsafe template name rejected'
 if "$LOCAL/deploy-template.sh" Missing --yes >/dev/null 2>&1; then fail 'missing template rejected'; fi
 ok 'missing template rejected'
+
+echo
+echo "E1: shared content promotion"
+LIB="$LOCAL/docs_factory/authorfiles/1/templates/common_content"
+SERVER_LIB="$DATA/authorfiles/1/templates/common_content"
+mkdir -p "$GUIDE/common/logos" "$LIB/logos" "$SERVER_LIB/logos"
+echo "new disclaimer" > "$LIB/Disclaimer.md"
+echo "new logo" > "$LIB/logos/Firm Logo.png"
+cp "$LIB/Disclaimer.md" "$GUIDE/common/Disclaimer.md"
+cp "$LIB/logos/Firm Logo.png" "$GUIDE/common/logos/Firm Logo.png"
+echo "old disclaimer" > "$SERVER_LIB/Disclaimer.md"
+touch -r "$LIB/Disclaimer.md" "$SERVER_LIB/Disclaimer.md"
+echo "server-only master" > "$SERVER_LIB/Untouched.md"
+echo "local unrelated master" > "$LIB/Unrelated.md"
+before=$(tree_state)
+out=$("$LOCAL/deploy-template.sh" Guide --dry-run)
+check '[[ "$(tree_state)" == "$before" ]] && [[ "$out" == *"Disclaimer.md"* && "$out" == *"Firm Logo.png"* ]]' 'shared dry run previews updates and additions without changes'
+check '[[ "$out" != *"Unrelated.md"* && "$out" == *"other templates"* ]]' 'preview excludes unrelated masters and warns about other templates'
+template_before=$(cksum "$TPL/Guide.md")
+library_before=$(cksum "$SERVER_LIB/Disclaimer.md")
+calls=$(grep -c submit_template_cli "$FAKE_LOG")
+if FAKE_RSYNC_FAIL=1 "$LOCAL/deploy-template.sh" Guide --yes > "$SANDBOX/shared-fail" 2>&1; then fail 'shared receiver failure stops promotion'; fi
+check 'grep -q "receiver failed" "$SANDBOX/shared-fail" && [[ "$(cksum "$TPL/Guide.md")" == "$template_before" && "$(cksum "$SERVER_LIB/Disclaimer.md")" == "$library_before" && $(grep -c submit_template_cli "$FAKE_LOG") == "$calls" ]]' 'failed shared receiver prevents template sync and submission'
+"$LOCAL/deploy-template.sh" Guide --yes > "$SANDBOX/shared-ok" 2>&1
+check 'cmp -s "$LIB/Disclaimer.md" "$SERVER_LIB/Disclaimer.md" && cmp -s "$LIB/logos/Firm Logo.png" "$SERVER_LIB/logos/Firm Logo.png"' 'required masters are added or updated even with matching size and timestamp'
+check '[[ -f "$SERVER_LIB/Untouched.md" && ! -e "$SERVER_LIB/Unrelated.md" ]]' 'unrelated server and local masters are not synced or deleted'
+check 'grep -q "catalog_rsync_cli.php 1 common_content --for-template Guide" "$FAKE_LOG"' 'shared sync uses the guarded receiver'
+echo "library changed" > "$LIB/Disclaimer.md"
+before=$(tree_state)
+calls=$(grep -c "ssh:" "$FAKE_LOG")
+if out=$("$LOCAL/deploy-template.sh" Guide --yes 2>&1); then fail 'stale local copy must be refused'; fi
+check '[[ "$out" == *"Shared content is not ready"* && "$(tree_state)" == "$before" && $(grep -c "ssh:" "$FAKE_LOG") == "$calls" ]]' 'stale local copies stop deployment before connecting'
+cp "$LIB/Disclaimer.md" "$GUIDE/common/Disclaimer.md"
+calls=$(grep -c submit_template_cli "$FAKE_LOG")
+"$LOCAL/deploy-template.sh" Guide --source-only --yes > "$SANDBOX/shared-source-only" 2>&1
+check 'cmp -s "$LIB/Disclaimer.md" "$SERVER_LIB/Disclaimer.md" && cmp -s "$GUIDE/common/Disclaimer.md" "$TPL/common/Disclaimer.md" && [[ $(grep -c submit_template_cli "$FAKE_LOG") == "$calls" ]]' 'source-only updates masters and copies without submitting'
+THIRD_LOCAL="$LOCAL/docs_factory/authorfiles/3/templates"
+mkdir -p "$THIRD_LOCAL" "$DATA/authorfiles/3/templates"
+cp -R "$GUIDE" "$THIRD_LOCAL/Guide"
+cp -R "$LIB" "$THIRD_LOCAL/common_content"
+before=$(tree_state)
+out=$("$LOCAL/deploy-template.sh" Guide --author 3 --dry-run)
+check '[[ "$(tree_state)" == "$before" && "$out" == *"Disclaimer.md"* ]]' 'dry run previews a new server library without creating it'
+"$LOCAL/deploy-template.sh" Guide --author 3 --source-only --yes > "$SANDBOX/new-library" 2>&1
+check 'cmp -s "$LIB/Disclaimer.md" "$DATA/authorfiles/3/templates/common_content/Disclaimer.md" && [[ ! -e "$DATA/authorfiles/3/templates/common_content/Unrelated.md" ]]' 'first deployment creates the library with only needed masters'
+FOURTH_LOCAL="$LOCAL/docs_factory/authorfiles/4/templates"
+mkdir -p "$FOURTH_LOCAL"
+cp -R "$GUIDE" "$FOURTH_LOCAL/Guide"
+cp -R "$LIB" "$FOURTH_LOCAL/common_content"
+before=$(tree_state)
+out=$("$LOCAL/deploy-template.sh" Guide --author 4 --dry-run)
+check '[[ "$(tree_state)" == "$before" && "$out" == *"does not exist yet"* && "$out" == *"Disclaimer.md"* ]]' 'dry run previews a new author without creating parent folders'
+"$LOCAL/deploy-template.sh" Guide --author 4 --source-only --yes > "$SANDBOX/new-author" 2>&1
+check 'cmp -s "$LIB/Disclaimer.md" "$DATA/authorfiles/4/templates/common_content/Disclaimer.md" && [[ -f "$DATA/authorfiles/4/templates/Guide/Guide.md" ]]' 'first deployment creates a new author parent after backup'
 
 echo
 echo "E2: optional remote sudo"

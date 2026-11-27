@@ -208,6 +208,7 @@
         element('catalogDeploymentCancel').hidden = true;
         setReviewLock(false);
         const warnings = result.result.warnings || [];
+        window.HOASharedContent?.refresh();
         status(`Live website ${origin}: ${result.result.message}${warnings.length ? ' ' + warnings.join(' ') : ''}`,
             result.result.published ? '✓ Published to live catalog' : '✓ Installed on live site; catalog visibility restricted',
             result.result.published && !warnings.length ? 'success' : 'warning');

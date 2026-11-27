@@ -10,6 +10,7 @@ const indicator = { style: {} };
 const alerts = [];
 const context = vm.createContext({
     document: { getElementById: () => indicator },
+    window: {},
     showAlert: (message, title, type) => alerts.push({ message, title, type }),
 });
 vm.runInContext(source.slice(start, end), context);
@@ -76,7 +77,8 @@ async function checkSubmissionSpinner(response, reject = false) {
     const request = new Promise((resolve, fail) => { finish = reject ? fail : resolve; });
     const sandbox = vm.createContext({
         document: {getElementById: id => id === 'submitCheckmark' ? status : null},
-        window: {currentTemplateData: {name: 'Guide', packageReady: true}, HOA_CONFIG: {session: {authorId: 1}}},
+        window: {currentTemplateData: {name: 'Guide', packageReady: true, packageSharedRevision: ''},
+            HOASharedContent: {reviewRevision: async () => ''}, HOA_CONFIG: {session: {authorId: 1}}},
         FormData,
         console: {log() {}, warn() {}, error() {}},
         hoaFetch: () => request,
@@ -84,6 +86,7 @@ async function checkSubmissionSpinner(response, reject = false) {
     });
     vm.runInContext(source.slice(submitStart, submitEnd), sandbox);
     const submitting = sandbox.submitPackage();
+    await new Promise(setImmediate);
     assert.match(status.innerHTML, /processing\.gif/);
     assert.match(status.innerHTML, /alt="Submitting package"/);
     assert.equal(status.style.visibility, 'visible');
@@ -116,6 +119,7 @@ async function checkSubmissionSpinner(response, reject = false) {
         const fixture = vm.createContext({
             window: {
                 currentTemplateData: {name: 'Guide', path: 'Guide/Guide.md'},
+                HOASharedContent: {reviewRevision: async () => '', refresh: async () => {}},
                 HOACatalogDeployment: {reset() {}, configure: async () => {}, isBusy: () => false,
                     prepare: async () => { livePrepares++; }},
             },
@@ -205,6 +209,7 @@ async function checkSubmissionSpinner(response, reject = false) {
     };
     const sandbox = vm.createContext({
         document: {getElementById: () => outcomeStatus},
+        window: {},
         showAlert() {},
     });
     vm.runInContext(source.slice(start, end), sandbox);

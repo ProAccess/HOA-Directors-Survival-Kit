@@ -304,7 +304,9 @@ function fixture(available = true, packageReady = true) {
     assert.ok(start >= 0 && end > start);
     const route = vm.runInNewContext(page.slice(start, end) + 'local();}\nsubmitPackage;', {
         document: {getElementById: () => ({checked: true})},
-        window: {currentTemplateData: {packageReady: true}, HOACatalogDeployment: {prepare: async () => { remoteCalls++; }}},
+        window: {currentTemplateData: {name: 'Handbook', packageReady: true, packageSharedRevision: ''},
+            HOASharedContent: {reviewRevision: async () => ''},
+            HOACatalogDeployment: {prepare: async () => { remoteCalls++; }}},
         local: () => { localCalls++; },
     });
     await route();

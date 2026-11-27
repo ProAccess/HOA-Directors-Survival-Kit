@@ -6532,14 +6532,16 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         // Normalize templateFolderPath to end with /
         const baseUrl = templateFolderPath.endsWith('/') ? templateFolderPath : templateFolderPath + '/';
 
-        // Match Markdown image syntax:  ![alt](path)  and  ![alt](path){attrs}
-        // Capture the path portion only (group 1).
-        const imageRegex = /!\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g;
+        // Capture the destination, allowing spaces in filenames and an optional quoted title.
+        const imageRegex = /!\[[^\]]*\]\(((?:\\.|[^)])+)\)/g;
 
         const seen = new Map();   // dedupe identical paths; key = path, value = fullMatch
         let m;
         while ((m = imageRegex.exec(content)) !== null) {
-            const rawPath = m[1].trim();
+            const rawPath = m[1].trim()
+                .replace(/\s+(?:"(?:\\.|[^"])*"|'(?:\\.|[^'])*')$/, '')
+                .replace(/^<|>$/g, '')
+                .replace(/\\([\\() ])/g, '$1');
             // Skip absolute URLs, data URIs, fragment-only refs, and empty
             if (!rawPath ||
                 /^(?:https?:|data:|file:|mailto:)/i.test(rawPath) ||
@@ -6560,7 +6562,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         const results = await Promise.all(Array.from(seen.entries()).map(async ([path, fullMatch]) => {
             // Build URL:  base + path  (URL-encode path segments but keep slashes)
             const encodedPath = path.split('/').map(encodeURIComponent).join('/');
-            const url = baseUrl + encodedPath;
+            const url = window.HOASharedContent?.libraryImageValidationUrl(baseUrl, path) ?? (baseUrl + encodedPath);
             try {
                 const resp = await hoaFetch(url, { method: 'HEAD', cache: 'no-store' });
                 return { path, fullMatch, ok: resp.ok };
@@ -16532,6 +16534,8 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
 
             const selectedMdFile = `${templateName}/${rootMdFile}`;
             console.log(`📝 Template: ${templateName} -> ${selectedMdFile} (${selectedFormat})`);
+            const sharedReviewRevision = isAuthorMode
+                ? await window.HOASharedContent.reviewRevision(templateName) : '';
 
             // PHASE 0: Manifest preflight validation (manifest-first, legacy fallback)
             // If _publications.json exists, it must validate successfully and the selected
@@ -16774,9 +16778,16 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
                     );
 
                     await markTemplateAsValidated(selectedMdFile, includePaths);
+                    await window.HOASharedContent.markTested(templateName, rootMdFile, sharedReviewRevision);
                     console.log(`✅ Test Publish: Marked ${1 + includePaths.length} file(s) validated after final pipeline succeeded`);
                 } catch (error) {
                     console.error("❌ Error recording Test Publish final validation status:", error);
+                    await invalidateTemplate(selectedMdFile);
+                    const safeReviewError = String(error.message).replace(/[&<>"']/g, (char) =>
+                        ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
+                    showAlert({title: 'Test Publish needs attention',
+                        message: 'The document was rendered, but its shared-content test status could not be recorded: ' + safeReviewError,
+                        type: 'warning'});
                 }
             }
             // ========================================================================

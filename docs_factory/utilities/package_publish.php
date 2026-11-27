@@ -735,10 +735,12 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
         if ($zip->open($zip_path, ZipArchive::CREATE | ZipArchive::OVERWRITE) === TRUE) {
             // Add all files from package folder to zip
             $package_iterator = packagePublishDirectoryIterator($package_path);
+            $package_real_path = realpath($package_path);
+            if ($package_real_path === false) throw new RuntimeException('Cannot resolve package folder.');
 
             foreach ($package_iterator as $file) {
                 $file_path = $file->getRealPath();
-                $relative_path = substr($file_path, strlen($package_path) + 1);
+                $relative_path = substr($file_path, strlen($package_real_path) + 1);
 
                 if ($file->isDir()) {
                     $zip->addEmptyDir($relative_path);

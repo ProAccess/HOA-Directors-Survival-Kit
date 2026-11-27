@@ -59,6 +59,9 @@ try {
     foreach ($result['validation']['issues'] as $issue) {
         echo "  Validation issue: {$issue}\n";
     }
+    foreach ($result['warnings'] ?? [] as $warning) {
+        fwrite(STDERR, "  Warning: {$warning}\n");
+    }
     echo $result['message'] . "\n";
     exit(0);
 } catch (Throwable $e) {

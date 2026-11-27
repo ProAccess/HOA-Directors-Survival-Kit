@@ -3,9 +3,10 @@
 /**
  * shared_content.php — An author's shared content library and the copies templates use.
  *
- * The library lives in the author's templates folder as common_content/, so the editor can
- * open it like any template file. Each template keeps copies of the shared files it uses in
- * its own common/ folder and refers to them template-relatively, for example
+ * The library lives in the author's templates folder as common_content/ and is the only place
+ * authors edit shared files: the editor hides each template's common/ folder and the file service
+ * refuses author writes there. Each template keeps copies of the shared files it uses in its own
+ * common/ folder and refers to them template-relatively, for example
  * requireOnce("common/Disclaimer.md") or ![](common/logo.png). Published packages and
  * created documents therefore stay self-contained, and a library change never alters a
  * template, a published release or an association's document until the author updates it.
@@ -25,9 +26,22 @@ require_once __DIR__ . '/package_publish.php';
 const SHARED_CONTENT_LIBRARY_FOLDER = 'common_content';
 const SHARED_CONTENT_TEMPLATE_FOLDER = 'common';
 const SHARED_CONTENT_RECORD = '.shared-content.json';
+const SHARED_CONTENT_REVIEW = '.shared-review.json';
 
 /** Extensions whose text may reference further shared files. */
 const SHARED_CONTENT_TEXT_EXTENSIONS = ['md', 'markdown', 'txt', 'svg', 'html', 'htm', 'css'];
+
+const SHARED_CONTENT_IMAGE_EXTENSIONS = ['png', 'jpg', 'jpeg', 'gif', 'svg', 'webp', 'pdf'];
+
+/** Output that Test & Debug or rendering may leave beside a file; never shared content. */
+function sharedContentIsGeneratedArtifact(string $name, bool $isDirectory): bool
+{
+    if ($isDirectory) {
+        return (bool)preg_match('/(?:_files|_cache)$/i', $name);
+    }
+    return (bool)preg_match('/^(?:Customized_|palette_|html_dependencies_|docx_(?:cover|svg)_|cover_pages_|temp_)/i', $name)
+        || in_array(strtolower(pathinfo($name, PATHINFO_EXTENSION)), ['rmd', 'log', 'tex', 'aux', 'out', 'toc'], true);
+}
 
 function sharedContentIsLibraryFolder(string $name): bool
 {
@@ -37,6 +51,102 @@ function sharedContentIsLibraryFolder(string $name): bool
 function sharedContentLibraryPath(string $templatesRoot): string
 {
     return rtrim($templatesRoot, '/') . '/' . SHARED_CONTENT_LIBRARY_FOLDER;
+}
+
+/**
+ * The library-relative path when $path lies in a template's managed common/ folder ('' for the
+ * folder itself), otherwise null. Lexical, so it also covers paths that do not exist yet.
+ */
+function sharedContentManagedCopyPath(string $templatesRoot, string $path): ?string
+{
+    $root = rtrim(str_replace('\\', '/', $templatesRoot), '/') . '/';
+    $path = str_replace('\\', '/', $path);
+    if (!str_starts_with($path, $root)) {
+        return null;
+    }
+    $segments = array_values(array_filter(explode('/', substr($path, strlen($root))), static fn($s) => $s !== '' && $s !== '.'));
+    if (count($segments) < 2 || sharedContentIsLibraryFolder($segments[0])
+        || strcasecmp($segments[1], SHARED_CONTENT_TEMPLATE_FOLDER) !== 0) {
+        return null;
+    }
+    return implode('/', array_slice($segments, 2));
+}
+
+/** Library files, with whether each is an image. @return list<array{path:string, sha256:string, image:bool}> */
+function sharedContentLibraryList(string $templatesRoot): array
+{
+    $list = [];
+    foreach (sharedContentFiles(sharedContentLibraryPath($templatesRoot)) as $relative => $hash) {
+        $list[] = ['path' => $relative, 'sha256' => $hash,
+            'image' => in_array(strtolower(pathinfo($relative, PATHINFO_EXTENSION)), SHARED_CONTENT_IMAGE_EXTENSIONS, true)];
+    }
+    return $list;
+}
+
+/**
+ * Templates holding a copy of one library file, with each copy's status.
+ *
+ * @return list<array{template:string, status?:string, local_sha256?:string, library_sha256?:string, error?:string}>
+ */
+function sharedContentLibraryUsage(string $templatesRoot, string $path): array
+{
+    $relative = sharedContentRelativePath($path);
+    $usage = [];
+    $folders = scandir($templatesRoot);
+    if ($folders === false) throw new RuntimeException('Cannot read the author templates folder.');
+    foreach ($folders as $folder) {
+        $templatePath = rtrim($templatesRoot, '/') . '/' . $folder;
+        if ($folder[0] === '.' || sharedContentIsLibraryFolder($folder) || is_link($templatePath) || !is_dir($templatePath)
+            || !is_file($templatePath . '/' . SHARED_CONTENT_TEMPLATE_FOLDER . '/' . $relative)) {
+            continue;
+        }
+        try {
+            foreach (sharedContentStatus($templatesRoot, $folder)['files'] as $file) {
+                if ($file['path'] === $relative) {
+                    $usage[] = ['template' => $folder, 'status' => $file['status'],
+                        'local_sha256' => $file['local_sha256'], 'library_sha256' => $file['library_sha256']];
+                }
+            }
+        } catch (InvalidArgumentException | RuntimeException $e) {
+            $usage[] = ['template' => $folder, 'error' => $e->getMessage()];
+        }
+    }
+    return $usage;
+}
+
+/**
+ * Update unedited copies after a master changes. The caller must hold the author lock.
+ * The callback checks each template's write and retirement guards.
+ *
+ * @return array{updated:list<string>,skipped:list<array{template:string,reason:string}>}
+ */
+function sharedContentPropagate(string $templatesRoot, string $path, callable $guard): array
+{
+    $updated = [];
+    $skipped = [];
+    foreach (sharedContentLibraryUsage($templatesRoot, $path) as $use) {
+        if (($use['status'] ?? '') === 'current') continue;
+        if (($use['status'] ?? '') !== 'library_updated') {
+            $skipped[] = ['template' => $use['template'],
+                'reason' => $use['error'] ?? 'Its copy needs your decision in Manage shared content.'];
+            continue;
+        }
+        try {
+            $guard($use['template']);
+            sharedContentApply($templatesRoot, $use['template'], 'update', $path, $use['local_sha256'], $use['library_sha256']);
+            $updated[] = $use['template'];
+            foreach (sharedContentStatus($templatesRoot, $use['template'])['missing'] as $missing) {
+                if (!$missing['in_library']) {
+                    $skipped[] = ['template' => $use['template'], 'reason' => 'Missing shared dependency: common/' . $missing['path']];
+                    continue;
+                }
+                sharedContentApply($templatesRoot, $use['template'], 'ensure', $missing['path']);
+            }
+        } catch (InvalidArgumentException | RuntimeException $e) {
+            $skipped[] = ['template' => $use['template'], 'reason' => $e->getMessage()];
+        }
+    }
+    return ['updated' => $updated, 'skipped' => $skipped];
 }
 
 function sharedContentTemplatePath(string $templatesRoot, string $templateFolder): string
@@ -53,6 +163,94 @@ function sharedContentTemplatePath(string $templatesRoot, string $templateFolder
         throw new InvalidArgumentException('Template folder not found: ' . $templateFolder);
     }
     return $path;
+}
+
+/** Persistent revision and successful per-publication test records. */
+function sharedContentReview(string $templatePath): array
+{
+    $path = $templatePath . '/' . SHARED_CONTENT_REVIEW;
+    if (!file_exists($path)) return ['revision' => '', 'tested' => []];
+    if (is_link($path) || !is_file($path)) throw new RuntimeException('Unsafe shared content review record.');
+    $data = json_decode((string)file_get_contents($path), true);
+    if (!is_array($data) || !is_string($data['revision'] ?? null) || !is_array($data['tested'] ?? null)) {
+        throw new RuntimeException('Shared content review record is unreadable.');
+    }
+    return $data;
+}
+
+function sharedContentReviewChanged(string $templatePath): void
+{
+    $data = sharedContentReview($templatePath);
+    $data['revision'] = bin2hex(random_bytes(16));
+    sharedContentWriteFile($templatePath . '/' . SHARED_CONTENT_REVIEW,
+        json_encode($data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES) . "\n");
+}
+
+function sharedContentReviewTested(string $templatePath, string $entry, string $revision): void
+{
+    if ($entry === '' || basename($entry) !== $entry || $entry[0] === '.') {
+        throw new InvalidArgumentException('Invalid publication entry file.');
+    }
+    $manifest = loadPublicationsManifest($templatePath);
+    $entries = array_column($manifest['publications'] ?? [], 'entry_file');
+    if (!in_array($entry, $entries, true)) throw new InvalidArgumentException('Publication entry is not registered.');
+    $data = sharedContentReview($templatePath);
+    if (!hash_equals($data['revision'], $revision)) {
+        throw new RuntimeException('Shared content changed during Test Publish. Please test again.');
+    }
+    $data['tested'][$entry] = $revision;
+    sharedContentWriteFile($templatePath . '/' . SHARED_CONTENT_REVIEW,
+        json_encode($data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES) . "\n");
+}
+
+function sharedContentReviewPublished(string $templatePath, string $destination, string $revision): void
+{
+    if (!in_array($destination, ['local', 'live'], true)) throw new InvalidArgumentException('Invalid publication destination.');
+    $data = sharedContentReview($templatePath);
+    if (!hash_equals($data['revision'], $revision)) {
+        throw new RuntimeException('Shared content changed since the published package was prepared.');
+    }
+    if ($revision === '') return;
+    $data['published'][$destination] = $revision;
+    sharedContentWriteFile($templatePath . '/' . SHARED_CONTENT_REVIEW,
+        json_encode($data, JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES) . "\n");
+}
+
+/** A package made before a managed copy changed must not be published. */
+function sharedContentAssertPackageCurrent(string $templatePath, string $packagePath, ?string $zipPath = null): void
+{
+    $issues = sharedContentPackagingIssues(dirname($templatePath), basename($templatePath));
+    if ($issues) throw new RuntimeException('Shared content is not ready. Open Manage shared content: ' . implode(' ', $issues));
+    $current = sharedContentFiles($templatePath . '/' . SHARED_CONTENT_TEMPLATE_FOLDER);
+    $packaged = sharedContentFiles($packagePath . '/' . SHARED_CONTENT_TEMPLATE_FOLDER);
+    ksort($current);
+    ksort($packaged);
+    if ($current !== $packaged) throw new RuntimeException('Shared content changed since packaging. Click Package Template again before publishing (package folder differs).');
+    if ($zipPath === null) return;
+    $zip = new ZipArchive();
+    if ($zip->open($zipPath) !== true) throw new RuntimeException('Cannot verify the package ZIP. Package the template again.');
+    try {
+        $zipped = [];
+        for ($i = 0; $i < $zip->numFiles; $i++) {
+            $name = $zip->getNameIndex($i);
+            if (!is_string($name) || !str_starts_with($name, 'common/') || str_ends_with($name, '/')) continue;
+            $relative = substr($name, strlen('common/'));
+            if (isset($zipped[$relative])) throw new RuntimeException('Package ZIP contains duplicate shared content.');
+            $stream = $zip->getStream($name);
+            if ($stream === false) throw new RuntimeException('Cannot read shared content in package ZIP.');
+            try {
+                $hash = hash_init('sha256');
+                if (hash_update_stream($hash, $stream) === false) throw new RuntimeException('Cannot verify shared content in package ZIP.');
+                $zipped[$relative] = hash_final($hash);
+            } finally {
+                fclose($stream);
+            }
+        }
+        ksort($zipped);
+        if ($current !== $zipped) throw new RuntimeException('Shared content changed since packaging. Click Package Template again before publishing (ZIP differs).');
+    } finally {
+        $zip->close();
+    }
 }
 
 /** A library-relative path such as "Disclaimer.md" or "logos/firm.png". */
@@ -95,6 +293,7 @@ function sharedContentFiles(string $directory): array
             if (is_link($full)) {
                 throw new RuntimeException('Shared content cannot contain symbolic links: ' . $prefix . $name);
             }
+            if (sharedContentIsGeneratedArtifact($name, is_dir($full))) continue;
             if (is_dir($full)) {
                 $walk($full, $prefix . $name . '/');
             } elseif (is_file($full)) {
@@ -354,7 +553,7 @@ function sharedContentPackagingIssues(string $templatesRoot, string $templateFol
     $status = sharedContentStatus($templatesRoot, $templateFolder);
     $messages = [
         'library_updated' => 'the shared library has a newer version. Update this template\'s copy.',
-        'edited_here' => 'was edited in this template. Save it to the library or use the library version.',
+        'edited_here' => 'was changed outside the library. Save it to the library or use the library version.',
         'both_changed' => 'was changed both here and in the library. Choose which version to keep.',
         'differs_from_library' => 'differs from the library version. Choose which version to keep.',
         'not_in_library' => 'is not in the shared library. Save it to the library, or move it out of common/ if it belongs only to this template.',
@@ -376,6 +575,7 @@ function sharedContentPackagingIssues(string $templatesRoot, string $templateFol
 /**
  * Change a template's shared content. Operations:
  *  - add: copy a library file, and the shared files it references, into the template
+ *  - ensure: add unless the template already has a copy (used when inserting a reference)
  *  - update: bring a copy the template has not edited up to the library version
  *  - update_all: update every such copy; edited copies are skipped
  *  - use_library: replace the template's copy with the library version, discarding edits
@@ -414,6 +614,7 @@ function sharedContentApply(string $templatesRoot, string $templateFolder, strin
         sharedContentWriteFile($to, $content);
     };
     $fromLibrary = static function (string $relative) use (&$local, &$record, &$changed, $library, $libraryPath, $commonPath, $copy): void {
+        sharedContentReviewChanged(dirname($commonPath));
         $copy($libraryPath . '/' . $relative, $commonPath . '/' . $relative, $library[$relative]);
         $local[$relative] = $library[$relative];
         $record[$relative] = $library[$relative];
@@ -437,10 +638,16 @@ function sharedContentApply(string $templatesRoot, string $templateFolder, strin
         $relative = sharedContentRelativePath($path);
         $localHash = $local[$relative] ?? '';
         $libraryHash = $library[$relative] ?? '';
-        if ($operation === 'add') {
+        if ($operation === 'ensure' && $localHash !== '') {
+            $state = sharedContentFileState($localHash, $libraryHash === '' ? null : $libraryHash, $record[$relative] ?? null);
+            $message = $state === 'current'
+                ? 'common/' . $relative . ' is already in this template and up to date.'
+                : 'common/' . $relative . ' is already in this template but needs attention. Open Manage shared content in Publish before packaging.';
+        } elseif ($operation === 'add' || $operation === 'ensure') {
             if ($localHash !== '') throw new RuntimeException('common/' . $relative . ' is already in this template.');
             if ($libraryHash === '') throw new RuntimeException($relative . ' is not in the shared library.');
-            $requireExpected($expectedLibrary, $libraryHash, 'library file');
+            // ensure is the author's immediate choice of the current library file, not a reviewed list.
+            if ($operation === 'add') $requireExpected($expectedLibrary, $libraryHash, 'library file');
             $queue = [$relative];
             while ($queue) {
                 $next = array_shift($queue);
@@ -467,7 +674,7 @@ function sharedContentApply(string $templatesRoot, string $templateFolder, strin
             $requireExpected($expectedLibrary, $libraryHash, 'library file');
             $state = sharedContentFileState($localHash, $libraryHash, $record[$relative] ?? null);
             if ($operation === 'update' && $state !== 'library_updated' && $state !== 'current') {
-                throw new RuntimeException('common/' . $relative . ' was edited in this template, so it is not updated automatically. Choose Save to library or Use library version.');
+                throw new RuntimeException('common/' . $relative . ' was changed outside the library, so it is not updated automatically. Choose Save to library or Use library version.');
             }
             if ($state !== 'current') $fromLibrary($relative);
             $message = 'common/' . $relative . ' now matches the library.';
@@ -476,11 +683,12 @@ function sharedContentApply(string $templatesRoot, string $templateFolder, strin
             $requireExpected($expectedLocal, $localHash, 'template copy');
             $requireExpected($expectedLibrary, $libraryHash, 'library file');
             if ($localHash !== $libraryHash) {
+                sharedContentReviewChanged($templatePath);
                 $copy($commonPath . '/' . $relative, $libraryPath . '/' . $relative, $localHash);
                 $changed[] = $relative;
             }
             $record[$relative] = $localHash;
-            $message = $relative . ' in the shared library now matches this template. Other templates that use it will show a library update to review.';
+            $message = $relative . ' in the shared library now matches this template.';
         } else {
             throw new InvalidArgumentException('Unknown shared content operation.');
         }

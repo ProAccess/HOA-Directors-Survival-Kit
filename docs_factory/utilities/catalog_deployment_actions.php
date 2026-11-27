@@ -48,6 +48,7 @@ try {
         }
         $template = (string)($_POST['templateName'] ?? '');
         $zip = catalogDeploymentZip($author, $template, $path_authorfiles);
+        $sharedRevision = sharedContentReview(catalogRetirementFolder($path_authorfiles, $author, $template))['revision'];
         $hash = hash_file('sha256', $zip);
         if ($hash === false) throw new RuntimeException('Cannot verify the local package ZIP.');
         if (session_status() === PHP_SESSION_ACTIVE) session_write_close();
@@ -62,7 +63,7 @@ try {
         requireCatalogDeploymentAdministrator($author);
         $_SESSION['catalog_deployments'][$result['releaseId']] = [
             'author' => $author, 'template' => $template, 'zipHash' => $hash,
-            'origin' => $config['origin'], 'confirmation' => $result['confirmation'],
+            'origin' => $config['origin'], 'confirmation' => $result['confirmation'], 'sharedRevision' => $sharedRevision,
         ];
     } elseif ($action === 'publish' || $action === 'status') {
         $id = (string)($_POST['releaseId'] ?? '');
@@ -81,6 +82,18 @@ try {
         }
         session_write_close();
         $result = catalogRemoteRequest($fields);
+        if (($result['status'] ?? '') === 'completed' && ($result['result']['success'] ?? false) === true
+            && array_key_exists('sharedRevision', $pending)) {
+            try {
+                require_once __DIR__ . '/shared_content.php';
+                assertCatalogTemplateWritable($author, $pending['template']);
+                sharedContentReviewPublished(catalogRetirementFolder($path_authorfiles, $author, $pending['template']),
+                    'live', $pending['sharedRevision']);
+            } catch (Throwable $e) {
+                error_log('Live shared content publication tracking failed: ' . $e->getMessage());
+                $result['result']['warnings'][] = 'Live publication succeeded, but shared-content publication status could not be recorded: ' . $e->getMessage();
+            }
+        }
     } else {
         throw new RuntimeException('Unknown publication destination action.');
     }

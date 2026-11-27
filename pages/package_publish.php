@@ -126,6 +126,7 @@ if (!defined('APP_ROOT')) {
         <div id="selectedTemplateInfo">
             <p><em>Select a template from Publish to package it for publication. Test Publish renders test files only; catalog submission is a separate step.</em></p>
         </div>
+        <p id="sharedContentPackageWarning" class="alert alert-warning" role="status" hidden></p>
     </div>
 
     <?php if (APP_ENV === 'development' && (int)($_SESSION['user_type'] ?? 0) === USER_TYPE_ADMIN) { ?>
@@ -271,6 +272,7 @@ if (!defined('APP_ROOT')) {
     }
 
     function displayPackageSubmissionOutcome(result) {
+        if (result?.success) window.HOASharedContent?.refresh();
         const indicator = document.getElementById('submitCheckmark');
         const issues = result?.validation?.issues || [];
         const hasIssues = issues.length > 0 || result?.validation?.valid === false;
@@ -304,6 +306,14 @@ if (!defined('APP_ROOT')) {
             indicator.textContent = '✓ Submitted and enabled';
             indicator.style.color = '#28a745';
         }
+        if (result?.success && result.warnings?.length) {
+            const warnings = result.warnings.join(' ').replace(/[&<>"']/g, (char) =>
+                ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
+            title = title || 'Published with a warning';
+            message = (message ? message + ' ' : '') + warnings;
+            type = 'warning';
+            indicator.style.color = '#856404';
+        }
         indicator.style.visibility = 'visible';
         if (message) showAlert(message, title, type);
     }
@@ -321,6 +331,7 @@ if (!defined('APP_ROOT')) {
         if (templateData) {
             window.currentTemplateData = templateData;
             setTemplatePackageReadiness(false);
+            await window.HOASharedContent?.refresh();
             document.getElementById('finalizeCheckmark').style.visibility = 'hidden';
             // Detect available formats by checking which files exist
             // Extract just the filename without folder path or .md extension
@@ -801,6 +812,7 @@ if (!defined('APP_ROOT')) {
         console.log('✅ Processing animation displayed');
 
         try {
+            const sharedRevision = await window.HOASharedContent.reviewRevision(templateName);
             // Create package using existing infrastructure
             console.log('📦 Step 3: Sending package creation request to backend...');
             console.log('📤 Request URL: /docs_factory/utilities/package_zip.php');
@@ -828,6 +840,9 @@ if (!defined('APP_ROOT')) {
                 console.log('📥 Parsed result:', result);
 
                 if (result.success === true) {
+                    if (await window.HOASharedContent.reviewRevision(templateName) !== sharedRevision) {
+                        throw new Error('Shared content changed while packaging. Click Package Template again before publishing.');
+                    }
                     if (window.currentTemplateData !== templateData || templateData.packageRevision !== revision) {
                         throw new Error('The template selection or publication properties changed while packaging. Click Package Template again before publishing.');
                     }
@@ -839,6 +854,7 @@ if (!defined('APP_ROOT')) {
                     packageCheckmark.style.color = '#28a745';
                     packageCheckmark.style.fontSize = '24px';
                     document.getElementById('finalizeCheckmark').style.visibility = 'visible';
+                    templateData.packageSharedRevision = sharedRevision;
                     setTemplatePackageReadiness(true);
                     console.log('✅ Checkmark displayed');
                     console.log('📦 ========== PACKAGE TEMPLATE SUCCESS ==========');
@@ -882,6 +898,19 @@ if (!defined('APP_ROOT')) {
     async function submitPackage() {
         if (window.currentTemplateData?.packageReady !== true || window.currentTemplateData.packageInProgress) {
             showAlert('Click Package Template and wait for its green check mark before publishing to either catalog.', 'Package Required', 'warning');
+            return;
+        }
+        try {
+            if (await window.HOASharedContent.reviewRevision(window.currentTemplateData.name) !== window.currentTemplateData.packageSharedRevision) {
+                setTemplatePackageReadiness(false);
+                showAlert('Shared content changed after packaging. Click Package Template again before publishing.', 'Package out of date', 'warning');
+                return;
+            }
+        } catch (error) {
+            setTemplatePackageReadiness(false);
+            const safeError = String(error.message).replace(/[&<>"']/g, (char) =>
+                ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
+            showAlert('Could not verify shared content: ' + safeError, 'Package verification failed', 'error');
             return;
         }
         if (document.getElementById('catalogDestinationLive')?.checked) {

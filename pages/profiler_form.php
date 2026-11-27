@@ -4730,14 +4730,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 // Extract just the function name for display (remove braces and parameters)
                 const displayName = functionSignature.replace(/^\{/, '').replace(/\}$/, '');
 
-                // Special handling for include() function - opens file picker
-                const isIncludeFunction = functionSignature.includes('include(');
+                // Include statements open a file picker; the chosen statement is inserted with the chosen file
+                const includeFunction = (functionSignature.match(/^\{(include|includeOnce|require|requireOnce)\(/) || [])[1];
 
                 // Escape quotes in function signature for safe onclick attribute
                 const escapedSignature = functionSignature.replace(/'/g, "\\'").replace(/"/g, '&quot;');
 
-                const clickHandler = isIncludeFunction ?
-                    `insertIncludeWithFilePicker()` :
+                const clickHandler = includeFunction ?
+                    `insertIncludeWithFilePicker('${includeFunction}')` :
                     `insertTemplateVariable('${escapedSignature}')`;
 
                 content += `
@@ -4865,135 +4865,80 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             closeTemplatePanel();
         }
 
-        // Special function for include() that opens file picker
-        function insertIncludeWithFilePicker() {
-            console.log('Opening file picker for include() function');
-
-            // Close the template panel first
+        // Include statements open a file picker; the selected statement is inserted with the selected file.
+        // In author mode, files may come from the template or from the shared content library.
+        function insertIncludeWithFilePicker(includeFunction = 'include') {
             closeTemplatePanel();
-
-            // Open file browser in include file selection mode
-            if (typeof openFileBrowser === 'function') {
-                const assn_ID = getAuthorID(); // Use author ID for template files
-                const currentPath = getCurrentTemplateDirectory() || ''; // Start at current template directory
-
-                // Use the standard file browser in 'include_file_selection' mode
-                openFileBrowser(assn_ID, currentPath, null, 'include_file_selection');
-            } else {
-                console.warn('openFileBrowser not available - falling back to template insertion');
-                // Fallback if file browser isn't available - just insert template
-                insertTemplateVariable('{include("filename.md")}');
+            window._includePickerFunction = includeFunction;
+            if (typeof openFileBrowser !== 'function') {
+                insertTemplateVariable(`{${includeFunction}("filename.md")}`);
+                return;
             }
+            const currentDir = getCurrentTemplateDirectory();
+            if (document.body.classList.contains('author-mode') && window.HOASharedContent) {
+                showDialog({
+                    modal: true,
+                    title: `Insert ${includeFunction}()`,
+                    dialogMsg: '<p>Choose where the file comes from.</p><p><strong>Shared library</strong> files, such as a disclaimer used by several templates, are edited in <code>common_content</code>. The template receives a managed copy and refers to it as <code>common/…</code>.</p>',
+                    buttons: [
+                        {text: 'Cancel', class: 'btn btn-secondary btn-md', onclick: 'closeDialog()'},
+                        {text: 'Shared library', class: 'dialog-button', onclick: "openIncludeFilePicker('library')"},
+                        {text: 'This template', class: 'dialog-button button-default', onclick: "openIncludeFilePicker('template')"}
+                    ]
+                });
+                return;
+            }
+            openFileBrowser(getAuthorID(), currentDir, null, 'include_file_selection');
+        }
+
+        function openIncludeFilePicker(source) {
+            closeDialog();
+            const currentDir = getCurrentTemplateDirectory();
+            const area = currentDir.startsWith('templates/') ? 'templates/' : '';
+            const startPath = source === 'library' ? area + 'common_content'
+                : (area + currentDir.replace(/^templates\//, '').split('/')[0]);
+            openFileBrowser(getAuthorID(), startPath, null, 'include_file_selection');
         }
 
         // Helper function to get current template directory
         function getCurrentTemplateDirectory() {
-            // Try to get from localStorage (set when file is opened in edit.php)
             const currentPathFile = HOAWorkspaceStorage.getItem('currentPathFile');
-            console.log('getCurrentTemplateDirectory: currentPathFile =', currentPathFile);
-
             if (currentPathFile && currentPathFile.includes('/')) {
-                // Extract directory path (everything before the last slash)
-                const currentDir = currentPathFile.substring(0, currentPathFile.lastIndexOf('/'));
-                console.log('getCurrentTemplateDirectory: returning directory =', currentDir);
-                return currentDir;
+                return currentPathFile.substring(0, currentPathFile.lastIndexOf('/'));
             }
-            // Default to empty string - file browser base path already includes authorfiles/[author_ID]/templates/
-            console.log('getCurrentTemplateDirectory: no current file with path, returning empty string');
+            // The file browser base path already includes the templates or documents area
             return '';
         }
 
-        // Callback function used by edit.php when a file is selected in 'include_file_selection' mode
-        window.onIncludeFileSelected = function(selectedFilePath) {
-            console.log('Include file selected:', selectedFilePath);
-
-            // Calculate relative path from current file to selected file
-            const currentFile = HOAWorkspaceStorage.getItem('currentPathFile') || ''; // Use localStorage, not sessionStorage
-            let relativePath = selectedFilePath;
-
-            console.log('Current file from localStorage:', currentFile);
-            console.log('Selected file path:', selectedFilePath);
-
-            if (currentFile) {
-                // Get directory of current file
-                const currentDir = currentFile.substring(0, currentFile.lastIndexOf('/'));
-                console.log('Current file directory:', currentDir);
-
-                // Calculate relative path
-                relativePath = calculateRelativePath(currentDir, selectedFilePath);
-                console.log('Calculated relative path:', relativePath);
-            } else {
-                console.warn('No current file in localStorage, using selected path as-is');
-            }
-
-            // Insert the include statement into the editor
-            const includeStatement = `{include("${relativePath}")}`;
-            insertTemplateVariable(includeStatement);
-
-            console.log(`Inserted: ${includeStatement}`);
-        };
-
-        // Calculate relative path from one directory to a file path
-        function calculateRelativePath(fromDir, toFilePath) {
-            console.log('calculateRelativePath called:');
-            console.log('  fromDir:', fromDir);
-            console.log('  toFilePath:', toFilePath);
-
-            // Normalize paths - remove leading/trailing slashes
-            fromDir = fromDir.replace(/^\/+|\/+$/g, '');
-            toFilePath = toFilePath.replace(/^\/+|\/+$/g, '');
-
-            console.log('  After normalization:');
-            console.log('    fromDir:', fromDir);
-            console.log('    toFilePath:', toFilePath);
-
-            // Split paths into segments
-            const fromSegments = fromDir.split('/').filter(s => s.length > 0);
-            const toSegments = toFilePath.split('/').filter(s => s.length > 0);
-
-            console.log('  fromSegments:', fromSegments);
-            console.log('  toSegments:', toSegments);
-
-            // Find common base path
-            let commonLength = 0;
-            const minLength = Math.min(fromSegments.length, toSegments.length);
-            for (let i = 0; i < minLength; i++) {
-                if (fromSegments[i] === toSegments[i]) {
-                    commonLength++;
+        // Callback used by edit.php when a file is selected in 'include_file_selection' mode.
+        // Includes resolve from the template's root folder, wherever the including file is.
+        window.onIncludeFileSelected = async function(selectedFilePath) {
+            const includeFunction = window._includePickerFunction || 'include';
+            window._includePickerFunction = null;
+            const strip = (path) => String(path || '').replace(/^\/+/, '').replace(/^(?:(?:templates|documents)\/)+/, '');
+            const selected = strip(selectedFilePath).split('/');
+            const currentFile = strip(HOAWorkspaceStorage.getItem('currentPathFile') || '');
+            const currentFolder = currentFile.includes('/') ? currentFile.split('/')[0] : '';
+            const shared = window.HOASharedContent;
+            let reference;
+            try {
+                if (document.body.classList.contains('author-mode') && shared?.isLibraryFolder(selected[0])) {
+                    reference = await shared.referenceForLibraryFile(selected.join('/'));
+                } else if (!currentFolder) {
+                    reference = selected.join('/');
+                } else if (shared?.isLibraryFolder(currentFolder)) {
+                    throw new Error('A shared library file can include only other shared library files, so it works in every template that uses it.');
+                } else if (selected[0] !== currentFolder) {
+                    throw new Error('A template can include only its own files and shared library files. To use this file in several templates, move it to common_content.');
                 } else {
-                    break;
+                    reference = selected.slice(1).join('/');
                 }
+            } catch (error) {
+                showAlert({title: `Insert ${includeFunction}()`, message: error.message, type: 'warning'});
+                return;
             }
-
-            console.log('  Common segments:', commonLength);
-
-            // Calculate how many levels up we need to go
-            const levelsUp = fromSegments.length - commonLength;
-
-            console.log('  Levels up:', levelsUp);
-
-            // Build relative path
-            const upPath = Array(levelsUp).fill('..').join('/');
-            const downPath = toSegments.slice(commonLength).join('/');
-
-            console.log('  upPath:', upPath);
-            console.log('  downPath:', downPath);
-
-            let result;
-            if (levelsUp === 0) {
-                // Same directory or subdirectory
-                result = downPath;
-            } else if (downPath.length === 0) {
-                // Going up only
-                result = upPath;
-            } else {
-                // Going up then down
-                result = upPath + '/' + downPath;
-            }
-
-            console.log('  Final relative path:', result);
-            return result;
-        }
+            insertTemplateVariable(`{${includeFunction}("${reference}")}`);
+        };
 
         // Update peek tab positions based on info tab's actual position
         function updatePeekTabPositions() {

@@ -197,6 +197,12 @@ passwords or run commands each time you publish.
    check mark beneath that button. This creates the package on the development
    computer; it does not submit it to either catalog. If you change publication
    properties or template files afterward, create the package again.
+   If shared content is missing, outdated, or differs from the library, packaging
+   stops. Open **Manage shared content…** for that template, review the indicated
+   files, and resolve the differences before trying again. A **retest recommended**
+   warning means shared content changed after the publication was tested. You
+   may still package, but review and test the change before publishing. Rebuild
+   any package created before the shared-content change.
    The publishing button stays disabled until packaging succeeds for the selected
    template. Selecting another template, starting a repackage, or saving its
    publication properties disables publishing again; an older ZIP on disk does
@@ -279,6 +285,11 @@ transferred. From the project's root folder on the developer's computer:
 ```
 
 For another template, replace `Directors_Handbook` with its template folder name.
+This command also updates the server's shared library files used by that template.
+Other templates' unedited copies are updated automatically; any protected copies
+are reported for review. Updated templates still need testing, packaging, and
+publication to deliver the change. Technical details and preview instructions are in the
+[Server Deployment Technical Reference](Server_Deployment_Technical_Reference.md).
 
 This saves a backup, copies only that template's files, and adds the new version to the
 template menu members see. Other templates, other authors' work, and members' documents

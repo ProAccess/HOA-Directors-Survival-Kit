@@ -28,8 +28,20 @@ use HOAKit\Db;
  */
 function submitTemplateToCatalog(int $authorId, string $templateName, string $authorfilesRoot, string $publicationsRoot): array
 {
-    $sourcePath = rtrim($authorfilesRoot, '/') . '/' . $authorId . '/templates/' . $templateName . '/' . $authorId . '_' . $templateName;
-    return submitCatalogPackage($authorId, $templateName, $sourcePath, $publicationsRoot);
+    require_once __DIR__ . '/publication_retirement.php';
+    assertCatalogTemplateWritable($authorId, $templateName);
+    $templatePath = catalogRetirementFolder($authorfilesRoot, $authorId, $templateName);
+    $sourcePath = $templatePath . '/' . $authorId . '_' . $templateName;
+    sharedContentAssertPackageCurrent($templatePath, $sourcePath);
+    $revision = sharedContentReview($templatePath)['revision'];
+    $result = submitCatalogPackage($authorId, $templateName, $sourcePath, $publicationsRoot);
+    try {
+        sharedContentReviewPublished($templatePath, 'local', $revision);
+    } catch (Throwable $e) {
+        error_log('Shared content publication tracking failed: ' . $e->getMessage());
+        $result['warnings'][] = 'The publication succeeded, but its shared-content publication status could not be recorded: ' . $e->getMessage();
+    }
+    return $result;
 }
 
 /** Validate an unpacked release without changing catalog files or rows. */

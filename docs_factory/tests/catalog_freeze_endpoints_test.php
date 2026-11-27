@@ -4,6 +4,7 @@
 chdir(dirname(__DIR__, 2));
 require 'vendor/autoload.php';
 require 'docs_factory/utilities/publication_retirement.php';
+require 'docs_factory/utilities/shared_content.php';
 $sandbox = getcwd() . '/.catalog-freeze-' . bin2hex(random_bytes(6));
 mkdir("$sandbox/authorfiles/77/templates/Frozen", 0700, true);
 mkdir("$sandbox/authorfiles/77/templates/Other", 0700, true);
@@ -13,6 +14,12 @@ symlink("$sandbox/authorfiles/77/templates/Frozen/cover", "$sandbox/authorfiles/
 mkdir("$sandbox/userfiles", 0700);
 mkdir("$sandbox/sessions", 0700);
 file_put_contents("$sandbox/authorfiles/77/templates/Frozen/Guide.md", 'unchanged');
+$templates = "$sandbox/authorfiles/77/templates";
+mkdir("$templates/common_content");
+file_put_contents("$templates/common_content/Shared.md", 'original master');
+file_put_contents("$templates/Other/_publications.json", json_encode(['publications' => [['entry_file' => 'Guide.md']]]));
+sharedContentApply($templates, 'Other', 'ensure', 'Shared.md');
+sharedContentApply($templates, 'Frozen', 'ensure', 'Shared.md');
 $harness = <<<'PHP'
 <?php
 chdir(getenv('FIXTURE_REPO'));
@@ -59,7 +66,7 @@ include $endpoint;
 PHP;
 file_put_contents("$sandbox/harness.php", $harness);
 $passed = 0;
-$run = static function (string $endpoint, array $post, ?array $json = null, bool $expectFrozen = true) use ($sandbox, &$passed): void {
+$run = static function (string $endpoint, array $post, ?array $json = null, bool $expectFrozen = true) use ($sandbox, &$passed): array {
     $env = ['FIXTURE_REPO' => getcwd(), 'FIXTURE_ROOT' => $sandbox, 'FIXTURE_ENDPOINT' => $endpoint,
         'FIXTURE_POST' => json_encode($post), 'FIXTURE_JSON' => json_encode($json ?? []), 'TMPDIR' => $sandbox] + getenv();
     $proc = proc_open([PHP_BINARY, '-d', "session.save_path=$sandbox/sessions", "$sandbox/harness.php"],
@@ -79,6 +86,7 @@ $run = static function (string $endpoint, array $post, ?array $json = null, bool
     }
     echo 'PASS ' . ($expectFrozen ? 'frozen' : 'allowed read/unrelated') . ' request: ' . $endpoint . ' / ' . ($post['action'] ?? 'JSON') . "\n";
     $passed++;
+    return $result;
 };
 try {
     foreach ([
@@ -116,6 +124,34 @@ try {
     $run('convert_md.php', ['assn_ID' => 77, 'markdownFile' => 'Frozen/Guide.md', 'format' => 'html', 'isAuthorMode' => 'true']);
     $run('file_functions.php', ['action' => 'getFileList', 'assn_ID' => 77, 'pathFile' => ''], null, false);
     $run('file_functions.php', ['action' => 'saveAs', 'assn_ID' => 77, 'pathFile' => 'Other/Guide.md', 'content' => 'unrelated'], null, false);
+    $saved = $run('file_functions.php', ['action' => 'saveAs', 'assn_ID' => 77, 'pathFile' => 'common_content/Shared.md', 'content' => 'updated master'], null, false);
+    if (file_get_contents("$templates/Other/common/Shared.md") !== 'updated master'
+        || file_get_contents("$templates/Frozen/common/Shared.md") !== 'original master'
+        || sharedContentReview("$templates/Other")['revision'] === ''
+        || ($saved['sharedPropagation']['updated'] ?? []) !== ['Other']
+        || ($saved['sharedPropagation']['skipped'][0]['template'] ?? '') !== 'Frozen') {
+        throw new RuntimeException('Saving master failed to update the unedited copy or protect the frozen template.');
+    }
+    echo "PASS saving master propagates under the author lock and preserves frozen copies\n";
+    $summary = $run('shared_content_actions.php', ['action' => 'summary', 'templates' => '["Other"]'], null, false);
+    if (($summary['templates']['Other']['retest'] ?? []) !== ['Guide.md']
+        || !in_array('local', $summary['templates']['Other']['unpublished'] ?? [], true)) {
+        throw new RuntimeException('Persistent review warning was not returned by the endpoint.');
+    }
+    $review = $run('shared_content_actions.php', ['action' => 'review', 'templateName' => 'Other'], null, false);
+    sharedContentReviewPublished("$templates/Other", 'local', $review['revision']);
+    $summary = $run('shared_content_actions.php', ['action' => 'summary', 'templates' => '["Other"]'], null, false);
+    if (in_array('local', $summary['templates']['Other']['unpublished'] ?? [], true)
+        || ($summary['templates']['Other']['retest'] ?? []) !== ['Guide.md']) {
+        throw new RuntimeException('Publishing status did not clear independently of the test warning.');
+    }
+    $run('shared_content_actions.php', ['action' => 'tested', 'templateName' => 'Other',
+        'entry' => 'Guide.md', 'revision' => $review['revision']], null, false);
+    $summary = $run('shared_content_actions.php', ['action' => 'summary', 'templates' => '["Other"]'], null, false);
+    if (($summary['templates']['Other']['retest'] ?? null) !== []) {
+        throw new RuntimeException('Completed publication test did not clear its review warning.');
+    }
+    echo "PASS review warning persists across requests until that publication is tested\n";
     if (file_get_contents("$sandbox/authorfiles/77/templates/Frozen/Guide.md") !== 'unchanged') {
         throw new RuntimeException('Frozen source was modified.');
     }

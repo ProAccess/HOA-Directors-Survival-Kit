@@ -352,12 +352,30 @@ templates do:
 
 This:
 
-1. Backs up the server's data and database.
-2. Syncs **only** `docs_factory/authorfiles/1/templates/Directors_Handbook/` to the
+1. Checks the local template's shared-content readiness using PHP 8.2 or newer.
+   If copies are missing or differ from the library, open **Manage shared content…**
+   in the app and resolve them before deployment. Both normal and `--source-only`
+   deployments require this check. Set `HOAKIT_PHP` to the PHP executable if it is
+   not on the shell path or in the standard MAMP installation.
+2. Previews the changes, asks for confirmation, and backs up the server's data and
+   database. Deploy the application code containing the updated
+   `catalog_rsync_cli.php` receiver before using shared-content promotion.
+3. Syncs the local `common_content` masters corresponding to the template's managed
+   `common/` copies to the server's author library. Matching server masters are
+   replaced when their contents differ; other library files are neither synced nor
+   deleted. The preview shows the paths affected. After a master changes, the
+   server automatically updates unedited copies in other templates and reports
+   the results. Copies changed outside the app and frozen templates are skipped
+   and reported. Affected publications show a persistent retest recommendation;
+   the template also shows which catalog destinations have not been recorded as
+   receiving its current shared content from that installation. They are not
+   automatically republished. Library transfer and propagation use
+   the author's write lock and refuse a frozen target template.
+4. Syncs `docs_factory/authorfiles/1/templates/Directors_Handbook/` to the
    server's copy, mirroring it: a file deleted locally is deleted from that one folder on
    the server. The template's package folder and ZIP are not synced; the server builds
    its own. The folder is then given to `www-data`, which writes the package.
-3. Runs `docs_factory/utilities/submit_template_cli.php` in the container as `www-data`.
+5. Runs `docs_factory/utilities/submit_template_cli.php` in the container as `www-data`.
    It packages the template and submits it to the catalog with the same validation as
    Package & Publish. Existing catalog entries keep their `pub_id` and their
    enabled/disabled setting; a new entry starts enabled only if its metadata is valid.
@@ -367,6 +385,10 @@ out of the catalog — author 1's `HOA_Directors_Survival_Kit`, the source of th
 and Administrators Guides — add `--source-only` to sync the files without packaging or
 submitting. A template whose manifest marks every publication `internal` is refused
 without `--source-only` before anything is backed up or synced.
+`--source-only` still syncs the required shared masters. Each transfer is locked
+separately; if a concurrent edit or a transfer failure prevents packaging, review the
+reported error and retry after resolving it. The pre-deployment backup is available
+if a partial transfer needs recovery.
 
 What users then see — whether an entry is shown, and which are featured — is set in Site
 Administration's Template Catalog panel (Administrators Guide, "Managing the Template
@@ -381,7 +403,9 @@ Development administrators can publish a packaged template directly to the live
 catalog using authenticated HTTPS. Upload and extraction happen in private staging;
 activation requires a separate confirmation. This does not synchronize editable
 author folders, run SSH commands, or remove the developer's originals. Regular
-authors retain their existing submission workflow. See the
+authors retain their existing submission workflow. Shared-content readiness is
+checked when the package is built locally; the finished package includes its own
+copies and does not require the live author's shared library. See the
 [Server Deployment Guide](Server_Deployment_Guide.md) for the operator's steps.
 
 ### One-time configuration
@@ -922,8 +946,9 @@ data isn't in the synced folder at all; the excludes remain as a second safeguar
 empty mount points.
 
 `rsync`'s `--exclude-from` does **not** support git-style `!` negation — another reason
-single templates go through `deploy-template.sh`, which syncs that one folder directly,
-rather than through include/exclude exceptions to the whole-repo sync.
+single templates go through `deploy-template.sh`, which syncs the selected folder and
+its required shared masters, rather than through include/exclude exceptions to the
+whole-repo sync.
 
 ## Initial Database Setup / Migration
 

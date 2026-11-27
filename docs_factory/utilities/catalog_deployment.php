@@ -164,10 +164,13 @@ function catalogRemoteRequest(array $fields, ?string $zipPath = null, ?callable 
 
 function catalogDeploymentZip(int $author, string $template, string $authorRoot): string
 {
+    require_once __DIR__ . '/shared_content.php';
+    assertCatalogTemplateWritable($author, $template);
     $folder = catalogRetirementFolder($authorRoot, $author, $template);
     $zip = $folder . '/' . $author . '_' . $template . '.zip';
     if (!is_file($zip) || is_link($zip)) throw new RuntimeException('Package ZIP not found. Click Package Template first.');
     $bytes = filesize($zip);
     if ($bytes === false || $bytes <= 0 || $bytes > CatalogPackageImport::MAX_ZIP_BYTES) throw new RuntimeException('Package ZIP must be nonempty and no larger than 200 MiB.');
+    sharedContentAssertPackageCurrent($folder, $folder . '/' . $author . '_' . $template, $zip);
     return $zip;
 }

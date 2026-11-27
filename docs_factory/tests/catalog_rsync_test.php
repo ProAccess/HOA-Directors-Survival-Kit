@@ -23,9 +23,10 @@ if (getenv('FIXTURE_PENDING') === '1') {
 }
 try {
     $args = array_slice($argv, 2); // fake SSH dropped hostname; drop harness and rsync command.
-    $command = catalogRsyncReceiveCommand(77, 'Deploy', $args, getenv('FIXTURE_ROOT') . '/authorfiles');
-    $process = proc_open($command, [0 => STDIN, 1 => STDOUT, 2 => STDERR], $pipes);
-    exit(proc_close($process));
+    $shared = getenv('FIXTURE_SHARED') === '1';
+    catalogRsyncReceive(77, $shared ? 'common_content' : 'Deploy', $args,
+        getenv('FIXTURE_ROOT') . '/authorfiles', $shared ? 'Deploy' : null);
+    exit(0);
 } catch (Throwable $e) {
     fwrite(STDERR, $e->getMessage() . "\n");
     exit(1);
@@ -36,10 +37,14 @@ file_put_contents("$sandbox/ssh", "#!/bin/sh\nshift\nexec " . escapeshellarg(PHP
     . ' -d ' . escapeshellarg("session.save_path=$sandbox/sessions") . ' '
     . escapeshellarg("$sandbox/receive.php") . " \"\$@\"\n");
 chmod("$sandbox/ssh", 0700);
-$run = static function (bool $pending) use ($sandbox): array {
-    $env = ['FIXTURE_REPO' => getcwd(), 'FIXTURE_ROOT' => $sandbox, 'FIXTURE_PENDING' => $pending ? '1' : '0', 'TMPDIR' => $sandbox] + getenv();
-    $proc = proc_open(['/usr/bin/rsync', '-az', '--delete', '-e', "$sandbox/ssh",
-        "$sandbox/source/", 'fixture.invalid:/ignored-host-path/'], [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes, null, $env);
+$run = static function (bool $pending, bool $shared = false) use ($sandbox): array {
+    $env = ['FIXTURE_REPO' => getcwd(), 'FIXTURE_ROOT' => $sandbox, 'FIXTURE_PENDING' => $pending ? '1' : '0',
+        'FIXTURE_SHARED' => $shared ? '1' : '0', 'TMPDIR' => $sandbox] + getenv();
+    $arguments = ['/usr/bin/rsync', '-az'];
+    if (!$shared) $arguments[] = '--delete';
+    array_push($arguments, '-e', "$sandbox/ssh",
+        "$sandbox/source/", 'fixture.invalid:/ignored-host-path/');
+    $proc = proc_open($arguments, [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes, null, $env);
     fclose($pipes[0]);
     $output = stream_get_contents($pipes[1]) . stream_get_contents($pipes[2]);
     fclose($pipes[1]);
@@ -61,6 +66,38 @@ try {
         throw new RuntimeException('Pending retirement did not freeze source deployment.');
     }
     echo "PASS pending retirement refuses rsync before changing any source files; sibling preserved\n";
+    mkdir("$sandbox/authorfiles/77/templates/common_content");
+    file_put_contents("$sandbox/authorfiles/77/templates/common_content/keep.md", 'keep');
+    [$code, $out] = $run(true, true);
+    if ($code === 0 || !str_contains($out, 'frozen')
+        || file_exists("$sandbox/authorfiles/77/templates/common_content/Guide.md")) {
+        throw new RuntimeException("Frozen template must prevent shared sync: $out");
+    }
+    [$code, $out] = $run(false, true);
+    if ($code !== 0 || file_get_contents("$sandbox/authorfiles/77/templates/common_content/Guide.md") !== 'must not sync'
+        || file_get_contents("$sandbox/authorfiles/77/templates/common_content/keep.md") !== 'keep') {
+        throw new RuntimeException("Guarded shared receive failed: $out");
+    }
+    echo "PASS shared receive respects template retirement and preserves unrelated files\n";
+    require_once 'docs_factory/utilities/shared_content.php';
+    $templates = "$sandbox/authorfiles/77/templates";
+    mkdir("$templates/Other");
+    file_put_contents("$templates/Other/Other.md", '# Other');
+    sharedContentApply($templates, 'Other', 'ensure', 'Guide.md');
+    file_put_contents("$sandbox/source/Guide.md", 'newer library version');
+    [$code, $out] = $run(false, true);
+    if ($code !== 0 || file_get_contents("$templates/Other/common/Guide.md") !== 'newer library version'
+        || sharedContentReview("$templates/Other")['revision'] === '' || !str_contains($out, 'Shared content updated in Other')) {
+        throw new RuntimeException("Shared receive did not propagate: $out");
+    }
+    echo "PASS real receiver propagates changed masters and records retest revision\n";
+    symlink("$sandbox/source", "$sandbox/authorfiles/77/templates/common_content/link");
+    [$code, $out] = $run(false, true);
+    if ($code === 0 || !str_contains($out, 'symbolic links')) {
+        throw new RuntimeException("Shared receive must reject symlinks: $out");
+    }
+    unlink("$sandbox/authorfiles/77/templates/common_content/link");
+    echo "PASS shared receive refuses symlinked library content\n";
 } finally {
     removeCatalogDeletionTree($sandbox);
 }

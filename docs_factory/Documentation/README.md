@@ -182,25 +182,50 @@ persistence coverage.
 
 Authors keep text and images that several templates use, such as a firm's
 disclaimer or logo, in one library: `authorfiles/<author>/templates/common_content/`.
-The editor opens it like any template folder. Publish hides it from the template
-list, packaging refuses it, and the author-mode include search skips it.
+It is the only place authors edit shared files. The editor opens it like any
+template folder. Publish hides it from the template list, packaging refuses it,
+and the author-mode include search skips it.
 
 Each template uses its own copies in a `common/` folder and refers to them
 template-relatively, so validation, assembly, caching, packaging and Create
 Documents need no special resolution, and every release stays self-contained.
+In author mode the editor's file browser hides each template's `common/` folder,
+the file service refuses writes there, and requests to open a copy (for example
+from a validation error) open its library file instead. Reads are unaffected.
 `common/.shared-content.json` records the library version each copy last received.
-Comparing it with the copy and the library separates library updates from edits
-made in the template. **Manage shared content…** on each author Publish row adds
+Comparing it with the copy and the library separates library updates from copies
+changed outside the app. **Manage shared content…** on each author Publish row adds
 library files with the shared files they reference; updates unedited copies; and
-resolves edited copies with **Save to library** or **Use library version**. Edits
-are never overwritten automatically, and overwrites must match the versions the
-author reviewed. Packaging is blocked until every copy is current and every
-referenced shared file is present; packages include `common/` and give HTML
+resolves changed copies with **Save to library** or **Use library version**. Saving
+a master updates unedited copies automatically; independently changed or frozen
+copies are skipped and reported. Explicit overwrites must match the versions the
+author reviewed. Packaging is blocked until every copy is current and
+every referenced shared file is present; packages include `common/` and give HTML
 examples its non-Markdown files.
 
+Each template's `.shared-review.json` records its shared-content revision and the
+revision last successfully test-published for each publication. It is not part
+of a package. A changed revision produces a persistent retest recommendation,
+without blocking packaging, and tracks publication separately for the local
+catalog and live website. Publication refuses a package whose shared copies
+no longer match the source. Deploying a shared master also propagates it to
+unedited server copies under the author lock; affected templates are not published
+automatically. Template rsync preserves the server's review record. Command-line
+deployment records the server catalog submission, not the development machine's
+live-publication status; that reminder is cleared by app-based live publication.
+
+The Variables / Functions `include`, `includeOnce`, `require` and `requireOnce`
+entries open the file browser and insert the chosen statement. Paths are relative to
+the template root, where includes are resolved. Choosing a library file adds the
+template's managed copy (with its dependencies) and inserts `common/...`; a library
+file may include only other library files. The image dialog likewise lists
+shared library images, and a library file's image dialog and preview use library
+images only.
+
 The service is `docs_factory/utilities/shared_content.php`, its CSRF-protected
-author endpoint is `shared_content_actions.php`, and the Publish interface is
-`js/shared-content.js`. Run `php docs_factory/tests/shared_content_test.php`.
+author endpoint is `shared_content_actions.php`, and the editor and Publish
+interface is `js/shared-content.js`. Run `php docs_factory/tests/shared_content_test.php`
+and `node docs_factory/tests/shared_content_ui_test.js`.
 
 ## Catalog cover and first-page thumbnails
 

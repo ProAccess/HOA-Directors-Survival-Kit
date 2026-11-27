@@ -165,6 +165,51 @@ try {
     checkShared(throwsShared(fn() => sharedContentStatus($root, 'Guide'), RuntimeException::class, 'symbolic'), 'symbolic links in the library are refused');
     unlink($library . 'link.md');
 
+    // Write protection identifies managed copies lexically, including paths that do not exist yet.
+    checkShared(sharedContentManagedCopyPath($root, $root . 'Guide/common/New.md') === 'New.md'
+        && sharedContentManagedCopyPath($root, $root . 'Guide/common/') === ''
+        && sharedContentManagedCopyPath($root, $root . 'Guide//common/logos/x.png') === 'logos/x.png'
+        && sharedContentManagedCopyPath($root, $root . 'Guide/COMMON/x.md') === 'x.md',
+        'managed copy paths are recognized, including the folder itself and letter case');
+    checkShared(sharedContentManagedCopyPath($root, $root . 'Guide/Guide.md') === null
+        && sharedContentManagedCopyPath($root, $root . 'common_content/common/x.md') === null
+        && sharedContentManagedCopyPath($root, $root . 'Guide/1_Guide/common/x.md') === null
+        && sharedContentManagedCopyPath($root, $root . 'Guide') === null
+        && sharedContentManagedCopyPath($root, '/elsewhere/Guide/common/x.md') === null,
+        'template files, the library, package output and other roots are not managed copies');
+
+    // Inserting a reference: ensure adds a missing copy without a reviewed version and leaves an existing one.
+    file_put_contents($library . 'Footer.md', "Footer\n");
+    $ensured = sharedContentApply($root, 'Guide', 'ensure', 'Footer.md');
+    checkShared($ensured['changed'] === ['Footer.md'] && is_file($guide . 'common/Footer.md'), 'ensure adds a missing copy');
+    file_put_contents($library . 'Footer.md', "Footer v2\n");
+    $again = sharedContentApply($root, 'Guide', 'ensure', 'Footer.md');
+    checkShared($again['changed'] === [] && file_get_contents($guide . 'common/Footer.md') === "Footer\n" && str_contains($again['message'], 'needs attention'),
+        'ensure never replaces an existing copy and reports when it needs attention');
+
+    // Library usage and propagation inputs.
+    $usage = sharedContentLibraryUsage($root, 'Footer.md');
+    checkShared(count($usage) === 1 && $usage[0]['template'] === 'Guide' && $usage[0]['status'] === 'library_updated',
+        'library usage lists templates holding a copy with its status');
+    file_put_contents($library . 'Unused.md', "Unused\n");
+    checkShared(sharedContentLibraryUsage($root, 'Unused.md') === [], 'library files without copies have no usage');
+    unlink($library . 'Unused.md');
+
+    // Test & Debug output beside a library file is never shared content.
+    file_put_contents($library . 'Customized_Footer.Rmd', 'generated');
+    file_put_contents($library . 'Footer.log', 'generated');
+    mkdir($library . 'Customized_Footer_files');
+    file_put_contents($library . 'Customized_Footer_files/x.png', 'generated');
+    $listed = array_column(sharedContentLibraryList($root), 'image', 'path');
+    checkShared(!isset($listed['Customized_Footer.Rmd']) && !isset($listed['Footer.log']) && !isset($listed['Customized_Footer_files/x.png'])
+        && $listed['logos/firm.png'] === true && $listed['Footer.md'] === false,
+        'library listing excludes generated output and identifies images');
+    removeSharedTree($library . 'Customized_Footer.Rmd');
+    removeSharedTree($library . 'Footer.log');
+    removeSharedTree($library . 'Customized_Footer_files');
+    $footer = $file($status(), 'Footer.md');
+    sharedContentApply($root, 'Guide', 'update', 'Footer.md', $footer['local_sha256'], $footer['library_sha256']);
+
     // Packaging: blocked until current, then common/ travels with the release.
     $publish_config = [];
     $blocked = packageTemplateForPublication('1', 'Guide', 'Guide.md', $root);
@@ -187,6 +232,55 @@ try {
         'HTML examples receive shared images but not Markdown');
     checkShared(!file_exists($package . 'common/.shared-content.json') && !file_exists($package . 'common_content'),
         'packages exclude the copy record and the library');
+    $revision = sharedContentReview($guide)['revision'];
+    checkShared($revision !== '', 'copy changes record a persistent review revision');
+    sharedContentReviewTested($guide, 'Guide.md', $revision);
+    checkShared(sharedContentReview($guide)['tested']['Guide.md'] === $revision, 'successful test is recorded per publication');
+    sharedContentReviewPublished($guide, 'local', $revision);
+    checkShared(sharedContentReview($guide)['published']['local'] === $revision
+        && !isset(sharedContentReview($guide)['published']['live']),
+        'publication tracking distinguishes local and live destinations');
+    sharedContentAssertPackageCurrent($guide, $package, $guide . '1_Guide.zip');
+    checkShared(true, 'current package and ZIP match managed copies');
+    copy($guide . '1_Guide.zip', $root . 'stale.zip');
+    $staleZip = new ZipArchive();
+    $staleZip->open($root . 'stale.zip');
+    $staleZip->addFromString('common/Footer.md', 'outdated');
+    $staleZip->close();
+    checkShared(throwsShared(fn() => sharedContentAssertPackageCurrent($guide, $package, $root . 'stale.zip'),
+        RuntimeException::class, 'ZIP differs'), 'an outdated ZIP is rejected even when the package folder is current');
+    file_put_contents($library . 'Footer.md', "Footer v3\n");
+    $propagated = sharedContentPropagate($root, 'Footer.md', static function (string $folder): void {});
+    checkShared($propagated['updated'] === ['Guide'] && file_get_contents($guide . 'common/Footer.md') === "Footer v3\n",
+        'propagation updates unedited copies automatically');
+    checkShared(sharedContentReview($guide)['revision'] !== $revision
+        && sharedContentReview($guide)['tested']['Guide.md'] === $revision
+        && sharedContentReview($guide)['published']['local'] === $revision,
+        'propagation leaves previous test and publication records stale');
+    checkShared(throwsShared(fn() => sharedContentReviewTested($guide, 'Guide.md', $revision), RuntimeException::class, 'changed during'),
+        'a test started before a shared change cannot clear the warning');
+    checkShared(throwsShared(fn() => sharedContentReviewPublished($guide, 'live', $revision), RuntimeException::class, 'changed since'),
+        'an older staged release cannot clear the current publication reminder');
+    checkShared(throwsShared(fn() => sharedContentAssertPackageCurrent($guide, $package, $guide . '1_Guide.zip'),
+        RuntimeException::class, 'changed since packaging'), 'a package created before propagation cannot be published');
+    file_put_contents($library . 'Footer.md', "Footer v4\n");
+    $guarded = sharedContentPropagate($root, 'Footer.md', static function (string $folder): void {
+        throw new RuntimeException('frozen');
+    });
+    checkShared($guarded['updated'] === [] && $guarded['skipped'][0]['reason'] === 'frozen'
+        && file_get_contents($guide . 'common/Footer.md') === "Footer v3\n",
+        'propagation reports and preserves frozen templates');
+    file_put_contents($library . 'New.png', 'new image');
+    file_put_contents($library . 'Footer.md', "![](common/New.png)\n");
+    // The dependency scan follows entry-file includes.
+    file_put_contents($guide . 'body.md', "{requireOnce(\"common/Disclaimer.md\")}\n{requireOnce(\"common/Footer.md\")}\n");
+    $propagated = sharedContentPropagate($root, 'Footer.md', static function (string $folder): void {});
+    checkShared($propagated['updated'] === ['Guide'] && is_file($guide . 'common/New.png'),
+        'propagation adds newly referenced available shared dependencies');
+    file_put_contents($library . 'Footer.md', "![](common/Missing.png)\n");
+    $propagated = sharedContentPropagate($root, 'Footer.md', static function (string $folder): void {});
+    checkShared(str_contains($propagated['skipped'][0]['reason'] ?? '', 'Missing.png'),
+        'propagation reports newly referenced dependencies absent from the library');
     $libraryPackage = packageTemplateForPublication('1', 'common_content', 'Disclaimer.md', $root);
     checkShared(!$libraryPackage['success'] && str_contains($libraryPackage['message'], 'shared content library'),
         'the library cannot be packaged as a template');
