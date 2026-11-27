@@ -1,6 +1,6 @@
 {requireOnce("calculated_values.md")}
 
-{requireOnce("Directors Handbook introduction.md")}
+{requireOnce("../../../common_content/Directors Handbook introduction.md")}
 
 <hr />
 \newpage

@@ -3,7 +3,7 @@ titlepage: 'no'
 titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
 titlepage-rule-height: '3'
-toc: false
+toc: true
 toc_depth: 3
 toc-own-page: 'no'
 book: 'no'
@@ -35,7 +35,7 @@ output:
       - '--lua-filter=../../../../gendocs/place-image.lua'
       - '--lua-filter=../../../../gendocs/facelift.lua'
       - '--lua-filter=../../../../gendocs/sectionator.lua'
-    toc: false
+    toc: true
     toc_depth: 3
     toc_float: true
     css: css-md/mdstyles.css
@@ -48,7 +48,7 @@ output:
       - '--lua-filter=../../../../gendocs/place-image.lua'
       - '--lua-filter=../../../../gendocs/facelift.lua'
       - '--lua-filter=../../../../gendocs/sectionator.lua'
-    toc: false
+    toc: true
     toc_depth: 3
     keep_tex: false
     template: ../../../../gendocs/templates/eisvogel.latex
@@ -81,12 +81,12 @@ header-includes:
 editor_options:
   markdown:
     wrap: 90
-title: '{formal_name}'
-subtitle: '{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + " • " + mg_address1 + " • " + ifThen(valueExists(mg_address2), mg_address2 + " • ") + mg_city + ", " + mg_state + " " + mg_zip + " " +  ifThen(valueExists(mg_email), " • " + mg_email) +  ifThen(valueExists(mg_phone), " • " + mg_phone), address1 + " • " + ifThen(valueExists(address2), address2) + " • " + city + ", " + state + " " + zip)}'
+title: '{assn_name} Director’s Handbook'
+subtitle: An orientation and guide for operating {assn_name}
 author: George Markle
 author_id: '1'
-date: November 23, 2026
-description: By creating this once, a letterhead will be customized and placed into your cover templates folder, suitable for correspondence.
+date: Rev. November 1, 2026
+description: As a new director, where do you start? The Directors' Handbook explores key concepts as well as practical &ldquo;how to&rdquo; information in a well-organized orientation. Existing material can easily be integrated to provide a customized reference for future directors. This will become key document infrastructure, that you can edit and augment as your compendium of invaluable <em>institutional knowledge essential for a successful business.</em>
 author_prefix: ''
 author_suffix: ''
 author_position: Author
@@ -112,7 +112,7 @@ allow_ai_enhancement: false
 byline: George Markle, Author, HOA Directors Survival Kit
 cover_enabled: true
 index:
-  enabled: false
+  enabled: true
   columns: 2
   headings: true
   heading_style: ''
@@ -128,6 +128,6 @@ cover:
   output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.jpg
   byline: George Markle, Author, HOA Directors Survival Kit
   output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.png
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.svg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
 
 ---
