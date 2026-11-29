@@ -1,0 +1,44 @@
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amssymb}
+\usepackage{accsupp}
+\usepackage{iftex}
+\usepackage{newunicodechar}
+\newsavebox{\HOACheckboxOutline}
+\newcommand{\HOACheckedShape}{%
+  \sbox{\HOACheckboxOutline}{\ensuremath{\square}}%
+  \rlap{\makebox[\wd\HOACheckboxOutline][c]{%
+    \raisebox{0.08ex}{\scalebox{0.75}{\ensuremath{\checkmark}}}}}%
+  \usebox{\HOACheckboxOutline}}
+\newcommand{\HOASymbolShape}[1]{%
+  \ifnum"#1="2611 \HOACheckedShape
+  \else\ifnum"#1="2612 \ensuremath{\boxtimes}%
+  \else\ensuremath{\square}\fi\fi}
+\newcommand{\HOASymbolAccessible}[1]{%
+  \BeginAccSupp{method=hex,unicode,ActualText=#1}%
+  \HOASymbolShape{#1}%
+  \EndAccSupp{}}
+\newcommand{\HOAInlineSymbol}[5]{%
+  \raisebox{#5pt}{%
+    \if\relax\detokenize{#4}\relax
+      \HOASymbolSized{#1}{#2}{#3}%
+    \else
+      \textcolor[HTML]{#4}{\HOASymbolSized{#1}{#2}{#3}}%
+    \fi}}
+\newcommand{\HOASymbolSized}[3]{%
+  \if R#2%
+    \scalebox{#3}{\HOASymbolAccessible{#1}}%
+  \else
+    {\fontsize{#3pt}{#3pt}\selectfont\HOASymbolAccessible{#1}}%
+  \fi}
+\ifPDFTeX
+  \DeclareUnicodeCharacter{2610}{\HOASymbolAccessible{2610}}
+  \DeclareUnicodeCharacter{2611}{\HOASymbolAccessible{2611}}
+  \DeclareUnicodeCharacter{2612}{\HOASymbolAccessible{2612}}
+  \DeclareUnicodeCharacter{25A2}{\HOASymbolAccessible{25A2}}
+\else
+  \newunicodechar{☐}{\HOASymbolAccessible{2610}}
+  \newunicodechar{☑}{\HOASymbolAccessible{2611}}
+  \newunicodechar{☒}{\HOASymbolAccessible{2612}}
+  \newunicodechar{▢}{\HOASymbolAccessible{25A2}}
+\fi

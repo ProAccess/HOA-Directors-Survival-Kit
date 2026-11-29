@@ -22,6 +22,11 @@ if (!isset($documents_area_segment)) {
 if (!isset($imageFormats)) {
     $imageFormats = ["jpg", "jpeg", "gif", "png", "webp", "pdf", "svg", "bmp", "tiff", "ico"];
 }
+$inlineSymbolDefaultPath = __DIR__ . '/../docs_factory/gendocs/inline-symbol-default.json';
+$inlineSymbolDefault = is_readable($inlineSymbolDefaultPath) ? file_get_contents($inlineSymbolDefaultPath) : false;
+if ($inlineSymbolDefault === false) {
+    error_log('Cannot read inline symbol preview configuration: ' . $inlineSymbolDefaultPath);
+}
 ?>
     <!-- EasyMDE Markdown Editor -->
     <link rel="stylesheet" href="/docs_factory/easymde/easymde.min.css" />
@@ -29,6 +34,18 @@ if (!isset($imageFormats)) {
     <!-- FontAwesome compatibility fix: removed duplicate editormd.css that conflicts with FA6 -->
     <script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
     <style>
+        @font-face {
+            font-family: 'HOA Inline Symbols';
+            src: url('/docs_factory/gendocs/fonts/NotoSansSymbols2/NotoSansSymbols2-Regular-subset.ttf') format('truetype');
+        }
+        .hoa-inline-symbol { font-family: 'HOA Inline Symbols', sans-serif; }
+        .hoa-inline-symbol-warning {
+            padding: 0.5em;
+            margin-bottom: 0.5em;
+            color: #721c24;
+            background: #f8d7da;
+            border: 1px solid #f5c6cb;
+        }
         /* Reserve gutter space so the page scrollbar width stays stable and doesn't overlay the editor */
         html, body {
             scrollbar-gutter: stable both-edges;
@@ -1091,6 +1108,7 @@ if (!isset($imageFormats)) {
     <!-- EasyMDE includes modern CodeMirror, ready for use -->
 
     <!-- Load EasyMDE -->
+    <script src="/js/inline-symbol-preview.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/inline-symbol-preview.js'); ?>"></script>
     <script src="/docs_factory/easymde/easymde.min.js"></script>
     <script src="/js/easymde-side-by-side-production.js?v=<?php echo time(); ?>"></script>
 
@@ -1682,7 +1700,7 @@ if (!isset($imageFormats)) {
                     let htmlContent = this.parent.markdown(plainText);
                     // Shared library files refer to library images as common/...; show them from the library.
                     if (window.HOASharedContent) htmlContent = HOASharedContent.previewHtml(htmlContent);
-                    
+                    htmlContent = window.HOAInlineSymbolPreview.render(htmlContent, <?php echo json_encode($inlineSymbolDefault === false ? null : $inlineSymbolDefault, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>, document);
                     return htmlContent;
                 }
             });

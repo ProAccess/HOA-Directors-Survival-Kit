@@ -60,6 +60,23 @@ $filter = explainConversionFailure(['Error running filter ../../../../gendocs/se
 $check($filter['message'] === "The web page couldn't be created because a formatting step (sectionator.lua) stopped: attempt to index a nil value",
     'formatting step failure names the step and its reason');
 
+$symbolOutput = ['Error running filter /app/gendocs/inline-symbol-word.lua:',
+    'HOA_INLINE_SYMBOL_ERROR: invalid options for ☐: color must be a six-digit hexadecimal value'];
+$symbol = explainConversionFailure($symbolOutput, 'docx', 83);
+$check(isInlineSymbolConversionFailure($symbolOutput) && str_contains($symbol['message'], 'color must be a six-digit'),
+    'invalid symbol options are surfaced and do not qualify for stale-output recovery');
+$check(isInlineSymbolConversionFailure(['Error running filter /app/gendocs/inline-symbol-word.lua:'])
+    && isInlineSymbolConversionFailure(['Error running filter /app/gendocs/inline-symbol-pdf.lua:'])
+    && isInlineSymbolConversionFailure(['Error running filter /app/gendocs/inline-symbol-html.lua:'])
+    && isInlineSymbolConversionFailure(['cannot open /app/gendocs/inline-symbol-syntax.lua: No such file']),
+    'symbol filter and parser loading failures do not qualify for stale-output recovery');
+$check(!isInlineSymbolConversionFailure(['Error running filter /app/gendocs/sectionator.lua:']),
+    'unrelated conversion failures retain their existing handling');
+$symbolConfig = ['HOA_INLINE_SYMBOL_CONFIG_ERROR: symbol default must be a JSON number from above 0 to 100'];
+$check(isInlineSymbolConversionFailure($symbolConfig)
+    && str_contains(explainConversionFailure($symbolConfig, 'docx', 83)['message'], 'site administrator'),
+    'invalid symbol configuration is explicit and cannot use stale output');
+
 $yaml = explainConversionFailure(['Error in yaml::yaml.load(..., eval.expr = TRUE) :', 'Scanner error: mapping values are not allowed in this context at line 3, column 9'], 'pdf', 1);
 $check(str_contains($yaml['message'], 'settings at the top'), 'YAML problem explained');
 

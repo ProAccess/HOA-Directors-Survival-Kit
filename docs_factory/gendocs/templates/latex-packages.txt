@@ -3,18 +3,22 @@
 # working even after the pinned TeX Live year can no longer download packages on demand.
 # Developer machines: tlmgr install $(grep -v '^#' docs_factory/gendocs/templates/latex-packages.txt)
 # When a template starts using another package, add it here.
+accsupp
 adjustbox
+amsfonts
 caption
 collectbox
 colortbl
 csquotes
 fontawesome5
+fontspec
 footnotebackref
 koma-script
 listings
 ly1
 mdframed
 needspace
+newunicodechar
 setspace
 sourcecodepro
 sourcesans

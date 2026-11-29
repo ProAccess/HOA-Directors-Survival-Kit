@@ -88,7 +88,7 @@ Start of line. {formline width=80% pdf.width=20% thickness=1px color=#aaa} End o
 This paragraph is justified with increased line height.
 ```
 
-## Known trade-offs
+## Known trade-offsA
 
 * DOCX formline width is approximate; Word collapses runs differently than HTML/PDF. The current scaling targets visual parity around 80% width but may vary with fonts or page widths.
 * Table-based DOCX lines were avoided to prevent corruption issues; inline runs are safer across Word versions.

@@ -102,7 +102,7 @@ author_complete: George Markle, Author, HOA Directors Survival Kit
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: html
+preferred_format: docx
 accent_color: '#5cac34'
 accent_palette:
   accent-darkest: '#294d17'
@@ -264,20 +264,6 @@ Ideally, the person chosen as editor should be the person most intimate with the
 ![](common/divider-decoration.svg){width=100px}
 
 <hr />
-
-&#9658;
-&#767;
-&#2400;
-
-&#25A1;{style size=3em font="NotoSans" color="#336"}
-
-Text dressup{style size=3em font="NotoSans" color="#336"}
-
-□{style size=1.2em font="NotoSans" weight=bold color="#333"}
-□{style size=20px color="#336"}
-
-Test1 &#25A1;
-Test 2 &#25A1;
 
 <hr />
 \newpage

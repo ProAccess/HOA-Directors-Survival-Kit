@@ -20,6 +20,19 @@ function conversionFormatLabel(string $format): string
     };
 }
 
+function isInlineSymbolConversionFailure(array $output): bool
+{
+    foreach ($output as $line) {
+        if (str_contains((string)$line, 'HOA_INLINE_SYMBOL_ERROR:')
+            || str_contains((string)$line, 'HOA_INLINE_SYMBOL_CONFIG_ERROR:')
+            || preg_match('/^Error running filter .*inline-symbol-(?:word|pdf|html)\.lua:/', trim((string)$line))
+            || preg_match('/cannot open .*inline-symbol-syntax\.lua/i', (string)$line)) {
+            return true;
+        }
+    }
+    return false;
+}
+
 /**
  * Explains a failed conversion. Returns ['message' => text for the user, 'detail' => the
  * technical line it is based on (may be empty)].
@@ -46,6 +59,14 @@ function explainConversionFailure(array $output, string $format, int $exitCode):
         'detail' => mb_strimwidth($detail, 0, 300, '…'),
     ];
 
+    if ($hit = $find('/HOA_INLINE_SYMBOL_CONFIG_ERROR:\s*(.+)$/')) {
+        return $result("$label couldn't be created because the server's inline symbol configuration is invalid. "
+            . 'Please tell your site administrator.', $lines[$hit[0]]);
+    }
+    if ($hit = $find('/HOA_INLINE_SYMBOL_ERROR:\s*(.+)$/')) {
+        return $result("$label couldn't be created because an inline symbol has invalid options: " . $hit[1][1],
+            $lines[$hit[0]]);
+    }
     if ($hit = $find("/The 'HOME' environment variable must be set/")) {
         return $result("$label couldn't be created because the server isn't set up to run the document "
             . 'converter. Please tell your site administrator.', $lines[$hit[0]]);

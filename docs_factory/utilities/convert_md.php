@@ -1362,8 +1362,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // CRITICAL: Use original document directory for working directory to preserve relative paths
             $workingDirectory = dirname($originalInputPath);
             $templatePath = "../../../../gendocs/templates/eisvogel.latex";
-            $pdfHeaderInclude = "css-md/pdf.tex";
-            $luaFilters = "c(" . json_encode($chapterLinkFilterArg, JSON_UNESCAPED_SLASHES) . ", '--lua-filter=../../../../gendocs/place-image.lua', '--lua-filter=../../../../gendocs/facelift.lua', '--lua-filter=../../../../gendocs/sectionator.lua', '--lua-filter=../../../../gendocs/index.lua', '" . $indexFeatureMetaArg . "')";
+            $pdfHeaderInclude = rtrim($path_gendocs_abs, '/') . '/css-md/pdf.tex';
+            require_once __DIR__ . '/inline_symbol_pdf_header.php';
+            try {
+                $pdfSymbolHeader = createInlineSymbolPdfHeader(dirname(__DIR__) . '/gendocs');
+            } catch (RuntimeException $error) {
+                error_log('convert_md.php: PDF symbol setup failed: ' . $error->getMessage());
+                $response['success'] = false;
+                $response['message'] = "The PDF couldn't be created because the server's inline symbol configuration is invalid. Please tell your site administrator.";
+                echo json_encode($response);
+                exit;
+            }
+            register_shutdown_function(static function () use ($pdfSymbolHeader): void {
+                if (file_exists($pdfSymbolHeader) && !unlink($pdfSymbolHeader)) {
+                    error_log("Cannot remove temporary PDF symbol header: $pdfSymbolHeader");
+                }
+            });
+            $pdfSymbolFilterArg = '--lua-filter=' . dirname(__DIR__) . '/gendocs/inline-symbol-pdf.lua';
+            $pdfSymbolHeaderArg = '--include-in-header=' . $pdfSymbolHeader;
+            $luaFilters = "c(" . json_encode($chapterLinkFilterArg, JSON_UNESCAPED_SLASHES) . ", '--lua-filter=../../../../gendocs/place-image.lua', '--lua-filter=../../../../gendocs/facelift.lua', "
+                . json_encode($pdfSymbolFilterArg, JSON_UNESCAPED_SLASHES) . ", "
+                . json_encode($pdfSymbolHeaderArg, JSON_UNESCAPED_SLASHES)
+                . ", '--lua-filter=../../../../gendocs/sectionator.lua', '--lua-filter=../../../../gendocs/index.lua', '" . $indexFeatureMetaArg . "')";
 
             $rExpression = sprintf(
                 "tryCatch({
@@ -1951,7 +1971,7 @@ LUA;
                 $fallbackRef = $gendocsBase ? $gendocsBase . '/templates/reference_template.dotx' : null;
 
                 // Ensure lua filters are passed even when overriding output_format
-                $luaFilters = [];
+                $luaFilters = ['--lua-filter=' . __DIR__ . '/../gendocs/inline-symbol-word.lua'];
                 if ($gendocsBase && is_dir($gendocsBase)) {
                     $cand = [
                         $gendocsBase . '/place-image.lua',
@@ -2192,11 +2212,14 @@ LUA;
 
         // Preserve format-specific YAML filters, with chapter links resolved before
         // formatting filters alter heading text.
+        $htmlSymbolArg = $format === 'html_document'
+            ? ', ' . json_encode('--lua-filter=' . dirname(__DIR__) . '/gendocs/inline-symbol-html.lua', JSON_UNESCAPED_SLASHES)
+            : '';
         $rExpression = 'chapter_link_yaml <- rmarkdown:::yaml_front_matter('
             . json_encode($rInputPath, JSON_UNESCAPED_SLASHES) . ')' . "\n"
             . 'chapter_link_output <- if (is.list(chapter_link_yaml$output)) chapter_link_yaml$output[['
             . json_encode($format) . ']] else NULL' . "\n"
-            . 'chapter_link_args <- c(' . json_encode($chapterLinkFilterArg, JSON_UNESCAPED_SLASHES)
+            . 'chapter_link_args <- c(' . json_encode($chapterLinkFilterArg, JSON_UNESCAPED_SLASHES) . $htmlSymbolArg
             . ', unlist(chapter_link_yaml$pandoc_args), '
             . 'if (is.list(chapter_link_output)) unlist(chapter_link_output$pandoc_args) else NULL)' . "\n"
             . $rExpression;
@@ -2396,7 +2419,8 @@ LUA;
     $response['debug_output'] = array_merge($response['debug_output'], $exec_output);
 
     // If the tool reported failure but the output file actually exists, treat as warn-only
-    if ($return_var !== 0 && !$coverOnlyPdf) {
+    if ($return_var !== 0 && !$coverOnlyPdf && $outputFileExtension !== 'pdf'
+        && $format !== 'pdf_document' && !isInlineSymbolConversionFailure($exec_output)) {
         $expectedPaths = [];
 
         // Normal expected output next to the markdown/Rmd being processed
@@ -2434,6 +2458,7 @@ LUA;
         // Enhanced error pattern detection
         if (
             strpos($errorMessage, "LaTeX Error") !== false ||
+            strpos($errorMessage, "LaTeX failed to compile") !== false ||
             strpos($errorMessage, "Fatal error") !== false ||
             strpos($errorMessage, "Emergency stop") !== false ||
             strpos($errorMessage, "pdflatex") !== false
@@ -2448,7 +2473,7 @@ LUA;
         }
 
         // Try alternate LaTeX engine as recovery strategy
-        if ($latex_error || $yaml_error) {
+        if (($latex_error || $yaml_error) && !isInlineSymbolConversionFailure($exec_output)) {
             log_verbose_msg("[RECOVERY-ATTEMPT] Starting XeLaTeX engine recovery");
 
             // Create a recovery R expression using XeLaTeX with proper working directory
@@ -2464,7 +2489,7 @@ LUA;
                                      template = '%s',
                                      includes = rmarkdown::includes(in_header = '%s'),
                                      latex_engine = 'xelatex',
-                                     pandoc_args = c(%s, '--pdf-engine-opt=-shell-escape', '--lua-filter=../../../../gendocs/place-image.lua', '--lua-filter=../../../../gendocs/facelift.lua', '--lua-filter=../../../../gendocs/sectionator.lua', '--lua-filter=../../../../gendocs/index.lua')
+                                     pandoc_args = c(%s, '--pdf-engine-opt=-shell-escape', '--lua-filter=../../../../gendocs/place-image.lua', '--lua-filter=../../../../gendocs/facelift.lua', %s, %s, '--lua-filter=../../../../gendocs/sectionator.lua', '--lua-filter=../../../../gendocs/index.lua', %s)
                                  ))
             }, error = function(e) {
                 cat('RECOVERY ERROR:', e\$message, '\\n')
@@ -2475,7 +2500,10 @@ LUA;
                 $keepTexR,
                 $templatePath,
                 $pdfHeaderInclude,
-                json_encode($chapterLinkFilterArg, JSON_UNESCAPED_SLASHES)
+                json_encode($chapterLinkFilterArg, JSON_UNESCAPED_SLASHES),
+                json_encode($pdfSymbolFilterArg, JSON_UNESCAPED_SLASHES),
+                json_encode($pdfSymbolHeaderArg, JSON_UNESCAPED_SLASHES),
+                json_encode($indexFeatureMetaArg, JSON_UNESCAPED_SLASHES)
             );
 
             $escapedRecoveryExpression = escapeshellarg($recoveryExpression);
@@ -2489,6 +2517,7 @@ LUA;
             log_verbose_msg("[RECOVERY-EXEC] Executing XeLaTeX recovery at " . date('Y-m-d H:i:s.u') . ": " . $recoveryCommand);
             // Note: Working directory is handled within R expression for recovery as well
             exec($recoveryCommand . ' 2>&1', $recovery_output, $recovery_status);
+            $response['debug_output'] = array_merge($response['debug_output'], $recovery_output);
 
             $recovery_exec_end = microtime(true);
             $recovery_exec_duration = ($recovery_exec_end - $recovery_exec_start) * 1000;
@@ -3397,6 +3426,23 @@ $(document).ready(function() {
             }
         } else {
             log_verbose_msg("[OUTPUT-CHECK] Output file verified: $actualOutputPath (" . filesize($actualOutputPath) . " bytes)");
+        }
+
+        if ($response['success'] && $outputFileExtension === 'docx') {
+            try {
+                $fontDir = __DIR__ . '/../gendocs/fonts/NotoSansSymbols2';
+                $symbolProcessor = new \HOAKit\WordSymbolPostProcessor(new \HOAKit\WordSymbolFontEmbedder(
+                    $fontDir . '/NotoSansSymbols2-Regular-subset.ttf',
+                    $fontDir . '/OFL.txt'
+                ));
+                $symbolCount = $symbolProcessor->process($actualOutputPath);
+                log_debug_msg("[WORD-SYMBOLS] Formatted {$symbolCount} inline symbols.");
+            } catch (RuntimeException | InvalidArgumentException $e) {
+                $response['success'] = false;
+                $response['message'] = 'The Word document could not be finished because its inline symbols could not be formatted: '
+                    . $e->getMessage();
+                error_log('convert_md.php: ' . $response['message']);
+            }
         }
 
         if ($coverPagesFinalPath) {

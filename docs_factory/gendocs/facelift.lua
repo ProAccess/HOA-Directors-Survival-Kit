@@ -1330,7 +1330,11 @@ local function replace_formline_inlines(
     end
 
     for _, el in ipairs(inlines) do
-        if el.t == 'Str' or el.t ==
+        if el.t == 'RawInline' and el.format == 'openxml'
+            and (el.text:match('^<w:bookmarkStart%s')
+                or el.text:match('^<w:bookmarkEnd%s')) then
+            table.insert(out, el)
+        elseif el.t == 'Str' or el.t ==
             'RawInline' then
             local text =
                 el.text or el.c or
@@ -1705,6 +1709,28 @@ local function wrap_latex(inlines,
     end
 end
 
+local hoa_symbol_paragraph_id = 1500000000
+
+local function contains_hoa_symbol_marker(inlines)
+    for _, inline in ipairs(inlines) do
+        if inline.t == 'RawInline' and inline.format == 'openxml'
+            and inline.text:find('w:name="HOASym_', 1, true) then
+            return true
+        end
+        if inline.content and inline.t ~= 'Image' and inline.t ~= 'Code'
+            and contains_hoa_symbol_marker(inline.content) then
+            return true
+        end
+    end
+    return false
+end
+
+local function hoa_marker_hex(text)
+    return (text:gsub('.', function(char)
+        return string.format('%02X', char:byte())
+    end))
+end
+
 local function wrap_docx(inlines,
     spec, markers)
     if spec.color then
@@ -1848,6 +1874,21 @@ local function wrap_docx(inlines,
             ('<w:rPr>' ..
                 table.concat(rProps) ..
                 '</w:rPr>') or ''
+
+    if contains_hoa_symbol_marker(inlines) then
+        hoa_symbol_paragraph_id = hoa_symbol_paragraph_id + 1
+        if hoa_symbol_paragraph_id >= 2000000000 then
+            error('Too many styled symbol paragraphs in one document.', 0)
+        end
+        local id = tostring(hoa_symbol_paragraph_id)
+        local payload = hoa_marker_hex(pPr .. '|' .. baseRPr)
+        local content = pandoc.List()
+        content:insert(pandoc.RawInline('openxml',
+            '<w:bookmarkStart w:id="' .. id .. '" w:name="HOAPara_' .. payload .. '"/>'))
+        for _, inline in ipairs(inlines) do content:insert(inline) end
+        content:insert(pandoc.RawInline('openxml', '<w:bookmarkEnd w:id="' .. id .. '"/>'))
+        return pandoc.Para(content)
+    end
 
     local function build_rpr(
         addBold, addItalic)

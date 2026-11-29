@@ -801,6 +801,30 @@ function Header(hdg)
         FORMAT:match "epub" or
         FORMAT:match "gfm" or
         FORMAT:match "mark.*") then -- For html or markdown documents
+        if FORMAT:match "html" then
+            local marker_prefix = "HOAHTMLSYMBOLMARKER"
+            while hdg_text:find(marker_prefix, 1, true) do
+                marker_prefix = marker_prefix .. "X"
+            end
+            local symbols = {}
+            local marked_heading = pandoc.walk_block(hdg, {
+                Span = function(span)
+                    if span.classes:includes("hoa-inline-symbol") then
+                        local text = stringify(span.content)
+                        local style = (span.attributes.style or ""):gsub("&", "&amp;")
+                            :gsub('"', "&quot;"):gsub("<", "&lt;"):gsub(">", "&gt;")
+                        text = text:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;")
+                        symbols[#symbols + 1] = '<span class="hoa-inline-symbol" style="' .. style .. '">' .. text .. '</span>'
+                        return pandoc.Str(marker_prefix .. #symbols .. "X")
+                    end
+                end
+            })
+            if #symbols > 0 then
+                hdg_text = stringify(marked_heading.content):gsub(marker_prefix .. "(%d+)X", function(index)
+                    return symbols[tonumber(index)]
+                end)
+            end
+        end
         label_sep2 =
             string.gsub(label_sep2,
                 " ", "&nbsp;") -- Enables more than one space char in separator
@@ -874,6 +898,28 @@ function Header(hdg)
         local hdg_text_ltx =
             string.gsub(hdg_text,
                 "&", "\\&")
+        -- stringify drops raw inlines; preserve only the symbol filter's
+        -- commands without changing the existing handling of other headings.
+        local marker_prefix = "HOAINLINESYMBOLMARKER"
+        while hdg_text:find(marker_prefix, 1, true) do
+            marker_prefix = marker_prefix .. "X"
+        end
+        local commands = {}
+        local marked_heading = pandoc.walk_block(hdg, {
+            RawInline = function(inline)
+                if inline.format == "latex"
+                    and inline.text:match("^\\protect\\HOAInlineSymbol{") then
+                    commands[#commands + 1] = inline.text
+                    return pandoc.Str(marker_prefix .. #commands .. "X")
+                end
+            end
+        })
+        if #commands > 0 then
+            hdg_text_ltx = stringify(marked_heading.content):gsub("&", "\\&")
+            hdg_text_ltx = hdg_text_ltx:gsub(marker_prefix .. "(%d+)X", function(index)
+                return commands[tonumber(index)]
+            end)
+        end
 
         hdg_txt =
             string.gsub(

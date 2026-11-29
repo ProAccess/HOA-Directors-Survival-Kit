@@ -1,0 +1,30 @@
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{fontspec}
+\usepackage{newunicodechar}
+\ifdefined\HOAInlineSymbolFontDirectory\else
+  \PackageError{hoa-inline-symbols}{Symbol font directory was not provided}%
+    {Define HOAInlineSymbolFontDirectory before loading this header.}
+\fi
+\newfontfamily\HOASymbolFont[Scale=1,Path=\HOAInlineSymbolFontDirectory]{NotoSansSymbols2-Regular-pdf-subset.ttf}
+\newfontfamily\HOASymbolLiteralFont[Scale=MatchLowercase,Path=\HOAInlineSymbolFontDirectory]{NotoSansSymbols2-Regular-pdf-subset.ttf}
+\newcommand{\HOASymbolGlyph}[1]{{\HOASymbolFont\char"#1}}
+\newcommand{\HOASymbolLiteralGlyph}[1]{{\HOASymbolLiteralFont\char"#1}}
+\newcommand{\HOAInlineSymbol}[5]{%
+  \raisebox{#5pt}{%
+    \if\relax\detokenize{#4}\relax
+      \HOASymbolSized{#1}{#2}{#3}%
+    \else
+      \textcolor[HTML]{#4}{\HOASymbolSized{#1}{#2}{#3}}%
+    \fi}}
+\newcommand{\HOASymbolSized}[3]{%
+  \scalebox{0.91}{%
+    \if R#2%
+      \scalebox{#3}{\HOASymbolGlyph{#1}}%
+    \else
+      {\fontsize{#3pt}{#3pt}\selectfont\HOASymbolGlyph{#1}}%
+    \fi}}
+\newunicodechar{☐}{\HOASymbolLiteralGlyph{2610}}
+\newunicodechar{☑}{\HOASymbolLiteralGlyph{2611}}
+\newunicodechar{☒}{\HOASymbolLiteralGlyph{2612}}
+\newunicodechar{▢}{\HOASymbolLiteralGlyph{25A2}}
