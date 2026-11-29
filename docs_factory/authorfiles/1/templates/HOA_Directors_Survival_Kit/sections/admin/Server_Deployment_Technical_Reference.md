@@ -899,10 +899,11 @@ start the app with the previous `docker-compose.prod.yml` (from git history).
   packages, templates. Promote individual templates with `deploy-template.sh`; never sync
   this folder wholesale.
 - `.env`, `certs/`, `node_modules/`, `vendor/` (server installs its own via Composer)
-- Temporary test sandboxes at the repository root (`.author-catalog-test-*`,
-  `.catalog-freeze-*`, `.catalog-submit-*`, `.package-manifest-*`) and hidden
-  `.ai_usage_fixture_*` folders beneath the test directory. Test source files
-  remain deployable.
+- `docs_factory/tests/` and temporary test sandboxes at the repository root
+  (`.author-catalog-test-*`, `.catalog-freeze-*`, `.catalog-rsync-*`,
+  `.catalog-submit-*`, `.package-manifest-*`). The post-deploy render check uses
+  `docs_factory/utilities/render_check.php` and `docs_factory/gendocs/render_check/`,
+  which remain deployable. Exclusion does not remove existing server copies.
 - Generated ZIP downloads directly under `docs_factory/gendocs/`, OS metadata,
   `_notes/` editor folders, and the legacy `docs_factory/images copy delete this/`
   backup. Existing excluded copies on the server are preserved, not cleaned up

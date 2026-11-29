@@ -17,9 +17,10 @@ _notes/
 # Temporary test sandboxes, not application code or production runtime data.
 /.author-catalog-test-*/
 /.catalog-freeze-*/
+/.catalog-rsync-*/
 /.catalog-submit-*/
 /.package-manifest-*/
-/docs_factory/tests/.ai_usage_fixture_*/
+/docs_factory/tests/
 
 # Generated download archives and a legacy local image backup.
 /docs_factory/gendocs/*.zip

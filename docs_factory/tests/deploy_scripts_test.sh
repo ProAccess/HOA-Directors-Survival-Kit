@@ -41,6 +41,7 @@ echo "zip" > "$GUIDE/1_Guide.zip"
 FIXTURE_DIRS=(
     ".author-catalog-test-fixture"
     ".catalog-freeze-fixture"
+    ".catalog-rsync-fixture"
     ".catalog-submit-fixture"
     ".package-manifest-fixture"
     "docs_factory/tests/.ai_usage_fixture_fixture"
@@ -189,7 +190,7 @@ for fixture in "${FIXTURE_DIRS[@]}"; do
 done
 check '! grep -qF "hoakit_untitled.zip" <<<"$out"' 'dry run excludes generated download ZIPs'
 check 'grep -qF "CatalogPackageImport.php" <<<"$out" && grep -qF "package_publish.php" <<<"$out" && grep -qF "catalog-deployment.js" <<<"$out"' 'dry run still includes the publishing implementation'
-check 'grep -qF "catalog_deployment_ui_test.js" <<<"$out" && grep -qF "extraction_calibration.json" <<<"$out"' 'real test source and calibration seed remain deployable'
+check '! grep -qF "catalog_deployment_ui_test.js" <<<"$out" && grep -qF "extraction_calibration.json" <<<"$out"' 'test source excluded and calibration seed remains deployable'
 sed -i.bak '/^docs_factory\/publications\/$/d' "$LOCAL/deploy-exclude.txt"
 if out=$("$LOCAL/deploy.sh" --live --yes 2>&1); then fail 'live deploy refused without data excludes'; fi
 check 'grep -q "docs_factory/publications/" <<<"$out" && [[ "$(tree_state)" == "$before" ]]' 'live deploy refused when a data folder is not excluded'
@@ -210,6 +211,7 @@ for fixture in "${FIXTURE_DIRS[@]}"; do
 done
 check '[[ "$(cat "$CODE/docs_factory/gendocs/hoakit_untitled.zip")" == "server zip" ]]' 'generated ZIP exclusion preserves the server copy'
 check '[[ "$(cat "$CODE/docs_factory/src/CatalogPackageImport.php")" == "receiver v2" && "$(cat "$CODE/docs_factory/utilities/package_publish.php")" == "packager v2" ]]' 'current receiver and packager code are deployed together'
+check '[[ ! -e "$CODE/docs_factory/tests/catalog_deployment_ui_test.js" ]]' 'test source is not deployed'
 snap1=$(newest_snapshot)
 check '[[ -f "$snap1/COMPLETE" && -f "$snap1/data/userfiles/assoc9/doc.md" && -f "$snap1/data/publications/authors/2/templates/Other/Other.md" ]]' 'backup snapshot holds the server data'
 check 'gunzip -c "$snap1/database.sql.gz" | grep -q "dump of hoa_kit"' 'backup snapshot holds the database dump'
