@@ -101,6 +101,7 @@ cover:
   photo_local_path: docs_factory/authorfiles/1/templates/Committees_Handbook/images-md/meadow.jpg
   photo_id: photo-1
   output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Committees_Handbook/cover/cover-example-1.jpg
+  byline: George Markle, Author, HOA Directors Survival Kit
 description: Newly appointed committee members need onboarding orientation. <em>Just what am I supposed to do?</em> The Committees’ Handbook contains charters for some common community association committees, providing a framework for activities. Existing material can easily be integrated to provide a customized reference committee members. This will become key document infrastructure, that you can edit and augment as your compendium of invaluable institutional knowledge essential for a successful business.
 author_prefix: ''
 author_suffix: ''
@@ -111,7 +112,7 @@ author_omit_byline_permission: false
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: pdf
+preferred_format: html
 accent_color: '#5cac34'
 accent_palette:
   accent-darkest: '#294d17'

@@ -14,6 +14,7 @@ Your paragraph text with normal Markdown **emphasis** remains.
 ```
 
 Supported keys:
+
 * `align`: left | center | right | justify
 * `size`: numeric factor, CSS size (e.g.,     `1.2em`,     `14pt`), or percent (e.g.,     `120%`)
 * `weight`: bold
@@ -33,6 +34,7 @@ Start of line. {formline width=80% pdf.width=20% thickness=1px color=#aaa} End o
 ```
 
 Supported keys:
+
 * `width`: length or percent (default `100%`)
 * `thickness` | `height`: rule thickness (default `1px`)
 * `color`: hex color (default `#000000`)

@@ -18747,18 +18747,10 @@ You can test various expressions:
                 // Convert profile data to flat structure for template processing
                 templateData = {};
 
-                // Copy all properties from the profile, extracting .value if it exists
+                // Preserve checkbox selections using the shared expression data conversion.
                 for (const key in profileDataSource) {
                     if (profileDataSource.hasOwnProperty(key)) {
-                        const fieldData = profileDataSource[key];
-
-                        // If this is a field object with a .value property, extract the value
-                        if (fieldData && typeof fieldData === 'object' && fieldData.hasOwnProperty('value')) {
-                            templateData[key] = fieldData.value;
-                        } else {
-                            // Otherwise use the data directly
-                            templateData[key] = fieldData;
-                        }
+                        templateData[key] = expressionFieldValue(profileDataSource[key]);
                     }
                 }
 
@@ -21730,12 +21722,7 @@ You can test various expressions:
                         templateData = {};
                         for (const key in fields) {
                             if (fields.hasOwnProperty(key)) {
-                                const fieldData = fields[key];
-                                if (fieldData && typeof fieldData === 'object' && fieldData.hasOwnProperty('value')) {
-                                    templateData[key] = fieldData.value;
-                                } else {
-                                    templateData[key] = fieldData;
-                                }
+                                templateData[key] = expressionFieldValue(fields[key]);
                             }
                         }
                     } else if (typeof window.fields !== 'undefined' && window.fields && window.fields.assn_name && window.fields.assn_name.value) {
@@ -21744,28 +21731,19 @@ You can test various expressions:
                         templateData = {};
                         for (const key in window.fields) {
                             if (window.fields.hasOwnProperty(key)) {
-                                const fieldData = window.fields[key];
-                                if (fieldData && typeof fieldData === 'object' && fieldData.hasOwnProperty('value')) {
-                                    templateData[key] = fieldData.value;
-                                } else {
-                                    templateData[key] = fieldData;
-                                }
+                                templateData[key] = expressionFieldValue(window.fields[key]);
                             }
                         }
                     } else if (selectedTemplateProfile) {
-                        // Extract only the actual values from selectedTemplateProfile, not the metadata objects
                         console.log("✅ OLD EVAL: Using selectedTemplateProfile");
                         templateData = {};
                         for (const key in selectedTemplateProfile) {
                             if (selectedTemplateProfile.hasOwnProperty(key)) {
                                 const fieldData = selectedTemplateProfile[key];
-                                // Extract just the value from field objects
-                                if (fieldData && typeof fieldData === 'object' && fieldData.hasOwnProperty('value')) {
-                                    templateData[key] = fieldData.value;
-                                } else if (typeof fieldData === 'string' || typeof fieldData === 'number' || typeof fieldData === 'boolean') {
-                                    templateData[key] = fieldData;
+                                if (fieldData && typeof fieldData === 'object' && Object.hasOwn(fieldData, 'value') ||
+                                    typeof fieldData === 'string' || typeof fieldData === 'number' || typeof fieldData === 'boolean') {
+                                    templateData[key] = expressionFieldValue(fieldData);
                                 }
-                                // Skip complex objects and functions that aren't field values
                             }
                         }
                     } else {

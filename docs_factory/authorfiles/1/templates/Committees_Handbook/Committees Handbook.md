@@ -1,6 +1,3 @@
-{requireOnce("common/Directors Handbook introduction.md")}
-
-<hr />
-\newpage
+{requireOnce("common/Handbook introduction.md")}
 
 {requireOnce("Committees Handbook core.md")}
