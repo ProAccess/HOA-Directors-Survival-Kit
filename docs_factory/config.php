@@ -5,8 +5,10 @@ initializeHoaRequestContext();
 
 $site_name = "Directors' Survival Kit"; // Name of site
 define('OUR_AUTHOR_ID', '1');  // Our own author ID for published templates
-$service_email = "service@hoakit.com"; // Service email
-$noreply_email = "no-reply@hoakit.com"; // No reply email
+$service_email = "service@hoakit.org"; // Service email
+$noreply_email = "no-reply@hoakit.org"; // No reply email
+$contact_attachment_max_bytes = 6000000; // Combined unencoded contact attachments (6 MB).
+$contact_attachment_max_files = 4;
 $admin_email = "service@hoakit.org"; // Legacy contact/admin email (no longer used for role authorization).
 
 // Site globals used to set up the site and provide security.

@@ -7573,7 +7573,7 @@ function normalizeRmdTextForLatex($content, $contextLabel = 'content')
         'literal_newline_escape' => true,   // convert literal "\n" escapes (not commands) to newlines
         'unicode_spaces'          => true,   // collapse NBSP and U+2000–U+200B, U+2028/2029 to spaces
         'care_of_symbol'          => true,   // U+2105 -> c/o
-        'checkbox_glyphs'         => true,   // U+F06F, U+2610, U+2611 -> [ ] / [x]
+        'checkbox_glyphs'         => true,   // legacy U+F06F -> [ ]
         'bullet_glyph'            => true,   // U+2022 -> "- "
         'collapse_invisible'      => true    // final catchall collapse of invisible separators
     ];
@@ -7621,8 +7621,6 @@ function normalizeRmdTextForLatex($content, $contextLabel = 'content')
     }
     if ($normalizeOptions['checkbox_glyphs']) {
         $glyphMap["\u{F06F}"] = '[ ]';    // checkbox glyph (FontAwesome-style)
-        $glyphMap["\u{2610}"] = '[ ]';    // ballot box
-        $glyphMap["\u{2611}"] = '[x]';    // ballot box with check
     }
     if ($normalizeOptions['bullet_glyph']) {
         $glyphMap["\u{2022}"] = '- ';

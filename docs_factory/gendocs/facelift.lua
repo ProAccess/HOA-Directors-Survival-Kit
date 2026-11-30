@@ -1026,28 +1026,18 @@ local function formline_html(spec,
                 spec)
         offsetPt = offsetPt * scale
     end
-    local resolvedOffset =
-        format_specific_offset(spec)
-    local offsetPt =
-        resolvedOffset and
-            offset_to_pt(
-                resolvedOffset) or
-            nil
-    if offsetPt then
-        offsetPt =
-            offsetPt *
-                effective_offset_scale(
-                    spec)
+    if not widthAttr:match('^%d+%.?%d*[a-zA-Z%%]+$')
+        or not len_to_pt(widthAttr) and not widthAttr:match('^%d+%.?%d*%%$') then
+        error("Invalid formline width '" .. widthAttr .. "': use one length such as width=50px or width=100%.", 0)
     end
-    local offsetHp =
-        offsetPt and
-            math.floor(
-                offsetPt * 2 + 0.5) or
-            nil
-    if offsetCss then
-        common = 'transform:' ..
-                     offsetCss ..
-                     ';' .. common
+    if not len_to_pt(thick) then
+        error("Invalid formline thickness '" .. thick .. "': use a length such as thickness=1px.", 0)
+    end
+    local common = string.format(
+        'width:%s;border-bottom:%s solid %s;min-height:%s;',
+        widthAttr, thick, stroke, minH)
+    if offsetPt then
+        common = string.format('position:relative;top:%.3fpt;', offsetPt) .. common
     end
     if opts.inline then
         local html =
@@ -1305,6 +1295,32 @@ local function replace_formline_inlines(
     local changed = false
     opts = opts or {}
 
+    local merged = {}
+    local index = 1
+    while index <= #inlines do
+        local node = inlines[index]
+        if node.t == 'Str' or node.t == 'Space' or node.t == 'SoftBreak' then
+            local original, chunks = {}, {}
+            while index <= #inlines do
+                node = inlines[index]
+                if node.t ~= 'Str' and node.t ~= 'Space' and node.t ~= 'SoftBreak' then break end
+                original[#original + 1] = node
+                chunks[#chunks + 1] = node.t == 'Str' and node.text
+                    or (node.t == 'Space' and ' ' or '\n')
+                index = index + 1
+            end
+            local text = table.concat(chunks)
+            if text:find('{%s*formline[^}]*}') then
+                merged[#merged + 1] = pandoc.Str(text)
+            else
+                for _, item in ipairs(original) do merged[#merged + 1] = item end
+            end
+        else
+            merged[#merged + 1] = node
+            index = index + 1
+        end
+    end
+
     local function emit_formline(
         spec)
         if FORMAT:match('html') then
@@ -1329,10 +1345,9 @@ local function replace_formline_inlines(
         end
     end
 
-    for _, el in ipairs(inlines) do
-        if el.t == 'RawInline' and el.format == 'openxml'
-            and (el.text:match('^<w:bookmarkStart%s')
-                or el.text:match('^<w:bookmarkEnd%s')) then
+    for _, el in ipairs(merged) do
+        if (el.t == 'Str' or el.t == 'RawInline')
+            and not (el.text or ''):find('{%s*formline[^}]*}') then
             table.insert(out, el)
         elseif el.t == 'Str' or el.t ==
             'RawInline' then
@@ -1389,14 +1404,6 @@ local function replace_formline_inlines(
                 end
 
                 pos = e + 1
-            end
-            -- If this was a RawInline and we didn't touch it, preserve it
-            if not changed and el.t ==
-                'RawInline' and
-                (not text:find(
-                    '{%s*formline')) then
-                table.insert(out,
-                    el)
             end
         else
             table.insert(out, el)
@@ -2126,71 +2133,6 @@ local function apply_facelift_to_para(
             parentStyle,
             {inline=not standaloneFormline})
     para.content = newInlines
-
-    -- Fallback: if no inline replacement, try string-level split to catch fragmented tokens
-    if not formlineChanged then
-        local txt = stringify(para)
-        local s, e, body =
-            txt:find(
-                '{%s*formline([^}]*)}')
-        if s then
-            local before =
-                txt:sub(1, s - 1)
-            local after =
-                txt:sub(e + 1)
-            local spec =
-                formline_spec_from_marker(
-                    '{formline' ..
-                        (body or '') ..
-                        '}',
-                    parentStyle)
-
-            local rebuilt = {}
-            if #before > 0 then
-                table.insert(
-                    rebuilt,
-                    pandoc.Str(
-                        before))
-            end
-            local emitted
-            if FORMAT:match('html') then
-                emitted =
-                    formline_html(
-                        spec,
-                        {inline=not standaloneFormline})
-            elseif FORMAT:match(
-                'latex') or
-                FORMAT:match('pdf') then
-                emitted =
-                    formline_latex(
-                        spec,
-                        {inline=not standaloneFormline})
-            elseif FORMAT:match(
-                'docx') then
-                emitted =
-                    formline_docx(
-                        spec,
-                        {inline=not standaloneFormline})
-            else
-                emitted =
-                    pandoc.Str(
-                        string.rep(
-                            '—',
-                            6))
-            end
-            table.insert(rebuilt,
-                emitted)
-            if #after > 0 then
-                table.insert(
-                    rebuilt,
-                    pandoc.Str(
-                        after))
-            end
-            para.content = rebuilt
-            newInlines = rebuilt
-            formlineChanged = true
-        end
-    end
 
     local paraText =
         stringify(para)

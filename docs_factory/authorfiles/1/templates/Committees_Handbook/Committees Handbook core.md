@@ -4,13 +4,11 @@
 
 {assn_name}* runs on volunteer power. We rely upon it. It is our lifeblood.*
 
-Committees allow us to benefit from the contributions of volunteers without their having to be on the Board. Committees also are a good grounding place for future Board members.
+Committees allow us to involve neighbors with special skills and backgrounds to bring more focus upon missions and tasks than possible by directors alone, enhancing due diligence. They also help to familiarize committee members with our association, providing training and orientation for possible candidates for future Board positions.
 
 Recording a volunteer as a *committee member* gives that volunteer official standing with the association to receive the support, authority, protection, funding and other resources that the Board chooses or as our governing documents provide.
 
-**Edit Note:**  Ensure the following paragraphs are consistent with your {docs_abbrev} and bylaw’s requirements for constitution of a committee.
-
-For a homeowners association, a *committee* may include almost any number of volunteers—from a single individual appointed to accomplish a task, to many volunteers working on a complex project or a standing committee.
+For a homeowners association, a *committee* may include anywhere from a single individual appointed to accomplish a task, to many volunteers working on a complex project, or a standing committee. Composition of certain committees, such as the {arc_name}, may be determined by our {docs_name}.
 
 Committees may be *standing* or *ad-hoc*. A standing committee is permanent. An ad-hoc committee is temporary, usually appointed to accomplish a specific task or to serve for a certain period.
 
@@ -64,45 +62,45 @@ Phone: <u>	</u><u>	</u><u>	</u><u>	</u>  E-mail:<u> </u><u>	</u><u>	</u><u>	</u>
 
 # Yes, I can help and here’s what I can do:  (Please check as many boxes as you can.)
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Attend the Annual Meeting in {month_annual_meeting} and at least one Board meeting per year. (Everyone is asked to make this commitment.) Please select *at least one* Board meeting:
+☐ Attend the Annual Meeting in {month_annual_meeting} and at least one Board meeting per year. (Everyone is asked to make this commitment.) Please select *at least one* Board meeting:
 
-**Edit Note:**  Fill-in dates of upcoming meetings.
+[**Edit Note:**  Add dates of upcoming meetings.]
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} ______</u> ![](images-md/checkbox-24.png){width=12px .inline-icon} <u> ______</u> ![](images-md/checkbox-24.png){width=12px .inline-icon} <u> ______</u> ![](images-md/checkbox-24.png){width=12px .inline-icon} <u> ______</u>  ![](images-md/checkbox-24.png){width=12px .inline-icon} <u> ______</u> ![](images-md/checkbox-24.png){width=12px .inline-icon} <u> ______</u> ![](images-md/checkbox-24.png){width=12px .inline-icon} <u> ______</u> ![](images-md/checkbox-24.png){width=12px .inline-icon} <u> ______</u>
+☐ ______</u> ☐ <u> ______</u> ☐ <u> ______</u> ☐ <u> ______</u>  ☐ <u> ______</u> ☐ <u> ______</u> ☐ <u> ______</u> ☐ <u> ______</u>
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Be willing to volunteer occasionally for special projects.
+☐ Be willing to volunteer occasionally for special projects.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Be willing to attend a seminar orientation for new and prospective Board members on <u>______________</u>. This is a great opportunity for you to discover some of the legal, financial and operational issues that Board members deal with and to help prepare yourself as a future Board member.
+☐ Be willing to attend a seminar orientation for new and prospective Board members on <u>______________</u>. This is a great opportunity for you to discover some of the legal, financial and operational issues that Board members deal with and to help prepare yourself as a future Board member.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Attend a neighborhood walkthrough one Saturday morning per quarter for about an hour and survey for problem areas requiring attention.
+☐ Attend a neighborhood walkthrough one Saturday morning per quarter for about an hour and survey for problem areas requiring attention.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Help organize refreshments to follow Board meetings.
+☐ Help organize refreshments to follow Board meetings.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Help to organize social events, for example, a holiday social or picnic.
+☐ Help to organize social events, for example, a holiday social or picnic.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} E-mail or telephone neighbors to inform them of important association needs or events.
+☐ E-mail or telephone neighbors to inform them of important association needs or events.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Be willing to host a meeting in your home.
+☐ Be willing to host a meeting in your home.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Serve on ad hoc committees occasionally, for example, an Disaster Preparedness group, a Rules Committee, Budget Committee or a committee to research an important issue affecting us.
+☐ Serve on ad hoc committees occasionally, for example, an Disaster Preparedness group, a Rules Committee, Budget Committee or a committee to research an important issue affecting us.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Write articles for or help to compose and publish our newsletter.
+☐ Write articles for or help to compose and publish our newsletter.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Help maintain our website.
+☐ Help maintain our website.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Use your personal computer to help maintain our activities tracking list. This list includes items on our maintenance list, projects assigned to individuals and committees, and management tasks to be completed. It includes the status for each activity such as priority, who’s responsible for completing, and progress tracking.
+☐ Use your personal computer to help maintain our activities tracking list. This list includes items on our maintenance list, projects assigned to individuals and committees, and management tasks to be completed. It includes the status for each activity such as priority, who’s responsible for completing, and progress tracking.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Help to monitor and control our parking situation.
+☐ Help to monitor and control our parking situation.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Monitor expenditures and income, for example, utility costs and CD interest rates, to spot trends and cost savings opportunities.
+☐ Monitor expenditures and income, for example, utility costs and CD interest rates, to spot trends and cost savings opportunities.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Review our financial statements, research past expenses, project future expenses and help to develop a budget.
+☐ Review our financial statements, research past expenses, project future expenses and help to develop a budget.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Serve on the {arc_name}. We are particularly interested in candidates with backgrounds in architecture, construction, horticulture, or related disciplines and neighborhood or municipal government. Simply a strong interest in these areas and a willingness to learn may also qualify a candidate.
+☐ Serve on the {arc_name}. We are particularly interested in candidates with backgrounds in architecture, construction, horticulture, or related disciplines and neighborhood or municipal government. Simply a strong interest in these areas and a willingness to learn may also qualify a candidate.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon}What, huh? I’ve already actively served on a committee or Board for at least two years. Contact me again in another few years.
+☐What, huh? I’ve already actively served on a committee or Board for at least two years. Contact me again in another few years.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Is there any other way you would like to help?
+☐ Is there any other way you would like to help?
 
 Managing {assn_name} involves many disciplines and we rely upon the diverse backgrounds and experience of our members in managing our affairs. We’d love to know about what background, experience and talent you can apply in our management of {assn_name}:
 
@@ -513,7 +511,7 @@ Applicant confirmed receipt of hearing notice on <u>	</u><u>	</u> by contacting 
 
 Date and location of {arc_abbrev} meeting/hearing<u>: </u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u>
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Approved   ![](images-md/checkbox-24.png){width=12px .inline-icon} Disapproved  ![](images-md/checkbox-24.png){width=12px .inline-icon} Conditionally approved   ![](images-md/checkbox-24.png){width=12px .inline-icon} <u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u>
+☐ Approved   ☐ Disapproved  ☐ Conditionally approved   ☐ <u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u>
 
 Notes, conditions of approval or reason(s) for disapproval: <u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u>
 
@@ -527,9 +525,9 @@ Board of Directors Action  (Variance or Appeal)
 
 Date and location of Board meeting: <u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u>
 
- ![](images-md/checkbox-24.png){width=12px .inline-icon} request for variance for a project not conforming to or not covered by existing standards.
+ ☐ request for variance for a project not conforming to or not covered by existing standards.
 
- ![](images-md/checkbox-24.png){width=12px .inline-icon} appeal of {arc_name} decision.
+ ☐ appeal of {arc_name} decision.
 
 Description of Board action: <u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u>
 
@@ -539,15 +537,15 @@ Project Completion/Inspection
 
 Date of construction inspection: <u>	</u><u>	</u><u>	</u>  By: <u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u>
 
-  ![](images-md/checkbox-24.png){width=12px .inline-icon} Conformance   ![](images-md/checkbox-24.png){width=12px .inline-icon} Nonconformance   Comments/Action: <u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u>
+  ☐ Conformance   ☐ Nonconformance   Comments/Action: <u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u>
 
 Date of construction inspection: <u>	</u><u>	</u><u>	</u>  By: <u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u>
 
-  ![](images-md/checkbox-24.png){width=12px .inline-icon} Conformance   ![](images-md/checkbox-24.png){width=12px .inline-icon} Nonconformance   Comments/Action: <u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u>
+  ☐ Conformance   ☐ Nonconformance   Comments/Action: <u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u>
 
 Date of construction inspection: <u>	</u><u>	</u><u>	</u>  By: <u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u>
 
-  ![](images-md/checkbox-24.png){width=12px .inline-icon} Conformance   ![](images-md/checkbox-24.png){width=12px .inline-icon} Nonconformance   Comments/Action: <u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u>
+  ☐ Conformance   ☐ Nonconformance   Comments/Action: <u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u>
 
 Notes
 
@@ -575,7 +573,7 @@ the committee acted on your application received on <u>	</u><u>	</u><u>	</u> for
 <u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u>
 
 Your application was  
-  ![](images-md/checkbox-24.png){width=12px .inline-icon} Approved   ![](images-md/checkbox-24.png){width=12px .inline-icon} Disapproved   ![](images-md/checkbox-24.png){width=12px .inline-icon} Conditionally approved   ![](images-md/checkbox-24.png){width=12px .inline-icon} <u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u>
+  ☐ Approved   ☐ Disapproved   ☐ Conditionally approved   ☐ <u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u>
 
 Conditions of approval or reason(s) for disapproval: (Additional pages may be attached.)
 
@@ -606,8 +604,8 @@ Brief description of proposed project:<u> </u><u>	</u><u>	</u><u>	</u><u>	</u><u
 
 On (date) <u>	</u><u>	</u> at (location) <u>	</u><u>	</u><u>	</u><u>	</u><u>	</u><u>	</u> the Board acted on your
 
-  ![](images-md/checkbox-24.png){width=12px .inline-icon} request for variance for a project not conforming to or not covered by existing standards.  
-  ![](images-md/checkbox-24.png){width=12px .inline-icon} appeal of an {arc_name} decision regarding your application.
+  ☐ request for variance for a project not conforming to or not covered by existing standards.  
+  ☐ appeal of an {arc_name} decision regarding your application.
 
 Description of Board action:
 
@@ -1274,23 +1272,23 @@ Our *Courtesy Reminder* and *Vehicle Violation* forms follow. They are printed a
 
 Your vehicle is in violation of one or more of the following checked items. Please correct the infraction immediately:
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} No vehicle shall travel faster than 15 miles per hour on the property.
+☐ No vehicle shall travel faster than 15 miles per hour on the property.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Residents should park {parking_residents_permitted}. Residents should inform visitors to park {parking_visitors_permitted}.
+☐ Residents should park {parking_residents_permitted}. Residents should inform visitors to park {parking_visitors_permitted}.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} To protect our homes and families, no parking is allowed in a fire lane.
+☐ To protect our homes and families, no parking is allowed in a fire lane.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Only “conventional passenger vehicles” are permitted to park within {assn_name}, except vehicles of contractors actively providing services to residents.
+☐ Only “conventional passenger vehicles” are permitted to park within {assn_name}, except vehicles of contractors actively providing services to residents.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} No motorcycle, motorbike or other motorized vehicle may be parked on a sidewalk. The owner of a {dwelling_type} whose occupant, visitor or contractor does this shall be responsible for the removal of any oil, stains, tire marks or other substances left by the vehicle.
+☐ No motorcycle, motorbike or other motorized vehicle may be parked on a sidewalk. The owner of a {dwelling_type} whose occupant, visitor or contractor does this shall be responsible for the removal of any oil, stains, tire marks or other substances left by the vehicle.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} No noisy or smoky vehicles, off-road or unlicensed vehicles shall be operated on the property.
+☐ No noisy or smoky vehicles, off-road or unlicensed vehicles shall be operated on the property.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Vehicle alarm systems are prohibited that are prone to false alarms or which emit audible signals to indicate status other than violation.
+☐ Vehicle alarm systems are prohibited that are prone to false alarms or which emit audible signals to indicate status other than violation.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} {ifThen(parking_residents_garage == "true", "No vehicle in disrepair for more than two weeks may be parked outside of a garage. No vehicle may be dismantled, rebuilt, repaired, serviced or repainted except within a closed garage.", "No vehicle in disrepair for more than two weeks may be parked on the property. No vehicle may be dismantled, rebuilt, repaired, or serviced if such activity is both visible and takes more than 24 hours to complete.")}
+☐ {ifThen(parking_residents_garage == "true", "No vehicle in disrepair for more than two weeks may be parked outside of a garage. No vehicle may be dismantled, rebuilt, repaired, serviced or repainted except within a closed garage.", "No vehicle in disrepair for more than two weeks may be parked on the property. No vehicle may be dismantled, rebuilt, repaired, or serviced if such activity is both visible and takes more than 24 hours to complete.")}
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Residents shall ensure that noise from engines, vehicle entertainment devices, tires and horns shall be kept below nuisance levels. Residents shall be responsible to ensure their guests comply with this.
+☐ Residents shall ensure that noise from engines, vehicle entertainment devices, tires and horns shall be kept below nuisance levels. Residents shall be responsible to ensure their guests comply with this.
 
 **NOTICE: A vehicle parked in viola****tion of these regulations may be towed away at owner’s expense in accordance with **{state}** Vehicle Code**{ifThen(state == "California", " 22658", "")}**. The owner of a **{dwelling_type}** whose occupant or visitor is in violation of the above is subject to a fine.**
 
@@ -1303,23 +1301,23 @@ Portions Copyright © {new Date().getFullYear() % 100} ProAccess
 
 Your vehicle is in violation of one or more of the following checked items. Please correct the infraction immediately:
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} No vehicle shall travel faster than 15 miles per hour on the property.
+☐ No vehicle shall travel faster than 15 miles per hour on the property.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Residents should park {parking_residents_permitted}. Residents should inform visitors to park {parking_visitors_permitted}.
+☐ Residents should park {parking_residents_permitted}. Residents should inform visitors to park {parking_visitors_permitted}.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} To protect our homes and families, no parking is allowed in a fire lane.
+☐ To protect our homes and families, no parking is allowed in a fire lane.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Only “conventional passenger vehicles” are permitted to park within {assn_name}, except vehicles of contractors actively providing services to residents.
+☐ Only “conventional passenger vehicles” are permitted to park within {assn_name}, except vehicles of contractors actively providing services to residents.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} No motorcycle, motorbike or other motorized vehicle may be parked on a sidewalk. The owner of a {dwelling_type} whose occupant, visitor or contractor does this shall be responsible for the removal of any oil, stains, tire marks or other substances left by the vehicle.
+☐ No motorcycle, motorbike or other motorized vehicle may be parked on a sidewalk. The owner of a {dwelling_type} whose occupant, visitor or contractor does this shall be responsible for the removal of any oil, stains, tire marks or other substances left by the vehicle.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} No noisy or smoky vehicles, off-road or unlicensed vehicles shall be operated on the property.
+☐ No noisy or smoky vehicles, off-road or unlicensed vehicles shall be operated on the property.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Vehicle alarm systems are prohibited that are prone to false alarms or which emit audible signals to indicate status other than violation.
+☐ Vehicle alarm systems are prohibited that are prone to false alarms or which emit audible signals to indicate status other than violation.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} {ifThen(parking_residents_garage == "true", "No vehicle in disrepair for more than two weeks may be parked outside of a garage. No vehicle may be dismantled, rebuilt, repaired, serviced or repainted except within a closed garage.", "No vehicle in disrepair for more than two weeks may be parked on the property. No vehicle may be dismantled, rebuilt, repaired, or serviced if such activity is both visible and takes more than 24 hours to complete.")}
+☐ {ifThen(parking_residents_garage == "true", "No vehicle in disrepair for more than two weeks may be parked outside of a garage. No vehicle may be dismantled, rebuilt, repaired, serviced or repainted except within a closed garage.", "No vehicle in disrepair for more than two weeks may be parked on the property. No vehicle may be dismantled, rebuilt, repaired, or serviced if such activity is both visible and takes more than 24 hours to complete.")}
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Residents shall ensure that noise from engines, vehicle entertainment devices, tires and horns shall be kept below nuisance levels. Residents shall be responsible to ensure their guests comply with this.
+☐ Residents shall ensure that noise from engines, vehicle entertainment devices, tires and horns shall be kept below nuisance levels. Residents shall be responsible to ensure their guests comply with this.
 
 **NOTICE: A vehicle parked in viola****tion of these regulations may be towed away at owner’s expense in accordance with **{state}** Vehicle Code**{ifThen(state == "California", " 22658", "")}**. The owner of a **{dwelling_type}** whose occupant or visitor is in violation of the above is subject to a fine.**
 

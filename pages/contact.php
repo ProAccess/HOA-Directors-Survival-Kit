@@ -5,6 +5,7 @@ include_once("../docs_factory/config.php"); // Inlude globals;
 include_once("../docs_factory/utilities/turnstile.php"); // Turnstile verification helpers
 include_once("../docs_factory/utilities/email.php"); // send_app_email() helper
 require_once("../docs_factory/utilities/contact_navigation.php");
+require_once("../docs_factory/utilities/contact_attachments.php");
 $contactReturnPath = contact_return_path($_GET['return_url'] ?? null);
 if ($contactReturnPath === null && !isset($_GET['return_url'])) {
     $referrer = parse_url($_SERVER['HTTP_REFERER'] ?? '');
@@ -18,9 +19,9 @@ if ($contactReturnPath === null && !isset($_GET['return_url'])) {
     }
 }
 $contactReturnPath ??= '/index.php';
-$file_num_max = 4; // Max num of files to be attached
-$file_size_max_mb = 8; // Size limit
-$file_size_limit = $file_size_max_mb * 1000000;
+$file_num_max = $contact_attachment_max_files;
+$file_size_limit = $contact_attachment_max_bytes;
+$file_size_max_mb = $file_size_limit / 1000000;
 $user_email = $user_name = $subject = $message = $upload_files = "";  // Reset vals
 $user_email_emsg = $user_name_emsg = $subject_emsg = $message_emsg = $result_msg = "";  // Reset vals
 $attach_emsg = $status_msg = "";  // Reset vals
@@ -44,28 +45,45 @@ if (isset($_SESSION['message'])) {
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $sentMailResult = 0;
-    $filename = '';
-
-    if (
-        isset($_SERVER['CONTENT_LENGTH'])
-        && (int) $_SERVER['CONTENT_LENGTH'] > $file_size_limit  // If uploading huge file, will destroy form info
-    ) {
-        $attach_emsg .= "File is too large. Limit is " . $file_size_max_mb . "MB.";
+    if ($_POST === [] && (int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
+        http_response_code(413);
+        header('Content-Type: text/plain; charset=UTF-8');
+        echo 'The request exceeds the server upload limit. Reduce the attachment size and try again.';
+        exit;
     } else {
-        $to = trim($_POST["email_to"]);
-        $subject = trim($_POST["subject"]);
-        $message = trim($_POST["message"]);
-        $user_email = trim($_POST["user_email"]);
+        if (isset($_GET['hoa_context'])
+            && (($_GET['hoa_context'] ?? '') !== '1'
+                || ($_GET['hoa_account'] ?? '') !== (string)($_SESSION['uid'] ?? 'guest'))) {
+            http_response_code(409);
+            header('Content-Type: text/plain; charset=UTF-8');
+            echo 'Your login has changed. Return to the application and open Contact again.';
+            exit;
+        }
+        foreach (['subject', 'message', 'user_email', 'user_name', 'cf-turnstile-response'] as $field) {
+            if (isset($_POST[$field]) && !is_string($_POST[$field])) {
+                http_response_code(400);
+                header('Content-Type: text/plain; charset=UTF-8');
+                echo 'Invalid form input. Please check your entries and try again.';
+                exit;
+            }
+        }
+        $subject = trim($_POST["subject"] ?? '');
+        $message = trim($_POST["message"] ?? '');
+        $user_email = trim($_POST["user_email"] ?? '');
         if (!filter_var($user_email, FILTER_VALIDATE_EMAIL) || preg_match('/[\r\n]/', $user_email)) {
             http_response_code(400);
             header('Content-Type: text/plain; charset=UTF-8');
             echo 'Please provide a valid reply email address.';
             exit;
         }
-        $user_name = trim($_POST["user_name"]);
-        $file_num_max = $_POST["file_num_max"];
-        $file_size_max_mb = $_POST["file_size_max_mb"];
-        $file_size_max = $file_size_max_mb * 1000000;
+        $user_name = trim($_POST["user_name"] ?? '');
+        if (mb_strlen($subject) < 3 || mb_strlen($user_name) < 3 || mb_strlen($message) < 3
+            || preg_match('/[\r\n\x00-\x1f\x7f]/', $subject)) {
+            http_response_code(400);
+            header('Content-Type: text/plain; charset=UTF-8');
+            echo 'Please provide your name, subject, and message.';
+            exit;
+        }
 
         if (is_turnstile_enabled()) {
             $captcha_error = '';
@@ -91,51 +109,35 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             }
         }
 
-        /*         $_SESSION['user_email'] = $user_email;
-        $_SESSION['user_name'] = $user_name;
-        $_SESSION['subject'] = $subject;
-        $_SESSION['message'] = $message;
- */
-        $boundary = md5("random"); // define boundary with a md5 hashed value
-        $headers = "MIME-Version: 1.0\n"; // Defining the MIME version
-        $headers .= "From: " . $noreply_email . "\n"; // Application sender
-        $headers .= "Reply-To: " . $user_email . "\n"; // Email address to reach back
-        $headers .= "Content-Type: multipart/mixed;"; // Defining Content-Type
-        $headers .= "boundary = $boundary\n"; //Defining the Boundary
-
-        //plain text
-        $body = "--$boundary\n";
-        $body .= "Content-Type: text/plain; charset=ISO-8859-1\n";
-        $body .= "Content-Transfer-Encoding: base64\n\n";
-        $body .= chunk_split(base64_encode("-- Message from Directors' Survival Kit site form --\n\n" . $message . "\n"));
-
-        array_shift($_FILES);    // Remove first item, leaving only file entries
-        foreach ($_FILES as $f) {
-            //if (is_file($f["name"])) {
-            $tmp_name = $f['tmp_name']; // get the temporary file name of the file on the server
-            $filename = $f['name']; // get the name of the file
-            $type = $f['type']; // get type of the file
-            $size = $f['size']; // get size of the file for size validation
-            $handle = fopen($tmp_name, "r"); // set the file handle only for reading the file
-            $content = fread($handle, $size); // reading the file
-            fclose($handle);                 // close upon completion
-            $encoded_content = chunk_split(base64_encode($content));
-            $body .= "--$boundary\n";
-            $body .= "Content-Type: " . $type . '; name="' . $filename . '"' . "\n";
-            $body .= 'Content-Disposition: attachment; filename="' . $filename . '"' . "\n";
-            $body .= "Content-Transfer-Encoding: base64\n";
-            $body .= "X-Attachment-Id: " . rand(1000, 99999) . "\n\n";
-            $body .= $encoded_content; // Attaching the encoded file with email
+        try {
+            if (isset($_FILES['attachments']) && !is_array($_FILES['attachments'])) {
+                throw new InvalidArgumentException('Invalid attachment upload.');
+            }
+            $attachments = contact_attachments($_FILES['attachments'] ?? [], $file_num_max, $file_size_limit);
+        } catch (InvalidArgumentException $error) {
+            http_response_code(400);
+            header('Content-Type: text/plain; charset=UTF-8');
+            echo $error->getMessage();
+            exit;
+        } catch (RuntimeException $error) {
+            error_log('Contact attachment processing failed: ' . $error->getMessage());
+            http_response_code(500);
+            header('Content-Type: text/plain; charset=UTF-8');
+            echo 'An attachment could not be read. Please try again.';
+            exit;
         }
-        $body .= "--$boundary--\n";
-        $formError = $user_email_emsg . $user_name_emsg . $subject_emsg . $message_emsg . $attach_emsg;
-        if ($formError === '') {
-            $sentMailResult = send_app_email($service_email, $subject, $body, $headers);
-            // PHP removes upload temporary files at request end; client filenames
-            // must never be used as paths to delete application files.
-        } else {
-            $status_msg = '<span class="error_msg">Message could not be sent.</span>';
-        }
+        $uid = !empty($_SESSION['login']) ? (string)($_SESSION['uid'] ?? '') : '';
+        $association = hoaIsAuthorMode() && !isset($_GET['hoa_assn'])
+            ? '' : (string)(hoaAssociationID() ?? '');
+        $uid = preg_match('/^[A-Za-z0-9_-]{1,128}$/D', $uid) ? $uid : 'unknown';
+        $association = preg_match('/^[A-Za-z0-9_-]{1,128}$/D', $association) ? $association : 'unknown';
+        $subject = mb_encode_mimeheader($subject . ' — ' . $uid . ' — ' . $association, 'UTF-8', 'B', "\r\n");
+        $boundary = 'hoa-contact-' . bin2hex(random_bytes(16));
+        $headers = "MIME-Version: 1.0\r\nFrom: $noreply_email\r\nReply-To: $user_email\r\n"
+            . "Content-Type: multipart/mixed; boundary=\"$boundary\"";
+        $text = "-- Message from Directors' Survival Kit site form --\n\nFrom: $user_name\n\n$message\n";
+        $body = contact_email_body($text, $attachments, $boundary);
+        $sentMailResult = send_app_email($service_email, $subject, $body, $headers, $attachments === [], $text);
     }
 
     if ($sentMailResult == 1) {
@@ -230,9 +232,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             background: #ddd;
         }
 
-        #fileElem {
-            display: none;
-        }
+        #contact_file_list { padding-left: 1.5em; }
+        #contact_file_list li { margin: 0.4em 0; overflow-wrap: anywhere; }
     </style>
 
     <script type="text/javascript">
@@ -281,7 +282,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 } else if (response.status == 413) {
                     resultMsg = '<span class="error_msg">Attachment file(s) too large to be sent.</span>';
                 } else if (serverMessage.length > 0) {
-                    resultMsg = '<span class="error_msg">' + serverMessage + '</span>';
+                    const escape = document.createElement('span');
+                    escape.textContent = serverMessage;
+                    resultMsg = '<span class="error_msg">' + escape.innerHTML + '</span>';
                 } else {
                     resultMsg = '<span class="error_msg">Unable to send for reasons I cannot fathom,</span>';
                 }
@@ -299,12 +302,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 return;
             }
             const formData = new FormData(document.getElementById("msg_form"));
-            /*             for (let i = 0; i < uploadFileList.files.length; i++) { // Add files to send
-                            if (uploadFileList.files[i].name.length > 0) {
-                                formData.append('ul_file-' + i, uploadFileList.files[i]);
-                            }
-                        }
-             */
             if (validate_all_fields()) { // Send remaining form vars
                 document.getElementById("send").disabled = true;
                 document.getElementById("result_msg_bottom").innerHTML = '<img src="../images/loading.gif" width="24px">';
@@ -322,7 +319,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             console.log("Calculating formError");
             formError = user_nameErr + user_emailErr + subjectErr + messageErr;
             console.log("formError: " + formError);
-            if (formError == "") { // If no errors and signed agreement
+            if (formError == "" && document.getElementById("contact_file_error").textContent == "") {
                 return true;
             } else {
                 return false;
@@ -416,11 +413,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 </div>
 
                 <!-- Feedback Form -->
-                <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" method="POST" id="msg_form" enctype="multipart/form-data">
+                <form action="<?php echo htmlspecialchars($_SERVER["REQUEST_URI"] ?? $_SERVER["PHP_SELF"], ENT_QUOTES, 'UTF-8'); ?>" method="POST" id="msg_form" enctype="multipart/form-data" data-max-files="<?php echo (int)$file_num_max; ?>" data-max-bytes="<?php echo (int)$file_size_limit; ?>">
                     <div class="container" style="padding-bottom: 10px;">
-                        <input type="hidden" name="email_to" value=<?php echo $service_email; ?> />
-                        <input type="hidden" name="file_num_max" value=<?php echo $file_num_max; ?> />
-                        <input type="hidden" name="file_size_max_mb" value=<?php echo $file_size_max_mb; ?> />
                         <input type="text" name="website_url" value="" autocomplete="off" tabindex="-1" style="display:none;" />
 
                         <div class="row" style="padding-bottom:1em">
@@ -455,6 +449,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                 <textarea name="message" placeholder="Enter your message here..."><?php echo $message; ?></textarea><br><span class="error_msg" id=messageErrSp><?php echo $message_emsg; ?></span>
                             </div>
                         </div>
+                        <div class="row" style="padding-bottom:1em">
+                            <div class="col col-left"><label for="contact_files">Attachments (optional)</label></div>
+                            <div class="col">
+                                <div id="drop-area">
+                                    <p>Drop files here or choose files. Up to <?php echo (int)$file_num_max; ?> files, <?php echo htmlspecialchars((string)$file_size_max_mb, ENT_QUOTES, 'UTF-8'); ?> MB total.</p>
+                                    <input type="file" id="contact_files" name="attachments[]" multiple aria-describedby="contact_file_total contact_file_error">
+                                    <ul id="contact_file_list"></ul>
+                                    <div>Selected: <output id="contact_file_total" aria-live="polite"></output></div>
+                                    <div id="contact_file_error" class="error_msg" role="alert"></div>
+                                </div>
+                            </div>
+                        </div>
                         <div class="row">
                             <div class="col col-left">
                             </div>
@@ -478,6 +484,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <?php endif; ?>
                     </div>
                 </form>
+                <script src="/js/contact-attachments.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/contact-attachments.js'); ?>"></script>
                 <p id="contact_return" hidden style="text-align: right; margin-top: 1rem;">
                     <a class="btn btn-secondary" href="<?php echo htmlspecialchars($contactReturnPath, ENT_QUOTES, 'UTF-8'); ?>"><?php echo $contactReturnPath === '/index.php' ? 'Return to Home' : 'Return to previous page'; ?></a>
                 </p>

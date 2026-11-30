@@ -48,7 +48,39 @@ $check('contact form and navigation remain present',
     str_contains($html, 'id="msg_form"') && str_contains($html, 'Login/New account'));
 $check('message and attachment form behavior remains available',
     str_contains($html, 'name="message"') && str_contains($html, 'multipart/form-data')
-    && str_contains($html, 'onClick="sendMessage()"'));
+    && str_contains($html, 'onClick="sendMessage()"')
+    && str_contains($html, 'id="contact_files"') && str_contains($html, 'id="contact_file_total"')
+    && str_contains($html, 'data-max-bytes="6000000"'));
+$previewScript = <<<'PHP'
+$_SERVER['REQUEST_URI'] = '/index.php';
+$_SERVER['SERVER_NAME'] = 'localhost';
+$_SERVER['HTTP_HOST'] = 'localhost';
+$_SERVER['SERVER_PORT'] = '443';
+$_SERVER['HTTPS'] = 'on';
+require $argv[1] . '/docs_factory/config.php';
+$_SESSION['dev_simulated_emails'] = [
+    ['to' => 'recipient@example.test',
+     'subject' => 'My test here =?UTF-8?B?4oCUIDEg4oCUIDk0MDQzNzg2NjEyM1JFRFdPTw==?=',
+     'body' => 'Test'],
+    ['to' => 'recipient@example.test',
+     'subject' => mb_encode_mimeheader('Café <files> — 17 — 940437866123REDWOO', 'UTF-8', 'B', "\r\n"),
+     'body' => 'Test'],
+];
+include $argv[1] . '/pages/nav_header.php';
+PHP;
+$child = proc_open([PHP_BINARY, '-r', $previewScript, $root],
+    [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $childPipes);
+if (!is_resource($child)) throw new RuntimeException('Could not start email preview render test');
+fclose($childPipes[0]);
+$previewHtml = stream_get_contents($childPipes[1]);
+$previewErrors = stream_get_contents($childPipes[2]);
+fclose($childPipes[1]);
+fclose($childPipes[2]);
+$previewStatus = proc_close($child);
+$check('simulated email displays decoded subjects and escapes HTML',
+    $previewStatus === 0 && $previewErrors === ''
+    && str_contains($previewHtml, 'My test here — 1 — 940437866123REDWOO')
+    && str_contains($previewHtml, 'Café &lt;files&gt; — 17 — 940437866123REDWOO'));
 foreach ([
     ['/pages/profiler_form.php?tab=edit&mode=author', '', '/pages/profiler_form.php?tab=edit&amp;mode=author'],
     ['https://outside.example/', '', '/index.php'],

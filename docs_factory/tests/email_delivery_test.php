@@ -12,25 +12,30 @@ if (($argv[1] ?? '') === '--child') {
         return ($GLOBALS['mailResult'] ?? true);
     }
     $case = $argv[2];
-    define('APP_ENV', $case === 'development' ? 'development' : 'production');
+    define('APP_ENV', str_starts_with($case, 'development') ? 'development' : 'production');
     putenv('SMTP_FROM=sender@example.test');
     if ($case === 'invalid-sender') {
         putenv("SMTP_FROM=invalid\r\nBcc: injected@example.test");
     }
     $GLOBALS['mailResult'] = $case !== 'failure';
     require dirname(__DIR__) . '/utilities/email.php';
-    if ($case === 'development') {
+    if (str_starts_with($case, 'development')) {
         session_save_path(__DIR__);
         session_start();
     }
     $headers = ["From: visitor@example.test", "\told sender", "Sender: other@example.test",
         "Return-Path: bounce@example.test", "Reply-To: visitor@example.test",
         "MIME-Version: 1.0", "Content-Type: multipart/mixed; boundary=test"];
-    $result = send_app_email('recipient@example.test', 'Test only', '--test--', $headers);
+    $result = $case === 'development-redacted'
+        ? send_app_email('recipient@example.test', 'Test only', '--test--', $headers, false, 'readable secret')
+        : ($case === 'development-preview'
+            ? send_app_email('recipient@example.test', 'Test only', '--test--', $headers, true, 'readable message')
+            : send_app_email('recipient@example.test', 'Test only', '--test--', $headers));
     echo json_encode([
         'result' => $result,
         'captured' => $GLOBALS['capturedMail'] ?? null,
         'simulated' => count($_SESSION['dev_simulated_emails'] ?? []),
+        'preview' => $_SESSION['dev_simulated_emails'][0]['body'] ?? null,
     ]);
     if (session_status() === PHP_SESSION_ACTIVE) {
         session_destroy();
@@ -42,12 +47,12 @@ $check = static function (string $label, bool $ok) use (&$pass, &$fail): void {
     echo ($ok ? 'PASS ' : 'FAIL ') . $label . "\n";
     $ok ? $pass++ : $fail++;
 };
-foreach (['success', 'failure', 'invalid-sender', 'development'] as $case) {
-    $process = proc_open([PHP_BINARY, '-d', 'disable_functions=mail', __FILE__, '--child', $case],
+foreach (['success', 'failure', 'invalid-sender', 'development', 'development-preview', 'development-redacted'] as $case) {
+    $process = proc_open([PHP_BINARY, '-d', 'disable_functions=mail', '-d', 'error_log=/dev/stderr', __FILE__, '--child', $case],
         [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes);
     fclose($pipes[0]);
     $result = json_decode(stream_get_contents($pipes[1]), true);
-    stream_get_contents($pipes[2]); // Discard development logs containing fixture content.
+    $logs = stream_get_contents($pipes[2]);
     fclose($pipes[1]);
     fclose($pipes[2]);
     $status = proc_close($process);
@@ -73,6 +78,11 @@ foreach (['success', 'failure', 'invalid-sender', 'development'] as $case) {
     } else {
         $check('development simulates without invoking transport',
             $result['result'] === true && $result['captured'] === null && $result['simulated'] === 1);
+        $expectedPreview = $case === 'development-redacted' ? '[Message and attachments omitted from development preview.]'
+            : ($case === 'development-preview' ? 'readable message' : '--test--');
+        $check('development preview and log honor body visibility',
+            $result['preview'] === $expectedPreview && str_contains($logs, $expectedPreview)
+            && ($case !== 'development-redacted' || !str_contains($logs, 'readable secret')));
     }
 }
 $root = dirname(__DIR__, 2);

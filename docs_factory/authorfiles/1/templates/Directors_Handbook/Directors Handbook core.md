@@ -1847,12 +1847,12 @@ Annual Meeting — {formal_name}{style align=center}\
 
 | **Issues** | | |
 | :------------------- | --- | --- |
-| [Issue 1 description ] | ![](images-md/checkbox-24.png){width=12px class="inline-icon"} Yes | ![](images-md/checkbox-24.png){width=12px class="inline-icon"} No |
-| [Issue 2 description ] | ![](images-md/checkbox-24.png){width=12px class="inline-icon"} Yes | ![](images-md/checkbox-24.png){width=12px class="inline-icon"} No |
+| [Issue 1 description ] | ☐ Yes | ☐ No |
+| [Issue 2 description ] | ☐ Yes | ☐ No |
 
 <hr>
 
-Seal your ballot within the envelope marked *Ballot*. Either return in the enclosed mailing envelope or hand-deliver to the Election Inspector at the Annual Meeting. *It must be received before the polls are closed at the Annual Meeting to be counted.*
+Seal your ballot within the envelope marked Ballot*. Either return in the enclosed mailing envelope or hand-deliver to the Election Inspector at the Annual Meeting. *It must be received before the polls are closed at the Annual Meeting to be counted.*
 
 <hr />
 \newpage
@@ -2253,11 +2253,11 @@ The value of your {dwelling_type}, one of your most important investments, can b
 
 Your neighbors would appreciate your attention to the following. Please review your Residents' Handbook for a description of our {ifThen(!maint_yard_assn, "maintenance obligations, ", "")} rules, architectural standards and approval procedures and take the steps indicated below:
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} **Advisory only** —No violation is being reported. We are using this form simply to inform you about the following. (See below.)
+☐ **Advisory only** —No violation is being reported. We are using this form simply to inform you about the following. (See below.)
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} **Condition of non-conformance**  — Activities, objects and/or conditions exist on your property not in conformance with our rules, architectural or maintenance standards. We would very much appreciate your correcting them within ![](images-md/line_1px.png){width=50px height=1px style="vertical-align:baseline" .inline-icon} days of the date at the top of this notice.
+☐ **Condition of non-conformance**  — Activities, objects and/or conditions exist on your property not in conformance with our rules, architectural or maintenance standards. We would very much appreciate your correcting them within {formline width=50px thickness=1px color=#ccc} days of the date at the top of this notice.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} **Application Required** — A change may have been made to your property that requires approval, but no application has been received. Before making any significant exterior change to property, our {docs_abbrev} require that a homeowner submit an application to the {arc_name} and obtain approval through the Architectural Review process. (Please see "The Architectural Review Process" in your Residents' Handbook.) Please complete and submit an application with drawings within two weeks of the date at the top of this notice. This is *important*. Making a modification without prior approval may result in changes having to be undone at the homeowner's expense. Your neighbors on our {arc_name} look forward to working with you on your project. The exterior change requiring approval is described below.
+☐ **Application Required** — A change may have been made to your property that requires approval, but no application has been received. Before making any significant exterior change to property, our {docs_abbrev} require that a homeowner submit an application to the {arc_name} and obtain approval through the Architectural Review process. (Please see "The Architectural Review Process" in your Residents' Handbook.) Please complete and submit an application with drawings within two weeks of the date at the top of this notice. This is *important*. Making a modification without prior approval may result in changes having to be undone at the homeowner's expense. Your neighbors on our {arc_name} look forward to working with you on your project. The exterior change requiring approval is described below.
 
 **Explanation:**
 
@@ -2422,8 +2422,8 @@ The effective date of any determined penalties will be either 15 days from the d
 
 **IMPORTANT NOTICE:&nbsp; ** 
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} If this box is checked, you may elect not to contest this violation and not to attend this hearing by paying a fine of $ ![](images-md/line_1px.png){width=100px height=1px style="vertical-align:baseline" .inline-icon}. Otherwise, it is very important that you attend this hearing. Pursuant to our Bylaws and Rules Enforcement Policy, fines may be levied against your property up to $100 for *each* violation or month or partial month during which your property is in violation, and other penalties may be imposed including, but not limited to, suspension of voting rights, restrictions on use of common facilities, recovery of any damages and/or injunctive relief sought through the court. You may bear the costs for any of these enforcement actions.
-
+☐ If this box is checked, you may elect not to contest this violation and not to attend this hearing by paying a fine of $ {formline width=100px thickness=1px color=#ccc}. Otherwise, it is very important that you attend this hearing. Pursuant to our Bylaws and Rules Enforcement Policy, fines may be levied against your property up to $100 for *each* violation or month or partial month during which your property is in violation, and other penalties may be imposed including, but not limited to, suspension of voting rights, restrictions on use of common facilities, recovery of any damages and/or injunctive relief sought through the court. You may bear the costs for any of these enforcement actions.
+{formline width=100px thickness=1px color=#ccc}
 Sincerely, 
 
 Board of Directors
@@ -2686,15 +2686,15 @@ Below is a form that has been used successfully by other homeowners associations
 
 **{formal_name}**
 
-Date: ![](images-md/line_1px.png){width=150px height=1px style="vertical-align:baseline" .inline-icon}
+Date: {formline width=150px thickness=1px color=#ccc}
 
-Management company: ![](images-md/line_1px.png){width=400px height=1px style="vertical-align:baseline" .inline-icon}
+Management company: {formline width=400px thickness=1px color=#ccc}
 
-Association: ![](images-md/line_1px.png){width=400px height=1px style="vertical-align:baseline" .inline-icon}
+Association: {formline width=400px thickness=1px color=#ccc}
 
-Contact name: ![](images-md/line_1px.png){width=400px height=1px style="vertical-align:baseline" .inline-icon}
+Contact name: {formline width=400px thickness=1px color=#ccc}
 
-Survey taken by: ![](images-md/line_1px.png){width=400px height=1px style="vertical-align:baseline" .inline-icon}
+Survey taken by: {formline width=400px thickness=1px color=#ccc}
 
 | **Please rate the following from 1 to 5** | **Failed** | **Poor** | **Average** | **Above Average** | **Excellent** |
 | :----------- | :--: | :--: | :--: | :--: | :--: |
@@ -2728,17 +2728,11 @@ Survey taken by: ![](images-md/line_1px.png){width=400px height=1px style="verti
 
 In your opinion, is your dues schedule adequate to cover your...
 
-Operating and maintenance costs? &nbsp; 
+Operating and maintenance costs? &nbsp; ☐ Yes &nbsp; ☐ No &nbsp; &nbsp; Reserves for replacement? &nbsp; ☐ Yes &nbsp; ☐ No
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; Reserves for replacement? &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/checkbox-24.png){width=12px .inline-icon} No
+In your opinion, are the grounds and common area maintained in such condition as to enhance the value of your home?  &nbsp; &nbsp; ☐ Yes &nbsp; ☐ No
 
-In your opinion, are the grounds and common area maintained in such condition as to enhance the value of your home?  &nbsp; &nbsp; 
-
-![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No
-
-Would you favor renewal of their contract at the expiration of its current term?  &nbsp; &nbsp; 
-
-![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No
+Would you favor renewal of their contract at the expiration of its current term?  &nbsp; &nbsp; ☐ Yes &nbsp; ☐ No
 
 In your opinion, what are the strongest points of the Management Company?  
 <br><br>
@@ -2749,9 +2743,7 @@ In your opinion, what are the weakest points of the Management Company?
 Scope of services provided:  
 <br><br>
 
-Full service &nbsp; &nbsp; 
-
-![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Take meeting minutes &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Full accounting services &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Landscape maintenance &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Common area maintenance &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; 
+Full service &nbsp; ☐ Yes &nbsp; ☐ No &nbsp; &nbsp; Take meeting minutes &nbsp; ☐ Yes &nbsp; ☐ No &nbsp; &nbsp; Full accounting services &nbsp; ☐ Yes &nbsp; ☐ No &nbsp; &nbsp; Landscape maintenance &nbsp; ☐ Yes &nbsp; ☐ No &nbsp; &nbsp; Common area maintenance &nbsp; ☐ Yes &nbsp; ☐ No &nbsp; &nbsp;
 
 "Thank you very much for taking the time to help us with our survey. If we can ever help you in a similar way, please don't hesitate to contact me."
 

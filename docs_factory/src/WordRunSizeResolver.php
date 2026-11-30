@@ -82,13 +82,16 @@ final class WordRunSizeResolver
 
         // Table styles can apply conditional formatting based on row and column.
         // Do not guess when their contribution has not been resolved.
-        if ($xp->query('ancestor::w:tbl[1]/w:tblPr/w:tblStyle', $run)->length > 0) {
-            throw new RuntimeException('Cannot resolve Word run size inherited from a table style.');
-        }
-        if ($xp->query('ancestor::w:tbl[1]', $run)->length > 0
-            && isset($this->defaultStyleByType['table'])
-            && $this->tableStyleMaySetSize($this->defaultStyleByType['table'])) {
-            throw new RuntimeException('Cannot resolve Word run size inherited from the default table style.');
+        $table = $xp->query('ancestor::w:tbl[1]', $run)->item(0);
+        if ($table instanceof DOMElement) {
+            $tableStyle = $xp->evaluate('string(w:tblPr/w:tblStyle/@w:val)', $table);
+            // Undefined style references do not contribute formatting.
+            if ($tableStyle === '' || !isset($this->styleById[$tableStyle])) {
+                $tableStyle = $this->defaultStyleByType['table'] ?? '';
+            }
+            if ($tableStyle !== '' && $this->tableStyleMaySetSize($tableStyle)) {
+                throw new RuntimeException('Cannot resolve Word run size inherited from a table style.');
+            }
         }
 
         $size = $this->size($this->styles, '/w:styles/w:docDefaults/w:rPrDefault/w:rPr/w:sz');

@@ -4305,7 +4305,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         <span class="material-symbols-outlined" style="font-size: 44px; color: var(--icon-color);">quick_reference</span>
                     </div>
                     <h4>Create your association's profile by completing the forms below</h4>
-                    <p>Once you have completed all five sections below and verified each by clicking its <em>Check Entries</em> button, you may proceed to the <em>Create Document</em> section, which contains a menu of documents you may have customized for your community association.</p>
+                    <p>Once you have completed all five sections below and verified each by clicking its <em>Check Entries</em> button, you can proceed to the <em>Create Document</em> section, which contains a menu of documents you may have customized for your community association.</p>
                     <p style="font-size: 12px; color: #999;">(Information entered onto these forms will be used solely to customize documents you create and your experience on this site. It will never be shared without your express consent.)</p>
                 `
                     },
@@ -4880,10 +4880,21 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     modal: true,
                     title: `Insert ${includeFunction}()`,
                     dialogMsg: '<p>Choose where the file comes from.</p><p><strong>Shared library</strong> files, such as a disclaimer used by several templates, are edited in <code>common_content</code>. The template receives a managed copy and refers to it as <code>common/…</code>.</p>',
-                    buttons: [
-                        {text: 'Cancel', class: 'btn btn-secondary btn-md', onclick: 'closeDialog()'},
-                        {text: 'Shared library', class: 'dialog-button', onclick: "openIncludeFilePicker('library')"},
-                        {text: 'This template', class: 'dialog-button button-default', onclick: "openIncludeFilePicker('template')"}
+                    buttons: [{
+                            text: 'Cancel',
+                            class: 'btn btn-secondary btn-md',
+                            onclick: 'closeDialog()'
+                        },
+                        {
+                            text: 'Shared library',
+                            class: 'dialog-button',
+                            onclick: "openIncludeFilePicker('library')"
+                        },
+                        {
+                            text: 'This template',
+                            class: 'dialog-button button-default',
+                            onclick: "openIncludeFilePicker('template')"
+                        }
                     ]
                 });
                 return;
@@ -4895,8 +4906,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             closeDialog();
             const currentDir = getCurrentTemplateDirectory();
             const area = currentDir.startsWith('templates/') ? 'templates/' : '';
-            const startPath = source === 'library' ? area + 'common_content'
-                : (area + currentDir.replace(/^templates\//, '').split('/')[0]);
+            const startPath = source === 'library' ? area + 'common_content' :
+                (area + currentDir.replace(/^templates\//, '').split('/')[0]);
             openFileBrowser(getAuthorID(), startPath, null, 'include_file_selection');
         }
 
@@ -4934,7 +4945,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     reference = selected.slice(1).join('/');
                 }
             } catch (error) {
-                showAlert({title: `Insert ${includeFunction}()`, message: error.message, type: 'warning'});
+                showAlert({
+                    title: `Insert ${includeFunction}()`,
+                    message: error.message,
+                    type: 'warning'
+                });
                 return;
             }
             insertTemplateVariable(`{${includeFunction}("${reference}")}`);
@@ -6634,40 +6649,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
 
             return rawError; // Fallback to original message
-        }
-
-        function updateOccurrenceCacheBadge(stats) {
-            const badgeId = 'occurrenceCacheBadge';
-            let badge = document.getElementById(badgeId);
-
-            if (!stats) {
-                if (badge) {
-                    badge.style.display = 'none';
-                }
-                return;
-            }
-
-            if (!badge) {
-                badge = document.createElement('div');
-                badge.id = badgeId;
-                badge.style.position = 'fixed';
-                badge.style.right = '18px';
-                badge.style.bottom = '18px';
-                badge.style.zIndex = '99999';
-                badge.style.padding = '8px 12px';
-                badge.style.borderRadius = '999px';
-                badge.style.background = 'rgba(33, 37, 41, 0.92)';
-                badge.style.color = '#fff';
-                badge.style.fontSize = '12px';
-                badge.style.fontWeight = '600';
-                badge.style.boxShadow = '0 6px 18px rgba(0,0,0,0.2)';
-                badge.style.pointerEvents = 'none';
-                badge.style.display = 'none';
-                document.body.appendChild(badge);
-            }
-
-            badge.textContent = `Occurrence cache: ${Number(stats.hits || 0)} hit(s), ${Number(stats.misses || 0)} miss(es)`;
-            badge.style.display = 'block';
         }
 
         // Make expressions quote-tolerant for simple field references
@@ -8937,9 +8918,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             {
                 const statusCtx = window._genStatusContext || null;
                 Logger.debug(`Expression finalization complete.`);
-                updateGenerationProgressStatus(statusCtx && !statusCtx.isAuthorModeTestPublish
-                    ? 'Assembling components and evaluating expressions...'
-                    : '');
+                updateGenerationProgressStatus(statusCtx && !statusCtx.isAuthorModeTestPublish ?
+                    'Assembling components and evaluating expressions...' :
+                    '');
             }
 
             // Reset evaluation timer so subsequent runs start fresh instead of accumulating elapsed time
@@ -9004,7 +8985,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         hits: 0,
                         misses: 0
                     };
-                    updateOccurrenceCacheBadge(window.templateDebugger.occurrenceCacheStats);
                     Logger.debug(`✅ Updated templateDebugger.originalContent with evaluated text (${result.evaluatedText.length} chars, let() expressions removed)`);
                 }
 

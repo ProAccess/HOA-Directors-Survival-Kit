@@ -36,7 +36,7 @@ if (($argv[1] ?? '') === '--child') {
         'SERVER_PORT' => '443',
         'HTTPS' => 'on',
         'REMOTE_ADDR' => '127.0.0.1',
-        'CONTENT_LENGTH' => $case === 'oversized' ? 9000000 : 500,
+        'CONTENT_LENGTH' => 500,
     ]);
     $_POST = [
         'email_to' => 'recipient@example.test',
@@ -48,6 +48,9 @@ if (($argv[1] ?? '') === '--child') {
         'file_size_max_mb' => '8',
     ];
     $_FILES = [];
+    if ($case === 'malformed-input') {
+        $_POST['subject'] = ['unexpected'];
+    }
     chdir(dirname(__DIR__, 2) . '/pages');
     require 'contact.php';
     exit;
@@ -58,8 +61,8 @@ foreach ([
     ['success', 200, 1, 'Message sent.'],
     ['relay-failure', 400, 1, 'Message could not be sent.'],
     ['invalid-email', 400, 0, 'Please provide a valid reply email address.'],
-    ['oversized', 400, 0, 'Message could not be sent.'],
     ['missing-captcha', 400, 0, 'Please complete the CAPTCHA challenge.'],
+    ['malformed-input', 400, 0, 'Invalid form input. Please check your entries and try again.'],
 ] as [$case, $expectedStatus, $expectedCalls, $expectedBody]) {
     $process = proc_open(
         [PHP_BINARY, '-d', 'disable_functions=mail', __FILE__, '--child', $case],

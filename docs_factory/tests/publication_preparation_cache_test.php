@@ -110,11 +110,15 @@ try {
         PublicationPreparationCache::yamlFingerprint("title: Guide\nvalue: !r 3 + 4\n"), 'R YAML tags retain their values in fingerprints');
 
     $yaml = "---\ntitle: Guide\npreferred_format: pdf\noutput:\n  pdf_document: {}\n  word_document: {}\n---";
-    file_put_contents($testDir . 'source.md', '# Prepared guidance');
+    $symbolBody = "☐ Test\n☑ Test\n☐(s1.5) Test\n☐(s1.5, c#00ffff) Test\n"
+        . "☒ ▢ `☐(s1.5)`\n\n```\n☑(s1.5)\n```\n\n\u{F06F}\n";
+    file_put_contents($testDir . 'source.md', "# Prepared guidance\n\n" . $symbolBody);
     file_put_contents($testDir . 'source.yaml', $yaml);
     $first = prepareRmdDocument('association', 'source.md', 'source.yaml', 'working.Rmd', $yaml);
     $master = file_get_contents($testDir . 'working.Rmd');
     checkPreparation($first['success'] && !$first['cacheHit'] && $preprocessCalls === 1, 'first publish performs Rmd preparation once');
+    checkPreparation(str_contains($master, str_replace("\u{F06F}", '[ ]', $symbolBody)),
+        'Rmd preparation preserves all supported symbols, options and code while normalizing the legacy checkbox');
     // Represent the converter's PDF-specific input mutation.
     file_put_contents($testDir . 'working.Rmd', 'PDF-only mutation');
     $wordYaml = str_replace('preferred_format: pdf', 'preferred_format: docx', $yaml);

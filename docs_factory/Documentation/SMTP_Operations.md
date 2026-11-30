@@ -47,6 +47,26 @@ Production Turnstile verification never permits the local-development bypass,
 even if its environment flag is enabled or the reverse proxy connects over
 loopback. Keep `TURNSTILE_ALLOW_LOCAL_BYPASS=0` on the VPS.
 
+Contact messages include the signed-in user ID and active workspace association
+ID in the subject, or `unknown` when unavailable. The association is diagnostic
+context, not proof of authorization. Visitors can attach up to four files, with
+a combined unencoded size of 6,000,000 bytes by default. Change
+`$contact_attachment_max_bytes` in `docs_factory/config.php` to adjust the
+limit; the browser display and server validation use the same setting. Email
+base64 encoding increases attachment size by roughly one third, so confirm the
+relay and receiving mailbox allow the resulting message size. Set PHP
+`upload_max_filesize` to at least the attachment limit, `post_max_size` higher
+than that limit to allow multipart overhead and form fields, and
+`max_file_uploads` above the maximum file count. Proxy and web-server request
+limits must also allow the multipart request. Smaller infrastructure limits can
+reject an upload before the application sees it. In development, contact emails
+with attachments omit their bodies from the simulated email log and banner.
+The production Docker image sets contact-specific PHP limits of 8 MiB per file
+and 10 MiB per request, and an Apache request limit of 10 MiB, in
+`docker/contact-upload.conf`. Rebuild and recreate the web container to apply
+that configuration. If raising the application limit beyond these allowances,
+raise the infrastructure limits as well; proxy and relay limits remain separate.
+
 `.dockerignore` excludes `.env` and `.env.*` from images/build context.
 Deployment excludes these files from synchronization and keeps them mode `600`.
 Apache denies HTTP requests to dotenv files and the `docker/` support directory.
@@ -89,12 +109,14 @@ php docs_factory/tests/run_tests.php email_delivery
 php docs_factory/tests/run_tests.php contact_page
 php docs_factory/tests/run_tests.php contact_submission
 php docs_factory/tests/run_tests.php contact_navigation
+php docs_factory/tests/contact_upload_test.php
 node docs_factory/tests/contact_send_ui_test.js
+node docs_factory/tests/contact_attachments_ui_test.js
 bash -n deploy.sh
 sh -n docker/entrypoint.sh
 ```
 
 The email tests disable PHP's native mail transport and substitute a fixture stub;
 they never contact the provider.
-The contact submission test also exercises the POST handler for valid messages,
-relay failures, invalid reply addresses, and oversized requests.
+The contact tests exercise multipart uploads with a local mock mail transport,
+limit enforcement, valid messages, relay failures, and invalid reply addresses.

@@ -30,6 +30,10 @@ async function checkSend(status, networkFailure = false) {
     const context = vm.createContext({
         document: {
             getElementById: id => elements[id],
+            createElement: () => ({
+                set textContent(value) { this.innerHTML = value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); },
+                innerHTML: '',
+            }),
             forms: { msg_form: { elements: fields } },
             querySelector: selector => {
                 assert.equal(selector, '#contact_return a');

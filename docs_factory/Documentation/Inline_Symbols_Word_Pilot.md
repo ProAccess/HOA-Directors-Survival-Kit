@@ -50,6 +50,19 @@ supply their own header without depending on PHP.
 A symbol without options is 1.15 times the surrounding text size. Put options
 immediately after the symbol, in parentheses:
 
+Separate ballot choices into paragraphs or list items when each needs its own
+line. A single line break in Markdown normally joins the text into the same
+paragraph when published.
+
+For an inline blank beside a checkbox, use a single width setting, for example:
+
+```markdown
+☐(1.15) **Notice** — Please respond within {formline width=50px thickness=1px color=#ccc} days.
+```
+
+HTML formlines preserve surrounding bold text and symbol sizing. Do not join
+two width settings together; `width=100%width=50px` is not a valid length.
+
 | Example | Word, PDF, HTML, and editor preview |
 | --- | --- |
 | `☐(1.2)` | 1.2 times the surrounding text size |
@@ -67,6 +80,12 @@ at most 1,638 points. Offsets range from -1,000px to 1,000px. Word also limits
 the resulting size, so an exceptionally large relative size may be rejected.
 Word rounds sizes to the nearest half point, so small size differences may not
 be visible at every text size.
+
+Word relative sizes follow the surrounding run and paragraph styles. A table
+style that sets no font size does not prevent this inheritance, and an undefined
+table-style reference falls back to the default table style. Size-bearing table
+styles that the resolver cannot evaluate still produce an explicit error rather
+than an estimated symbol size.
 
 The shared default is stored as a JSON number in
 [`inline-symbol-default.json`](../gendocs/inline-symbol-default.json).

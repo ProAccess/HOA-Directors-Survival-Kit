@@ -15,15 +15,19 @@ if (!function_exists('send_app_email')) {
      * @param string $subject
      * @param string $body
      * @param string|array $headers Same shape mail() accepts (string or array of lines)
+     * @param bool $logBodyInDevelopment Whether to include the body in the simulated preview
+     * @param ?string $developmentBodyPreview Readable alternative to the transport body
      * @return bool Mirrors mail()'s return value (always true in development)
      */
-    function send_app_email(string $to, string $subject, string $body, $headers = ''): bool
+    function send_app_email(string $to, string $subject, string $body, $headers = '', bool $logBodyInDevelopment = true, ?string $developmentBodyPreview = null): bool
     {
         $headersText = is_array($headers) ? implode("\r\n", $headers) : (string)$headers;
 
         if (defined('APP_ENV') && APP_ENV === 'development') {
             // Truncate for the log/banner - some callers attach large base64 file bodies.
-            $bodyPreview = strlen($body) > 2000 ? substr($body, 0, 2000) . "\n... [truncated, " . strlen($body) . " bytes total]" : $body;
+            $preview = $developmentBodyPreview ?? $body;
+            $bodyPreview = !$logBodyInDevelopment ? '[Message and attachments omitted from development preview.]'
+                : (strlen($preview) > 2000 ? substr($preview, 0, 2000) . "\n... [truncated, " . strlen($preview) . " bytes total]" : $preview);
 
             error_log("DEV EMAIL (not actually sent) - To: {$to} | Subject: {$subject}\nHeaders: {$headersText}\n---\n{$bodyPreview}\n---");
 

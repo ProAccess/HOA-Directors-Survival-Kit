@@ -61,7 +61,7 @@ Supported keys:
 
 ## Parsing notes
 
-* Markers tolerate quoted and unquoted values; percent signs are preserved in unquoted widths (e.g.,     `width=20%`).
+* Markers tolerate quoted and unquoted values; percent signs are preserved in unquoted widths (e.g.,`width=20%`).
 * Leading `style` keyword is stripped from markers; stray class/id tokens are ignored.
 * Images or float-like wrappers bypass styling (markers are removed but no formatting applied) to avoid layout conflicts.
 
@@ -88,7 +88,7 @@ Start of line. {formline width=80% pdf.width=20% thickness=1px color=#aaa} End o
 This paragraph is justified with increased line height.
 ```
 
-## Known trade-offsA
+## Known trade-offs
 
 * DOCX formline width is approximate; Word collapses runs differently than HTML/PDF. The current scaling targets visual parity around 80% width but may vary with fonts or page widths.
 * Table-based DOCX lines were avoided to prevent corruption issues; inline runs are safer across Word versions.

@@ -20,6 +20,9 @@ $styles = $parse(<<<'XML'
   <w:style w:type="paragraph" w:styleId="HeadingChild"><w:basedOn w:val="Heading"/></w:style>
   <w:style w:type="character" w:styleId="Large"><w:rPr><w:sz w:val="30"/></w:rPr></w:style>
   <w:style w:type="character" w:styleId="Link"/>
+  <w:style w:type="table" w:styleId="NoSize"><w:tblStylePr w:type="firstRow"><w:rPr><w:b/></w:rPr></w:tblStylePr></w:style>
+  <w:style w:type="table" w:styleId="NoSizeChild"><w:basedOn w:val="NoSize"/></w:style>
+  <w:style w:type="table" w:styleId="Sized"><w:rPr><w:sz w:val="20"/></w:rPr></w:style>
   <w:style w:type="paragraph" w:styleId="CycleA"><w:basedOn w:val="CycleB"/></w:style>
   <w:style w:type="paragraph" w:styleId="CycleB"><w:basedOn w:val="CycleA"/></w:style>
 </w:styles>
@@ -37,6 +40,12 @@ $document = $parse(<<<'XML'
     <w:r><w:rPr><w:sz w:val="20"/></w:rPr><w:t>table-direct</w:t></w:r>
     <w:r><w:t>table-unknown</w:t></w:r>
   </w:p></w:tc></w:tr></w:tbl>
+  <w:tbl><w:tblPr><w:tblStyle w:val="NoSizeChild"/></w:tblPr><w:tr><w:tc><w:p>
+    <w:r><w:t>table-no-size</w:t></w:r>
+  </w:p></w:tc></w:tr></w:tbl>
+  <w:tbl><w:tblPr><w:tblStyle w:val="Sized"/></w:tblPr><w:tr><w:tc><w:p>
+    <w:r><w:t>table-sized</w:t></w:r>
+  </w:p></w:tc></w:tr></w:tbl>
   <w:p><w:pPr><w:pStyle w:val="CycleA"/></w:pPr><w:r><w:t>cycle</w:t></w:r></w:p>
   <w:p><w:pPr><w:pStyle w:val="Missing"/></w:pPr><w:r><w:t>missing</w:t></w:r></w:p>
   <w:p><w:r><w:rPr><w:sz w:val="invalid"/></w:rPr><w:t>invalid</w:t></w:r></w:p>
@@ -53,13 +62,14 @@ $run = static function (string $text) use ($xp): DOMElement {
     }
     return $node;
 };
-foreach (['default' => 24, 'heading' => 36, 'link' => 36, 'character' => 30, 'direct' => 28, 'table-direct' => 20, 'missing' => 24] as $text => $expected) {
+foreach (['default' => 24, 'heading' => 36, 'link' => 36, 'character' => 30, 'direct' => 28,
+    'table-direct' => 20, 'table-unknown' => 24, 'table-no-size' => 24, 'missing' => 24] as $text => $expected) {
     $actual = $resolver->resolve($run($text));
     $ok = $actual === $expected;
     echo ($ok ? 'PASS ' : 'FAIL ') . "$text: expected $expected, got $actual\n";
     $failures += (int)!$ok;
 }
-foreach (['table-unknown', 'cycle', 'invalid'] as $text) {
+foreach (['table-sized', 'cycle', 'invalid'] as $text) {
     try {
         $resolver->resolve($run($text));
         echo "FAIL $text: expected an error\n";
@@ -98,6 +108,13 @@ try {
     $failures++;
 } catch (RuntimeException $error) {
     echo "PASS implicit table style: {$error->getMessage()}\n";
+}
+try {
+    (new WordRunSizeResolver($tableStyles))->resolve($run('table-unknown'));
+    echo "FAIL undefined table style with size-bearing default: expected an error\n";
+    $failures++;
+} catch (RuntimeException $error) {
+    echo "PASS undefined table style with size-bearing default: {$error->getMessage()}\n";
 }
 
 $outputFile = tempnam(sys_get_temp_dir(), 'hoa-word-size-');

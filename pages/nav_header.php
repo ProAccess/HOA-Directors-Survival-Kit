@@ -74,7 +74,21 @@
                 <li class="nav-item"> <a class="nav-link" href="/index.php">Home</a> </li>
                 <!-- <li class="nav-item"> <a class="nav-link" href="/pages/pdfexamples.php">Example Documents</a> </li> -->
                 <li class="nav-item"> <a class="nav-link" href="/pages/profiler_form.php">Create Documents</a> </li>
-                <li class="nav-item"> <a class="nav-link" href="/pages/contact.php?return_url=<?php echo htmlspecialchars(rawurlencode($_SERVER['REQUEST_URI'] ?? '/index.php'), ENT_QUOTES, 'UTF-8'); ?>">Contact</a> </li>
+                <li class="nav-item"> <a id="contact-nav-link" class="nav-link" href="/pages/contact.php?return_url=<?php echo htmlspecialchars(rawurlencode($_SERVER['REQUEST_URI'] ?? '/index.php'), ENT_QUOTES, 'UTF-8'); ?>">Contact</a> </li>
+                <script>
+                    (function () {
+                        const link = document.getElementById('contact-nav-link');
+                        function updateContext() {
+                            if (!window.hoaRequestUrl) return;
+                            const url = new URL(link.href);
+                            url.searchParams.delete('hoa_assn');
+                            link.href = window.hoaRequestUrl(url.href);
+                        }
+                        for (const event of ['pointerdown', 'click', 'auxclick', 'contextmenu']) {
+                            link.addEventListener(event, updateContext);
+                        }
+                    }());
+                </script>
             </ul>
 
             <?php
@@ -170,7 +184,7 @@
                 <button type="button" class="close" data-dismiss="alert">&times;</button>
                 <strong>&#128231; Dev mode - email simulated, not actually sent:</strong><br>
                 <strong>To:</strong> <?php echo htmlspecialchars($simulatedEmail['to']); ?><br>
-                <strong>Subject:</strong> <?php echo htmlspecialchars($simulatedEmail['subject']); ?><br>
+                <strong>Subject:</strong> <?php echo htmlspecialchars(mb_decode_mimeheader($simulatedEmail['subject']), ENT_QUOTES, 'UTF-8'); ?><br>
                 <strong>Body:</strong><br><?php echo htmlspecialchars($simulatedEmail['body']); ?>
             </div>
         <?php endforeach; ?>

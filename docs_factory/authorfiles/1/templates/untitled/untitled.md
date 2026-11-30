@@ -1,6 +1,8 @@
 # Your Markdown text here...
 
-[ ] What you enter here as *Markdown* text will appear in the *Preview* pane on the right, formatted almost as it will appear when published. You will see a more precise representation of how your document will appear when you test your template using the *Test Publish* tab above.
+☐ test
+
+What you enter here as *Markdown* text will appear in the *Preview* pane on the right, formatted almost as it will appear when published. You will see a more precise representation of how your document will appear when you test your template using the *Test Publish* tab above.
 
 The *beauty* of creating documents in this Markdown format is that **it is readable and editable by humans *and* AI agents** and software applications and can then be output in a variety of formats, such as Word documents, Web (html), PDF, or other formats. It is also customizable.
 

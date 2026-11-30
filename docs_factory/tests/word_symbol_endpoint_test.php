@@ -7,6 +7,22 @@ $sessionDir = sys_get_temp_dir() . '/' . $name;
 if (!mkdir($dir) || !mkdir($sessionDir)) throw new RuntimeException('Cannot create endpoint test directories.');
 $input = $dir . '/Fixture.Rmd';
 $output = $dir . '/Fixture.docx';
+require_once $root . '/vendor/autoload.php';
+$assembler = file_get_contents($root . '/docs_factory/utilities/file_functions.php');
+foreach ([
+    ['function normalizeRmdTextForLatex(', 'function getPublicationPreparationSnapshot('],
+    ['function prepareRmdDocument(', "/**\n * Converts an Rmd"],
+    ['function strip_yaml_front_matter(', '/* function convert_format_indicators'],
+] as [$start, $end]) {
+    $from = strpos($assembler, $start);
+    $to = $from === false ? false : strpos($assembler, $end, $from);
+    if ($from === false || $to === false) throw new RuntimeException('Cannot locate production Rmd preparation.');
+    eval(substr($assembler, $from, $to - $from));
+}
+function getFileOperationBasePath($assn_ID) { global $dir; return $dir . '/'; }
+function validatePath($path) { return $path; }
+function preprocess_images_for_pandoc_php($content) { return $content; }
+function processYamlTemplateExpressions($content, $assn_ID) { return $content; }
 $run = static function () use ($root, $name, $sessionDir): array {
     $bootstrap = 'session_save_path(' . var_export($sessionDir, true) . ');'
         . 'session_id("fixture"); session_start();'
@@ -28,7 +44,20 @@ $run = static function () use ($root, $name, $sessionDir): array {
     return $result;
 };
 try {
-    file_put_contents($input, "---\ntitle: Symbol fixture\ntoc: false\ncover: false\n---\n\n[Vote ☑(1.3)](https://example.com) {style size=14pt}\n");
+    $yaml = "---\ntitle: Symbol fixture\ntoc: false\ncover: false\n---\n";
+    $body = "☐ Test\n☑ Test\n☐(s1.5) Test\n☐(s1.5, c#00ffff) Test\n"
+        . "\n☒ ▢ [Vote ☑(1.3)](https://example.com) `☐(s1.5)`\n"
+        . "\n| Mark | Choice |\n|---|---|\n| ☐ | Default table size |\n";
+    file_put_contents($dir . '/Fixture.md', $body);
+    file_put_contents($dir . '/Fixture.yaml', $yaml);
+    $prepared = prepareRmdDocument('1', 'Fixture.md', 'Fixture.yaml', 'Fixture.Rmd', $yaml);
+    if (empty($prepared['success']) || !str_contains(file_get_contents($input), $body)) {
+        throw new RuntimeException('Rmd preparation did not preserve the source symbols and options: ' . json_encode($prepared));
+    }
+    $cached = prepareRmdDocument('1', 'Fixture.md', 'Fixture.yaml', 'Fixture.Rmd', $yaml);
+    if (empty($cached['success']) || empty($cached['cacheHit']) || !str_contains(file_get_contents($input), $body)) {
+        throw new RuntimeException('Cached Rmd did not preserve the source symbols and options.');
+    }
     $result = $run();
     if (!$result['success']) throw new RuntimeException('Endpoint failed: ' . $result['message']);
     $zip = new ZipArchive();
@@ -36,13 +65,38 @@ try {
     $doc = $zip->getFromName('word/document.xml');
     $font = $zip->getFromName('word/fontTable.xml');
     $zip->close();
-    if (!str_contains($doc, 'HOA Inline Symbols') || str_contains($doc, 'HOASym_')
-        || !str_contains($font, 'w:subsetted="1"')) {
+    $xml = new DOMDocument();
+    if (!$xml->loadXML($doc)) throw new RuntimeException('Cannot parse Word document XML.');
+    $xpath = new DOMXPath($xml);
+    $xpath->registerNamespace('w', 'http://schemas.openxmlformats.org/wordprocessingml/2006/main');
+    $runs = $xpath->query('//w:r[w:rPr/w:rFonts[@w:ascii="HOA Inline Symbols"]]');
+    $glyphs = '';
+    $colored = false;
+    $sizes = [];
+    foreach ($runs as $runNode) {
+        $glyphs .= $xpath->evaluate('string(w:t)', $runNode);
+        $sizes[] = (int)$xpath->evaluate('string(w:rPr/w:sz/@w:val)', $runNode);
+        if ($xpath->evaluate('string(w:rPr/w:color/@w:val)', $runNode) === '00FFFF'
+            && $xpath->evaluate('string(w:t)', $runNode) === '☐') $colored = true;
+    }
+    if ($glyphs !== '☐☑☐☐☒▢☑☐' || !$colored || str_contains($doc, 'HOASym_')
+        || $sizes[0] <= 0 || abs($sizes[2] / $sizes[0] - 1.5 / 1.15) > 0.06
+        || $sizes[2] !== $sizes[3]
+        || !str_contains($doc, '☐(s1.5)') || !str_contains($font, 'w:subsetted="1"')) {
         throw new RuntimeException('Endpoint did not finalize Word symbol formatting.');
     }
-    echo "PASS actual publishing endpoint produces a finalized Word symbol\n";
+    $tableSize = $xpath->evaluate('string(//w:tbl//w:r[w:t="☐"]/w:rPr/w:sz/@w:val)');
+    if ((int)$tableSize !== $sizes[0]) {
+        throw new RuntimeException('Table symbol did not inherit the surrounding default text size.');
+    }
+    echo "PASS source preparation, cache reuse, and Word publishing preserve and format symbols\n";
+    echo "PASS table symbol without an explicit font size uses normal Word style inheritance\n";
     $before = hash_file('sha256', $output);
-    file_put_contents($input, "---\ntitle: Symbol fixture\ntoc: false\ncover: false\n---\n\nInvalid ☐(s0)\n");
+    file_put_contents($dir . '/Fixture.md', "Invalid ☐(s0)\n");
+    $invalid = prepareRmdDocument('1', 'Fixture.md', 'Fixture.yaml', 'Fixture.Rmd', $yaml);
+    if (empty($invalid['success']) || !str_contains(file_get_contents($input), '☐(s0)')) {
+        throw new RuntimeException('Rmd preparation did not preserve invalid options for validation.');
+    }
     $result = $run();
     if ($result['success'] || !str_contains($result['message'], 'inline symbol')
         || hash_file('sha256', $output) !== $before) {
@@ -50,9 +104,14 @@ try {
     }
     echo "PASS actual publishing endpoint rejects invalid options instead of serving stale output\n";
 } finally {
-    foreach ([$input, $output, $sessionDir . '/sess_fixture'] as $file) {
+    foreach ([$input, $output, $dir . '/Fixture.md', $dir . '/Fixture.yaml', $sessionDir . '/sess_fixture'] as $file) {
         if (file_exists($file) && !unlink($file)) error_log("Cannot remove test file $file");
     }
+    $cacheDir = \HOAKit\PublicationPreparationCache::directoryForStorageRoot($dir . '/');
+    foreach (glob($cacheDir . '/*.json') ?: [] as $file) {
+        if (!unlink($file)) error_log("Cannot remove test cache file $file");
+    }
+    if (is_dir($cacheDir) && !rmdir($cacheDir)) error_log("Cannot remove test cache directory $cacheDir");
     if (!rmdir($dir)) error_log("Cannot remove test directory $dir");
     if (!rmdir($sessionDir)) error_log("Cannot remove test directory $sessionDir");
 }

@@ -79,6 +79,8 @@ RUN Rscript -e "install.packages(c('rmarkdown','knitr','tinytex','ggplot2'), rep
 RUN a2enmod rewrite headers
 COPY docker/catalog-import.conf /etc/apache2/conf-available/hoakit-catalog-import.conf
 RUN a2enconf hoakit-catalog-import
+COPY docker/contact-upload.conf /etc/apache2/conf-available/hoakit-contact-upload.conf
+RUN a2enconf hoakit-contact-upload
 
 # Apache's default Timeout (60s) governs how long it waits for PHP to produce ANY output.
 # runAiSourceDiscovery (legal_maint.php) and the Verify/Generate legal-check actions run

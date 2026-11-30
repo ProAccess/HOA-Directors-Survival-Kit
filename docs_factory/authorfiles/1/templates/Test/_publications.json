@@ -1,0 +1,16 @@
+{
+    "template_id": "test",
+    "template_label": "Test",
+    "primary_publication": "test",
+    "publications": [
+        {
+            "id": "test",
+            "label": "Test",
+            "entry_file": "Test.md",
+            "yaml_file": "Test_YAML.yaml",
+            "type": "publication",
+            "special_label": "",
+            "special_description": ""
+        }
+    ]
+}
