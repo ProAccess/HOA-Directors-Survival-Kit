@@ -94,6 +94,11 @@ Pandoc; the editor reads the same setting. Use an ordinary decimal number greate
 include quotes or units. An invalid or missing setting stops publishing with an
 administrator message; individual symbol size options still override it.
 
+The JSON file contains only the default multiplier; JSON does not support comments.
+The Lua filters and shared syntax helper under `gendocs/` handle publishing, while
+`js/inline-symbol-preview.js` handles the editor preview. Word postprocessors embed
+and apply the symbol font; the PDF header helper selects the appropriate TeX renderer.
+
 Ordinary parentheticals such as `☐(optional)` remain visible. Inline and fenced
 code, image descriptions, and existing image-based checkboxes are not converted.
 Options that look like symbol formatting but are invalid stop Word, PDF, or HTML publishing

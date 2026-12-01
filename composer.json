@@ -9,6 +9,7 @@
     },
     "autoload": {
         "psr-4": {
+            "HOAKit\\MakeupStyles\\": "docs_factory/gendocs/makeup_styles/",
             "HOAKit\\": "docs_factory/src/"
         }
     },

@@ -1,3 +1,5 @@
+-- Shared Pandoc parser for inline ballot-symbol options in HTML, Word, and PDF output.
+-- Reads the default size from inline-symbol-default.json and leaves code and images alone.
 local M = {}
 
 local symbols = { "☐", "☑", "☒", "▢" }

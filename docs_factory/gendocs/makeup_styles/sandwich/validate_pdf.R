@@ -1,4 +1,4 @@
-validateMarkdownStylePdf <- function(pdfPath) {
+validateSandwichPdf <- function(pdfPath) {
   base <- tools::file_path_sans_ext(pdfPath)
   logPath <- paste0(base, ".log")
   auxPath <- paste0(base, ".aux")

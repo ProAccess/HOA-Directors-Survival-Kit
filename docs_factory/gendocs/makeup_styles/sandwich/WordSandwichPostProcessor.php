@@ -1,10 +1,11 @@
 <?php
 
-namespace HOAKit;
+namespace HOAKit\MakeupStyles\sandwich;
 
 use DOMDocument;
 use DOMElement;
 use DOMXPath;
+use HOAKit\WordRunSizeResolver;
 use JsonException;
 use RuntimeException;
 use ZipArchive;

@@ -1,5 +1,5 @@
-renderMarkdownStylePdf <- function(input, outputFormat, keepTex, validatorPath) {
-  source(validatorPath, local = TRUE)
+renderMarkdownStylePdf <- function(input, outputFormat, keepTex, validate) {
+  if (!is.function(validate)) stop("HOA_MARKDOWN_STYLE_ERROR: A PDF validator function is required.", call. = FALSE)
   input <- normalizePath(input, mustWork = TRUE)
   directory <- dirname(input)
   staged <- tempfile(".hoa-style-", tmpdir = directory, fileext = ".pdf")
@@ -19,7 +19,7 @@ renderMarkdownStylePdf <- function(input, outputFormat, keepTex, validatorPath) 
   }, add = TRUE)
   output <- rmarkdown::render(input, output_format = outputFormat,
                               output_file = basename(staged), output_dir = directory)
-  validateMarkdownStylePdf(output)
+  validate(output)
   if (isTRUE(keepTex)) {
     tex <- paste0(stageBase, ".tex")
     if (!file.exists(tex) || !file.rename(tex, paste0(targetBase, ".tex"))) {

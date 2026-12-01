@@ -23,8 +23,14 @@ function getFileOperationBasePath($assn_ID) { global $dir; return $dir . '/'; }
 function validatePath($path) { return $path; }
 function preprocess_images_for_pandoc_php($content) { return $content; }
 function processYamlTemplateExpressions($content, $assn_ID) { return $content; }
-$run = static function () use ($root, $name, $sessionDir): array {
-    $bootstrap = 'session_save_path(' . var_export($sessionDir, true) . ');'
+$run = static function (bool $withoutStyleAutoload = false) use ($root, $name, $sessionDir): array {
+    $bootstrap = $withoutStyleAutoload
+        ? '$loader = require ' . var_export($root . '/vendor/autoload.php', true) . ';'
+            . '$loader->unregister(); spl_autoload_register(static function($class) use ($loader) {'
+            . 'if ($class !== ' . var_export(\HOAKit\MakeupStyles\sandwich\WordSandwichPostProcessor::class, true)
+            . ') $loader->loadClass($class); });'
+        : '';
+    $bootstrap .= 'session_save_path(' . var_export($sessionDir, true) . ');'
         . 'session_id("fixture"); session_start();'
         . '$_SESSION=["login"=>true,"uid"=>1,"author_id"=>"1","is_author"=>true,"is_author_mode"=>true]; session_write_close();'
         . '$_SERVER["REQUEST_METHOD"]="POST"; $_SERVER["HTTP_HOST"]="proaccess:8890";'
@@ -112,6 +118,11 @@ try {
         throw new RuntimeException('Styled Word publishing lost the paragraph layout, link, or note.');
     }
     echo "PASS actual Word endpoint publishes styled paragraphs with symbols, links, and footnotes\n";
+    $result = $run(true);
+    if (!empty($result['success']) || !str_contains($result['message'] ?? '', 'Regenerate the Composer autoloader')) {
+        throw new RuntimeException('Missing style autoloading was not reported: ' . json_encode($result));
+    }
+    echo "PASS missing style autoloading reports a clear Word publishing error\n";
     $before = hash_file('sha256', $output);
     file_put_contents($dir . '/Fixture.md', "Invalid ☐(s0)\n");
     $invalid = prepareRmdDocument('1', 'Fixture.md', 'Fixture.yaml', 'Fixture.Rmd', $yaml);

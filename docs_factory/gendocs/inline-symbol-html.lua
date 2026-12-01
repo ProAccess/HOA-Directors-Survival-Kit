@@ -1,3 +1,5 @@
+-- Pandoc HTML filter: formats inline ballot symbols and embeds their font in published pages.
+-- Symbol syntax and defaults are shared with the Word and PDF filters.
 local script_dir = PANDOC_SCRIPT_FILE:match("^(.*[/\\])") or ""
 local syntax = dofile(script_dir .. "inline-symbol-syntax.lua")
 local used = false

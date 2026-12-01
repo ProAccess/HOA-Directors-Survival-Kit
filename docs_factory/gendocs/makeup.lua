@@ -1664,7 +1664,7 @@ function Pandoc(doc)
     doc.blocks = style_publication_tables(doc)
     if sandwich_used and FORMAT:match('latex') then
         local definition = sandwich_definition()
-        local path = definition.directory .. '/makeup_styles/sandwich.tex'
+        local path = definition.directory .. '/makeup_styles/sandwich/sandwich.tex'
         if path:find('[{}\r\n]') then
             error('HOA_MARKDOWN_STYLE_ERROR: The PDF style path contains unsupported characters.', 0)
         end

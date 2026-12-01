@@ -2,7 +2,7 @@
 
 require_once dirname(__DIR__, 2) . '/vendor/autoload.php';
 
-use HOAKit\WordSandwichPostProcessor;
+use HOAKit\MakeupStyles\sandwich\WordSandwichPostProcessor;
 use HOAKit\WordSymbolFontEmbedder;
 use HOAKit\WordSymbolPostProcessor;
 

@@ -1364,10 +1364,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $templatePath = "../../../../gendocs/templates/eisvogel.latex";
             $pdfHeaderInclude = rtrim($path_gendocs_abs, '/') . '/css-md/pdf.tex';
             require_once __DIR__ . '/inline_symbol_pdf_header.php';
-            require_once __DIR__ . '/../gendocs/makeup_styles/pdf_header.php';
+            require_once __DIR__ . '/../gendocs/makeup_styles/sandwich/pdf_header.php';
             try {
                 $pdfSymbolHeader = createInlineSymbolPdfHeader(dirname(__DIR__) . '/gendocs');
-                $pdfStyleHeader = createMarkdownStylePdfHeader(dirname(__DIR__) . '/gendocs');
+                $pdfStyleHeader = createSandwichPdfHeader(dirname(__DIR__) . '/gendocs');
             } catch (RuntimeException $error) {
                 if (isset($pdfSymbolHeader) && file_exists($pdfSymbolHeader) && !unlink($pdfSymbolHeader)) {
                     error_log("Cannot remove temporary PDF symbol header: $pdfSymbolHeader");
@@ -1389,8 +1389,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pdfSymbolFilterArg = '--lua-filter=' . dirname(__DIR__) . '/gendocs/inline-symbol-pdf.lua';
             $pdfSymbolHeaderArg = '--include-in-header=' . $pdfSymbolHeader;
             $pdfStyleHeaderArg = '--include-in-header=' . $pdfStyleHeader;
-            $pdfStyleRenderer = dirname(__DIR__) . '/gendocs/makeup_styles/render_pdf.R';
-            $pdfStyleValidator = dirname(__DIR__) . '/gendocs/makeup_styles/validate_pdf.R';
+            $pdfStyleRenderer = dirname(__DIR__) . '/gendocs/makeup_styles/common_helpers/render_pdf.R';
+            $pdfStyleValidator = dirname(__DIR__) . '/gendocs/makeup_styles/sandwich/validate_pdf.R';
             $luaFilters = "c(" . json_encode($chapterLinkFilterArg, JSON_UNESCAPED_SLASHES) . ", '--lua-filter=../../../../gendocs/place-image.lua', '--lua-filter=../../../../gendocs/makeup.lua', "
                 . json_encode($pdfSymbolFilterArg, JSON_UNESCAPED_SLASHES) . ", "
                 . json_encode($pdfSymbolHeaderArg, JSON_UNESCAPED_SLASHES) . ", "
@@ -1436,12 +1436,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 
                 # Use YAML front matter configuration (including eisvogel template and Lua filters)
                 source(%s)
+                source(%s)
                 renderMarkdownStylePdf('%s', rmarkdown::pdf_document(
                                      keep_tex = %s,
                                      template = '%s',
                                      includes = rmarkdown::includes(in_header = '%s'),
                                      pandoc_args = %s
-                                 ), %s, %s)
+                                 ), %s, validateSandwichPdf)
 
             }, error = function(e) {
                 # Specialized error handling for PDF
@@ -1461,13 +1462,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $rInputPath,           // File being processed (may be temporary)
                 $rInputPath,           // For YAML check - properly quoted for R
                 json_encode($pdfStyleRenderer, JSON_UNESCAPED_SLASHES),
+                json_encode($pdfStyleValidator, JSON_UNESCAPED_SLASHES),
                 $rInputPath,           // For rendering - properly quoted for R
                 $keepTexR,             // keep_tex flag derived from cleanup/debug config
                 $templatePath,
                 $pdfHeaderInclude,
                 $luaFilters,
-                $keepTexR,
-                json_encode($pdfStyleValidator, JSON_UNESCAPED_SLASHES)
+                $keepTexR
             );
         } else {
             // DOCX via RMarkdown: apply reference palette/template through reference_docx
@@ -2502,6 +2503,7 @@ LUA;
                 cat('[RECOVERY] Working directory set to:', getwd(), '\\n')
                 
                 source(%s)
+                source(%s)
                 renderMarkdownStylePdf('%s',
                                  rmarkdown::pdf_document(
                                      keep_tex = %s,
@@ -2509,13 +2511,14 @@ LUA;
                                      includes = rmarkdown::includes(in_header = '%s'),
                                      latex_engine = 'xelatex',
                                      pandoc_args = c(%s, '--pdf-engine-opt=-shell-escape', '--lua-filter=../../../../gendocs/place-image.lua', '--lua-filter=../../../../gendocs/makeup.lua', %s, %s, %s, '--lua-filter=../../../../gendocs/sectionator.lua', '--lua-filter=../../../../gendocs/index.lua', %s)
-                                 ), %s, %s)
+                                 ), %s, validateSandwichPdf)
             }, error = function(e) {
                 cat('RECOVERY ERROR:', e\$message, '\\n')
                 quit(status = 1)
             })",
                 $workingDirectory,  // Use same working directory as main conversion
                 json_encode($pdfStyleRenderer, JSON_UNESCAPED_SLASHES),
+                json_encode($pdfStyleValidator, JSON_UNESCAPED_SLASHES),
                 $rInputPath,
                 $keepTexR,
                 $templatePath,
@@ -2525,8 +2528,7 @@ LUA;
                 json_encode($pdfSymbolHeaderArg, JSON_UNESCAPED_SLASHES),
                 json_encode($pdfStyleHeaderArg, JSON_UNESCAPED_SLASHES),
                 json_encode($indexFeatureMetaArg, JSON_UNESCAPED_SLASHES),
-                $keepTexR,
-                json_encode($pdfStyleValidator, JSON_UNESCAPED_SLASHES)
+                $keepTexR
             );
 
             $escapedRecoveryExpression = escapeshellarg($recoveryExpression);
@@ -3470,7 +3472,10 @@ $(document).ready(function() {
 
         if ($response['success'] && $outputFileExtension === 'docx') {
             try {
-                $styleProcessor = new \HOAKit\WordSandwichPostProcessor(
+                if (!class_exists(\HOAKit\MakeupStyles\sandwich\WordSandwichPostProcessor::class)) {
+                    throw new RuntimeException('Word style autoloading is unavailable. Regenerate the Composer autoloader.');
+                }
+                $styleProcessor = new \HOAKit\MakeupStyles\sandwich\WordSandwichPostProcessor(
                     __DIR__ . '/../gendocs/makeup_styles/markdown_styles.json'
                 );
                 $styleCount = $styleProcessor->process($actualOutputPath, $selectedRef ?? null);

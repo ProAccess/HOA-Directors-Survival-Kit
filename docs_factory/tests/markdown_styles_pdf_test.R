@@ -1,7 +1,7 @@
 root <- normalizePath("docs_factory", mustWork = TRUE)
 gendocs <- file.path(root, "gendocs")
-source(file.path(gendocs, "makeup_styles", "render_pdf.R"))
-validator <- file.path(gendocs, "makeup_styles", "validate_pdf.R")
+source(file.path(gendocs, "makeup_styles", "common_helpers", "render_pdf.R"))
+source(file.path(gendocs, "makeup_styles", "sandwich", "validate_pdf.R"))
 filter <- file.path(gendocs, "makeup.lua")
 
 for (engine in c("pdflatex", "xelatex")) {
@@ -19,7 +19,7 @@ for (engine in c("pdflatex", "xelatex")) {
     pandoc_args = paste0("--lua-filter=", filter)
   )
   tryCatch({
-    renderMarkdownStylePdf(input, format, FALSE, validator)
+    renderMarkdownStylePdf(input, format, FALSE, validateSandwichPdf)
     if (!file.exists(output)) stop("The PDF was not created.")
     text <- system2("pdftotext", c("-layout", shQuote(output), "-"), stdout = TRUE)
     text <- paste(text, collapse = " ")
@@ -34,18 +34,38 @@ for (engine in c("pdflatex", "xelatex")) {
       latex_engine = engine, keep_tex = TRUE,
       pandoc_args = paste0("--lua-filter=", filter)
     )
-    renderMarkdownStylePdf(input, keepFormat, TRUE, validator)
+    validated <- FALSE
+    renderMarkdownStylePdf(input, keepFormat, TRUE, function(pdf) {
+      validateSandwichPdf(pdf)
+      validated <<- TRUE
+    })
+    if (!validated) stop("The supplied PDF validator was not called.")
     if (!file.exists(paste0(tools::file_path_sans_ext(input), ".tex"))) {
       stop("Requested TeX output was not preserved.")
     }
     writeLines("previous output", output)
+    if (engine == "pdflatex") {
+      failure <- tryCatch({
+        renderMarkdownStylePdf(input, format, FALSE, function(pdf) stop("Custom validator failed."))
+        NULL
+      }, error = identity)
+      if (!inherits(failure, "error") || !grepl("Custom validator failed.", conditionMessage(failure), fixed = TRUE) ||
+          !identical(readLines(output, warn = FALSE), "previous output")) {
+        stop("A custom validator failure did not preserve the previous PDF.")
+      }
+      failure <- tryCatch(renderMarkdownStylePdf(input, format, FALSE, NULL), error = identity)
+      if (!inherits(failure, "error") || !grepl("validator function is required", conditionMessage(failure), fixed = TRUE)) {
+        stop("A missing PDF validator did not fail explicitly.")
+      }
+      cat("PASS reusable renderer rejects invalid and failing validators without replacing output\n")
+    }
     writeLines(c(
       "---", "title: PDF Overflow Test", "---", "",
       paste0("{style pstyle=sandwich}A note.^[The note survives.] ",
              paste(rep("X", 500), collapse = "")), ""
     ), input)
     failure <- tryCatch({
-      renderMarkdownStylePdf(input, format, FALSE, validator)
+      renderMarkdownStylePdf(input, format, FALSE, validateSandwichPdf)
       NULL
     }, error = identity)
     if (!inherits(failure, "error") || !grepl("wider than", conditionMessage(failure), fixed = TRUE)) {
@@ -62,19 +82,18 @@ for (engine in c("pdflatex", "xelatex")) {
   })
 }
 
-source(validator)
 base <- tempfile("hoa-style-position-")
 tryCatch({
   writeLines(c("HOA-SANDWICH-BEGIN", "HOA-SANDWICH-END", "HOA-SANDWICH-POS 1 11 100"), paste0(base, ".log"))
   writeLines(c("\\zref@newlabel{hoa-sandwich-1-start}{\\posx{10}\\posy{20}\\abspage{1}}",
                "\\zref@newlabel{hoa-sandwich-1-end}{\\posx{20}\\posy{20}\\abspage{1}}"), paste0(base, ".aux"))
-  failure <- tryCatch(validateMarkdownStylePdf(paste0(base, ".pdf")), error = identity)
+  failure <- tryCatch(validateSandwichPdf(paste0(base, ".pdf")), error = identity)
   if (!inherits(failure, "error") || !grepl("did not converge", conditionMessage(failure), fixed = TRUE)) {
     stop("Nonconverged PDF positions did not fail.")
   }
   writeLines("No named styles.", paste0(base, ".log"))
   unlink(paste0(base, ".aux"))
-  if (!identical(validateMarkdownStylePdf(paste0(base, ".pdf")), 0L)) {
+  if (!identical(validateSandwichPdf(paste0(base, ".pdf")), 0L)) {
     stop("An unstyled PDF incorrectly requires a style auxiliary file.")
   }
   cat("PASS position convergence and unstyled auxiliary handling\n")

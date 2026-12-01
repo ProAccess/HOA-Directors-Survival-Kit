@@ -1,12 +1,13 @@
 <?php
 
-function createMarkdownStylePdfHeader(string $gendocs): string
+function createSandwichPdfHeader(string $gendocs): string
 {
-    $directory = realpath($gendocs . '/makeup_styles');
+    $stylesDirectory = realpath($gendocs . '/makeup_styles');
+    $directory = $stylesDirectory === false ? false : realpath($stylesDirectory . '/sandwich');
     if ($directory === false || preg_match('/[{}%#\\\\\r\n]/', $directory)) {
         throw new RuntimeException('The PDF style resource path is unavailable or contains unsupported characters.');
     }
-    $catalog = file_get_contents($directory . '/markdown_styles.json');
+    $catalog = file_get_contents($stylesDirectory . '/markdown_styles.json');
     if ($catalog === false || !is_readable($directory . '/sandwich.tex')) {
         throw new RuntimeException('Cannot read the PDF style resources.');
     }

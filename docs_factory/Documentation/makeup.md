@@ -40,7 +40,9 @@ In HTML and Word, the lines follow the content width until the text wraps. In PD
 
 The style is for ordinary paragraphs, not headings, lists, images, or floating content. Do not combine it with a non-centered alignment. Unsupported style names, contexts, and output formats produce an explicit publishing error.
 
-The shared settings are in [`markdown_styles.json`](../gendocs/makeup_styles/markdown_styles.json); the PDF helper files are in the same folder. Word output uses a centered, auto-width, one-cell table and the named paragraph style in the selected reference template. A custom reference template must contain a paragraph style named `sandwich`. Border and spacing settings are applied by the Word postprocessor.
+The shared settings are in [`markdown_styles.json`](../gendocs/makeup_styles/markdown_styles.json). Sandwich-specific Word and PDF helpers are in [`sandwich/`](../gendocs/makeup_styles/sandwich/); reusable PDF rendering is in [`common_helpers/`](../gendocs/makeup_styles/common_helpers/). The renderer accepts a validation function so callers can apply the checks needed by their styles before replacing a PDF. Word output uses a centered, auto-width, one-cell table and the named paragraph style in the selected reference template. A custom reference template must contain a paragraph style named `sandwich`. Border and spacing settings are applied by the Word postprocessor.
+
+Style-specific PHP classes use the `HOAKit\MakeupStyles` Composer namespace, with subnamespaces matching their style folders. After deploying a change to this mapping, run `composer install --no-dev --optimize-autoloader --no-interaction` in the server's app container: the server's `vendor/` folder is not copied by the deploy script. Until its autoloader is updated, Word publishing reports an error.
 
 ### Formline marker
 

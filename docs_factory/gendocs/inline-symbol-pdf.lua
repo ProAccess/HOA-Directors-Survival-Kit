@@ -1,3 +1,5 @@
+-- Pandoc PDF filter: converts inline ballot symbols to LaTeX commands consumed by
+-- the pdfLaTeX or XeLaTeX symbol header.
 local script_dir = PANDOC_SCRIPT_FILE:match("^(.*[/\\])") or ""
 local syntax = dofile(script_dir .. "inline-symbol-syntax.lua")
 local codes = { ["☐"] = "2610", ["☑"] = "2611", ["☒"] = "2612", ["▢"] = "25A2" }

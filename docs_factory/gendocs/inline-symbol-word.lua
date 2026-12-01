@@ -1,3 +1,5 @@
+-- Pandoc Word filter: marks inline ballot symbols for formatting and font embedding
+-- by WordSymbolPostProcessor after the DOCX is generated.
 local script_dir = PANDOC_SCRIPT_FILE:match("^(.*[/\\])") or ""
 local syntax = dofile(script_dir .. "inline-symbol-syntax.lua")
 local next_id = 1000000000

@@ -8,6 +8,7 @@ use DOMXPath;
 use RuntimeException;
 use ZipArchive;
 
+/** Embeds the licensed inline-symbol font in a generated Word document. */
 final class WordSymbolFontEmbedder
 {
     private const W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';

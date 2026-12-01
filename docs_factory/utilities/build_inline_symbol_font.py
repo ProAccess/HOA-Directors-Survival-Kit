@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build an isolated symbol font from Noto Sans Symbols 2."""
+"""Build the bundled Word/HTML or XeLaTeX inline-symbol font from Noto Sans Symbols 2."""
 
 import argparse
 from pathlib import Path

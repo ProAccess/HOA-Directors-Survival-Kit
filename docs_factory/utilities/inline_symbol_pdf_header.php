@@ -1,5 +1,6 @@
 <?php
 
+/** Creates the temporary, engine-specific TeX header used to publish inline symbols in PDF. */
 function createInlineSymbolPdfHeader(string $gendocs): string
 {
     $directory = realpath($gendocs);

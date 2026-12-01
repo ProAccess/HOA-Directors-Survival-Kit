@@ -8,6 +8,7 @@ use DOMXPath;
 use RuntimeException;
 use ZipArchive;
 
+/** Applies temporary symbol and paragraph-formatting markers in generated Word documents. */
 final class WordSymbolPostProcessor
 {
     private const W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';

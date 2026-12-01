@@ -1,3 +1,4 @@
+// Formats inline ballot symbols in the editor preview, matching the publishing syntax.
 (function (root, factory) {
     const api = factory();
     if (typeof module === 'object' && module.exports) module.exports = api;
