@@ -4,7 +4,7 @@
 # - No `db` service: the VPS already runs native MySQL 8.0 on 127.0.0.1:3306;
 #   containerizing a second MySQL would duplicate/orphan data.
 # - network_mode: host: lets the container reach that native MySQL at 127.0.0.1
-#   without host.docker.internal/extra_hosts plumbing, and exposes port 80 directly.
+#   without host.docker.internal/extra_hosts plumbing; Apache listens on loopback.
 # - Bind-mounts the live repo root (same path deploy.sh rsyncs into) instead of
 #   baking code into the image, so the existing rsync deploy workflow is unchanged;
 #   this image only replaces what runs PHP/Apache/R, not how code gets onto the box.
@@ -60,6 +60,12 @@ services:
       AI_TIMEOUT_SECS: ${AI_TIMEOUT_SECS:-45}
     volumes:
       - ./:/var/www/html
+      - type: bind
+        source: ./docker/apache-ports-prod.conf
+        target: /etc/apache2/ports.conf
+        read_only: true
+        bind:
+          create_host_path: false
       # Runtime data lives outside the code tree, in HOAKIT_DATA_ROOT, so a code deploy
       # can never reach it (moved there once by `./deploy.sh --relocate-data`). Mounted at
       # the same container paths, so app paths and URLs are unchanged. create_host_path:

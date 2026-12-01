@@ -43,7 +43,7 @@ output:
   html_document:
     pandoc_args:
       - '--lua-filter=../../../../gendocs/place-image.lua'
-      - '--lua-filter=../../../../gendocs/facelift.lua'
+      - '--lua-filter=../../../../gendocs/makeup.lua'
       - '--lua-filter=../../../../gendocs/sectionator.lua'
     toc: true
     toc_depth: 3
@@ -56,7 +56,7 @@ output:
   pdf_document:
     pandoc_args:
       - '--lua-filter=../../../../gendocs/place-image.lua'
-      - '--lua-filter=../../../../gendocs/facelift.lua'
+      - '--lua-filter=../../../../gendocs/makeup.lua'
       - '--lua-filter=../../../../gendocs/sectionator.lua'
       - '--lua-filter=../../../../gendocs/index.lua'
     toc: true
@@ -68,7 +68,7 @@ output:
   word_document:
     pandoc_args:
       - '--lua-filter=../../../../gendocs/place-image.lua'
-      - '--lua-filter=../../../../gendocs/facelift.lua'
+      - '--lua-filter=../../../../gendocs/makeup.lua'
       - '--lua-filter=../../../../gendocs/sectionator.lua'
       - '--lua-filter=../../../../gendocs/index.lua'
     reference_docx: ../../../../gendocs/templates/reference_template.dotx
@@ -77,7 +77,7 @@ output:
   latex_document:
     pandoc_args:
       - '--lua-filter=../../../../gendocs/place-image.lua'
-      - '--lua-filter=../../../../gendocs/facelift.lua'
+      - '--lua-filter=../../../../gendocs/makeup.lua'
       - '--lua-filter=../../../../gendocs/sectionator.lua'
     toc: true
     toc_depth: 3
@@ -133,23 +133,6 @@ customized: true
 available_formats:
   - docx
   - pdf
-cover:
-  template: cover-example-1.svg
-  template_source: author
-  export_format: jpeg-high
-  export_quality: 0.9
-  author_omit_byline_permission: true
-  photo_path: docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
-  photo_id: photo-1
-  byline: George Markle, Author, HOA Directors Survival Kit
-  photo_href: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
-  photo_local_path: docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
-  output_png: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1.png
-  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
-  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1.pdf
-  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1.svg
-  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1.jpg
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/cover-example-1.svg
 allow_ai_enhancement: true
 template_settings:
   version: 1
@@ -236,6 +219,22 @@ template_settings:
     signage_life: 20
     signage_remaining: 12
     signage_allocation: 4
+cover:
+  template: cover-example-1.svg
+  template_source: author
+  photo_href: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
+  photo_path: docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
+  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.png
+  output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
+  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.pdf
+  export_format: jpeg-high
+  export_quality: 0.9
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
+  author_omit_byline_permission: true
+  photo_local_path: docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
+  photo_id: photo-1
+  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
 ---
 
 \newpage 
@@ -2872,8 +2871,6 @@ Your neighbors would appreciate your attention to the following. Please review y
 
 ☐ **Advisory only** —No violation is being reported. We are using this form simply to inform you about the following. (See below.)
 
-☐ **Condition of non-conformance**  — Activities, objects and/or conditions exist on your property not in conformance with our rules, architectural or maintenance standards. We would very much appreciate your correcting them within ![](images-md/line_1px.png){width=50px height=1px style="vertical-align:baseline" .inline-icon} days of the date at the top of this notice.
-
 ☐ **Condition of non-conformance**  — Activities, objects and/or conditions exist on your property not in conformance with our rules, architectural or maintenance standards. We would very much appreciate your correcting them within {formline width=50px thickness=1px color=#ccc} days of the date at the top of this notice.
 
 ☐ **Application Required** — A change may have been made to your property that requires approval, but no application has been received. Before making any significant exterior change to property, our CC&Rs require that a homeowner submit an application to the Architectural Committee and obtain approval through the Architectural Review process. (Please see "The Architectural Review Process" in your Residents' Handbook.) Please complete and submit an application with drawings within two weeks of the date at the top of this notice. This is *important*. Making a modification without prior approval may result in changes having to be undone at the homeowner's expense. Your neighbors on our Architectural Committee look forward to working with you on your project. The exterior change requiring approval is described below.
@@ -3055,8 +3052,8 @@ The effective date of any determined penalties will be either 15 days from the d
 
 **IMPORTANT NOTICE:&nbsp; ** 
 
-☐ If this box is checked, you may elect not to contest this violation and not to attend this hearing by paying a fine of $ ![](images-md/line_1px.png){width=100px height=1px style="vertical-align:baseline" .inline-icon}. Otherwise, it is very important that you attend this hearing. Pursuant to our Bylaws and Rules Enforcement Policy, fines may be levied against your property up to $100 for *each* violation or month or partial month during which your property is in violation, and other penalties may be imposed including, but not limited to, suspension of voting rights, restrictions on use of common facilities, recovery of any damages and/or injunctive relief sought through the court. You may bear the costs for any of these enforcement actions.
-
+☐ If this box is checked, you may elect not to contest this violation and not to attend this hearing by paying a fine of $ {formline width=100px thickness=1px color=#ccc}. Otherwise, it is very important that you attend this hearing. Pursuant to our Bylaws and Rules Enforcement Policy, fines may be levied against your property up to $100 for *each* violation or month or partial month during which your property is in violation, and other penalties may be imposed including, but not limited to, suspension of voting rights, restrictions on use of common facilities, recovery of any damages and/or injunctive relief sought through the court. You may bear the costs for any of these enforcement actions.
+{formline width=100px thickness=1px color=#ccc}
 Sincerely, 
 
 Board of Directors
@@ -3384,15 +3381,15 @@ Below is a form that has been used successfully by other homeowners associations
 
 **Redwood Acres Homeowners Association**
 
-Date: ![](images-md/line_1px.png){width=150px height=1px style="vertical-align:baseline" .inline-icon}
+Date: {formline width=150px thickness=1px color=#ccc}
 
-Management company: ![](images-md/line_1px.png){width=400px height=1px style="vertical-align:baseline" .inline-icon}
+Management company: {formline width=400px thickness=1px color=#ccc}
 
-Association: ![](images-md/line_1px.png){width=400px height=1px style="vertical-align:baseline" .inline-icon}
+Association: {formline width=400px thickness=1px color=#ccc}
 
-Contact name: ![](images-md/line_1px.png){width=400px height=1px style="vertical-align:baseline" .inline-icon}
+Contact name: {formline width=400px thickness=1px color=#ccc}
 
-Survey taken by: ![](images-md/line_1px.png){width=400px height=1px style="vertical-align:baseline" .inline-icon}
+Survey taken by: {formline width=400px thickness=1px color=#ccc}
 
 | **Please rate the following from 1 to 5** | **Failed** | **Poor** | **Average** | **Above Average** | **Excellent** |
 | :----------- | :--: | :--: | :--: | :--: | :--: |

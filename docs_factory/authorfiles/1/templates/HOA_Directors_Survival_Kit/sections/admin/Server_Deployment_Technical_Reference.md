@@ -56,28 +56,53 @@ Why this shape, specifically:
   existing catalog identity and visibility. Other authors' work and member documents
   are not replaced.
 - **`network_mode: host`.** The container reaches the host's native MySQL at `127.0.0.1`
-  without extra networking configuration, and port 80 is exposed directly. This is a
+  without extra networking configuration. The production-only `docker/apache-ports-prod.conf`
+  bind mount limits Apache to loopback, leaving public ports to Nginx. This is a
   reasonable simplification for a single-app, single-VPS deployment; revisit if the box
   ever needs to isolate multiple services from each other.
 - **Nginx on the host (not containerized) terminates TLS.** The app container keeps
-  serving plain HTTP on port 80 (via `network_mode: host`); Nginx, installed directly on
-  the VPS, listens on 443 only and reverse-proxies to `http://127.0.0.1:80`. Certificates
+  serving plain HTTP on `127.0.0.1:80` (via `network_mode: host`); Nginx, installed directly on
+  the VPS, handles public HTTPS and may also handle public HTTP redirects and ACME challenges.
+  It reverse-proxies to `http://127.0.0.1:80`. Certificates
   come from Let's Encrypt via `certbot certonly --webroot` (not the `--nginx` plugin — see
   "TLS / Reverse Proxy Setup" below for why that distinction matters).
 
 ## TLS / Reverse Proxy Setup (Nginx + Let's Encrypt)
 
-Done once per domain. Nginx handles 443 only; Apache in the container keeps port 80.
+Done once per domain. Apache uses loopback port 80. For public HTTP redirects and certificate
+validation, configure Nginx to listen on the server's public IP address, not a wildcard
+port 80 listener, which would conflict with Apache's loopback listener.
 
 ```bash
 apt-get update && apt-get install -y nginx certbot
-rm -f /etc/nginx/sites-enabled/default   # ships listening on :80, root /var/www/html — conflicts with Apache AND the app's own docroot
+install -d /var/lib/hoakit-acme
+```
 
-certbot certonly --webroot -w /var/www/html -d <domain> \
+Disable the default wildcard site and configure a public-IP HTTP server block in
+`/etc/nginx/sites-available/<domain>.conf`, enabled through `sites-enabled/`. Replace
+`<public-ip>` and `<domain>` with the server's actual public address and domain:
+
+```nginx
+server {
+    listen <public-ip>:80;
+    server_name <domain>;
+    location ^~ /.well-known/acme-challenge/ {
+        root /var/lib/hoakit-acme;
+        try_files $uri =404;
+    }
+    location / { return 301 https://<domain>$request_uri; }
+}
+```
+
+Test and reload Nginx, then obtain the certificate:
+
+```bash
+nginx -t && systemctl reload nginx
+certbot certonly --webroot -w /var/lib/hoakit-acme -d <domain> \
   --agree-tos -m "<email>" --no-eff-email --non-interactive
 ```
 
-Then create `/etc/nginx/sites-available/<domain>.conf` (symlink into `sites-enabled/`):
+Add the HTTPS server block to the same Nginx configuration:
 
 ```nginx
 server {
@@ -113,6 +138,8 @@ server {
     }
 }
 ```
+
+Test and reload Nginx again after adding HTTPS.
 
 **Why `certonly`, not `certbot --nginx`:** the `--nginx` plugin auto-edits the vhost and
 generates `/etc/letsencrypt/options-ssl-nginx.conf` + `ssl-dhparams.pem`. Plain `certonly`
@@ -313,7 +340,7 @@ If migrations fail, the code is already deployed; the script stops with the comm
 re-run once the migration is fixed. Restore from the backup only if the new code itself
 is the problem.
 
-Rebuild the image when `Dockerfile.web`, anything under `docker/` (bundled cover fonts,
+Recreate the container when `docker-compose.prod.yml` changes. Rebuild the image when `Dockerfile.web`, anything under `docker/` (bundled cover fonts,
 entrypoint, SMTP configuration), or `docs_factory/gendocs/templates/latex-packages.txt`
 changes (a new system package, PHP extension, R package, LaTeX package, or font). Because
 `docker-compose.prod.yml` bind-mounts the repo over `/var/www/html`, the `vendor/` the image

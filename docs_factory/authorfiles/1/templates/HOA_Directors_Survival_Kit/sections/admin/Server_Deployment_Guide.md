@@ -166,7 +166,7 @@ extra step after the update finishes:
 
 | If the list includes...                                                | After the update, follow...       |
 | ---------------------------------------------------------------------- | --------------------------------- |
-| `Dockerfile.web`, anything in `docker/`, or `latex-packages.txt` | "Rebuilding the app," Steps 1–5  |
+| `Dockerfile.web`, `docker-compose.prod.yml`, anything in `docker/`, or `latex-packages.txt` | "Rebuilding the app," Steps 1–5 |
 | `composer.lock` or `composer.json` (and none of the files above)   | "Rebuilding the app," Step 4 only |
 
 If you're not sure, follow the full rebuild recipe. Running it when it wasn't needed does
