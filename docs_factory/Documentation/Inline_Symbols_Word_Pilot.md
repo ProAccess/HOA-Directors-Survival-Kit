@@ -12,9 +12,9 @@ vary among Word, PDF, and web output; check the published format before printing
 The editor preview displays a warning when symbol options or the server default
 are invalid. It leaves invalid text visible so the author can correct it.
 
-When using the PDF or HTML filter directly with `sectionator.lua`, run the
-corresponding `inline-symbol-pdf.lua` or `inline-symbol-html.lua` filter first
-so heading options can be parsed before sectionator converts heading content.
+When using `inline-symbol.lua` directly with `sectionator.lua` for PDF or HTML,
+run it first so heading options can be parsed before sectionator converts heading content.
+The publishing pipeline supplies the filter automatically; do not add it again.
 Sectionator preserves the resulting symbols without changing ordinary headings.
 The pdfLaTeX renderer centers a smaller checkmark inside the box
 and emits Unicode accessibility text without an extra byte-order mark. The

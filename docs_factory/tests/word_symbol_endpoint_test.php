@@ -50,7 +50,9 @@ $run = static function (bool $withoutStyleAutoload = false) use ($root, $name, $
     return $result;
 };
 try {
-    $yaml = "---\ntitle: Symbol fixture\ntoc: false\ncover: false\n---\n";
+    $symbolFilter = json_encode('--lua-filter=' . $root . '/docs_factory/gendocs/inline-symbol.lua', JSON_UNESCAPED_SLASHES);
+    $yaml = "---\ntitle: Symbol fixture\ntoc: false\ncover: false\n"
+        . "output:\n  word_document:\n    pandoc_args:\n      - $symbolFilter\n---\n";
     $body = "☐ Test\n☑ Test\n☐(s1.5) Test\n☐(s1.5, c#00ffff) Test\n"
         . "\n☒ ▢ [Vote ☑(1.3)](https://example.com) `☐(s1.5)`\n"
         . "\n| Mark | Choice |\n|---|---|\n| ☐ | Default table size |\n";

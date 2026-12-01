@@ -25,7 +25,7 @@ try {
         if ($stderr === false || $stdout === false) throw new RuntimeException('Cannot create test logs.');
         $process = proc_open([getenv('PANDOC_BIN') ?: 'pandoc', $source, '-f', 'markdown',
             '--template=' . $gendocs . '/templates/eisvogel.latex', '-V', 'book=true',
-            '--lua-filter=' . $gendocs . '/inline-symbol-pdf.lua',
+            '--lua-filter=' . $gendocs . '/inline-symbol.lua',
             '--include-in-header=' . $header, '--pdf-engine=' . $engine, '-o', $output],
             [['pipe', 'r'], $stdout, $stderr], $pipes);
         if (!is_resource($process)) throw new RuntimeException('Cannot start Pandoc.');

@@ -46,7 +46,7 @@ Literal `☐(1.3)`.
 MD;
     if (file_put_contents($input, $source) === false) throw new RuntimeException('Cannot write R Markdown input.');
     $filters = ['chapter-links.lua', 'place-image.lua', 'makeup.lua',
-        'inline-symbol-pdf.lua', 'sectionator.lua', 'index.lua'];
+        'inline-symbol.lua', 'sectionator.lua', 'index.lua'];
     $args = array_map(static fn(string $name): string => '--lua-filter=' . $gendocs . '/' . $name, $filters);
     $args[] = '--include-in-header=' . $header;
     foreach (['pdflatex', 'xelatex'] as $engine) {

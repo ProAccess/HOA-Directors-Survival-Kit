@@ -15,7 +15,7 @@ if ($tmp === false) throw new RuntimeException('Cannot create R Markdown test fi
 $input = $tmp . '.Rmd';
 $output = $tmp . '.docx';
 if (!rename($tmp, $input)) throw new RuntimeException('Cannot name R Markdown test file.');
-$filters = ['chapter-links.lua', 'inline-symbol-word.lua', 'place-image.lua', 'makeup.lua', 'sectionator.lua', 'index.lua'];
+$filters = ['chapter-links.lua', 'inline-symbol.lua', 'place-image.lua', 'makeup.lua', 'sectionator.lua', 'index.lua'];
 $args = array_map(static fn(string $name): string => '--lua-filter=' . $base . '/' . $name, $filters);
 $rString = static fn(string $s): string => json_encode($s, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
 $expression = 'rmarkdown::render(' . $rString($input) . ', output_format = rmarkdown::word_document(reference_docx = '

@@ -65,7 +65,7 @@ MD;
         '--template=' . $gendocs . '/templates/eisvogel.latex', '-V', 'book=true',
         '--lua-filter=' . $gendocs . '/place-image.lua',
         '--lua-filter=' . $gendocs . '/makeup.lua',
-        '--lua-filter=' . $gendocs . '/inline-symbol-pdf.lua',
+        '--lua-filter=' . $gendocs . '/inline-symbol.lua',
         '--lua-filter=' . $gendocs . '/sectionator.lua',
         '--include-in-header=' . $header, '--pdf-engine=xelatex', '-o', $output];
     [, $stdout, $stderr] = $run($command);

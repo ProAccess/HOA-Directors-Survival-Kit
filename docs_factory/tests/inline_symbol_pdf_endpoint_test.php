@@ -41,7 +41,9 @@ $assertOutput = static function (string $expected) use ($output): void {
     }
 };
 try {
-    $yaml = "---\ntitle: Symbol fixture\nbook: true\ntoc: false\ncover: false\n";
+    $symbolFilter = json_encode('--lua-filter=' . $root . '/docs_factory/gendocs/inline-symbol.lua', JSON_UNESCAPED_SLASHES);
+    $yaml = "---\ntitle: Symbol fixture\nbook: true\ntoc: false\ncover: false\n"
+        . "output:\n  pdf_document:\n    pandoc_args:\n      - $symbolFilter\n";
     $body = "\n## Sizes ☐(0.6x) ☐(1x) ☐(2x)\n\nBody ☐ ☑ ☒ ▢ and [linked ☑](https://example.com).\n\n"
         . "| Choice | Mark |\n|---|---|\n| Empty | ☐ |\n\nLiteral `☐(1.3)`.\n";
     if (file_put_contents($input, $yaml . "---\n" . $body) === false) throw new RuntimeException('Cannot write fixture.');

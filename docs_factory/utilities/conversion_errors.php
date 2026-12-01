@@ -25,7 +25,7 @@ function isInlineSymbolConversionFailure(array $output): bool
     foreach ($output as $line) {
         if (str_contains((string)$line, 'HOA_INLINE_SYMBOL_ERROR:')
             || str_contains((string)$line, 'HOA_INLINE_SYMBOL_CONFIG_ERROR:')
-            || preg_match('/^Error running filter .*inline-symbol-(?:word|pdf|html)\.lua:/', trim((string)$line))
+            || preg_match('/^Error running filter .*inline-symbol\.lua:/', trim((string)$line))
             || preg_match('/cannot open .*inline-symbol-syntax\.lua/i', (string)$line)) {
             return true;
         }

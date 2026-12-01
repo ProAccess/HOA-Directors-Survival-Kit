@@ -1386,7 +1386,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     error_log("Cannot remove temporary PDF style header: $pdfStyleHeader");
                 }
             });
-            $pdfSymbolFilterArg = '--lua-filter=' . dirname(__DIR__) . '/gendocs/inline-symbol-pdf.lua';
+            $pdfSymbolFilterArg = '--lua-filter=' . dirname(__DIR__) . '/gendocs/inline-symbol.lua';
             $pdfSymbolHeaderArg = '--include-in-header=' . $pdfSymbolHeader;
             $pdfStyleHeaderArg = '--include-in-header=' . $pdfStyleHeader;
             $pdfStyleRenderer = dirname(__DIR__) . '/gendocs/makeup_styles/common_helpers/render_pdf.R';
@@ -1988,7 +1988,7 @@ LUA;
                 $fallbackRef = $gendocsBase ? $gendocsBase . '/templates/reference_template.dotx' : null;
 
                 // Ensure lua filters are passed even when overriding output_format
-                $luaFilters = ['--lua-filter=' . __DIR__ . '/../gendocs/inline-symbol-word.lua'];
+                $luaFilters = ['--lua-filter=' . __DIR__ . '/../gendocs/inline-symbol.lua'];
                 if ($gendocsBase && is_dir($gendocsBase)) {
                     $cand = [
                         $gendocsBase . '/place-image.lua',
@@ -2230,15 +2230,44 @@ LUA;
         // Preserve format-specific YAML filters, with chapter links resolved before
         // formatting filters alter heading text.
         $htmlSymbolArg = $format === 'html_document'
-            ? ', ' . json_encode('--lua-filter=' . dirname(__DIR__) . '/gendocs/inline-symbol-html.lua', JSON_UNESCAPED_SLASHES)
+            ? ', ' . json_encode('--lua-filter=' . dirname(__DIR__) . '/gendocs/inline-symbol.lua', JSON_UNESCAPED_SLASHES)
+            : '';
+        $symbolYamlDedup = $format === 'html_document'
+            ? 'symbol_filter_path <- normalizePath('
+                . json_encode(dirname(__DIR__) . '/gendocs/inline-symbol.lua', JSON_UNESCAPED_SLASHES)
+                . ', winslash = "/", mustWork = FALSE)' . "\n"
+                . 'symbol_input_dir <- dirname(normalizePath(' . json_encode($rInputPath, JSON_UNESCAPED_SLASHES)
+                . ', winslash = "/", mustWork = TRUE))' . "\n"
+                . 'is_injected_symbol_filter <- function(path) {' . "\n"
+                . '  path <- path.expand(path)' . "\n"
+                . '  if (!grepl("^(/|[A-Za-z]:[/\\\\\\\\])", path)) path <- file.path(symbol_input_dir, path)' . "\n"
+                . '  identical(normalizePath(path, winslash = "/", mustWork = FALSE), symbol_filter_path)' . "\n"
+                . '}' . "\n"
+                . 'keep <- rep(TRUE, length(chapter_link_yaml_args))' . "\n"
+                . 'i <- 1L' . "\n"
+                . 'while (i <= length(chapter_link_yaml_args)) {' . "\n"
+                . '  arg <- chapter_link_yaml_args[[i]]' . "\n"
+                . '  if (startsWith(arg, "--lua-filter=") && is_injected_symbol_filter(substring(arg, 14L))) {' . "\n"
+                . '    keep[[i]] <- FALSE' . "\n"
+                . '  } else if (arg %in% c("--lua-filter", "-L") && i < length(chapter_link_yaml_args)) {' . "\n"
+                . '    if (is_injected_symbol_filter(chapter_link_yaml_args[[i + 1L]])) keep[c(i, i + 1L)] <- FALSE' . "\n"
+                . '    i <- i + 1L' . "\n"
+                . '  } else if (startsWith(arg, "-L") && nchar(arg) > 2L && is_injected_symbol_filter(substring(arg, 3L))) {' . "\n"
+                . '    keep[[i]] <- FALSE' . "\n"
+                . '  }' . "\n"
+                . '  i <- i + 1L' . "\n"
+                . '}' . "\n"
+                . 'chapter_link_yaml_args <- chapter_link_yaml_args[keep]' . "\n"
             : '';
         $rExpression = 'chapter_link_yaml <- rmarkdown:::yaml_front_matter('
             . json_encode($rInputPath, JSON_UNESCAPED_SLASHES) . ')' . "\n"
             . 'chapter_link_output <- if (is.list(chapter_link_yaml$output)) chapter_link_yaml$output[['
             . json_encode($format) . ']] else NULL' . "\n"
-            . 'chapter_link_args <- c(' . json_encode($chapterLinkFilterArg, JSON_UNESCAPED_SLASHES) . $htmlSymbolArg
-            . ', unlist(chapter_link_yaml$pandoc_args), '
+            . 'chapter_link_yaml_args <- c(unlist(chapter_link_yaml$pandoc_args), '
             . 'if (is.list(chapter_link_output)) unlist(chapter_link_output$pandoc_args) else NULL)' . "\n"
+            . $symbolYamlDedup
+            . 'chapter_link_args <- c(' . json_encode($chapterLinkFilterArg, JSON_UNESCAPED_SLASHES) . $htmlSymbolArg
+            . ', chapter_link_yaml_args)' . "\n"
             . $rExpression;
         $escapedRExpression = escapeshellarg($rExpression);
         $command = $rExecutablePath . " -e " . $escapedRExpression;

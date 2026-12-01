@@ -44,7 +44,7 @@ MD;
     $run([getenv('PANDOC_BIN') ?: 'pandoc', $input, '-f', 'markdown',
         '--template=' . $gendocs . '/templates/eisvogel.latex', '-V', 'book=true',
         '--lua-filter=' . $gendocs . '/makeup.lua',
-        '--lua-filter=' . $gendocs . '/inline-symbol-pdf.lua',
+        '--lua-filter=' . $gendocs . '/inline-symbol.lua',
         '--include-in-header=' . $gendocs . '/inline-symbol-pdf.tex',
         '--pdf-engine=pdflatex', '-o', $output]);
     $text = $run([getenv('PDFTOTEXT_BIN') ?: 'pdftotext', '-layout', $output, '-']);

@@ -54,7 +54,9 @@ $checkHtml = static function () use ($output, $root): void {
         || abs((float)$sizeMatch[1] - 1.15) > 0.000001
         || $xpath->query('//a[@href="https://example.com"]//span[contains(@class,"hoa-inline-symbol")]')->length !== 1
         || $xpath->query('//code[contains(text(),"☒(1.3)")]')->length !== 1
-        || !str_contains($document->textContent, '☐(1.3)')) {
+        || !str_contains($document->textContent, '☐(1.3)')
+        || $xpath->query('//span[contains(@class,"hoa-inline-symbol")]//span[contains(@class,"hoa-inline-symbol")]')->length !== 0
+        || substr_count($html, "font-family:'HOA Inline Symbols';src:url(data:font/ttf;base64,") !== 1) {
         throw new RuntimeException('HTML symbol output did not preserve heading, options, link, or literal code: ' . substr($html, -5000));
     }
 };
@@ -70,9 +72,18 @@ try {
     $filter = json_encode('--lua-filter=' . $root . '/docs_factory/gendocs/sectionator.lua', JSON_UNESCAPED_SLASHES);
     $body = "\n## Heading ☐(s12pt)\n\nText ☐(s1.4x,c#336699,y-2px) [☑](https://example.com) `☒(1.3)`.\n\n"
         . "- ☒(2x)\n\n| Choice | Mark |\n|---|---|\n| Square | ▢ |\n\n```\n☐(1.3)\n```\n";
-    foreach (['plain', 'yaml', 'proof'] as $scenario) {
+    foreach (['plain', 'yaml', 'proof', 'duplicate', 'duplicate-pair', 'duplicate-relative'] as $scenario) {
         $yaml = "---\ntitle: Symbol fixture\nbook: true\ntoc: false\ncover: false\n";
+        if ($scenario === 'duplicate-relative') {
+            $yaml .= "pandoc_args:\n  - -L../../../../gendocs/inline-symbol.lua\n";
+        }
         if ($scenario !== 'plain') $yaml .= "output:\n  html_document:\n    toc: false\n    pandoc_args:\n      - $filter\n";
+        $symbolFilter = $root . '/docs_factory/gendocs/inline-symbol.lua';
+        if ($scenario === 'duplicate') {
+            $yaml .= '      - ' . json_encode('--lua-filter=' . $symbolFilter, JSON_UNESCAPED_SLASHES) . "\n";
+        } elseif ($scenario === 'duplicate-pair') {
+            $yaml .= "      - --lua-filter\n      - " . json_encode($symbolFilter, JSON_UNESCAPED_SLASHES) . "\n";
+        }
         if (file_put_contents($input, $yaml . "---\n" . $body) === false) throw new RuntimeException('Cannot write fixture.');
         $result = $run($scenario === 'proof');
         if (empty($result['success'])) throw new RuntimeException("$scenario HTML endpoint failed: " . json_encode($result));

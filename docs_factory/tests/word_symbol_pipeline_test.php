@@ -15,7 +15,7 @@ if ($path === false) throw new RuntimeException('Cannot create Word pipeline tes
 try {
     $process = proc_open([
         getenv('PANDOC_BIN') ?: 'pandoc', '-f', 'markdown', '-t', 'docx',
-        '--lua-filter=' . $gendocs . '/inline-symbol-word.lua',
+        '--lua-filter=' . $gendocs . '/inline-symbol.lua',
         '--lua-filter=' . $gendocs . '/makeup.lua',
         '--reference-doc=' . $gendocs . '/templates/reference_palette.dotx',
         '-o', $path

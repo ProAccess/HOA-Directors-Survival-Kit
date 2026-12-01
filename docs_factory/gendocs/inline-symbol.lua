@@ -1,10 +1,12 @@
--- Pandoc HTML filter: formats inline ballot symbols and embeds their font in published pages.
--- Symbol syntax and defaults are shared with the Word and PDF filters.
+-- Pandoc filter for inline ballot symbols: HTML embeds a font, Word marks
+-- symbols for postprocessing, and LaTeX uses the engine-specific symbol header.
 local script_dir = PANDOC_SCRIPT_FILE:match("^(.*[/\\])") or ""
 local syntax = dofile(script_dir .. "inline-symbol-syntax.lua")
 local used = false
+local next_id = 1000000000
+local codes = { ["☐"] = "2610", ["☑"] = "2611", ["☒"] = "2612", ["▢"] = "25A2" }
 
-local function symbol(part)
+local function html_symbol(part)
     used = true
     local style = "font-family:'HOA Inline Symbols',sans-serif;font-size:"
         .. string.format("%.17g", part.size) .. (part.relative and "em" or "pt")
@@ -13,6 +15,46 @@ local function symbol(part)
         style = style .. ";position:relative;top:" .. string.format("%.17g", -part.offset) .. "px"
     end
     return { pandoc.Span({ pandoc.Str(part.symbol) }, pandoc.Attr("", { "hoa-inline-symbol" }, { { "style", style } })) }
+end
+
+local function hex(text)
+    return (text:gsub(".", function(char) return string.format("%02X", char:byte()) end))
+end
+
+local function word_symbol(part)
+    next_id = next_id + 1
+    if next_id >= 1500000000 then error("Too many inline symbols in one document.", 0) end
+    local id = tostring(next_id)
+    local payload = table.concat({
+        part.relative and "R" or "A",
+        string.format("%.17g", part.size),
+        part.color or "",
+        part.offset and string.format("%.17g", part.offset) or ""
+    }, "|")
+    return {
+        pandoc.RawInline("openxml", '<w:bookmarkStart w:id="' .. id .. '" w:name="HOASym_' .. hex(payload) .. '"/>'),
+        pandoc.Str(part.symbol),
+        pandoc.RawInline("openxml", '<w:bookmarkEnd w:id="' .. id .. '"/>')
+    }
+end
+
+local function latex_symbol(part)
+    local offset = (part.offset or 0) * 0.75
+    local command = string.format("\\protect\\HOAInlineSymbol{%s}{%s}{%.8f}{%s}{%.8f}",
+        codes[part.symbol], part.relative and "R" or "A", part.size,
+        part.color and part.color:sub(2) or "", offset)
+    return { pandoc.RawInline("latex", command) }
+end
+
+local symbol
+if FORMAT:match("^html") then
+    symbol = html_symbol
+elseif FORMAT:match("docx") then
+    symbol = word_symbol
+elseif FORMAT:match("latex") then
+    symbol = latex_symbol
+else
+    return {}
 end
 
 local function process(block)
@@ -52,5 +94,7 @@ local function document(doc)
     return doc
 end
 
-if not FORMAT:match("^html") then return {} end
-return { { Para = process, Plain = process, Header = process }, { Pandoc = document } }
+if symbol == html_symbol then
+    return { { Para = process, Plain = process, Header = process }, { Pandoc = document } }
+end
+return { { Para = process, Plain = process, Header = process } }
