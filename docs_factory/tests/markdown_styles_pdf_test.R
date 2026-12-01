@@ -1,7 +1,7 @@
 root <- normalizePath("docs_factory", mustWork = TRUE)
 gendocs <- file.path(root, "gendocs")
-source(file.path(gendocs, "markdown_styles", "render_pdf.R"))
-validator <- file.path(gendocs, "markdown_styles", "validate_pdf.R")
+source(file.path(gendocs, "makeup_styles", "render_pdf.R"))
+validator <- file.path(gendocs, "makeup_styles", "validate_pdf.R")
 filter <- file.path(gendocs, "makeup.lua")
 
 for (engine in c("pdflatex", "xelatex")) {

@@ -40,7 +40,7 @@ In HTML and Word, the lines follow the content width until the text wraps. In PD
 
 The style is for ordinary paragraphs, not headings, lists, images, or floating content. Do not combine it with a non-centered alignment. Unsupported style names, contexts, and output formats produce an explicit publishing error.
 
-The shared settings are in [`markdown_styles.json`](../gendocs/markdown_styles/markdown_styles.json); the PDF helper files are in the same folder. Word output uses a centered, auto-width, one-cell table and the named paragraph style in the selected reference template. A custom reference template must contain a paragraph style named `sandwich`. Border and spacing settings are applied by the Word postprocessor.
+The shared settings are in [`markdown_styles.json`](../gendocs/makeup_styles/markdown_styles.json); the PDF helper files are in the same folder. Word output uses a centered, auto-width, one-cell table and the named paragraph style in the selected reference template. A custom reference template must contain a paragraph style named `sandwich`. Border and spacing settings are applied by the Word postprocessor.
 
 ### Formline marker
 

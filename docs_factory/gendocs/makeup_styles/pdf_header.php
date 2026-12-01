@@ -2,7 +2,7 @@
 
 function createMarkdownStylePdfHeader(string $gendocs): string
 {
-    $directory = realpath($gendocs . '/markdown_styles');
+    $directory = realpath($gendocs . '/makeup_styles');
     if ($directory === false || preg_match('/[{}%#\\\\\r\n]/', $directory)) {
         throw new RuntimeException('The PDF style resource path is unavailable or contains unsupported characters.');
     }

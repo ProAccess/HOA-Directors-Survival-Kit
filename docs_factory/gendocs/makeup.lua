@@ -14,7 +14,7 @@ local function sandwich_definition()
         return markdown_style_catalog
     end
     local directory = PANDOC_SCRIPT_FILE:match('^(.*)/[^/]+$') or '.'
-    local path = directory .. '/markdown_styles/markdown_styles.json'
+    local path = directory .. '/makeup_styles/markdown_styles.json'
     local file, openError = io.open(path, 'r')
     if not file then
         error('HOA_MARKDOWN_STYLE_ERROR: Cannot read style catalog: ' .. tostring(openError), 0)
@@ -1664,7 +1664,7 @@ function Pandoc(doc)
     doc.blocks = style_publication_tables(doc)
     if sandwich_used and FORMAT:match('latex') then
         local definition = sandwich_definition()
-        local path = definition.directory .. '/markdown_styles/sandwich.tex'
+        local path = definition.directory .. '/makeup_styles/sandwich.tex'
         if path:find('[{}\r\n]') then
             error('HOA_MARKDOWN_STYLE_ERROR: The PDF style path contains unsupported characters.', 0)
         end

@@ -1364,7 +1364,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $templatePath = "../../../../gendocs/templates/eisvogel.latex";
             $pdfHeaderInclude = rtrim($path_gendocs_abs, '/') . '/css-md/pdf.tex';
             require_once __DIR__ . '/inline_symbol_pdf_header.php';
-            require_once __DIR__ . '/../gendocs/markdown_styles/pdf_header.php';
+            require_once __DIR__ . '/../gendocs/makeup_styles/pdf_header.php';
             try {
                 $pdfSymbolHeader = createInlineSymbolPdfHeader(dirname(__DIR__) . '/gendocs');
                 $pdfStyleHeader = createMarkdownStylePdfHeader(dirname(__DIR__) . '/gendocs');
@@ -1389,8 +1389,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pdfSymbolFilterArg = '--lua-filter=' . dirname(__DIR__) . '/gendocs/inline-symbol-pdf.lua';
             $pdfSymbolHeaderArg = '--include-in-header=' . $pdfSymbolHeader;
             $pdfStyleHeaderArg = '--include-in-header=' . $pdfStyleHeader;
-            $pdfStyleRenderer = dirname(__DIR__) . '/gendocs/markdown_styles/render_pdf.R';
-            $pdfStyleValidator = dirname(__DIR__) . '/gendocs/markdown_styles/validate_pdf.R';
+            $pdfStyleRenderer = dirname(__DIR__) . '/gendocs/makeup_styles/render_pdf.R';
+            $pdfStyleValidator = dirname(__DIR__) . '/gendocs/makeup_styles/validate_pdf.R';
             $luaFilters = "c(" . json_encode($chapterLinkFilterArg, JSON_UNESCAPED_SLASHES) . ", '--lua-filter=../../../../gendocs/place-image.lua', '--lua-filter=../../../../gendocs/makeup.lua', "
                 . json_encode($pdfSymbolFilterArg, JSON_UNESCAPED_SLASHES) . ", "
                 . json_encode($pdfSymbolHeaderArg, JSON_UNESCAPED_SLASHES) . ", "
@@ -3471,7 +3471,7 @@ $(document).ready(function() {
         if ($response['success'] && $outputFileExtension === 'docx') {
             try {
                 $styleProcessor = new \HOAKit\WordSandwichPostProcessor(
-                    __DIR__ . '/../gendocs/markdown_styles/markdown_styles.json'
+                    __DIR__ . '/../gendocs/makeup_styles/markdown_styles.json'
                 );
                 $styleCount = $styleProcessor->process($actualOutputPath, $selectedRef ?? null);
                 log_debug_msg("[WORD-STYLES] Formatted {$styleCount} sandwich paragraphs.");

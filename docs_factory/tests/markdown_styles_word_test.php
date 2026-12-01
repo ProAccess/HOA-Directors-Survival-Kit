@@ -29,7 +29,7 @@ MD);
     $stdout = stream_get_contents($pipes[1]); fclose($pipes[1]);
     $stderr = stream_get_contents($pipes[2]); fclose($pipes[2]);
     if (proc_close($process) !== 0) throw new RuntimeException("Pandoc failed: $stderr $stdout");
-    $processor = new WordSandwichPostProcessor($gendocs . '/markdown_styles/markdown_styles.json');
+    $processor = new WordSandwichPostProcessor($gendocs . '/makeup_styles/markdown_styles.json');
     foreach (['reference_palette.dotx', 'reference_template.dotx'] as $reference) {
         $processor->validateReference($gendocs . '/templates/' . $reference);
     }
