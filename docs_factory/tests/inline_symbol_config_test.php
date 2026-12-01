@@ -11,11 +11,12 @@ use HOAKit\WordSymbolPostProcessor;
 $base = dirname(__DIR__) . '/gendocs';
 $dir = sys_get_temp_dir() . '/hoa-symbol-config-' . bin2hex(random_bytes(8));
 if (!mkdir($dir, 0700)) throw new RuntimeException('Cannot create symbol configuration test directory.');
-$files = ['inline-symbol.lua', 'inline-symbol-syntax.lua', 'inline-symbol-default.json', 'test.docx'];
+if (!mkdir($dir . '/lua_filters', 0700)) throw new RuntimeException('Cannot create filter test directory.');
+$files = ['lua_filters/inline-symbol.lua', 'lua_filters/inline-symbol-syntax.lua', 'inline-symbol-default.json', 'test.docx'];
 $run = static function () use ($dir, $base): array {
     $process = proc_open([
         getenv('PANDOC_BIN') ?: 'pandoc', '-f', 'markdown', '-t', 'docx',
-        '--lua-filter=' . $dir . '/inline-symbol.lua',
+        '--lua-filter=' . $dir . '/lua_filters/inline-symbol.lua',
         '--reference-doc=' . $base . '/templates/reference_palette.dotx',
         '-o', $dir . '/test.docx'
     ], [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes, sys_get_temp_dir());
@@ -28,7 +29,7 @@ $run = static function () use ($dir, $base): array {
 };
 try {
     foreach (['inline-symbol.lua', 'inline-symbol-syntax.lua'] as $file) {
-        if (!copy($base . '/' . $file, $dir . '/' . $file)) throw new RuntimeException("Cannot copy $file.");
+        if (!copy($base . '/lua_filters/' . $file, $dir . '/lua_filters/' . $file)) throw new RuntimeException("Cannot copy $file.");
     }
     if (file_put_contents($dir . '/inline-symbol-default.json', "1.35\n") === false) {
         throw new RuntimeException('Cannot write test configuration.');
@@ -62,5 +63,6 @@ try {
     foreach ($files as $file) {
         if (file_exists($dir . '/' . $file) && !unlink($dir . '/' . $file)) error_log("Cannot remove test file $file.");
     }
+    if (!rmdir($dir . '/lua_filters')) error_log("Cannot remove filter test directory.");
     if (!rmdir($dir)) error_log("Cannot remove test directory $dir.");
 }

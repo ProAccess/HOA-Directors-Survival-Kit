@@ -29,7 +29,7 @@ if source:sub(1, 1) ~= "@" then
     error("HOA_INLINE_SYMBOL_CONFIG_ERROR: cannot locate symbol configuration", 0)
 end
 local script_dir = source:sub(2):match("^(.*[/\\])") or ""
-local default_size = M.load_default_size(script_dir .. "inline-symbol-default.json")
+local default_size = M.load_default_size(script_dir .. "../inline-symbol-default.json")
 
 local function number(text)
     if not text:match("^%d+%.?%d*$") and not text:match("^%.%d+$") then

@@ -13,7 +13,7 @@ local function sandwich_definition()
     if markdown_style_catalog then
         return markdown_style_catalog
     end
-    local directory = PANDOC_SCRIPT_FILE:match('^(.*)/[^/]+$') or '.'
+    local directory = (PANDOC_SCRIPT_FILE:match('^(.*)/[^/]+$') or '.') .. '/..'
     local path = directory .. '/makeup_styles/markdown_styles.json'
     local file, openError = io.open(path, 'r')
     if not file then

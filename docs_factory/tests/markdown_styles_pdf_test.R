@@ -2,7 +2,7 @@ root <- normalizePath("docs_factory", mustWork = TRUE)
 gendocs <- file.path(root, "gendocs")
 source(file.path(gendocs, "makeup_styles", "common_helpers", "render_pdf.R"))
 source(file.path(gendocs, "makeup_styles", "sandwich", "validate_pdf.R"))
-filter <- file.path(gendocs, "makeup.lua")
+filter <- file.path(gendocs, "lua_filters", "makeup.lua")
 
 for (engine in c("pdflatex", "xelatex")) {
   input <- tempfile("hoa-style-test-", fileext = ".Rmd")

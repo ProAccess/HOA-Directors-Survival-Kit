@@ -1063,7 +1063,7 @@ the system removes pairs that are not needed to resolve existing chapter links, 
 removes leading blank lines. It keeps both the source and destination boundaries
 for links to Markdown chapters, including reference-style links and nested includes.
 The cleanup uses the same Pandoc link parser and path resolution as publishing.
-The publishing converter runs `docs_factory/gendocs/chapter-links.lua` before
+The publishing converter runs `docs_factory/gendocs/lua_filters/chapter-links.lua` before
 heading-formatting filters. It uses Pandoc's heading IDs to turn links to chapters
 actually included in that publication into internal links. A link without a
 fragment goes to the chapter's first heading; a link with a fragment goes to that
@@ -1122,7 +1122,7 @@ Run `php docs_factory/tests/run_tests.php guide_table_typography` after changes.
 
 ### Brace safety when documenting template syntax
 
-PDF inline-code formatting in `gendocs/place-image.lua` escapes LaTeX-special
+PDF inline-code formatting in `gendocs/lua_filters/place-image.lua` escapes LaTeX-special
 characters, including currency signs and percent signs. Keep code examples
 literal in Markdown; do not add LaTeX escapes inside backticks to work around PDF
 formatting. Run `php docs_factory/tests/run_tests.php inline_code_latex` after

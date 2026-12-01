@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Image references that differ from the file name only in letter case still render
-# (docs_factory/gendocs/place-image.lua). Needs a case-sensitive file system and
+# (docs_factory/gendocs/lua_filters/place-image.lua). Needs a case-sensitive file system and
 # pandoc 2.19+, so it skips on a Mac and runs on the server, for example:
 #
 #   docker compose -f docker-compose.prod.yml exec -T -u www-data web bash docs_factory/tests/image_case_test.sh
 set -euo pipefail
 
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-FILTER="$REPO/docs_factory/gendocs/place-image.lua"
+FILTER="$REPO/docs_factory/gendocs/lua_filters/place-image.lua"
 SANDBOX="$(mktemp -d)"
 trap 'rm -rf "$SANDBOX"' EXIT
 pass=0

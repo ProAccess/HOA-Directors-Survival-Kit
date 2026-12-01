@@ -42,9 +42,9 @@ sectionator:
 output:
   html_document:
     pandoc_args:
-      - '--lua-filter=../../../../gendocs/place-image.lua'
-      - '--lua-filter=../../../../gendocs/makeup.lua'
-      - '--lua-filter=../../../../gendocs/sectionator.lua'
+      - '--lua-filter=../../../../gendocs/lua_filters/place-image.lua'
+      - '--lua-filter=../../../../gendocs/lua_filters/makeup.lua'
+      - '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua'
     toc: true
     toc_depth: 3
     toc_float: true
@@ -55,10 +55,10 @@ output:
     template: ../../../../gendocs/templates/default.html5
   pdf_document:
     pandoc_args:
-      - '--lua-filter=../../../../gendocs/place-image.lua'
-      - '--lua-filter=../../../../gendocs/makeup.lua'
-      - '--lua-filter=../../../../gendocs/sectionator.lua'
-      - '--lua-filter=../../../../gendocs/index.lua'
+      - '--lua-filter=../../../../gendocs/lua_filters/place-image.lua'
+      - '--lua-filter=../../../../gendocs/lua_filters/makeup.lua'
+      - '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua'
+      - '--lua-filter=../../../../gendocs/lua_filters/index.lua'
     toc: true
     toc_depth: 3
     keep_tex: false
@@ -67,18 +67,18 @@ output:
       in_header: css-md/pdf.tex
   word_document:
     pandoc_args:
-      - '--lua-filter=../../../../gendocs/place-image.lua'
-      - '--lua-filter=../../../../gendocs/makeup.lua'
-      - '--lua-filter=../../../../gendocs/sectionator.lua'
-      - '--lua-filter=../../../../gendocs/index.lua'
+      - '--lua-filter=../../../../gendocs/lua_filters/place-image.lua'
+      - '--lua-filter=../../../../gendocs/lua_filters/makeup.lua'
+      - '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua'
+      - '--lua-filter=../../../../gendocs/lua_filters/index.lua'
     reference_docx: ../../../../gendocs/templates/reference_template.dotx
     toc: true
     toc_depth: 3
   latex_document:
     pandoc_args:
-      - '--lua-filter=../../../../gendocs/place-image.lua'
-      - '--lua-filter=../../../../gendocs/makeup.lua'
-      - '--lua-filter=../../../../gendocs/sectionator.lua'
+      - '--lua-filter=../../../../gendocs/lua_filters/place-image.lua'
+      - '--lua-filter=../../../../gendocs/lua_filters/makeup.lua'
+      - '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua'
     toc: true
     toc_depth: 3
     template: ../../../../gendocs/templates/eisvogel.latex

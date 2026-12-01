@@ -6,7 +6,7 @@ $check = function (string $label, bool $ok) use (&$pass, &$fail): void {
     echo ($ok ? 'PASS ' : 'FAIL ') . $label . "\n";
     $ok ? $pass++ : $fail++;
 };
-$filter = dirname(__DIR__) . '/gendocs/chapter-links.lua';
+$filter = dirname(__DIR__) . '/gendocs/lua_filters/chapter-links.lua';
 $warnings = '';
 $render = function (string $markdown, string $format = 'html') use ($filter, &$warnings): string {
     $input = tempnam(sys_get_temp_dir(), 'chapter-links-');

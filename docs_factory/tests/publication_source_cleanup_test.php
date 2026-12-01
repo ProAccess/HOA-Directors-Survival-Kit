@@ -11,7 +11,7 @@ $check = static function (string $name, bool $condition) use (&$pass, &$fail): v
     $condition ? $pass++ : $fail++;
 };
 $pandoc = getenv('PANDOC_BIN') ?: 'pandoc';
-$filter = __DIR__ . '/../gendocs/chapter-links.lua';
+$filter = __DIR__ . '/../gendocs/lua_filters/chapter-links.lua';
 $source = static fn(string $path, string $text): string =>
     "\n\n<!--hoa-source:start:" . rawurlencode($path) . "-->\n\n"
     . $text . "\n\n<!--hoa-source:end-->\n\n";

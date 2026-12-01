@@ -69,16 +69,16 @@ $removeTree = static function (string $path) use (&$removeTree): void {
     }
 };
 try {
-    $filter = json_encode('--lua-filter=' . $root . '/docs_factory/gendocs/sectionator.lua', JSON_UNESCAPED_SLASHES);
+    $filter = json_encode('--lua-filter=' . $root . '/docs_factory/gendocs/lua_filters/sectionator.lua', JSON_UNESCAPED_SLASHES);
     $body = "\n## Heading ☐(s12pt)\n\nText ☐(s1.4x,c#336699,y-2px) [☑](https://example.com) `☒(1.3)`.\n\n"
         . "- ☒(2x)\n\n| Choice | Mark |\n|---|---|\n| Square | ▢ |\n\n```\n☐(1.3)\n```\n";
     foreach (['plain', 'yaml', 'proof', 'duplicate', 'duplicate-pair', 'duplicate-relative'] as $scenario) {
         $yaml = "---\ntitle: Symbol fixture\nbook: true\ntoc: false\ncover: false\n";
         if ($scenario === 'duplicate-relative') {
-            $yaml .= "pandoc_args:\n  - -L../../../../gendocs/inline-symbol.lua\n";
+            $yaml .= "pandoc_args:\n  - -L../../../../gendocs/lua_filters/inline-symbol.lua\n";
         }
         if ($scenario !== 'plain') $yaml .= "output:\n  html_document:\n    toc: false\n    pandoc_args:\n      - $filter\n";
-        $symbolFilter = $root . '/docs_factory/gendocs/inline-symbol.lua';
+        $symbolFilter = $root . '/docs_factory/gendocs/lua_filters/inline-symbol.lua';
         if ($scenario === 'duplicate') {
             $yaml .= '      - ' . json_encode('--lua-filter=' . $symbolFilter, JSON_UNESCAPED_SLASHES) . "\n";
         } elseif ($scenario === 'duplicate-pair') {

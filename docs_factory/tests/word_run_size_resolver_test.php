@@ -125,7 +125,7 @@ try {
     $base = dirname(__DIR__);
     $process = proc_open([
         getenv('PANDOC_BIN') ?: 'pandoc', '-f', 'markdown', '-t', 'docx',
-        '--lua-filter=' . $base . '/gendocs/makeup.lua',
+        '--lua-filter=' . $base . '/gendocs/lua_filters/makeup.lua',
         '--reference-doc=' . $base . '/gendocs/templates/reference_palette.dotx',
         '-o', $outputFile,
     ], [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes);

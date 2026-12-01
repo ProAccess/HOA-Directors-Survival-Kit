@@ -19,7 +19,7 @@ try {
     $markdown = \HOAKit\PublicationSourceCleanup::clean(
         $_POST['markdown'],
         PANDOC_BIN,
-        __DIR__ . '/../gendocs/chapter-links.lua'
+        __DIR__ . '/../gendocs/lua_filters/chapter-links.lua'
     );
     echo json_encode(['success' => true, 'markdown' => $markdown], JSON_THROW_ON_ERROR);
 } catch (Throwable $error) {

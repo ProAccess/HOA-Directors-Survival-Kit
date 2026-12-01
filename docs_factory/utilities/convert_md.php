@@ -1328,7 +1328,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         return $content;
     }
 
-    $chapterLinkFilterArg = '--lua-filter=' . dirname(__DIR__) . '/gendocs/chapter-links.lua';
+    $chapterLinkFilterArg = '--lua-filter=' . dirname(__DIR__) . '/gendocs/lua_filters/chapter-links.lua';
 
     if ($engine === 'rmarkdown') {
         // Use RMarkdown for supported formats
@@ -1386,16 +1386,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     error_log("Cannot remove temporary PDF style header: $pdfStyleHeader");
                 }
             });
-            $pdfSymbolFilterArg = '--lua-filter=' . dirname(__DIR__) . '/gendocs/inline-symbol.lua';
+            $pdfSymbolFilterArg = '--lua-filter=' . dirname(__DIR__) . '/gendocs/lua_filters/inline-symbol.lua';
             $pdfSymbolHeaderArg = '--include-in-header=' . $pdfSymbolHeader;
             $pdfStyleHeaderArg = '--include-in-header=' . $pdfStyleHeader;
             $pdfStyleRenderer = dirname(__DIR__) . '/gendocs/makeup_styles/common_helpers/render_pdf.R';
             $pdfStyleValidator = dirname(__DIR__) . '/gendocs/makeup_styles/sandwich/validate_pdf.R';
-            $luaFilters = "c(" . json_encode($chapterLinkFilterArg, JSON_UNESCAPED_SLASHES) . ", '--lua-filter=../../../../gendocs/place-image.lua', '--lua-filter=../../../../gendocs/makeup.lua', "
+            $luaFilters = "c(" . json_encode($chapterLinkFilterArg, JSON_UNESCAPED_SLASHES) . ", '--lua-filter=../../../../gendocs/lua_filters/place-image.lua', '--lua-filter=../../../../gendocs/lua_filters/makeup.lua', "
                 . json_encode($pdfSymbolFilterArg, JSON_UNESCAPED_SLASHES) . ", "
                 . json_encode($pdfSymbolHeaderArg, JSON_UNESCAPED_SLASHES) . ", "
                 . json_encode($pdfStyleHeaderArg, JSON_UNESCAPED_SLASHES)
-                . ", '--lua-filter=../../../../gendocs/sectionator.lua', '--lua-filter=../../../../gendocs/index.lua', '" . $indexFeatureMetaArg . "')";
+                . ", '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua', '--lua-filter=../../../../gendocs/lua_filters/index.lua', '" . $indexFeatureMetaArg . "')";
 
             $rExpression = sprintf(
                 "tryCatch({
@@ -1988,13 +1988,13 @@ LUA;
                 $fallbackRef = $gendocsBase ? $gendocsBase . '/templates/reference_template.dotx' : null;
 
                 // Ensure lua filters are passed even when overriding output_format
-                $luaFilters = ['--lua-filter=' . __DIR__ . '/../gendocs/inline-symbol.lua'];
+                $luaFilters = ['--lua-filter=' . __DIR__ . '/../gendocs/lua_filters/inline-symbol.lua'];
                 if ($gendocsBase && is_dir($gendocsBase)) {
                     $cand = [
-                        $gendocsBase . '/place-image.lua',
-                        $gendocsBase . '/makeup.lua',
-                        $gendocsBase . '/sectionator.lua',
-                        $gendocsBase . '/index.lua'
+                        $gendocsBase . '/lua_filters/place-image.lua',
+                        $gendocsBase . '/lua_filters/makeup.lua',
+                        $gendocsBase . '/lua_filters/sectionator.lua',
+                        $gendocsBase . '/lua_filters/index.lua'
                     ];
                     foreach ($cand as $lf) {
                         if (file_exists($lf)) {
@@ -2230,11 +2230,11 @@ LUA;
         // Preserve format-specific YAML filters, with chapter links resolved before
         // formatting filters alter heading text.
         $htmlSymbolArg = $format === 'html_document'
-            ? ', ' . json_encode('--lua-filter=' . dirname(__DIR__) . '/gendocs/inline-symbol.lua', JSON_UNESCAPED_SLASHES)
+            ? ', ' . json_encode('--lua-filter=' . dirname(__DIR__) . '/gendocs/lua_filters/inline-symbol.lua', JSON_UNESCAPED_SLASHES)
             : '';
         $symbolYamlDedup = $format === 'html_document'
             ? 'symbol_filter_path <- normalizePath('
-                . json_encode(dirname(__DIR__) . '/gendocs/inline-symbol.lua', JSON_UNESCAPED_SLASHES)
+                . json_encode(dirname(__DIR__) . '/gendocs/lua_filters/inline-symbol.lua', JSON_UNESCAPED_SLASHES)
                 . ', winslash = "/", mustWork = FALSE)' . "\n"
                 . 'symbol_input_dir <- dirname(normalizePath(' . json_encode($rInputPath, JSON_UNESCAPED_SLASHES)
                 . ', winslash = "/", mustWork = TRUE))' . "\n"
@@ -2539,7 +2539,7 @@ LUA;
                                      template = '%s',
                                      includes = rmarkdown::includes(in_header = '%s'),
                                      latex_engine = 'xelatex',
-                                     pandoc_args = c(%s, '--pdf-engine-opt=-shell-escape', '--lua-filter=../../../../gendocs/place-image.lua', '--lua-filter=../../../../gendocs/makeup.lua', %s, %s, %s, '--lua-filter=../../../../gendocs/sectionator.lua', '--lua-filter=../../../../gendocs/index.lua', %s)
+                                     pandoc_args = c(%s, '--pdf-engine-opt=-shell-escape', '--lua-filter=../../../../gendocs/lua_filters/place-image.lua', '--lua-filter=../../../../gendocs/lua_filters/makeup.lua', %s, %s, %s, '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua', '--lua-filter=../../../../gendocs/lua_filters/index.lua', %s)
                                  ), %s, validateSandwichPdf)
             }, error = function(e) {
                 cat('RECOVERY ERROR:', e\$message, '\\n')

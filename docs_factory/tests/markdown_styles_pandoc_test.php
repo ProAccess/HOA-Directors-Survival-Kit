@@ -4,7 +4,7 @@ $gendocs = dirname(__DIR__) . '/gendocs';
 $convert = static function (string $input, string $format) use ($gendocs): array {
     $process = proc_open([
         getenv('PANDOC_BIN') ?: 'pandoc', '-f', 'markdown+smart', '-t', $format, '-s',
-        '--lua-filter=' . $gendocs . '/makeup.lua'
+        '--lua-filter=' . $gendocs . '/lua_filters/makeup.lua'
     ], [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes);
     if (!is_resource($process)) throw new RuntimeException('Cannot start Pandoc.');
     fwrite($pipes[0], $input); fclose($pipes[0]);
@@ -36,18 +36,6 @@ if ($xp->query('//span[@class="hoa-sandwich"]')->length !== 2
     throw new RuntimeException('HTML lost style geometry, content, literal code, link, or footnote.');
 }
 echo "PASS HTML named styles preserve text, links, notes, and literal code\n";
-$process = proc_open([
-    getenv('PANDOC_BIN') ?: 'pandoc', '-f', 'markdown', '-t', 'html',
-    '--lua-filter=' . $gendocs . '/facelift.lua'
-], [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes);
-if (!is_resource($process)) throw new RuntimeException('Cannot start the compatibility filter.');
-fwrite($pipes[0], '{style pstyle=sandwich}Legacy filter reference.'); fclose($pipes[0]);
-$output = stream_get_contents($pipes[1]); fclose($pipes[1]);
-$errors = stream_get_contents($pipes[2]); fclose($pipes[2]);
-if (proc_close($process) !== 0 || !str_contains($output, 'class="hoa-sandwich"')) {
-    throw new RuntimeException("The legacy filter reference did not load Markdown Makeup: $errors");
-}
-echo "PASS old filter references load Markdown Makeup\n";
 [$status, $latex, $errors] = $convert('{style pstyle=sandwich; size=14pt}Sized paragraph.', 'latex');
 if ($status !== 0 || !str_contains($latex, '\fontsize{14.00pt}')
     || !str_contains($latex, '\input{\detokenize{')

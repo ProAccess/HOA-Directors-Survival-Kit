@@ -41,7 +41,7 @@ $assertOutput = static function (string $expected) use ($output): void {
     }
 };
 try {
-    $symbolFilter = json_encode('--lua-filter=' . $root . '/docs_factory/gendocs/inline-symbol.lua', JSON_UNESCAPED_SLASHES);
+    $symbolFilter = json_encode('--lua-filter=' . $root . '/docs_factory/gendocs/lua_filters/inline-symbol.lua', JSON_UNESCAPED_SLASHES);
     $yaml = "---\ntitle: Symbol fixture\nbook: true\ntoc: false\ncover: false\n"
         . "output:\n  pdf_document:\n    pandoc_args:\n      - $symbolFilter\n";
     $body = "\n## Sizes ☐(0.6x) ☐(1x) ☐(2x)\n\nBody ☐ ☑ ☒ ▢ and [linked ☑](https://example.com).\n\n"

@@ -22,8 +22,8 @@ Literal `{formline width=50px}`.
 {formline width=100% thickness=1px color=#ccc}
 MD;
 foreach ([
-    [$gendocs . '/inline-symbol.lua', $gendocs . '/makeup.lua'],
-    [$gendocs . '/makeup.lua', $gendocs . '/inline-symbol.lua'],
+    [$gendocs . '/lua_filters/inline-symbol.lua', $gendocs . '/lua_filters/makeup.lua'],
+    [$gendocs . '/lua_filters/makeup.lua', $gendocs . '/lua_filters/inline-symbol.lua'],
 ] as $filters) {
     [$status, $html, $errors] = $convert($input, 'html', $filters);
     if ($status !== 0) throw new RuntimeException("HTML conversion failed: $errors");
@@ -45,11 +45,11 @@ foreach ([
     }
     echo "PASS HTML formline CSS, checkbox size, bold, multiple lines, and literal code in either filter order\n";
 }
-[$status, $html, $errors] = $convert('No ballot symbols here.', 'html', [$gendocs . '/inline-symbol.lua']);
+[$status, $html, $errors] = $convert('No ballot symbols here.', 'html', [$gendocs . '/lua_filters/inline-symbol.lua']);
 if ($status !== 0 || str_contains($html, 'data:font/ttf;base64,')) {
     throw new RuntimeException("HTML without symbols should not embed the symbol font: $errors");
 }
-[$status, $plain, $errors] = $convert('Literal ☐(1.3).', 'plain', [$gendocs . '/inline-symbol.lua']);
+[$status, $plain, $errors] = $convert('Literal ☐(1.3).', 'plain', [$gendocs . '/lua_filters/inline-symbol.lua']);
 [$baselineStatus, $baseline] = $convert('Literal ☐(1.3).', 'plain', []);
 if ($status !== 0 || $baselineStatus !== 0 || $plain !== $baseline) {
     throw new RuntimeException("Unsupported output format should remain unchanged: $errors");
@@ -57,13 +57,13 @@ if ($status !== 0 || $baselineStatus !== 0 || $plain !== $baseline) {
 echo "PASS HTML without symbols omits the font and unsupported formats are unchanged\n";
 [$status, , $errors] = $convert(
     'Text {formline width=100%width=50px thickness=1px color=#ccc} days.',
-    'html', [$gendocs . '/makeup.lua']);
+    'html', [$gendocs . '/lua_filters/makeup.lua']);
 if ($status === 0 || !str_contains($errors, 'Invalid formline width')) {
     throw new RuntimeException('Malformed joined width settings must report an error.');
 }
 echo "PASS malformed formline width reports an actionable error\n";
 [$status, $latex, $errors] = $convert($input, 'latex', [
-    $gendocs . '/makeup.lua', $gendocs . '/inline-symbol.lua'
+    $gendocs . '/lua_filters/makeup.lua', $gendocs . '/lua_filters/inline-symbol.lua'
 ]);
 if ($status !== 0 || !str_contains($latex, '\HOAInlineSymbol{2610}{R}{1.15000000}')
     || !preg_match('/\\\\textbf\{Condition of\s+non-conformance\}/', $latex)
@@ -73,7 +73,7 @@ if ($status !== 0 || !str_contains($latex, '\HOAInlineSymbol{2610}{R}{1.15000000
 echo "PASS LaTeX retains inline symbol, bold, and formline dimensions\n";
 [$status, $word, $errors] = $convert(
     "☐(1.15) **Condition of non-conformance** within {formline width=50px thickness=1px color=#ccc} days.",
-    'docx', [$gendocs . '/inline-symbol.lua', $gendocs . '/makeup.lua']);
+    'docx', [$gendocs . '/lua_filters/inline-symbol.lua', $gendocs . '/lua_filters/makeup.lua']);
 if ($status !== 0) throw new RuntimeException("Word conversion failed: $errors");
 require_once $base . '/vendor/autoload.php';
 $path = tempnam(sys_get_temp_dir(), 'hoa-formline-word-');

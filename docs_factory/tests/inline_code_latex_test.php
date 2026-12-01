@@ -6,7 +6,7 @@ $check = function (string $label, bool $ok) use (&$pass, &$fail): void {
     echo ($ok ? 'PASS ' : 'FAIL ') . $label . "\n";
     $ok ? $pass++ : $fail++;
 };
-$filter = dirname(__DIR__) . '/gendocs/place-image.lua';
+$filter = dirname(__DIR__) . '/gendocs/lua_filters/place-image.lua';
 $render = function (string $markdown, string $format) use ($filter): string {
     $input = tempnam(sys_get_temp_dir(), 'inline-code-');
     $output = tempnam(sys_get_temp_dir(), 'inline-code-output-');

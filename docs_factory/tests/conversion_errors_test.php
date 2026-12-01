@@ -40,8 +40,8 @@ $check($latex['detail'] === 'LaTeX: Illegal parameter number in definition of \r
 
 $image = explainConversionFailure([
     'Writing html image',
-    'Error running filter ../../../../gendocs/place-image.lua:',
-    '../../../../gendocs/place-image.lua:3637: Missing image file: images-md/logo-CAI.png',
+    'Error running filter ../../../../gendocs/lua_filters/place-image.lua:',
+    '../../../../gendocs/lua_filters/place-image.lua:3637: Missing image file: images-md/logo-CAI.png',
     'stack traceback:',
     'Error: pandoc document conversion failed with error 83',
 ], 'html5', 1);
@@ -56,19 +56,19 @@ $package = explainConversionFailure(["! LaTeX Error: File `fontawesome5.sty' not
 $check(str_contains($package['message'], '"fontawesome5.sty"') && str_contains($package['message'], 'site administrator'),
     'missing typesetting package named');
 
-$filter = explainConversionFailure(['Error running filter ../../../../gendocs/sectionator.lua:', '../../../../gendocs/sectionator.lua:88: attempt to index a nil value'], 'html', 1);
+$filter = explainConversionFailure(['Error running filter ../../../../gendocs/lua_filters/sectionator.lua:', '../../../../gendocs/lua_filters/sectionator.lua:88: attempt to index a nil value'], 'html', 1);
 $check($filter['message'] === "The web page couldn't be created because a formatting step (sectionator.lua) stopped: attempt to index a nil value",
     'formatting step failure names the step and its reason');
 
-$symbolOutput = ['Error running filter /app/gendocs/inline-symbol.lua:',
+$symbolOutput = ['Error running filter /app/gendocs/lua_filters/inline-symbol.lua:',
     'HOA_INLINE_SYMBOL_ERROR: invalid options for ☐: color must be a six-digit hexadecimal value'];
 $symbol = explainConversionFailure($symbolOutput, 'docx', 83);
 $check(isInlineSymbolConversionFailure($symbolOutput) && str_contains($symbol['message'], 'color must be a six-digit'),
     'invalid symbol options are surfaced and do not qualify for stale-output recovery');
-$check(isInlineSymbolConversionFailure(['Error running filter /app/gendocs/inline-symbol.lua:'])
-    && isInlineSymbolConversionFailure(['cannot open /app/gendocs/inline-symbol-syntax.lua: No such file']),
+$check(isInlineSymbolConversionFailure(['Error running filter /app/gendocs/lua_filters/inline-symbol.lua:'])
+    && isInlineSymbolConversionFailure(['cannot open /app/gendocs/lua_filters/inline-symbol-syntax.lua: No such file']),
     'symbol filter and parser loading failures do not qualify for stale-output recovery');
-$check(!isInlineSymbolConversionFailure(['Error running filter /app/gendocs/sectionator.lua:']),
+$check(!isInlineSymbolConversionFailure(['Error running filter /app/gendocs/lua_filters/sectionator.lua:']),
     'unrelated conversion failures retain their existing handling');
 $symbolConfig = ['HOA_INLINE_SYMBOL_CONFIG_ERROR: symbol default must be a JSON number from above 0 to 100'];
 $check(isInlineSymbolConversionFailure($symbolConfig)

@@ -43,8 +43,8 @@ MD;
     if (file_put_contents($input, $source) === false) throw new RuntimeException('Cannot write PDF test source.');
     $run([getenv('PANDOC_BIN') ?: 'pandoc', $input, '-f', 'markdown',
         '--template=' . $gendocs . '/templates/eisvogel.latex', '-V', 'book=true',
-        '--lua-filter=' . $gendocs . '/makeup.lua',
-        '--lua-filter=' . $gendocs . '/inline-symbol.lua',
+        '--lua-filter=' . $gendocs . '/lua_filters/makeup.lua',
+        '--lua-filter=' . $gendocs . '/lua_filters/inline-symbol.lua',
         '--include-in-header=' . $gendocs . '/inline-symbol-pdf.tex',
         '--pdf-engine=pdflatex', '-o', $output]);
     $text = $run([getenv('PDFTOTEXT_BIN') ?: 'pdftotext', '-layout', $output, '-']);

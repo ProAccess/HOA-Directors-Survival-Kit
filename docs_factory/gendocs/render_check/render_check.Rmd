@@ -1,0 +1,107 @@
+---
+title: "Render Check: Redwood Acres #1 Handbook"
+subtitle: "Fees of $25 & 10% off: a test of special characters"
+author: Render check
+date: "2026-10-27"
+titlepage: false
+toc: true
+toc_depth: 3
+toc-own-page: 'no'
+index:
+  enabled: true
+  columns: 2
+  headings: true
+book: 'no'
+papersize: Letter
+geometry: left=1in,right=1in,top=1in,bottom=1in
+colorlinks: 'yes'
+linkcolor: blue
+urlcolor: blue
+accent_color: '#5cac34'
+imageplacement:
+  cap_label: ''
+  cap_text_style: italic
+  cap_h_position: center
+  cap_text_align: center
+  h_padding: .2in
+  cap_text_size: small
+sectionator:
+  numbering: false
+  hdg_label: Section
+  hdg_sep: \_--\_
+  hdg_label_size: normal
+header-includes:
+  - \usepackage{fontawesome5}
+  - \definecolor{accent}{HTML}{5CAC34}
+  - \addtokomafont{section}{\color{accent}}
+output:
+  html_document:
+    pandoc_args:
+      - '--lua-filter=../../../../gendocs/lua_filters/place-image.lua'
+      - '--lua-filter=../../../../gendocs/lua_filters/makeup.lua'
+      - '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua'
+    toc: true
+    toc_depth: 3
+    toc_float: true
+    css: css-md/mdstyles.css
+    self_contained: false
+    template: ../../../../gendocs/templates/default.html5
+  pdf_document:
+    pandoc_args:
+      - '--lua-filter=../../../../gendocs/lua_filters/place-image.lua'
+      - '--lua-filter=../../../../gendocs/lua_filters/makeup.lua'
+      - '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua'
+      - '--lua-filter=../../../../gendocs/lua_filters/index.lua'
+    toc: true
+    toc_depth: 3
+    template: ../../../../gendocs/templates/eisvogel.latex
+    includes:
+      in_header: css-md/pdf.tex
+  word_document:
+    pandoc_args:
+      - '--lua-filter=../../../../gendocs/lua_filters/place-image.lua'
+      - '--lua-filter=../../../../gendocs/lua_filters/makeup.lua'
+      - '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua'
+      - '--lua-filter=../../../../gendocs/lua_filters/index.lua'
+    reference_docx: ../../../../gendocs/templates/reference_template.dotx
+    toc: true
+    toc_depth: 3
+---
+
+<!--
+Render check (docs_factory/utilities/render_check.php): a short document that goes through
+the same templates, filters, and settings as the published templates. deploy.sh builds it on
+the server after every deploy, so a conversion problem shows up then rather than when a member
+publishes. Add a case here whenever a new kind of content breaks a conversion.
+-->
+
+# Getting started
+
+Directors serve the association #1 priority: its members. Dues of $25 per month fund 100% of
+operations & reserves, and the board meets on the 2nd Tuesday.
+
+![The common area in spring.](images-md/sample.png){position=float-right width=30%}
+
+A floated image with a caption sits beside this paragraph, and an inline icon
+![](images-md/icon.png){width=12px class="inline-icon"} marks an item to check.
+
+## Responsibilities
+
+| Role      | Term    | Duties                         |
+|-----------|---------|--------------------------------|
+| President | 2 years | Chairs meetings; signs checks  |
+| Treasurer | 2 years | Keeps the books & reserves     |
+
+1. Read the governing documents.
+2. Attend the annual meeting.
+    - Bring a copy of the agenda.
+
+> Good governance is a habit, not an event.
+
+See [the next section](#records) for record keeping, or visit <https://example.org/page?a=1&b=2#top>.
+
+# Records {#records}
+
+Keep minutes, budgets, and correspondence for at least seven years.
+
+![Centered image without float.](images-md/sample.png){width=40%}

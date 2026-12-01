@@ -1,4 +1,4 @@
-local syntax = dofile("docs_factory/gendocs/inline-symbol-syntax.lua")
+local syntax = dofile("docs_factory/gendocs/lua_filters/inline-symbol-syntax.lua")
 local count = 0
 local function check(label, condition)
     assert(condition, label)

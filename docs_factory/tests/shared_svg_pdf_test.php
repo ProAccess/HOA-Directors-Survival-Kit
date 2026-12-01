@@ -1,7 +1,7 @@
 <?php
 
 $root = dirname(__DIR__);
-$filter = $root . '/gendocs/place-image.lua';
+$filter = $root . '/gendocs/lua_filters/place-image.lua';
 $dir = sys_get_temp_dir() . '/hoakit-svg-test-' . bin2hex(random_bytes(6));
 mkdir($dir);
 mkdir($dir . '/common');

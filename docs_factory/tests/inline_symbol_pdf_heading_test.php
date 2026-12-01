@@ -46,10 +46,10 @@ MD;
     }
     $base = [getenv('PANDOC_BIN') ?: 'pandoc', $input, '-f', 'markdown',
         '--template=' . $gendocs . '/templates/eisvogel.latex', '-V', 'book=true',
-        '--lua-filter=' . $gendocs . '/place-image.lua',
-        '--lua-filter=' . $gendocs . '/makeup.lua',
-        '--lua-filter=' . $gendocs . '/inline-symbol.lua',
-        '--lua-filter=' . $gendocs . '/sectionator.lua'];
+        '--lua-filter=' . $gendocs . '/lua_filters/place-image.lua',
+        '--lua-filter=' . $gendocs . '/lua_filters/makeup.lua',
+        '--lua-filter=' . $gendocs . '/lua_filters/inline-symbol.lua',
+        '--lua-filter=' . $gendocs . '/lua_filters/sectionator.lua'];
     [, $latex] = $run([...$base, '-s', '-t', 'latex']);
     foreach ([
         '\HOAInlineSymbol{2610}{R}{0.60000000}{}{0.00000000}',
@@ -65,7 +65,7 @@ MD;
     $assert(str_contains($latex, 'HOAINLINESYMBOLMARKER1X'), 'existing marker-like heading text is retained');
     $assert(str_contains($latex, '(optional)') && str_contains($latex, '☐(1.3)'), 'ordinary parenthetical and inline code stay literal');
     $withoutSymbolFilter = array_values(array_filter($base, static fn(string $arg): bool =>
-        $arg !== '--lua-filter=' . $gendocs . '/inline-symbol.lua'));
+        $arg !== '--lua-filter=' . $gendocs . '/lua_filters/inline-symbol.lua'));
     [, $ordinaryLatex] = $run([...$withoutSymbolFilter, '-s', '-t', 'latex']);
     $plainPattern = '/^\\\\subsection\{[^\n]*Plain heading[^\n]*$/m';
     $assert(preg_match($plainPattern, $latex, $withPlain) === 1

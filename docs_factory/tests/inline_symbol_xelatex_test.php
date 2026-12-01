@@ -63,10 +63,10 @@ MD;
     $makeHeader($fontLink);
     $command = [getenv('PANDOC_BIN') ?: 'pandoc', $input, '-f', 'markdown',
         '--template=' . $gendocs . '/templates/eisvogel.latex', '-V', 'book=true',
-        '--lua-filter=' . $gendocs . '/place-image.lua',
-        '--lua-filter=' . $gendocs . '/makeup.lua',
-        '--lua-filter=' . $gendocs . '/inline-symbol.lua',
-        '--lua-filter=' . $gendocs . '/sectionator.lua',
+        '--lua-filter=' . $gendocs . '/lua_filters/place-image.lua',
+        '--lua-filter=' . $gendocs . '/lua_filters/makeup.lua',
+        '--lua-filter=' . $gendocs . '/lua_filters/inline-symbol.lua',
+        '--lua-filter=' . $gendocs . '/lua_filters/sectionator.lua',
         '--include-in-header=' . $header, '--pdf-engine=xelatex', '-o', $output];
     [, $stdout, $stderr] = $run($command);
     $assert(!str_contains($stdout . $stderr, 'Missing character:'), 'font path with spaces works without missing-character warnings');

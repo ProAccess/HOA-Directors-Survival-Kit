@@ -13,8 +13,8 @@ try {
     $args = [
         getenv('PANDOC_BIN') ?: 'pandoc', '-f', 'markdown', '-t', 'docx',
         '--reference-doc=' . $gendocs . '/templates/reference_palette.dotx',
-        '--lua-filter=' . $gendocs . '/inline-symbol.lua',
-        '--lua-filter=' . $gendocs . '/makeup.lua', '-o', $path
+        '--lua-filter=' . $gendocs . '/lua_filters/inline-symbol.lua',
+        '--lua-filter=' . $gendocs . '/lua_filters/makeup.lua', '-o', $path
     ];
     $process = proc_open($args, [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes);
     if (!is_resource($process)) throw new RuntimeException('Cannot start Pandoc.');

@@ -80,7 +80,7 @@ end
 
 local function document(doc)
     if not used then return end
-    local path = script_dir .. "fonts/NotoSansSymbols2/NotoSansSymbols2-Regular-subset.ttf"
+    local path = script_dir .. "../fonts/NotoSansSymbols2/NotoSansSymbols2-Regular-subset.ttf"
     local file, err = io.open(path, "rb")
     if not file then error("HOA_INLINE_SYMBOL_CONFIG_ERROR: cannot read symbol font: " .. tostring(err), 0) end
     local data, read_err = file:read("*a")

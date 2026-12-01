@@ -1,4 +1,4 @@
-local syntax = dofile("docs_factory/gendocs/inline-symbol-syntax.lua")
+local syntax = dofile("docs_factory/gendocs/lua_filters/inline-symbol-syntax.lua")
 
 local function render(part)
     return { pandoc.Span({ pandoc.Str(part.symbol) }, pandoc.Attr("", { "test-symbol" }, {

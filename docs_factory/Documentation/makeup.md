@@ -2,7 +2,7 @@
 
 Lightweight styling helper for paragraphs, headers, and inline form lines. Consumes `{style ...}` markers for typography/alignment and `{formline ...}` markers for inline horizontal rules. Designed to mirror the behavior of other gendocs filters (e.g., place-image, sectionator) while keeping format-specific fallbacks consistent across HTML, LaTeX/PDF, and DOCX.
 
-The filter is `makeup.lua`. A small `facelift.lua` compatibility entry point loads it for existing documents and publication templates that still use the former name.
+The filter is `gendocs/lua_filters/makeup.lua`.
 
 ## Markers
 
