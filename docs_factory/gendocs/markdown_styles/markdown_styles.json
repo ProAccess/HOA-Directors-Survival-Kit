@@ -1,0 +1,11 @@
+{
+  "sandwich": {
+    "word_style": "sandwich",
+    "border_em": 0.0208333333333333,
+    "pdf_margin_em": 0.03125,
+    "html_padding_em": 0.15,
+    "word_border_eighth_pt": 2,
+    "word_top_padding_em": 0.0833333333333333,
+    "word_bottom_padding_em": 0.1666666666666667
+  }
+}

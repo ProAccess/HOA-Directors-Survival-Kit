@@ -51,6 +51,22 @@ try {
     $assertOutput('☐(1.3)');
     echo "PASS actual PDF endpoint renders symbols using pdfLaTeX\n";
 
+    $styledBody = "\n{style pstyle=sandwich}A styled [link ☑](https://example.com) and a note.^[The note survives.]\n";
+    if (file_put_contents($input, $yaml . "---\n" . $styledBody) === false) throw new RuntimeException('Cannot write styled fixture.');
+    $result = $run();
+    if (empty($result['success'])) throw new RuntimeException('Styled PDF endpoint failed: ' . json_encode($result));
+    $assertOutput('A styled link ☑ and a note.');
+    $assertOutput('The note survives.');
+    $before = hash_file('sha256', $output);
+    $overflow = "\n{style pstyle=sandwich}A note.^[A note.] " . str_repeat('X', 500) . "\n";
+    if (file_put_contents($input, $yaml . "---\n" . $overflow) === false) throw new RuntimeException('Cannot write overflow fixture.');
+    $result = $run();
+    if (!empty($result['success']) || !str_contains($result['message'] ?? '', 'wider than')
+        || hash_file('sha256', $output) !== $before) {
+        throw new RuntimeException('Styled PDF overflow did not preserve the previous output: ' . json_encode($result));
+    }
+    echo "PASS styled PDF endpoint preserves footnotes and rejects overflow without replacing the previous output\n";
+
     $before = hash_file('sha256', $output);
     if (file_put_contents($input, $yaml . "---\n\nInvalid ☐(s0)\n") === false) throw new RuntimeException('Cannot write invalid fixture.');
     $result = $run();

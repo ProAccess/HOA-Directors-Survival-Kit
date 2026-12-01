@@ -91,6 +91,27 @@ try {
     }
     echo "PASS source preparation, cache reuse, and Word publishing preserve and format symbols\n";
     echo "PASS table symbol without an explicit font size uses normal Word style inheritance\n";
+    file_put_contents($dir . '/Fixture.md',
+        "{style pstyle=sandwich size=12pt}First **bold** paragraph.\n\n"
+        . "{style pstyle=sandwich}A [linked ☑](https://example.com) paragraph with a note.^[The note survives.]\n");
+    $styled = prepareRmdDocument('1', 'Fixture.md', 'Fixture.yaml', 'Fixture.Rmd', $yaml);
+    if (empty($styled['success'])) throw new RuntimeException('Cannot prepare styled Word fixture.');
+    $result = $run();
+    if (empty($result['success'])) throw new RuntimeException('Styled Word endpoint failed: ' . json_encode($result));
+    if ($zip->open($output) !== true) throw new RuntimeException('Cannot open styled Word output.');
+    $doc = $zip->getFromName('word/document.xml');
+    $notes = $zip->getFromName('word/footnotes.xml');
+    $zip->close();
+    $xml = new DOMDocument();
+    if (!$xml->loadXML($doc, LIBXML_NONET)) throw new RuntimeException('Cannot parse styled Word output.');
+    $xpath = new DOMXPath($xml);
+    $xpath->registerNamespace('w', 'http://schemas.openxmlformats.org/wordprocessingml/2006/main');
+    if ($xpath->query('//w:tbl[w:tblPr/w:tblCaption[@w:val="HOA sandwich paragraph"]]')->length !== 2
+        || $xpath->query('//w:tbl//w:hyperlink/w:r[w:t="☑"]')->length !== 1
+        || !str_contains($notes, 'The note survives.')) {
+        throw new RuntimeException('Styled Word publishing lost the paragraph layout, link, or note.');
+    }
+    echo "PASS actual Word endpoint publishes styled paragraphs with symbols, links, and footnotes\n";
     $before = hash_file('sha256', $output);
     file_put_contents($dir . '/Fixture.md', "Invalid ☐(s0)\n");
     $invalid = prepareRmdDocument('1', 'Fixture.md', 'Fixture.yaml', 'Fixture.Rmd', $yaml);

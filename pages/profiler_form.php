@@ -7716,10 +7716,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             const matchLen = matchText.length;
                             const styleBody = styleMatch[1] || '';
 
-                            const allowedKeys = new Set(['align', 'size', 'weight', 'style', 'font', 'color', 'lineheight', 'offset']);
+                            const allowedKeys = new Set(['align', 'size', 'weight', 'style', 'font', 'color', 'lineheight', 'offset', 'pstyle']);
                             const isFormatOverride = (k) => /^(html|pdf|docx)\.(align|size|weight|style|font|color|lineheight|offset)$/.test(k);
                             const problems = [];
-                            const rawParts = styleBody.split(/;|\s+/).map(p => p.trim()).filter(p => p.length > 0);
+                            const rawParts = styleBody.match(/(?:[^\s;"']+|"[^"]*"|'[^']*')+/g) || [];
                             rawParts.forEach(part => {
                                 if (!part.includes('=')) {
                                     problems.push(`Missing '=' in "${part}"`);
@@ -7727,7 +7727,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 }
                                 const kv = part.split('=');
                                 const key = (kv[0] || '').trim();
-                                const val = (kv.slice(1).join('=') || '').trim();
+                                const val = (kv.slice(1).join('=') || '').trim().replace(/^(["'])(.*)\1$/, '$2');
                                 if (!key) {
                                     problems.push('Empty style key');
                                     return;

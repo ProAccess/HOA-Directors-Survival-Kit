@@ -22,8 +22,8 @@ Literal `{formline width=50px}`.
 {formline width=100% thickness=1px color=#ccc}
 MD;
 foreach ([
-    [$gendocs . '/inline-symbol-html.lua', $gendocs . '/facelift.lua'],
-    [$gendocs . '/facelift.lua', $gendocs . '/inline-symbol-html.lua'],
+    [$gendocs . '/inline-symbol-html.lua', $gendocs . '/makeup.lua'],
+    [$gendocs . '/makeup.lua', $gendocs . '/inline-symbol-html.lua'],
 ] as $filters) {
     [$status, $html, $errors] = $convert($input, 'html', $filters);
     if ($status !== 0) throw new RuntimeException("HTML conversion failed: $errors");
@@ -47,13 +47,13 @@ foreach ([
 }
 [$status, , $errors] = $convert(
     'Text {formline width=100%width=50px thickness=1px color=#ccc} days.',
-    'html', [$gendocs . '/facelift.lua']);
+    'html', [$gendocs . '/makeup.lua']);
 if ($status === 0 || !str_contains($errors, 'Invalid formline width')) {
     throw new RuntimeException('Malformed joined width settings must report an error.');
 }
 echo "PASS malformed formline width reports an actionable error\n";
 [$status, $latex, $errors] = $convert($input, 'latex', [
-    $gendocs . '/facelift.lua', $gendocs . '/inline-symbol-pdf.lua'
+    $gendocs . '/makeup.lua', $gendocs . '/inline-symbol-pdf.lua'
 ]);
 if ($status !== 0 || !str_contains($latex, '\HOAInlineSymbol{2610}{R}{1.15000000}')
     || !preg_match('/\\\\textbf\{Condition of\s+non-conformance\}/', $latex)
@@ -63,7 +63,7 @@ if ($status !== 0 || !str_contains($latex, '\HOAInlineSymbol{2610}{R}{1.15000000
 echo "PASS LaTeX retains inline symbol, bold, and formline dimensions\n";
 [$status, $word, $errors] = $convert(
     "☐(1.15) **Condition of non-conformance** within {formline width=50px thickness=1px color=#ccc} days.",
-    'docx', [$gendocs . '/inline-symbol-word.lua', $gendocs . '/facelift.lua']);
+    'docx', [$gendocs . '/inline-symbol-word.lua', $gendocs . '/makeup.lua']);
 if ($status !== 0) throw new RuntimeException("Word conversion failed: $errors");
 require_once $base . '/vendor/autoload.php';
 $path = tempnam(sys_get_temp_dir(), 'hoa-formline-word-');

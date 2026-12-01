@@ -10203,7 +10203,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
         }
     }
 
-    const ACCENT_DEFAULT = '#5cac34'; // matches R_header.yaml / facelift.lua / eisvogel.latex system default
+    const ACCENT_DEFAULT = '#5cac34'; // matches R_header.yaml / makeup.lua / eisvogel.latex system default
     const ACCENT_LEVEL_CONFIG = {
         darkest: {
             s: <?php echo $accent_darker_saturation ?? 0.7; ?>,

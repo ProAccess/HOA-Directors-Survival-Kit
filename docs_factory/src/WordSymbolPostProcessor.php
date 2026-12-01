@@ -47,17 +47,19 @@ final class WordSymbolPostProcessor
                 if ($styles === false) throw new RuntimeException('Word output has no styles.xml.');
                 $styler = new WordSymbolRunStyler(new WordRunSizeResolver($this->xml($styles, 'word/styles.xml')));
                 $count = 0;
+                $markerCount = 0;
                 foreach (['word/document.xml', 'word/footnotes.xml', 'word/endnotes.xml', 'word/comments.xml'] as $part) {
                     $data = $zip->getFromName($part);
                     if ($data === false) continue;
                     $doc = $this->xml($data, $part);
-                    $processed = $this->processPart($doc, $styler);
-                    if ($processed > 0) {
+                    [$processed, $markers] = $this->processPart($doc, $styler);
+                    if ($markers > 0) {
                         $serialized = $doc->saveXML();
                         if ($serialized === false || !$zip->addFromString($part, $serialized)) {
                             throw new RuntimeException("Cannot update Word package part '$part'.");
                         }
                         $count += $processed;
+                        $markerCount += $markers;
                     }
                 }
                 if ($count > 0) $this->fontEmbedder->embed($zip);
@@ -66,7 +68,7 @@ final class WordSymbolPostProcessor
                 $zip->close();
                 throw $error;
             }
-            if ($count > 0) {
+            if ($markerCount > 0) {
                 clearstatcache(true, $path);
                 $permissions = fileperms($path);
                 if ($permissions === false || !chmod($temporary, $permissions & 0777)) {
@@ -84,7 +86,8 @@ final class WordSymbolPostProcessor
         }
     }
 
-    private function processPart(DOMDocument $doc, WordSymbolRunStyler $styler): int
+    /** @return array{int, int} Number of symbols and temporary bookmarks processed. */
+    private function processPart(DOMDocument $doc, WordSymbolRunStyler $styler): array
     {
         $xp = new DOMXPath($doc);
         $xp->registerNamespace('w', self::W);
@@ -130,8 +133,7 @@ final class WordSymbolPostProcessor
             $start->parentNode->removeChild($start);
             $end->parentNode->removeChild($end);
         }
-        if ($markers && $count === 0) throw new RuntimeException('A temporary paragraph marker has no symbol.');
-        return $count;
+        return [$count, count($markers)];
     }
 
     private function applyParagraph(DOMXPath $xp, DOMElement $start, DOMElement $end, string $payload): void

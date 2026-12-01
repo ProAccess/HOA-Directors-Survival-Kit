@@ -47,7 +47,7 @@ MD;
     $base = [getenv('PANDOC_BIN') ?: 'pandoc', $input, '-f', 'markdown',
         '--template=' . $gendocs . '/templates/eisvogel.latex', '-V', 'book=true',
         '--lua-filter=' . $gendocs . '/place-image.lua',
-        '--lua-filter=' . $gendocs . '/facelift.lua',
+        '--lua-filter=' . $gendocs . '/makeup.lua',
         '--lua-filter=' . $gendocs . '/inline-symbol-pdf.lua',
         '--lua-filter=' . $gendocs . '/sectionator.lua'];
     [, $latex] = $run([...$base, '-s', '-t', 'latex']);

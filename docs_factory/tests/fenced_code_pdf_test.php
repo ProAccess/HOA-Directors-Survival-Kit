@@ -42,7 +42,7 @@ try {
         throw new RuntimeException('Cannot write test source.');
     }
     $args = [getenv('PANDOC_BIN') ?: 'pandoc', $input, '-f', 'markdown'];
-    foreach (['place-image', 'facelift', 'sectionator'] as $filter) {
+    foreach (['place-image', 'makeup', 'sectionator'] as $filter) {
         $args[] = '--lua-filter=' . $root . '/docs_factory/gendocs/' . $filter . '.lua';
     }
     foreach (['latex', 'html', 'docx'] as $format) {
@@ -61,7 +61,7 @@ try {
     }
     $pdf = $sandbox . '/output.pdf';
     $header = $sandbox . '/header.tex';
-    if (file_put_contents($header, "\\usepackage{xcolor}\n\\definecolor{light-gray}{gray}{0.95}\n") === false) {
+    if (file_put_contents($header, "\\usepackage{xcolor}\n\\usepackage{needspace}\n\\definecolor{light-gray}{gray}{0.95}\n") === false) {
         throw new RuntimeException('Cannot write test inline-code color definition.');
     }
     $run(array_merge($args, ['--standalone', '--include-in-header=' . $header,

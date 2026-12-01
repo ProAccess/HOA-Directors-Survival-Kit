@@ -14,7 +14,7 @@ $render = function (string $input, string $format): string {
     $process = proc_open([
         getenv('PANDOC_BIN') ?: 'pandoc', '-f', 'markdown', '-t', $format,
         '--lua-filter=' . dirname(__DIR__) . '/gendocs/place-image.lua',
-        '--lua-filter=' . dirname(__DIR__) . '/gendocs/facelift.lua',
+        '--lua-filter=' . dirname(__DIR__) . '/gendocs/makeup.lua',
         '-o', $outputFile
     ], [['pipe', 'r'], ['file', '/dev/null', 'w'], ['pipe', 'w']], $pipes);
     if (!is_resource($process)) {

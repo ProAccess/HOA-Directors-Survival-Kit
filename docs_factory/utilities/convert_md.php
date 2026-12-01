@@ -1364,25 +1364,37 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $templatePath = "../../../../gendocs/templates/eisvogel.latex";
             $pdfHeaderInclude = rtrim($path_gendocs_abs, '/') . '/css-md/pdf.tex';
             require_once __DIR__ . '/inline_symbol_pdf_header.php';
+            require_once __DIR__ . '/../gendocs/markdown_styles/pdf_header.php';
             try {
                 $pdfSymbolHeader = createInlineSymbolPdfHeader(dirname(__DIR__) . '/gendocs');
+                $pdfStyleHeader = createMarkdownStylePdfHeader(dirname(__DIR__) . '/gendocs');
             } catch (RuntimeException $error) {
+                if (isset($pdfSymbolHeader) && file_exists($pdfSymbolHeader) && !unlink($pdfSymbolHeader)) {
+                    error_log("Cannot remove temporary PDF symbol header: $pdfSymbolHeader");
+                }
                 error_log('convert_md.php: PDF symbol setup failed: ' . $error->getMessage());
                 $response['success'] = false;
-                $response['message'] = "The PDF couldn't be created because the server's inline symbol configuration is invalid. Please tell your site administrator.";
+                $response['message'] = "The PDF couldn't be created because the server's symbol or style configuration is invalid. Please tell your site administrator.";
                 echo json_encode($response);
                 exit;
             }
-            register_shutdown_function(static function () use ($pdfSymbolHeader): void {
+            register_shutdown_function(static function () use ($pdfSymbolHeader, $pdfStyleHeader): void {
                 if (file_exists($pdfSymbolHeader) && !unlink($pdfSymbolHeader)) {
                     error_log("Cannot remove temporary PDF symbol header: $pdfSymbolHeader");
+                }
+                if (file_exists($pdfStyleHeader) && !unlink($pdfStyleHeader)) {
+                    error_log("Cannot remove temporary PDF style header: $pdfStyleHeader");
                 }
             });
             $pdfSymbolFilterArg = '--lua-filter=' . dirname(__DIR__) . '/gendocs/inline-symbol-pdf.lua';
             $pdfSymbolHeaderArg = '--include-in-header=' . $pdfSymbolHeader;
-            $luaFilters = "c(" . json_encode($chapterLinkFilterArg, JSON_UNESCAPED_SLASHES) . ", '--lua-filter=../../../../gendocs/place-image.lua', '--lua-filter=../../../../gendocs/facelift.lua', "
+            $pdfStyleHeaderArg = '--include-in-header=' . $pdfStyleHeader;
+            $pdfStyleRenderer = dirname(__DIR__) . '/gendocs/markdown_styles/render_pdf.R';
+            $pdfStyleValidator = dirname(__DIR__) . '/gendocs/markdown_styles/validate_pdf.R';
+            $luaFilters = "c(" . json_encode($chapterLinkFilterArg, JSON_UNESCAPED_SLASHES) . ", '--lua-filter=../../../../gendocs/place-image.lua', '--lua-filter=../../../../gendocs/makeup.lua', "
                 . json_encode($pdfSymbolFilterArg, JSON_UNESCAPED_SLASHES) . ", "
-                . json_encode($pdfSymbolHeaderArg, JSON_UNESCAPED_SLASHES)
+                . json_encode($pdfSymbolHeaderArg, JSON_UNESCAPED_SLASHES) . ", "
+                . json_encode($pdfStyleHeaderArg, JSON_UNESCAPED_SLASHES)
                 . ", '--lua-filter=../../../../gendocs/sectionator.lua', '--lua-filter=../../../../gendocs/index.lua', '" . $indexFeatureMetaArg . "')";
 
             $rExpression = sprintf(
@@ -1423,12 +1435,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
                 
                 # Use YAML front matter configuration (including eisvogel template and Lua filters)
-                rmarkdown::render('%s', output_format = rmarkdown::pdf_document(
+                source(%s)
+                renderMarkdownStylePdf('%s', rmarkdown::pdf_document(
                                      keep_tex = %s,
                                      template = '%s',
                                      includes = rmarkdown::includes(in_header = '%s'),
                                      pandoc_args = %s
-                                 ))
+                                 ), %s, %s)
 
             }, error = function(e) {
                 # Specialized error handling for PDF
@@ -1447,11 +1460,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $workingDirectory,     // Working directory - ORIGINAL document location
                 $rInputPath,           // File being processed (may be temporary)
                 $rInputPath,           // For YAML check - properly quoted for R
+                json_encode($pdfStyleRenderer, JSON_UNESCAPED_SLASHES),
                 $rInputPath,           // For rendering - properly quoted for R
                 $keepTexR,             // keep_tex flag derived from cleanup/debug config
                 $templatePath,
                 $pdfHeaderInclude,
-                $luaFilters
+                $luaFilters,
+                $keepTexR,
+                json_encode($pdfStyleValidator, JSON_UNESCAPED_SLASHES)
             );
         } else {
             // DOCX via RMarkdown: apply reference palette/template through reference_docx
@@ -1975,7 +1991,7 @@ LUA;
                 if ($gendocsBase && is_dir($gendocsBase)) {
                     $cand = [
                         $gendocsBase . '/place-image.lua',
-                        $gendocsBase . '/facelift.lua',
+                        $gendocsBase . '/makeup.lua',
                         $gendocsBase . '/sectionator.lua',
                         $gendocsBase . '/index.lua'
                     ];
@@ -2420,7 +2436,8 @@ LUA;
 
     // If the tool reported failure but the output file actually exists, treat as warn-only
     if ($return_var !== 0 && !$coverOnlyPdf && $outputFileExtension !== 'pdf'
-        && $format !== 'pdf_document' && !isInlineSymbolConversionFailure($exec_output)) {
+        && $format !== 'pdf_document' && !isInlineSymbolConversionFailure($exec_output)
+        && !isMarkdownStyleConversionFailure($exec_output)) {
         $expectedPaths = [];
 
         // Normal expected output next to the markdown/Rmd being processed
@@ -2473,7 +2490,8 @@ LUA;
         }
 
         // Try alternate LaTeX engine as recovery strategy
-        if (($latex_error || $yaml_error) && !isInlineSymbolConversionFailure($exec_output)) {
+        if (($latex_error || $yaml_error) && !isInlineSymbolConversionFailure($exec_output)
+            && !isMarkdownStyleConversionFailure($exec_output)) {
             log_verbose_msg("[RECOVERY-ATTEMPT] Starting XeLaTeX engine recovery");
 
             // Create a recovery R expression using XeLaTeX with proper working directory
@@ -2483,19 +2501,21 @@ LUA;
                 setwd('%s')
                 cat('[RECOVERY] Working directory set to:', getwd(), '\\n')
                 
-                rmarkdown::render('%s', 
-                                 output_format = rmarkdown::pdf_document(
+                source(%s)
+                renderMarkdownStylePdf('%s',
+                                 rmarkdown::pdf_document(
                                      keep_tex = %s,
                                      template = '%s',
                                      includes = rmarkdown::includes(in_header = '%s'),
                                      latex_engine = 'xelatex',
-                                     pandoc_args = c(%s, '--pdf-engine-opt=-shell-escape', '--lua-filter=../../../../gendocs/place-image.lua', '--lua-filter=../../../../gendocs/facelift.lua', %s, %s, '--lua-filter=../../../../gendocs/sectionator.lua', '--lua-filter=../../../../gendocs/index.lua', %s)
-                                 ))
+                                     pandoc_args = c(%s, '--pdf-engine-opt=-shell-escape', '--lua-filter=../../../../gendocs/place-image.lua', '--lua-filter=../../../../gendocs/makeup.lua', %s, %s, %s, '--lua-filter=../../../../gendocs/sectionator.lua', '--lua-filter=../../../../gendocs/index.lua', %s)
+                                 ), %s, %s)
             }, error = function(e) {
                 cat('RECOVERY ERROR:', e\$message, '\\n')
                 quit(status = 1)
             })",
                 $workingDirectory,  // Use same working directory as main conversion
+                json_encode($pdfStyleRenderer, JSON_UNESCAPED_SLASHES),
                 $rInputPath,
                 $keepTexR,
                 $templatePath,
@@ -2503,7 +2523,10 @@ LUA;
                 json_encode($chapterLinkFilterArg, JSON_UNESCAPED_SLASHES),
                 json_encode($pdfSymbolFilterArg, JSON_UNESCAPED_SLASHES),
                 json_encode($pdfSymbolHeaderArg, JSON_UNESCAPED_SLASHES),
-                json_encode($indexFeatureMetaArg, JSON_UNESCAPED_SLASHES)
+                json_encode($pdfStyleHeaderArg, JSON_UNESCAPED_SLASHES),
+                json_encode($indexFeatureMetaArg, JSON_UNESCAPED_SLASHES),
+                $keepTexR,
+                json_encode($pdfStyleValidator, JSON_UNESCAPED_SLASHES)
             );
 
             $escapedRecoveryExpression = escapeshellarg($recoveryExpression);
@@ -3440,6 +3463,21 @@ $(document).ready(function() {
             } catch (RuntimeException | InvalidArgumentException $e) {
                 $response['success'] = false;
                 $response['message'] = 'The Word document could not be finished because its inline symbols could not be formatted: '
+                    . $e->getMessage();
+                error_log('convert_md.php: ' . $response['message']);
+            }
+        }
+
+        if ($response['success'] && $outputFileExtension === 'docx') {
+            try {
+                $styleProcessor = new \HOAKit\WordSandwichPostProcessor(
+                    __DIR__ . '/../gendocs/markdown_styles/markdown_styles.json'
+                );
+                $styleCount = $styleProcessor->process($actualOutputPath, $selectedRef ?? null);
+                log_debug_msg("[WORD-STYLES] Formatted {$styleCount} sandwich paragraphs.");
+            } catch (RuntimeException | InvalidArgumentException $e) {
+                $response['success'] = false;
+                $response['message'] = 'The Word document could not be finished because its paragraph styling failed: '
                     . $e->getMessage();
                 error_log('convert_md.php: ' . $response['message']);
             }

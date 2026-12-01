@@ -1,6 +1,8 @@
-# Facelift Lua Filter
+# Markdown Makeup Lua Filter
 
 Lightweight styling helper for paragraphs, headers, and inline form lines. Consumes `{style ...}` markers for typography/alignment and `{formline ...}` markers for inline horizontal rules. Designed to mirror the behavior of other gendocs filters (e.g., place-image, sectionator) while keeping format-specific fallbacks consistent across HTML, LaTeX/PDF, and DOCX.
+
+The filter is `makeup.lua`. A small `facelift.lua` compatibility entry point loads it for existing documents and publication templates that still use the former name.
 
 ## Markers
 
@@ -22,8 +24,23 @@ Supported keys:
 * `font`: font family (HTML/DOCX only)
 * `color`: hex color (e.g.,     `#333`,     `#1a2b3c`)
 * `lineheight`: CSS line-height (HTML only)
+* `pstyle`: named paragraph style; currently `sandwich` (see below).
 * `offset`: vertical shift (px, pt, in, cm, mm; negative raises). DOCX is normalized to match HTML/PDF: negative raises (via run `w:position` plus consuming any existing top spacing), positive lowers (extra before-spacing). Upward movement is capped by the paragraph’s available top spacing.
 * Format-specific offsets: `html.offset`,    `pdf.offset`,  `docx.offset` override `offset` per format;  `offset` is used when a format override is absent.
+
+### Sandwich paragraph
+
+Use the named style for a short, centered paragraph with a line above and below its text:
+
+```markdown
+{style pstyle=sandwich size=12pt}A short **important** message.
+```
+
+In HTML and Word, the lines follow the content width until the text wraps. In PDF, a wrapped or multipage paragraph uses the available line width; short single-line text uses its measured content width. Line breaks, inline formatting, links, and footnotes remain part of the paragraph; PDF also supports raw LaTeX. PDF requires multiple TeX passes; if the final measurements do not converge or text overflows, publishing reports an error instead of replacing the previous PDF.
+
+The style is for ordinary paragraphs, not headings, lists, images, or floating content. Do not combine it with a non-centered alignment. Unsupported style names, contexts, and output formats produce an explicit publishing error.
+
+The shared settings are in [`markdown_styles.json`](../gendocs/markdown_styles/markdown_styles.json); the PDF helper files are in the same folder. Word output uses a centered, auto-width, one-cell table and the named paragraph style in the selected reference template. A custom reference template must contain a paragraph style named `sandwich`. Border and spacing settings are applied by the Word postprocessor.
 
 ### Formline marker
 
@@ -52,7 +69,7 @@ Supported keys:
 ### LaTeX / PDF
 
 * Style: uses environment wrappers for alignment and inline macros for size/color/weight/style.
-* Formline: renders a `\rule` inside a `\makebox`, respecting `width` and `thickness`; clamps percent widths and logs resolution to `facelift.log`.
+* Formline: renders a `\rule` inside a `\makebox`, respecting `width` and `thickness`; clamps percent widths.
 
 ### DOCX
 
@@ -63,7 +80,7 @@ Supported keys:
 
 * Markers tolerate quoted and unquoted values; percent signs are preserved in unquoted widths (e.g.,`width=20%`).
 * Leading `style` keyword is stripped from markers; stray class/id tokens are ignored.
-* Images or float-like wrappers bypass styling (markers are removed but no formatting applied) to avoid layout conflicts.
+* Images or float-like wrappers bypass ordinary styling to avoid layout conflicts. Named paragraph styles instead report an error for these contexts.
 
 ## Logging
 
