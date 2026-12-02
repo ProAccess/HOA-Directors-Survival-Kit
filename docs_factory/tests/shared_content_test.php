@@ -57,6 +57,8 @@ try {
     file_put_contents($library . 'Disclaimer.md', "Disclaimer text\n\n![](common/logos/firm.png){width=40%}\n");
     file_put_contents($library . 'logos/firm.png', 'PNG v1');
     file_put_contents($library . 'Signature.md', "Signed\n");
+    touch($library . 'Disclaimer.md', 1600000000);
+    touch($library . 'Signature.md', 1600000020);
     file_put_contents($guide . '_publications.json', json_encode(['template_id' => 'guide', 'template_label' => 'Guide', 'primary_publication' => 'guide',
         'publications' => [['id' => 'guide', 'label' => 'Guide', 'entry_file' => 'Guide.md', 'yaml_file' => 'Guide_YAML.yaml']]]));
     file_put_contents($guide . 'Guide.md', "# Guide\n\n{requireOnce(\"body.md\")}\n");
@@ -78,13 +80,20 @@ try {
         && $initial['missing'][0]['used_by'] === ['body.md'] && $initial['missing'][0]['in_library'],
         'usage follows includes from manifest entries, not unrelated root files');
     checkShared(array_column($initial['available'], 'path') === ['logos/firm.png', 'Signature.md'], 'library files not yet used are available');
+    checkShared($initial['missing'][0]['library_modified'] === 1600000000
+        && array_column($initial['available'], 'library_modified', 'path')['Signature.md'] === 1600000020,
+        'missing and available files report their library modification times');
     checkShared(sharedContentPackagingIssues($root, 'Guide') !== [], 'missing shared content blocks packaging');
 
     $libraryFiles = sharedContentFiles($library);
     $added = sharedContentApply($root, 'Guide', 'add', 'Disclaimer.md', null, $libraryFiles['Disclaimer.md']);
     checkShared($added['changed'] === ['Disclaimer.md', 'logos/firm.png'] && is_file($guide . 'common/logos/firm.png'),
         'adding a file also adds the shared files it references');
+    touch($guide . 'common/Disclaimer.md', 1600000100);
     $afterAdd = $status();
+    checkShared($file($afterAdd, 'Disclaimer.md')['local_modified'] === 1600000100
+        && $file($afterAdd, 'Disclaimer.md')['library_modified'] === 1600000000,
+        'template copies report separate copy and library modification times');
     checkShared($afterAdd['attention'] === 0 && $file($afterAdd, 'logos/firm.png')['used_by'] === ['common/Disclaimer.md'],
         'added copies are current and dependencies are attributed to the shared file');
     checkShared(sharedContentPackagingIssues($root, 'Guide') === [], 'current shared content is ready to package');
@@ -146,7 +155,8 @@ try {
     sharedContentApply($root, 'Guide', 'save_to_library', 'Local only.md', $local['local_sha256'], '');
     unlink($library . 'Local only.md');
     checkShared($file($status(), 'Local only.md')['status'] === 'library_missing', 'a copy whose library file was removed is reported');
-    checkShared(str_contains(implode(' ', sharedContentPackagingIssues($root, 'Guide')), 'removed from the shared library'),
+    checkShared($file($status(), 'Local only.md')['library_modified'] === null, 'removed library files have no modification time');
+    checkShared(str_contains(implode(' ', sharedContentPackagingIssues($root, 'Guide')), 'removed from common_content'),
         'removed library files block packaging');
 
     // A damaged record keeps protection.
@@ -156,7 +166,7 @@ try {
         && $file($damaged, 'logos/firm.png')['status'] === 'current', 'a damaged record is reported and matching copies remain current');
 
     // Safety.
-    checkShared(throwsShared(fn() => sharedContentStatus($root, 'common_content'), InvalidArgumentException::class, 'library'),
+    checkShared(throwsShared(fn() => sharedContentStatus($root, 'common_content'), InvalidArgumentException::class, 'shared content folder'),
         'the library is not treated as a template');
     checkShared(throwsShared(fn() => sharedContentApply($root, 'Guide', 'add', '../Guide.md', null, ''), InvalidArgumentException::class),
         'paths cannot leave the library');
@@ -282,7 +292,7 @@ try {
     checkShared(str_contains($propagated['skipped'][0]['reason'] ?? '', 'Missing.png'),
         'propagation reports newly referenced dependencies absent from the library');
     $libraryPackage = packageTemplateForPublication('1', 'common_content', 'Disclaimer.md', $root);
-    checkShared(!$libraryPackage['success'] && str_contains($libraryPackage['message'], 'shared content library'),
+    checkShared(!$libraryPackage['success'] && str_contains($libraryPackage['message'], 'shared content folder'),
         'the library cannot be packaged as a template');
 } catch (Throwable $e) {
     $failed++;

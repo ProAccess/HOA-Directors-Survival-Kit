@@ -1623,6 +1623,22 @@ LUA;
                     $originalDir = dirname($originalInputPath);
                     $svgMap = [];
                     $convertedAny = false;
+                    $docxImageStage = null;
+                    $getDocxImageStage = static function () use (&$docxImageStage): string {
+                        if ($docxImageStage !== null) return $docxImageStage;
+                        $stage = tempnam(sys_get_temp_dir(), 'hoakit_docx_images_');
+                        if ($stage === false || !unlink($stage) || !mkdir($stage, 0700)) {
+                            throw new RuntimeException('Could not create temporary storage for Word images.');
+                        }
+                        $docxImageStage = $stage;
+                        register_shutdown_function(static function () use ($stage): void {
+                            foreach (glob($stage . '/*') ?: [] as $image) {
+                                if (!unlink($image)) error_log('Cannot remove temporary Word image: ' . $image);
+                            }
+                            if (!rmdir($stage)) error_log('Cannot remove temporary Word image directory: ' . $stage);
+                        });
+                        return $stage;
+                    };
 
                     $normalize_hex = function ($val) {
                         if (!$val) return null;
@@ -1653,7 +1669,7 @@ LUA;
                         return $out;
                     };
 
-                    $apply_fill_overlay = function ($svgAbs, $fillColorHex, $strokeColorHex = null, $strokeWidth = null) use (&$normalize_hex) {
+                    $apply_fill_overlay = function ($svgAbs, $fillColorHex, $strokeColorHex = null, $strokeWidth = null) use (&$normalize_hex, $getDocxImageStage) {
                         $fillNorm = $normalize_hex($fillColorHex);
                         $strokeNorm = $normalize_hex($strokeColorHex);
                         if (!$fillNorm && !$strokeNorm) {
@@ -1680,14 +1696,12 @@ LUA;
                         if (strpos($content, '<svg') === false) return $svgAbs;
                         $updated = preg_replace('/<svg([^>]*)>/', '<svg$1>' . $style, $content, 1);
                         if ($updated === null) return $svgAbs;
-                        $tmp = tempnam(sys_get_temp_dir(), 'svg_fill_');
-                        if ($tmp === false) return $svgAbs;
-                        $tmpSvg = $tmp . '.svg';
-                        @unlink($tmpSvg);
-                        if (file_put_contents($tmpSvg, $updated) === false) {
-                            return $svgAbs;
+                        $tmp = tempnam($getDocxImageStage(), 'svg_fill_');
+                        if ($tmp === false) throw new RuntimeException('Could not create temporary Word SVG.');
+                        if (file_put_contents($tmp, $updated) === false) {
+                            throw new RuntimeException('Could not write temporary Word SVG.');
                         }
-                        return $tmpSvg;
+                        return $tmp;
                     };
 
                     $select_svg_source = function ($svgRel, $attrs) use ($originalDir, $palette, $apply_fill_overlay, $normalize_hex) {
@@ -1770,36 +1784,10 @@ LUA;
                         return [null, null];
                     };
 
-                    $select_png_target_name = function ($svgRelUse, $attrs) use ($originalDir, $normalize_hex, $palette, $parse_width_px) {
-                        $pathInfo = pathinfo($svgRelUse);
-                        $base = $pathInfo['filename'];
-                        $dir = $pathInfo['dirname'] === '.' ? '' : $pathInfo['dirname'] . '/';
-
-                        $fillHex = null;
-                        if (!empty($attrs['fill'])) {
-                            $val = $attrs['fill'];
-                            if (isset($palette[$val])) {
-                                $fillHex = $palette[$val];
-                            } else {
-                                $fillHex = $normalize_hex($val);
-                            }
-                        }
-                        $fillTag = $fillHex ? strtoupper(ltrim($normalize_hex($fillHex), '#')) : null;
-                        $widthPx = $parse_width_px($attrs);
-
-                        if ($fillTag && $widthPx) {
-                            return [$dir . $base . '__fill-' . $fillTag . '__max-' . $widthPx . 'px.png', $widthPx];
-                        }
-                        if ($fillTag) {
-                            return [$dir . $base . '__fill-' . $fillTag . '.png', $widthPx];
-                        }
-                        return [preg_replace('/\.svg$/i', '.png', $svgRelUse), $widthPx];
-                    };
-
                     // Convert markdown image links ![alt](path.svg)
                     $contentForDocx = preg_replace_callback(
                         '/!\[[^\]]*\]\(([^)]+\.svg)(#[^)]+)?\)\s*(\{[^}]*\})?/i',
-                        function ($m) use ($originalDir, &$svgMap, &$convertedAny, $rsvgBinary, $select_svg_source, $parse_attr_string, $find_precolored_png, $select_png_target_name) {
+                        function ($m) use ($originalDir, &$svgMap, &$convertedAny, $rsvgBinary, $select_svg_source, $parse_attr_string, $find_precolored_png, $parse_width_px, $getDocxImageStage) {
                             $svgRel = $m[1];
                             $anchor = $m[2] ?? '';
                             $attrStr = $m[3] ?? '';
@@ -1809,7 +1797,7 @@ LUA;
                                 log_verbose_msg("SVG not found for DOCX conversion: {$svgRel}");
                                 return $m[0];
                             }
-                            [$targetPngRel, $targetWidth] = $select_png_target_name($svgRelUse, $attrs);
+                            $targetWidth = $parse_width_px($attrs);
 
                             // Prefer cached PNGs (size-aware), else generate larger if needed
                             [$prePng, $preSize] = $find_precolored_png($svgRelUse, $attrs, $targetWidth);
@@ -1832,12 +1820,6 @@ LUA;
                             }
 
                             if ($needGenerate) {
-                                if (!$targetPngRel) {
-                                    $targetPngRel = preg_replace('/\.svg$/i', '.png', $svgRelUse);
-                                }
-                                $pngRel = $targetPngRel;
-                                $pngAbs = $originalDir . '/' . $pngRel;
-
                                 // Generate at 3x requested width (or default to requested if unknown)
                                 if ($genWidth) {
                                     $genWidth = max($genWidth, (int)ceil($genWidth * 3));
@@ -1845,6 +1827,8 @@ LUA;
 
                                 if (!isset($svgMap[$svgAbs])) {
                                     if ($rsvgBinary) {
+                                        $pngRel = $getDocxImageStage() . '/image-' . bin2hex(random_bytes(16)) . '.png';
+                                        $pngAbs = $pngRel;
                                         $cmd = escapeshellarg($rsvgBinary) . ' ' . escapeshellarg($svgAbs);
                                         if ($genWidth) {
                                             $cmd .= ' -w ' . (int)$genWidth;
@@ -1868,10 +1852,10 @@ LUA;
                                 $svgMap[$svgAbs] = $pngRel;
                             }
 
-                            $replacement = '![](' . $svgMap[$svgAbs] . $anchor . ')';
+                            $replacement = '![](<' . $svgMap[$svgAbs] . $anchor . '>)';
                             // Preserve alt text if present
                             if (preg_match('/^!\[([^\]]*)\]/', $m[0], $am)) {
-                                $replacement = '![' . ($am[1] ?? '') . '](' . $svgMap[$svgAbs] . $anchor . ')';
+                                $replacement = '![' . ($am[1] ?? '') . '](<' . $svgMap[$svgAbs] . $anchor . '>)';
                             }
                             // Re-append attrs if present (other attrs like width)
                             if (!empty($attrs)) {
@@ -1891,7 +1875,7 @@ LUA;
                     // Convert <img src="...svg">
                     $contentForDocx = preg_replace_callback(
                         '/<img\s+([^>]*?)src=["\"]([^"\"]+\.svg)([^>]*)>/i',
-                        function ($m) use ($originalDir, &$svgMap, &$convertedAny, $rsvgBinary, $select_svg_source, $parse_attr_string, $find_precolored_png, $select_png_target_name) {
+                        function ($m) use ($originalDir, &$svgMap, &$convertedAny, $rsvgBinary, $select_svg_source, $parse_attr_string, $find_precolored_png, $parse_width_px, $getDocxImageStage) {
                             $beforeAttrs = $m[1] ?? '';
                             $svgRel = $m[2];
                             $tailAttrs = $m[3] ?? '';
@@ -1901,7 +1885,7 @@ LUA;
                                 log_verbose_msg("SVG not found for DOCX conversion: {$svgRel}");
                                 return $m[0];
                             }
-                            [$targetPngRel, $targetWidth] = $select_png_target_name($svgRelUse, $attrs);
+                            $targetWidth = $parse_width_px($attrs);
 
                             [$prePng, $preSize] = $find_precolored_png($svgRelUse, $attrs, $targetWidth);
                             $pngRel = null;
@@ -1923,18 +1907,14 @@ LUA;
                             }
 
                             if ($needGenerate) {
-                                if (!$targetPngRel) {
-                                    $targetPngRel = preg_replace('/\.svg$/i', '.png', $svgRelUse);
-                                }
-                                $pngRel = $targetPngRel;
-                                $pngAbs = $originalDir . '/' . $pngRel;
-
                                 if ($genWidth) {
                                     $genWidth = max($genWidth, (int)ceil($genWidth * 3));
                                 }
 
                                 if (!isset($svgMap[$svgAbs])) {
                                     if ($rsvgBinary) {
+                                        $pngRel = $getDocxImageStage() . '/image-' . bin2hex(random_bytes(16)) . '.png';
+                                        $pngAbs = $pngRel;
                                         $cmd = escapeshellarg($rsvgBinary) . ' ' . escapeshellarg($svgAbs);
                                         if ($genWidth) {
                                             $cmd .= ' -w ' . (int)$genWidth;

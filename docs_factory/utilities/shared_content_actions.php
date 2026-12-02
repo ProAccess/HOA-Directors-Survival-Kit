@@ -122,7 +122,7 @@ try {
         if (!is_dir($libraryPath)) {
             guardCatalogWritePaths([$libraryPath], $path_authorfiles, $authorId);
             if (!mkdir($libraryPath, 0755, true) && !is_dir($libraryPath)) {
-                throw new RuntimeException('Cannot create the shared content library folder.');
+                throw new RuntimeException('Cannot create the common_content folder.');
             }
         }
         sharedContentRespond(200, ['success' => true, 'status' => sharedContentStatus($templatesRoot, $folder)]);
@@ -146,7 +146,7 @@ try {
                 $result['propagationWarning'] = (bool)$propagation['skipped'];
             } catch (Throwable $e) {
                 error_log('Shared content propagation after recovery failed: ' . $e->getMessage());
-                $result['message'] .= ' The library was saved, but propagation failed: ' . $e->getMessage();
+                $result['message'] .= ' The common_content file was saved, but propagation failed: ' . $e->getMessage();
                 $result['propagationWarning'] = true;
             }
         }

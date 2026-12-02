@@ -6068,10 +6068,28 @@ setTimeout(() => {
         }
 
         // Show the image selection dialog for project folders
-        async function showImageSelectionDialog() {
+        async function showImageSelectionDialog(source = null) {
             try {
                 // A shared library file may use only shared library images.
                 if (window.HOASharedContent?.editingLibrary() && !window.imagePickerOverride) {
+                    await HOASharedContent.showLibraryImagePicker();
+                    return;
+                }
+                if (!source && document.body.classList.contains('author-mode') && window.HOASharedContent
+                    && !window.imagePickerOverride && (HOAWorkspaceStorage.getItem('currentPathFile') || '').includes('/')) {
+                    showDialog({
+                        modal: true,
+                        title: 'Insert Image',
+                        dialogMsg: window.HOASharedContent.sourceDescription,
+                        buttons: [
+                            {text: 'Cancel', class: 'btn btn-secondary btn-md', onclick: 'closeImageDialog(event)'},
+                            {text: 'Shared Files', class: 'dialog-button', onclick: "closeDialog(event); showImageSelectionDialog('shared')"},
+                            {text: 'This template', class: 'dialog-button button-default', onclick: "closeDialog(event); showImageSelectionDialog('template')"}
+                        ]
+                    });
+                    return;
+                }
+                if (source === 'shared') {
                     await HOASharedContent.showLibraryImagePicker();
                     return;
                 }
@@ -6222,8 +6240,6 @@ setTimeout(() => {
                         </div>
                     `;
                 }
-                if (window.HOASharedContent) dialogHTML += await HOASharedContent.imagePickerSection();
-
                 dialogHTML += `</div></div>`;
 
                 // Default non-modal for editor usage, but allow callers (cover builder)
@@ -6756,7 +6772,7 @@ setTimeout(() => {
             const modal = document.getElementById('modal_dialog');
             const imageTitleOpen = (dlg) => {
                 if (!dlg) return false;
-                const title = dlg.querySelector('.dialog-title');
+                const title = dlg.querySelector('.dialog-title, .modal-title');
                 return !!(title && /image/i.test((title.textContent || '').trim()));
             };
             return imageTitleOpen(nonModal) || imageTitleOpen(modal);
@@ -8783,7 +8799,7 @@ setTimeout(() => {
             } else if (mode === 'include_file_selection') {
                 const includeFunction = window._includePickerFunction || 'include';
                 dialogTitle = `Select File for ${includeFunction}()`;
-                moveMessageHTML = `<div style="padding: 5px 0 10px 0; text-align: center; font-style: italic;">Navigate to a markdown file and click 'Select' to insert it in a ${includeFunction}() statement</div>`;
+                moveMessageHTML = `<div style="padding: 5px 0 10px 0; text-align: center; font-style: italic;">Double-click a Markdown file, or click its Select button, to insert it in a ${includeFunction}() statement.</div>`;
             }
             const existingDialog = document.querySelector(".file-browser-dialog");
             if (existingDialog) {
@@ -9611,6 +9627,8 @@ setTimeout(() => {
                     } else if (mode === 'upload_target_selection') {
                         actionsHTML = '<em>(upload target selection)</em>'; // No actions for directories in this mode
                         rowStyle = 'cursor: pointer'; // Still navigable
+                    } else if (mode === 'include_file_selection') {
+                        actionsHTML = '';
                     } else {
                         // Show action buttons for directories - CSS will hide column when needed
                         // Fixed width containers for consistent column alignment - directories don't have eye icon
@@ -9664,11 +9682,11 @@ setTimeout(() => {
                     } else if (mode === 'include_file_selection') {
                         // Only .md files are selectable for include()
                         if (file.name.toLowerCase().endsWith('.md')) {
-                            actionsHTML = '<button class="dialog-button" onclick="event.stopPropagation(); selectFileForInclude(\'' + escapedPath + '\')">Select</button>';
+                            actionsHTML = '<button type="button" class="dialog-button include-file-select" onclick="event.stopPropagation(); selectFileForInclude(\'' + escapedPath + '\')">Select</button>';
                             rowOnClick = `onclick="handleRowClick(event, this, '${escapedPath}')" ondblclick="selectFileForInclude('${escapedPath}')"`;
                             rowStyle = 'cursor: pointer;';
                         } else {
-                            actionsHTML = '<em>(not selectable)</em>';
+                            actionsHTML = '';
                             rowOnClick = '';
                             rowStyle = 'cursor: default; color: #777;';
                         }
@@ -9842,14 +9860,15 @@ setTimeout(() => {
                             <th style="width: 55px; min-width: 55px; max-width: 55px; cursor: pointer; user-select: none;" onclick="sortFileTable('modified')" id="sort-modified">
                                 Date Modified <span id="sort-modified-indicator"></span>
                             </th>
-                            <th class="actions-column" style="width: 155px !important; min-width: 155px !important; max-width: 155px !important; text-align:center">Action Shortcuts</th>
+                            <th class="actions-column" style="width: 155px !important; min-width: 155px !important; max-width: 155px !important; text-align:center">${mode === 'include_file_selection' ? 'Select' : 'Action Shortcuts'}</th>
                         </tr>
                     </thead>`;
             }
 
             // Determine if actions column should be hidden
-            const hideActionsColumn = (mode === 'open' || mode === 'save' || mode === 'move_target_selection' || mode === 'multi_move_target_selection' || mode === 'upload_target_selection' || mode === 'include_file_selection' || mode === 'publication_download_selection');
-            const tableClass = hideActionsColumn ? 'browse-table hide-actions-column' : 'browse-table';
+            const hideActionsColumn = (mode === 'open' || mode === 'save' || mode === 'move_target_selection' || mode === 'multi_move_target_selection' || mode === 'upload_target_selection' || mode === 'publication_download_selection');
+            const tableClass = hideActionsColumn ? 'browse-table hide-actions-column'
+                : mode === 'include_file_selection' ? 'browse-table hide-checkbox-column' : 'browse-table';
 
             const tableHTML = `
                 <style>
@@ -9858,6 +9877,18 @@ setTimeout(() => {
                     .hide-actions-column .actions-cell { display: none; }
                     .hide-actions-column .checkbox-column { display: none; }
                     .hide-actions-column .checkbox-cell { display: none; }
+                    .hide-checkbox-column .checkbox-column { display: none; }
+                    .hide-checkbox-column .checkbox-cell { display: none; }
+                    .hide-checkbox-column .actions-cell { text-align: center; }
+                    .file-browser-dialog .browse-table tbody tr td:nth-child(5) button.include-file-select {
+                        border: 1px solid currentColor !important;
+                        border-radius: 4px;
+                        padding: 2px 10px;
+                    }
+                    .file-browser-dialog .browse-table tbody tr td:nth-child(5) button.include-file-select:focus-visible {
+                        outline: 2px solid currentColor !important;
+                        outline-offset: 2px;
+                    }
                 </style>
                 <div id="file-table-container">
                     <table class="${tableClass}" border="0" style="border-collapse: collapse; width: 100%; table-layout: fixed;">
@@ -10499,8 +10530,8 @@ setTimeout(() => {
                 const libraryPath = window.HOASharedContent?.libraryPathFor(pathFile);
                 if (libraryPath) {
                     showAlert({
-                        title: 'Opening the shared library file',
-                        message: `${pathFile.replace(/^templates\//, '')} is a managed copy of shared content, so its library file ${libraryPath.replace(/^templates\//, '')} is opened instead. After you save it, you can update the templates that use it.`,
+                        title: 'Opening the common_content file',
+                        message: `${pathFile.replace(/^templates\//, '')} is a managed copy of shared content, so ${libraryPath.replace(/^templates\//, '')} is opened instead. After you save it, you can update the templates that use it.`,
                         type: 'info'
                     });
                     pathFile = libraryPath;
@@ -11093,6 +11124,7 @@ setTimeout(() => {
                     modal: true,
                     title: "Optional Image and Caption Settings",
                     dialogMsg: formHTML,
+                    height: '95vh',
                     rightButtons: [{
                         class: "dialog-button",
                         text: "Cancel",
@@ -11103,57 +11135,16 @@ setTimeout(() => {
                         onClick: `${insertFuncName}()`
                     }],
                     onOpen: () => {
-                        // Initialize form after dialog opens
                         initializeImageConfigForm(initialConfig);
-
-                        // Apply specific containment solution for image config dialog
-                        const modal = document.querySelector('.modal:last-of-type');
+                        const modal = document.getElementById('modal_dialog');
                         if (modal) {
                             const modalDialog = modal.querySelector('.modal-dialog');
-                            const modalBody = modal.querySelector('.modal-body');
                             const modalContent = modal.querySelector('.modal-content');
-
-                            if (modalDialog && modalBody && modalContent) {
-                                // Set up flexbox layout for proper containment
-                                modalDialog.style.maxHeight = '90vh';
-                                modalDialog.style.height = 'auto';
-                                modalDialog.style.display = 'flex';
-                                modalDialog.style.flexDirection = 'column';
-
-                                modalContent.style.display = 'flex';
-                                modalContent.style.flexDirection = 'column';
-                                modalContent.style.maxHeight = '90vh';
-                                modalContent.style.minHeight = '0'; // Allow flex shrinking
-
-                                // Aggressively override all CSS constraints on modal-body
-                                modalBody.style.setProperty('flex', '1 1 auto', 'important');
-                                modalBody.style.setProperty('min-height', '0', 'important');
-                                modalBody.style.setProperty('max-height', 'none', 'important');
-                                modalBody.style.setProperty('height', 'auto', 'important');
-                                modalBody.style.setProperty('overflow-y', 'auto', 'important');
-                                modalBody.style.setProperty('padding', '15px', 'important');
-
-                                // Also ensure the modal-content doesn't have constraining CSS
-                                modalContent.style.setProperty('height', '100%', 'important');
-                                modalContent.style.setProperty('max-height', '95vh', 'important');
-                                modalContent.style.setProperty('display', 'flex', 'important');
-                                modalContent.style.setProperty('flex-direction', 'column', 'important');
-
-                                // Force the modal dialog to use full available height
-                                modalDialog.style.setProperty('height', '95vh', 'important');
-                                modalDialog.style.setProperty('max-height', '95vh', 'important');
-
-                                // Prevent the form content from breaking out
-                                const modalDlgText = modal.querySelector('#modal_dlgText');
-                                if (modalDlgText) {
-                                    modalDlgText.style.maxWidth = '100%';
-                                    modalDlgText.style.overflow = 'hidden';
-                                }
-                            }
+                            if (modalDialog) modalDialog.style.setProperty('overflow', 'hidden', 'important');
+                            if (modalContent) modalContent.style.setProperty('overflow', 'hidden', 'important');
                         }
                     }
                 });
-                initializeImageConfigForm(initialConfig);
             });
         }
 
@@ -11181,7 +11172,7 @@ setTimeout(() => {
                         </div>
                         <strong>Image:</strong> ${safeImageName}
                     </div>
-                    <div><p style="font-size:0.9em; color:#666"><em>Note, you likely won't see these specifications reflected in the editor display window, though you will in the pubished version. To see the effects, click the editor Proof button.</em></p></div>
+                    <div><p style="font-size:0.9em; color:#666"><em>Default settings inherit the document's image settings. You may not see these specifications in the editor; use Proof to see the published result.</em></p></div>
                     
                     <div style="text-align: center; margin-bottom: 15px; padding: 8px; background: #e3f2fd; border-radius: 3px; color: #1565c0;">
                         <small><strong>Tip:</strong> Scroll up/down in the form below to see all available options</small>
@@ -11297,6 +11288,7 @@ setTimeout(() => {
                                         data-toggle="tooltip" 
                                         data-placement="right" 
                                         title="Vertical position relative to image">
+                                    <option value="">Default</option>
                                     <option value="above">Above</option>
                                     <option value="below">Below</option>
                                 </select>
@@ -11309,6 +11301,7 @@ setTimeout(() => {
                                         data-toggle="tooltip" 
                                         data-placement="right" 
                                         title="Horizontal position of caption relative to image">
+                                    <option value="">Default</option>
                                     <option value="center">Center</option>
                                     <option value="left">Left</option>
                                     <option value="right">Right</option>
@@ -11346,6 +11339,7 @@ setTimeout(() => {
                                         data-toggle="tooltip" 
                                         data-placement="right" 
                                         title="Caption text size">
+                                    <option value="">Default</option>
                                     <option value="normal">Normal</option>
                                     <option value="small">Small</option>
                                     <option value="large">Large</option>
@@ -11359,6 +11353,7 @@ setTimeout(() => {
                                         data-toggle="tooltip" 
                                         data-placement="right" 
                                         title="Caption text style">
+                                    <option value="">Default</option>
                                     <option value="plain">Plain</option>
                                     <option value="italic">Italic</option>
                                     <option value="bold">Bold</option>
@@ -11384,6 +11379,7 @@ setTimeout(() => {
                                         data-toggle="tooltip" 
                                         data-placement="right" 
                                         title="Caption label style">
+                                    <option value="">Default</option>
                                     <option value="plain">Plain</option>
                                     <option value="italic">Italic</option>
                                     <option value="bold">Bold</option>
@@ -11424,17 +11420,12 @@ setTimeout(() => {
                         </td>
                     </tr>
                 </table>
+                </div>
             `;
         }
 
         // Initialize the image configuration form
         function initializeImageConfigForm(initialConfig = null) {
-            // Set default values
-            document.getElementById('img_cap_position').value = 'above';
-            document.getElementById('img_cap_h_position').value = 'center';
-            document.getElementById('img_cap_text_size').value = 'normal';
-            document.getElementById('img_cap_text_style').value = 'plain';
-            document.getElementById('img_cap_label_style').value = 'plain';
             if (initialConfig) {
                 const controls = document.querySelectorAll('[id^="img_"]');
                 controls.forEach(control => {

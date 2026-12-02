@@ -4,17 +4,18 @@
     const ENDPOINT = '/docs_factory/utilities/shared_content_actions.php';
     const STATUS = {
         current: ['Up to date', '#155724'],
-        library_updated: ['Library has a newer version', '#856404'],
-        edited_here: ['Copy changed outside the library — choose a version', '#856404'],
-        both_changed: ['Copy and library both changed — choose a version', '#721c24'],
-        differs_from_library: ['Differs from the library — choose a version', '#721c24'],
-        not_in_library: ['Only in this template — not in the library', '#856404'],
-        library_missing: ['Removed from the library', '#721c24']
+        library_updated: ['common_content has a newer version', '#856404'],
+        edited_here: ['Copy changed outside common_content — choose a version', '#856404'],
+        both_changed: ['Copy and common_content both changed — choose a version', '#721c24'],
+        differs_from_library: ['Differs from common_content — choose a version', '#721c24'],
+        not_in_library: ['Only in this template — not in common_content', '#856404'],
+        library_missing: ['Removed from common_content', '#721c24']
     };
     let openTemplate = '';
     let busy = false;
     const LIBRARY = 'common_content';
     const COPIES = 'common';
+    const sourceDescription = '<p>Choose where the file comes from.</p><p>Shared files are kept in a library folder named <code>common_content</code> and can be shared by multiple templates.</p>';
 
     const isAuthorMode = () => document.body.classList.contains('author-mode');
     const isLibraryFolder = (name) => String(name || '').toLowerCase() === LIBRARY;
@@ -165,55 +166,65 @@
         return list && list.length ? escapeHtml(list.join(', ')) : '<em>Not referenced</em>';
     }
 
+    function modifiedDate(label, timestamp) {
+        if (timestamp == null) return '';
+        const date = new Date(timestamp * 1000);
+        const text = Number.isNaN(date.getTime()) ? 'unavailable' : date.toLocaleString(undefined, {
+            year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'
+        });
+        return `<div style="font-size:0.9em; color:#555;">${label} modified: ${escapeHtml(text)}</div>`;
+    }
+
     function render(status, message = '', isError = false) {
         const target = panel();
         if (!target) return;
         const copyActions = {
             library_updated: (item) => actionButton('Update', 'update', item),
-            edited_here: (item) => actionButton('Save to library', 'save_to_library', item) + actionButton('Use library version', 'use_library', item),
-            both_changed: (item) => actionButton('Save to library', 'save_to_library', item) + actionButton('Use library version', 'use_library', item),
-            differs_from_library: (item) => actionButton('Save to library', 'save_to_library', item) + actionButton('Use library version', 'use_library', item),
-            not_in_library: (item) => actionButton('Save to library', 'save_to_library', item),
-            library_missing: (item) => actionButton('Save to library', 'save_to_library', item)
+            edited_here: (item) => actionButton('Use Shared File', 'use_library', item) + actionButton('Replace Shared File', 'save_to_library', item),
+            both_changed: (item) => actionButton('Use Shared File', 'use_library', item) + actionButton('Replace Shared File', 'save_to_library', item),
+            differs_from_library: (item) => actionButton('Use Shared File', 'use_library', item) + actionButton('Replace Shared File', 'save_to_library', item),
+            not_in_library: (item) => actionButton('Save as Shared File', 'save_to_library', item),
+            library_missing: (item) => actionButton('Save as Shared File', 'save_to_library', item)
         };
         const updatable = status.files.filter((item) => item.status === 'library_updated').length;
         let html = `
-            <p style="margin-bottom:8px;">Edit shared files in <code>templates/common_content/</code> with the editor. This template
-            publishes its own managed copies in <code>common/</code>, which are not edited directly. Saving a library file
-            updates unedited copies automatically. <strong>Save to library</strong> recovers a copy changed outside the app.</p>
+            <p style="margin-bottom:8px;">Edit shared files in <code>templates/common_content/</code>. This template keeps its own
+            copies of the shared files it uses. Saving a shared file updates unedited copies automatically. When versions differ
+            and the app cannot determine which to keep, review them and choose a version. Modification dates reflect file writes,
+            not necessarily which version is correct.</p>
             <div role="status" aria-live="polite" style="min-height:1.5em; margin-bottom:8px; color:${isError ? '#721c24' : '#155724'};">${escapeHtml(message)}</div>`;
         if (status.warning) html += `<div class="alert alert-warning py-2">${escapeHtml(status.warning)}</div>`;
         if (status.missing.length) {
             html += `<h6>Referenced but missing from this template</h6><table class="table table-sm"><thead><tr><th>File</th><th>Used by</th><th></th></tr></thead><tbody>`;
             for (const item of status.missing) {
-                html += `<tr><td>common/${escapeHtml(item.path)}</td><td>${usedBy(item.used_by)}</td><td>${item.in_library
+                html += `<tr><td>common/${escapeHtml(item.path)}${modifiedDate('common_content', item.library_modified)}</td><td>${usedBy(item.used_by)}</td><td>${item.in_library
                     ? actionButton('Add to template', 'add', item)
-                    : '<span style="color:#721c24;">Not in the library</span>'}</td></tr>`;
+                    : '<span style="color:#721c24;">Not in common_content</span>'}</td></tr>`;
             }
             html += '</tbody></table>';
         }
         html += `<h6 style="display:flex; align-items:center; gap:8px;">This template's copies${updatable > 1
             ? ` <button type="button" class="btn btn-sm btn-outline-secondary" data-operation="update_all">Update all (${updatable})</button>` : ''}</h6>`;
         if (status.files.length) {
-            html += '<table class="table table-sm"><thead><tr><th>File</th><th>Status</th><th>Used by</th><th>Reference</th><th></th></tr></thead><tbody>';
+            html += '<table class="table table-sm" style="table-layout:fixed; width:100%; overflow-wrap:anywhere;"><thead><tr><th style="width:22%;">File</th><th style="width:16%;">Status</th><th>Used by</th><th>Reference</th><th></th></tr></thead><tbody>';
             for (const item of status.files) {
                 const [label, color] = STATUS[item.status] || [item.status, 'inherit'];
-                html += `<tr><td>common/${escapeHtml(item.path)}</td><td style="color:${color};">${escapeHtml(label)}</td>
+                html += `<tr><td>common/${escapeHtml(item.path)}${modifiedDate('common', item.local_modified)}${modifiedDate('common_content', item.library_modified)}</td><td style="color:${color};">${escapeHtml(label)}</td>
                     <td>${usedBy(item.used_by)}</td><td>${referenceCell(item.reference)}</td><td>${copyActions[item.status]?.(item) || ''}</td></tr>`;
             }
             html += '</tbody></table>';
         } else {
             html += '<p><em>This template has no shared content copies.</em></p>';
         }
-        html += '<h6>Available in the shared library</h6>';
+        html += '<h6>Available in common_content</h6>';
         if (status.available.length) {
             html += '<table class="table table-sm"><thead><tr><th>File</th><th>Reference</th><th></th></tr></thead><tbody>';
             for (const item of status.available) {
-                html += `<tr><td>${escapeHtml(item.path)}</td><td>${referenceCell(item.reference)}</td><td>${actionButton('Add to template', 'add', item)}</td></tr>`;
+                html += `<tr><td>${escapeHtml(item.path)}${modifiedDate('common_content', item.library_modified)}</td><td>${referenceCell(item.reference)}</td><td>${actionButton('Add to template', 'add', item)}</td></tr>`;
             }
             html += '</tbody></table>';
         } else {
-            html += '<p><em>No other library files. Add files to <code>templates/common_content/</code> to share them.</em></p>';
+            html += '<p><em>No other shared files. Add files to <code>templates/common_content/</code> to share them.</em></p>';
         }
         target.innerHTML = html;
     }
@@ -229,7 +240,7 @@
         showDialog({
             modal: true,
             title: `Shared content — ${escapeHtml(templateName.replace(/_/g, ' '))}`,
-            dialogMsg: '<div id="sharedContentPanel"><p>Loading shared content…</p></div>',
+            dialogMsg: '<div id="sharedContentPanel" style="font-size:0.875rem; line-height:1.4;"><p>Loading shared content…</p></div>',
             width: 'min(94vw, 1000px)',
             buttons: [{text: 'Close', class: 'btn btn-primary btn-md', onclick: 'closeDialog()'}]
         });
@@ -242,9 +253,9 @@
     }
 
     const confirmations = {
-        use_library: (path) => `Replace this template's copy of common/${path} with the library version? Changes made to the copy will be lost.`,
+        use_library: (path) => `Replace this template's copy of common/${path} with common_content/${path}? Changes made to the copy will be lost.`,
         save_to_library: (path, hadLibrary) => hadLibrary
-            ? `Replace the library version of ${path} with this template's copy? Other unedited template copies will be updated automatically.`
+            ? `Replace common_content/${path} with this template's copy? Other unedited template copies will be updated automatically.`
             : null
     };
 
@@ -326,37 +337,25 @@
         return `<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(120px, 1fr)); gap:10px;">${files.map(imageTile).join('')}</div>`;
     }
 
-    /** Library images for the image dialog of a template, or '' outside author mode. */
-    async function imagePickerSection() {
-        if (!isAuthorMode() || !currentFolder() || window.imagePickerOverride) return '';
-        try {
-            const files = await libraryImages();
-            return `<div style="margin-top:16px;"><div style="font-weight:600; margin-bottom:6px;">Shared library images</div>
-                <div style="font-style:italic; margin-bottom:8px;">The template receives a managed copy in <code>common/</code>.</div>
-                ${files.length ? imageGrid(files) : '<div><em>No images in templates/common_content/ yet. Upload them there with the file browser.</em></div>'}</div>`;
-        } catch (error) {
-            return `<div style="margin-top:16px; color:#721c24;">Shared library images are unavailable: ${escapeHtml(error.message)}</div>`;
-        }
-    }
-
-    /** A library master shows only library images, so its references work in every template. */
     async function showLibraryImagePicker() {
         let files;
         try {
             files = await libraryImages();
         } catch (error) {
             if (typeof imageDialogInProgress !== 'undefined') imageDialogInProgress = false;
-            showAlert({title: 'Shared library images', message: error.message, type: 'danger'});
+            showAlert({title: 'common_content images', message: error.message, type: 'danger'});
             return;
         }
         showDialog({
             modal: !!window.imagePickerForceModal,
             title: 'Select Image to Insert',
             dialogMsg: `<div style="padding:5px 20px 20px 20px;">
-                <p style="font-style:italic;">A shared file uses shared library images only, so its images work in every template.
+                <p style="font-style:italic;">${editingLibrary()
+                    ? 'A shared file uses images from common_content only, so its images work in every template.'
+                    : 'The template receives a managed copy of each selected shared image.'}
                 Upload images to <code>templates/common_content/</code> with the file browser.</p>
-                ${files.length ? imageGrid(files) : '<p><em>No images in the shared library yet.</em></p>'}</div>`,
-            rightButtons: [{class: 'dialog-button', text: 'Cancel', onClick: 'closeImageDialog(event)'}]
+                ${files.length ? imageGrid(files) : '<p><em>No images in common_content yet.</em></p>'}</div>`,
+            rightButtons: [{class: 'dialog-button', text: 'Done', onClick: 'closeImageDialog(event)'}]
         });
     }
 
@@ -367,7 +366,7 @@
             const reference = await referenceForLibraryFile(tile.dataset.libraryImage);
             selectImageFile(reference, reference.split('/').pop(), tile);
         } catch (error) {
-            showAlert({title: 'Shared library images', message: error.message, type: 'danger'});
+            showAlert({title: 'common_content images', message: error.message, type: 'danger'});
         } finally {
             delete tile.dataset.busy;
         }
@@ -431,7 +430,7 @@
     });
 
     window.HOASharedContent = {
-        refresh, open, libraryPathFor, referenceForLibraryFile, imagePickerSection, showLibraryImagePicker,
+        refresh, open, libraryPathFor, referenceForLibraryFile, sourceDescription, showLibraryImagePicker,
         previewHtml, editingLibrary, isLibraryFolder, libraryImagePreviewPath, libraryImageValidationUrl,
         reviewRevision: async (templateName) => (await request('review', {templateName})).revision,
         markTested: async (templateName, entry, revision) => {

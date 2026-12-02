@@ -863,7 +863,7 @@ if (!defined('APP_ROOT')) {
                     // Hide processing animation on error
                     packageCheckmark.style.visibility = 'hidden';
                     packageCheckmark.innerHTML = '✓';
-                    showAlert('Package Error', result.message || 'Failed to create package', 'error');
+                    showAlert(result.message || 'Failed to create package', 'Package Error', 'error');
                     console.log('📦 ========== PACKAGE TEMPLATE FAILED ==========');
                 }
             } else {
@@ -871,7 +871,7 @@ if (!defined('APP_ROOT')) {
                 // Hide processing animation on error
                 packageCheckmark.style.visibility = 'hidden';
                 packageCheckmark.innerHTML = '✓';
-                showAlert('Package Error', 'Failed to communicate with packaging service', 'error');
+                showAlert('Failed to communicate with packaging service', 'Package Error', 'error');
                 console.log('📦 ========== PACKAGE TEMPLATE FAILED ==========');
             }
         } catch (error) {

@@ -380,7 +380,7 @@ templates do:
 This:
 
 1. Checks the local template's shared-content readiness using PHP 8.2 or newer.
-   If copies are missing or differ from the library, open **Manage shared content…**
+   If copies are missing or differ from `common_content`, open **Manage shared content…**
    in the app and resolve them before deployment. Both normal and `--source-only`
    deployments require this check. Set `HOAKIT_PHP` to the PHP executable if it is
    not on the shell path or in the standard MAMP installation.
@@ -388,8 +388,8 @@ This:
    database. Deploy the application code containing the updated
    `catalog_rsync_cli.php` receiver before using shared-content promotion.
 3. Syncs the local `common_content` masters corresponding to the template's managed
-   `common/` copies to the server's author library. Matching server masters are
-   replaced when their contents differ; other library files are neither synced nor
+   `common/` copies to the server's author `common_content` folder. Matching server masters are
+   replaced when their contents differ; other `common_content` files are neither synced nor
    deleted. The preview shows the paths affected. After a master changes, the
    server automatically updates unedited copies in other templates and reports
    the results. Copies changed outside the app and frozen templates are skipped
@@ -432,7 +432,7 @@ activation requires a separate confirmation. This does not synchronize editable
 author folders, run SSH commands, or remove the developer's originals. Regular
 authors retain their existing submission workflow. Shared-content readiness is
 checked when the package is built locally; the finished package includes its own
-copies and does not require the live author's shared library. See the
+copies and does not require the live author's `common_content` folder. See the
 [Server Deployment Guide](Server_Deployment_Guide.md) for the operator's steps.
 
 ### One-time configuration

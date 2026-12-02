@@ -156,7 +156,7 @@ function sharedContentTemplatePath(string $templatesRoot, string $templateFolder
         throw new InvalidArgumentException('Invalid template folder.');
     }
     if (sharedContentIsLibraryFolder($templateFolder)) {
-        throw new InvalidArgumentException('common_content is the shared content library, not a template.');
+        throw new InvalidArgumentException('common_content is the shared content folder, not a template.');
     }
     $path = rtrim($templatesRoot, '/') . '/' . $templateFolder;
     if (is_link($path) || !is_dir($path)) {
@@ -326,7 +326,7 @@ function sharedContentReadRecord(string $commonPath): array
     $data = json_decode((string)file_get_contents($path), true);
     if (!is_array($data) || ($data['version'] ?? null) !== 1 || !is_array($data['files'] ?? null)) {
         error_log('Shared content record is unreadable: ' . $path);
-        return [[], 'The shared content record was unreadable, so copies that differ from the library are shown for review.'];
+        return [[], 'The shared content record was unreadable, so copies that differ from common_content are shown for review.'];
     }
     $record = [];
     foreach ($data['files'] as $relative => $entry) {
@@ -497,12 +497,24 @@ function sharedContentReferenceText(string $relative): string
     return $path;
 }
 
+function sharedContentModifiedTime(string $directory, string $relative): int
+{
+    $path = rtrim($directory, '/') . '/' . $relative;
+    clearstatcache(true, $path);
+    $modified = filemtime($path);
+    if ($modified === false) {
+        throw new RuntimeException('Cannot read modification time for shared content file: ' . $relative);
+    }
+    return $modified;
+}
+
 /** Status of one template's shared content copies, the library and the template's references. */
 function sharedContentStatus(string $templatesRoot, string $templateFolder): array
 {
     $templatePath = sharedContentTemplatePath($templatesRoot, $templateFolder);
     $commonPath = $templatePath . '/' . SHARED_CONTENT_TEMPLATE_FOLDER;
-    $library = sharedContentFiles(sharedContentLibraryPath($templatesRoot));
+    $libraryPath = sharedContentLibraryPath($templatesRoot);
+    $library = sharedContentFiles($libraryPath);
     $local = sharedContentFiles($commonPath);
     [$record, $warning] = sharedContentReadRecord($commonPath);
     $usage = sharedContentTemplateUsage($templatePath);
@@ -517,6 +529,8 @@ function sharedContentStatus(string $templatesRoot, string $templateFolder): arr
             'status' => $state,
             'local_sha256' => $hash,
             'library_sha256' => $library[$relative] ?? '',
+            'local_modified' => sharedContentModifiedTime($commonPath, $relative),
+            'library_modified' => isset($library[$relative]) ? sharedContentModifiedTime($libraryPath, $relative) : null,
             'used_by' => $usage[$relative] ?? [],
             'reference' => sharedContentReferenceText($relative),
         ];
@@ -529,13 +543,16 @@ function sharedContentStatus(string $templatesRoot, string $templateFolder): arr
             'path' => $relative,
             'in_library' => isset($library[$relative]),
             'library_sha256' => $library[$relative] ?? '',
+            'library_modified' => isset($library[$relative]) ? sharedContentModifiedTime($libraryPath, $relative) : null,
             'used_by' => $usedBy,
         ];
     }
     $available = [];
     foreach ($library as $relative => $hash) {
         if (isset($local[$relative]) || isset($usage[$relative])) continue;
-        $available[] = ['path' => $relative, 'library_sha256' => $hash, 'reference' => sharedContentReferenceText($relative)];
+        $available[] = ['path' => $relative, 'library_sha256' => $hash,
+            'library_modified' => sharedContentModifiedTime($libraryPath, $relative),
+            'reference' => sharedContentReferenceText($relative)];
     }
     return [
         'template' => $templateFolder,
@@ -552,12 +569,12 @@ function sharedContentPackagingIssues(string $templatesRoot, string $templateFol
 {
     $status = sharedContentStatus($templatesRoot, $templateFolder);
     $messages = [
-        'library_updated' => 'the shared library has a newer version. Update this template\'s copy.',
-        'edited_here' => 'was changed outside the library. Save it to the library or use the library version.',
-        'both_changed' => 'was changed both here and in the library. Choose which version to keep.',
-        'differs_from_library' => 'differs from the library version. Choose which version to keep.',
-        'not_in_library' => 'is not in the shared library. Save it to the library, or move it out of common/ if it belongs only to this template.',
-        'library_missing' => 'was removed from the shared library. Save it to the library again, or delete it from this template.',
+        'library_updated' => 'common_content has a newer version. Update this template\'s copy.',
+        'edited_here' => 'was changed outside common_content. Save it to common_content or use the common_content version.',
+        'both_changed' => 'was changed both here and in common_content. Choose which version to keep.',
+        'differs_from_library' => 'differs from the common_content version. Choose which version to keep.',
+        'not_in_library' => 'is not in common_content. Save it to common_content, or move it out of common/ if it belongs only to this template.',
+        'library_missing' => 'was removed from common_content. Save it to common_content again, or delete it from this template.',
     ];
     $issues = [];
     foreach ($status['files'] as $file) {
@@ -567,7 +584,7 @@ function sharedContentPackagingIssues(string $templatesRoot, string $templateFol
     }
     foreach ($status['missing'] as $file) {
         $issues[] = 'common/' . $file['path'] . ' is used by ' . implode(', ', $file['used_by']) . ' but is missing'
-            . ($file['in_library'] ? '. Add it from the shared library.' : ' from this template and the shared library.');
+            . ($file['in_library'] ? '. Add it from common_content.' : ' from this template and common_content.');
     }
     return $issues;
 }
@@ -645,9 +662,9 @@ function sharedContentApply(string $templatesRoot, string $templateFolder, strin
                 : 'common/' . $relative . ' is already in this template but needs attention. Open Manage shared content in Publish before packaging.';
         } elseif ($operation === 'add' || $operation === 'ensure') {
             if ($localHash !== '') throw new RuntimeException('common/' . $relative . ' is already in this template.');
-            if ($libraryHash === '') throw new RuntimeException($relative . ' is not in the shared library.');
+            if ($libraryHash === '') throw new RuntimeException($relative . ' is not in common_content.');
             // ensure is the author's immediate choice of the current library file, not a reviewed list.
-            if ($operation === 'add') $requireExpected($expectedLibrary, $libraryHash, 'library file');
+            if ($operation === 'add') $requireExpected($expectedLibrary, $libraryHash, 'common_content file');
             $queue = [$relative];
             while ($queue) {
                 $next = array_shift($queue);
@@ -665,30 +682,30 @@ function sharedContentApply(string $templatesRoot, string $templateFolder, strin
             }
             $message = 'Added common/' . implode(', common/', $changed) . '. Refer to it as ' . sharedContentReferenceText($relative) . '.';
             if ($skipped) {
-                $message .= ' Referenced but not in the library: common/' . implode(', common/', array_unique($skipped)) . '.';
+                $message .= ' Referenced but not in common_content: common/' . implode(', common/', array_unique($skipped)) . '.';
             }
         } elseif ($operation === 'update' || $operation === 'use_library') {
             if ($localHash === '') throw new RuntimeException('common/' . $relative . ' is not in this template. Use Add instead.');
-            if ($libraryHash === '') throw new RuntimeException($relative . ' is not in the shared library.');
+            if ($libraryHash === '') throw new RuntimeException($relative . ' is not in common_content.');
             $requireExpected($expectedLocal, $localHash, 'template copy');
-            $requireExpected($expectedLibrary, $libraryHash, 'library file');
+            $requireExpected($expectedLibrary, $libraryHash, 'common_content file');
             $state = sharedContentFileState($localHash, $libraryHash, $record[$relative] ?? null);
             if ($operation === 'update' && $state !== 'library_updated' && $state !== 'current') {
-                throw new RuntimeException('common/' . $relative . ' was changed outside the library, so it is not updated automatically. Choose Save to library or Use library version.');
+                throw new RuntimeException('common/' . $relative . ' was changed outside common_content, so it is not updated automatically. Choose Replace Shared File or Use Shared File.');
             }
             if ($state !== 'current') $fromLibrary($relative);
-            $message = 'common/' . $relative . ' now matches the library.';
+            $message = 'common/' . $relative . ' now matches common_content.';
         } elseif ($operation === 'save_to_library') {
             if ($localHash === '') throw new RuntimeException('common/' . $relative . ' is not in this template.');
             $requireExpected($expectedLocal, $localHash, 'template copy');
-            $requireExpected($expectedLibrary, $libraryHash, 'library file');
+            $requireExpected($expectedLibrary, $libraryHash, 'common_content file');
             if ($localHash !== $libraryHash) {
                 sharedContentReviewChanged($templatePath);
                 $copy($commonPath . '/' . $relative, $libraryPath . '/' . $relative, $localHash);
                 $changed[] = $relative;
             }
             $record[$relative] = $localHash;
-            $message = $relative . ' in the shared library now matches this template.';
+            $message = 'common_content/' . $relative . ' now matches this template.';
         } else {
             throw new InvalidArgumentException('Unknown shared content operation.');
         }

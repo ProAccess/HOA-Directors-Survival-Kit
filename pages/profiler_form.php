@@ -4879,14 +4879,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 showDialog({
                     modal: true,
                     title: `Insert ${includeFunction}()`,
-                    dialogMsg: '<p>Choose where the file comes from.</p><p><strong>Shared library</strong> files, such as a disclaimer used by several templates, are edited in <code>common_content</code>. The template receives a managed copy and refers to it as <code>common/…</code>.</p>',
+                    dialogMsg: window.HOASharedContent.sourceDescription,
                     buttons: [{
                             text: 'Cancel',
                             class: 'btn btn-secondary btn-md',
                             onclick: 'closeDialog()'
                         },
                         {
-                            text: 'Shared library',
+                            text: 'Shared Files',
                             class: 'dialog-button',
                             onclick: "openIncludeFilePicker('library')"
                         },
@@ -4938,9 +4938,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 } else if (!currentFolder) {
                     reference = selected.join('/');
                 } else if (shared?.isLibraryFolder(currentFolder)) {
-                    throw new Error('A shared library file can include only other shared library files, so it works in every template that uses it.');
+                    throw new Error('A file in common_content can include only other files in common_content, so it works in every template that uses it.');
                 } else if (selected[0] !== currentFolder) {
-                    throw new Error('A template can include only its own files and shared library files. To use this file in several templates, move it to common_content.');
+                    throw new Error('A template can include only its own files and files in common_content. To use this file in several templates, move it to common_content.');
                 } else {
                     reference = selected.slice(1).join('/');
                 }

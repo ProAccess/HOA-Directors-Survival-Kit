@@ -54,6 +54,46 @@ assert.match(profiler, /const includeFunction = \(functionSignature\.match\(\/\^
 (async () => {
     const shared = context.HOASharedContent;
 
+    const includeStart = profiler.indexOf('        function insertIncludeWithFilePicker(');
+    const includeEnd = profiler.indexOf('        function openIncludeFilePicker(', includeStart);
+    assert.ok(includeStart >= 0 && includeEnd > includeStart);
+    context.closeTemplatePanel = () => {};
+    context.openFileBrowser = () => {};
+    context.getCurrentTemplateDirectory = () => 'templates/Guide/';
+    vm.runInContext(profiler.slice(includeStart, includeEnd), context);
+    context.insertIncludeWithFilePicker('requireOnce');
+    assert.match(dialogs.at(-1).dialogMsg, /Shared files are kept in a library folder named <code>common_content<\/code>/);
+    assert.equal(dialogs.at(-1).buttons[1].text, 'Shared Files');
+
+    elements.sharedContentPanel = {innerHTML: ''};
+    responses.status = {status: {
+        files: [{path: 'Disclaimer.md', status: 'differs_from_library', local_modified: 1600000100,
+            library_modified: 1600000000, reference: '{requireOnce("common/Disclaimer.md")}', used_by: []},
+            {path: 'Edited.md', status: 'edited_here', reference: '', used_by: []},
+            {path: 'Both.md', status: 'both_changed', reference: '', used_by: []},
+            {path: 'New.md', status: 'not_in_library', reference: '', used_by: []},
+            {path: 'Removed.md', status: 'library_missing', reference: '', used_by: []}],
+        missing: [{path: 'Missing.md', in_library: true, library_modified: 1600000020, used_by: ['Guide.md']}],
+        available: [{path: 'Available.md', library_modified: 1600000030, reference: '{requireOnce("common/Available.md")}'}]
+    }};
+    await shared.open('Guide');
+    assert.match(dialogs.at(-1).dialogMsg, /font-size:0\.875rem/);
+    const pane = elements.sharedContentPanel.innerHTML;
+    const formatted = (timestamp) => new Date(timestamp * 1000).toLocaleString(undefined, {
+        year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit'
+    });
+    assert.ok(pane.includes(`common modified: ${formatted(1600000100)}`));
+    for (const timestamp of [1600000000, 1600000020, 1600000030]) {
+        assert.ok(pane.includes(`common_content modified: ${formatted(timestamp)}`));
+    }
+    assert.match(pane, /When versions differ[\s\S]*review them and choose a version/);
+    assert.match(pane, /Modification dates reflect file writes/);
+    assert.match(pane, /Differs from common_content/);
+    assert.equal((pane.match(/data-operation="use_library"[^>]*>Use Shared File<\/button>\s*<button[^>]*data-operation="save_to_library"[^>]*>Replace Shared File<\/button>/g) || []).length, 3);
+    assert.equal((pane.match(/>Save as Shared File<\/button>/g) || []).length, 2);
+    assert.match(pane, /<th style="width:22%;">File<\/th><th style="width:16%;">Status<\/th>/);
+    assert.doesNotMatch(pane.replace(/<[^>]*>/g, ''), /library/i);
+
     // Managed copies open their library file; other paths are untouched.
     assert.equal(shared.libraryPathFor('templates/Directors_Handbook/common/Disclaimer.md'), 'templates/common_content/Disclaimer.md');
     assert.equal(shared.libraryPathFor('Guide/common/logos/firm.png'), 'common_content/logos/firm.png');
@@ -84,7 +124,7 @@ assert.match(profiler, /const includeFunction = \(functionSignature\.match\(\/\^
     // Other templates' files are refused.
     await context.onIncludeFileSelected('templates/Other/Body.md');
     assert.equal(inserted.length, 0);
-    assert.match(alerts.pop().message, /only its own files and shared library files/);
+    assert.match(alerts.pop().message, /only its own files and files in common_content/);
 
     // A copy needing attention still yields the reference, with a warning.
     responses['apply:ensure'] = {message: 'common/Disclaimer.md is already in this template but needs attention.',
@@ -110,7 +150,7 @@ assert.match(profiler, /const includeFunction = \(functionSignature\.match\(\/\^
     context._includePickerFunction = 'requireOnce';
     await context.onIncludeFileSelected('templates/Guide/Body.md');
     assert.equal(inserted.length, 0);
-    assert.match(alerts.pop().message, /shared library file can include only other shared library files/);
+    assert.match(alerts.pop().message, /file in common_content can include only other files in common_content/);
 
     // Library previews show common/ images from the library itself.
     assert.equal(shared.previewHtml('<p><img src="common/logo.png" alt=""></p>'), '<p><img src="logo.png" alt=""></p>');
@@ -208,9 +248,13 @@ assert.match(profiler, /const includeFunction = \(functionSignature\.match\(\/\^
     context.selectImageFile = (reference, name, tile) => selectedImages.push([reference, name]);
     storage.set('currentPathFile', 'templates/Guide/Guide.md');
     responses.library = {files: [{path: 'logos/firm.png', image: true}, {path: 'Disclaimer.md', image: false}]};
-    const section = await shared.imagePickerSection();
+    await shared.showLibraryImagePicker();
+    const section = dialogs.at(-1).dialogMsg;
+    assert.equal(dialogs.at(-1).rightButtons[0].text, 'Done');
+    assert.equal(dialogs.at(-1).rightButtons[0].onClick, 'closeImageDialog(event)');
     assert.match(section, /data-library-image="logos\/firm.png"/);
     assert.match(section, /path=common_content%2Flogos%2Ffirm.png/);
+    assert.match(section, /template receives a managed copy/);
     assert.doesNotMatch(section, /Disclaimer/, 'only images are offered');
     responses['apply:ensure'] = {message: 'Added.', status: {files: [{path: 'logos/firm.png', status: 'current'}]}};
     const tile = {dataset: {libraryImage: 'logos/firm.png'}};
@@ -218,12 +262,148 @@ assert.match(profiler, /const includeFunction = \(functionSignature\.match\(\/\^
     await new Promise((resolve) => setTimeout(resolve, 0));
     assert.deepEqual(selectedImages.pop(), ['common/logos/firm.png', 'firm.png']);
     assert.equal(requests.at(-1).operation === 'ensure' || requests.at(-2).operation === 'ensure', true);
-    context.imagePickerOverride = () => {};
-    assert.equal(await shared.imagePickerSection(), '', 'cover builder image selection is unchanged');
-    delete context.imagePickerOverride;
-    context.mode = 'normal-mode';
-    assert.equal(await shared.imagePickerSection(), '', 'normal mode image selection is unchanged');
-    context.mode = 'author-mode';
+    storage.set('currentPathFile', 'templates/common_content/Disclaimer.md');
+    await shared.showLibraryImagePicker();
+    assert.match(dialogs.at(-1).dialogMsg, /shared file uses images from common_content only/);
+    responses.library = new Error('Shared images unavailable');
+    context.imageDialogInProgress = true;
+    await shared.showLibraryImagePicker();
+    assert.equal(context.imageDialogInProgress, false);
+    assert.match(alerts.at(-1).message, /Shared images unavailable/);
+
+    const pickerStart = edit.indexOf('        async function showImageSelectionDialog(');
+    const pickerEnd = edit.indexOf('        // Handle image file selection from the grid', pickerStart);
+    assert.ok(pickerStart >= 0 && pickerEnd > pickerStart);
+    let mode = 'author-mode';
+    let editingShared = false;
+    let sharedPickerCalls = 0;
+    const imageDialogs = [];
+    let closed = 0;
+    const picker = {
+        console: {log() {}, error() {}},
+        document: {body: {classList: {contains: (name) => name === mode}}, getElementById: () => null},
+        HOAWorkspaceStorage: {getItem: (key) => key === 'currentPathFile' ? 'templates/Guide/Guide.md' : ''},
+        HOA_CONFIG_READY: true,
+        HOA_CONFIG: {url_base: 'https://example.test', url_path_file_utils: '/files'},
+        HOASharedContent: {sourceDescription: shared.sourceDescription, editingLibrary: () => editingShared,
+            showLibraryImagePicker: async () => { sharedPickerCalls++; }},
+        getAssnID: () => '1',
+        hoaFetch: async () => ({ok: true, json: async () => ({success: true, images_path: 'Guide/images-md/'})}),
+        getFileList: async () => ({files: []}),
+        showDialog: (options) => imageDialogs.push(options),
+        closeDialog: () => { closed++; },
+        setTimeout() {},
+        alert: (message) => { throw new Error(message); }
+    };
+    picker.window = picker;
+    vm.createContext(picker);
+    vm.runInContext(edit.slice(pickerStart, pickerEnd), picker);
+    await picker.showImageSelectionDialog();
+    assert.deepEqual(Array.from(imageDialogs.at(-1).buttons, (button) => button.text), ['Cancel', 'Shared Files', 'This template']);
+    assert.equal(imageDialogs.at(-1).dialogMsg, shared.sourceDescription);
+    assert.match(imageDialogs.at(-1).buttons[0].onclick, /closeImageDialog/);
+    picker.event = {};
+    vm.runInContext(imageDialogs.at(-1).buttons[1].onclick, picker);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    assert.equal(closed, 1, 'choosing a source closes the choice dialog');
+    assert.equal(sharedPickerCalls, 1, 'Shared Files opens the existing shared image picker');
+    await picker.showImageSelectionDialog('template');
+    assert.match(imageDialogs.at(-1).dialogMsg, /No images found in images-md folder/);
+    assert.doesNotMatch(imageDialogs.at(-1).dialogMsg, /common_content images/);
+    editingShared = true;
+    await picker.showImageSelectionDialog();
+    assert.equal(sharedPickerCalls, 2, 'shared files can only choose shared images');
+    editingShared = false;
+    mode = 'normal-mode';
+    await picker.showImageSelectionDialog();
+    assert.match(imageDialogs.at(-1).dialogMsg, /No images found in images-md folder/, 'normal mode skips the source choice');
+    mode = 'author-mode';
+    picker.imagePickerOverride = () => {};
+    await picker.showImageSelectionDialog();
+    assert.match(imageDialogs.at(-1).dialogMsg, /No images found in images-md folder/, 'cover builder skips the source choice');
+    const stateStart = edit.indexOf('        var imageDialogInProgress = false;');
+    const stateEnd = edit.indexOf('        // Handler for Insert Image from File menu', stateStart);
+    assert.ok(stateStart >= 0 && stateEnd > stateStart);
+    vm.runInContext(edit.slice(stateStart, stateEnd), picker);
+    picker.imageDialogInProgress = true;
+    picker.closeImageDialog({});
+    assert.equal(picker.imageDialogInProgress, false, 'cancelling releases the image dialog lock');
+    picker.document.getElementById = (id) => id === 'modal_dialog'
+        ? {querySelector: (selector) => selector.includes('.modal-title') ? {textContent: 'Insert Image'} : null}
+        : null;
+    assert.equal(picker.isImageDialogOpen(), true, 'the modal source choice is recognized as an open image dialog');
+
+    const browserStart = edit.indexOf('        async function openFileBrowser(');
+    const browserEnd = edit.indexOf('        // --- Function to update existing browser view ---', browserStart);
+    const tableStart = edit.indexOf('        function generateFileTableRows(');
+    const tableEnd = edit.indexOf('        // Helper function to determine if a file can be previewed', tableStart);
+    const updateEnd = edit.indexOf('        // Function to generate directory options', browserEnd);
+    const selectStart = edit.indexOf('        function selectFileForInclude(');
+    const selectEnd = edit.indexOf('        // Function to update the Open button state', selectStart);
+    assert.ok(browserStart >= 0 && browserEnd > browserStart && updateEnd > browserEnd && tableStart >= 0 && tableEnd > tableStart && selectStart >= 0 && selectEnd > selectStart);
+    const browserDialogs = [];
+    const includes = [];
+    let browserClosed = 0;
+    const browser = {
+        console: {log() {}, error() {}},
+        document: {querySelector: () => null},
+        _includePickerFunction: 'requireOnce',
+        getFileList: async () => ({files: [
+            {name: 'Sections', type: 'directory', size: null},
+            {name: 'Logo.png', type: 'file', size: 1},
+            {name: 'Chapter.md', type: 'file', size: 2}
+        ]}),
+        generateDirectoryOptions: () => '',
+        isDocumentChanged: false, currentPathFile: '', currentFile: '',
+        isEditingMarkdownFile: () => true,
+        currentSortColumn: 'name', currentSortDirection: 'asc',
+        sortFiles: (files) => files,
+        formatFileSize: (size) => String(size),
+        setTimeout() {},
+        showDialog: (options) => browserDialogs.push(options),
+        closeDialog: () => { browserClosed++; },
+        onIncludeFileSelected: (file) => includes.push(file),
+        HOAWorkspaceStorage: {setItem() {}},
+        clearFileSelection() {},
+        event: {stopPropagation() {}}
+    };
+    browser.window = browser;
+    vm.createContext(browser);
+    vm.runInContext(edit.slice(browserStart, updateEnd) + edit.slice(tableStart, tableEnd) + edit.slice(selectStart, selectEnd), browser);
+    await browser.openFileBrowser('1', 'Guide/', null, 'include_file_selection');
+    const browserHtml = browserDialogs.at(-1).dialogMsg;
+    assert.match(browserHtml, /Double-click a Markdown file, or click its Select button/);
+    assert.match(browserHtml, /browse-table hide-checkbox-column/);
+    assert.match(browserHtml, /\.hide-checkbox-column \.actions-cell \{ text-align: center; \}/);
+    const rows = browserHtml.match(/<tr class="(?:directory-row|file-row)[\s\S]*?<\/tr>/g);
+    assert.equal(rows.length, 3);
+    assert.doesNotMatch(rows[0], /<button/);
+    assert.match(rows[0], /ondblclick="handleDoubleClick/);
+    assert.doesNotMatch(rows[1], /include-file-select|ondblclick=/);
+    assert.match(rows[2], /class="dialog-button include-file-select"/);
+    const selectClick = rows[2].match(/onclick="(event\.stopPropagation\(\); selectFileForInclude\([^"]+\))"/);
+    const doubleClick = rows[2].match(/ondblclick="(selectFileForInclude\([^"]+\))"/);
+    assert.ok(selectClick && doubleClick);
+    vm.runInContext(selectClick[1], browser);
+    vm.runInContext(doubleClick[1], browser);
+    assert.deepEqual(includes, ['templates/Guide/Chapter.md', 'templates/Guide/Chapter.md']);
+    assert.equal(browserClosed, 2);
+    const browserDiv = {dataset: {mode: 'include_file_selection'}};
+    const tableDiv = {innerHTML: ''};
+    browser.document.querySelector = () => browserDiv;
+    browser.document.getElementById = (id) => id === 'browser-table' ? tableDiv : null;
+    await browser.updateBrowserView('1', 'Guide/Sections/', 'include_file_selection');
+    assert.equal(browserDiv.dataset.currentPath, 'Guide/Sections/');
+    assert.match(tableDiv.innerHTML, /browse-table hide-checkbox-column/);
+    assert.match(tableDiv.innerHTML, /selectFileForInclude\('Guide\/Sections\/Chapter\.md'\)/);
+    const directoryOnly = [{name: 'Sections', type: 'directory'}];
+    const browseTable = browser.generateFileTable(directoryOnly, '1', 'Guide/', 'browse');
+    assert.match(browseTable, /class="browse-table"/);
+    assert.match(browseTable, /title="Delete Directory"/);
+    const openTable = browser.generateFileTable(directoryOnly, '1', 'Guide/', 'open');
+    assert.match(openTable, /class="browse-table hide-actions-column"/);
+    const downloadTable = browser.generateFileTable(directoryOnly, '1', 'Guide/', 'publication_download_selection');
+    assert.match(downloadTable, /class="browse-table hide-actions-column"/);
 
     console.log('PASS shared content editor redirection, include references, library images and previews, and save-time template updates');
 })().catch((error) => {

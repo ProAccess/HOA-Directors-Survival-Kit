@@ -115,14 +115,24 @@ $check('documents without includes preserve existing links',
 
 $root = dirname(__DIR__) . '/authorfiles/1/templates/HOA_Directors_Survival_Kit/';
 $expand = function (string $content) use (&$expand, $root, $source): string {
-    return preg_replace_callback('/\{requireOnce\("([^"]+)"\)\}/', function (array $match) use (&$expand, $root, $source): string {
-        $content = file_get_contents($root . $match[1]);
+    return preg_replace_callback('#^[ \t]{0,3}(`{3,}|~{3,})[^\r\n]*\R.*?^[ \t]{0,3}\1[`~]*[ \t]*$|\{requireOnce\("([^"]+)"\)\}#ms', function (array $match) use (&$expand, $root, $source): string {
+        if (!empty($match[1])) return $match[0];
+        $content = file_get_contents($root . $match[2]);
         if ($content === false) {
-            throw new RuntimeException('Cannot read included chapter: ' . $match[1]);
+            throw new RuntimeException('Cannot read included chapter: ' . $match[2]);
         }
-        return $source($match[1], $expand($content));
+        return $source($match[2], $expand($content));
     }, $content);
 };
+$examples = "```text\n{requireOnce(\"missing-example.md\")}\n```\n"
+    . "~~~~\n{requireOnce(\"another-missing-example.md\")}\n~~~~\n"
+    . "{requireOnce(\"sections/author/Shared_Content.md\")}\n";
+$expandedExamples = $expand($examples);
+$check('fenced include examples remain literal while actual includes expand',
+    str_contains($expandedExamples, "```text\n{requireOnce(\"missing-example.md\")}\n```")
+    && str_contains($expandedExamples, "~~~~\n{requireOnce(\"another-missing-example.md\")}\n~~~~")
+    && str_contains($expandedExamples, '<!--hoa-source:start:sections%2Fauthor%2FShared_Content.md-->')
+    && str_contains($expandedExamples, '# Shared Content: Write It Once, Use It Everywhere'));
 $guide = $render($expand(file_get_contents($root . 'Administrators Guide.md')));
 $check('actual Administrator guide links to Layer Separation internally',
     str_contains($guide, 'href="#layer-separation">Layer Separation')
@@ -146,9 +156,16 @@ if ($missing !== []) {
     echo 'Missing targets: ' . implode(', ', array_unique($missing)) . "\n";
 }
 $authorGuide = $render($expand(file_get_contents($root . 'Authors Guide.md')));
+$authorGuideText = html_entity_decode(strip_tags($authorGuide), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+$check('Author guide preserves its fenced shared-content example',
+    str_contains($authorGuideText, '{requireOnce("common/Firm disclaimer.md")}'));
+$check('Author guide retains its link to the absent Technical Guide',
+    str_contains($authorGuide, 'href="../admin/Technical_Guide.md"'));
+$orientation = $render($source('sections/admin/Jurisdiction_Context_Orientation.md',
+    file_get_contents($root . 'sections/admin/Jurisdiction_Context_Orientation.md')));
 $check('shared chapters do not get fake anchors for absent Administrator chapters',
-    str_contains($authorGuide, 'href="Technical_Guide.md"')
-    && str_contains($authorGuide, 'href="Verify_Source_Process_Guide.md"'));
+    str_contains($orientation, 'href="Technical_Guide.md"')
+    && str_contains($orientation, 'href="Verify_Source_Process_Guide.md"'));
 $check('source markers are also removed from the Author guide',
     !str_contains($authorGuide, 'hoa-source:'));
 

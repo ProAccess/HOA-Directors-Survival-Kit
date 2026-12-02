@@ -61,6 +61,73 @@ assert.ok(updated.includes('cap_label="Long Figure Label"'));
 assert.ok(!updated.includes('width=50%'));
 assert.equal(context.buildImageMarkdown({imagePath: 'image.png', caption: 'New', width: '50%'}),
     '![New](image.png){width=50%}');
+
+const controls = Object.fromEntries([
+    'caption', 'width', 'position', 'h_padding', 'v_padding', 'cap_width', 'cap_space', 'cap_position',
+    'cap_h_position', 'cap_text_align', 'cap_text_size', 'cap_text_font', 'cap_text_style', 'cap_label',
+    'cap_label_style', 'cap_label_sep', 'md_cap_ht_adj', 'adjust_frame_ht', 'close_frame', 'pdf_anchor_strict'
+].map(key => ['img_' + key, {id: 'img_' + key, value: '', type: 'text', tagName: 'INPUT', checked: false}]));
+const formContext = vm.createContext({
+    console: {log() {}, warn() {}, error() {}},
+    document: {
+        getElementById: id => controls[id],
+        querySelectorAll: () => Object.values(controls),
+        createElement: () => ({})
+    },
+    getProjectFolderPath: () => 'Guide/',
+    getAssnID: () => '1',
+    hoaRequestUrl: value => value,
+    HOA_CONFIG: {url_path_file_utils: '/files'}
+});
+formContext.window = formContext;
+vm.runInContext(section('        function createImageConfigForm(', '        // Build markdown with image configuration'), formContext);
+const form = formContext.createImageConfigForm('common/divider.svg', 'divider.svg');
+assert.match(form, /<\/table>\s*<\/div>\s*$/, 'the form closes its wrapper so the dialog footer remains outside the scrollable body');
+for (const key of ['cap_position', 'cap_h_position', 'cap_text_size', 'cap_text_style', 'cap_label_style']) {
+    assert.match(form, new RegExp(`<select id="img_${key}"[\\s\\S]*?<option value="">Default</option>`));
+}
+formContext.initializeImageConfigForm();
+let config = formContext.collectImageConfigData('common/divider.svg', 'divider.svg');
+assert.equal(context.buildImageMarkdown(config), '![](common/divider.svg)');
+controls.img_caption.value = 'Caption';
+controls.img_cap_text_style.value = 'plain';
+controls.img_cap_position.value = 'below';
+config = formContext.collectImageConfigData('common/divider.svg', 'divider.svg');
+assert.equal(context.buildImageMarkdown(config), '![Caption](common/divider.svg){cap_position=below cap_text_style=plain}',
+    'explicit values override document-level settings, even when they match a built-in default');
+const original = detect('![Caption](common/divider.svg){cap_text_style=plain .custom}', 5);
+formContext.initializeImageConfigForm(original.config);
+config = formContext.collectImageConfigData(original.config.imagePath, original.config.imageName);
+config.markdownAttributeTokens = original.config.markdownAttributeTokens;
+assert.equal(context.buildImageMarkdown(config), '![Caption](common/divider.svg){.custom cap_text_style=plain}',
+    'editing preserves an explicit default-valued override and unrelated attributes');
+
+const styles = () => ({properties: {}, setProperty(name, value, priority) { this.properties[name] = [value, priority]; }});
+const modalDialog = {style: styles()};
+const modalContent = {style: styles()};
+let dialogOptions;
+let initialized = 0;
+const dialogContext = vm.createContext({
+    console, Date,
+    document: {getElementById: () => ({querySelector: selector =>
+        selector === '.modal-dialog' ? modalDialog : selector === '.modal-content' ? modalContent : null})},
+    createImageConfigForm: () => 'form',
+    initializeImageConfigForm: () => { initialized++; },
+    collectImageConfigData: () => ({imagePath: 'image.png'}),
+    showDialog: options => { dialogOptions = options; options.onOpen(); },
+    closeDialog() {}
+});
+dialogContext.window = dialogContext;
+vm.runInContext(section('        function showImageConfigDialog(', '        // Create the image configuration form HTML'), dialogContext);
+const dialogResult = dialogContext.showImageConfigDialog('image.png', 'image.png');
+assert.equal(dialogOptions.height, '95vh');
+assert.deepEqual(Array.from(dialogOptions.rightButtons, button => button.text), ['Cancel', 'Insert']);
+assert.deepEqual(modalDialog.style.properties.overflow, ['hidden', 'important']);
+assert.deepEqual(modalContent.style.properties.overflow, ['hidden', 'important']);
+assert.equal(initialized, 1);
+vm.runInContext(dialogOptions.rightButtons[0].onClick, dialogContext);
+dialogResult.then(result => assert.equal(result, null));
+
 assert.ok(source.includes('imageDoc.getRange(range.from, range.to) !== existingImage.original'));
 assert.ok(source.includes("imageDoc.replaceRange(imageMarkdown, range.from, range.to, '+image-settings')"));
 console.log('PASS image cursor boundaries, nested/quoted syntax, code exclusions, unknown options, captions, and replacement guards');

@@ -5,7 +5,7 @@ author: George Markle
 author_id: '1'
 date: Rev. November 1, 2026
 titlepage: false
-titlepage-background: ../../../../publications/images-common/title-page.pdf
+# titlepage-background disabled when cover_enabled is true
 titlepage-rule-color: 1b75bb
 titlepage-rule-height: '3'
 toc: true
@@ -102,7 +102,7 @@ author_complete: George Markle, Author, HOA Directors Survival Kit
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: html
+preferred_format: pdf
 accent_color: '#5cac34'
 accent_palette:
   accent-darkest: '#294d17'
@@ -234,6 +234,7 @@ cover:
   photo_local_path: docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg
   photo_id: photo-1
   output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
+  byline: George Markle, Author, HOA Directors Survival Kit
 cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
 ---
 
@@ -742,7 +743,7 @@ Every director should know that this body of management assets exists — writte
 
 *Build upon what we have rather than reinvent the wheel — keep Redwood Acres moving forward rather than in circles. Make full and constructive use of our written tools and our experience resources.*
 
-![](images-md/divider-decoration.svg){width=100px fill=accent-dark}
+![](common/divider-decoration.svg){width=100px position=center}
 
 <hr>
 
@@ -784,7 +785,7 @@ This handbook is subordinate to the CC&Rs (Covenants, Conditions and Restriction
 
 This handbook reflects the practical experience of current and former Board and committee members of Redwood Acres and other community associations. The contributions are offered as lay perspectives on community association management — none of the contributors is acting as a legal, accounting, or other professional. Consult appropriate professionals in the normal course of operations and before implementing any major change.
 
-![](images-md/divider-decoration.svg){width=100px fill=accent-dark}
+![](common/divider-decoration.svg){width=100px position=center}
 
 <hr>
 
@@ -1204,11 +1205,20 @@ library(ggplot2)
 budget_data <- data.frame(
   category = c(
 
-    "Corporate (insurance,\nadmin, legal)",
-    "Utilities\n(electric, water,\ngas, sewer, garbage)",
-    "Fixed Maintenance\n(landscape, pest,\npool, security)",
-    "Repairs/Supplies\n(roof, plumbing,\nelectrical, paving)",
-    "Reserves\n(replacement\nfund transfer)"
+    "Corporate (insurance,
+admin, legal)",
+    "Utilities
+(electric, water,
+gas, sewer, garbage)",
+    "Fixed Maintenance
+(landscape, pest,
+pool, security)",
+    "Repairs/Supplies
+(roof, plumbing,
+electrical, paving)",
+    "Reserves
+(replacement
+fund transfer)"
 
   ), 
   pct = c(12, 34, 15, 6, 33)
@@ -1262,7 +1272,8 @@ utils_data <- data.frame(
     "Sewer",
     "Garbage",
     "Gas",
-    "Telephone/\nInternet"
+    "Telephone/
+Internet"
   ),
   pct = c(18, 29, 24, 18, 9, 3)
 )
@@ -3462,4 +3473,4 @@ Written by George Markle, [include names of additional contributors from your co
 
 This is the end of our Director's Handbook. Remember, this is a living document. Annotate it, note lessons learned, and pass suggestions to the President or designated editor so the master file can be updated and republished periodically.
 
-![](images-md/divider-decoration.svg){width=100px fill=accent-dark}
+![](common/divider-decoration.svg){width=100px position=center}

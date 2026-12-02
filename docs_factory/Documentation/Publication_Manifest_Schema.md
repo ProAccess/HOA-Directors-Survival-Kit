@@ -265,8 +265,8 @@ remains in YAML; the manifest identifies the files and stores classification and
 Special catalog presentation settings.
 
 Packages also include the template's `common/` shared content copies, and
-packaging is blocked while any copy differs from the author's shared library or a
-referenced shared file is missing. See "Shared content library" in
+packaging is blocked while any copy differs from the author's `common_content/` folder or a
+referenced shared file is missing. See "Common content folder" in
 [README.md](README.md).
 
 **Finalize Publication Info** opens Publication Properties for the selected

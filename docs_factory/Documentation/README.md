@@ -178,10 +178,10 @@ Create and download actions share compact button sizing, colors, and hover styli
 Run `node docs_factory/tests/special_publication_test.js` for rendering and
 persistence coverage.
 
-## Shared content library
+## Common content folder
 
 Authors keep text and images that several templates use, such as a firm's
-disclaimer or logo, in one library: `authorfiles/<author>/templates/common_content/`.
+disclaimer or logo, in `authorfiles/<author>/templates/common_content/`.
 It is the only place authors edit shared files. The editor opens it like any
 template folder. Publish hides it from the template list, packaging refuses it,
 and the author-mode include search skips it.
@@ -191,12 +191,12 @@ template-relatively, so validation, assembly, caching, packaging and Create
 Documents need no special resolution, and every release stays self-contained.
 In author mode the editor's file browser hides each template's `common/` folder,
 the file service refuses writes there, and requests to open a copy (for example
-from a validation error) open its library file instead. Reads are unaffected.
-`common/.shared-content.json` records the library version each copy last received.
-Comparing it with the copy and the library separates library updates from copies
+from a validation error) open its `common_content/` file instead. Reads are unaffected.
+`common/.shared-content.json` records the `common_content/` version each copy last received.
+Comparing it with the copy and `common_content/` separates updates from copies
 changed outside the app. **Manage shared content…** on each author Publish row adds
-library files with the shared files they reference; updates unedited copies; and
-resolves changed copies with **Save to library** or **Use library version**. Saving
+files from `common_content/` with the shared files they reference; updates unedited copies; and
+resolves changed copies with **Replace Shared File** or **Use Shared File**. Saving
 a master updates unedited copies automatically; independently changed or frozen
 copies are skipped and reported. Explicit overwrites must match the versions the
 author reviewed. Packaging is blocked until every copy is current and
@@ -216,11 +216,11 @@ live-publication status; that reminder is cleared by app-based live publication.
 
 The Variables / Functions `include`, `includeOnce`, `require` and `requireOnce`
 entries open the file browser and insert the chosen statement. Paths are relative to
-the template root, where includes are resolved. Choosing a library file adds the
-template's managed copy (with its dependencies) and inserts `common/...`; a library
-file may include only other library files. The image dialog likewise lists
-shared library images, and a library file's image dialog and preview use library
-images only.
+the template root, where includes are resolved. Choosing a file from `common_content/`
+adds the template's managed copy (with its dependencies) and inserts `common/...`;
+a `common_content/` file may include only other files from that folder. The image
+dialog likewise offers **Shared Files** or **This template**, while a shared file's
+image dialog and preview use `common_content/` images only.
 
 The service is `docs_factory/utilities/shared_content.php`, its CSRF-protected
 author endpoint is `shared_content_actions.php`, and the editor and Publish

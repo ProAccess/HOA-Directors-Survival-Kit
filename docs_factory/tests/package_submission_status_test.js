@@ -192,6 +192,11 @@ async function checkSubmissionSpinner(response, reject = false) {
         assert.equal(failed.fixture.window.currentTemplateData.packageReady, false);
         assert.equal(failed.fixture.window.currentTemplateData.packageInProgress, false);
         assert.ok(failed.notices.length > 0, `${failure} must surface an explicit error.`);
+        const [message, title, type] = failed.notices.at(-1);
+        assert.equal(title, 'Package Error', `${failure} must show the error title in the header.`);
+        assert.equal(type, 'error');
+        if (failure === 'backend') assert.equal(message, 'Package failed');
+        if (failure === 'http') assert.equal(message, 'Failed to communicate with packaging service');
     }
     const publishSource = fs.readFileSync(path.join(__dirname, '../../pages/publish.php'), 'utf8');
     assert.match(publishSource, /if \(authorProperties && window\.currentTemplateData\?\.name === lastSelection\.publicationName\) \{\s*setTemplatePackageReadiness\(false\);/,

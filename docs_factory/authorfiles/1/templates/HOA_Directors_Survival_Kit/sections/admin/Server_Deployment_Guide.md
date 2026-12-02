@@ -197,7 +197,7 @@ passwords or run commands each time you publish.
    check mark beneath that button. This creates the package on the development
    computer; it does not submit it to either catalog. If you change publication
    properties or template files afterward, create the package again.
-   If shared content is missing, outdated, or differs from the library, packaging
+   If shared content is missing, outdated, or differs from `common_content`, packaging
    stops. Open **Manage shared content…** for that template, review the indicated
    files, and resolve the differences before trying again. A **retest recommended**
    warning means shared content changed after the publication was tested. You
@@ -285,7 +285,7 @@ transferred. From the project's root folder on the developer's computer:
 ```
 
 For another template, replace `Directors_Handbook` with its template folder name.
-This command also updates the server's shared library files used by that template.
+This command also updates the server's `common_content` files used by that template.
 Other templates' unedited copies are updated automatically; any protected copies
 are reported for review. Updated templates still need testing, packaging, and
 publication to deliver the change. Technical details and preview instructions are in the

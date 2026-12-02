@@ -1,11 +1,11 @@
 {
     "version": 1,
     "files": {
-        "Directors Handbook introduction.md": {
-            "library_sha256": "c28cda8b7bf4ca312dd06b9b71da6a381cd248935f594a4e6756728aefb9f84d"
-        },
         "divider-decoration.svg": {
             "library_sha256": "88a96055f16782fb911ee5fdf07525d1a746a3bcf9bbf38d71f1a797862ad92d"
+        },
+        "Handbook introduction.md": {
+            "library_sha256": "c28cda8b7bf4ca312dd06b9b71da6a381cd248935f594a4e6756728aefb9f84d"
         }
     }
 }

@@ -343,7 +343,9 @@ Every director should know that this body of management assets exists — writte
 
 *Build upon what we have rather than reinvent the wheel — keep {assn_name} moving forward rather than in circles. Make full and constructive use of our written tools and our experience resources.*
 
-![](images-md/divider-decoration.svg){width=100px fill=accent-dark}
+![](common/divider-decoration.svg){width=100px position=center}
+
+
 
 <hr>
 
@@ -385,7 +387,7 @@ This handbook is subordinate to the {docs_abbrev} ({docs_name}), Bylaws, other g
 
 This handbook reflects the practical experience of current and former Board and committee members of {assn_name} and other community associations. The contributions are offered as lay perspectives on community association management — none of the contributors is acting as a legal, accounting, or other professional. Consult appropriate professionals in the normal course of operations and before implementing any major change.
 
-![](images-md/divider-decoration.svg){width=100px fill=accent-dark}
+![](common/divider-decoration.svg){width=100px position=center}
 
 <hr>
 
@@ -2767,4 +2769,4 @@ Written by George Markle, [include names of additional contributors from your co
 
 This is the end of our Director's Handbook. Remember, this is a living document. Annotate it, note lessons learned, and pass suggestions to the President or designated editor so the master file can be updated and republished periodically.
 
-![](images-md/divider-decoration.svg){width=100px fill=accent-dark}
+![](common/divider-decoration.svg){width=100px position=center}

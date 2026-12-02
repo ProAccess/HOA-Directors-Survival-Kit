@@ -247,7 +247,7 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
         $includeCssMd = in_array('css-md', $includeFolders, true);
 
         if (sharedContentIsLibraryFolder((string)$template_folder)) {
-            throw new RuntimeException('common_content is the shared content library. Package the templates that use it instead.');
+            throw new RuntimeException('common_content is the shared content folder. Package the templates that use it instead.');
         }
 
         // Validate template folder exists
