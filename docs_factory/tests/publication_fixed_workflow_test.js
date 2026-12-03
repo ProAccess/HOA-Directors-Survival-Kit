@@ -76,6 +76,61 @@ async function main() {
     context.applyPublicationAvailableFormats(row, { customized: true });
     assert.equal(render.hidden, false, 'Switching back restores generation controls.');
     assert.equal(fixed.hidden, true);
+    context.applyPublicationAvailableFormats(row, { customized: true, customize: false });
+    await context.packageAndPublishTemplate('Guide', 'Guide.md');
+    assert.equal(moved, 2, 'Non-customized conversion does not require expression validation.');
+    let status;
+    context.getLastPublicationSelection = () => ({ publicationName: 'Guide', selectedMdFile: 'Guide/Guide.md' });
+    context.enablePackagingButtons = () => {};
+    context.updateValidationStatus = (_state, message) => { status = message; };
+    const validateStart = packageSource.indexOf('    async function validateTemplate()');
+    const validateEnd = packageSource.indexOf('    /**', validateStart);
+    vm.runInContext(packageSource.slice(validateStart, validateEnd), context);
+    assert.equal(await context.validateTemplate(), true);
+    assert.match(status, /expression validation is not applicable/);
+
+    let confirmed = false, warning = '', publishCalls = 0, tested = 0;
+    const literalRow = {
+        dataset: { customized: 'true', customize: 'false' },
+        querySelector: () => ({ value: 'docx' })
+    };
+    const literalContext = vm.createContext({
+        console: { log() {}, warn() {}, error() {} },
+        document: {
+            querySelector: () => literalRow,
+            querySelectorAll: () => [],
+            getElementById: () => null
+        },
+        window: {
+            confirm: message => { warning = message; return confirmed; },
+            HOASharedContent: {
+                reviewRevision: async () => 'revision',
+                markTested: async () => { tested++; }
+            }
+        },
+        FormData,
+        FILE_UTILS_URL: '/file-utils',
+        fields: { assn_ID: { value: '1' } },
+        Logger: { debug() {} },
+        PUBLISH_CONFIG: { supported_formats: { docx: { display_name: 'Word' } } },
+        isCurrentlyInAuthorMode: () => true,
+        clearTemplateRowStatus() {},
+        showProcessingStatusInTemplateRow() {},
+        appendExplicitModeFlags() {},
+        hoaFetch: async () => ({ ok: true, json: async () => ({ success: true, hasManifest: false }) }),
+        pubDoc: async (...args) => { publishCalls++; assert.equal(args[5], false); return { success: true }; },
+        validateSelectedTemplate: () => { throw new Error('Literal publishing must not evaluate expressions'); },
+        updatePreviewDownloadButtonStates: async () => {},
+        updatePackagePublishButtonState: async () => {}
+    });
+    vm.runInContext(section('    async function testPublishTemplate(', '    async function findTemplateOutputFileInfo('), literalContext);
+    await literalContext.testPublishTemplate('Guide', 'Guide.md');
+    assert.match(warning, /Customize is unchecked.*not be suitable for normal use/);
+    assert.equal(publishCalls, 0, 'canceling the warning stops Test Publish');
+    confirmed = true;
+    await literalContext.testPublishTemplate('Guide', 'Guide.md');
+    assert.equal(publishCalls, 1, 'continuing renders without the expression validation pipeline');
+    assert.equal(tested, 1, 'successful rendering records the shared-content test revision');
     console.log('PASS fixed controls, uploaded-file readiness, direct packaging gates, customized restoration, and Finalize entry paths');
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

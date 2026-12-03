@@ -87,11 +87,63 @@ try {
     checkMetadata(file_get_contents($testDir . 'source.yaml') === $authorYaml, 'title-page normalization preserves source YAML');
     $result = prepareRmdDocument('test', 'source.md', 'source.yaml', 'output.Rmd');
     checkMetadata($result['success'] && $legacyCalls === 1, 'legacy callers retain their evaluation path');
+
+    $taggedYaml = "---\ncustomize: false\ntitle: Fixture\nheader-includes: !expr example()\n---\n";
+    $result = prepareRmdDocument('test', 'source.md', 'source.yaml', 'output.Rmd', $taggedYaml);
+    checkMetadata($result['success'] && str_contains(file_get_contents($testDir . 'output.Rmd'), '!expr example()'),
+        'delivery settings parsing preserves R Markdown custom tags');
+
+    $literalYaml = "---\ncustomize: false\ntitle: '{assn_name} Handbook'\noutput:\n  html_document: default\n---\n";
+    $literalMarkdown = "# Codes\n\n{assn_name}\n\n{requireOnce(\"folder/file_name.md\")}\n\n{3 + 2}\n";
+    file_put_contents($testDir . 'source.yaml', $literalYaml);
+    file_put_contents($testDir . 'source.md', $literalMarkdown);
+    $result = prepareRmdDocument('test', 'source.md', 'source.yaml', 'output.Rmd');
+    $rmd = file_get_contents($testDir . 'output.Rmd');
+    checkMetadata($result['success'] && $legacyCalls === 1, 'preview preparation skips metadata evaluation when Customize is off');
+    checkMetadata(str_contains($rmd, "'{assn_name} Handbook'") && str_contains($rmd, $literalMarkdown),
+        'literal metadata, variables, include markers, and arithmetic survive preparation');
+    checkMetadata(prepareRmdDocument('test', 'source.md', 'source.yaml', 'output.Rmd')['cacheHit'],
+        'literal preparation can be reused without evaluating expressions');
+    $renderCode = 'f <- commandArgs(TRUE)[1]; for (format in c("html_document", "word_document", "pdf_document")) rmarkdown::render(f, output_format=format, quiet=TRUE)';
+    $process = proc_open(['Rscript', '-e', $renderCode, $testDir . 'output.Rmd'],
+        [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes);
+    if (!is_resource($process)) throw new RuntimeException('Cannot start RMarkdown.');
+    fclose($pipes[0]);
+    $renderOutput = stream_get_contents($pipes[1]);
+    $renderErrors = stream_get_contents($pipes[2]);
+    fclose($pipes[1]);
+    fclose($pipes[2]);
+    checkMetadata(proc_close($process) === 0, 'RMarkdown renders literal codes to HTML, Word, and PDF: ' . $renderOutput . $renderErrors);
+    $extract = static function (array $command): string {
+        $process = proc_open($command, [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes);
+        if (!is_resource($process)) throw new RuntimeException('Cannot extract rendered text.');
+        fclose($pipes[0]);
+        $output = stream_get_contents($pipes[1]);
+        $errors = stream_get_contents($pipes[2]);
+        fclose($pipes[1]);
+        fclose($pipes[2]);
+        if (proc_close($process) !== 0) throw new RuntimeException($errors);
+        return $output;
+    };
+    $rendered = [
+        'HTML' => file_get_contents($testDir . 'output.html'),
+        'Word' => $extract(['unzip', '-p', $testDir . 'output.docx', 'word/document.xml']),
+        'PDF' => $extract(['pdftotext', '-layout', $testDir . 'output.pdf', '-'])
+    ];
+    foreach ($rendered as $format => $output) {
+        $plain = html_entity_decode(strip_tags($output), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+        checkMetadata(str_contains($plain, '{assn_name}') && str_contains($plain, 'requireOnce')
+            && str_contains($plain, 'folder/file_name.md') && str_contains($plain, '{3 + 2}'),
+            $format . ' shows literal variable, include marker, and arithmetic');
+    }
+    $invalidCustomize = str_replace('customize: false', "customize: 'no'", $literalYaml);
+    $result = prepareRmdDocument('test', 'source.md', 'source.yaml', 'invalid.Rmd', $invalidCustomize);
+    checkMetadata(!$result['success'] && str_contains($result['message'], 'Customize'), 'invalid Customize metadata fails explicitly');
     $result = prepareRmdDocument('test', 'source.md', 'source.yaml', 'invalid.Rmd', []);
     checkMetadata(!$result['success'] && !file_exists($testDir . 'invalid.Rmd'), 'invalid runtime metadata fails before output is written');
 } finally {
-    foreach (['source.yaml', 'source.md', 'output.Rmd'] as $name) {
-        unlink($testDir . $name);
+    foreach (['source.yaml', 'source.md', 'output.Rmd', 'output.html', 'output.docx', 'output.pdf'] as $name) {
+        if (is_file($testDir . $name)) unlink($testDir . $name);
     }
     $cacheDir = \HOAKit\PublicationPreparationCache::directoryForStorageRoot($testDir);
     foreach (glob($cacheDir . '/*.json') as $name) {

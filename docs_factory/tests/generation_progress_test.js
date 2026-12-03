@@ -86,6 +86,51 @@ async function run() {
     await pending;
     assert.equal(messages.length, 1, 'stopped ticker cannot overwrite a later phase');
     assert.deepEqual(rowMessages, ['working', 'Assembling components and evaluating expressions...']);
+
+    const generation = section(generate, '    async function genDoc2(', '    // Note: writeToEditor function');
+    let evaluations = 0, includes = 0, saved = '', editorContent = '';
+    const literal = '\n# Codes\n\n{assn_name}\n\n{requireOnce("part.md")}\n\n{3 + 2}\n';
+    const generationScope = {
+        window: { HOA_CONFIG: {} },
+        console: { log() {}, warn() {}, error() {} },
+        fields: { assn_ID: { value: 'association' } },
+        sel_pub_ID: 'ordinary', sel_pub_generated_folder: 'Guide', sel_pub_name: 'Guide',
+        sel_pub_filename: 'Guide.md', sel_pub_folder: '/templates/', sel_pub_div: { dataset: { customize: 'false' } },
+        document: { getElementById: () => ({ innerHTML: '' }) },
+        HOAWorkspaceStorage: { setItem() {} },
+        Logger: { debug() {} },
+        loadPublicationMetadata: async () => true,
+        resolveExpressions: async text => { evaluations++; return text.replace('{assn_name}', 'Example HOA'); },
+        getFile: async () => { includes++; return 'Included text'; },
+        markPublicationSource: text => text,
+        showProcessingMessage() {}, lockProcessingStatusMessage() {}, clearProcessingState() {},
+        saveToFile: async (_id, _path, content) => { saved = content; },
+        cleanupGeneratedMarkdownFiles: async () => { throw new Error('Unexpanded includes must be retained'); },
+        handoffDocumentToEditor: async content => { editorContent = content; },
+    };
+    generationScope.window.fields = generationScope.fields;
+    vm.runInNewContext(generation.replace(/<\?php[\s\S]*?\?>/g, 'false'), generationScope);
+    const authorResult = await generationScope.genDoc2('/templates/', literal, null, {
+        isAuthorMode: true, validationMode: true, customize: false, aiEnhanceEnabled: true
+    });
+    assert.equal(authorResult.processedContent, literal, 'author no-customization path retains literal codes and whitespace');
+    assert.equal(evaluations, 0);
+    assert.equal(includes, 0);
+    assert.equal(generationScope.window._createDocGenerationContext.create_ai_enhance_enabled, false);
+    const normalResult = await generationScope.genDoc2('/documents/', literal, null, {});
+    assert.equal(normalResult.success, true);
+    assert.equal(saved, literal, 'normal creation saves the original Markdown with literal codes');
+    assert.equal(editorContent, literal, 'normal creation hands the same source to the editor');
+    assert.equal(evaluations, 0);
+    assert.equal(includes, 0);
+
+    const customizedResult = await generationScope.genDoc2('/templates/', literal, null, {
+        isAuthorMode: true, validationMode: true, skipPreValidation: true
+    });
+    assert.equal(customizedResult.success, true, JSON.stringify(customizedResult));
+    assert.ok(customizedResult.processedContent.includes('Example HOA'));
+    assert.ok(customizedResult.processedContent.includes('Included text'));
+    assert.ok(evaluations > 0 && includes > 0, 'legacy customized processing still runs');
     console.log('PASS creation status remains visible, evaluation context is restored and stopped progress cannot overwrite later phases');
 }
 

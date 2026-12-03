@@ -109,7 +109,21 @@ async function run() {
     assert.equal(fields.pub_title.value, generated.title);
     assert.equal(yamlSource, originalSource);
 
+    const callsBeforeLiteral = expressionCalls;
+    yamlSource = yaml.dump({ ...metadata, customize: false });
+    const literalPreparation = await prepare();
+    generated = yaml.load(preparedRequest.get('runtimeYamlContent').replace(/\n---$/, ''));
+    assert.equal(generated.title, metadata.title, 'disabled customization preserves metadata expressions');
+    assert.equal(expressionCalls, callsBeforeLiteral, 'disabled customization does not evaluate metadata');
+    assert.equal(literalPreparation.allowAiEnhancement, false, 'conversion cannot enable AI without customization');
+    await context.syncPublicationMetadataForDelivery({ customize: false, title: '{not_a_real_field}' });
+    assert.equal(fields.pub_title.value, '{not_a_real_field}', 'Properties synchronization keeps disabled expressions literal');
+    await context.syncPublicationMetadataForDelivery({ customized: false, title: '{not_a_real_field}' });
+    assert.equal(fields.pub_title.value, '{not_a_real_field}', 'pre-published metadata is not evaluated');
+    assert.equal(expressionCalls, callsBeforeLiteral);
+
     fields.assn_name.value = 'O\'Brien: "Acres"\nSecond line';
+    yamlSource = originalSource;
     await prepare();
     generated = yaml.load(preparedRequest.get('runtimeYamlContent').replace(/\n---$/, ''));
     assert.equal(generated.title, fields.assn_name.value + ' Directors Handbook', 'YAML-sensitive values round-trip');

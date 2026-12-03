@@ -7840,14 +7840,28 @@ function prepareRmdDocument($assn_ID, $markdownPath, $yamlPath, $outputRmdPath, 
             }
         }
 
+        if ($runtimeYamlContent !== null && (!is_string($runtimeYamlContent) || trim($runtimeYamlContent) === '')) {
+            throw new Exception('Resolved publication YAML must be a non-empty string.');
+        }
+        $deliveryYaml = $runtimeYamlContent ?? $yamlContent;
+        $deliveryProperties = \Symfony\Component\Yaml\Yaml::parse(
+            trim(preg_replace('/^---\s*\R|\R---\s*$/', '', trim($deliveryYaml))),
+            \Symfony\Component\Yaml\Yaml::PARSE_CUSTOM_TAGS
+        );
+        if (!is_array($deliveryProperties)) {
+            throw new Exception('Publication YAML must contain properties.');
+        }
+        if (isset($deliveryProperties['customize']) && !is_bool($deliveryProperties['customize'])) {
+            throw new Exception('Customize must be checked or unchecked.');
+        }
+        $allowUnevaluatedExpressions = ($deliveryProperties['customized'] ?? true) === false ||
+            ($deliveryProperties['customize'] ?? true) === false;
+
         // The browser resolves publication fields with the active profile. Only the
         // generated Rmd receives this copy; the author's source YAML stays reusable.
         if ($runtimeYamlContent !== null) {
-            if (!is_string($runtimeYamlContent) || trim($runtimeYamlContent) === '') {
-                throw new Exception('Resolved publication YAML must be a non-empty string.');
-            }
             $yamlContent = $runtimeYamlContent;
-        } else {
+        } elseif (!$allowUnevaluatedExpressions) {
             $yamlContent = processYamlTemplateExpressions($yamlContent, $assn_ID);
         }
 
@@ -7858,7 +7872,8 @@ function prepareRmdDocument($assn_ID, $markdownPath, $yamlPath, $outputRmdPath, 
         $cacheFingerprint = \HOAKit\PublicationPreparationCache::fingerprint(
             ['assembler' => ['path' => __FILE__, 'kind' => 'code'],
              'cache_engine' => ['path' => __DIR__ . '/../src/PublicationPreparationCache.php', 'kind' => 'code']],
-            ['markdown' => $markdownContent, 'resolved_yaml' => \HOAKit\PublicationPreparationCache::yamlFingerprint($yamlContent)]
+            ['markdown' => $markdownContent, 'resolved_yaml' => \HOAKit\PublicationPreparationCache::yamlFingerprint($yamlContent),
+             'allow_unevaluated_expressions' => $allowUnevaluatedExpressions]
         );
         $cachedRmd = $forceRebuild ? null : $cache->read($cacheSlot, $cacheFingerprint);
         if ($cachedRmd !== null) {
@@ -7911,12 +7926,12 @@ function prepareRmdDocument($assn_ID, $markdownPath, $yamlPath, $outputRmdPath, 
 
         // Fail fast only for YAML; log warnings for Markdown (evaluation happens later in pipeline)
         $yamlIssues = detectUnevaluatedTemplateExpressions($yamlContent, 'YAML');
-        if (!empty($yamlIssues)) {
+        if (!$allowUnevaluatedExpressions && !empty($yamlIssues)) {
             throw new Exception("Unevaluated template expressions found before Rmd generation: " . implode('; ', $yamlIssues));
         }
 
         $markdownIssues = detectUnevaluatedTemplateExpressions($markdownContent, 'Markdown');
-        if (!empty($markdownIssues)) {
+        if (!$allowUnevaluatedExpressions && !empty($markdownIssues)) {
             error_log("prepareRmdDocument: [WARN] Markdown contains unevaluated template expressions (will be handled in later evaluation): " . implode('; ', $markdownIssues));
         }
 

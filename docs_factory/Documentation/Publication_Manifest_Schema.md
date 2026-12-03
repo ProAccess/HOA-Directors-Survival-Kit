@@ -78,10 +78,9 @@ for persistence, validation, catalog rendering, and properties-control regressio
 
 ### Available publishing formats
 
-Publication Properties shows **Available downloads:** below Customized only
-when **Customized is unchecked**, with **Word (.docx)** and **PDF (.pdf)**
-checkboxes. These select ready-made downloads for fixed publications, not
-publishing formats. Hover over the group label for its purpose, or over the Special checkbox and label for its
+Publication Properties shows **Available downloads:** when **Pre-published**
+is checked, with **Word (.docx)** and **PDF (.pdf)** indicators. These report
+ready-made downloads, not publishing formats. Hover over the group label for its purpose, or over the Special checkbox and label for its
 classification explanation. Publication Properties tooltips render above the
 dialog; the format-group label also supports keyboard focus.
 
@@ -107,13 +106,25 @@ settings are retained.
 Run `node docs_factory/tests/publication_available_formats_test.js` for the
 properties, defaults, validation, dropdown, and variant-selection regressions.
 
-### Customized creation and fixed downloads
+### Publication delivery and customization
 
-**Customized**, above Date in Publication Properties, defaults to checked.
-The top-level YAML property `customized: false` marks a ready-to-use publication
-that users download unchanged. Unchecking hides Date and the settings below it
-without deleting their values; author publishing remains available on the
-publishing page. Rechecking restores the settings.
+**Pre-published** offers existing Word and/or PDF files for download instead of
+creating a document. At least one nonempty download is required. Checking it
+disables **Customize** and **Allow AI Enhancement** and hides publishing
+properties without deleting their values.
+
+Otherwise, **Customize** controls whether profile expressions and include
+markers are evaluated. When it is unchecked, the original Markdown and metadata
+are converted without evaluating them. A warning offers the choice to cancel
+or continue: customization codes may appear in the output, which may not be
+suitable for normal use. Markdown rendering may change how those codes look.
+**Allow AI Enhancement** requires Customize because it enhances Adaptive Topics
+during expression evaluation. Its saved preference is retained while disabled.
+
+For compatibility, the top-level YAML property `customized: false` continues to
+mean Pre-published, not conversion without evaluation. The new `customize: false`
+disables expression evaluation for a publication that is not Pre-published.
+Missing properties preserve the former defaults: creation with customization.
 
 Create Documents uses a responsive entry header: titles and subtitles wrap to
 their full height, actions sit at the top right (above titles on narrow screens),
@@ -126,15 +137,16 @@ Each entry has its own actions; there is no separate Select checkbox or selectio
 column. Create & Edit identifies the publication directly, including its author
 and source template folder.
 
-Catalog metadata is reevaluated after loading or clearing a profile and whenever
-Create Documents is activated, so profile expressions such as the association
-name reflect current values. Older catalog responses cannot overwrite newer
-ones, and refreshes preserve each card's AI enhance choice.
+For publications with Customize enabled, catalog metadata is reevaluated after
+loading or clearing a profile and whenever Create Documents is activated.
+Older catalog responses cannot overwrite newer ones, and refreshes preserve
+each card's AI enhance choice.
 
 The available actions are:
 
-- Customized publications have their own **AI enhance** checkbox and one
-  **Create & Edit** button. This selects that publication and uses the existing
+- Publications that are not Pre-published have one **Create & Edit** button
+  and, when permitted and customized, their own **AI enhance** checkbox.
+  Create & Edit selects that publication and uses the existing
   Markdown generation and Edit-page workflow. AI choices are independent between
   cards. Creating still requires login and a complete profile.
 - Fixed publications show **Download:** and Word/PDF links for their selected
@@ -154,7 +166,7 @@ Repackage/resubmit after changing delivery settings or published downloads.
 Authors can also import ready-made downloads in Publication Properties.
 **Choose/replace download files** opens the native system file chooser with
 PDF/DOCX multi-selection. Instructions ask users to select both versions, or one
-if only one is available. Unchecking Customized displays this guidance when no
+if only one is available. Checking Pre-published displays this guidance when no
 downloads exist; opening the native chooser requires clicking the button.
 Selected files are uploaded from the user's computer. Browser privacy prevents
 automatic discovery of unselected neighboring files. Uppercase format extensions

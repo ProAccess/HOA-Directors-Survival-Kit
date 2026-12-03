@@ -340,6 +340,7 @@ if (!defined('APP_ROOT')) {
             const baseFilename = filenameWithExt.replace(/\.md$/i, '');
             const row = document.querySelector(`tr[data-pub-name="${templateData.name}"]`);
             const fixed = row?.dataset.customized === 'false';
+            const expressionsDisabled = row?.dataset.customize === 'false';
             const readiness = fixed ? await requestFixedPublicationReadiness(fullPath) : null;
             if (fixed && (!readiness.ready || readiness.customized !== false)) throw new Error(readiness.reason);
             const availableFormats = fixed ? readiness.available_formats.map(format => format.toUpperCase()).join(', ') :
@@ -363,10 +364,13 @@ if (!defined('APP_ROOT')) {
 
             await window.HOACatalogDeployment?.configure();
             const validate = document.getElementById('validateTemplateButton');
-            if (validate) validate.hidden = fixed;
+            if (validate) validate.hidden = fixed || expressionsDisabled;
             if (fixed) {
                 enablePackagingButtons();
                 updateValidationStatus('ready', 'Uploaded downloads verified');
+            } else if (expressionsDisabled) {
+                enablePackagingButtons();
+                updateValidationStatus('ready', 'Customization is disabled; expression validation is not applicable');
             }
         }
     }
@@ -397,6 +401,11 @@ if (!defined('APP_ROOT')) {
                 if (!readiness.ready || readiness.customized !== false) throw new Error(readiness.reason);
                 enablePackagingButtons();
                 updateValidationStatus('ready', 'Uploaded downloads verified');
+                return true;
+            }
+            if (row?.dataset.customize === 'false') {
+                enablePackagingButtons();
+                updateValidationStatus('ready', 'Customization is disabled; expression validation is not applicable');
                 return true;
             }
             // Check if genDoc2 function exists

@@ -300,16 +300,17 @@ function isCoverOnlyPublication(string $templatePath, string $entryFile): bool
 function getPublicationDeliverySettings(string $templatePath, string $entryFile): array
 {
     $yaml = readPublicationDeliveryYaml($templatePath, $entryFile);
-    if ($yaml === null) return ['customized' => true, 'available_formats' => ['docx', 'pdf']];
+    if ($yaml === null) return ['customized' => true, 'customize' => true, 'available_formats' => ['docx', 'pdf']];
     $customized = $yaml['customized'] ?? true;
+    $customize = $yaml['customize'] ?? true;
     $formats = $yaml['available_formats'] ?? ['docx', 'pdf'];
-    if (!is_bool($customized) || !is_array($formats) ||
+    if (!is_bool($customized) || !is_bool($customize) || !is_array($formats) ||
         array_filter($formats, static fn($format): bool => !in_array($format, ['docx', 'html', 'pdf'], true))) {
         throw new RuntimeException('Invalid publication customization or available formats.');
     }
     $formats = array_values(array_intersect(['docx', 'pdf'], $formats));
     if (!$formats) throw new RuntimeException('Select at least one download format: Word or PDF.');
-    return ['customized' => $customized, 'available_formats' => $formats];
+    return ['customized' => $customized, 'customize' => $customize, 'available_formats' => $formats];
 }
 
 function getPublicationAiEnhancementAllowed(string $templatePath, string $entryFile): bool

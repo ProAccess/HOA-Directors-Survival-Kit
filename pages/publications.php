@@ -86,47 +86,6 @@ foreach ($publications as $row) {
 
     $pub_description = $row['pub_description'];
 
-    // Evaluate template expressions in metadata fields
-    if (strpos($pub_title, '{') !== false || strpos($pub_subtitle, '{') !== false || strpos($pub_description, '{') !== false) {
-        $expressionHandler = new \HOAKit\TemplateExpressionHandler();
-
-        // Evaluate pub_title
-        if (strpos($pub_title, '{') !== false) {
-            $titleResult = $expressionHandler->processTemplate($pub_title, $profileData);
-            if (!$titleResult['hasErrors']) {
-                $pub_title = $titleResult['processedContent'];
-            } elseif ($isAuthorMode) {
-                $pub_title .= ' ⚠️';
-            }
-        }
-
-        // Evaluate pub_subtitle
-        if (strpos($pub_subtitle, '{') !== false) {
-            $subtitleResult = $expressionHandler->processTemplate($pub_subtitle, $profileData);
-            if (!$subtitleResult['hasErrors']) {
-                $pub_subtitle = $subtitleResult['processedContent'];
-            } elseif ($isAuthorMode) {
-                $pub_subtitle .= ' ⚠️';
-            }
-        }
-
-        // Evaluate pub_description
-        if (strpos($pub_description, '{') !== false) {
-            $descResult = $expressionHandler->processTemplate($pub_description, $profileData);
-            if (!$descResult['hasErrors']) {
-                $pub_description = $descResult['processedContent'];
-            } elseif ($isAuthorMode) {
-                // In author mode, append error details
-                $pub_description .= '<div style="color: #d9534f; background: #fff3cd; padding: 8px; margin-top: 8px; border-left: 4px solid #d9534f; font-size: 12px;">';
-                $pub_description .= '<strong>Expression Errors:</strong><br>';
-                foreach ($descResult['errors'] as $error) {
-                    $pub_description .= htmlspecialchars($error['error']) . '<br>';
-                }
-                $pub_description .= '</div>';
-            }
-        }
-    }
-
     // Extract author information
     // Use pub_author_ID as the author identifier (author_id column may not exist)
     $author_id = clean_input($row['pub_author_ID']);
@@ -173,6 +132,41 @@ foreach ($publications as $row) {
         continue;
     }
 
+    // Catalog metadata follows the same expression policy as the publication.
+    if ($delivery['customized'] && $delivery['customize'] &&
+        (strpos($pub_title, '{') !== false || strpos($pub_subtitle, '{') !== false || strpos($pub_description, '{') !== false)) {
+        $expressionHandler = new \HOAKit\TemplateExpressionHandler();
+        if (strpos($pub_title, '{') !== false) {
+            $titleResult = $expressionHandler->processTemplate($pub_title, $profileData);
+            if (!$titleResult['hasErrors']) {
+                $pub_title = $titleResult['processedContent'];
+            } elseif ($isAuthorMode) {
+                $pub_title .= ' ⚠️';
+            }
+        }
+        if (strpos($pub_subtitle, '{') !== false) {
+            $subtitleResult = $expressionHandler->processTemplate($pub_subtitle, $profileData);
+            if (!$subtitleResult['hasErrors']) {
+                $pub_subtitle = $subtitleResult['processedContent'];
+            } elseif ($isAuthorMode) {
+                $pub_subtitle .= ' ⚠️';
+            }
+        }
+        if (strpos($pub_description, '{') !== false) {
+            $descResult = $expressionHandler->processTemplate($pub_description, $profileData);
+            if (!$descResult['hasErrors']) {
+                $pub_description = $descResult['processedContent'];
+            } elseif ($isAuthorMode) {
+                $pub_description .= '<div style="color: #d9534f; background: #fff3cd; padding: 8px; margin-top: 8px; border-left: 4px solid #d9534f; font-size: 12px;">';
+                $pub_description .= '<strong>Expression Errors:</strong><br>';
+                foreach ($descResult['errors'] as $error) {
+                    $pub_description .= htmlspecialchars($error['error']) . '<br>';
+                }
+                $pub_description .= '</div>';
+            }
+        }
+    }
+
     $specialLabel = '';
     $specialDescription = '';
     if (($row['pub_kind'] ?? '') === 'companion') {
@@ -214,6 +208,7 @@ foreach ($publications as $row) {
         'special_label' => $specialLabel,
         'special_description' => $specialDescription,
         'customized' => $delivery['customized'],
+        'customize' => $delivery['customize'],
         'cover_only' => $coverOnly,
         'allow_ai_enhancement' => $allowAiEnhancement,
         'available_formats' => $delivery['available_formats'],
@@ -247,8 +242,9 @@ function renderPublicationEntry(array $entry, string $url_path_kit_images): void
 {
     extract($entry);
     $customized = $entry['customized'] ?? true;
+    $customize = $entry['customize'] ?? true;
     $coverOnly = $customized && ($entry['cover_only'] ?? false);
-    $allowAiEnhancement = $entry['allow_ai_enhancement'] ?? !$coverOnly;
+    $allowAiEnhancement = $customize && ($entry['allow_ai_enhancement'] ?? !$coverOnly);
     $available_formats = $entry['available_formats'] ?? ['docx', 'pdf'];
     $attr = static fn($value): string => htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 
@@ -272,6 +268,7 @@ function renderPublicationEntry(array $entry, string $url_path_kit_images): void
                   data-generated-doc-folder-base='" . $attr($generated_doc_folder_base) . "'
                   data-pub-kind='" . $attr($kind) . "'
                   data-customized='" . ($customized ? 'true' : 'false') . "'
+                  data-customize='" . ($customize ? 'true' : 'false') . "'
                   >";
 
     echo "<div class='pub-header'>";

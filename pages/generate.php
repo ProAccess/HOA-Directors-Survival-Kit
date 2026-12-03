@@ -22,7 +22,7 @@
     var genErrNum = 0; // Error number for document evaluation error messages
 
     function isCreateAiEnhanceEnabled() {
-        if (sel_pub_div?.dataset?.allowAiEnhancement === 'false' ||
+        if (sel_pub_div?.dataset?.customize === 'false' || sel_pub_div?.dataset?.allowAiEnhancement === 'false' ||
             (sel_pub_div?.dataset?.allowAiEnhancement === undefined && sel_pub_div?.dataset?.coverOnly === 'true')) return false;
         return !!sel_pub_div?.querySelector?.('.ai-enhance-checkbox')?.checked;
     }
@@ -874,6 +874,9 @@
                 updateErrorMessage('Sign in and complete your association profile before creating a customized document.');
                 return;
             }
+            if (publication.dataset.customize === 'false' && !window.confirm(
+                'Customize is unchecked. The document may contain literal customization codes and may not be suitable for normal use. Continue?'
+            )) return;
             sel_pub_div = publication;
             sel_pub_ID = publication.dataset.pubId;
             sel_pub_name = publication.dataset.pubTitle;
@@ -1278,6 +1281,8 @@
         const selectedProfile = authorModeOptions?.selectedProfile || null;
         const validationMode = authorModeOptions?.validationMode || false;
         const skipPreValidation = authorModeOptions?.skipPreValidation || false;
+        const customizePublication = authorModeOptions?.customize !== false &&
+            (isAuthorModeTestPublish || sel_pub_div?.dataset?.customize !== 'false');
         const requireDocWindow = (window?.HOA_CONFIG?.debug === true);
 
         // Provide generation context to expression evaluation/Symfony processing.
@@ -1288,9 +1293,9 @@
             return match && match[1] ? match[1] : '';
         })();
         const assnIdForGeneration = testProfileAssnId || ((typeof fields !== 'undefined' && fields?.assn_ID?.value) ? fields.assn_ID.value : '');
-        const aiEnhanceEnabled = (typeof authorModeOptions?.aiEnhanceEnabled === 'boolean') ?
+        const aiEnhanceEnabled = customizePublication && ((typeof authorModeOptions?.aiEnhanceEnabled === 'boolean') ?
             authorModeOptions.aiEnhanceEnabled :
-            ((typeof window.isCreateAiEnhanceEnabled === 'function') ? !!window.isCreateAiEnhanceEnabled() : false);
+            ((typeof window.isCreateAiEnhanceEnabled === 'function') ? !!window.isCreateAiEnhanceEnabled() : false));
         const generationRunId = `${buildLocalRunStamp()}-${Math.random().toString(36).slice(2, 8)}`;
         const derivedFolderFromPath = (() => {
             const m = String(current_template_folder_path || '').match(/\/documents\/([^/]+)\/?$/);
@@ -1323,7 +1328,7 @@
             // Centralized switch for detailed report traces.
             report_trace: <?php echo $generation_report_detailed_trace_enabled ? 'true' : 'false'; ?>,
             // Sentinel mode: adaptiveTopic() defers content until the document settles.
-            composition_prescan_enabled: <?php echo !empty($composition_tuning['prescan_enabled']) ? 'true' : 'false'; ?> && !!assnIdForGeneration && !!generatedFolderForRun,
+            composition_prescan_enabled: customizePublication && <?php echo !empty($composition_tuning['prescan_enabled']) ? 'true' : 'false'; ?> && !!assnIdForGeneration && !!generatedFolderForRun,
             composition_deferred_ai_optimization: false,
             composition_save_preoptimized_debug: <?php echo !empty($composition_save_preoptimized_debug) ? 'true' : 'false'; ?>,
             composition_rewrite_enabled: <?php echo !empty($composition_tuning['rewrite_enabled']) ? 'true' : 'false'; ?>,
@@ -1334,7 +1339,7 @@
         // Ensure publication metadata variables are available during expression evaluation.
         // Some include files rely on {pub_title}; if metadata is not loaded yet,
         // that expression can collapse to an empty string.
-        if (typeof fields !== 'undefined' && fields) {
+        if (customizePublication && typeof fields !== 'undefined' && fields) {
             const fallbackPubTitle = String(sel_pub_name || generatedFolderForRun || '')
                 .replace(/_/g, ' ')
                 .trim();
@@ -1837,7 +1842,7 @@
 
         // 🚨 PRE-VALIDATION: Validate base template before include processing
         // This catches errors in the main template file (like {assn_namex}) before includes
-        if (isAuthorModeTestPublish && validationMode && !skipPreValidation) {
+        if (customizePublication && isAuthorModeTestPublish && validationMode && !skipPreValidation) {
             console.log('🔍 PRE-VALIDATION: Checking base template for errors before include processing...');
 
             try {
@@ -2040,7 +2045,12 @@
         let passNumber = 1;
         const maxPasses = 10; // Prevent infinite loops
 
-        while (passNumber <= maxPasses) {
+        if (!customizePublication) {
+            textMarkup = currentTextContent;
+            textDisplay = currentTextContent.replace(/[&<>"']/g, char =>
+                ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
+        }
+        while (customizePublication && passNumber <= maxPasses) {
             console.log(`🔄 Processing pass ${passNumber}: checking for includes and expressions`);
             showProcessingMessage('Assembling components and evaluating expressions...');
             let contentChanged = false;
@@ -2584,7 +2594,7 @@
         }
 
         // Keep source boundaries only where the publishing link resolver needs them.
-        if (String(textMarkup || '').includes('<!--hoa-source:')) {
+        if (customizePublication && String(textMarkup || '').includes('<!--hoa-source:')) {
             try {
                 const sourceData = new FormData();
                 sourceData.append('markdown', textMarkup);
@@ -2605,7 +2615,7 @@
                 genErrors.push('Could not analyze included chapter links. Source markers were retained; check the server log.');
                 genErrNum++;
             }
-        } else {
+        } else if (customizePublication) {
             const withoutLeadingBlankLines = String(textMarkup || '').replace(/^(?:[ \t]*\r?\n)+/, '');
             if (textDisplay === textMarkup) {
                 textDisplay = withoutLeadingBlankLines;
@@ -2721,7 +2731,7 @@
         // --- Prepare Final Display Content with Error Messages ---
 
         // Check for unprocessed include expressions (indicates files with errors)
-        const unprocessedIncludes = textMarkup.match(/\{(?:include|includeOnce|require|requireOnce)\s*\(\s*["']([^"']+)["']\s*\)\}/g);
+        const unprocessedIncludes = customizePublication && textMarkup.match(/\{(?:include|includeOnce|require|requireOnce)\s*\(\s*["']([^"']+)["']\s*\)\}/g);
         if (unprocessedIncludes && unprocessedIncludes.length > 0) {
             unprocessedIncludes.forEach(match => {
                 const fileMatch = match.match(/["']([^"']+)["']/);
@@ -2836,7 +2846,7 @@
 
             // Remove temporary/auxiliary markdown files copied only for include/require processing.
             // Keep only the canonical primary markdown file in the generated folder.
-            await cleanupGeneratedMarkdownFiles(assn_ID, gen_doc_folder, output_filename);
+            if (customizePublication) await cleanupGeneratedMarkdownFiles(assn_ID, gen_doc_folder, output_filename);
 
             // Update file state variables and persist path for edit preview/image resolution.
             // IMPORTANT: updateFileState writes localStorage used by getProjectFolderPath() in edit.php.

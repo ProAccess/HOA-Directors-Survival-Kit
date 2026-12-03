@@ -57,6 +57,7 @@ async function run() {
         [{ allow_ai_enhancement: false }, true],
         [{ allow_ai_enhancement: true }, false],
         [{ customized: false, allow_ai_enhancement: true }, true],
+        [{ customized: true, customize: false, allow_ai_enhancement: true }, true],
         [{ customized: true, allow_ai_enhancement: true }, false]
     ]) {
         context.applyPublicationAvailableFormats(row, yaml);
@@ -115,7 +116,7 @@ async function run() {
         Object.assign(context, {
             legalOptimizationCheckbox: optimization, legalOptimizationEnabledOverride: true,
             legalOptCheckboxForGeneration: optimization, aiOptimizationEnabled: true,
-            legalOptCheckbox: optimization, fixedPublication: false, isAuthorMode: true
+            legalOptCheckbox: optimization, fixedPublication: false, isAuthorMode: true, allowAiEnhancement: true
         });
         for (const [choice, result] of [
             [testPublishChoice, 'legalOptimizationEnabled'],
@@ -125,6 +126,10 @@ async function run() {
             assert.equal(vm.runInContext(`(() => { ${choice}; return ${result}; })()`, context), !disabled,
                 `${result} cannot override a disallowed AI setting`);
         }
+        context.allowAiEnhancement = false;
+        context.legalOptCheckbox.disabled = false;
+        assert.equal(vm.runInContext(`(() => { ${conversionChoice}; return legalOptEnabled; })()`, context), false,
+            'conversion cannot enable AI when YAML disallows it even without a checkbox');
     }
     assert.ok(publish.includes('yamlData.allow_ai_enhancement = await resolvePublicationAiEnhancementAllowed(yamlData, selectedPath)'),
         'Publish resolves legacy cover-only defaults when loading a row');
@@ -133,7 +138,7 @@ async function run() {
 
     const input = {};
     context.document = { getElementById: () => input };
-    const initialization = section(publish, "        const allowAiEnhancement = document.getElementById('modal_allowAiEnhancement');", "        const customized = document.getElementById('modal_customized');");
+    const initialization = section(publish, "        const allowAiEnhancement = document.getElementById('modal_allowAiEnhancement');", "        const prePublished = document.getElementById('modal_prePublished');");
     const save = "yamlData.allow_ai_enhancement = getCheckboxValue('modal_allowAiEnhancement');";
     assert.ok(publish.includes(save));
     for (const allowed of [true, false]) {
@@ -148,8 +153,8 @@ async function run() {
         vm.runInContext(save, context);
         assert.equal(context.yamlData.allow_ai_enhancement, allowed, 'save persists both checked and unchecked');
     }
-    assert.ok(publish.indexOf('id="modal_allowAiEnhancement"') < publish.indexOf('id="modal_customized"'));
-    assert.ok(publish.includes('For documents containing jurisdiction-, CC&amp;Rs- and/or Bylaws-sensitive material, check this box so it can be customized for compliance with such requirements.'));
+    assert.ok(publish.indexOf('id="modal_customize"') < publish.indexOf('id="modal_allowAiEnhancement"'));
+    assert.ok(publish.includes('Allow AI enhancement of Adaptive Topics. Requires Customize.'));
     console.log('PASS AI enhancement settings, legacy defaults, Properties save, Publish visibility, optimization guards, and invalid input');
 }
 run().catch(error => { console.error(error); process.exitCode = 1; });

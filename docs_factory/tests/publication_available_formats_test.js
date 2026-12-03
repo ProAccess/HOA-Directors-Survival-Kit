@@ -80,7 +80,7 @@ assert.deepEqual(controls.filter(control => control.checked).map(control => cont
 const save = section('            const yamlData = JSON.parse', '            HOACoverPages.saveBack',
     source.indexOf('async function savePublicationPropertiesNow('));
 context.fullYamlObjectForModal = { title: 'Keep', output: { pdf_document: {} }, preferred_format: 'docx' };
-context.getCheckboxValue = () => false;
+context.getCheckboxValue = id => id === 'modal_prePublished';
 const saved = vm.runInContext(`(() => { ${save}; return yamlData; })()`, context);
 assert.equal(settingsCollectCalls, 1, 'author save collects template settings');
 context.authorProperties = false;
@@ -104,7 +104,7 @@ assert.equal(vm.runInContext(`(() => { ${save}; return yamlData; })()`, context)
     'separate HTML publishing preference survives property saves');
 controls.forEach(control => { control.checked = false; });
 assert.throws(() => vm.runInContext(`(() => { ${save} })()`, context), /at least one supported/);
-context.getCheckboxValue = () => true;
+context.getCheckboxValue = id => id !== 'modal_prePublished';
 context.fullYamlObjectForModal.available_formats = ['pdf'];
 assert.deepEqual(Array.from(vm.runInContext(`(() => { ${save}; return yamlData; })()`, context).available_formats), ['pdf'],
     'customized saves retain hidden download settings without requiring selections');

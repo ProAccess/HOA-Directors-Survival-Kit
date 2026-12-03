@@ -9,6 +9,7 @@ const publish = fs.readFileSync(path.join(root, 'pages/publish.php'), 'utf8');
 const generate = fs.readFileSync(path.join(root, 'pages/generate.php'), 'utf8');
 const result = spawnSync(process.env.PHP_BIN || '/Applications/MAMP/bin/php/php8.4.17/bin/php', ['-r', `
 require 'docs_factory/utilities/publications_manifest.php';
+require 'docs_factory/utilities/publication_catalog.php';
 function check($ok, $message) { if (!$ok) throw new RuntimeException($message); }
 $dir = sys_get_temp_dir() . '/delivery-' . bin2hex(random_bytes(8));
 mkdir($dir);
@@ -20,7 +21,10 @@ try {
     check(getPublicationDeliverySettings($dir, $entry)['customized'], 'Legacy defaults to customized');
     file_put_contents($yaml, "---\\ntitle: Guide\\ncustomized: false\\navailable_formats: [pdf, docx, html]\\n---");
     $settings = getPublicationDeliverySettings($dir, $entry);
-    check($settings === ['customized' => false, 'available_formats' => ['docx', 'pdf']], 'Read saved settings; legacy HTML excluded');
+    check($settings === ['customized' => false, 'customize' => true, 'available_formats' => ['docx', 'pdf']], 'Read legacy fixed settings without changing their meaning');
+    file_put_contents($yaml, "customized: true\\ncustomize: false");
+    check(getPublicationDeliverySettings($dir, $entry)['customize'] === false &&
+        getPublicationDeliverySettings($dir, $entry)['customized'] === true, 'Conversion without customization is distinct from fixed downloads');
     file_put_contents($yaml, "customized: true\\ncover_enabled: true\\ncover:\\n  output_svg: cover/front.svg\\n");
     check(!isCoverOnlyPublication($dir, $entry), 'Body content is not classified as cover-only');
     check(getPublicationAiEnhancementAllowed($dir, $entry), 'Legacy body documents allow AI enhancement');
@@ -69,7 +73,7 @@ try {
     catch (RuntimeException $e) {}
     check(file_get_contents("$dir/examples/Universal Guide.pdf") === 'PDF version two', 'Failure retains previous download');
     check(!glob("$dir/examples/.publication-*"), 'Staging files cleaned');
-    foreach (["customized: nope", "customized: false\\navailable_formats: [html]"] as $invalid) {
+    foreach (["customized: nope", "customize: nope", "customized: false\\navailable_formats: [html]"] as $invalid) {
         file_put_contents($yaml, $invalid);
         try { getPublicationDeliverySettings($dir, $entry); throw new LogicException('Bad settings accepted'); }
         catch (RuntimeException $e) {}
@@ -112,6 +116,12 @@ try {
     check(str_contains($html, "data-cover-only='true'") && str_contains($html, 'Create &amp; Customize</button>')
         && !str_contains($html, 'AI Enhance'), 'Customized cover-only card offers cover editing without AI enhancement');
     $data['cover_only'] = false;
+    $data['customize'] = false;
+    $data['allow_ai_enhancement'] = true;
+    ob_start(); renderPublicationEntry($data, ''); $html = ob_get_clean();
+    check(str_contains($html, "data-customize='false'") && str_contains($html, 'Create &amp; Edit') &&
+        !str_contains($html, 'ai-enhance-checkbox'), 'Conversion without customization retains creation and cannot enable AI');
+    $data['customize'] = true;
     $data['allow_ai_enhancement'] = false;
     ob_start(); renderPublicationEntry($data, ''); $html = ob_get_clean();
     check(!str_contains($html, 'ai-enhance-checkbox') && str_contains($html, 'Create &amp; Edit'),
@@ -157,7 +167,7 @@ try {
             'yaml_file' => 'Universal-Guide_YAML.yaml', 'type' => 'publication']]
     ]));
     file_put_contents("$dir/Universal-Guide_YAML.yaml", "customized: false\\navailable_formats: [docx]");
-    check(getPublicationDeliverySettings($dir, $entry) === ['customized' => false, 'available_formats' => ['docx']],
+    check(getPublicationDeliverySettings($dir, $entry) === ['customized' => false, 'customize' => true, 'available_formats' => ['docx']],
         'Delivery uses explicit manifest YAML filename, not a guessed underscore filename');
     echo "PASS delivery settings, actual published copies, failed republish preservation, readiness validation, and fixed/customized catalog rendering\\n";
 } finally {
@@ -236,36 +246,46 @@ function section(source, start, end, from = 0) {
     assert.ok(first >= 0 && last > first, start);
     return source.slice(first, last);
 }
-const checkbox = { checked: true, setAttribute(key, value) { this[key] = value; } };
+const prePublished = { checked: false };
+const customize = { checked: true };
+const allowAi = { checked: true };
 const panel = { hidden: false };
 const downloads = { hidden: true };
 const context = vm.createContext({
     getCurrentModeForStorage: () => 'author',
-    document: { getElementById: id => id === 'modal_customized' ? checkbox :
-        id === 'modal_availableDownloads' ? downloads : panel }
+    document: { getElementById: id => id === 'modal_prePublished' ? prePublished :
+        id === 'modal_customize' ? customize : id === 'modal_availableDownloads' ? downloads : panel }
 });
-const initialization = section(publish, "        const customized = document.getElementById('modal_customized');",
+const initialization = section(publish, "        const prePublished = document.getElementById('modal_prePublished');",
     '        const availableFormats =', publish.indexOf('function initializePublicationPropertiesForm('));
 for (const value of [undefined, true, false]) {
     context.yamlData = { customized: value };
     vm.runInContext(`{ ${initialization} }`, context);
-    assert.equal(checkbox.checked, value !== false);
-    assert.equal(panel.hidden, value === false);
-    assert.equal(downloads.hidden, value !== false);
+    assert.equal(prePublished.checked, value === false);
+    assert.equal(customize.checked, true);
 }
-context.getCurrentModeForStorage = () => 'normal';
-context.yamlData = { customized: false };
+context.yamlData = { customized: true, customize: false };
 vm.runInContext(`{ ${initialization} }`, context);
-assert.equal(panel.hidden, false, 'normal mode always exposes customization controls');
-context.getCurrentModeForStorage = () => 'author';
-const toggle = publish.match(/onchange="(document\.getElementById\('modal_customizationSettings'\)[^"]+)"/)[1];
-for (const checked of [true, false]) {
-    checkbox.checked = checked;
-    vm.runInContext(`(function(){${toggle}}).call(document.getElementById('modal_customized'))`, context);
-    assert.equal(panel.hidden, !checked);
-    assert.equal(downloads.hidden, checked);
+assert.equal(customize.checked, false);
+context.panel = downloads;
+context.prePublished = prePublished;
+context.customize = customize;
+context.allowAi = allowAi;
+const toggle = section(publish, '        panel.onDeliveryChanged = () => {', '        panel.onDeliveryChanged();');
+vm.runInContext(toggle, context);
+for (const fixed of [true, false]) {
+    for (const customization of [true, false]) {
+        prePublished.checked = fixed;
+        customize.checked = customization;
+        downloads.onDeliveryChanged();
+        assert.equal(customize.disabled, fixed);
+        assert.equal(allowAi.disabled, fixed || !customization);
+        assert.equal(panel.hidden, fixed);
+        assert.equal(downloads.hidden, !fixed);
+        assert.equal(allowAi.checked, true, 'disabled AI preference is retained');
+    }
 }
-assert.ok(publish.indexOf('id="modal_customized"') < publish.indexOf('id="modal_yamlDate"'));
+assert.ok(publish.indexOf('id="modal_prePublished"') < publish.indexOf('id="modal_customize"'));
 assert.ok(!generate.includes('aiEnhanceCreateTop') && !generate.includes('aiEnhanceCreateBottom'));
 context.sel_pub_div = { querySelector: () => ({ checked: false }) };
 vm.runInContext(section(generate, '    function isCreateAiEnhanceEnabled()', '    // Expose'), context);
@@ -276,6 +296,8 @@ context.sel_pub_div = { dataset: { coverOnly: 'true' }, querySelector: () => ({ 
 assert.equal(context.isCreateAiEnhanceEnabled(), false, 'cover-only creation cannot enable AI from a stale checkbox');
 context.sel_pub_div = { dataset: { allowAiEnhancement: 'false' }, querySelector: () => ({ checked: true }) };
 assert.equal(context.isCreateAiEnhanceEnabled(), false, 'author-disabled AI cannot be enabled by a stale checkbox');
+context.sel_pub_div = { dataset: { customize: 'false' }, querySelector: () => ({ checked: true }) };
+assert.equal(context.isCreateAiEnhanceEnabled(), false, 'AI cannot run without customization');
 context.sel_pub_div = '';
 assert.equal(context.isCreateAiEnhanceEnabled(), false);
 context.canCreateDocument = true;
@@ -320,6 +342,16 @@ assert.match(context.message, /complete your association profile/);
 context.isProfileComplete = true;
 context.genDoc({ ...card, dataset: { ...card.dataset, customized: 'false' } });
 assert.equal(context.dialog, null, 'fixed-download cards cannot start customized generation');
+let warning = '';
+context.window = { confirm: message => { warning = message; return false; } };
+const literalCard = { ...card, dataset: { ...card.dataset, customize: 'false' } };
+context.genDoc(literalCard);
+assert.match(warning, /Customize is unchecked.*not be suitable for normal use/);
+assert.equal(context.dialog, null, 'canceling the warning stops document creation');
+context.window.confirm = () => true;
+context.genDoc(literalCard);
+assert.equal(context.dialog.title, 'NO WARRANTY OF ANY KIND', 'continuing proceeds through the normal agreement');
+context.dialog = null;
 context.canCreateDocument = false;
 context.genDoc(card);
 assert.equal(context.dialog, null, 'signed-out users cannot start generation');

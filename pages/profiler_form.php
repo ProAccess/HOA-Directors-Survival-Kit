@@ -11001,6 +11001,17 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             return resolved;
         }
 
+        async function syncPublicationMetadataForDelivery(yamlObj, yamlPath = '') {
+            if (yamlObj.customized === false || yamlObj.customize === false) {
+                HOATemplateSettingsPreview.clearRuntime();
+                if (!syncPublicationMetadataFieldsFromYaml(yamlObj)) {
+                    throw new Error('Profile fields are not available for publication metadata.');
+                }
+            } else {
+                await evaluatePublicationMetadataFields(yamlObj, yamlPath);
+            }
+        }
+
         // Load publication metadata from YAML file and merge into fields object
         async function loadPublicationMetadata(publicationName, entryPath = '') {
             console.log('📄 Loading publication metadata for:', publicationName);
@@ -11060,7 +11071,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                 // Merge publication metadata into fields object with pub_ prefix
                 if (parsedYaml && typeof parsedYaml === 'object' && !Array.isArray(parsedYaml)) {
-                    await evaluatePublicationMetadataFields(parsedYaml, result.yaml_relative_path || yamlPathToFetch);
+                    await syncPublicationMetadataForDelivery(parsedYaml, result.yaml_relative_path || yamlPathToFetch);
 
                     console.log('✅ Publication metadata loaded:', {
                         title: fields.pub_title.value,

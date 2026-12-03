@@ -7,7 +7,10 @@ async function runPublicationDownloadPickerTests() {
     const fixture = document.createElement('section');
     fixture.style.cssText = 'position:absolute;left:-10000px;';
     fixture.innerHTML = `
-        <input id="modal_customized" type="checkbox" checked>
+        <input id="modal_prePublished" type="checkbox">
+        <input id="modal_customize" type="checkbox" checked>
+        <input id="modal_allowAiEnhancement" type="checkbox" checked>
+        <div id="modal_customizationSettings"></div>
         <fieldset id="modal_availableDownloads">
             <input id="modal_downloadBaseName" readonly>
             <input data-publication-available-format type="checkbox" value="docx" aria-readonly="true" onclick="event.preventDefault()">
@@ -33,7 +36,7 @@ async function runPublicationDownloadPickerTests() {
     let browserOpen = false;
     let fileSelected = null;
     let opens = 0;
-    const customized = fixture.querySelector('#modal_customized');
+    const prePublished = fixture.querySelector('#modal_prePublished');
     let formats = [];
     let failure = false;
     let selectedSource = '';
@@ -158,7 +161,7 @@ async function runPublicationDownloadPickerTests() {
         }) };
     };
     const initialize = new Function('document', 'getLastPublicationSelection', 'getCurrentModeForStorage',
-        'fields', 'fetch', 'console', 'openFileBrowser',
+        'fields', 'hoaFetch', 'console', 'openFileBrowser',
         source.slice(start, end) + '\nreturn initializePublicationDownloadPicker;'
     )(scopedDocument, () => ({ selectedMdFile: 'My_Template/Universal Guide.md' }), () => 'author',
         { assn_ID: { value: '1' } }, mockFetch, { error() {} },
@@ -172,15 +175,26 @@ async function runPublicationDownloadPickerTests() {
     try {
         initialize();
         await wait(() => fixture.querySelector('#modal_downloadBaseName').value === 'Universal Guide');
-        check(!browserOpen, 'Customized opening does not force a picker.');
-        customized.checked = false;
+        check(!browserOpen, 'Opening Properties does not force a picker.');
+        const customize = fixture.querySelector('#modal_customize');
+        const allowAi = fixture.querySelector('#modal_allowAiEnhancement');
+        check(panel.hidden && !customize.disabled && !allowAi.disabled, 'Ordinary customized publication enables both controls.');
+        customize.checked = false;
+        panel.onDeliveryChanged();
+        check(allowAi.disabled && allowAi.checked, 'Disabling Customize disables AI without losing its preference.');
+        customize.checked = true;
+        panel.onDeliveryChanged();
+        check(!allowAi.disabled && allowAi.checked, 'Re-enabling Customize restores AI availability.');
+        prePublished.checked = true;
+        panel.onDeliveryChanged();
+        check(!panel.hidden && customize.disabled && allowAi.disabled, 'Pre-published enables downloads and disables both settings.');
         await panel.onCustomizationChanged();
-        check(!browserOpen, 'Unchecking Customized waits for user activation of the native chooser.');
+        check(!browserOpen, 'Selecting Pre-published waits for user activation of the native chooser.');
         fixture.querySelector('#modal_chooseDownloadFiles').click();
         check(nativeInput.type === 'file' && nativeInput.multiple && nativeInput.accept === '.pdf,.docx',
             'Native chooser supports PDF and Word multi-selection.');
         browserOpen = false;
-        check(!customized.checked, 'Cancel leaves the properties setting and dialog in place.');
+        check(prePublished.checked, 'Cancel leaves the properties setting and dialog in place.');
         fixture.querySelector('#modal_chooseDownloadFiles').click();
         await wait(() => browserOpen);
         failure = true;
