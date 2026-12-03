@@ -19,9 +19,28 @@ try {
     $process = proc_open($args, [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes);
     if (!is_resource($process)) throw new RuntimeException('Cannot start Pandoc.');
     fwrite($pipes[0], <<<'MD'
+---
+accent_palette:
+  accent: '#5CAC34'
+---
+
 {style pstyle=sandwich size=12pt}First **bold** paragraph.
 
 {style pstyle="sandwich"}Second [linked ☑](https://example.com) paragraph with a note.^[Footnote content.]
+
+{style pstyle=sandwich size=8pt}Eight point.
+
+{style pstyle=sandwich size=10pt}Ten point.
+
+{style pstyle=sandwich size=20pt}Twenty point.
+
+{style pstyle=sandwich size=2pt}Tiny point.
+
+{style pstyle=sandwich size=200pt}Huge point.
+
+{style pstyle=sandwich color=accent}[Green link](https://example.com) and **green text**.
+
+{style pstyle=sandwich color=#123456}Custom color.
 
 Ordinary paragraph.
 MD);
@@ -29,7 +48,7 @@ MD);
     $stdout = stream_get_contents($pipes[1]); fclose($pipes[1]);
     $stderr = stream_get_contents($pipes[2]); fclose($pipes[2]);
     if (proc_close($process) !== 0) throw new RuntimeException("Pandoc failed: $stderr $stdout");
-    $processor = new WordSandwichPostProcessor($gendocs . '/makeup_styles/markdown_styles.json');
+    $processor = new WordSandwichPostProcessor($gendocs . '/lua_filters/makeup_styles/markdown_styles.json');
     foreach (['reference_palette.dotx', 'reference_template.dotx'] as $reference) {
         $processor->validateReference($gendocs . '/templates/' . $reference);
     }
@@ -69,8 +88,8 @@ MD);
     } finally {
         if (file_exists($badReference) && !unlink($badReference)) error_log("Cannot remove reference fixture: $badReference");
     }
-    if ($processor->process($path, $gendocs . '/templates/reference_palette.dotx') !== 2) {
-        throw new RuntimeException('Expected two sandwich paragraphs.');
+    if ($processor->process($path, $gendocs . '/templates/reference_palette.dotx') !== 9) {
+        throw new RuntimeException('Expected nine sandwich paragraphs.');
     }
     $zip = new ZipArchive();
     if ($zip->open($path) !== true) throw new RuntimeException('Cannot open Word test output.');
@@ -82,11 +101,23 @@ MD);
         $xp->registerNamespace('w', 'http://schemas.openxmlformats.org/wordprocessingml/2006/main');
         $checks = [
             'paragraphs use native style in separate tables' =>
-                $xp->query('//w:tbl[w:tblPr/w:tblCaption[@w:val="HOA sandwich paragraph"]]/w:tr/w:tc/w:p[w:pPr/w:pStyle[@w:val="sandwich"]]')->length === 2,
+                $xp->query('//w:tbl[w:tblPr/w:tblCaption[@w:val="HOA sandwich paragraph"]]/w:tr/w:tc/w:p[w:pPr/w:pStyle[@w:val="sandwich"]]')->length === 9,
             'adjacent tables have a separating paragraph' =>
-                $xp->query('//w:tbl[w:tblPr/w:tblCaption]/following-sibling::*[1][self::w:p]/following-sibling::*[1][self::w:tbl[w:tblPr/w:tblCaption]]')->length === 1,
+                $xp->query('//w:tbl[w:tblPr/w:tblCaption]/following-sibling::*[1][self::w:p]/following-sibling::*[1][self::w:tbl[w:tblPr/w:tblCaption]]')->length === 8,
+            'borders use paragraph colors and uncolored borders remain automatic' =>
+                $xp->query('//w:tbl[w:tr/w:tc/w:p//w:t[contains(.,"Green link")]]/w:tblPr/w:tblBorders[w:top[@w:color="5CAC34"] and w:bottom[@w:color="5CAC34"]]')->length === 1
+                && $xp->query('//w:tbl[w:tr/w:tc/w:p//w:t[contains(.,"Green link")]]//w:r[w:t="green text"]/w:rPr/w:color[@w:val="5CAC34"]')->length === 1
+                && $xp->query('//w:tbl[w:tr/w:tc/w:p//w:t[contains(.,"Custom color")]]/w:tblPr/w:tblBorders[w:top[@w:color="123456"] and w:bottom[@w:color="123456"]]')->length === 1
+                && $xp->query('//w:tbl[w:tr/w:tc/w:p//w:t[contains(.,"First")]]/w:tblPr/w:tblBorders[w:top[@w:color="auto"] and w:bottom[@w:color="auto"]]')->length === 1,
             '12-point padding is proportional' =>
                 $xp->query('//w:tbl[w:tr/w:tc/w:p//w:t[contains(.,"First")]]/w:tblPr/w:tblCellMar[w:top[@w:w="20"] and w:bottom[@w:w="40"]]')->length === 1,
+            'border scales with font size and respects Word limits' =>
+                $xp->query('//w:tbl[w:tr/w:tc/w:p//w:t[contains(.,"Eight point")]]/w:tblPr/w:tblBorders[w:top[@w:sz="5"] and w:bottom[@w:sz="5"]]')->length === 1
+                && $xp->query('//w:tbl[w:tr/w:tc/w:p//w:t[contains(.,"Ten point")]]/w:tblPr/w:tblBorders[w:top[@w:sz="6"] and w:bottom[@w:sz="6"]]')->length === 1
+                && $xp->query('//w:tbl[w:tr/w:tc/w:p//w:t[contains(.,"First")]]/w:tblPr/w:tblBorders[w:top[@w:sz="7"] and w:bottom[@w:sz="7"]]')->length === 1
+                && $xp->query('//w:tbl[w:tr/w:tc/w:p//w:t[contains(.,"Twenty point")]]/w:tblPr/w:tblBorders[w:top[@w:sz="12"] and w:bottom[@w:sz="12"]]')->length === 1
+                && $xp->query('//w:tbl[w:tr/w:tc/w:p//w:t[contains(.,"Tiny point")]]/w:tblPr/w:tblBorders[w:top[@w:sz="2"] and w:bottom[@w:sz="2"]]')->length === 1
+                && $xp->query('//w:tbl[w:tr/w:tc/w:p//w:t[contains(.,"Huge point")]]/w:tblPr/w:tblBorders[w:top[@w:sz="96"] and w:bottom[@w:sz="96"]]')->length === 1,
             'rich text and link survive' =>
                 $xp->query('//w:r[w:t="bold"]/w:rPr/w:b')->length === 1
                 && $xp->query('//w:tbl//w:hyperlink/w:r[w:t="☑"]')->length === 1

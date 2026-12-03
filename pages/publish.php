@@ -3700,6 +3700,7 @@ window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalo
             yamlOutputObject.author_byline = formValues.authorByline;
             yamlOutputObject.author_omit_byline_permission = !!formValues.authorOmitBylinePermission;
             yamlOutputObject.date = formValues.date;
+            yamlOutputObject.titlepage = formValues.titlePage;
 
             // Write index block at top level (like sectionator — not format-specific)
             yamlOutputObject.index = {

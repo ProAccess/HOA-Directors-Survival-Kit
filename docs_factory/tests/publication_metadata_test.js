@@ -139,6 +139,37 @@ async function run() {
     yamlSource = 'title: Valid metadata\n';
     await assert.rejects(prepare(), /Invalid template settings/);
     assert.equal(preparedRequest, null, 'invalid settings never reach Rmd generation');
+
+    let titlePage = false;
+    let savedYaml;
+    const yamlContext = vm.createContext({
+        console, FormData, jsyaml: yaml,
+        document: { querySelector: () => ({ querySelector: () => ({ value: 'pdf' }) }) },
+        PUBLISH_CONFIG: { supported_formats: { pdf: { format: 'pdf_document' } } },
+        getElementValue: (id, fallback = '') => fallback,
+        getCheckboxValue: id => id === 'yamlTitlePage' && titlePage,
+        savePublicationTocSetting: () => {},
+        appendExplicitModeFlags: () => {},
+        hoaFetch: async (url, options) => {
+            savedYaml = options.body.get('yamlContentString');
+            return { json: async () => ({ success: true }) };
+        }
+    });
+    const saveStart = publish.indexOf('    async function saveYamlChanges(');
+    const saveEnd = publish.indexOf('    async function ensureYamlExists(', saveStart);
+    assert.ok(saveStart >= 0 && saveEnd > saveStart);
+    vm.runInContext(publish.slice(saveStart, saveEnd).replace(/<\?php[\s\S]*?\?>/g, ''), yamlContext);
+    for (titlePage of [false, true]) {
+        const props = {
+            dataset: { currentPubName: 'Test', currentYamlFile: 'Test_YAML.yaml',
+                originalYamlObject: JSON.stringify({ titlepage: 'no', output: { pdf_document: {} } }) },
+            classList: { contains: () => true }
+        };
+        const result = await yamlContext.saveYamlChanges(props, '1', null);
+        assert.equal(result.success, true, result.message);
+        assert.equal(yaml.load(savedYaml.replace(/\n---$/, '')).titlepage, titlePage,
+            'title-page checkbox saves a YAML boolean');
+    }
     console.log('PASS publication fields, profile switching, YAML preservation, math, escaping, and error propagation');
 }
 

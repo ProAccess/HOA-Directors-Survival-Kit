@@ -106,7 +106,6 @@ remote "find $(printf '%q' "$DEPLOY_PATH") -name '.env*' -type f -exec chmod 600
 # The server's own AI state folder must exist before the app is next (re)started
 remote_script "$SCRIPT_DIR/scripts/vps_ai_state.sh" "$DEPLOY_PATH" "$HOAKIT_DATA_ROOT" "$HOAKIT_WEB_OWNER"
 
-echo "Applying database migrations..."
 if ! running_services=$(remote_compose ps --status running --services); then
     echo "Could not check the app container over SSH. Code was synced, but migrations and final checks were not run." >&2
     exit 1
@@ -116,6 +115,12 @@ if ! grep -qx web <<<"$running_services"; then
     echo "this is expected: start the app (see Day-One Setup), then run ./deploy.sh --live again." >&2
     exit 1
 fi
+echo "Regenerating Composer autoloader..."
+if ! remote_compose exec -T web composer dump-autoload --no-dev --optimize --no-interaction; then
+    echo "Composer autoloader regeneration FAILED. Code was synced, but migrations and final checks were not run." >&2
+    exit 1
+fi
+echo "Applying database migrations..."
 if ! remote_compose exec -T web php migrate.php apply; then
     echo "Migrations FAILED. The code is deployed; fix the migration and run:" >&2
     echo "  From an appropriately privileged shell on ${DEPLOY_HOST}:" >&2

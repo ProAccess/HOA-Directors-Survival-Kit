@@ -11,6 +11,20 @@
             "type": "publication",
             "special_label": "",
             "special_description": ""
+        },
+        {
+            "id": "test-2",
+            "label": "Test 2",
+            "entry_file": "Test 2.md",
+            "yaml_file": "Test_2_YAML.yaml",
+            "type": "publication",
+            "intended_for": [],
+            "version": "1.0.0",
+            "last_published": null,
+            "created": "2026-12-02T19:43:51-08:00",
+            "created_by": 1,
+            "special_label": "",
+            "special_description": ""
         }
     ]
 }

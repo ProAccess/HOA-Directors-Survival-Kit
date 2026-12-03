@@ -7716,7 +7716,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             const matchLen = matchText.length;
                             const styleBody = styleMatch[1] || '';
 
-                            const allowedKeys = new Set(['align', 'size', 'weight', 'style', 'font', 'color', 'lineheight', 'offset', 'pstyle']);
+                            const allowedKeys = new Set(['align', 'size', 'weight', 'style', 'font', 'color', 'lineheight', 'offset', 'pstyle', 'dropcap.color', 'dropcap.font']);
                             const isFormatOverride = (k) => /^(html|pdf|docx)\.(align|size|weight|style|font|color|lineheight|offset)$/.test(k);
                             const problems = [];
                             const rawParts = styleBody.match(/(?:[^\s;"']+|"[^"]*"|'[^']*')+/g) || [];

@@ -1,0 +1,110 @@
+\ifdefined\HOADropCap\else
+\usepackage{iftex}
+\IfFileExists{lettrine.sty}{\usepackage{lettrine}}{}
+\usepackage{accsupp}
+\usepackage{needspace}
+\makeatletter
+\DeclareRobustCommand{\HOACheckDecorativeFont}[1]{%
+  \def\hoaDecor{decor}\def\hoaSelectedFont{#1}%
+  \ifx\hoaDecor\hoaSelectedFont
+    \def\hoaMedium{m}\def\hoaUpright{n}%
+    \ifx\f@series\hoaMedium\else
+      \PackageError{hoa-dropcap}{The decorative PDF drop-cap font has no bold face}{Use an upright, regular decorative initial.}%
+    \fi
+    \ifx\f@shape\hoaUpright\else
+      \PackageError{hoa-dropcap}{The decorative PDF drop-cap font has no italic face}{Use an upright, regular decorative initial.}%
+    \fi
+  \fi
+}
+\makeatother
+\DeclareRobustCommand{\HOARequireInitialGlyph}[1]{%
+  \ifPDFTeX\else
+    \iffontchar\font#1\relax\else
+      \PackageError{hoa-dropcap}{The selected drop-cap font lacks the initial glyph}{Choose another drop-cap font.}%
+    \fi
+  \fi
+}
+\ifPDFTeX
+  \pdfmapline{+hoa-dropcap-poppins-regular Poppins-Regular "ECEncoding ReEncodeFont" <ec.enc <hoa-dropcap-poppins-regular.ttf}
+  \pdfmapline{+hoa-dropcap-poppins-bold Poppins-Bold "ECEncoding ReEncodeFont" <ec.enc <hoa-dropcap-poppins-bold.ttf}
+  \pdfmapline{+hoa-dropcap-poppins-italic Poppins-Italic "ECEncoding ReEncodeFont" <ec.enc <hoa-dropcap-poppins-italic.ttf}
+  \pdfmapline{+hoa-dropcap-poppins-bolditalic Poppins-BoldItalic "ECEncoding ReEncodeFont" <ec.enc <hoa-dropcap-poppins-bolditalic.ttf}
+  \pdfmapline{+hoa-dropcap-tinos-regular Tinos-Regular "ECEncoding ReEncodeFont" <ec.enc <hoa-dropcap-tinos-regular.ttf}
+  \pdfmapline{+hoa-dropcap-tinos-bold Tinos-Bold "ECEncoding ReEncodeFont" <ec.enc <hoa-dropcap-tinos-bold.ttf}
+  \pdfmapline{+hoa-dropcap-tinos-italic Tinos-Italic "ECEncoding ReEncodeFont" <ec.enc <hoa-dropcap-tinos-italic.ttf}
+  \pdfmapline{+hoa-dropcap-tinos-bolditalic Tinos-BoldItalic "ECEncoding ReEncodeFont" <ec.enc <hoa-dropcap-tinos-bolditalic.ttf}
+  \pdfmapline{+hoa-dropcap-meaculpa-regular MeaCulpa-Regular "ECEncoding ReEncodeFont" <ec.enc <hoa-dropcap-meaculpa-regular.ttf}
+  \DeclareFontFamily{T1}{hoasans}{}
+  \DeclareFontShape{T1}{hoasans}{m}{n}{<-> hoa-dropcap-poppins-regular}{}
+  \DeclareFontShape{T1}{hoasans}{m}{it}{<-> hoa-dropcap-poppins-italic}{}
+  \DeclareFontShape{T1}{hoasans}{b}{n}{<-> hoa-dropcap-poppins-bold}{}
+  \DeclareFontShape{T1}{hoasans}{b}{it}{<-> hoa-dropcap-poppins-bolditalic}{}
+  \DeclareFontShape{T1}{hoasans}{bx}{n}{<-> ssub * hoasans/b/n}{}
+  \DeclareFontShape{T1}{hoasans}{bx}{it}{<-> ssub * hoasans/b/it}{}
+  \DeclareFontFamily{T1}{hoaserif}{}
+  \DeclareFontShape{T1}{hoaserif}{m}{n}{<-> hoa-dropcap-tinos-regular}{}
+  \DeclareFontShape{T1}{hoaserif}{m}{it}{<-> hoa-dropcap-tinos-italic}{}
+  \DeclareFontShape{T1}{hoaserif}{b}{n}{<-> hoa-dropcap-tinos-bold}{}
+  \DeclareFontShape{T1}{hoaserif}{b}{it}{<-> hoa-dropcap-tinos-bolditalic}{}
+  \DeclareFontShape{T1}{hoaserif}{bx}{n}{<-> ssub * hoaserif/b/n}{}
+  \DeclareFontShape{T1}{hoaserif}{bx}{it}{<-> ssub * hoaserif/b/it}{}
+  \DeclareFontFamily{T1}{hoadecor}{}
+  \DeclareFontShape{T1}{hoadecor}{m}{n}{<-> hoa-dropcap-meaculpa-regular}{}
+  \newcommand{\HOAInitialFont}[6]{\HOACheckDecorativeFont{#1}\fontencoding{T1}\fontfamily{hoa#1}\selectfont}
+  \newcommand{\HOADropCapInvisibleStart}{\pdfliteral direct{3 Tr}}
+  \newcommand{\HOADropCapInvisibleEnd}{\pdfliteral direct{0 Tr}}
+\else
+  \usepackage{fontspec}
+  \newcommand{\HOAInitialFont}[6]{\HOACheckDecorativeFont{#1}\fontspec[Path={#2},BoldFont={#3-#4.ttf},ItalicFont={#3-#5.ttf},BoldItalicFont={#3-#6.ttf}]{#3-regular.ttf}}
+\ifLuaTeX
+  \newcommand{\HOADropCapInvisibleStart}{\pdfextension literal direct{3 Tr}}
+  \newcommand{\HOADropCapInvisibleEnd}{\pdfextension literal direct{0 Tr}}
+\else\ifXeTeX
+  \newcommand{\HOADropCapInvisibleStart}{\special{pdf:literal direct 3 Tr}}
+  \newcommand{\HOADropCapInvisibleEnd}{\special{pdf:literal direct 0 Tr}}
+\else
+  \PackageError{hoa-dropcap}{Unsupported PDF engine}{Use pdfLaTeX, XeLaTeX, or LuaLaTeX.}
+\fi\fi\fi
+\DeclareRobustCommand{\HOADropCapVisual}[1]{%
+  \BeginAccSupp{method=escape,ActualText={}}#1\EndAccSupp{}%
+}
+% LuaLaTeX does not provide italic correction for this upright decorative face.
+\newcommand{\HOADropCapOverhang}[1]{%
+  \ifLuaTeX
+    \kern\directlua{
+      local fontdata = font.getfont(font.current());
+      local glyph = fontdata.descriptions and fontdata.descriptions[#1];
+      if glyph and glyph.boundingbox and glyph.width and fontdata.parameters and fontdata.parameters.factor then
+        tex.sprint(math.max(0, math.floor((glyph.boundingbox[3] - glyph.width) * fontdata.parameters.factor + 0.5)));
+      else
+        texio.write_nl("term and log", "HOA drop cap: decorative glyph overhang unavailable.");
+        tex.sprint(0);
+      end
+    }sp\relax
+  \else
+    \/%
+  \fi
+}
+\newcommand{\HOADropCap}[3]{%
+  \ifdefined\lettrine\else
+    \PackageError{hoa-dropcap}{Missing lettrine package}{Install lettrine to publish PDF drop caps.}%
+  \fi
+  \par
+  \Needspace{#1\baselineskip}%
+  \renewcommand{\LettrineTextFont}{}%
+  \renewcommand{\LettrineSecondString}{H}%
+  \lettrine[lines=#1,findent=.2em,nindent=0pt]{\HOADropCapVisual{#2}}{}%
+  \makebox[0pt][r]{\HOADropCapInvisibleStart#3\HOADropCapInvisibleEnd}%
+}
+\newcommand{\HOADropCapEnd}[1]{%
+  \par
+  \ifnum\prevgraf<#1
+    \dimen0=\baselineskip
+    \multiply\dimen0 by #1
+    \dimen2=\baselineskip
+    \multiply\dimen2 by \prevgraf
+    \advance\dimen0 by -\dimen2
+    \vskip\dimen0
+  \fi
+}
+\fi

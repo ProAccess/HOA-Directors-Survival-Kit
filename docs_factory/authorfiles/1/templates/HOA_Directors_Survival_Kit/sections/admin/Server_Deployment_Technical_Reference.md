@@ -325,7 +325,9 @@ cd /path/to/HOA-Directors-Survival-Kit
    the server, then asks you to type `yes` (`--live --yes` skips the prompt).
 3. Backs up the data folders and the database on the server; stops if that fails.
 4. Syncs the code, fixes file permissions, and prepares the server's AI state folder.
-5. Applies pending database migrations (`migrate.php apply` in the container).
+5. Regenerates the Composer autoloader in the running container, then applies pending
+   database migrations (`migrate.php apply`). If autoload regeneration fails, code has
+   already been synced; migrations and final checks are skipped.
 6. Checks that the site responds.
 7. Runs the **conversion check** (`docs_factory/utilities/render_check.php`): builds the
    sample in `docs_factory/gendocs/render_check/` as a PDF, a web page, and a Word document,

@@ -65,6 +65,26 @@ try {
         checkMetadata(file_get_contents($testDir . 'source.md') === $markdown, 'source Markdown remains unchanged');
     }
     checkMetadata($legacyCalls === 0, 'resolved metadata is not evaluated a second time');
+    foreach (["'no'" => false, '"YES"' => true, 'false' => false, 'true' => true] as $setting => $enabled) {
+        $resolvedYaml = "---\ntitle: Fixture\ntitlepage: $setting # legacy setting\n"
+            . "titlepage-background: /missing/title-page.pdf\noutput:\n  word_document:\n    toc: true\n---\n";
+        $result = prepareRmdDocument('test', 'source.md', 'source.yaml', 'output.Rmd', $resolvedYaml);
+        $rmd = file_get_contents($testDir . 'output.Rmd');
+        checkMetadata($result['success'] && str_contains($rmd, 'titlepage: ' . ($enabled ? 'true' : 'false') . ' # legacy setting'),
+            'title-page setting is a boolean in prepared Rmd: ' . $setting);
+        $process = proc_open(['pandoc', '-f', 'markdown', '-t', 'latex', '-s',
+            '--template=' . dirname(__DIR__) . '/gendocs/templates/eisvogel.latex', $testDir . 'output.Rmd'],
+            [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes);
+        if (!is_resource($process)) throw new RuntimeException('Cannot start Pandoc.');
+        fclose($pipes[0]);
+        $latex = stream_get_contents($pipes[1]);
+        $errors = stream_get_contents($pipes[2]);
+        fclose($pipes[1]);
+        fclose($pipes[2]);
+        checkMetadata(proc_close($process) === 0 && str_contains($latex, '/missing/title-page.pdf') === $enabled,
+            'PDF template honors the prepared title-page setting: ' . $setting . ' ' . $errors);
+    }
+    checkMetadata(file_get_contents($testDir . 'source.yaml') === $authorYaml, 'title-page normalization preserves source YAML');
     $result = prepareRmdDocument('test', 'source.md', 'source.yaml', 'output.Rmd');
     checkMetadata($result['success'] && $legacyCalls === 1, 'legacy callers retain their evaluation path');
     $result = prepareRmdDocument('test', 'source.md', 'source.yaml', 'invalid.Rmd', []);

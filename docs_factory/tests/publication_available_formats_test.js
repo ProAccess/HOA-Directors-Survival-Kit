@@ -61,7 +61,15 @@ for (const mode of ['normal', 'author']) {
 }
 
 const controls = ['docx', 'pdf'].map(value => ({ value, checked: true }));
-context.document = { querySelectorAll: () => controls };
+let settingsCollectCalls = 0;
+context.document = { querySelectorAll: () => controls, getElementById: () => null };
+context.HOATemplateSettingsPreview = {
+    collect: container => {
+        assert.equal(container, null);
+        settingsCollectCalls++;
+        return null;
+    }
+};
 context.authorProperties = true;
 context.initializePublicationDownloadPicker = () => {};
 const initialization = section('        const availableFormats =', '        const specialCheckbox =',
@@ -74,11 +82,13 @@ const save = section('            const yamlData = JSON.parse', '            HOA
 context.fullYamlObjectForModal = { title: 'Keep', output: { pdf_document: {} }, preferred_format: 'docx' };
 context.getCheckboxValue = () => false;
 const saved = vm.runInContext(`(() => { ${save}; return yamlData; })()`, context);
+assert.equal(settingsCollectCalls, 1, 'author save collects template settings');
 context.authorProperties = false;
 context.fullYamlObjectForModal = {
     title: 'Keep', customized: false, allow_ai_enhancement: true, available_formats: ['docx']
 };
 const normalSaved = vm.runInContext(`(() => { ${save}; return yamlData; })()`, context);
+assert.equal(settingsCollectCalls, 1, 'normal save does not collect template settings');
 assert.equal(normalSaved.customized, false, 'normal save preserves the hidden delivery setting');
 assert.equal(normalSaved.allow_ai_enhancement, true, 'normal save preserves the hidden AI setting');
 assert.deepEqual(Array.from(normalSaved.available_formats), ['docx'], 'normal save preserves hidden downloads');
@@ -129,7 +139,7 @@ context.$ = target => ({
 });
 context.setTimeout = callback => callback();
 const tooltipInitialization = section('        // Initialize Bootstrap tooltips for modal form elements',
-    "        console.log('✅ Publication properties form initialized");
+    '        await finalizePublicationCoverInitialization(');
 vm.runInContext(tooltipInitialization, context);
 assert.equal(tooltipOptions[0].trigger, 'hover focus');
 assert.equal(tooltipOptions[0].container, 'body');
@@ -149,6 +159,7 @@ async function run() {
         const result = spawnSync(process.env.PHP_BIN || '/Applications/MAMP/bin/php/php8.4.17/bin/php',
             ['-r', `
                 $input = json_decode(stream_get_contents(STDIN), true, 512, JSON_THROW_ON_ERROR);
+                require $input['autoload'];
                 $_POST = [
                     'yamlFileRelativePath' => 'Test_YAML.yaml',
                     'yamlContentString' => "title: Keep\\navailable_formats:\\n  - html\\n  - pdf\\n"
@@ -161,11 +172,15 @@ async function run() {
                 function pruneSupersededCoverBacks($path) {}
                 eval('if (false) {' . $input['handler'] . '}');
             `], {
-                input: JSON.stringify({ directory, handler: backend.slice(first, last) }),
+                input: JSON.stringify({
+                    directory, handler: backend.slice(first, last),
+                    autoload: path.join(__dirname, '../../vendor/autoload.php')
+                }),
                 encoding: 'utf8'
             });
         assert.equal(result.status, 0, result.stderr || result.stdout);
-        assert.equal(JSON.parse(result.stdout).success, true);
+        const savedResult = JSON.parse(result.stdout);
+        assert.equal(savedResult.success, true, savedResult.message);
         assert.equal(fs.readFileSync(yamlFile, 'utf8'), 'title: Keep\navailable_formats:\n  - html\n  - pdf\n',
             'actual saveYamlString handler persists available_formats on disk');
     } finally {

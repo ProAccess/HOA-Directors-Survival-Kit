@@ -24,7 +24,7 @@ Supported keys:
 * `font`: font family (HTML/DOCX only)
 * `color`: hex color (e.g.,     `#333`,     `#1a2b3c`)
 * `lineheight`: CSS line-height (HTML only)
-* `pstyle`: named paragraph style; currently `sandwich` (see below).
+* `pstyle`: named paragraph style; `sandwich`, `dropcap2`, or `dropcap3` (see below).
 * `offset`: vertical shift (px, pt, in, cm, mm; negative raises). DOCX is normalized to match HTML/PDF: negative raises (via run `w:position` plus consuming any existing top spacing), positive lowers (extra before-spacing). Upward movement is capped by the paragraph’s available top spacing.
 * Format-specific offsets: `html.offset`,    `pdf.offset`,  `docx.offset` override `offset` per format;  `offset` is used when a format override is absent.
 
@@ -38,11 +38,56 @@ Use the named style for a short, centered paragraph with a line above and below 
 
 In HTML and Word, the lines follow the content width until the text wraps. In PDF, a wrapped or multipage paragraph uses the available line width; short single-line text uses its measured content width. Line breaks, inline formatting, links, and footnotes remain part of the paragraph; PDF also supports raw LaTeX. PDF requires multiple TeX passes; if the final measurements do not converge or text overflows, publishing reports an error instead of replacing the previous PDF.
 
+The top and bottom borders scale with the paragraph's font size: 10-point text uses a 1 CSS pixel (0.75 point) border. Word rounds to the nearest eighth of a point and applies its supported border-width limits. For mixed-size Word text, the largest run determines the border thickness.
+
+Set `color` to apply the same color to the paragraph and both borders in HTML, PDF, and Word. Inline formatting can still change individual portions of the text.
+
+HTML sandwiches use normal line height and 0.15em of padding above and below the text. An explicit `lineheight` in the style marker overrides the default.
+
 The style is for ordinary paragraphs, not headings, lists, images, or floating content. Do not combine it with a non-centered alignment. Unsupported style names, contexts, and output formats produce an explicit publishing error.
 
-The shared settings are in [`markdown_styles.json`](../gendocs/makeup_styles/markdown_styles.json). Sandwich-specific Word and PDF helpers are in [`sandwich/`](../gendocs/makeup_styles/sandwich/); reusable PDF rendering is in [`common_helpers/`](../gendocs/makeup_styles/common_helpers/). The renderer accepts a validation function so callers can apply the checks needed by their styles before replacing a PDF. Word output uses a centered, auto-width, one-cell table and the named paragraph style in the selected reference template. A custom reference template must contain a paragraph style named `sandwich`. Border and spacing settings are applied by the Word postprocessor.
+The shared settings are in [`markdown_styles.json`](../gendocs/lua_filters/makeup_styles/markdown_styles.json). Sandwich-specific Word and PDF helpers are in [`sandwich/`](../gendocs/lua_filters/makeup_styles/sandwich/); reusable PDF rendering is in [`common_helpers/`](../gendocs/lua_filters/makeup_styles/common_helpers/). The renderer accepts a validation function so callers can apply the checks needed by their styles before replacing a PDF. Word output uses a centered, auto-width, one-cell table and the named paragraph style in the selected reference template. A custom reference template must contain a paragraph style named `sandwich`. Border and spacing settings are applied by the Word postprocessor.
 
-Style-specific PHP classes use the `HOAKit\MakeupStyles` Composer namespace, with subnamespaces matching their style folders. After deploying a change to this mapping, run `composer install --no-dev --optimize-autoloader --no-interaction` in the server's app container: the server's `vendor/` folder is not copied by the deploy script. Until its autoloader is updated, Word publishing reports an error.
+Style-specific PHP classes use the `HOAKit\MakeupStyles` Composer namespace, with subnamespaces matching their style folders. Live code deployment regenerates the server's Composer autoloader because its `vendor/` folder is not copied by the deploy script. After updating the mapping locally, run `composer dump-autoload --no-interaction` with your development PHP installation.
+
+### Drop-cap paragraphs
+
+Use `dropcap2` or `dropcap3` to enlarge the opening letter over approximately two or three lines:
+
+```markdown
+{style pstyle=dropcap2}This paragraph begins with a drop cap.
+```
+
+These styles are for ordinary paragraphs, not headings, lists, images, or floating content. The browser handles the initial and any opening punctuation. Browsers without `initial-letter` support use a floating-letter fallback, so the appearance can vary.
+
+To color only the initial, use `dropcap.color` with a hex color or a palette shade:
+
+```markdown
+{style pstyle=dropcap3 dropcap.color=accent-dark}This initial uses the dark accent.
+{style pstyle=dropcap2 dropcap.color=#50ee40}This initial uses a fixed color.
+```
+
+The paragraph keeps its own color.
+
+`dropcap.font` changes only the initial. Choose `sans` (Poppins), `serif` (Tinos), or `decor` (Mea Culpa); the font names also work, with quotes around `"Mea Culpa"`.
+
+```markdown
+{style pstyle=dropcap3 dropcap.font=decor dropcap.color=accent-dark}A decorative initial.
+```
+
+The full regular and bold faces of Poppins and Tinos are embedded in the HTML; Mea Culpa provides a regular face. The browser may synthesize italic or unavailable bold styling, so its appearance can vary. Embedded fonts remain available offline but increase the file size. HTML publishing requires the bundled font files and the `base64` command.
+
+PDF embeds only the used glyphs. It uses regular, bold, italic, and bold-italic Poppins and Tinos faces when needed; Mea Culpa is available only in regular upright form, so bold or italic decorative initials report an error. The available characters depend on the selected font and PDF engine; pdfLaTeX is limited to its supported text encodings. PDF publishing requires the prepared font files in [`pdf_fonts/`](../gendocs/lua_filters/makeup_styles/dropcap/pdf_fonts/). Without a font option, the initial inherits the paragraph font.
+
+PDF aligns the wrapped lines beside the initial and allows space for decorative letters that extend beyond their normal width. Review the published result when choosing an ornate initial.
+
+PDF supports opening quotation marks and cased letters, including precomposed accented letters, with bold or italic formatting. Combining accents on the initial are not supported. Links and footnotes later in the paragraph are preserved, but the initial itself cannot be a link, code, or another non-text element. Centered or right-aligned drop caps and paragraph offsets are not supported. PDF rendering requires the `lettrine` TeX package, listed in `latex-packages.txt`. Advanced raw PDF text-rendering modes around a drop-cap paragraph are not supported.
+
+Server deployments must rebuild the web image when the bundled fonts or `latex-packages.txt` change.
+
+PDF text extraction is arranged to preserve the opening word in Poppler's normal and layout modes; other extraction tools can expose a duplicate initial. Tagged-PDF and screen-reader behavior have not been verified.
+
+Word drop caps are experimental and still undergoing layout validation. They use editable Word frames and embed full font faces; without a font option, the initial uses Noto Sans and the body font remains unchanged. Opening punctuation can accompany the initial. Sizing and line wrapping are approximate, especially with automatic or line-based paragraph spacing, and may need adjustment in Word. The decorative face is regular only; Word may synthesize its bold and italic appearance. Unsupported initials and contexts can still report an error. Embedded fonts increase document size, and Word may replace embedded faces when saving.
 
 ### Formline marker
 

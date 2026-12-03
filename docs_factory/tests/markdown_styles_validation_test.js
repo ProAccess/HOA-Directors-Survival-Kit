@@ -21,12 +21,20 @@ for (const input of [
     '{style pstyle=sandwich}',
     '{style pstyle="sandwich" font="Times New Roman" size=12pt}',
     "{style pstyle='sandwich';font='Times New Roman'}",
+    '{style pstyle=dropcap2 dropcap.color=accent-dark}',
+    '{style pstyle=dropcap3 dropcap.font="Mea Culpa" dropcap.color=#50ee40}',
 ]) {
     const result = validate(input);
     assert.strictEqual(result.expressions.length, 0, input);
     assert.strictEqual(result.debugLog[0].type, 'SKIPPED_STYLE', input);
 }
-for (const input of ['{style pstyle=}', '{style pstyle=sandwich unknown=1}', '{style pstyle=""}']) {
+for (const input of [
+    '{style pstyle=}',
+    '{style pstyle=sandwich unknown=1}',
+    '{style pstyle=""}',
+    '{style pstyle=dropcap2 dropcap.colour=accent-dark}',
+    '{style pstyle=dropcap2 dropcap.font=}',
+]) {
     assert.strictEqual(validate(input).expressions[0].errorType, 'style_syntax', input);
 }
 console.log('PASS style-marker validation accepts named styles and quoted values and rejects invalid settings');

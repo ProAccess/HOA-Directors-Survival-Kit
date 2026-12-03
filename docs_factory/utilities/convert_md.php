@@ -1364,7 +1364,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $templatePath = "../../../../gendocs/templates/eisvogel.latex";
             $pdfHeaderInclude = rtrim($path_gendocs_abs, '/') . '/css-md/pdf.tex';
             require_once __DIR__ . '/inline_symbol_pdf_header.php';
-            require_once __DIR__ . '/../gendocs/makeup_styles/sandwich/pdf_header.php';
+            require_once __DIR__ . '/../gendocs/lua_filters/makeup_styles/sandwich/pdf_header.php';
             try {
                 $pdfSymbolHeader = createInlineSymbolPdfHeader(dirname(__DIR__) . '/gendocs');
                 $pdfStyleHeader = createSandwichPdfHeader(dirname(__DIR__) . '/gendocs');
@@ -1389,8 +1389,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pdfSymbolFilterArg = '--lua-filter=' . dirname(__DIR__) . '/gendocs/lua_filters/inline-symbol.lua';
             $pdfSymbolHeaderArg = '--include-in-header=' . $pdfSymbolHeader;
             $pdfStyleHeaderArg = '--include-in-header=' . $pdfStyleHeader;
-            $pdfStyleRenderer = dirname(__DIR__) . '/gendocs/makeup_styles/common_helpers/render_pdf.R';
-            $pdfStyleValidator = dirname(__DIR__) . '/gendocs/makeup_styles/sandwich/validate_pdf.R';
+            $pdfStyleRenderer = dirname(__DIR__) . '/gendocs/lua_filters/makeup_styles/common_helpers/render_pdf.R';
+            $pdfStyleValidator = dirname(__DIR__) . '/gendocs/lua_filters/makeup_styles/sandwich/validate_pdf.R';
+            $pdfStyleFonts = dirname(__DIR__) . '/gendocs/lua_filters/makeup_styles/dropcap/pdf_fonts';
             $luaFilters = "c(" . json_encode($chapterLinkFilterArg, JSON_UNESCAPED_SLASHES) . ", '--lua-filter=../../../../gendocs/lua_filters/place-image.lua', '--lua-filter=../../../../gendocs/lua_filters/makeup.lua', "
                 . json_encode($pdfSymbolFilterArg, JSON_UNESCAPED_SLASHES) . ", "
                 . json_encode($pdfSymbolHeaderArg, JSON_UNESCAPED_SLASHES) . ", "
@@ -1442,7 +1443,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                      template = '%s',
                                      includes = rmarkdown::includes(in_header = '%s'),
                                      pandoc_args = %s
-                                 ), %s, validateSandwichPdf)
+                                 ), %s, validateSandwichPdf, %s)
 
             }, error = function(e) {
                 # Specialized error handling for PDF
@@ -1468,7 +1469,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $templatePath,
                 $pdfHeaderInclude,
                 $luaFilters,
-                $keepTexR
+                $keepTexR,
+                json_encode($pdfStyleFonts, JSON_UNESCAPED_SLASHES)
             );
         } else {
             // DOCX via RMarkdown: apply reference palette/template through reference_docx
@@ -2520,7 +2522,7 @@ LUA;
                                      includes = rmarkdown::includes(in_header = '%s'),
                                      latex_engine = 'xelatex',
                                      pandoc_args = c(%s, '--pdf-engine-opt=-shell-escape', '--lua-filter=../../../../gendocs/lua_filters/place-image.lua', '--lua-filter=../../../../gendocs/lua_filters/makeup.lua', %s, %s, %s, '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua', '--lua-filter=../../../../gendocs/lua_filters/index.lua', %s)
-                                 ), %s, validateSandwichPdf)
+                                 ), %s, validateSandwichPdf, %s)
             }, error = function(e) {
                 cat('RECOVERY ERROR:', e\$message, '\\n')
                 quit(status = 1)
@@ -2537,7 +2539,8 @@ LUA;
                 json_encode($pdfSymbolHeaderArg, JSON_UNESCAPED_SLASHES),
                 json_encode($pdfStyleHeaderArg, JSON_UNESCAPED_SLASHES),
                 json_encode($indexFeatureMetaArg, JSON_UNESCAPED_SLASHES),
-                $keepTexR
+                $keepTexR,
+                json_encode($pdfStyleFonts, JSON_UNESCAPED_SLASHES)
             );
 
             $escapedRecoveryExpression = escapeshellarg($recoveryExpression);
@@ -3481,11 +3484,29 @@ $(document).ready(function() {
 
         if ($response['success'] && $outputFileExtension === 'docx') {
             try {
+                if (!class_exists(\HOAKit\MakeupStyles\dropcap\WordDropCapPostProcessor::class)) {
+                    throw new RuntimeException('Word drop-cap autoloading is unavailable. Regenerate the Composer autoloader.');
+                }
+                $dropCaps = new \HOAKit\MakeupStyles\dropcap\WordDropCapPostProcessor(
+                    dirname(__DIR__, 2) . '/docker/fonts'
+                );
+                $dropCapCount = $dropCaps->process($actualOutputPath);
+                log_debug_msg("[WORD-DROPCAPS] Formatted {$dropCapCount} drop-cap paragraphs.");
+            } catch (RuntimeException | InvalidArgumentException $e) {
+                $response['success'] = false;
+                $response['message'] = 'The Word document could not be finished because its drop caps could not be formatted: '
+                    . $e->getMessage();
+                error_log('convert_md.php: ' . $response['message']);
+            }
+        }
+
+        if ($response['success'] && $outputFileExtension === 'docx') {
+            try {
                 if (!class_exists(\HOAKit\MakeupStyles\sandwich\WordSandwichPostProcessor::class)) {
                     throw new RuntimeException('Word style autoloading is unavailable. Regenerate the Composer autoloader.');
                 }
                 $styleProcessor = new \HOAKit\MakeupStyles\sandwich\WordSandwichPostProcessor(
-                    __DIR__ . '/../gendocs/makeup_styles/markdown_styles.json'
+                    __DIR__ . '/../gendocs/lua_filters/makeup_styles/markdown_styles.json'
                 );
                 $styleCount = $styleProcessor->process($actualOutputPath, $selectedRef ?? null);
                 log_debug_msg("[WORD-STYLES] Formatted {$styleCount} sandwich paragraphs.");

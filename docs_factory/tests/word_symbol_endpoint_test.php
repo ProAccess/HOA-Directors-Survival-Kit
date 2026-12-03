@@ -120,6 +120,33 @@ try {
         throw new RuntimeException('Styled Word publishing lost the paragraph layout, link, or note.');
     }
     echo "PASS actual Word endpoint publishes styled paragraphs with symbols, links, and footnotes\n";
+    file_put_contents($dir . '/Fixture.md',
+        "## Opening\n\n{style pstyle=dropcap2 size=12pt dropcap.color=#336699}A paragraph with **bold** text, "
+        . "a [linked ☑](https://example.com), and a note.^[The note survives.]\n\n"
+        . "{style pstyle=dropcap3 dropcap.font=serif}**B**oard decisions deserve careful review.\n");
+    $dropcap = prepareRmdDocument('1', 'Fixture.md', 'Fixture.yaml', 'Fixture.Rmd', $yaml);
+    if (empty($dropcap['success'])) throw new RuntimeException('Cannot prepare Word drop-cap fixture.');
+    $result = $run();
+    if (empty($result['success'])) throw new RuntimeException('Word drop-cap endpoint failed: ' . json_encode($result));
+    if ($zip->open($output) !== true) throw new RuntimeException('Cannot open Word drop-cap output.');
+    $doc = $zip->getFromName('word/document.xml');
+    $notes = $zip->getFromName('word/footnotes.xml');
+    $font = $zip->getFromName('word/fontTable.xml');
+    $xml = new DOMDocument();
+    if (!$xml->loadXML($doc, LIBXML_NONET)) throw new RuntimeException('Cannot parse Word drop-cap output.');
+    $xpath = new DOMXPath($xml);
+    $xpath->registerNamespace('w', 'http://schemas.openxmlformats.org/wordprocessingml/2006/main');
+    if ($xpath->query('//w:p[w:pPr/w:framePr[@w:dropCap="drop"]]')->length !== 2
+        || $xpath->query('//w:p[w:pPr/w:framePr[@w:lines="2"]]//w:r[w:t="A"]/w:rPr/w:color[@w:val="336699"]')->length !== 1
+        || $xpath->query('//w:p[w:pPr/w:framePr[@w:lines="3"]]//w:r[w:t="B"]/w:rPr/w:rFonts[@w:ascii="Tinos"]')->length !== 1
+        || $xpath->query('//w:hyperlink/w:r[w:t="☑"]')->length !== 1
+        || !str_contains($notes, 'The note survives.')
+        || !str_contains($font, 'Noto Sans') || !str_contains($font, 'Tinos')
+        || str_contains($doc, 'HOADrop_')) {
+        throw new RuntimeException('Word publishing lost drop caps, embedded fonts, or rich content.');
+    }
+    if (!$zip->close()) throw new RuntimeException('Cannot close Word drop-cap output.');
+    echo "PASS actual Word endpoint publishes editable drop caps with symbols, links, notes, and fonts\n";
     $result = $run(true);
     if (!empty($result['success']) || !str_contains($result['message'] ?? '', 'Regenerate the Composer autoloader')) {
         throw new RuntimeException('Missing style autoloading was not reported: ' . json_encode($result));

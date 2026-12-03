@@ -7897,6 +7897,12 @@ function prepareRmdDocument($assn_ID, $markdownPath, $yamlPath, $outputRmdPath, 
 
         $yamlContent = trim($yamlContent);
 
+        $yamlContent = preg_replace_callback(
+            '/^(titlepage[ \t]*:[ \t]*)([\'"]?)(yes|no)\2(?=[ \t]*(?:#|\r?$))/mi',
+            static fn($match) => $match[1] . (strtolower($match[3]) === 'yes' ? 'true' : 'false'),
+            $yamlContent
+        );
+
         // Strip any existing YAML front matter from the markdown file
         $markdownContent = strip_yaml_front_matter($markdownContent);
 

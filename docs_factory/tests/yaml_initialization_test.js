@@ -110,7 +110,7 @@ async function run() {
         getSelectedYamlPathForTemplate: () => yamlPath,
         document: { querySelector: () => null },
         appendExplicitModeFlags: data => data.append('forceAuthorMode', 'true'),
-        fetch: async (_url, { body }) => {
+        hoaFetch: async (_url, { body }) => {
             actions.push(body.get('action'));
             return { ok: true, json: async () => response };
         }

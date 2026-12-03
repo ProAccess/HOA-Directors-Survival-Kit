@@ -8,12 +8,63 @@ local stringify =
 
 local markdown_style_catalog
 local sandwich_used = false
+local dropcap_html_used = false
+local dropcap_latex_used = false
+local dropcap_html_fonts = {}
+
+local dropcap_fonts = {
+    sans = {family = 'Poppins', directory = 'Poppins', prefix = 'Poppins', pdf_prefix = 'poppins', variants = true},
+    serif = {family = 'Tinos', directory = 'Tinos', prefix = 'Tinos', pdf_prefix = 'tinos', variants = true},
+    decor = {family = 'Mea Culpa', directory = 'MeaCulpa', prefix = 'MeaCulpa', pdf_prefix = 'meaculpa'}
+}
+local dropcap_font_aliases = {
+    sans = 'sans', poppins = 'sans',
+    serif = 'serif', tinos = 'serif',
+    decor = 'decor', meaculpa = 'decor', ['mea culpa'] = 'decor'
+}
+
+local function dropcap_font_css()
+    local directory = PANDOC_SCRIPT_FILE:match('^(.*)/[^/]+$') or '.'
+    local variants = {
+        {'Regular', 'normal', 'normal'}, {'Bold', 'bold', 'normal'}
+    }
+    local rules = {}
+    for _, name in ipairs({'sans', 'serif', 'decor'}) do
+        if dropcap_html_fonts[name] then
+            local font = dropcap_fonts[name]
+            for index, variant in ipairs(variants) do
+                if index == 1 or font.variants then
+                    local path = directory .. '/../../../docker/fonts/' .. font.directory .. '/' ..
+                        font.prefix .. '-' .. variant[1] .. '.ttf'
+                    local file, openError = io.open(path, 'rb')
+                    if not file then
+                        error('HOA_MARKDOWN_STYLE_ERROR: Cannot read drop-cap font: ' .. tostring(openError), 0)
+                    end
+                    local bytes, readError = file:read('*a')
+                    local closed, closeError = file:close()
+                    if not bytes or not closed then
+                        error('HOA_MARKDOWN_STYLE_ERROR: Cannot read drop-cap font: ' ..
+                            tostring(readError or closeError), 0)
+                    end
+                    local ok, encoded = pcall(pandoc.pipe, 'base64', {}, bytes)
+                    if not ok then
+                        error('HOA_MARKDOWN_STYLE_ERROR: Cannot encode drop-cap font: ' .. tostring(encoded), 0)
+                    end
+                    table.insert(rules, string.format(
+                        '@font-face { font-family: "HOA Drop Cap %s"; font-style: %s; font-weight: %s; src: url(data:font/ttf;base64,%s) format("truetype"); }',
+                        font.family, variant[3], variant[2], encoded:gsub('%s', '')))
+                end
+            end
+        end
+    end
+    return table.concat(rules, '\n')
+end
 
 local function sandwich_definition()
     if markdown_style_catalog then
         return markdown_style_catalog
     end
-    local directory = (PANDOC_SCRIPT_FILE:match('^(.*)/[^/]+$') or '.') .. '/..'
+    local directory = PANDOC_SCRIPT_FILE:match('^(.*)/[^/]+$') or '.'
     local path = directory .. '/makeup_styles/markdown_styles.json'
     local file, openError = io.open(path, 'r')
     if not file then
@@ -143,9 +194,6 @@ end
 local function parse_style(str)
     local out = {}
     local cleaned = trim(str):gsub('“', '"'):gsub('”', '"'):gsub('‘', "'"):gsub('’', "'")
-    cleaned = cleaned:gsub(
-        '%f[%w][sS][tT][yY][lL][eE]%f[%W]',
-        '')
     cleaned = cleaned:gsub(
         '^[#.][%w_-]+%s*', '')
     cleaned = cleaned:gsub(
@@ -1641,6 +1689,20 @@ local function style_publication_tables(doc)
     return blocks(doc.blocks, default, nil)
 end
 
+local function append_latex_header(doc, header)
+    local items = pandoc.MetaList({})
+    local existing = doc.meta['header-includes']
+    if existing then
+        if existing.t == 'MetaList' then
+            for _, item in ipairs(existing) do items:insert(item) end
+        else
+            items:insert(existing)
+        end
+    end
+    items:insert(pandoc.MetaBlocks({pandoc.RawBlock('latex', header)}))
+    doc.meta['header-includes'] = items
+end
+
 function Pandoc(doc)
     -- Unconditional trace to confirm filter execution in logs
     io.stderr:write(
@@ -1662,6 +1724,41 @@ function Pandoc(doc)
     -- They will strip markers after applying styles, so avoid pre-stripping here.
 
     doc.blocks = style_publication_tables(doc)
+    if dropcap_html_used and FORMAT:match('html') then
+        table.insert(doc.blocks, 1, pandoc.RawBlock('html', '<style>\n' .. dropcap_font_css() .. [[
+.hoa-dropcap2 > p, .hoa-dropcap3 > p { display: flow-root; }
+.hoa-dropcap2 > p::first-letter, .hoa-dropcap3 > p::first-letter {
+  float: left;
+  line-height: .8;
+  margin-right: var(--hoa-dropcap-gap, .2em);
+}
+.hoa-dropcap-colored > p::first-letter { color: var(--hoa-dropcap-color); }
+.hoa-dropcap-font > p::first-letter { font-family: var(--hoa-dropcap-font); }
+.hoa-dropcap2 > p::first-letter { font-size: 2.7em; }
+.hoa-dropcap3 > p::first-letter { font-size: 4.2em; }
+@supports (initial-letter: 2) or (-webkit-initial-letter: 2) {
+  .hoa-dropcap2 > p::first-letter, .hoa-dropcap3 > p::first-letter {
+    float: none;
+    font-size: inherit;
+    line-height: inherit;
+  }
+  .hoa-dropcap2 > p::first-letter { -webkit-initial-letter: 2; initial-letter: 2; }
+  .hoa-dropcap3 > p::first-letter { -webkit-initial-letter: 3; initial-letter: 3; }
+}
+@supports (-webkit-initial-letter: 2) {
+  .hoa-dropcap-decor > p::first-letter {
+    -webkit-initial-letter: normal;
+    initial-letter: normal;
+    float: left;
+    line-height: .8;
+    margin-top: .1em;
+    margin-bottom: -.1em;
+  }
+  .hoa-dropcap2.hoa-dropcap-decor > p::first-letter { font-size: 2.7em; }
+  .hoa-dropcap3.hoa-dropcap-decor > p::first-letter { font-size: 4.2em; }
+}
+</style>]]))
+    end
     if sandwich_used and FORMAT:match('latex') then
         local definition = sandwich_definition()
         local path = definition.directory .. '/makeup_styles/sandwich/sandwich.tex'
@@ -1671,17 +1768,15 @@ function Pandoc(doc)
         local header = string.format(
             '\\def\\HOASandwichBorderEm{%.12f}\n\\def\\HOASandwichMarginEm{%.12f}\n\\input{\\detokenize{%s}}',
             definition.border_em, definition.pdf_margin_em, path)
-        local items = pandoc.MetaList({})
-        local existing = doc.meta['header-includes']
-        if existing then
-            if existing.t == 'MetaList' then
-                for _, item in ipairs(existing) do items:insert(item) end
-            else
-                items:insert(existing)
-            end
+        append_latex_header(doc, header)
+    end
+    if dropcap_latex_used and FORMAT:match('latex') then
+        local directory = PANDOC_SCRIPT_FILE:match('^(.*)/[^/]+$') or '.'
+        local path = directory .. '/makeup_styles/dropcap/dropcap.tex'
+        if path:find('[{}%%#\\\r\n]') then
+            error('HOA_MARKDOWN_STYLE_ERROR: The PDF drop-cap path contains unsupported characters.', 0)
         end
-        items:insert(pandoc.MetaBlocks({pandoc.RawBlock('latex', header)}))
-        doc.meta['header-includes'] = items
+        append_latex_header(doc, '\\input{\\detokenize{' .. path .. '}}')
     end
     return doc
 end
@@ -1829,7 +1924,7 @@ local function hoa_marker_hex(text)
 end
 
 local function wrap_docx(inlines,
-    spec, markers, paragraphStyle)
+    spec, markers, paragraphStyle, preserveInlines)
     if spec.color then
         spec.color =
             resolve_color(
@@ -1964,6 +2059,10 @@ local function wrap_docx(inlines,
         table.insert(pPrParts,
             spacing)
     end
+    if paragraphStyle and colorHex then
+        table.insert(pPrParts,
+            '<w:rPr><w:color w:val="' .. colorHex .. '"/></w:rPr>')
+    end
     local pPr = (#pPrParts > 0) and
                     ('<w:pPr>' ..
                         table.concat(
@@ -1976,7 +2075,7 @@ local function wrap_docx(inlines,
                 table.concat(rProps) ..
                 '</w:rPr>') or ''
 
-    if paragraphStyle or contains_hoa_symbol_marker(inlines) then
+    if paragraphStyle or preserveInlines or contains_hoa_symbol_marker(inlines) then
         hoa_symbol_paragraph_id = hoa_symbol_paragraph_id + 1
         if hoa_symbol_paragraph_id >= 2000000000 then
             error('Too many styled symbol paragraphs in one document.', 0)
@@ -2143,6 +2242,86 @@ local function is_standalone_formline(
         '^{formline[^}]*}$') ~= nil
 end
 
+local function split_dropcap_initial(inlines)
+    local openings = {['“']=true, ['‘']=true, ['«']=true, ['‹']=true,
+        ['"']=true, ["'"]=true, ['(']=true, ['[']=true, ['{']=true}
+    local found, finished, initialCode = false, false, nil
+    local function combining(code)
+        return (code >= 0x300 and code <= 0x36f)
+            or (code >= 0x1ab0 and code <= 0x1aff)
+            or (code >= 0x1dc0 and code <= 0x1dff)
+            or (code >= 0x20d0 and code <= 0x20ff)
+            or (code >= 0xfe20 and code <= 0xfe2f)
+    end
+    local function split(items)
+        local initial, remainder = {}, {}
+        for _, inline in ipairs(items) do
+            if finished then
+                table.insert(remainder, inline)
+            elseif inline.t == 'Str' then
+                local first, rest = {}, {}
+                for _, code in utf8.codes(inline.text) do
+                    local char = utf8.char(code)
+                    if finished then
+                        table.insert(rest, char)
+                    elseif not found and openings[char] then
+                        table.insert(first, char)
+                    elseif not found then
+                        if pandoc.text.upper(char) == pandoc.text.lower(char) then
+                            error('HOA_MARKDOWN_STYLE_ERROR: A PDF drop cap must start with a cased letter.', 0)
+                        end
+                        found = true
+                        initialCode = code
+                        table.insert(first, char)
+                    elseif combining(code) then
+                        error('HOA_MARKDOWN_STYLE_ERROR: PDF drop caps require precomposed accented initials.', 0)
+                    else
+                        finished = true
+                        table.insert(rest, char)
+                    end
+                end
+                if #first > 0 then table.insert(initial, pandoc.Str(table.concat(first))) end
+                if #rest > 0 then table.insert(remainder, pandoc.Str(table.concat(rest))) end
+            elseif inline.t == 'Quoted' then
+                local single = inline.quotetype == 'SingleQuote'
+                local content = {pandoc.Str(single and '‘' or '“')}
+                for _, item in ipairs(inline.content) do table.insert(content, item) end
+                table.insert(content, pandoc.Str(single and '’' or '”'))
+                local left, right = split(content)
+                for _, item in ipairs(left) do table.insert(initial, item) end
+                for _, item in ipairs(right) do table.insert(remainder, item) end
+            elseif inline.t == 'Emph' or inline.t == 'Strong'
+                or inline.t == 'Strikeout' or inline.t == 'SmallCaps'
+                or inline.t == 'Span' then
+                local left, right = split(inline.content)
+                if #left > 0 then
+                    local copy = inline:clone()
+                    copy.content = left
+                    table.insert(initial, copy)
+                end
+                if #right > 0 then
+                    local copy = inline:clone()
+                    copy.content = right
+                    table.insert(remainder, copy)
+                end
+            elseif not found and (inline.t == 'Space' or inline.t == 'SoftBreak') and #initial == 0 then
+                -- Whitespace between a leading style marker and the paragraph is not printed.
+            elseif found then
+                finished = true
+                table.insert(remainder, inline)
+            else
+                error('HOA_MARKDOWN_STYLE_ERROR: A PDF drop cap cannot begin with ' .. inline.t .. '.', 0)
+            end
+        end
+        return initial, remainder
+    end
+    local initial, remainder = split(inlines)
+    if not found then
+        error('HOA_MARKDOWN_STYLE_ERROR: A PDF drop cap needs an initial letter.', 0)
+    end
+    return initial, remainder, initialCode
+end
+
 local function apply_makeup_to_para(
     para)
     -- Pre-parse style marker (if any) to propagate lineheight to formlines
@@ -2250,16 +2429,36 @@ local function apply_makeup_to_para(
         parse_style(
             markers[1]:gsub('^%{',
                 ''):gsub('%}$', ''))
+    for key in pairs(parsed) do
+        if key:match('^dropcap%.') then
+            if not parsed.pstyle or not parsed.pstyle:lower():match('^dropcap[23]$') then
+                error('HOA_MARKDOWN_STYLE_ERROR: Drop-cap options require pstyle=dropcap2 or pstyle=dropcap3.', 0)
+            end
+            if key ~= 'dropcap.color' and key ~= 'dropcap.font' then
+                error('HOA_MARKDOWN_STYLE_ERROR: Unknown drop-cap option "' .. key .. '".', 0)
+            end
+        end
+    end
     for index, marker in ipairs(markers) do
         if marker:lower():match('%f[%w]pstyle%f[%W]') and
             (index ~= 1 or not parsed.pstyle) then
             error('HOA_MARKDOWN_STYLE_ERROR: Put a valid pstyle in the first style marker.', 0)
+        end
+        if index ~= 1 then
+            for key in pairs(parse_style(marker)) do
+                if key:match('^dropcap%.') then
+                    error('HOA_MARKDOWN_STYLE_ERROR: Put drop-cap options in the first style marker.', 0)
+                end
+            end
         end
     end
     local newInlines =
         strip_markers_from_inlines(
             para.content, markers)
     if #newInlines == 0 then
+        if parsed.pstyle and parsed.pstyle:lower():match('^dropcap[23]$') then
+            error('HOA_MARKDOWN_STYLE_ERROR: A drop cap needs an initial letter.', 0)
+        end
         return pandoc.Null()
     end
 
@@ -2281,6 +2480,147 @@ local function apply_makeup_to_para(
     end
 
     if parsed.pstyle then
+        local paragraphStyle = parsed.pstyle:lower()
+        if paragraphStyle == 'dropcap2' or paragraphStyle == 'dropcap3' then
+            local initialFont
+            if parsed['dropcap.font'] then
+                initialFont = dropcap_font_aliases[parsed['dropcap.font']:lower()]
+                if not initialFont then
+                    error('HOA_MARKDOWN_STYLE_ERROR: Unknown drop-cap font "' .. parsed['dropcap.font'] .. '".', 0)
+                end
+                if not FORMAT:match('html') and not FORMAT:match('latex') and not FORMAT:match('docx') then
+                    error('HOA_MARKDOWN_STYLE_ERROR: The dropcap.font option is supported only in HTML, PDF, and Word.', 0)
+                end
+            end
+            local initialColor
+            if parsed['dropcap.color'] then
+                initialColor = normalize_color_hex(resolve_color(parsed['dropcap.color']))
+                if not initialColor then
+                    error('HOA_MARKDOWN_STYLE_ERROR: Invalid drop-cap color.', 0)
+                end
+            end
+            if FORMAT:match('html') then
+                dropcap_html_used = true
+                local style = build_html_style(parsed)
+                local classes = {'hoa-' .. paragraphStyle}
+                if initialColor then
+                    style = style .. (style ~= '' and ';' or '') .. '--hoa-dropcap-color:#' .. initialColor
+                    table.insert(classes, 'hoa-dropcap-colored')
+                end
+                if initialFont then
+                    dropcap_html_fonts[initialFont] = true
+                    style = style .. (style ~= '' and ';' or '') ..
+                        '--hoa-dropcap-font:"HOA Drop Cap ' .. dropcap_fonts[initialFont].family .. '"'
+                    if initialFont == 'sans' or initialFont == 'serif' then
+                        style = style .. ';--hoa-dropcap-gap:.05em'
+                    elseif initialFont == 'decor' then
+                        table.insert(classes, 'hoa-dropcap-decor')
+                    end
+                    table.insert(classes, 'hoa-dropcap-font')
+                end
+                return pandoc.Div({pandoc.Para(newInlines)},
+                    pandoc.Attr('', classes, {style = style}))
+            elseif FORMAT:match('latex') then
+                if parsed.align and parsed.align ~= 'left' then
+                    error('HOA_MARKDOWN_STYLE_ERROR: PDF drop caps do not support this alignment.', 0)
+                end
+                if format_specific_offset(parsed) then
+                    error('HOA_MARKDOWN_STYLE_ERROR: PDF drop caps do not support paragraph offsets.', 0)
+                end
+                local sizePre, sizePost = latex_size_wrappers(parsed.size)
+                local linePre, linePost = latex_lineheight_wrappers(parsed.lineheight)
+                if parsed.size and not sizePre then
+                    error('HOA_MARKDOWN_STYLE_ERROR: Invalid PDF drop-cap font size.', 0)
+                end
+                if parsed.lineheight and not linePre then
+                    error('HOA_MARKDOWN_STYLE_ERROR: Invalid PDF drop-cap line height.', 0)
+                end
+                local initial, remainder, initialCode = split_dropcap_initial(newInlines)
+                if initialFont == 'decor' then
+                    local function contains_emphasis(inlines)
+                        for _, inline in ipairs(inlines) do
+                            if inline.t == 'Strong' or inline.t == 'Emph'
+                                or (inline.content and contains_emphasis(inline.content)) then
+                                return true
+                            end
+                        end
+                        return false
+                    end
+                    if parsed.weight == 'bold' or parsed.style == 'italic' or contains_emphasis(initial) then
+                        error('HOA_MARKDOWN_STYLE_ERROR: The decorative PDF drop-cap font has no bold or italic face.', 0)
+                    end
+                end
+                local lines = paragraphStyle:sub(-1)
+                local before = '\\begingroup' .. (sizePre or '') .. (linePre or '')
+                if parsed.align == 'left' then before = before .. '\\raggedright ' end
+                if parsed.weight == 'bold' then before = before .. '\\bfseries ' end
+                if parsed.style == 'italic' then before = before .. '\\itshape ' end
+                if parsed.color then
+                    local color = normalize_color_hex(resolve_color(parsed.color))
+                    if not color then
+                        error('HOA_MARKDOWN_STYLE_ERROR: Invalid PDF drop-cap color.', 0)
+                    end
+                    before = before .. '\\color[HTML]{' .. color .. '}'
+                end
+                local content = pandoc.List({pandoc.RawInline('latex', before .. '\\HOADropCap{' .. lines .. '}{')})
+                if initialFont then
+                    local font = dropcap_fonts[initialFont]
+                    local directory = PANDOC_SCRIPT_FILE:match('^(.*)/[^/]+$') or '.'
+                    if directory:sub(1, 1) ~= '/' then
+                        directory = pandoc.system.get_working_directory() .. '/' .. directory
+                    end
+                    local path = directory .. '/makeup_styles/dropcap/pdf_fonts/'
+                    if path:find('[{}%%#\\\r\n]') then
+                        error('HOA_MARKDOWN_STYLE_ERROR: The PDF drop-cap font path contains unsupported characters.', 0)
+                    end
+                    content:insert(pandoc.RawInline('latex', '{\\HOAInitialFont{' .. initialFont ..
+                        '}{\\detokenize{' .. path .. '}}{hoa-dropcap-' .. font.pdf_prefix .. '}{' ..
+                        (font.variants and 'bold}{italic}{bolditalic' or 'regular}{regular}{regular') ..
+                        '}\\HOARequireInitialGlyph{' .. initialCode .. '}'))
+                end
+                if initialColor then
+                    content:insert(pandoc.RawInline('latex', '\\textcolor[HTML]{' .. initialColor .. '}{'))
+                end
+                for _, inline in ipairs(initial) do content:insert(inline) end
+                if initialFont == 'decor' then
+                    content:insert(pandoc.RawInline('latex', '\\HOADropCapOverhang{' .. initialCode .. '}'))
+                end
+                if initialColor then content:insert(pandoc.RawInline('latex', '}')) end
+                if initialFont then content:insert(pandoc.RawInline('latex', '}')) end
+                content:insert(pandoc.RawInline('latex', '}{'))
+                for _, inline in ipairs(initial) do content:insert(inline) end
+                content:insert(pandoc.RawInline('latex', '}'))
+                for _, inline in ipairs(remainder) do content:insert(inline) end
+                content:insert(pandoc.RawInline('latex', '\\HOADropCapEnd{' .. lines .. '}' ..
+                    (linePost or '') .. (sizePost or '') .. '\\endgroup'))
+                dropcap_latex_used = true
+                return pandoc.Para(content)
+            elseif FORMAT:match('docx') then
+                if parsed.align and parsed.align ~= 'left' then
+                    error('HOA_MARKDOWN_STYLE_ERROR: Word drop caps do not support this alignment.', 0)
+                end
+                if format_specific_offset(parsed) then
+                    error('HOA_MARKDOWN_STYLE_ERROR: Word drop caps do not support paragraph offsets.', 0)
+                end
+                local initial, remainder = split_dropcap_initial(newInlines)
+                hoa_symbol_paragraph_id = hoa_symbol_paragraph_id + 1
+                if hoa_symbol_paragraph_id >= 2000000000 then
+                    error('Too many styled Word paragraphs in one document.', 0)
+                end
+                local id = tostring(hoa_symbol_paragraph_id)
+                local payload = hoa_marker_hex(paragraphStyle:sub(-1) .. '|' ..
+                    (initialFont or 'noto') .. '|' .. (initialColor or ''))
+                local content = pandoc.List()
+                content:insert(pandoc.RawInline('openxml',
+                    '<w:bookmarkStart w:id="' .. id .. '" w:name="HOADrop_' .. payload .. '"/>'))
+                for _, inline in ipairs(initial) do content:insert(inline) end
+                content:insert(pandoc.RawInline('openxml', '<w:bookmarkEnd w:id="' .. id .. '"/>'))
+                for _, inline in ipairs(remainder) do content:insert(inline) end
+                parsed.pstyle = nil
+                return wrap_docx(content, parsed, markers, nil, true)
+            end
+            error('HOA_MARKDOWN_STYLE_ERROR: The ' .. paragraphStyle .. ' style is not supported for ' .. FORMAT .. '.', 0)
+        end
         if parsed.pstyle:lower() ~= 'sandwich' then
             error('HOA_MARKDOWN_STYLE_ERROR: Unknown paragraph style "' .. parsed.pstyle .. '".', 0)
         end
@@ -2290,7 +2630,7 @@ local function apply_makeup_to_para(
         local definition = sandwich_definition()
         if FORMAT:match('html') then
             local style = string.format(
-                'display:inline-block;box-sizing:border-box;max-width:100%%;text-align:center;overflow-wrap:anywhere;border-top:%.12fem solid currentColor;border-bottom:%.12fem solid currentColor;padding:%.12fem 0;',
+                'display:inline-block;box-sizing:border-box;max-width:100%%;text-align:center;overflow-wrap:anywhere;line-height:normal;border-top:%.12fem solid currentColor;border-bottom:%.12fem solid currentColor;padding:%.12fem 0;',
                 definition.border_em, definition.border_em, definition.html_padding_em)
             style = style .. build_html_style(parsed)
             local span = pandoc.Span(newInlines, pandoc.Attr('', {'hoa-sandwich'}, {style = style}))
@@ -2310,6 +2650,9 @@ local function apply_makeup_to_para(
             local before = '\\begingroup' .. (sizePre or '') .. (linePre or '')
             if spec.weight == 'bold' then before = before .. '\\bfseries ' end
             if spec.style == 'italic' then before = before .. '\\itshape ' end
+            local color = normalize_color_hex(resolve_color(spec.color))
+            if color then before = before .. '\\color[HTML]{' .. color .. '}' end
+            spec.color = nil
             spec.size, spec.lineheight, spec.weight, spec.style, spec.align, spec.pstyle = nil, nil, nil, nil, nil, nil
             local blocks = wrap_latex(newInlines, spec)
             if #blocks ~= 1 or blocks[1].t ~= 'Para' then
@@ -2423,6 +2766,11 @@ local function apply_makeup_to_header(
         if marker:lower():match('%f[%w]pstyle%f[%W]') then
             error('HOA_MARKDOWN_STYLE_ERROR: Paragraph styles cannot be applied to headings.', 0)
         end
+        for key in pairs(parse_style(marker)) do
+            if key:match('^dropcap%.') then
+                error('HOA_MARKDOWN_STYLE_ERROR: Drop-cap options cannot be applied to headings.', 0)
+            end
+        end
     end
     local newInlines =
         strip_markers_from_inlines(
@@ -2519,6 +2867,12 @@ local function apply_makeup_to_header(
             header.level, applied,
             header.attr)
     elseif FORMAT:match('docx') then
+        if parsed.style == 'italic' then
+            newInlines = pandoc.walk_block(pandoc.Plain(newInlines), {
+                Emph = function(emphasis) return emphasis.content end
+            }).content
+            newInlines = pandoc.List({pandoc.Emph(newInlines)})
+        end
         return pandoc.Header(
             header.level,
             newInlines, header.attr)
@@ -2552,7 +2906,18 @@ function Plain(el)
     return nil
 end
 
-return {{Para=Para, Plain=Plain,
+local function reject_list_paragraph_styles(list)
+    local function check(block)
+        local marker = style_marker_text(block.content):match('%{[^}]*style[^}]*%}')
+        if marker and marker:lower():match('%f[%w]pstyle%f[%W]') then
+            error('HOA_MARKDOWN_STYLE_ERROR: Paragraph styles cannot be applied to list items.', 0)
+        end
+    end
+    pandoc.walk_block(list, {Para=check, Plain=check})
+end
+
+return {{Meta=Meta}, {BulletList=reject_list_paragraph_styles, OrderedList=reject_list_paragraph_styles},
+    {Para=Para, Plain=Plain,
     Header=apply_makeup_to_header,
     Str=handle_formline_inline,
     RawInline=handle_formline_inline,

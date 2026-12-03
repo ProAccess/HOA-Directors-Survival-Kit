@@ -142,6 +142,8 @@ case "$args" in
     *"ps --status running --services"*)
         [[ -z "${FAKE_PS_FAIL:-}" ]] || { echo "connection refused" >&2; exit 255; }
         [[ -n "${FAKE_NOT_RUNNING:-}" ]] || echo web ;;
+    *"composer dump-autoload"*)
+        [[ -z "${FAKE_AUTOLOAD_FAIL:-}" ]] || exit 1 ;;
     *"migrate.php apply"*)
         [[ -z "${FAKE_MIGRATE_FAIL:-}" ]] || exit 1
         echo "All pending migrations applied." ;;
@@ -202,6 +204,7 @@ echo
 echo "B: live deploy"
 : > "$FAKE_LOG"
 "$LOCAL/deploy.sh" --live --yes > "$SANDBOX/out1" 2>&1
+check 'grep -q "composer dump-autoload --no-dev --optimize --no-interaction" "$FAKE_LOG"' 'live deploy regenerates the Composer autoloader'
 check '[[ "$(cat "$CODE/pages/app.php")" == v2 && -f "$CODE/pages/new.php" && ! -e "$CODE/pages/stray.php" ]]' 'code is synced and stray code removed'
 check '[[ "$(cat "$CODE/docs_factory/userfiles/assoc9/doc.md")" == "member document" ]]' 'member documents untouched'
 check '[[ -f "$CODE/docs_factory/publications/authors/2/templates/Other/Other.md" && -f "$CODE/docs_factory/authorfiles/2/profile.json" ]]' 'other authors'"'"' publications and files untouched'
@@ -409,6 +412,9 @@ check 'grep -q learned "$DATA/ai_state/extraction_calibration.json" && grep -q l
 
 echo
 echo "G: conversion check after deploy"
+: > "$FAKE_LOG"
+if out=$(FAKE_AUTOLOAD_FAIL=1 "$LOCAL/deploy.sh" --live --yes 2>&1); then fail 'a failed Composer autoloader update fails the deploy'; fi
+check 'grep -q "Composer autoloader regeneration FAILED" <<<"$out" && ! grep -q "migrate.php apply" "$FAKE_LOG" && ! grep -q "render_check.php" "$FAKE_LOG"' 'autoload failure is explicit and stops migrations and checks'
 out=$("$LOCAL/deploy.sh" --live --yes 2>&1)
 check 'grep -q "PDF:      OK" <<<"$out" && grep -q "Deploy complete" <<<"$out"' 'deploy builds the sample document as the web user, without HOME'
 if out=$(FAKE_RENDER_FAIL=1 "$LOCAL/deploy.sh" --live --yes 2>&1); then fail 'a failed conversion check fails the deploy'; fi
