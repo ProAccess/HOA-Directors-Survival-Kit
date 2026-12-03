@@ -438,9 +438,17 @@ Create Documents, CLI promotion, administrator settings, and retirement cancella
 
 In Publication Properties, Table of Contents defaults to checked when neither
 the selected output format nor the top-level YAML defines `toc`. An explicit
-`false` remains unchecked. Saving writes the top-level setting and updates the
-selected format's existing output block, since format-specific values take
-precedence when loading and publishing. Other formats' overrides are preserved.
+`false` remains unchecked. Saving applies the choice to all formats by updating
+the top-level setting and existing format-specific TOC settings. Existing YAML
+with differing format-specific settings retains those differences until saved.
+The HTML proof preview continues to show its navigation TOC.
+
+Word output without a cover omits the generated title block; title and date
+remain in Publication Properties.
+
+Run `node docs_factory/tests/publication_toc_test.js` and
+`php docs_factory/tests/publication_toc_endpoint_test.php` for setting and
+rendered-output regressions.
 
 ## Cover artwork in published files
 

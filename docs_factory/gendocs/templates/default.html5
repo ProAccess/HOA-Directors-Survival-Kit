@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="$lang$" xml:lang="$lang$" $if(dir)$ dir="$dir$" $endif$>
 <head>
-  $if(toc_float)$
+  $if(toc)$$if(toc_float)$
   <style>
     /* Enhanced floating TOC styling */
     #TOC {
@@ -21,7 +21,7 @@
       padding-left: 20px !important;
     }
   </style>
-  $endif$
+  $endif$$endif$
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />

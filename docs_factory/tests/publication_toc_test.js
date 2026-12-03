@@ -23,7 +23,7 @@ const context = vm.createContext({
         dataset: {},
         querySelector: () => ({ value: format }),
     }) },
-    fetch: async () => ({
+    hoaFetch: async () => ({
         ok: true,
         json: async () => ({ success: true, data: stored }),
     }),
@@ -52,7 +52,7 @@ async function run() {
         format = selected;
         const data = structuredClone(original);
         for (const enabled of [false, true, false]) {
-            context.savePublicationTocSetting(data, enabled, selected);
+            context.savePublicationTocSetting(data, enabled);
             stored = yaml.dump(data);
             const restored = await context.loadYamlData('test', 'Handbook', 'Handbook/main.md');
             assert.equal(restored.toc, enabled, `${selected}: save/reopen ${enabled}`);
@@ -61,7 +61,7 @@ async function run() {
             assert.equal(parsed.output[key].toc, enabled, 'renderer receives the saved setting');
             assert.equal(parsed.output.word_document.reference_docx, 'reference.dotx');
             for (const other of Object.keys(parsed.output).filter(name => name !== key)) {
-                assert.equal(parsed.output[other].toc, true, 'other format overrides remain unchanged');
+                assert.equal(parsed.output[other].toc, enabled, 'other formats follow the saved setting');
             }
         }
     }
@@ -76,13 +76,13 @@ async function run() {
     stored = yaml.dump({ toc: true, output: { word_document: { toc: false } } });
     assert.equal((await context.loadYamlData('test', 'Handbook')).toc, false, 'explicit format false beats global true');
     const noOutput = {};
-    context.savePublicationTocSetting(noOutput, false, 'html');
+    context.savePublicationTocSetting(noOutput, false);
     assert.equal(noOutput.toc, false);
     assert.equal(noOutput.output, undefined, 'no unnecessary output configuration is created');
 
     // Both modal save paths must use the same precedence-aware writer.
-    assert.match(source, /savePublicationTocSetting\(yamlData, getCheckboxValue\('modal_yamlToc'\), lastSelection\.formatKey\)/);
-    assert.match(source, /savePublicationTocSetting\(fullYamlObj, yamlData\.toc \?\? true, getLastPublicationSelection\(\)\?\.formatKey\)/);
-    console.log('PASS TOC defaults, true/false save/reopen in all formats, inheritance, and format preservation');
+    assert.match(source, /savePublicationTocSetting\(yamlData, getCheckboxValue\('modal_yamlToc'\)\)/);
+    assert.match(source, /savePublicationTocSetting\(fullYamlObj, yamlData\.toc \?\? true\)/);
+    console.log('PASS TOC defaults, global save/reopen in all formats, and inheritance');
 }
 run().catch(error => { console.error(error); process.exitCode = 1; });

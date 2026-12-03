@@ -1555,12 +1555,12 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         return defaultValue;
     }
 
-    function savePublicationTocSetting(yamlObj, enabled, selectedFormat) {
-        const formatKey = PUBLISH_CONFIG.supported_formats[selectedFormat]?.format || 'html_document';
+    function savePublicationTocSetting(yamlObj, enabled) {
         yamlObj.toc = enabled;
-        // Format-specific values take precedence both when loading and rendering.
-        if (yamlObj.output?.[formatKey] && typeof yamlObj.output[formatKey] === 'object') {
-            yamlObj.output[formatKey].toc = enabled;
+        for (const formatKey of ['html_document', 'pdf_document', 'word_document', 'latex_document']) {
+            if (yamlObj.output?.[formatKey] && typeof yamlObj.output[formatKey] === 'object') {
+                yamlObj.output[formatKey].toc = enabled;
+            }
         }
     }
 
@@ -3793,7 +3793,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             // Only add titlepage for formats that support it (pdf, latex)
             // Always add these standard properties
             outputBlock.toc = formValues.toc;
-            savePublicationTocSetting(yamlOutputObject, formValues.toc, selectedFormat);
+            savePublicationTocSetting(yamlOutputObject, formValues.toc);
             outputBlock.toc_depth = formValues.tocDepth;
 
             // Handle properties that are only valid for certain formats to avoid errors
@@ -10767,7 +10767,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             yamlData.accent_color = getElementValue('modal_accentColor').trim();
             yamlData.accent_palette = buildAccentPalette(yamlData.accent_color || ACCENT_DEFAULT);
 
-            savePublicationTocSetting(yamlData, getCheckboxValue('modal_yamlToc'), lastSelection.formatKey);
+            savePublicationTocSetting(yamlData, getCheckboxValue('modal_yamlToc'));
             yamlData.toc_separate = getCheckboxValue('modal_yamlTocSeparate');
             yamlData.toc_depth = parseInt(getElementValue('modal_yamlTocLevels', '3'), 10) || 3;
             yamlData.toc_float = getCheckboxValue('modal_yamlTocFloat');
@@ -11468,7 +11468,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap; margin-bottom:8px;">
                     <label for="modal_prePublished" style="font-size:0.85em; font-weight:600;"
                            data-toggle="tooltip" data-placement="top"
-                           title="Offer existing Word or PDF files for download instead of creating a document.">
+                           title="Document already is in final form, requires no customization or publication, and is ready for download in Word or PDF format.">
                         <input type="checkbox" id="modal_prePublished" onchange="document.getElementById('modal_availableDownloads').onDeliveryChanged?.()">
                         Pre-published
                     </label>
@@ -16378,7 +16378,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 fullYamlObj.special_author_overrides = yamlData.special_author_overrides;
             }
 
-            savePublicationTocSetting(fullYamlObj, yamlData.toc ?? true, getLastPublicationSelection()?.formatKey);
+            savePublicationTocSetting(fullYamlObj, yamlData.toc ?? true);
             fullYamlObj.toc_separate = yamlData.tocSeparate || false;
             fullYamlObj.toc_depth = yamlData.tocLevels || '3';
             fullYamlObj.toc_float = yamlData.tocFloat || false;

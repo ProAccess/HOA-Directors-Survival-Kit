@@ -1396,7 +1396,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 . json_encode($pdfSymbolFilterArg, JSON_UNESCAPED_SLASHES) . ", "
                 . json_encode($pdfSymbolHeaderArg, JSON_UNESCAPED_SLASHES) . ", "
                 . json_encode($pdfStyleHeaderArg, JSON_UNESCAPED_SLASHES)
-                . ", '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua', '--lua-filter=../../../../gendocs/lua_filters/index.lua', '" . $indexFeatureMetaArg . "')";
+                . ", '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua', '--lua-filter=../../../../gendocs/lua_filters/index.lua', '" . $indexFeatureMetaArg . "', hoa_toc_metadata)";
 
             $rExpression = sprintf(
                 "tryCatch({
@@ -1440,6 +1440,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 source(%s)
                 renderMarkdownStylePdf('%s', rmarkdown::pdf_document(
                                      keep_tex = %s,
+                                     toc = hoa_toc,
+                                     toc_depth = hoa_toc_depth,
                                      template = '%s',
                                      includes = rmarkdown::includes(in_header = '%s'),
                                      pandoc_args = %s
@@ -2122,16 +2124,19 @@ LUA;
                 array_unshift($docxPandocArgs, $chapterLinkFilterArg);
                 $docxPandocArgs[] = '--metadata=author=';
                 $docxPandocArgs[] = '--metadata=author-meta=';
+                if ($coverMeta['enabled'] === false) {
+                    $docxPandocArgs[] = '--lua-filter=' . dirname(__DIR__) . '/gendocs/lua_filters/word-body-boundary.lua';
+                }
                 if (!empty($docxCoverTitleBlockFilter)) {
                     $docxPandocArgs[] = '--lua-filter=' . $docxCoverTitleBlockFilter;
                 }
-                $pandocArgsList = "c('" . implode("','", array_map("addslashes", $docxPandocArgs)) . "')";
+                $pandocArgsList = "c('" . implode("','", array_map("addslashes", $docxPandocArgs)) . "', hoa_toc_metadata)";
 
                 if ($selectedRef) {
                     log_verbose_msg("Using DOCX reference_docx: " . $selectedRef);
                     add_debug_output($response, "DOCX using reference_docx=" . $selectedRef);
                     $rExpression = sprintf(
-                        "tryCatch({\n                rmarkdown::render('%s', output_format = rmarkdown::word_document(reference_docx = '%s', pandoc_args = %s))\n            }, error = function(e) {\n                tryCatch({\n                    err_msg <- if(is.character(e\$message)) e\$message else paste('Error:', as.character(e))\n                    cat('CONVERSION ERROR:', err_msg, '\\n')\n                }, error = function(nested_error) {\n                    cat('CONVERSION ERROR: Failed to process document. Check YAML structure.\\n')\n                })\n                quit(status = 1)\n            })",
+                        "tryCatch({\n                rmarkdown::render('%s', output_format = rmarkdown::word_document(reference_docx = '%s', toc = hoa_toc, toc_depth = hoa_toc_depth, pandoc_args = %s))\n            }, error = function(e) {\n                tryCatch({\n                    err_msg <- if(is.character(e\$message)) e\$message else paste('Error:', as.character(e))\n                    cat('CONVERSION ERROR:', err_msg, '\\n')\n                }, error = function(nested_error) {\n                    cat('CONVERSION ERROR: Failed to process document. Check YAML structure.\\n')\n                })\n                quit(status = 1)\n            })",
                         $rInputPath,
                         $selectedRef,
                         $pandocArgsList
@@ -2140,12 +2145,12 @@ LUA;
                     log_verbose_msg("No DOCX reference template found; rendering without reference_docx");
                     $response['debug_output'][] = "DOCX rendering without reference_docx";
                     $rExpression = sprintf(
-                        "tryCatch({\n                rmarkdown::render('%s', output_format = rmarkdown::word_document(pandoc_args = %s))\n            }, error = function(e) {\n                tryCatch({\n                    err_msg <- if(is.character(e\$message)) e\$message else paste('Error:', as.character(e))\n                    cat('CONVERSION ERROR:', err_msg, '\\n')\n                }, error = function(nested_error) {\n                    cat('CONVERSION ERROR: Failed to process document. Check YAML structure.\\n')\n                })\n                quit(status = 1)\n            })",
+                        "tryCatch({\n                rmarkdown::render('%s', output_format = rmarkdown::word_document(toc = hoa_toc, toc_depth = hoa_toc_depth, pandoc_args = %s))\n            }, error = function(e) {\n                tryCatch({\n                    err_msg <- if(is.character(e\$message)) e\$message else paste('Error:', as.character(e))\n                    cat('CONVERSION ERROR:', err_msg, '\\n')\n                }, error = function(nested_error) {\n                    cat('CONVERSION ERROR: Failed to process document. Check YAML structure.\\n')\n                })\n                quit(status = 1)\n            })",
                         $rInputPath,
                         $pandocArgsList
                     );
                 }
-            } elseif ($format === 'html_document' && ($yamlFrontMatter && isset($yamlFrontMatter['output']['html_document']) || $isProof)) {
+            } elseif ($format === 'html_document') {
                 // For HTML with special YAML configuration (like toc_float), use YAML front matter
                 if ($isProof) {
                     $rExpression = sprintf(
@@ -2172,7 +2177,10 @@ LUA;
                 } else {
                     $rExpression = sprintf(
                         "tryCatch({
-                    rmarkdown::render('%s', output_options = list(self_contained = FALSE, pandoc_args = chapter_link_args))
+                    rmarkdown::render('%s', output_format = 'html_document', output_options = c(
+                        list(self_contained = FALSE, pandoc_args = chapter_link_args, toc = hoa_toc),
+                        if (!hoa_toc) list(toc_float = FALSE) else list()
+                    ))
                 }, error = function(e) {
                     # More robust error handling with better pattern matching
                     tryCatch({
@@ -2241,15 +2249,24 @@ LUA;
                 . '}' . "\n"
                 . 'chapter_link_yaml_args <- chapter_link_yaml_args[keep]' . "\n"
             : '';
-        $rExpression = 'chapter_link_yaml <- rmarkdown:::yaml_front_matter('
+        $rTocSetup = 'chapter_link_yaml <- rmarkdown:::yaml_front_matter('
             . json_encode($rInputPath, JSON_UNESCAPED_SLASHES) . ')' . "\n"
             . 'chapter_link_output <- if (is.list(chapter_link_yaml$output)) chapter_link_yaml$output[['
             . json_encode($format) . ']] else NULL' . "\n"
+            . 'hoa_toc <- if (is.list(chapter_link_output) && !is.null(chapter_link_output$toc)) chapter_link_output$toc else chapter_link_yaml$toc' . "\n"
+            . 'if (is.null(hoa_toc)) hoa_toc <- TRUE' . "\n"
+            . 'if (is.character(hoa_toc) && length(hoa_toc) == 1L && tolower(hoa_toc) %in% c("true", "false")) hoa_toc <- tolower(hoa_toc) == "true"' . "\n"
+            . 'if (!is.logical(hoa_toc) || length(hoa_toc) != 1L || is.na(hoa_toc)) stop("Invalid table of contents setting in YAML")' . "\n"
+            . ($isProof && $format === 'html_document' ? 'hoa_toc <- TRUE' . "\n" : '')
+            . 'hoa_toc_depth <- if (is.list(chapter_link_output) && !is.null(chapter_link_output$toc_depth)) chapter_link_output$toc_depth else chapter_link_yaml$toc_depth' . "\n"
+            . 'if (is.null(hoa_toc_depth)) hoa_toc_depth <- 3' . "\n"
+            . 'hoa_toc_metadata <- paste0("--metadata=toc=", tolower(as.character(hoa_toc)))' . "\n";
+        $rExpression = $rTocSetup
             . 'chapter_link_yaml_args <- c(unlist(chapter_link_yaml$pandoc_args), '
             . 'if (is.list(chapter_link_output)) unlist(chapter_link_output$pandoc_args) else NULL)' . "\n"
             . $symbolYamlDedup
             . 'chapter_link_args <- c(' . json_encode($chapterLinkFilterArg, JSON_UNESCAPED_SLASHES) . $htmlSymbolArg
-            . ', chapter_link_yaml_args)' . "\n"
+            . ', chapter_link_yaml_args, hoa_toc_metadata)' . "\n"
             . $rExpression;
         $escapedRExpression = escapeshellarg($rExpression);
         $command = $rExecutablePath . " -e " . $escapedRExpression;
@@ -2518,10 +2535,12 @@ LUA;
                 renderMarkdownStylePdf('%s',
                                  rmarkdown::pdf_document(
                                      keep_tex = %s,
+                                     toc = hoa_toc,
+                                     toc_depth = hoa_toc_depth,
                                      template = '%s',
                                      includes = rmarkdown::includes(in_header = '%s'),
                                      latex_engine = 'xelatex',
-                                     pandoc_args = c(%s, '--pdf-engine-opt=-shell-escape', '--lua-filter=../../../../gendocs/lua_filters/place-image.lua', '--lua-filter=../../../../gendocs/lua_filters/makeup.lua', %s, %s, %s, '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua', '--lua-filter=../../../../gendocs/lua_filters/index.lua', %s)
+                                     pandoc_args = c(%s, '--pdf-engine-opt=-shell-escape', '--lua-filter=../../../../gendocs/lua_filters/place-image.lua', '--lua-filter=../../../../gendocs/lua_filters/makeup.lua', %s, %s, %s, '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua', '--lua-filter=../../../../gendocs/lua_filters/index.lua', %s, hoa_toc_metadata)
                                  ), %s, validateSandwichPdf, %s)
             }, error = function(e) {
                 cat('RECOVERY ERROR:', e\$message, '\\n')
@@ -2543,7 +2562,7 @@ LUA;
                 json_encode($pdfStyleFonts, JSON_UNESCAPED_SLASHES)
             );
 
-            $escapedRecoveryExpression = escapeshellarg($recoveryExpression);
+            $escapedRecoveryExpression = escapeshellarg($rTocSetup . $recoveryExpression);
             $recoveryCommand = $rExecutablePath . " -e " . $escapedRecoveryExpression;
 
             // Execute recovery command with enhanced timing
@@ -3152,6 +3171,23 @@ $(document).ready(function() {
                                 $finalSectPr = $wx->query('/w:document/w:body/w:sectPr')->item(0);
 
                                 if ($body && $finalSectPr) {
+                                    if (!$coverEnabled) {
+                                        $boundary = $wx->query('w:p[w:pPr/w:pStyle[@w:val="HOAWordBodyBoundary"]]', $body)->item(0);
+                                        if ($boundary) {
+                                            $first = $wx->query('w:*[1]', $body)->item(0);
+                                            while ($first && $first !== $boundary && $first->localName === 'p') {
+                                                $style = $wx->evaluate('string(w:pPr/w:pStyle/@w:val)', $first);
+                                                if (!in_array($style, ['Title', 'Subtitle', 'Author', 'Date'], true)) break;
+                                                $next = $first->nextSibling;
+                                                $body->removeChild($first);
+                                                while ($next && $next->nodeType !== XML_ELEMENT_NODE) $next = $next->nextSibling;
+                                                $first = $next;
+                                            }
+                                            $body->removeChild($boundary);
+                                        } else {
+                                            error_log('convert_md.php: Word body boundary was not found; title block was not removed.');
+                                        }
+                                    }
                                     $firstBodyChild = null;
                                     foreach ($body->childNodes as $child) {
                                         if ($child->nodeType === XML_ELEMENT_NODE && !($child->localName === 'sectPr' && $child->namespaceURI === 'http://schemas.openxmlformats.org/wordprocessingml/2006/main')) {
