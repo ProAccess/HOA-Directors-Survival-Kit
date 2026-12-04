@@ -461,6 +461,10 @@ PDF publishing prefers the saved `cover.output_svg`, converted to vector PDF
 with `rsvg-convert`. If the SVG is unavailable or cannot be converted, it tries
 the saved cover PDF before raster assets. Asset selection and conversion
 failures are recorded in the cover log.
+Cover SVGs with physical width and height retain those dimensions. Otherwise,
+their viewBox width and height specify the PDF page dimensions in points.
+Missing or invalid dimensions are reported rather than silently selecting a
+paper size. Front and back artwork must have the same physical page size.
 
 Word publishing embeds the saved SVG as native Office SVG artwork, with a
 raster fallback for older Word versions and other viewers without SVG support.

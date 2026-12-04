@@ -307,10 +307,21 @@ local real_doctype = doctype
 local ptr -- General purpose counter/pointer
 
 local flowing_inline_code = false
+local pdf_layout_mode = "coordinated"
+local pdf_layout_candidates = {}
 
 -- META FUNCTION — Meta stores variables used in images filter
 function Meta(meta)
     flowing_inline_code = meta.flowing_inline_code == true
+    pdf_layout_candidates = {}
+    if FORMAT:match("latex") and meta.pdf_image_layout then
+        pdf_layout_mode = stringify(meta.pdf_image_layout):lower()
+        if pdf_layout_mode ~= "coordinated" and pdf_layout_mode ~= "legacy" then
+            error("pdf_image_layout must be 'coordinated' or 'legacy'.")
+        end
+    else
+        pdf_layout_mode = "coordinated"
+    end
     update_debug_flag(meta)
     local err = ""
     local papersize -- Printed page size
@@ -1176,6 +1187,7 @@ build_accent_palette =
 -- Image function;
 function Image(img)
     reset_img_params()
+    local pdf_layout_candidate
     -- References may escape spaces as %20; the file name on disk has real spaces
     local fixed_src = resolve_image_case(((img.src or ""):gsub("%%20", " ")))
     if fixed_src then
@@ -2679,6 +2691,20 @@ function Image(img)
                     padding_v ..
                     'in}' ..
                     pdf_restore_mar
+            if pdf_layout_mode == "coordinated" then
+                local coordinated_frame = frame_assembly
+                if cap_position == "below" and #cap_text > 0 then
+                    -- The legacy negative caption clearance can let text overlap the caption.
+                    coordinated_frame = coordinated_frame:gsub("\\vspace{%-0%.3in}", "\\vspace{0in}", 1)
+                end
+                pdf_layout_candidate = {
+                    frame = coordinated_frame,
+                    width = wid_frac,
+                    side = frame_pos,
+                    horizontal_padding = padding_h,
+                    vertical_padding = padding_v
+                }
+            end
         end
         -- print("img_lbl: " .. img_lbl .. "; RESULTS: " .. results)
 
@@ -2845,6 +2871,8 @@ function Image(img)
             print(
                 "\nEncountered error: " ..
                     err_msg .. "\n")
+        elseif pdf_layout_candidate and not inline_icon then
+            pdf_layout_candidates[results] = pdf_layout_candidate
         end
         return pandoc.RawInline(
             'latex', results)
@@ -3957,9 +3985,122 @@ function GetImageWidthHeight(file)
     return nil
 end
 
+local function coordinate_pdf_layout(doc)
+    if not FORMAT:match("latex") or pdf_layout_mode ~= "coordinated" then
+        return doc
+    end
+
+    local blocks = doc.blocks
+    local insertions = {}
+    local boundaries = {}
+    local wrapping = false
+    local managed = 0
+    for i, block in ipairs(blocks) do
+        local candidate
+        local image_count = 0
+        if (block.t == "Para" or block.t == "Plain") and #block.content > 0 then
+            for _, inline in ipairs(block.content) do
+                if inline.t == "RawInline" and inline.format == "latex"
+                    and pdf_layout_candidates[inline.text] then
+                    image_count = image_count + 1
+                end
+            end
+            local first = block.content[1]
+            candidate = image_count == 1 and first.t == "RawInline" and first.format == "latex"
+                and pdf_layout_candidates[first.text] or nil
+        end
+        local styled = wrapping and (block.t == "Para" or block.t == "Plain")
+            and stringify(block.content):match("{%s*style[%s}]")
+        if wrapping and (image_count > 0 or styled or (block.t ~= "Para" and block.t ~= "Plain")) then
+            boundaries[i] = true
+            wrapping = false
+        end
+        if candidate then
+            local start = i
+            while start > 1 and blocks[start - 1].t == "Header" do
+                start = start - 1
+            end
+            local headings = i - start
+            local allowance = headings > 0 and 10 + (headings - 1) * 2 or 6
+            for j = start, i - 1 do
+                blocks[j].classes:insert("hoa-pdf-image-reserved")
+            end
+            local measure = "\\sbox{\\HOAPdfImageBox}{\\begin{minipage}{"
+                .. candidate.width .. "\\linewidth}" .. candidate.frame
+                .. "\\end{minipage}}\n\\HOAPdfImageStandalonefalse\n"
+                .. "\\ifdim\\dimexpr\\ht\\HOAPdfImageBox+\\dp\\HOAPdfImageBox+"
+                .. allowance .. "\\baselineskip\\relax>\\textheight\n"
+                .. "\\HOAPdfImageStandalonetrue\n"
+                .. "\\ifdim\\textheight<" .. (allowance + 2) .. "\\baselineskip\n"
+                .. "\\PackageError{hoakit}{Insufficient page height for an image and its headings}{}\n"
+                .. "\\else\n"
+                .. "\\sbox{\\HOAPdfImageBox}{\\resizebox*{!}{\\dimexpr\\textheight-"
+                .. (allowance + 2) .. "\\baselineskip\\relax}{\\usebox{\\HOAPdfImageBox}}}\n"
+                .. "\\fi\n\\fi\n"
+                .. "\\Needspace*{\\dimexpr\\ht\\HOAPdfImageBox+\\dp\\HOAPdfImageBox+"
+                .. allowance .. "\\baselineskip\\relax}\n"
+            insertions[start] = measure
+
+            local has_adjacent_text = #block.content > 1
+            local next_block = blocks[i + 1]
+            if not has_adjacent_text and next_block
+                and (next_block.t == "Para" or next_block.t == "Plain")
+                and #next_block.content > 0
+                and not stringify(next_block.content):match("{%s*style[%s}]") then
+                has_adjacent_text = true
+                for _, inline in ipairs(next_block.content) do
+                    if inline.t == "RawInline" and inline.format == "latex"
+                        and pdf_layout_candidates[inline.text] then
+                        has_adjacent_text = false
+                        break
+                    end
+                end
+            end
+            -- wrapfig adds intextsep again when the figure starts within a page.
+            local top_adjustment = has_adjacent_text
+                and "\\vspace{-\\intextsep}\\ifdim\\pagetotal>0pt\\vspace{-\\intextsep}\\fi" or ""
+            local bottom_adjustment = has_adjacent_text
+                and "\\vspace{-\\dimexpr\\intextsep+.5\\baselineskip\\relax}" or ""
+            local wrapped = "\\setlength{\\columnsep}{" .. candidate.horizontal_padding
+                .. "in}\\begin{wrapfigure}{" .. (candidate.side == "left" and "l" or "r")
+                .. "}{" .. candidate.width .. "\\linewidth}\\centering"
+                .. top_adjustment .. candidate.frame .. bottom_adjustment
+                .. "\\end{wrapfigure}\\vspace{" .. candidate.vertical_padding .. "in}"
+            block.content[1] = pandoc.RawInline("latex",
+                "\\ifHOAPdfImageStandalone\\noindent\\usebox{\\HOAPdfImageBox}\\par\\else\n"
+                .. wrapped .. "\n\\fi\n")
+            managed = managed + 1
+            wrapping = true
+        end
+    end
+
+    if managed > 0 then
+        local coordinated = pandoc.List()
+        -- Pandoc's --include-in-header can override filter-added header metadata.
+        coordinated:insert(pandoc.RawBlock("latex",
+            "\\newsavebox{\\HOAPdfImageBox}\n\\newif\\ifHOAPdfImageStandalone\n\\raggedbottom"))
+        for i, block in ipairs(blocks) do
+            if boundaries[i] then
+                -- Reserve the unfinished wrap before restoring the normal text width.
+                coordinated:insert(pandoc.RawBlock("latex",
+                    "\\par\\ifnum\\value{WF@wrappedlines}>1\\relax\n"
+                    .. "\\vspace*{\\dimexpr\\value{WF@wrappedlines}\\baselineskip-\\baselineskip\\relax}\n"
+                    .. "\\fi\\WFclear"))
+            end
+            if insertions[i] then
+                coordinated:insert(pandoc.RawBlock("latex", insertions[i]))
+            end
+            coordinated:insert(block)
+        end
+        doc.blocks = coordinated
+    end
+    return doc
+end
+
 -- *************************************************************************
 -- Define filter with sequence
 return {traverse='topdown',
     {Meta=Meta}, -- Must be first
     {Code=Code},
-    {Image=Image}}
+    {Image=Image},
+    {Pandoc=coordinate_pdf_layout}}

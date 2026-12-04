@@ -3,11 +3,15 @@
 // Load only the conversion helpers, without the authenticated HTTP entry point.
 define('APP_ROOT', dirname(__DIR__, 2));
 require_once dirname(__DIR__) . '/utilities/publications_manifest.php';
+require_once dirname(__DIR__) . '/utilities/cover_pdf_svg.php';
+require_once dirname(__DIR__, 2) . '/vendor/autoload.php';
+
+class_alias(HOAKit\CoverPages::class, 'CoverPages');
 $source = file_get_contents(dirname(__DIR__) . '/utilities/convert_md.php');
 $helperCode = '';
 foreach (['resolve_cover_path', 'resolve_cover_path_for_html', 'prepare_cover_svg', 'resolve_cover_svg', 'resolve_cover_svg_for_html', 'embed_cover_svg_in_docx',
-    'rasterize_cover_svg_for_docx', 'convert_cover_asset_to_pdf', 'resolve_cover_pdf_for_prepend',
-    'write_cover_only_pdf'] as $name) {
+    'rasterize_cover_svg_for_docx', 'merge_cover_pdf', 'convert_cover_asset_to_pdf', 'resolve_cover_pdf_for_prepend',
+    'write_cover_only_pdf', 'write_cover_pages_pdf'] as $name) {
     $start = strpos($source, 'function ' . $name . '(');
     if ($start === false) throw new RuntimeException('Missing helper: ' . $name);
     $tokens = token_get_all('<?php ' . substr($source, $start));
@@ -241,6 +245,68 @@ try {
     $images = runVectorCommand(['pdfimages', '-list', $pdf['path']]);
     checkVector((bool)preg_match('/image\s+50\s+50/', $images), 'linked photo survives SVG-to-PDF conversion');
     checkVector(str_contains(implode("\n", $logs), 'PDF cover selected: ' . $dir . '/cover/saved.svg'), 'SVG wins when raster cover also exists');
+    $size = runVectorCommand(['pdfinfo', $pdf['path']]);
+    checkVector((bool) preg_match('/Page size:\s+612 x 792 pts/', $size), 'unitless Letter cover viewBox is rendered in points');
+    file_put_contents($dir . '/cover/back.svg', str_replace('VECTOR COVER TEST', 'BACK COVER TEST', $svg));
+    file_put_contents($dir . '/body.md', "---\ntitle: Body\nbook: true\npapersize: Letter\n---\n\nBody text.\n");
+    runVectorCommand(['pandoc', $dir . '/body.md', '--pdf-engine=pdflatex',
+        '--template=' . dirname(__DIR__) . '/gendocs/templates/eisvogel.latex', '-o', $dir . '/body.pdf']);
+    write_cover_pages_pdf($meta, ['output_svg' => 'cover/back.svg'], $dir, $dir . '/body.pdf', $dir . '/assembled.pdf');
+    $info = runVectorCommand(['pdfinfo', '-f', '1', '-l', '3', $dir . '/assembled.pdf']);
+    checkVector(preg_match_all('/Page\s+\d+\s+size:\s+612 x 792 pts/', $info) === 3,
+        'assembled front, back, and Letter body retain matching physical page sizes');
+    $singleBody = $dir . '/single-body.pdf';
+    copy($dir . '/body.pdf', $singleBody);
+    checkVector(merge_cover_pdf($pdf['path'], $singleBody), 'single-cover PDF assembly succeeds');
+    $info = runVectorCommand(['pdfinfo', '-f', '1', '-l', '2', $singleBody]);
+    checkVector(preg_match_all('/Page\s+\d+\s+size:\s+612 x 792 pts/', $info) === 2,
+        'single cover and Letter body retain matching physical page sizes');
+    foreach ([
+        ['viewBox="0 0 595.3 841.9"', 595.3, 841.9],
+        ['width="612px" height="100%" viewBox="0 0 595.3 841.9"', 595.3, 841.9],
+        ['width="5in" height="7in" viewBox="0 0 500 700"', 360, 504],
+        ['width="5in" height="7in"', 360, 504],
+    ] as [$attributes, $width, $height]) {
+        $asset = $dir . '/cover/sized.svg';
+        file_put_contents($asset, '<svg xmlns="http://www.w3.org/2000/svg" ' . $attributes
+            . '><text x="20" y="40">SIZED COVER</text></svg>');
+        $converted = convert_cover_asset_to_pdf($asset);
+        checkVector($converted !== null, 'non-Letter cover converts');
+        $temporaryAssets[] = $converted['path'];
+        $info = runVectorCommand(['pdfinfo', $converted['path']]);
+        checkVector((bool) preg_match('/Page size:\s+' . preg_quote((string) $width, '/') . ' x '
+            . preg_quote((string) $height, '/') . ' pts/', $info),
+            'non-Letter cover preserves its viewBox or physical dimensions');
+    }
+    foreach ([
+        'width="100" height="100"',
+        'width="8in" height="100" viewBox="0 0 612 792"',
+        'width="8in" viewBox="0 0 612 792"',
+        'width="0pt" height="9in" viewBox="0 0 612 792"',
+        'width="-1" height="100" viewBox="0 0 612 792"',
+        'width="garbage" height="100" viewBox="0 0 612 792"',
+        'width="1e309in" height="9in" viewBox="0 0 612 792"',
+        'viewBox="1e309 0 612 792"',
+        'viewBox="0 0 0 792"',
+    ] as $attributes) {
+        file_put_contents($dir . '/cover/sized.svg', '<svg xmlns="http://www.w3.org/2000/svg" ' . $attributes . '/>');
+        $rejected = false;
+        try {
+            convert_cover_asset_to_pdf($dir . '/cover/sized.svg');
+        } catch (RuntimeException $error) {
+            $rejected = str_contains($error->getMessage(), 'Cover SVG');
+        }
+        checkVector($rejected, 'invalid or ambiguous SVG dimensions are rejected: ' . $attributes);
+    }
+    $custom = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595.3 841.9"><text x="20" y="40">CUSTOM</text></svg>';
+    file_put_contents($dir . '/cover/sized.svg', $custom);
+    file_put_contents($dir . '/cover/back.svg', $custom);
+    write_cover_pages_pdf(['output_svg' => 'cover/sized.svg'], ['output_svg' => 'cover/back.svg'],
+        $dir, $dir . '/body.pdf', $dir . '/assembled.pdf');
+    $info = runVectorCommand(['pdfinfo', '-f', '1', '-l', '3', $dir . '/assembled.pdf']);
+    checkVector(preg_match_all('/Page\s+[12]\s+size:\s+595\.3 x 841\.9 pts/', $info) === 2
+        && (bool) preg_match('/Page\s+3\s+size:\s+612 x 792 pts/', $info),
+        'assembly preserves non-Letter cover pages and the separate Letter body');
     $png = rasterize_cover_svg_for_docx($dir . '/cover/saved.svg', $dir);
     checkVector($png !== null, 'Word compatibility fallback renders from the same SVG');
     $temporaryAssets[] = $png['path'];
@@ -305,7 +371,8 @@ try {
     foreach ($temporaryAssets as $asset) {
         if (is_file($asset)) unlink($asset);
     }
-    foreach (['cover/saved.svg', 'cover/fonts.svg', 'cover/broken.svg', 'photo.png', 'photo.svg', 'body.md', 'body.docx',
+    foreach (['cover/saved.svg', 'cover/fonts.svg', 'cover/broken.svg', 'cover/back.svg', 'cover/sized.svg',
+        'photo.png', 'photo.svg', 'body.md', 'body.docx', 'body.pdf', 'single-body.pdf', 'assembled.pdf',
         'body.html', 'Cover only.pdf', 'palette_Cover only.pdf', 'Cover-only.pdf'] as $file) {
         if (is_file($dir . '/' . $file)) unlink($dir . '/' . $file);
     }

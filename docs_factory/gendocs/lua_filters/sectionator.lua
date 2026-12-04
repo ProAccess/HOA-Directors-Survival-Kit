@@ -953,10 +953,11 @@ function Header(hdg)
                 keep_lines +
                     heading_lines
 
+            local image_reserved = hdg.classes:includes("hoa-pdf-image-reserved")
+            local reservation = image_reserved and "" or
+                "\\Needspace*{" .. keep_lines_effective .. "\\baselineskip}\n"
             results = emsg ..
-                          "\\Needspace*{" ..
-                          keep_lines_effective ..
-                          "\\baselineskip}\n" ..
+                          reservation ..
                           "\\hypertarget{" ..
                           hdg.identifier ..
                           "}{}\n" ..

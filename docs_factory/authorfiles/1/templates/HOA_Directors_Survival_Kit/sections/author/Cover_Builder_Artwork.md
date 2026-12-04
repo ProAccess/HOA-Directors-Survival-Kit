@@ -300,8 +300,9 @@ Change Photo swaps the image while keeping the frame. Embed images in the SVG (s
 
 ## Page Size and Cover Backs
 
-* **Use a US Letter portrait artboard: 8.5 × 11 inches (612 × 792 points).** Published covers are fitted to a letter-size page.
-* **Cover backs** (Include cover back) follow the same rules and use the same artboard size. The back is not mirrored automatically. Design it as it will appear when the sheet is turned over. With the usual long-edge flip, left and right swap: a cut line 1 inch from the front's left edge is 1 inch from the back's right edge.
+* **Match the artboard to the intended page size.** For US Letter, use 8.5 × 11 inches (612 × 792 points). PDF covers retain an SVG's physical width and height; without physical dimensions, the SVG viewBox width and height are treated as points.
+* **Use SVG artwork for non-Letter PDF covers.** Cover Builder's raster output uses a Letter-sized canvas.
+* **Cover backs** (Include cover back) follow the same rules and must have the same physical page size as the front. The back is not mirrored automatically. Design it as it will appear when the sheet is turned over. With the usual long-edge flip, left and right swap: a cut line 1 inch from the front's left edge is 1 inch from the back's right edge.
 * A cover back is currently published only in **PDF**.
 
 ## Exporting from Adobe Illustrator

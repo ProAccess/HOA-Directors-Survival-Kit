@@ -299,7 +299,7 @@ At every Board meeting we take up the maintenance decisions in front of us — p
 
 ### Managing our living environment
 
-![Neighborhood events provide numerous benefits!](images-md/neighborhood-picnic.png){position=float-right width=55% close_frame=true}
+![Neighborhood events provide numerous benefits!](images-md/neighborhood-picnic.png){position=float-right width=55%}
 At the same meetings, we also tend to the everyday quality of life here: rules, architectural standards, and community events.
 
 We adopt and enforce rules to protect each member's interest in the quiet enjoyment of their property. Mutual respect for those rights is what keeps the community pleasant to live in, and a pleasant community is a meaningful part of what people pay for when they buy here.
@@ -319,7 +319,7 @@ As a director you operate in a layered environment — business, legal, politica
 
 ## The business environment{keep_with_next=20}
 
-![Stepping into the role of 'Director' means a whole new way of decision-making.](images-md/crossing-fiduciary-bridge.jpg){width=50% position=float-left adjust_frame_ht=-2 close_frame=true}
+![Stepping into the role of 'Director' means a whole new way of decision-making.](images-md/crossing-fiduciary-bridge.jpg){width=50% position=float-left adjust_frame_ht=-2}
 Few new HOA directors arrive with formal business-management experience, and that's fine — but it does create a common trap. The natural instinct is to manage Association business the way one manages personal affairs: informally, by instinct, and in whatever order things come up. However, the complexity of the issues and the fiduciary duties attached to them call for a more disciplined approach.
 
 We have obligations imposed upon us by California law and our governing documents and must follow generally accepted standards and practices in our industry. Professionals in every field — doctors, accountants, engineers, public officials — stay current on such standards in their respective fields through journals, newsletters, and conferences. As HOA directors we do so primarily through Community Associations Institute publications and events.
@@ -352,7 +352,7 @@ Where a statute sets a floor and our documents demand more, the stricter provisi
 
 ### We're a hybrid of both a *Government* and a *Corporation*{#hybrid keep_with_next=20}
 
-![We are a hybrid of a corporation and a government.](images-md/Law book collection.png){width=40%  position=float-right cap_text_style=italic close_frame=true adjust_frame_ht=-2}
+![We are a hybrid of a corporation and a government.](images-md/Law book collection.png){width=40%  position=float-right cap_text_style=italic}
 This hybrid character — part corporation, part mini-government — creates a genuinely complex legal environment. It is one of the strongest reasons every association should have an ongoing relationship with an attorney who specializes in common interest law.
 
 Although Redwood Acres is a nonprofit mutual benefit *corporation*, it is important to understand that the Legislature intended communities like ours to operate much like a *mini-government*. California courts have described community associations as *quasi-governmental* entities — small, democratic bodies that perform some of the functions of a municipal government, complete with expectations of transparency and respect for members' rights. That comparison has limits, though: we are not an actual government, and our authority comes from our governing documents and state law rather than from a city charter.
@@ -624,7 +624,7 @@ In practice, this means our secretary or manager should maintain an up-to-date r
 
 ### Hybrid and virtual meetings{#virtual_meetings keep_with_next=30}
 
-![](images-md/zoom meeting.jpg){position=float-left cap_width=60% cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain close_frame=true}
+![](images-md/zoom meeting.jpg){position=float-left cap_width=60% cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
 Board meetings by teleconference or other electronic means are permitted in our community, and many associations now offer virtual or hybrid meetings so members can participate from home. When we hold board meetings this way, we must still honor the open-meeting protections that apply to any board meeting.
 
 Under the Davis-Stirling Act, a board meeting held by teleconference must satisfy several requirements:
@@ -714,7 +714,7 @@ Discard or ignore them and we pay the cost twice: once when we lose what they ca
 
 #### Former Directors
 
-![Former directors, committee members and our manager represent a wealth of institutional knowledge.](images-md/institutional-knowledge-in-vault.jpg){width=60% position=float-right  close_frame=true adjust_frame_ht=-4}
+![Former directors, committee members and our manager represent a wealth of institutional knowledge.](images-md/institutional-knowledge-in-vault.jpg){width=60% position=float-right}
 Former Board and committee members are a valuable resource that is easy to overlook. Our Board Advisory Committee charter (in the Committees Handbook) gives us a formal way to draw on their experience. Less formally, when a deliberation reaches into a topic a former director worked on, call them — most are flattered to be asked.
 
 #### Our Community Manager
@@ -1116,7 +1116,7 @@ Sound financial management is among the most important responsibilities of a Boa
 
 ## Our financial structure
 
-![](images-md/dues-to-operations-and-reserves.jpg){width=60% position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain  adjust_frame_ht=-1}
+![](images-md/dues-to-operations-and-reserves.jpg){width=60% position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain }
 Our finances are divided into two distinct pools, each serving a different purpose.
 
 **Operating funds** cover the recurring costs of running the Association: landscaping, utilities, insurance, management fees, administrative expenses, and routine maintenance. Operating funds are replenished each month by the regular assessments collected from members.
@@ -2252,7 +2252,7 @@ California Civil Code 5115 requires that — for an association that conducts el
 
 ### Annual Meeting and ballot announcement mailer{#elections_mailer_illus}
 
-![Annual Meeting and ballot announcement mailer](images-md/Election materials.jpg){#elections_packet width=60% position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain close_frame=true adjust_frame_ht=-1}
+![Annual Meeting and ballot announcement mailer](images-md/Election materials.jpg){#elections_packet width=60% position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
 Our Annual Meeting and ballot announcement mailer should include
 
 * Envelope for mailing the materials to members.

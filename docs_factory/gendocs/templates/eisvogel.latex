@@ -64,17 +64,20 @@ $if(CJKmainfont)$
 \PassOptionsToPackage{space}{xeCJK}
 $endif$
 %
+$if(papersize)$
+% Class paper options are case-sensitive; expand the normalized option before loading the class.
+\lowercase{\def\HOAPaperOption{$papersize$paper}}
+\expandafter\documentclass\expandafter[
+  \HOAPaperOption,
+$else$
 \documentclass[
+  paper=a4,
+$endif$
 $if(fontsize)$
   $fontsize$,
 $endif$
 $if(lang)$
   $babel-lang$,
-$endif$
-$if(papersize)$
-  $papersize$paper,
-$else$
-  paper=a4,
 $endif$
 $if(beamer)$
   ignorenonframetext,

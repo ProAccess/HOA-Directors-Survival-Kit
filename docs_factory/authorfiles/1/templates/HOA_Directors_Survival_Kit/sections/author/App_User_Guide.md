@@ -203,6 +203,59 @@ When you click Publish, you will see options to generate your document as a PDF,
 
 The system processes your current document and profile together to produce the output. You do not need to set up anything special for most documents; the defaults work for standard use.
 
+#### PDF Image Layout for Authors
+
+PDF publishing automatically coordinates most images that have text wrapping
+around them. For example, place a left- or right-floating image at the start of
+a normal, top-level paragraph, with no second wrapped image in that paragraph:
+
+```markdown
+![Board members at a meeting](images-md/meeting.jpg){width=45% position=float-left}
+The board reviews the agenda before discussing each item.
+```
+
+Text may follow the image in the same paragraph or in the next paragraph. The
+image options must immediately follow the closing parenthesis, on the same
+line. The image and caption form one frame: a caption above the image aligns
+with the first adjacent text line. When the caption is below, the image aligns
+with that line.
+
+For these **coordinated images**, PDF publishing measures the frame, reserves
+space before any immediately preceding heading or chain of headings, and wraps
+text beside the frame. It closes the wrap before a following heading, list,
+styled paragraph, or other block that cannot safely continue it. When there is
+too little text to fill the space beside an image, some blank space may remain.
+An image too tall to fit is scaled down and placed without text wrapping.
+Review the published PDF, especially with long headings, unusual page sizes,
+large images, or long captions.
+
+Older templates may contain PDF layout adjustments. For coordinated images:
+
+* `close_frame`, `adjust_frame_ht`, and `pdf_anchor_strict` are ignored; the
+  automatic layout replaces them rather than applying their specified values.
+* `keep_with_next` is replaced by the image reservation on the immediately
+  preceding heading or heading chain. On other headings it still controls how
+  much space to reserve with the following content. Use it where needed; it is
+  not necessary to add it to a heading immediately before a coordinated image.
+* `md_cap_ht_adj` adjusts Markdown caption layout; it does not adjust the PDF.
+
+These settings can remain in existing templates. You may remove the first three
+from a coordinated image, but check the PDF again after editing. Do not remove
+them indiscriminately: images inside lists or tables, multiple wrapped images
+in one paragraph, and other images outside the coordinated case retain their
+previous handling, as does legacy PDF layout.
+
+To select that previous PDF layout for an entire document, add this setting to
+its YAML front matter:
+
+```yaml
+pdf_image_layout: legacy
+```
+
+The default is `coordinated`; the setting does not change Word or HTML output.
+Changing modes can change page breaks and the effect of existing adjustments,
+so test the published PDF after switching.
+
 ---
 
 #### 6b. Adding a Cover Page (Normal Mode)

@@ -1,6 +1,7 @@
 <?php
 
 require_once dirname(__DIR__) . '/utilities/publication_retirement.php';
+require_once dirname(__DIR__) . '/utilities/cover_pdf_svg.php';
 $path_authorfiles = dirname(__DIR__) . '/authorfiles';
 
 // Exercise the actual composition block that writes the Cover Builder's downloadable PDF.
@@ -11,6 +12,15 @@ if ($start === false || $end === false) {
     throw new RuntimeException('Cannot locate cover PDF generation block');
 }
 $generatePdf = substr($source, $start, $end - $start);
+$localizeStart = strpos($source, '// Prefer the final saved SVG in /cover/');
+$localizeEnd = strpos($source, '// Generate PDF from vector artwork before considering raster fallback.', $localizeStart);
+$helperStart = strpos($source, 'function localize_svg_image_hrefs(');
+$helperEnd = strpos($source, '// Helper: rewrite saved SVG background image hrefs', $helperStart);
+if ($localizeStart === false || $localizeEnd === false || $helperStart === false || $helperEnd === false) {
+    throw new RuntimeException('Cannot locate SVG localization logic.');
+}
+$localizePdf = substr($source, $localizeStart, $localizeEnd - $localizeStart);
+eval(substr($source, $helperStart, $helperEnd - $helperStart));
 $rewriteStart = strpos($source, 'function rewrite_saved_svg_background_href(');
 $rewriteEnd = strpos($source, '// Helper: wrap text to width', $rewriteStart);
 if ($rewriteStart === false || $rewriteEnd === false) throw new RuntimeException('Cannot locate photo URL writer.');
@@ -79,9 +89,61 @@ try {
     checkCoverPdf(!preg_match('/image\s+612\s+792/', $images), 'PDF does not contain a full-page raster of the cover');
     $info = runCoverPdfCommand(['pdfinfo', $pdfPath]);
     checkCoverPdf((bool) preg_match('/Page size:\s+612 x 792 pts/', $info), 'downloaded cover uses letter page size');
+    $svgPath = $pdfSourceForVector;
+    $pdfSvgSourcePath = null;
+    $isAuthorMode = true;
+    $authorId = $userId = 1;
+    $authorfiles_segment = $userfiles_segment = $path_userfiles = $path_gendocs_abs = '';
+    $path_cover_templates_global = $url_cover_templates_global = '';
+    eval($localizePdf);
+    $localizedPath = $pdfTempLocalizedSvg;
+    $pdfPath = $pdfUrl = null;
+    eval($generatePdf);
+    $images = runCoverPdfCommand(['pdfimages', '-list', $pdfPath]);
+    checkCoverPdf($localizedPath && !file_exists($localizedPath) && (bool) preg_match('/image\s+50\s+50/', $images),
+        'localized linked photo renders and its temporary SVG is removed');
+    $pdfSourceForVector = $svgPath;
+    $pdfTempLocalizedSvg = null;
+    foreach ([
+        ['viewBox="0 0 595.3 841.9"', '595.3 x 841.9'],
+        ['width="5in" height="7in" viewBox="0 0 500 700"', '360 x 504'],
+    ] as [$attributes, $expected]) {
+        file_put_contents($pdfSourceForVector, '<svg xmlns="http://www.w3.org/2000/svg" ' . $attributes
+            . '><text x="30" y="80">CUSTOM COVER</text></svg>');
+        $pdfPath = $pdfUrl = null;
+        eval($generatePdf);
+        $info = runCoverPdfCommand(['pdfinfo', $pdfPath]);
+        checkCoverPdf(str_contains($info, 'Page size:       ' . $expected . ' pts'),
+            'downloaded cover preserves non-Letter physical dimensions');
+    }
+    $oldPdf = hash_file('sha256', $dir . '/cover.pdf');
+    file_put_contents($pdfSourceForVector, '<svg xmlns="http://www.w3.org/2000/svg" width="5in" height="100"/>');
+    $pdfPath = $pdfUrl = null;
+    $rejected = false;
+    try {
+        eval($generatePdf);
+    } catch (RuntimeException $error) {
+        $rejected = str_contains($error->getMessage(), 'both specify physical units');
+    }
+    checkCoverPdf($rejected && hash_file('sha256', $dir . '/cover.pdf') === $oldPdf,
+        'invalid dimensions report an error and preserve the previous downloadable PDF');
+    $pdfTempLocalizedSvg = $dir . '/localized-svg';
+    file_put_contents($pdfTempLocalizedSvg, '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 792"/>');
+    $pdfSourceForVector = $pdfTempLocalizedSvg;
+    $originalRsvg = $rsvgBin;
+    $rsvgBin = '/usr/bin/false';
+    $failed = false;
+    try {
+        eval($generatePdf);
+    } catch (RuntimeException $error) {
+        $failed = str_contains($error->getMessage(), 'could not be rendered');
+    }
+    $rsvgBin = $originalRsvg;
+    checkCoverPdf($failed && hash_file('sha256', $dir . '/cover.pdf') === $oldPdf && !file_exists($pdfTempLocalizedSvg),
+        'failed rendering preserves the previous PDF and cleans localized artwork');
 
     $persistStart = strpos($source, '// Persist merged SVG alongside the bitmap');
-    $persistEnd = strpos($source, '// Optional: generate a vector-preserving PDF', $persistStart);
+    $persistEnd = strpos($source, '// Generate a vector-preserving PDF', $persistStart);
     if ($persistStart === false || $persistEnd === false) throw new RuntimeException('Cannot locate SVG persistence block.');
     $persistSvg = substr($source, $persistStart, $persistEnd - $persistStart);
     $payload = ['portable_svg' => true];

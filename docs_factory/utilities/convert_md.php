@@ -6,6 +6,7 @@ include_once("../config.php"); // Include globals
 require_once __DIR__ . "/conversion_errors.php"; // Plain-language explanations for failed conversions
 require_once __DIR__ . '/../../vendor/autoload.php';
 require_once __DIR__ . '/publications_manifest.php';
+require_once __DIR__ . '/cover_pdf_svg.php';
 require_once __DIR__ . '/../src/LegalPackageResolver.php';
 require_once __DIR__ . '/../src/LegalZoneProcessor.php';
 
@@ -815,9 +816,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 return null;
             }
             $assetPath = $tmpSvg;
+            try {
+                $sizeOptions = coverSvgPdfSizeOptions($assetPath);
+            } catch (RuntimeException $error) {
+                unlink($tmpSvg);
+                unlink($tmpBase);
+                throw $error;
+            }
+            $sizeArgs = implode(' ', array_map('escapeshellarg', $sizeOptions));
             $cmds = [
-                RSVG_BIN . ' -f pdf -o ' . escapeshellarg($tmpPdf) . ' ' . escapeshellarg($assetPath),
-                'rsvg-convert -f pdf -o ' . escapeshellarg($tmpPdf) . ' ' . escapeshellarg($assetPath),
+                RSVG_BIN . ' -f pdf ' . $sizeArgs . ' -o ' . escapeshellarg($tmpPdf) . ' ' . escapeshellarg($assetPath),
+                'rsvg-convert -f pdf ' . $sizeArgs . ' -o ' . escapeshellarg($tmpPdf) . ' ' . escapeshellarg($assetPath),
             ];
         }
 
@@ -3096,21 +3105,26 @@ $(document).ready(function() {
                             cover_log('Two-page cover assembly failed: ' . $coverPagesError);
                         }
                     } else {
-                        $coverPdfInfo = resolve_cover_pdf_for_prepend($coverMeta, $docDir);
-                        $coverPdf = $coverPdfInfo['path'] ?? null;
-                        cover_log('Resolved cover prepend PDF path: ' . ($coverPdf ?: 'none'));
-                        $merged = false;
-                        if ($coverPdf) {
-                            $merged = merge_cover_pdf($coverPdf, $finalPdfPath);
-                        }
-                        if ($merged) {
-                            cover_log('Cover PDF prepended successfully: ' . basename($coverPdf));
-                        } else {
-                            cover_log('Cover PDF merge skipped or failed (cover=' . ($coverPdf ?: 'none') . ').');
-                        }
+                        try {
+                            $coverPdfInfo = resolve_cover_pdf_for_prepend($coverMeta, $docDir);
+                            $coverPdf = $coverPdfInfo['path'] ?? null;
+                            cover_log('Resolved cover prepend PDF path: ' . ($coverPdf ?: 'none'));
+                            $merged = false;
+                            if ($coverPdf) {
+                                $merged = merge_cover_pdf($coverPdf, $finalPdfPath);
+                            }
+                            if ($merged) {
+                                cover_log('Cover PDF prepended successfully: ' . basename($coverPdf));
+                            } else {
+                                cover_log('Cover PDF merge skipped or failed (cover=' . ($coverPdf ?: 'none') . ').');
+                            }
 
-                        if (!empty($coverPdfInfo['is_temp']) && !empty($coverPdfInfo['path'])) {
-                            @unlink($coverPdfInfo['path']);
+                            if (!empty($coverPdfInfo['is_temp']) && !empty($coverPdfInfo['path'])) {
+                                @unlink($coverPdfInfo['path']);
+                            }
+                        } catch (RuntimeException $error) {
+                            $coverPagesError = $error->getMessage();
+                            cover_log('Cover PDF assembly failed: ' . $coverPagesError);
                         }
                     }
                 }

@@ -11253,7 +11253,7 @@ setTimeout(() => {
                                 <label for="img_close_frame" 
                                     data-toggle="tooltip" 
                                     data-placement="right" 
-                                    title="Fixes occasional failure by LaTeX to close wrapping frame">Close Frame</label>
+                                    title="Legacy PDF layout: fixes occasional failure to close a wrapping frame. Coordinated layout ignores this for managed images.">Close Frame</label>
                             </div>
                             
                             <div style="margin-bottom: 12px;">
@@ -11261,7 +11261,7 @@ setTimeout(() => {
                                 <label for="img_pdf_anchor_strict" 
                                     data-toggle="tooltip" 
                                     data-placement="right" 
-                                    title="Prevents PDF/LaTeX from automatically moving image">Strict Anchor</label>
+                                    title="Legacy PDF layout: prevents automatic image movement. Coordinated layout anchors managed images automatically.">Strict Anchor</label>
                             </div>
                             
                             <div style="margin-bottom: 12px;">
@@ -11270,7 +11270,7 @@ setTimeout(() => {
                                        style="width: 100%; padding: 6px; border: 1px solid #ddd; border-radius: 3px;"
                                        data-toggle="tooltip" 
                                        data-placement="right" 
-                                       title="Compensates for inaccurate wraps in PDF/LaTeX (numeric value)">
+                                       title="Legacy PDF layout: adjusts the number of wrapped lines. Coordinated layout ignores this for managed images.">
                             </div>
                         </td>
                         

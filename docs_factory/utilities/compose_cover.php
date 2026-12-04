@@ -7,6 +7,7 @@ header('Content-Type: application/json');
 
 require_once(__DIR__ . '/../config.php');
 require_once __DIR__ . '/publication_retirement.php';
+require_once __DIR__ . '/cover_pdf_svg.php';
 
 // Basic auth guard
 if (!isset($_SESSION['login']) || !$_SESSION['login']) {
@@ -594,7 +595,7 @@ function localize_svg_image_hrefs($svgString, callable $resolver)
         }
 
         $img->setAttribute('href', $replacement);
-        $img->setAttribute('xlink:href', $replacement);
+        $img->setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', $replacement);
     }
 
     $out = $doc->saveXML();
@@ -1430,7 +1431,7 @@ try {
             $svgUrl = $svgUrlBaseFinal . rawurlencode($svgName);
         }
     }
-    // Optional: generate a vector-preserving PDF from the merged SVG; fall back to bitmap->PDF if needed
+    // Generate a vector-preserving PDF from the merged SVG, or use the bitmap when no SVG is available.
     $pdfPath = null;
     $pdfUrl = null;
     $pdfName = preg_replace('/\.(png|jpg|jpeg)$/i', '', basename($outputName)) . '.pdf';
@@ -1468,59 +1469,53 @@ try {
             });
 
             if ($svgLocalizedForPdf && $svgLocalizedForPdf !== $svgSrcRaw) {
-                $pdfTempLocalizedSvg = tempnam(sys_get_temp_dir(), 'cover_pdf_svg_') . '.svg';
-                @file_put_contents($pdfTempLocalizedSvg, $svgLocalizedForPdf);
-                if (is_file($pdfTempLocalizedSvg) && filesize($pdfTempLocalizedSvg) > 0) {
-                    $pdfSourceForVector = $pdfTempLocalizedSvg;
+                $pdfTempLocalizedSvg = tempnam(sys_get_temp_dir(), 'cover_pdf_svg_');
+                if ($pdfTempLocalizedSvg === false) throw new RuntimeException('Cannot stage the localized cover SVG.');
+                if (file_put_contents($pdfTempLocalizedSvg, $svgLocalizedForPdf) === false) {
+                    if (!unlink($pdfTempLocalizedSvg)) error_log('[compose_cover] Cannot remove temporary SVG: ' . $pdfTempLocalizedSvg);
+                    throw new RuntimeException('Cannot write the localized cover SVG.');
                 }
+                $pdfSourceForVector = $pdfTempLocalizedSvg;
             }
         }
     }
 
     // Generate PDF from vector artwork before considering raster fallback.
-    if (!$pdfPath && $pdfSourceForVector && $rsvgBin) {
-        $pdfCandidate = rtrim($pdfDir, '/\\') . '/' . $pdfName;
-        guardCatalogWritePaths([$pdfCandidate], $path_authorfiles);
-        // Force letter page size (612x792 pt) so the cover fills the page without margin shrink
-        $cmd = escapeshellcmd($rsvgBin) . ' -f pdf --width 612 --height 792 -o ' . escapeshellarg($pdfCandidate) . ' ' . escapeshellarg($pdfSourceForVector);
-        $ret = 0;
-        $out = [];
-        @exec($cmd, $out, $ret);
-        $fs = (is_file($pdfCandidate) ? filesize($pdfCandidate) : 0);
-        if ($ret === 0 && $fs > 0) {
-            // Normalize page box to letter via Ghostscript and fit to page (allows scaling to fill)
-            $gsBin = find_ghostscript();
-            if ($gsBin) {
-                $gsOut = tempnam(sys_get_temp_dir(), 'cover_letter_') . '.pdf';
-                $gsCmd = escapeshellcmd($gsBin)
-                    . ' -dNOPAUSE -dBATCH -dSAFER'
-                    . ' -sDEVICE=pdfwrite'
-                    . ' -dCompatibilityLevel=1.5'
-                    . ' -dFIXEDMEDIA -dPDFFitPage'
-                    . ' -sPAPERSIZE=letter'
-                    . ' -o ' . escapeshellarg($gsOut)
-                    . ' ' . escapeshellarg($pdfCandidate);
-                $gsRet = 0;
-                $gsOutArr = [];
-                @exec($gsCmd . ' 2>&1', $gsOutArr, $gsRet);
-                if ($gsRet === 0 && is_file($gsOut) && filesize($gsOut) > 0) {
-                    @rename($gsOut, $pdfCandidate);
-                } else {
-                    @unlink($gsOut);
+    try {
+        if (!$pdfPath && $pdfSourceForVector) {
+            if (!$rsvgBin) throw new RuntimeException('Cover SVG publishing requires rsvg-convert.');
+            $pdfCandidate = rtrim($pdfDir, '/\\') . '/' . $pdfName;
+            guardCatalogWritePaths([$pdfCandidate], $path_authorfiles);
+            $sizeArgs = implode(' ', array_map('escapeshellarg', coverSvgPdfSizeOptions($pdfSourceForVector)));
+            $stagedPdf = tempnam($pdfDir, '.cover_pdf_');
+            if ($stagedPdf === false) throw new RuntimeException('Cannot stage the cover PDF.');
+            try {
+                $cmd = escapeshellcmd($rsvgBin) . ' -f pdf ' . $sizeArgs . ' -o ' . escapeshellarg($stagedPdf) . ' ' . escapeshellarg($pdfSourceForVector);
+                $ret = 0;
+                $out = [];
+                exec($cmd . ' 2>&1', $out, $ret);
+                if ($ret !== 0 || !is_file($stagedPdf) || filesize($stagedPdf) === 0) {
+                    error_log('[compose_cover] vector PDF generation failed: ' . implode(' | ', $out));
+                    throw new RuntimeException('The cover SVG could not be rendered as a PDF (exit ' . $ret . ').');
+                }
+                if (!rename($stagedPdf, $pdfCandidate)) {
+                    throw new RuntimeException('Cannot save the cover PDF. Check folder permissions.');
+                }
+            } finally {
+                if (is_file($stagedPdf) && !unlink($stagedPdf)) {
+                    error_log('[compose_cover] Cannot remove staged PDF: ' . $stagedPdf);
                 }
             }
-
             $pdfPath = $pdfCandidate;
             $pdfUrl = $pdfUrlBase . rawurlencode(basename($pdfCandidate));
-        } else {
-            error_log('[compose_cover] warning: vector PDF generation failed (exit ' . $ret . ')');
+        }
+    } finally {
+        if ($pdfTempLocalizedSvg && is_file($pdfTempLocalizedSvg) && !unlink($pdfTempLocalizedSvg)) {
+            error_log('[compose_cover] Cannot remove temporary SVG: ' . $pdfTempLocalizedSvg);
         }
     }
-    if ($pdfTempLocalizedSvg && is_file($pdfTempLocalizedSvg)) {
-        @unlink($pdfTempLocalizedSvg);
-    }
 
-    // Fallback: raster PDF from the bitmap if vector render failed
+    // Fallback: raster PDF from the bitmap when no SVG is available.
     if (!$pdfPath) {
         error_log('[compose_cover] warning: using raster PDF fallback; vector cover generation was unavailable or failed');
         try {

@@ -308,6 +308,29 @@ without treating those blocks as template expressions. Author Publish failures
 retain the detailed validation panel and carry include/expression metadata through
 the error handlers. The row status includes up to three specific errors, with
 the expression and source location when supplied by validation.
+
+PDF output uses coordinated image layout by default for top-level, text-wrapped
+images that begin a paragraph containing no other wrapped image. During
+conversion, the image and caption are
+measured and space is reserved before any immediately preceding headings. A
+wrapped image that is too tall for the page is scaled down and placed without
+text wrapping. Frames with adjacent text are aligned with its first line, and
+the text returns to full width after the image and caption. Wrapping is closed before a following heading, list, styled
+paragraph, other block, or managed image; when the text is short, this can leave
+blank space below it.
+Pages use ragged bottoms rather than stretching paragraph spacing. Other image
+contexts retain their existing behavior, as do HTML and Word output. Heading
+space is estimated, so check the PDF when headings are unusually long or styles
+and page dimensions are unusual.
+
+For managed images, coordinated layout replaces `close_frame`,
+`adjust_frame_ht`, and `pdf_anchor_strict`; `keep_with_next` on immediately
+preceding headings is replaced by the image reservation. These options remain
+in the source. To use the previous PDF layout for a document, add
+`pdf_image_layout: legacy` to its YAML front matter. The default may also be
+specified explicitly as `pdf_image_layout: coordinated`. `md_cap_ht_adj`
+applies to Markdown caption layout, not the PDF reservation.
+
 The author include precheck loads the selected entry's publication metadata and
 resolved `pub_setting_*` values before evaluating included files. Wrapped
 validation results are normalized once for display; a second error handler must
