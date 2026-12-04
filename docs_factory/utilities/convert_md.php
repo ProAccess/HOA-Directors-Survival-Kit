@@ -222,7 +222,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         putenv('HOAKIT_PDF_IMAGE_DIR=' . $imageStage);
         putenv('HOAKIT_RSVG_BIN=' . RSVG_BIN);
         register_shutdown_function(static function () use ($imageStage, $previousImageStage, $previousRsvgBin): void {
-            foreach (glob($imageStage . '/*.png') ?: [] as $image) {
+            foreach (glob($imageStage . '/*') ?: [] as $image) {
                 if (!unlink($image)) error_log('Cannot remove temporary PDF image: ' . $image);
             }
             if (!rmdir($imageStage)) error_log('Cannot remove temporary PDF image directory: ' . $imageStage);
@@ -993,6 +993,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $palette[$k] = $v;
         }
     }
+    $previousImagePalette = getenv('HOAKIT_IMAGE_PALETTE');
+    $imagePalette = [];
+    foreach ($palette as $key => $value) {
+        $imagePalette[] = $key . '=' . $value;
+    }
+    putenv('HOAKIT_IMAGE_PALETTE=' . implode(';', $imagePalette));
+    register_shutdown_function(static function () use ($previousImagePalette): void {
+        $previousImagePalette === false ? putenv('HOAKIT_IMAGE_PALETTE') : putenv('HOAKIT_IMAGE_PALETTE=' . $previousImagePalette);
+    });
 
     // Check if filename contains characters that R's rmarkdown::render() doesn't support
     $basename = basename($markdown_path_file);
@@ -1680,26 +1689,39 @@ LUA;
                             return $svgAbs;
                         }
                         $content = file_get_contents($svgAbs);
-                        if ($content === false) return $svgAbs;
-                        // Decide whether to touch stroke when no explicit strokeColor provided
-                        $hasStroke = (strpos($content, 'stroke=') !== false) || preg_match('/stroke\s*:/i', $content);
-                        $parts = [];
-                        if ($fillNorm) {
-                            $parts[] = 'fill: ' . $fillNorm . ' !important;';
+                        if ($content === false) throw new RuntimeException('Cannot read SVG image for recoloring: ' . $svgAbs);
+                        if ($fillNorm && !$strokeNorm) {
+                            if (!preg_match('/<svg[^>]*>/', $content, $open, PREG_OFFSET_CAPTURE) ||
+                                !preg_match_all('/<\/svg\s*>/', $content, $closes, PREG_OFFSET_CAPTURE)) {
+                                throw new RuntimeException('Cannot recolor an invalid SVG: ' . $svgAbs);
+                            }
+                            $openEnd = $open[0][1] + strlen($open[0][0]);
+                            $closeStart = end($closes[0])[1];
+                            if ($closeStart < $openEnd) throw new RuntimeException('Cannot recolor an invalid SVG: ' . $svgAbs);
+                            $hex = substr($fillNorm, 1);
+                            $id = 'hoakit-tint-' . sha1($content . $hex);
+                            $matrix = sprintf(
+                                '0 0 0 0 %.8F 0 0 0 0 %.8F 0 0 0 0 %.8F 0 0 0 1 0',
+                                hexdec(substr($hex, 0, 2)) / 255,
+                                hexdec(substr($hex, 2, 2)) / 255,
+                                hexdec(substr($hex, 4, 2)) / 255
+                            );
+                            $filter = '<defs><filter id="' . $id .
+                                '" x="-100%" y="-100%" width="300%" height="300%" color-interpolation-filters="sRGB">' .
+                                '<feColorMatrix type="matrix" values="' . $matrix . '"/></filter></defs>';
+                            $updated = substr($content, 0, $openEnd) . $filter . '<g filter="url(#' . $id . ')">' .
+                                substr($content, $openEnd, $closeStart - $openEnd) . '</g>' . substr($content, $closeStart);
+                        } else {
+                            $parts = [];
+                            if ($fillNorm) $parts[] = 'fill: ' . $fillNorm . ' !important;';
+                            if ($strokeNorm) $parts[] = 'stroke: ' . $strokeNorm . ' !important;';
+                            if ($strokeWidth) $parts[] = 'stroke-width: ' . $strokeWidth . ' !important;';
+                            $style = '<style>* { ' . implode(' ', $parts) . ' }</style>';
+                            $updated = preg_replace('/<svg([^>]*)>/', '<svg$1>' . $style, $content, 1);
+                            if ($updated === null || $updated === $content) {
+                                throw new RuntimeException('Cannot recolor an invalid SVG: ' . $svgAbs);
+                            }
                         }
-                        if ($strokeNorm || $hasStroke) {
-                            $parts[] = 'stroke: ' . ($strokeNorm ?: $fillNorm) . ' !important;';
-                        }
-                        if ($strokeWidth) {
-                            $parts[] = 'stroke-width: ' . $strokeWidth . ' !important;';
-                        }
-                        if (!$parts) {
-                            return $svgAbs;
-                        }
-                        $style = '<style>* { ' . implode(' ', $parts) . ' }</style>';
-                        if (strpos($content, '<svg') === false) return $svgAbs;
-                        $updated = preg_replace('/<svg([^>]*)>/', '<svg$1>' . $style, $content, 1);
-                        if ($updated === null) return $svgAbs;
                         $tmp = tempnam($getDocxImageStage(), 'svg_fill_');
                         if ($tmp === false) throw new RuntimeException('Could not create temporary Word SVG.');
                         if (file_put_contents($tmp, $updated) === false) {
@@ -1709,17 +1731,18 @@ LUA;
                     };
 
                     $select_svg_source = function ($svgRel, $attrs) use ($originalDir, $palette, $apply_fill_overlay, $normalize_hex) {
-                        $svgAbs = realpath($originalDir . '/' . $svgRel);
+                        $svgAbs = realpath($originalDir . '/' . rawurldecode($svgRel));
                         $fillColor = null;
                         $strokeColor = null;
                         $strokeWidth = null;
                         if (!empty($attrs['fill'])) {
                             $val = $attrs['fill'];
                             if (isset($palette[$val])) {
-                                $fillColor = $palette[$val];
+                                $fillColor = $normalize_hex($palette[$val]);
                             } else {
                                 $fillColor = $normalize_hex($val);
                             }
+                            if (!$fillColor) throw new RuntimeException('Invalid SVG fill color: ' . $val);
                         }
                         if (!empty($attrs['stroke_color'])) {
                             $val = $attrs['stroke_color'];
@@ -1732,10 +1755,6 @@ LUA;
                         if (!empty($attrs['stroke_width'])) {
                             $strokeWidth = $attrs['stroke_width'];
                         }
-                        if (!$fillColor && !empty($palette['accent-dark'])) {
-                            $fillColor = $palette['accent-dark'];
-                        }
-
                         if (($fillColor || $strokeColor) && $svgAbs && is_file($svgAbs)) {
                             $colored = $apply_fill_overlay($svgAbs, $fillColor, $strokeColor, $strokeWidth);
                             if ($colored && is_file($colored)) {
@@ -1790,11 +1809,11 @@ LUA;
 
                     // Convert markdown image links ![alt](path.svg)
                     $contentForDocx = preg_replace_callback(
-                        '/!\[[^\]]*\]\(([^)]+\.svg)(#[^)]+)?\)\s*(\{[^}]*\})?/i',
+                        '/!\[[^\]]*\]\((?:<([^<>]+\.svg)(#[^<>]+)?>|([^)]+\.svg)(#[^)]+)?)\)\s*(\{[^}]*\})?/i',
                         function ($m) use ($originalDir, &$svgMap, &$convertedAny, $rsvgBinary, $select_svg_source, $parse_attr_string, $find_precolored_png, $parse_width_px, $getDocxImageStage) {
-                            $svgRel = $m[1];
-                            $anchor = $m[2] ?? '';
-                            $attrStr = $m[3] ?? '';
+                            $svgRel = $m[1] !== '' ? $m[1] : $m[3];
+                            $anchor = $m[1] !== '' ? ($m[2] ?? '') : ($m[4] ?? '');
+                            $attrStr = $m[5] ?? '';
                             $attrs = $parse_attr_string(trim($attrStr, '{} '));
                             [$svgRelUse, $svgAbs] = $select_svg_source($svgRel, $attrs);
                             if (!$svgAbs || !is_file($svgAbs)) {
@@ -1802,6 +1821,7 @@ LUA;
                                 return $m[0];
                             }
                             $targetWidth = $parse_width_px($attrs);
+                            $svgKey = $svgAbs . "\0" . ($targetWidth ?? 'original');
 
                             // Prefer cached PNGs (size-aware), else generate larger if needed
                             [$prePng, $preSize] = $find_precolored_png($svgRelUse, $attrs, $targetWidth);
@@ -1829,7 +1849,7 @@ LUA;
                                     $genWidth = max($genWidth, (int)ceil($genWidth * 3));
                                 }
 
-                                if (!isset($svgMap[$svgAbs])) {
+                                if (!isset($svgMap[$svgKey])) {
                                     if ($rsvgBinary) {
                                         $pngRel = $getDocxImageStage() . '/image-' . bin2hex(random_bytes(16)) . '.png';
                                         $pngAbs = $pngRel;
@@ -1840,26 +1860,26 @@ LUA;
                                         $cmd .= ' -o ' . escapeshellarg($pngAbs);
                                         exec($cmd, $out, $ret);
                                         if ($ret === 0 && file_exists($pngAbs)) {
-                                            $svgMap[$svgAbs] = $pngRel;
+                                            $svgMap[$svgKey] = $pngRel;
                                             $convertedAny = true;
                                             log_debug_msg("Converted SVG to PNG for DOCX: {$svgRel} -> {$pngRel}" . ($genWidth ? " at width {$genWidth}px" : ""));
                                         } else {
                                             log_verbose_msg("Failed to convert SVG for DOCX: {$svgRel} (cmd exit {$ret})");
-                                            $svgMap[$svgAbs] = $svgRel; // fallback keep svg
+                                            $svgMap[$svgKey] = $svgRel; // fallback keep svg
                                         }
                                     } else {
                                         log_verbose_msg("DOCX prepass could not find or create PNG for {$svgRel}, leaving SVG reference");
-                                        $svgMap[$svgAbs] = $svgRel; // fallback keep svg
+                                        $svgMap[$svgKey] = $svgRel; // fallback keep svg
                                     }
                                 }
                             } else {
-                                $svgMap[$svgAbs] = $pngRel;
+                                $svgMap[$svgKey] = $pngRel;
                             }
 
-                            $replacement = '![](<' . $svgMap[$svgAbs] . $anchor . '>)';
+                            $replacement = '![](<' . $svgMap[$svgKey] . $anchor . '>)';
                             // Preserve alt text if present
                             if (preg_match('/^!\[([^\]]*)\]/', $m[0], $am)) {
-                                $replacement = '![' . ($am[1] ?? '') . '](<' . $svgMap[$svgAbs] . $anchor . '>)';
+                                $replacement = '![' . ($am[1] ?? '') . '](<' . $svgMap[$svgKey] . $anchor . '>)';
                             }
                             // Re-append attrs if present (other attrs like width)
                             if (!empty($attrs)) {
@@ -1890,6 +1910,7 @@ LUA;
                                 return $m[0];
                             }
                             $targetWidth = $parse_width_px($attrs);
+                            $svgKey = $svgAbs . "\0" . ($targetWidth ?? 'original');
 
                             [$prePng, $preSize] = $find_precolored_png($svgRelUse, $attrs, $targetWidth);
                             $pngRel = null;
@@ -1915,7 +1936,7 @@ LUA;
                                     $genWidth = max($genWidth, (int)ceil($genWidth * 3));
                                 }
 
-                                if (!isset($svgMap[$svgAbs])) {
+                                if (!isset($svgMap[$svgKey])) {
                                     if ($rsvgBinary) {
                                         $pngRel = $getDocxImageStage() . '/image-' . bin2hex(random_bytes(16)) . '.png';
                                         $pngAbs = $pngRel;
@@ -1926,23 +1947,23 @@ LUA;
                                         $cmd .= ' -o ' . escapeshellarg($pngAbs);
                                         exec($cmd, $out, $ret);
                                         if ($ret === 0 && file_exists($pngAbs)) {
-                                            $svgMap[$svgAbs] = $pngRel;
+                                            $svgMap[$svgKey] = $pngRel;
                                             $convertedAny = true;
                                             log_debug_msg("Converted SVG to PNG for DOCX <img>: {$svgRel} -> {$pngRel}" . ($genWidth ? " at width {$genWidth}px" : ""));
                                         } else {
                                             log_verbose_msg("Failed to convert SVG for DOCX <img>: {$svgRel} (cmd exit {$ret})");
-                                            $svgMap[$svgAbs] = $svgRel;
+                                            $svgMap[$svgKey] = $svgRel;
                                         }
                                     } else {
                                         log_verbose_msg("DOCX prepass could not find or create PNG for {$svgRel}, leaving SVG reference");
-                                        $svgMap[$svgAbs] = $svgRel;
+                                        $svgMap[$svgKey] = $svgRel;
                                     }
                                 }
                             } else {
-                                $svgMap[$svgAbs] = $pngRel;
+                                $svgMap[$svgKey] = $pngRel;
                             }
 
-                            return '<img src="' . $svgMap[$svgAbs] . '"' . $tailAttrs . '>';
+                            return '<img src="' . $svgMap[$svgKey] . '"' . $tailAttrs . '>';
                         },
                         $contentForDocx
                     );

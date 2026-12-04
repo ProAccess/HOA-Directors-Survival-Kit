@@ -61,9 +61,15 @@ assert.ok(updated.includes('cap_label="Long Figure Label"'));
 assert.ok(!updated.includes('width=50%'));
 assert.equal(context.buildImageMarkdown({imagePath: 'image.png', caption: 'New', width: '50%'}),
     '![New](image.png){width=50%}');
+const pngWithFill = detect('![](image.png){fill=custom width=50%}', 5);
+assert.match(context.buildImageMarkdown({
+    imagePath: pngWithFill.config.imagePath,
+    markdownAttributeTokens: pngWithFill.config.markdownAttributeTokens,
+    width: '75%'
+}), /fill=custom/);
 
 const controls = Object.fromEntries([
-    'caption', 'width', 'position', 'h_padding', 'v_padding', 'cap_width', 'cap_space', 'cap_position',
+    'caption', 'width', 'fill', 'position', 'h_padding', 'v_padding', 'cap_width', 'cap_space', 'cap_position',
     'cap_h_position', 'cap_text_align', 'cap_text_size', 'cap_text_font', 'cap_text_style', 'cap_label',
     'cap_label_style', 'cap_label_sep', 'md_cap_ht_adj', 'adjust_frame_ht', 'close_frame', 'pdf_anchor_strict'
 ].map(key => ['img_' + key, {id: 'img_' + key, value: '', type: 'text', tagName: 'INPUT', checked: false}]));
@@ -83,6 +89,14 @@ formContext.window = formContext;
 vm.runInContext(section('        function createImageConfigForm(', '        // Build markdown with image configuration'), formContext);
 const form = formContext.createImageConfigForm('common/divider.svg', 'divider.svg');
 assert.match(form, /<\/table>\s*<\/div>\s*$/, 'the form closes its wrapper so the dialog footer remains outside the scrollable body');
+assert.match(form, /id="img_fill"/);
+const svgOptions = form.match(/<datalist id="img_svg_colors">([\s\S]*?)<\/datalist>/)[1];
+assert.doesNotMatch(svgOptions, /<option\b[^>]*>[^<\s]/, 'color suggestions must not display redundant labels');
+assert.deepEqual([...svgOptions.matchAll(/<option value="([^"]+)"/g)].map(match => match[1]), [
+    'accent', 'accent-darkest', 'accent-darker', 'accent-dark', 'accent-medium',
+    'accent-light', 'accent-lighter', 'accent-lightest'
+], 'color suggestions follow the palette order after accent');
+assert.doesNotMatch(formContext.createImageConfigForm('common/photo.png', 'photo.png'), /id="img_fill"/);
 for (const key of ['cap_position', 'cap_h_position', 'cap_text_size', 'cap_text_style', 'cap_label_style']) {
     assert.match(form, new RegExp(`<select id="img_${key}"[\\s\\S]*?<option value="">Default</option>`));
 }
@@ -101,6 +115,22 @@ config = formContext.collectImageConfigData(original.config.imagePath, original.
 config.markdownAttributeTokens = original.config.markdownAttributeTokens;
 assert.equal(context.buildImageMarkdown(config), '![Caption](common/divider.svg){.custom cap_text_style=plain}',
     'editing preserves an explicit default-valued override and unrelated attributes');
+const tinted = detect('![](common/divider.svg){width=100px fill=accent-dark .custom}', 5);
+formContext.initializeImageConfigForm(tinted.config);
+assert.equal(controls.img_fill.value, 'accent-dark');
+controls.img_fill.value = '#336699';
+config = formContext.collectImageConfigData(tinted.config.imagePath, tinted.config.imageName);
+config.markdownAttributeTokens = tinted.config.markdownAttributeTokens;
+const recolored = context.buildImageMarkdown(config);
+assert.match(recolored, /fill=#336699/);
+assert.ok(!recolored.includes('fill=accent-dark'));
+assert.ok(recolored.includes('.custom'));
+controls.img_fill.value = '';
+config = formContext.collectImageConfigData(tinted.config.imagePath, tinted.config.imageName);
+config.markdownAttributeTokens = tinted.config.markdownAttributeTokens;
+assert.ok(!context.buildImageMarkdown(config).includes('fill='), 'blank restores original color');
+controls.img_fill.value = '#12zz';
+assert.throws(() => formContext.collectImageConfigData('common/divider.svg', 'divider.svg'), /SVG color/);
 
 const styles = () => ({properties: {}, setProperty(name, value, priority) { this.properties[name] = [value, priority]; }});
 const modalDialog = {style: styles()};

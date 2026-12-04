@@ -87,6 +87,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
     <script src="/js/profile-form-initializer.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-form-initializer.js'); ?>"></script>
     <script src="/js/profile-expression-values.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-expression-values.js'); ?>"></script>
     <script src="/js/template-balanced-expressions.js?v=<?php echo filemtime(__DIR__ . '/../js/template-balanced-expressions.js'); ?>"></script>
+    <script src="/js/template-style-helper.js?v=<?php echo filemtime(__DIR__ . '/../js/template-style-helper.js'); ?>"></script>
     <script src="/js/profile-help.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-help.js'); ?>"></script>
     <script src="/js/profile-validation.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-validation.js'); ?>"></script>
     <script src="/js/bootstrap-vue.min.js"></script>
@@ -2368,6 +2369,16 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             line-height: 1.5;
         }
 
+        .template-panel-footer:not([hidden]) {
+            display: flex;
+            flex: 0 0 auto;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 10px 15px;
+            border-top: 1px solid #ddd;
+            background: white;
+        }
+
         .template-panel-content h4 {
             margin: 0 0 15px 0;
             font-size: 18px;
@@ -3043,7 +3054,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
     </div>
 
     <!-- Template Variables Panel - Author Mode Only -->
-    <div id="templatePanel" class="template-panel" aria-hidden="true" role="dialog" aria-label="Variables and Functions">
+    <div id="templatePanel" class="template-panel" aria-hidden="true" role="dialog" aria-label="Variables, Functions, and Styles">
         <div class="template-panel-header" onclick="templateHandleHeaderClick(event)" title="Click heading to close">
             <div class="template-panel-controls" style="display: flex; justify-content: space-between; align-items: center; margin: 0; font-size: 11px;">
                 <div style="color: #666; text-align: left; margin-top: -3px;">Click Heading to Close</div>
@@ -3054,7 +3065,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         <div class="template-panel-content" id="templatePanelContent">
             <!-- Content will be populated by JavaScript -->
         </div>
-        <div class="template-panel-footer">
+        <div id="templatePanelFooter" class="template-panel-footer" hidden>
         </div>
     </div>
 
@@ -4521,7 +4532,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
 
             // Set panel content
-            title.textContent = 'Variables / Functions';
+            title.textContent = 'Variables / Functions / Styles';
             content.innerHTML = getTemplateVariablesContent();
 
             // Show the panel
@@ -4535,7 +4546,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     panelContent.style.setProperty('padding', '0', 'important');
                     panelContent.style.setProperty('display', 'flex', 'important');
                     panelContent.style.setProperty('flex-direction', 'column', 'important');
-                    panelContent.style.setProperty('height', '100%', 'important');
+                    panelContent.style.setProperty('flex', '1 1 0', 'important');
+                    panelContent.style.setProperty('min-height', '0', 'important');
                     panelContent.style.setProperty('overflow', 'hidden', 'important');
                 }
 
@@ -4606,6 +4618,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             content += '<div style="flex: 0 0 auto; display: flex; border-bottom: 2px solid <?php echo $color_dev; ?>; margin-bottom: 0; background: white; z-index: 10;">';
             content += '<button id="panelVariablesTab" style="flex: 1; padding: 10px 16px; border: none; background: <?php echo $color_dev; ?>; color: white; cursor: pointer; font-weight: bold;" onclick="showPanelTab(\'variables\')">Variables</button>';
             content += '<button id="panelFunctionsTab" style="flex: 1; padding: 10px 16px; border: none; background: #f0f0f0; color: #666; cursor: pointer;" onclick="showPanelTab(\'functions\')">Functions</button>';
+            content += '<button id="panelStylesTab" style="flex: 1; padding: 10px 16px; border: none; background: #f0f0f0; color: #666; cursor: pointer;" onclick="showPanelTab(\'styles\')">Styles</button>';
             content += '</div>';
 
             // Tab content containers - this scrolls (flex: 1 1 auto means takes remaining space)
@@ -4620,6 +4633,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             content += '<div id="panelFunctionsContent" style="display: none;">';
             content += getFunctionsTabContent();
             content += '</div>'; // End functions content
+            content += '<div id="panelStylesContent" style="display: none;"></div>';
 
             content += '</div>'; // End scrollable content area
             content += '</div>'; // End main container
@@ -4758,27 +4772,37 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         window.showPanelTab = function(tabName) {
             const variablesTab = document.getElementById('panelVariablesTab');
             const functionsTab = document.getElementById('panelFunctionsTab');
+            const stylesTab = document.getElementById('panelStylesTab');
             const variablesContent = document.getElementById('panelVariablesContent');
             const functionsContent = document.getElementById('panelFunctionsContent');
+            const stylesContent = document.getElementById('panelStylesContent');
+            const footer = document.getElementById('templatePanelFooter');
 
-            if (tabName === 'variables') {
-                variablesTab.style.background = '<?php echo $color_dev; ?>';
-                variablesTab.style.color = 'white';
-                variablesTab.style.fontWeight = 'bold';
-                functionsTab.style.background = '#f0f0f0';
-                functionsTab.style.color = '#666';
-                functionsTab.style.fontWeight = 'normal';
-                variablesContent.style.display = 'block';
-                functionsContent.style.display = 'none';
-            } else if (tabName === 'functions') {
-                functionsTab.style.background = '<?php echo $color_dev; ?>';
-                functionsTab.style.color = 'white';
-                functionsTab.style.fontWeight = 'bold';
-                variablesTab.style.background = '#f0f0f0';
-                variablesTab.style.color = '#666';
-                variablesTab.style.fontWeight = 'normal';
-                variablesContent.style.display = 'none';
-                functionsContent.style.display = 'block';
+            if (!['variables', 'functions', 'styles'].includes(tabName)) tabName = 'variables';
+            footer.replaceChildren();
+            footer.hidden = true;
+            for (const [name, tab, content] of [
+                ['variables', variablesTab, variablesContent],
+                ['functions', functionsTab, functionsContent],
+                ['styles', stylesTab, stylesContent]
+            ]) {
+                const active = name === tabName;
+                tab.style.background = active ? '<?php echo $color_dev; ?>' : '#f0f0f0';
+                tab.style.color = active ? 'white' : '#666';
+                tab.style.fontWeight = active ? 'bold' : 'normal';
+                content.style.display = active ? 'block' : 'none';
+            }
+            if (tabName === 'styles') {
+                const editor = document.getElementById('fixTextarea') ? null :
+                    (window.templatePanelEditorContext?.codemirror ||
+                        (typeof theEditor !== 'undefined' ? theEditor?.codemirror : null));
+                const editorFile = HOAWorkspaceStorage.getItem('currentPathFile');
+                HOATemplateStyleHelper.mount(stylesContent, editor, () =>
+                    isAuthorMode() && HOAWorkspaceStorage.getItem('currentPathFile') === editorFile &&
+                    !document.getElementById('fixTextarea') &&
+                    (window.templatePanelEditorContext?.codemirror ||
+                        (typeof theEditor !== 'undefined' ? theEditor?.codemirror : null)) === editor,
+                    footer, closeTemplatePanel);
             }
 
             // Remember the selected tab in localStorage

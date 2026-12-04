@@ -1,6 +1,6 @@
 # Welcome to our Board of Directors
 
-Welcome — and thank you for stepping forward to serve. You've taken on a role that affects the daily lives of everyone who lives at {assn_name} and helps to protect what for many members is the single largest investment they will ever make. The decisions you'll help make over the next {ifThen(yrs_dir_term<3, "year or two", "few years")} will affect what your neighbors see when they walk out their front door, how secure they feel about their largest financial asset, and how confident they are that the people running this place know what they're doing. That's not a small thing.
+{style pstyle=dropcap3 dropcap.font=serif dropcap.color=accent-dark}Welcome — and thank you for stepping forward to serve. You've taken on a role that affects the daily lives of everyone who lives at {assn_name} and helps to protect what for many members is the single largest investment they will ever make. The decisions you'll help make over the next {ifThen(yrs_dir_term<3, "year or two", "few years")} will affect what your neighbors see when they walk out their front door, how secure they feel about their largest financial asset, and how confident they are that the people running this place know what they're doing. That's not a small thing.
 
 You'll learn a lot, too. Most directors are surprised by how much. Over the course of a {numberToWords(yrs_dir_term)}-year term you'll pick up working skills in running a small business, reading financial statements, planning and overseeing construction and maintenance projects, negotiating, mediating disputes, and dealing constructively with City of {city} officials — and now and then with neighboring associations. None of this requires that you arrive an expert. It does require that you be willing to learn, and this document and senior directors will help.
 
@@ -20,7 +20,7 @@ Most of our work as a Board is internal: managing our assets and tending to the 
 
 ### Managing our assets
 
-![](images-md/hoa-finances-homes-piggybank.jpg){width=45% position=float-left cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=italic cap_label_style=plain   adjust_frame_ht=-1}
+![](images-md/hoa-finances-homes-piggybank.jpg){width=55% position=float-left cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=italic cap_label_style=plain   adjust_frame_ht=-1}
 
 Our financial assets include operating and reserve funds held in bank checking, savings, and Certificates of Deposit. Our physical assets include {ifThen(valueExists(streets), pluralize(streets, "street") + ", ")}{ifThen(valueExists(streets), "curbs, ") + "sidewalks, "}{conditionalPlural(driveways, 2, "driveway", ", ")}{conditionalPlural(parking_lots, 2, "parking area", ", ")}{ifThen(assn_type !== "Planned Development", "buildings, ")}{conditionalPlural(pools, 2, "pool", ", ")}{conditionalPlural(tennis_courts, 2, "tennis court", ", ")}{conditionalPlural({pickle_ball_courts}, 2, "pickle ball court", ", ")}{conditionalPlural(hot_tubs, 2, "hot tub", ", ")}{conditionalPlural(clubhouses > 0, 2, clubhouse_ref, ", ")}exterior lighting, children's play equipment, trees and landscaping, and the rest of the common-area inventory.
 
@@ -30,7 +30,7 @@ At every Board meeting we take up the maintenance decisions in front of us — p
 
 ### Managing our living environment
 
-![Neighborhood events provide numerous benefits!](images-md/neighborhood-picnic.png){position=float-right width=50% close_frame=true}
+![Neighborhood events provide numerous benefits!](images-md/neighborhood-picnic.png){position=float-right width=55% close_frame=true}
 At the same meetings, we also tend to the everyday quality of life here: rules, architectural standards, and community events.
 
 We adopt and enforce rules to protect each member's interest in the quiet enjoyment of their property. Mutual respect for those rights is what keeps the community pleasant to live in, and a pleasant community is a meaningful part of what people pay for when they buy here.
@@ -48,7 +48,7 @@ We can also help shape the legal environment we operate in. Supporting HOA educa
 
 As a director you operate in a layered environment — business, legal, political, and social — and each layer has its own expectations. Knowing which one you're in at any given moment is an important part of the job.
 
-## The business environment
+## The business environment{keep_with_next=20}
 
 ![Stepping into the role of 'Director' means a whole new way of decision-making.](images-md/crossing-fiduciary-bridge.jpg){width=50% position=float-left adjust_frame_ht=-2 close_frame=true}
 Few new HOA directors arrive with formal business-management experience, and that's fine — but it does create a common trap. The natural instinct is to manage Association business the way one manages personal affairs: informally, by instinct, and in whatever order things come up. However, the complexity of the issues and the fiduciary duties attached to them call for a more disciplined approach.
@@ -73,9 +73,9 @@ Strap in!
 
 {adaptiveTopic("corp_structure/governing_hierarchy")}
 
-### We're a hybrid of both a *Government* and a *Corporation*{#hybrid keep_with_next=4}
+### We're a hybrid of both a *Government* and a *Corporation*{#hybrid keep_with_next=20}
 
-![We are a hybrid of a corporation and a government.](images-md/Law book collection.png){width=45%  position=float-right cap_text_style=italic close_frame=true adjust_frame_ht=-2}
+![We are a hybrid of a corporation and a government.](images-md/Law book collection.png){width=40%  position=float-right cap_text_style=italic close_frame=true adjust_frame_ht=-2}
 This hybrid character — part corporation, part mini-government — creates a genuinely complex legal environment. It is one of the strongest reasons every association should have an ongoing relationship with an attorney who specializes in common interest law.
 
 {adaptiveTopic("corp_structure/quasi_government")}
@@ -222,7 +222,7 @@ Once you're on the Board, make every effort to attend every meeting. The occasio
 
 ### At the meeting
 
-![](images-md/meeting-with-cat.jpg){width=50% position=float-right  adjust_frame_ht=-1}
+![](images-md/meeting-with-cat.jpg){width=60% position=float-right  adjust_frame_ht=-1}
 
 Stay on the agenda. By law we cannot act on any matter that isn't on it.
 
@@ -250,9 +250,9 @@ Except for *executive sessions* permitted by statute, meetings must be open and 
 
 {adaptiveTopic("meetings/notice_requirement")}
 
-### Hybrid and virtual meetings{#virtual_meetings}
+### Hybrid and virtual meetings{#virtual_meetings keep_with_next=30}
 
-![](images-md/zoom meeting.jpg){position=float-left cap_width=50% cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
+![](images-md/zoom meeting.jpg){position=float-left cap_width=60% cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain close_frame=true}
 
 {adaptiveTopic("meetings/virtual_meetings")}
 
@@ -312,11 +312,11 @@ Discard or ignore them and we pay the cost twice: once when we lose what they ca
 * **Preventive Maintenance Plan** — A plan, prepared and overseen by our Grounds and Maintenance Committee, for maintaining our common physical assets. It typically includes an inventory of major components and checklists describing maintenance tasks and frequencies for our contractors. We periodically engage outside professionals to study our physical assets and contribute to this plan.
 * **Forms and letter templates** — These include the {arc_name} forms, *Courtesy Reminder* and *Vehicle Violation* notices, the *Request to correct condition*, and various letter and notice templates. Most are kept in computer files for easy editing. Examples appear under [*Directors' Topics*](#directors_topics) toward the back of this section. Many of these forms look unremarkable but were drafted with care — some include subtle language that protects us legally. If you revise one, treat it like the legal document it quietly is.
 
-### Our experience resources — valuable institutional knowledge{keep_with_next=8}
+### Our experience resources — valuable institutional knowledge{keep_with_next=15}
 
 #### Former Directors
 
-![Former directors, committee members and our manager represent a wealth of institutional knowledge.](images-md/institutional-knowledge-in-vault.jpg){width=50% position=float-right  adjust_frame_ht=-2}
+![Former directors, committee members and our manager represent a wealth of institutional knowledge.](images-md/institutional-knowledge-in-vault.jpg){width=60% position=float-right  close_frame=true adjust_frame_ht=-4}
 Former Board and committee members are a valuable resource that is easy to overlook. Our Board Advisory Committee charter (in the Committees Handbook) gives us a formal way to draw on their experience. Less formally, when a deliberation reaches into a topic a former director worked on, call them — most are flattered to be asked.
 
 {ifThen(!hasText(mg_type, "self"), "#### Our " + mg_reference + "\n\nOur " + mg_reference + " is one of our most valuable experience resources. A primary reason we contract with a " + mg_ref + " is the continuity their knowledge provides Board-to-Board, year after year. They have worked through far more issues than any of our directors will ever see. Ask their opinion often. (See the dedicated chapter on our " + mg_reference + " later in this handbook.)")}
@@ -343,9 +343,7 @@ Every director should know that this body of management assets exists — writte
 
 *Build upon what we have rather than reinvent the wheel — keep {assn_name} moving forward rather than in circles. Make full and constructive use of our written tools and our experience resources.*
 
-![](common/divider-decoration.svg){width=100px position=center}
-
-
+![](common/divider-decoration.svg){width=100px fill=accent-dark position=center}
 
 <hr>
 
@@ -387,7 +385,7 @@ This handbook is subordinate to the {docs_abbrev} ({docs_name}), Bylaws, other g
 
 This handbook reflects the practical experience of current and former Board and committee members of {assn_name} and other community associations. The contributions are offered as lay perspectives on community association management — none of the contributors is acting as a legal, accounting, or other professional. Consult appropriate professionals in the normal course of operations and before implementing any major change.
 
-![](common/divider-decoration.svg){width=100px position=center}
+![](common/divider-decoration.svg){width=100px fill=accent-dark position=center}
 
 <hr>
 
@@ -2769,4 +2767,4 @@ Written by George Markle, [include names of additional contributors from your co
 
 This is the end of our Director's Handbook. Remember, this is a living document. Annotate it, note lessons learned, and pass suggestions to the President or designated editor so the master file can be updated and republished periodically.
 
-![](common/divider-decoration.svg){width=100px position=center}
+![](common/divider-decoration.svg){width=100px fill=accent-dark position=center}

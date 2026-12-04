@@ -5,15 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>PDF Preview</title>
     <style>
-        body { margin: 0; font: 14px Arial, sans-serif; background: #e5e5e5; color: #222; }
-        nav { position: sticky; top: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px; background: #fff; border-bottom: 1px solid #bbb; }
+        body { margin: 0; height: 100vh; display: flex; flex-direction: column; font: 14px Arial, sans-serif; background: #e5e5e5; color: #222; }
+        nav { flex: 0 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px; background: #fff; border-bottom: 1px solid #bbb; }
         button, a { padding: 5px 8px; }
         #status { padding: 10px; text-align: center; }
         #status.error { color: #a00000; background: #fff; }
-        main { padding: 12px; text-align: center; overflow: auto; }
-        canvas { display: block; margin: auto; background: white; box-shadow: 0 1px 5px #888; }
+        main { position: relative; flex: 1 1 0; min-height: 0; }
+        #viewerContainer { position: absolute; inset: 0; overflow: auto; }
     </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf_viewer.min.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf_viewer.min.js"></script>
 </head>
 <body>
     <nav aria-label="PDF controls">
@@ -23,93 +25,61 @@
         <button id="zoomOut" disabled aria-label="Zoom out">-</button>
         <span id="zoom">100%</span>
         <button id="zoomIn" disabled aria-label="Zoom in">+</button>
+        <button id="fitHeight" disabled>Fit height</button>
         <button id="fit" disabled>Fit width</button>
         <a id="download" hidden>Download PDF</a>
         <a id="open" target="_blank" rel="noopener" hidden>Open PDF</a>
     </nav>
     <div id="status" role="status" aria-live="polite">Loading PDF...</div>
-    <main aria-label="PDF page"><canvas id="page" hidden></canvas></main>
+    <main aria-label="PDF pages">
+        <div id="viewerContainer" tabindex="0"><div id="viewer" class="pdfViewer"></div></div>
+    </main>
     <script>
         (() => {
             const status = document.getElementById('status');
-            const canvas = document.getElementById('page');
             const previous = document.getElementById('previous');
             const next = document.getElementById('next');
             const zoomIn = document.getElementById('zoomIn');
             const zoomOut = document.getElementById('zoomOut');
             const fit = document.getElementById('fit');
+            const fitHeight = document.getElementById('fitHeight');
             let pdf;
             let loadingTask;
-            let renderTask;
-            let pageNumber = 1;
-            let scale = 1;
-            let rendering = false;
+            let viewer;
+            let linkService;
+            let ready = false;
             let closed = false;
 
             function updateControls() {
-                previous.disabled = rendering || !pdf || pageNumber <= 1;
-                next.disabled = rendering || !pdf || pageNumber >= pdf.numPages;
-                zoomIn.disabled = rendering || !pdf || scale >= 3;
-                zoomOut.disabled = rendering || !pdf || scale <= 0.25;
-                fit.disabled = rendering || !pdf;
+                previous.disabled = !ready || viewer.currentPageNumber <= 1;
+                next.disabled = !ready || viewer.currentPageNumber >= pdf.numPages;
+                zoomIn.disabled = !ready || viewer.currentScale >= 3;
+                zoomOut.disabled = !ready || viewer.currentScale <= 0.25;
+                fit.disabled = fitHeight.disabled = !ready;
+                if (ready) {
+                    document.getElementById('pageNumber').textContent = `Page ${viewer.currentPageNumber} of ${pdf.numPages}`;
+                    document.getElementById('zoom').textContent = Math.round(viewer.currentScale * 100) + '%';
+                }
             }
 
             function reportError(error) {
                 console.error('PDF preview failed:', error);
                 status.className = 'error';
+                status.hidden = false;
                 status.textContent = 'Unable to display this PDF. ' + error.message
                     + ' Use Download PDF or Open PDF to view it externally.';
-                canvas.hidden = true;
             }
 
-            async function renderPage(fitWidth = false) {
-                if (!pdf || rendering || closed) return;
-                rendering = true;
-                updateControls();
-                status.className = '';
-                status.textContent = 'Rendering page ' + pageNumber + '...';
-                try {
-                    const page = await pdf.getPage(pageNumber);
-                    if (closed) return;
-                    if (fitWidth) {
-                        scale = Math.max(0.25, Math.min(3, (document.documentElement.clientWidth - 32)
-                            / page.getViewport({ scale: 1 }).width));
-                    }
-                    const viewport = page.getViewport({ scale });
-                    const ratio = window.devicePixelRatio || 1;
-                    canvas.width = Math.ceil(viewport.width * ratio);
-                    canvas.height = Math.ceil(viewport.height * ratio);
-                    canvas.style.width = viewport.width + 'px';
-                    canvas.style.height = viewport.height + 'px';
-                    canvas.hidden = false;
-                    renderTask = page.render({
-                        canvasContext: canvas.getContext('2d'),
-                        viewport,
-                        transform: ratio === 1 ? null : [ratio, 0, 0, ratio, 0, 0]
-                    });
-                    await renderTask.promise;
-                    if (closed) return;
-                    document.getElementById('pageNumber').textContent = `Page ${pageNumber} of ${pdf.numPages}`;
-                    document.getElementById('zoom').textContent = Math.round(scale * 100) + '%';
-                    status.textContent = '';
-                    canvas.setAttribute('aria-label', `PDF page ${pageNumber} of ${pdf.numPages}`);
-                } catch (error) {
-                    if (!closed) reportError(error);
-                } finally {
-                    renderTask = null;
-                    rendering = false;
-                    updateControls();
-                }
-            }
-
-            previous.onclick = () => { pageNumber--; renderPage(); };
-            next.onclick = () => { pageNumber++; renderPage(); };
-            zoomIn.onclick = () => { scale = Math.min(3, scale + 0.25); renderPage(); };
-            zoomOut.onclick = () => { scale = Math.max(0.25, scale - 0.25); renderPage(); };
-            fit.onclick = () => renderPage(true);
+            previous.onclick = () => { viewer.currentPageNumber--; };
+            next.onclick = () => { viewer.currentPageNumber++; };
+            zoomIn.onclick = () => { viewer.currentScaleValue = Math.min(3, viewer.currentScale + 0.25); };
+            zoomOut.onclick = () => { viewer.currentScaleValue = Math.max(0.25, viewer.currentScale - 0.25); };
+            fit.onclick = () => { viewer.currentScaleValue = 'page-width'; };
+            fitHeight.onclick = () => { viewer.currentScaleValue = 'page-height'; };
             window.addEventListener('pagehide', () => {
                 closed = true;
-                if (renderTask) renderTask.cancel();
+                if (viewer) viewer.setDocument(null);
+                if (linkService) linkService.setDocument(null);
                 if (loadingTask) loadingTask.destroy();
             });
 
@@ -126,11 +96,36 @@
                         link.hidden = false;
                     }
                     document.getElementById('download').download = params.get('name') || 'document.pdf';
-                    if (!window.pdfjsLib) throw new Error('The PDF rendering library could not be loaded.');
+                    if (!window.pdfjsLib || !window.pdfjsViewer) throw new Error('The PDF rendering library could not be loaded.');
                     pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+                    const eventBus = new pdfjsViewer.EventBus();
+                    linkService = new pdfjsViewer.PDFLinkService({ eventBus });
+                    viewer = new pdfjsViewer.PDFViewer({
+                        container: document.getElementById('viewerContainer'),
+                        viewer: document.getElementById('viewer'),
+                        eventBus,
+                        linkService,
+                        annotationEditorMode: pdfjsLib.AnnotationEditorType.DISABLE
+                    });
+                    linkService.setViewer(viewer);
+                    eventBus.on('pagesinit', () => {
+                        if (closed) return;
+                        status.hidden = true;
+                        viewer.currentScaleValue = 'page-height';
+                        ready = true;
+                        updateControls();
+                    });
+                    eventBus.on('pagechanging', updateControls);
+                    eventBus.on('scalechanging', updateControls);
+                    eventBus.on('pagerendered', event => {
+                        if (!closed && event.error) reportError(event.error);
+                    });
                     loadingTask = pdfjsLib.getDocument(url.href);
                     pdf = await loadingTask.promise;
-                    await renderPage(true);
+                    if (closed) return;
+                    linkService.setDocument(pdf);
+                    viewer.setDocument(pdf);
+                    await viewer.firstPagePromise;
                 } catch (error) {
                     if (!closed) reportError(error);
                 }

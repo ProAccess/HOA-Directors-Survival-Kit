@@ -23,6 +23,9 @@ for (const input of [
     "{style pstyle='sandwich';font='Times New Roman'}",
     '{style pstyle=dropcap2 dropcap.color=accent-dark}',
     '{style pstyle=dropcap3 dropcap.font="Mea Culpa" dropcap.color=#50ee40}',
+    '{style size=12pt weight=bold color=#336699}',
+    '{style pstyle=dropcap2 dropcap.font=serif dropcap.color=accent-dark}',
+    '{style font="Font; Family" docx.lineheight=140%}',
 ]) {
     const result = validate(input);
     assert.strictEqual(result.expressions.length, 0, input);

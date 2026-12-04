@@ -8,12 +8,44 @@ The filter is `gendocs/lua_filters/makeup.lua`.
 
 ### Style marker
 
-Prefix a paragraph or header with a style block; the marker is stripped before rendering and the remaining text keeps its inline formatting.
+Place a style block in a paragraph or heading, typically before or after its
+text. The marker is stripped before rendering; it styles the entire paragraph
+or heading, not just the text next to it.
 
 ```markdown
 {style align=center size=1.2em weight=bold style=italic font="Georgia" color="#333"}
 Your paragraph text with normal Markdown **emphasis** remains.
 ```
+
+### Styles tab in the editor
+
+In Author Mode, place a single cursor in a paragraph or heading and open the
+**Variables / Functions / Styles** panel from the editor toolbar or Ctrl-T.
+Choose **Styles**, set the options, and select **Apply**. The displayed code is
+inserted at the cursor, and the panel closes. To change an existing paragraph
+style, place the cursor anywhere in that paragraph and reopen the Styles tab;
+the existing marker and its values appear for editing. **Remove Marker** removes the code without
+removing the paragraph. **Cancel** closes the panel without applying pending
+changes. Each applied action can be undone in the editor.
+
+Select **Inline form line** to insert a form line at the cursor, or place the
+cursor inside or immediately beside an existing form-line marker to edit it.
+Advanced controls include format-specific widths, thicknesses, and offsets.
+Blank controls leave settings unspecified. Other existing marker options are
+preserved when recognized controls are changed.
+
+The helper asks you to edit directly when a target is ambiguous, including
+multiple style markers, selections, fenced or inline code, lists, and some complex
+Markdown blocks. Named paragraph styles cannot be applied to headings; styles
+cannot be applied to paragraphs or headings containing images.
+The panel displays code, not a faithful visual preview: use **Test Publish** to
+review the result in each desired format. The Styles tab is not available in
+the expression-correction textarea.
+
+Run `node docs_factory/tests/template_style_helper_test.js` for marker and
+editor-interaction regressions. The browser test
+`docs_factory/tests/template_style_helper_browser_test.js` exercises the real
+panel and EasyMDE in a disposable author-mode page.
 
 Supported keys:
 

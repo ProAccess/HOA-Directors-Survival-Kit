@@ -467,22 +467,17 @@ function Meta(meta)
     -- Gather any global image parameters in Meta section
 
     -- Accent palette: prefer precomputed palette from metadata, otherwise build from accent_color/default
-    local palette_loaded = false
-    if meta.accent_palette then
-        palette_loaded =
-            load_palette_from_meta(
-                meta.accent_palette)
+    local accent_val = meta.accent_color and stringify(meta.accent_color) or DEFAULT_ACCENT
+    if meta.accent_palette and meta.accent_palette.accent then
+        accent_val = stringify(meta.accent_palette.accent)
     end
-    if not palette_loaded then
-        local accent_val =
-            DEFAULT_ACCENT
-        if meta.accent_color then
-            accent_val =
-                stringify(
-                    meta.accent_color)
-        end
-        build_accent_palette(
-            accent_val)
+    build_accent_palette(accent_val)
+    if meta.accent_palette then
+        load_palette_from_meta(meta.accent_palette)
+    end
+    local supplied_palette = os.getenv("HOAKIT_IMAGE_PALETTE") or ""
+    for key, value in supplied_palette:gmatch("([%w%-]+)=(#[%x]+)") do
+        if key == "accent" or key:match("^accent%-") then accent_palette[key] = value end
     end
 
     -- Inject heading colors (h1-h6) using base accent
@@ -772,6 +767,32 @@ end
 local function inject_fill_style(
     svg_text, fill_color,
     stroke_color, stroke_width)
+    if fill_color and not stroke_color then
+        local hex = fill_color:match("^#(%x%x%x%x%x%x)$")
+        if not hex then
+            local short = fill_color:match("^#(%x%x%x)$")
+            if short then
+                hex = short:sub(1, 1):rep(2) .. short:sub(2, 2):rep(2) .. short:sub(3, 3):rep(2)
+            end
+        end
+        if not hex then error("Invalid SVG fill color: " .. tostring(fill_color)) end
+        local open_start, open_end = svg_text:find("<svg[^>]*>")
+        local close_start = svg_text:match(".*()</svg%s*>")
+        if not open_end or not close_start or close_start <= open_end then
+            error("Cannot recolor an invalid SVG.")
+        end
+        local id = "hoakit-tint-" .. pandoc.sha1(svg_text .. hex)
+        local matrix = string.format(
+            "0 0 0 0 %.8f 0 0 0 0 %.8f 0 0 0 0 %.8f 0 0 0 1 0",
+            tonumber(hex:sub(1, 2), 16) / 255,
+            tonumber(hex:sub(3, 4), 16) / 255,
+            tonumber(hex:sub(5, 6), 16) / 255)
+        local filter = '<defs><filter id="' .. id ..
+            '" x="-100%" y="-100%" width="300%" height="300%" color-interpolation-filters="sRGB">' ..
+            '<feColorMatrix type="matrix" values="' .. matrix .. '"/></filter></defs>'
+        return svg_text:sub(1, open_end) .. filter .. '<g filter="url(#' .. id .. ')">' ..
+            svg_text:sub(open_end + 1, close_start - 1) .. '</g>' .. svg_text:sub(close_start)
+    end
     local rules = {}
     if fill_color then
         table.insert(rules,
@@ -816,38 +837,17 @@ local function recolor_svg_copy(
         return nil
     end
 
-    local abs_src =
-        (path.make_absolute and
-            pcall(
-                path.make_absolute,
-                src_path)) and
-            path.make_absolute(
-                src_path) or
-            src_path
-    local src_dir =
-        path.directory(abs_src)
-    if not src_dir or #src_dir == 0 then
-        src_dir = "."
-    end
-    local parent_dir =
-        path.directory(src_dir)
-    local target_dir = src_dir
-
-    if parent_dir and #parent_dir >
-        0 then
-        local images_md_candidate =
-            path.join(
-                {parent_dir,
-                    "images-md"})
-        if dir_exists(
-            images_md_candidate) then
-            target_dir =
-                images_md_candidate
-        end
-    end
-
-    local base = abs_src:match(
-        "([^/\\]+)$") or abs_src
+    src_path = src_path:gsub("%%20", " ")
+    local fh = io.open(src_path, "rb")
+    if not fh then error("Cannot read SVG image for recoloring: " .. src_path) end
+    local svg_text = fh:read("*a")
+    fh:close()
+    if not svg_text or svg_text == "" then error("Cannot read SVG image for recoloring: " .. src_path) end
+    local image_stage = doctype == "latex" and os.getenv("HOAKIT_PDF_IMAGE_DIR")
+    local target_dir = image_stage and image_stage ~= "" and image_stage or
+        (dir_exists("images-md") and "images-md" or ".")
+    local base = src_path:match(
+        "([^/\\]+)$") or src_path
     local stem = base:match(
         "^(.*)%.") or base
     local fill_token =
@@ -867,13 +867,14 @@ local function recolor_svg_copy(
             ""
     local target_name =
         string.format(
-            "%s__fill-%s__stroke-%s%s.svg",
+            "%s__fill-%s__stroke-%s%s__%s.svg",
             stem, fill_token,
             stroke_token,
             stroke_w_token ~= "" and
                 ("__sw-" ..
                     stroke_w_token) or
-                "")
+                "", pandoc.sha1(svg_text .. "\0" .. fill .. "\0" ..
+                    (stroke_color or "") .. "\0" .. (stroke_width or "")))
     local target_abs =
         path.join(
             {target_dir,
@@ -883,27 +884,14 @@ local function recolor_svg_copy(
         return target_abs
     end
 
-    local fh =
-        io.open(abs_src, "r")
-    if not fh then
-        return nil
-    end
-    local svg_text = fh:read("*a")
-    fh:close()
-    if not svg_text then
-        return nil
-    end
-
     local out = inject_fill_style(
         svg_text, fill,
         stroke_color, stroke_width)
     local fw = io.open(target_abs,
-        "w")
-    if not fw then
-        return nil
-    end
-    fw:write(out)
-    fw:close()
+        "wb")
+    if not fw then error("Cannot write recolored SVG: " .. target_abs) end
+    assert(fw:write(out))
+    assert(fw:close())
 
     return target_abs
 end
@@ -1115,8 +1103,9 @@ load_palette_from_meta =
             local key = tostring(k)
             local val =
                 stringify(v)
-            if accent_palette[key] ~=
-                nil then
+            if key == "accent" or key == "accent-medium" or key == "accent-light" or
+                key == "accent-lighter" or key == "accent-lightest" or key == "accent-dark" or
+                key == "accent-darker" or key == "accent-darkest" then
                 accent_palette[key] =
                     val
                 mapped = mapped + 1
@@ -1322,7 +1311,7 @@ function Image(img)
     if fill_val and
         src:lower():match("%.svg$") then
         -- If requested shade is missing, rebuild palette from current accent
-        if not accent_palette[fill_val] and
+        if fill_val:match("^accent") and not accent_palette[fill_val] and
             accent_palette.accent then
             build_accent_palette(
                 accent_palette.accent)
@@ -1340,19 +1329,11 @@ function Image(img)
             if accent_palette[fill_val] then
                 fill_val =
                     accent_palette[fill_val]
-            elseif accent_palette.accent then
-                fill_val =
-                    accent_palette.accent
             end
         end
-        -- Ensure fill is a hex color; fallback to base accent
-        if not (fill_val and
-            tostring(fill_val):match(
-                "^#%x%x?%x?%x?%x?%x?$")) then
-            if accent_palette.accent then
-                fill_val =
-                    accent_palette.accent
-            end
+        if not (fill_val and (tostring(fill_val):match("^#%x%x%x$") or
+            tostring(fill_val):match("^#%x%x%x%x%x%x$"))) then
+            error("Invalid SVG fill color: " .. tostring(fill_val))
         end
         -- Map stroke color through palette tokens if provided
         if stroke_val then

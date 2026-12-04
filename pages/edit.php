@@ -3524,7 +3524,7 @@ setTimeout(() => {
                     templateButton.className = 'template-variable-button';
                     templateButton.type = 'button';
                     templateButton.tabIndex = '-1';
-                    templateButton.title = 'Insert Template Variable/Expression (Author Mode)';
+                    templateButton.title = 'Insert Variables, Functions, or Styles (Author Mode)';
                     templateButton.innerHTML = '<span class="template-braces-icon" style="font-size: 0.9em; font-weight: bold; position: relative; top: -2px;">{ }</span>';
 
                     // Add click handler
@@ -3536,6 +3536,7 @@ setTimeout(() => {
                         if (typeof showVariablePicker === 'function') {
                             // Create compatibility wrapper for EasyMDE
                             const editorWrapper = {
+                                codemirror: theEditor.codemirror,
                                 insertValue: function(text) {
                                     const cm = theEditor.codemirror;
                                     cm.replaceSelection(text);
@@ -11089,23 +11090,21 @@ setTimeout(() => {
 
                 // Define temporary functions in the global scope
                 window[insertFuncName] = () => {
+                    let config;
                     try {
-                        // Collect form data
-                        const config = collectImageConfigData(imagePath, imageName);
+                        config = collectImageConfigData(imagePath, imageName);
                         if (initialConfig) {
                             config.markdownAttributeTokens = initialConfig.markdownAttributeTokens;
                             config.markdownDestinationSuffix = initialConfig.markdownDestinationSuffix;
                         }
-
-                        closeDialog();
-                        resolve(config);
                     } catch (error) {
                         console.error("Error in image insert function:", error);
                         alert("Error processing image configuration: " + error.message);
-                        resolve(null);
-                    } finally {
-                        cleanupGlobalFuncs();
+                        return;
                     }
+                    closeDialog();
+                    resolve(config);
+                    cleanupGlobalFuncs();
                 };
 
                 window[cancelFuncName] = () => {
@@ -11158,6 +11157,7 @@ setTimeout(() => {
             const imageUrl = hoaRequestUrl(`${window.HOA_CONFIG.url_path_file_utils}?action=getFile&assn_ID=${encodeURIComponent(assn_ID)}&path=${encodeURIComponent(fullImagePath)}`);
             const safeImageName = String(imageName).replace(/[&<>"']/g, char =>
                 ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
+            const isSvg = /\.svg$/i.test(imagePath.replace(/^<|>$/g, ''));
 
             return `
                 <div style="max-width: 600px; margin: 0 auto; padding: 20px; position: relative; overflow: hidden;">
@@ -11192,6 +11192,23 @@ setTimeout(() => {
                                        data-placement="right" 
                                        title="Image width (e.g., 40%, 300px, 3in)">
                             </div>
+                            ${isSvg ? `
+                            <div style="margin-bottom: 12px;">
+                                <label for="img_fill" class="yaml-label">SVG color:</label>
+                                <input type="text" id="img_fill" list="img_svg_colors" placeholder="Original color"
+                                       style="width: 100%; padding: 6px; border: 1px solid #ddd; border-radius: 3px;">
+                                <datalist id="img_svg_colors">
+                                    <option value="accent"></option>
+                                    <option value="accent-darkest"></option>
+                                    <option value="accent-darker"></option>
+                                    <option value="accent-dark"></option>
+                                    <option value="accent-medium"></option>
+                                    <option value="accent-light"></option>
+                                    <option value="accent-lighter"></option>
+                                    <option value="accent-lightest"></option>
+                                </datalist>
+                                <small>Leave blank for the original, choose an accent, or enter a hex color such as #336699. Complex SVGs should be checked in Test Publish.</small>
+                            </div>` : ''}
                             
                             <!-- Position -->
                             <div style="margin-bottom: 12px;">
@@ -11499,6 +11516,14 @@ setTimeout(() => {
                     }
                 });
 
+                const svgColor = document.getElementById('img_fill')?.value.trim();
+                if (svgColor) {
+                    if (!/^(?:accent(?:-dark|-darker|-darkest|-medium|-light|-lighter|-lightest)?|#(?:[0-9a-f]{3}|[0-9a-f]{6}))$/i.test(svgColor)) {
+                        throw new Error('SVG color must be an accent shade or a three- or six-digit hex color.');
+                    }
+                    config.fill = svgColor.toLowerCase();
+                }
+
                 // Handle checkboxes with error handling
                 const checkboxFields = {
                     close_frame: 'img_close_frame',
@@ -11541,6 +11566,7 @@ setTimeout(() => {
                 'cap_label', 'cap_label_style', 'cap_label_sep', 'md_cap_ht_adj', 'adjust_frame_ht',
                 'close_frame', 'pdf_anchor_strict'
             ]);
+            if (/\.svg$/i.test(config.imagePath.replace(/^<|>$/g, ''))) managedKeys.add('fill');
             if (config.markdownAttributeTokens) {
                 config.markdownAttributeTokens.forEach(token => {
                     const key = token.split('=')[0];
