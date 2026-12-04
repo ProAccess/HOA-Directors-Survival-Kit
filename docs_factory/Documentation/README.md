@@ -311,13 +311,17 @@ the expression and source location when supplied by validation.
 
 PDF output uses coordinated image layout by default for top-level, text-wrapped
 images that begin a paragraph containing no other wrapped image. During
-conversion, the image and caption are
-measured and space is reserved before any immediately preceding headings. A
-wrapped image that is too tall for the page is scaled down and placed without
+conversion, the image and caption are measured and space is reserved before any
+immediately preceding headings. A standalone captioned float parsed as an
+implicit figure by Pandoc 3 is treated the same way, including its image
+identifier. Other figures retain their existing handling. A wrapped image that
+is too tall for the page is scaled down and placed without
 text wrapping. Frames with adjacent text are aligned with its first line, and
 the text returns to full width after the image and caption. Wrapping is closed before a following heading, list, styled
 paragraph, other block, or managed image; when the text is short, this can leave
 blank space below it.
+One coordinated image at the start of a drop-cap paragraph can share the
+paragraph's text; its wrap ends with that paragraph.
 Pages use ragged bottoms rather than stretching paragraph spacing. Other image
 contexts retain their existing behavior, as do HTML and Word output. Heading
 space is estimated, so check the PDF when headings are unusually long or styles

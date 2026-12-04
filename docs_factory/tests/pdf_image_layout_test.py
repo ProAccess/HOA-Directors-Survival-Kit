@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Exercise coordinated PDF image layout with the production Pandoc filters."""
 
+import os
 import re
 import struct
 import subprocess
@@ -20,8 +21,8 @@ FILTERS = [
 ]
 
 
-def run(command, cwd):
-    result = subprocess.run(command, cwd=cwd, text=True, capture_output=True)
+def run(command, cwd, env=None):
+    result = subprocess.run(command, cwd=cwd, text=True, capture_output=True, env=env)
     if result.returncode:
         raise RuntimeError(f"{command[0]} failed:\n{result.stdout}\n{result.stderr}")
     return result.stdout
@@ -41,12 +42,16 @@ def write_png(path, width, height, color):
     )
 
 
-def render_tex(source, output, directory):
+def render_tex(source, output, directory, dropcap=False):
     command = [
         "pandoc", str(source), "-f", "markdown", "-t", "latex", "--standalone",
         "--template=" + str(GENDOCS / "templates/eisvogel.latex"),
         "--include-in-header=" + str(GENDOCS / "css-md/pdf.tex"),
     ]
+    if dropcap:
+        command.append("--include-in-header=" + str(
+            GENDOCS / "lua_filters/makeup_styles/dropcap/dropcap.tex"
+        ))
     command.extend("--lua-filter=" + str(path) for path in FILTERS)
     run(command + ["-o", str(output)], directory)
 
@@ -105,6 +110,36 @@ def check_geometry(pdf, directory):
         )
 
 
+def visible_tops(pdf, page_number, regions, directory):
+    result = subprocess.run(
+        ["pdftoppm", "-f", str(page_number), "-l", str(page_number),
+         "-r", "144", "-singlefile", str(pdf)],
+        cwd=directory, capture_output=True,
+    )
+    if result.returncode:
+        raise RuntimeError(f"pdftoppm failed: {result.stderr.decode(errors='replace')}")
+    header = re.match(rb"P6\s+(\d+)\s+(\d+)\s+255(?:\r\n|[\n\r ])", result.stdout)
+    if not header:
+        raise RuntimeError("Cannot parse the rendered PDF page.")
+    width, height = (int(value) for value in header.groups())
+    pixels = result.stdout[header.end():]
+    assert len(pixels) == width * height * 3, "Incomplete rendered PDF page"
+    tops = []
+    for boxes in regions:
+        found = []
+        for x1, y1, x2, y2 in boxes:
+            left = max(0, int(x1 * 2))
+            right = min(width, int(x2 * 2 + 1))
+            for y in range(max(0, int(y1 * 2)), min(height, int(y2 * 2 + 1))):
+                row = pixels[(y * width + left) * 3:(y * width + right) * 3]
+                if any(min(row[i:i + 3]) < 200 for i in range(0, len(row), 3)):
+                    found.append(y / 2)
+                    break
+        assert found, "Cannot find visible content in a PDF geometry region"
+        tops.append(min(found))
+    return tops
+
+
 def check_wrap_alignment(directory):
     source = directory / "alignment.md"
     parts = ["---\nbook: 'no'\npapersize: letter\ngeometry: margin=1in\n---\n"]
@@ -146,7 +181,7 @@ def check_wrap_alignment(directory):
         text = ET.fromstring(run(["pdftotext", "-bbox", str(pdf), "-"], directory))
         pages = text.findall(".//{http://www.w3.org/1999/xhtml}page")
         assert len(images) == len(pages) == len(cases), f"{engine}: unexpected page count"
-        for name, image_page, page in zip(cases, images, pages):
+        for page_number, (name, image_page, page) in enumerate(zip(cases, images, pages), 1):
             image = image_page.find("image")
             assert image is not None, f"{engine} {name}: image missing"
             left = float(image.attrib["left"])
@@ -164,9 +199,15 @@ def check_wrap_alignment(directory):
             assert lines, f"{engine} {name}: body text missing"
             frame_top = min([top] + [bounds[1] for bounds in caption])
             frame_bottom = max([bottom] + [bounds[3] for bounds in caption])
-            assert abs(frame_top - min(lines)) < 3, (
-                f"{engine} {name}: frame and first text line are misaligned"
-            )
+            if abs(frame_top - min(lines)) >= 3:
+                first_line = lines[min(lines)]
+                visible_frame, visible_text = visible_tops(
+                    pdf, page_number, [[(left, top, right, bottom)] + caption, first_line],
+                    directory,
+                )
+                assert abs(visible_frame - visible_text) < 3, (
+                    f"{engine} {name}: frame and first text line are misaligned"
+                )
             for words in lines.values():
                 for x1, y1, x2, y2 in words:
                     assert not (x1 < right - 1 and x2 > left + 1
@@ -183,10 +224,200 @@ def check_wrap_alignment(directory):
         print(f"PASS {engine}: aligned frames and prompt, overlap-free text wrapping")
 
 
+def check_dropcap_wrapping(directory, paper):
+    source = directory / "dropcap-wrap.md"
+    parts = [f"---\nbook: 'no'\npapersize: {paper}\ngeometry: margin=1in\n---\n"]
+    cases = []
+    for height, caption in ((80, ""), (420, "Caption words here"), (780, "")):
+        image = f"dropcap-{height}.png"
+        write_png(directory / image, 640, height, (210, 80, 60))
+        for side in ("left", "right"):
+            for lines in (2, 3):
+                name = f"{height}-{side}-{lines}"
+                cases.append(name)
+                body = " ".join(
+                    ["Evergreen governance keeps reliable records and supports every director."] * 24
+                )
+                if height == 420 and side == "right" and lines == 3:
+                    body += " A [reference](https://example.com) and a note.^[Footnote survives.]"
+                heading = f"# Heading for {name}\n\n" if lines == 2 else ""
+                parts.append(
+                    f"{heading}![{caption}]({image})"
+                    f"{{width=40% position=float-{side} cap_position=above v_padding=0in}}\n"
+                    f"{body}{{style pstyle=dropcap{lines} dropcap.font=serif dropcap.color=#5CAC34}}\n\n\\newpage\n"
+                )
+    cases.extend(("short", "oversized"))
+    parts.append(
+        "![Short caption](dropcap-420.png){width=40% position=float-left}\n"
+        "A{style pstyle=dropcap3}\n\n"
+        "Following short text must remain outside the image.\n\n\\newpage\n"
+    )
+    write_png(directory / "dropcap-oversized.png", 350, 1400, (30, 110, 180))
+    parts.append(
+        "# Oversized drop-cap image\n\n"
+        "![Oversized caption](dropcap-oversized.png){width=65% position=float-right}\n"
+        "Evergreen text follows the oversized image.{style pstyle=dropcap2}\n"
+    )
+    source.write_text("\n".join(parts), encoding="utf-8")
+    tex = directory / "dropcap-wrap.tex"
+    render_tex(source, tex, directory, dropcap=True)
+    mixed = directory / "dropcap-multiple-images.md"
+    mixed.write_text(
+        "![First](dropcap-420.png){width=40% position=float-right}\n"
+        "Evergreen ![Second](dropcap-80.png){width=20% position=center}"
+        "{style pstyle=dropcap2}\n",
+        encoding="utf-8"
+    )
+    command = ["pandoc", str(mixed), "-t", "latex"]
+    command.extend("--lua-filter=" + str(path) for path in FILTERS)
+    invalid = subprocess.run(command, cwd=directory, text=True, capture_output=True)
+    assert invalid.returncode and "Paragraph styles cannot be applied" in invalid.stderr, (
+        "a second image must not be incorporated into a drop-cap paragraph"
+    )
+    env = os.environ.copy()
+    fonts = str(GENDOCS / "lua_filters/makeup_styles/dropcap/pdf_fonts")
+    for variable in ("TFMFONTS", "TTFONTS"):
+        env[variable] = fonts + os.pathsep + env.get(variable, "")
+    for engine in ("pdflatex", "xelatex", "lualatex"):
+        job = "dropcap-wrap-" + paper + "-" + engine
+        run([engine, "-interaction=nonstopmode", "-halt-on-error",
+             "-jobname=" + job, str(tex)], directory, env=env)
+        log = (directory / (job + ".log")).read_text(encoding="utf-8")
+        assert "Package wrapfig Warning:" not in log, f"{engine}: wrapfig conflict"
+        pdf = directory / (job + ".pdf")
+        images = ET.fromstring(run(
+            ["pdftohtml", "-q", "-xml", "-stdout", "-zoom", "1", "-noroundcoord",
+             "-hidden", str(pdf)], directory
+        )).findall("page")
+        text = ET.fromstring(run(["pdftotext", "-bbox", str(pdf), "-"], directory))
+        pages = text.findall(".//{http://www.w3.org/1999/xhtml}page")
+        assert len(images) == len(pages) == len(cases), f"{engine}: unexpected page count"
+        for name, image_page, page in zip(cases, images, pages):
+            image = image_page.find("image")
+            assert image is not None, f"{engine} {name}: image missing"
+            left = float(image.attrib["left"])
+            top = float(image.attrib["top"])
+            right = left + float(image.attrib["width"])
+            bottom = top + float(image.attrib["height"])
+            words = page.findall(".//{http://www.w3.org/1999/xhtml}word")
+            if name == "420-right-3":
+                page_text = " ".join(word.text or "" for word in words)
+                assert "reference" in page_text and "Footnote survives." in page_text, (
+                    f"{engine} {name}: link text or footnote was lost"
+                )
+            if name in ("short", "oversized"):
+                page_text = " ".join(word.text or "" for word in words)
+                expected = "Following short text" if name == "short" else "Evergreen text follows"
+                assert expected in page_text, f"{engine} {name}: following text missing"
+                following = next(word for word in words
+                                 if word.text == ("Following" if name == "short" else "Evergreen"))
+                assert float(following.attrib["yMin"]) >= bottom - 1, (
+                    f"{engine} {name}: following text overlaps image"
+                )
+                continue
+            body_words = [word for word in words if word.text in {
+                "Evergreen", "governance", "keeps", "reliable", "records",
+                "and", "supports", "every", "director."
+            }]
+            assert any(word.text == "Evergreen" for word in body_words), (
+                f"{engine} {name}: opening word missing from PDF text"
+            )
+            first = next(word for word in body_words if word.text == "Evergreen")
+            caption_words = [word for word in words if word.text in {"Caption", "words", "here"}]
+            frame_top = min([top] + [float(word.attrib["yMin"]) for word in caption_words])
+            assert abs(float(first.attrib["yMin"]) - frame_top) < 5, (
+                f"{engine} {name}: image and initial text are misaligned"
+            )
+            for word in body_words:
+                x1, y1, x2, y2 = (float(word.attrib[key]) for key in
+                                  ("xMin", "yMin", "xMax", "yMax"))
+                assert not (x1 < right - 1 and x2 > left + 1
+                            and y1 < bottom - 1 and y2 > top + 1), (
+                    f"{engine} {name}: '{word.text}' overlaps the image"
+                )
+            assert any(float(word.attrib["yMin"]) < bottom for word in body_words), (
+                f"{engine} {name}: text did not wrap alongside the image"
+            )
+            assert any(float(word.attrib["yMin"]) >= bottom for word in body_words), (
+                f"{engine} {name}: no text flowed below the image"
+            )
+            lines = {}
+            for word in body_words:
+                y = round(float(word.attrib["yMin"]), 1)
+                lines.setdefault(y, []).append(word)
+            full = [y for y, line in lines.items() if y >= bottom
+                    and min(float(word.attrib["xMin"]) for word in line) < 100
+                    and max(float(word.attrib["xMax"]) for word in line) > 400]
+            assert full and min(full) - bottom < 40, (
+                f"{engine} {name}: text did not promptly return to full width"
+            )
+        print(f"PASS {engine} {paper}: drop caps alongside left and right floating images")
+
+
+def check_implicit_figures(directory):
+    source = directory / "implicit-figure.md"
+    write_png(directory / "implicit-figure.png", 640, 420, (210, 80, 60))
+    for metadata, attributes in (
+        ("", "width=40% position=float-right #board-image"),
+        ("imageplacement:\n  position: float-left\n", "width=40% #board-image"),
+    ):
+        source.write_text(
+            f"---\nbook: 'no'\n{metadata}---\n\n"
+            f"![Caption for board members](implicit-figure.png){{{attributes}}}\n\n"
+            "Text continues beside the figure.\n",
+            encoding="utf-8",
+        )
+        tex = directory / "implicit-figure.tex"
+        render_tex(source, tex, directory)
+        latex = tex.read_text(encoding="utf-8")
+        assert "\\HOAPdfImageStandalonefalse" in latex, "Captioned float was not coordinated"
+        assert "\\hypertarget{board-image}" in latex, "Figure identifier was lost"
+        assert "\\caption{Caption for board members}" not in latex, (
+            "Pandoc generated a duplicate caption for the managed float"
+        )
+
+    source.write_text(
+        "![Ordinary figure](implicit-figure.png){width=40% position=center}\n",
+        encoding="utf-8",
+    )
+    native = run(["pandoc", str(source), "-f", "markdown", "-t", "native"], directory)
+    if "Figure" in native:
+        command = ["pandoc", str(source), "-f", "markdown", "-t", "latex"]
+        command.extend("--lua-filter=" + str(path) for path in FILTERS)
+        ordinary = run(command, directory)
+        assert "\\begin{figure}" in ordinary and "\\HOAPdfImageStandalonefalse" not in ordinary, (
+            "A non-floating Pandoc figure must retain its existing handling"
+        )
+        html = run(["pandoc", str(source), "-f", "markdown", "-t", "html",
+                    "--lua-filter=" + str(FILTERS[0])], directory)
+        assert "<figure" in html, "HTML figure handling changed"
+        figure_body = (
+            '[Plain [Image ("",[],[("width","40%"),("position","float-right")]) '
+            '[Str "Caption"] ("implicit-figure.png","")]]]'
+        )
+        figures = [
+            '[Figure ("explicit",["special"],[]) '
+            '(Caption Nothing [Plain [Str "Caption"]]) ' + figure_body,
+            '[Figure ("explicit",[],[]) '
+            '(Caption Nothing [Plain [Str "Different caption"]]) ' + figure_body,
+        ]
+        native_file = directory / "explicit-figure.native"
+        for explicit in figures:
+            native_file.write_text(explicit, encoding="utf-8")
+            command = ["pandoc", str(native_file), "-f", "native", "-t", "latex"]
+            command.extend("--lua-filter=" + str(path) for path in FILTERS)
+            original_figure = run(command, directory)
+            assert "\\begin{figure}" in original_figure, "A custom figure was incorrectly normalized"
+    print("PASS captioned floats preserve identifiers; other figures retain their handling")
+
+
 def main():
     with tempfile.TemporaryDirectory(prefix="hoa-pdf-image-layout-") as tmp:
         directory = Path(tmp)
+        check_implicit_figures(directory)
         check_wrap_alignment(directory)
+        for paper in ("letter", "a4"):
+            check_dropcap_wrapping(directory, paper)
         for index in range(7):
             write_png(directory / f"wide{index}.png", 640 + index, 420, (210, 80, 60))
         write_png(directory / "tall.png", 350, 1400, (30, 110, 180))

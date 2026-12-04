@@ -192,9 +192,16 @@ run from the deploying machine so a new server is reproducible — as `restic` i
 ### Selecting and checking the deployment target
 
 Run `deploy.sh` from the development computer, not from an SSH session on the server.
-Unless `DEPLOY_HOST` is set, the shared settings in `scripts/deploy_common.sh` select
-`ubuntu@208.113.215.158` with non-interactive sudo. This default applies to all four
-scripts below. An SSH login to another server does not change it.
+The live website is [https://hoakit.org](https://hoakit.org), but deployment uses
+SSH rather than an HTTPS URL. Unless `DEPLOY_HOST` is set, the shared settings in
+`scripts/deploy_common.sh` select the `ubuntu` account and the server's configured
+IP address with non-interactive sudo. This default applies to all four scripts
+below. An SSH login to another server does not change it.
+
+To select the live server by domain, use `ubuntu@hoakit.org` as the SSH address
+when setting `DEPLOY_HOST`. This overrides the configured IP-based default; it does
+not change the script itself. An explicit host also changes the sudo default, as
+described below. Verify the destination and SSH host key before deployment.
 
 In the development computer's Terminal, set the intended SSH login and address for the
 session before using `deploy.sh`, `deploy-template.sh`, `offsite-backup.sh`, or

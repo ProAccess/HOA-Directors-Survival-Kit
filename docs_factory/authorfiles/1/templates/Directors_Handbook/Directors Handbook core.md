@@ -20,7 +20,7 @@ Most of our work as a Board is internal: managing our assets and tending to the 
 
 ### Managing our assets
 
-![](images-md/hoa-finances-homes-piggybank.jpg){width=55% position=float-left cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=italic cap_label_style=plain   adjust_frame_ht=-1}
+![](images-md/hoa-finances-homes-piggybank.jpg){width=50% position=float-left cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=italic cap_label_style=plain   adjust_frame_ht=-1}
 
 Our financial assets include operating and reserve funds held in bank checking, savings, and Certificates of Deposit. Our physical assets include {ifThen(valueExists(streets), pluralize(streets, "street") + ", ")}{ifThen(valueExists(streets), "curbs, ") + "sidewalks, "}{conditionalPlural(driveways, 2, "driveway", ", ")}{conditionalPlural(parking_lots, 2, "parking area", ", ")}{ifThen(assn_type !== "Planned Development", "buildings, ")}{conditionalPlural(pools, 2, "pool", ", ")}{conditionalPlural(tennis_courts, 2, "tennis court", ", ")}{conditionalPlural({pickle_ball_courts}, 2, "pickle ball court", ", ")}{conditionalPlural(hot_tubs, 2, "hot tub", ", ")}{conditionalPlural(clubhouses > 0, 2, clubhouse_ref, ", ")}exterior lighting, children's play equipment, trees and landscaping, and the rest of the common-area inventory.
 
@@ -166,11 +166,13 @@ Participation — attending meetings, volunteering on a project, joining a commi
 
 Promote participation actively, during your term and after. Encourage newcomers. Support the volunteers already serving. Acknowledge those stepping down. *Recognition and thanks are the only currencies we have to spend* — spend them generously. Honor contributions at the Annual Meeting with awards and public acknowledgment; the gesture costs us little and pays back for years.
 
+\newpage
+
 # Getting started
 
 ## Preparing to serve
 
-Board membership rotates; the Association's business does not. Projects start under one Board and finish under another, so new directors should arrive ready to pick up where their predecessors left off. Before you take your seat:
+{style pstyle=dropcap3 dropcap.font=serif dropcap.color=accent-dark}Board membership rotates; the Association's business does not. Projects start under one Board and finish under another, so new directors should arrive ready to pick up where their predecessors left off. Before you take your seat:
 
 * Attend a few Board meetings to learn what's on our plate and how we run
 * Skim Board minutes from the previous year
@@ -354,7 +356,7 @@ Every director should know that this body of management assets exists — writte
 ## Why this handbook matters
 
 ![Treat this handbook and its companion documents as your homeowners association *Directors' Survival Kit*.](images-md/Kit case 750 transparent.png){width=40% position=float-right cap_text_style=italic}
-Every successful organization runs on documented policies, guidelines, rules, and procedures. Without them comes confusion, then decline, then failure. Treat this handbook and its companion documents as your homeowners association *Directors' Survival Kit*.
+Every successful organization runs on documented policies, guidelines, rules, and procedures. Without them comes loss of direction, disorganization, confusion, decline, then failure. Treat this handbook and its companion documents as your homeowners association *Directors' Survival Kit*.{style pstyle=dropcap3 dropcap.font=serif dropcap.color=accent-dark}
 
 Running a community association draws on more disciplines than most directors expect — project management, accounting, construction, horticulture, pest control, government, and law — and a wide range of skills: planning, problem-solving, facilitating, organizing, delegating, motivating, diplomacy, human resources, and negotiating, among others. This handbook is not, and cannot be, a comprehensive *everything-you-need-to-know* source. What it *does* provide is a practical orientation for directors and a framework for applying those disciplines and skills as needs arise.
 
@@ -397,9 +399,7 @@ This handbook reflects the practical experience of current and former Board and 
 
 # Directors' topics introduction
 
-The previous orientation section gave you an overview of our responsibilities as directors.
-
-This section gets specific: it covers the *how-to* methods we, as a Board, use to manage {assn_name}. The intent is to pass to succeeding Boards the actual nuts-and-bolts approaches we've developed and refined over time. Topics include:
+{style pstyle=dropcap3 dropcap.font=serif dropcap.color=accent-dark}The previous orientation section gave you an overview of our responsibilities as directors. This section gets specific: it covers the *how-to* methods we, as a Board, use to manage {assn_name}. The intent is to pass to succeeding Boards the actual nuts-and-bolts approaches we've developed and refined over time. Topics include:
 
 * Duties of officers and directors
 * Regular meeting agenda
@@ -1672,7 +1672,6 @@ At least 30 days before mailing this announcement, send members a notice — via
 
 ![Annual Meeting and ballot announcement mailer](images-md/Election materials.jpg){#elections_packet width=60% position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
 Our Annual Meeting and ballot announcement mailer should include
-
 * Envelope for mailing the materials to members.
 * A letter announcing the meeting and elections and encouraging members to attend.
 * Agenda.
@@ -1690,9 +1689,9 @@ Our Annual Meeting and ballot announcement mailer should include
 
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
 
-**{formal_name}**{style align=center size=1.2em}
+**{formal_name}**{style align=center color=accent size=1.2em}
 
-{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + ", " + mg_address1 + ifThen(valueExists(mg_address2), ", " + mg_address2) + "; " + mg_city + ", " + mg_state + " " + mg_zip, address1 + " " + ifThen(valueExists(address2), ", " + address2) + "; " + city + ", " + state + " " + zip)}{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + "; " + mg_address1 + "; " + ifThen(valueExists(mg_address2), mg_address2 + "; ") + mg_city + ", " + mg_state + " " + mg_zip + " " +  ifThen(valueExists(mg_email), "; " + mg_email), address1 + "; " + ifThen(valueExists(address2), address2) + "; " + city + ", " + state + " " + zip)}{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 <br>
 
@@ -1930,20 +1929,9 @@ Using a prepared list of eligible voters helps to ensure only one vote is receiv
 | Date Received (before meeting) | Rcvd at Annual Meeting (checkmark) | Eligible Members | Property Address |
 | ---------- | ---------- | -------------------------- | ------------------------- |
 | | | [Pre-populate this list with our eligible members and addresses] | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
+| &nbsp;. |  &nbsp;  |  &nbsp; |  &nbsp; |
+| &nbsp;. |  &nbsp;  |  &nbsp; |  &nbsp; |
+| &nbsp;. |  &nbsp;  |  &nbsp; |  &nbsp; |
 
 <hr />
 \newpage
@@ -1962,22 +1950,22 @@ Annual Meeting Elections for {formal_name}{style align=center}\
 Hint: To expedite counting, use tick marks to tally votes, e.g., 12 = ![](images-md/tally-marks-12.png){height=13px class="inline-icon"}
 
 | **Candidates** | **Votes** | **Total**
-| :----------------------- | :-------------------------------------------------: | :--: |
-| [Pre-announced candidate] | |
-| [Pre-announced candidate] | |
-| [Pre-announced candidate] | |
-| Write-in: | |
-| Write-in: | |
-| Write-in: | |
+| :------------------ | :------------------------------------------------------------------------: | :------------------------------------------------: |
+| [Pre-announced candidate] | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; |
+| [Pre-announced candidate] | &nbsp; | &nbsp; |
+| [Pre-announced candidate] | &nbsp;| &nbsp; |
+| Write-in: | &nbsp; | &nbsp; |
+| Write-in: | &nbsp; | &nbsp; |
+| Write-in: | &nbsp; | &nbsp; |
 
 &nbsp; 
 
 | **Issues** (if any) | Yes | No |
-| :--------------------- | :----------------------------: | :----------------------------: |
-| Issue 1  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; |
-| Issue 2 | | |
-| Issue 3 | | |
-| **Totals** | | |
+| :---------------- | :----------------------------: | :----------------------------: |
+| Issue 1  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; |
+| Issue 2 | &nbsp; | &nbsp; |
+| Issue 3 | &nbsp; | &nbsp; |
+| **Totals** | &nbsp; | &nbsp; |
 
 <hr />
 \newpage

@@ -3,7 +3,7 @@ title: Redwood Acres Director’s Handbook
 subtitle: An orientation and guide for operating Redwood Acres
 author: George Markle
 author_id: '1'
-date: Rev. November 1, 2026
+date: Rev. January 1, 2027
 titlepage: false
 # titlepage-background disabled when cover_enabled is true
 titlepage-rule-color: 1b75bb
@@ -236,6 +236,7 @@ cover:
   output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
   byline: George Markle, Author, HOA Directors Survival Kit
 cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
+customize: true
 ---
 
 \newpage 
@@ -290,7 +291,7 @@ Most of our work as a Board is internal: managing our assets and tending to the 
 
 ### Managing our assets
 
-![](images-md/hoa-finances-homes-piggybank.jpg){width=55% position=float-left cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=italic cap_label_style=plain   adjust_frame_ht=-1}
+![](images-md/hoa-finances-homes-piggybank.jpg){width=50% position=float-left cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=italic cap_label_style=plain   adjust_frame_ht=-1}
 Our financial assets include operating and reserve funds held in bank checking, savings, and Certificates of Deposit. Our physical assets include street, curbs, sidewalks, four driveways, buildings, one pool, two tennis courts, one hot tub, one clubhouse, exterior lighting, children's play equipment, trees and landscaping, and the rest of the common-area inventory.
 
 Our budget is how we *keep score*. We begin preparing it in September and approve and mail it to homeowners in November. Budget preparation has three moving parts: estimating next year's operating expenses, updating projected remaining life and eventual replacement cost for each physical asset, and from those two figures determining how much must be set aside in reserves. With operating expenses and reserve contributions in hand, we can calculate dues.
@@ -491,11 +492,13 @@ Participation — attending meetings, volunteering on a project, joining a commi
 
 Promote participation actively, during your term and after. Encourage newcomers. Support the volunteers already serving. Acknowledge those stepping down. *Recognition and thanks are the only currencies we have to spend* — spend them generously. Honor contributions at the Annual Meeting with awards and public acknowledgment; the gesture costs us little and pays back for years.
 
+\newpage
+
 # Getting started
 
 ## Preparing to serve
 
-Board membership rotates; the Association's business does not. Projects start under one Board and finish under another, so new directors should arrive ready to pick up where their predecessors left off. Before you take your seat:
+{style pstyle=dropcap3 dropcap.font=serif dropcap.color=accent-dark}Board membership rotates; the Association's business does not. Projects start under one Board and finish under another, so new directors should arrive ready to pick up where their predecessors left off. Before you take your seat:
 
 * Attend a few Board meetings to learn what's on our plate and how we run
 * Skim Board minutes from the previous year
@@ -754,7 +757,7 @@ Every director should know that this body of management assets exists — writte
 ## Why this handbook matters
 
 ![Treat this handbook and its companion documents as your homeowners association *Directors' Survival Kit*.](images-md/Kit case 750 transparent.png){width=40% position=float-right cap_text_style=italic}
-Every successful organization runs on documented policies, guidelines, rules, and procedures. Without them comes confusion, then decline, then failure. Treat this handbook and its companion documents as your homeowners association *Directors' Survival Kit*.
+Every successful organization runs on documented policies, guidelines, rules, and procedures. Without them comes loss of direction, disorganization, confusion, decline, then failure. Treat this handbook and its companion documents as your homeowners association *Directors' Survival Kit*.{style pstyle=dropcap3 dropcap.font=serif dropcap.color=accent-dark}
 
 Running a community association draws on more disciplines than most directors expect — project management, accounting, construction, horticulture, pest control, government, and law — and a wide range of skills: planning, problem-solving, facilitating, organizing, delegating, motivating, diplomacy, human resources, and negotiating, among others. This handbook is not, and cannot be, a comprehensive *everything-you-need-to-know* source. What it *does* provide is a practical orientation for directors and a framework for applying those disciplines and skills as needs arise.
 
@@ -797,9 +800,7 @@ This handbook reflects the practical experience of current and former Board and 
 
 # Directors' topics introduction
 
-The previous orientation section gave you an overview of our responsibilities as directors.
-
-This section gets specific: it covers the *how-to* methods we, as a Board, use to manage Redwood Acres. The intent is to pass to succeeding Boards the actual nuts-and-bolts approaches we've developed and refined over time. Topics include:
+{style pstyle=dropcap3 dropcap.font=serif dropcap.color=accent-dark}The previous orientation section gave you an overview of our responsibilities as directors. This section gets specific: it covers the *how-to* methods we, as a Board, use to manage Redwood Acres. The intent is to pass to succeeding Boards the actual nuts-and-bolts approaches we've developed and refined over time. Topics include:
 
 * Duties of officers and directors
 * Regular meeting agenda
@@ -2254,7 +2255,6 @@ California Civil Code 5115 requires that — for an association that conducts el
 
 ![Annual Meeting and ballot announcement mailer](images-md/Election materials.jpg){#elections_packet width=60% position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
 Our Annual Meeting and ballot announcement mailer should include
-
 * Envelope for mailing the materials to members.
 * A letter announcing the meeting and elections and encouraging members to attend.
 * Agenda.
@@ -2274,7 +2274,7 @@ Our Annual Meeting and ballot announcement mailer should include
 
 **Redwood Acres Homeowners Association**{style align=center size=1.2em}
 
-c/o Community Management Services, 505 Sixth St; Springfield, California 94051{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+c/o Simpsons Management, 505 Sixth St; Springfield, California 94051{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt}
 
 <br>
 
@@ -2534,20 +2534,9 @@ Using a prepared list of eligible voters helps to ensure only one vote is receiv
 | Date Received (before meeting) | Rcvd at Annual Meeting (checkmark) | Eligible Members | Property Address |
 | ---------- | ---------- | -------------------------- | ------------------------- |
 | | | [Pre-populate this list with our eligible members and addresses] | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
+| &nbsp;. |  &nbsp;  |  &nbsp; |  &nbsp; |
+| &nbsp;. |  &nbsp;  |  &nbsp; |  &nbsp; |
+| &nbsp;. |  &nbsp;  |  &nbsp; |  &nbsp; |
 
 <hr />
 \newpage
@@ -2566,22 +2555,22 @@ November [day], [year]
 Hint: To expedite counting, use tick marks to tally votes, e.g., 12 = ![](images-md/tally-marks-12.png){height=13px class="inline-icon"}
 
 | **Candidates** | **Votes** | **Total**
-| :----------------------- | :-------------------------------------------------: | :--: |
-| [Pre-announced candidate] | |
-| [Pre-announced candidate] | |
-| [Pre-announced candidate] | |
-| Write-in: | |
-| Write-in: | |
-| Write-in: | |
+| :------------------ | :------------------------------------------------------------------------: | :------------------------------------------------: |
+| [Pre-announced candidate] | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; |
+| [Pre-announced candidate] | &nbsp; | &nbsp; |
+| [Pre-announced candidate] | &nbsp;| &nbsp; |
+| Write-in: | &nbsp; | &nbsp; |
+| Write-in: | &nbsp; | &nbsp; |
+| Write-in: | &nbsp; | &nbsp; |
 
 &nbsp; 
 
 | **Issues** (if any) | Yes | No |
-| :--------------------- | :----------------------------: | :----------------------------: |
-| Issue 1  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; |
-| Issue 2 | | |
-| Issue 3 | | |
-| **Totals** | | |
+| :---------------- | :----------------------------: | :----------------------------: |
+| Issue 1  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; |
+| Issue 2 | &nbsp; | &nbsp; |
+| Issue 3 | &nbsp; | &nbsp; |
+| **Totals** | &nbsp; | &nbsp; |
 
 <hr />
 \newpage
@@ -2722,7 +2711,7 @@ Treasurer
 
 ### Statement of Records Location
 
-Corporate books and records, including names and addresses of our current members, are located at Community Management Services, 505 Sixth St, Springfield, California 94051. They may be examined by members by appointment during normal business hours.
+Corporate books and records, including names and addresses of our current members, are located at Simpsons Management, 505 Sixth St, Springfield, California 94051. They may be examined by members by appointment during normal business hours.
 
 <hr />
 \newpage
@@ -2863,7 +2852,7 @@ We use this form for all non-vehicle rule violations. It takes an educational ap
 
 **Redwood Acres Homeowners Association**{style align=center color=accent size=1.2em}
 
-c/o Community Management Services; 505 Sixth St; Springfield, California 94051 ; margesimpson@communitymanagementsvcs.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+c/o Simpsons Management; 505 Sixth St; Springfield, California 94051 ; margesimpson@simpsonsmgt.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 <br>
 
@@ -2930,7 +2919,7 @@ We send whichever one of these is appropriate should the previous *Request to co
 
 **Redwood Acres Homeowners Association**{style align=center color=accent size=1.2em}
 
-c/o Community Management Services; 505 Sixth St; Springfield, California 94051 ; margesimpson@communitymanagementsvcs.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+c/o Simpsons Management; 505 Sixth St; Springfield, California 94051 ; margesimpson@simpsonsmgt.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 ***Final notice to correct condition*** 
 
@@ -2974,7 +2963,7 @@ Board of Directors
 
 **Redwood Acres Homeowners Association**{style align=center color=accent size=1.2em}
 
-c/o Community Management Services; 505 Sixth St; Springfield, California 94051 ; margesimpson@communitymanagementsvcs.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+c/o Simpsons Management; 505 Sixth St; Springfield, California 94051 ; margesimpson@simpsonsmgt.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 ***Final notice to submit application***
 
@@ -3036,7 +3025,7 @@ Our Bylaws may have specific requirements for delivery of this notice. We must e
 
 **Redwood Acres Homeowners Association**{style align=center color=accent size=1.2em}
 
-c/o Community Management Services; 505 Sixth St; Springfield, California 94051 ; margesimpson@communitymanagementsvcs.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+c/o Simpsons Management; 505 Sixth St; Springfield, California 94051 ; margesimpson@simpsonsmgt.com{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
 
 ***Notice of hearing*** 
 Notice date: [date of notice]

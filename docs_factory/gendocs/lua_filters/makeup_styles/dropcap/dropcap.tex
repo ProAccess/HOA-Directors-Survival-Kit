@@ -3,6 +3,7 @@
 \IfFileExists{lettrine.sty}{\usepackage{lettrine}}{}
 \usepackage{accsupp}
 \usepackage{needspace}
+\usepackage{etoolbox}
 \makeatletter
 \DeclareRobustCommand{\HOACheckDecorativeFont}[1]{%
   \def\hoaDecor{decor}\def\hoaSelectedFont{#1}%
@@ -107,4 +108,74 @@
     \vskip\dimen0
   \fi
 }
+\makeatletter
+% Merge lettrine's initial indents with wrapfig's image exclusion on each line.
+\def\HOAFloatDropCapShape=#1\relax{%
+  \ifx\parshape\WF@fudgeparshape
+    \@tempcnta=1
+    \@tempcntb=\c@WF@wrappedlines
+    \ifnum\@tempcntb<\c@L@lines \@tempcntb=\c@L@lines\fi
+    \def\HOAFloatShapes{}%
+    \@whilenum\@tempcnta<\@tempcntb\do{%
+      \ifnum\@tempcnta=1
+        \@tempdima=\L@Pindent \@tempdimb=\L@first
+      \else\ifnum\@tempcnta<\c@L@lines
+        \@tempdima=\L@Nindent \@tempdimb=\L@next
+      \else
+        \@tempdima=\z@ \@tempdimb=\hsize
+      \fi\fi
+      \ifnum\@tempcnta<\c@WF@wrappedlines
+        \advance\@tempdima\WF@adjtlm \advance\@tempdimb-\WF@adjlw
+      \fi
+      \edef\HOAFloatShapes{\HOAFloatShapes\space\the\@tempdima\space\the\@tempdimb}%
+      \advance\@tempcnta\@ne
+    }%
+    \@@parshape\@tempcntb \HOAFloatShapes \z@ \hsize\relax
+  \else
+    \@@parshape=#1\relax
+  \fi
+}
+\newcount\HOAFloatDropCapLines
+\newcommand{\HOAFloatDropCap}[3]{%
+  \@ifundefined{@lettrine}{%
+    \expandafter\patchcmd\csname lettrine code\endcsname
+      {\noindent\parshape=\L@parshape\relax}%
+      {\HOAFloatResume\noindent\HOAFloatDropCapShape=\L@parshape\relax}{}%
+      {\PackageError{hoa-dropcap}{Cannot coordinate this version of lettrine with a floating image}{}}%
+  }{%
+    \patchcmd{\@lettrine}{\noindent\parshape=\L@parshape\relax}%
+      {\HOAFloatResume\noindent\HOAFloatDropCapShape=\L@parshape\relax}{}%
+      {\PackageError{hoa-dropcap}{Cannot coordinate this version of lettrine with a floating image}{}}%
+  }%
+  \patchcmd{\WF@putfigmaybe}{\box\WF@box\@tempa}%
+    {\hbox to\wd\WF@box{\kern-\L@Pindent\box\WF@box\hss}\@tempa}{}%
+    {\PackageError{hoa-dropcap}{Cannot coordinate this version of wrapfig with a drop cap}{}}%
+  \def\HOAFloatResume{}%
+  \ifvoid\WF@box\else
+    % A heading's everypar hook can remove wrapfig's box; run that hook first.
+    \WF@@everypar{}%
+    \def\HOAFloatResume{%
+      \WF@@everypar{\the\everypar\ifvoid\WF@box\else\WF@floathand\fi\WF@wraphand}}%
+  \fi
+  \HOADropCap{#1}{#2}{#3}%
+}
+\newcommand{\HOAFloatDropCapEnd}[1]{%
+  \ifx\parshape\WF@fudgeparshape
+    \let\HOAFloatOriginalPar\WF@@par
+    \def\WF@@par{\HOAFloatOriginalPar\global\HOAFloatDropCapLines=\prevgraf}%
+    \par
+    \ifnum\HOAFloatDropCapLines<#1
+      \@tempcnta=#1\relax \advance\@tempcnta-\HOAFloatDropCapLines
+      \vskip\dimexpr\@tempcnta\baselineskip\relax
+      \global\advance\c@WF@wrappedlines-\@tempcnta
+    \fi
+    \ifnum\c@WF@wrappedlines>1
+      \vspace*{\dimexpr\c@WF@wrappedlines\baselineskip-\baselineskip\relax}%
+    \fi
+    \WFclear
+  \else
+    \HOADropCapEnd{#1}%
+  \fi
+}
+\makeatother
 \fi

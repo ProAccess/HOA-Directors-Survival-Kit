@@ -35,10 +35,17 @@ paths and services described in the technical reference.
 ### Step 1: Choose the server and confirm access
 
 The deployment commands run on the **development computer**, not in a server SSH
-session. They connect to the server over SSH. By default, the shared settings in
-`scripts/deploy_common.sh` target `ubuntu@208.113.215.158` using non-interactive sudo.
-This default also applies to the template, backup, and server-operations scripts.
-Do not assume that a successful SSH login changes that target.
+session. The live website is [https://hoakit.org](https://hoakit.org); deployment
+connects to the server over SSH, not through that website URL. By default, the
+shared settings in `scripts/deploy_common.sh` use the `ubuntu` account and the
+server's configured IP address with non-interactive sudo. This default also applies
+to the template, backup, and server-operations scripts. Do not assume that a
+successful SSH login changes that target.
+
+To select the live server by its domain name instead, set `DEPLOY_HOST` to
+`ubuntu@hoakit.org` as described below. This is an SSH address, not an HTTPS URL.
+An explicitly selected host does not enable sudo automatically; follow the
+`DEPLOY_SUDO` instructions below and verify the destination before deploying.
 
 Ask your technical contact for the new server's SSH login and address. On the
 development computer, in the project folder, set the target for this Terminal window:

@@ -4618,10 +4618,10 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                             convertResult.debug_output.join('\n') :
                             (convertResult.debug_output || 'No debug output available');
 
-                        errMsgEl.innerHTML = `<details><summary>${errorMessage}</summary><pre>${debugOutput}</pre></details>`;
+                        errMsgEl.innerHTML = `<details><summary>${escapeHtml(errorMessage)}</summary><pre>${escapeHtml(debugOutput)}</pre></details>`;
                     } else {
                         // Normal mode: Show simplified error message
-                        errMsgEl.innerHTML = `<b>❌ ${errorMessage}</b><br>Please try again or contact support if the problem persists.<br>`;
+                        errMsgEl.innerHTML = `<b>❌ ${escapeHtml(errorMessage)}</b><br>Please try again or contact support if the problem persists.<br>`;
                     }
 
                     return {
@@ -4634,7 +4634,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             } catch (convertError) {
                 const displayName = templateName || (selectedPublication ? selectedPublication.name : markdownFile);
                 console.error(`Error converting ${displayName}:`, convertError);
-                errMsgEl.innerHTML += `<b>Error publishing ${displayName}:</b> ${convertError.message}<br>`;
+                errMsgEl.innerHTML += `<b>Error publishing ${escapeHtml(displayName)}:</b> ${escapeHtml(convertError.message)}<br>`;
                 return {
                     success: false,
                     outputFile: null,
@@ -4646,7 +4646,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             console.error(`Error converting ${markdownFile}:`, error);
             if (errMsgEl) {
                 const displayName = templateName || markdownFile;
-                errMsgEl.innerHTML += `<b>Error converting ${displayName}: ${error.message}</b><br>`;
+                errMsgEl.innerHTML += `<b>Error converting ${escapeHtml(displayName)}: ${escapeHtml(error.message)}</b><br>`;
             }
             return {
                 success: false,
@@ -4911,7 +4911,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                             const failMsg = convertResult.message || 'Document conversion failed — no output file was produced.';
                             if (errMsgEl) {
                                 errMsgEl.innerHTML = `<div class="alert alert-danger" style="background-color:#f8d7da;border:1px solid #f5c6cb;padding:15px;border-radius:4px;margin:10px 0;">
-                                    <strong>❌ Conversion Failed</strong><br>${failMsg}
+                                    <strong>❌ Conversion Failed</strong><br>${escapeHtml(failMsg)}
                                 </div>`;
                             }
                             throw new Error(failMsg); // propagates to handleTestPublishTemplate catch → shows ❌ status
@@ -4933,7 +4933,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     if (!templateError.detailsRendered) errMsgEl.innerHTML = `
                         <div class="alert alert-danger" style="background-color: #f8d7da; border: 1px solid #f5c6cb; padding: 15px; border-radius: 4px; margin: 10px 0;">
                             <strong>❌ Template Processing Error</strong><br>
-                            ${templateError.message}
+                            ${escapeHtml(templateError.message)}
                         </div>
                     `;
 
@@ -4958,7 +4958,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 );
 
                 if (!result.success) {
-                    errMsgEl.innerHTML += `<b>Error publishing ${selectedPublication.name}:</b> ${result.message}<br>`;
+                    errMsgEl.innerHTML += `<b>Error publishing ${escapeHtml(selectedPublication.name)}:</b> ${escapeHtml(result.message)}<br>`;
                     throw new Error(result.message || `Error publishing ${selectedPublication.name}.`);
                 } else {
                     // SUCCESS: Conversion passed
@@ -5000,7 +5000,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             } catch (convError) {
                 stopTimedStatus();
                 console.error(`Error converting ${selectedPublication.name}:`, convError);
-                errMsgEl.innerHTML += `<b>Error publishing ${selectedPublication.name}:</b> ${convError.message}<br>`;
+                errMsgEl.innerHTML += `<b>Error publishing ${escapeHtml(selectedPublication.name)}:</b> ${escapeHtml(convError.message)}<br>`;
                 throw convError;
             }
 
@@ -5008,7 +5008,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             stopTimedStatus();
             console.error("Error in pubDoc:", error);
             if (errMsgEl && !error.detailsRendered) {
-                errMsgEl.innerHTML += `<b>Publishing failed: ${error.message}</b><br>`;
+                errMsgEl.innerHTML += `<b>Publishing failed: ${escapeHtml(error.message)}</b><br>`;
             }
             throw error;
         }
@@ -17038,7 +17038,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 // Preserve detailed HTML already rendered by pubDoc (validation/include/expression details).
                 const hasDetailedHtml = /Template Validation Failed|Expression Error|Include Error|alert alert-warning|alert alert-danger/.test(errMsgEl.innerHTML || '');
                 if (!hasDetailedHtml) {
-                    errMsgEl.innerHTML = `Test Publish failed: ${error.message}`;
+                    errMsgEl.innerHTML = `Test Publish failed: ${escapeHtml(error.message)}`;
                 }
             }
         } finally {

@@ -3985,6 +3985,35 @@ function GetImageWidthHeight(file)
     return nil
 end
 
+local function normalize_pdf_image_figures(doc)
+    if not FORMAT:match("latex") or pdf_layout_mode ~= "coordinated" then
+        return doc
+    end
+    for i, figure in ipairs(doc.blocks) do
+        if figure.t == "Figure" and #figure.classes == 0 and #figure.attributes == 0
+            and #figure.content == 1 and figure.content[1].t == "Plain"
+            and #figure.content[1].content == 1
+            and not figure.caption.short and #figure.caption.long == 1
+            and figure.caption.long[1].t == "Plain" then
+            local image = figure.content[1].content[1]
+            if image.t == "Image"
+                and not image.classes:includes("inline-icon")
+                and pandoc.utils.equals(figure.caption.long[1].content, image.caption)
+                and (image.identifier == "" or image.identifier == figure.identifier) then
+                local position = image.attributes.position
+                    or image_params["position"][global_i]
+                    or image_params["position"][default_i]
+                if position == "float-left" or position == "float-right" then
+                    image = image:clone()
+                    if image.identifier == "" then image.identifier = figure.identifier end
+                    doc.blocks[i] = pandoc.Para({image})
+                end
+            end
+        end
+    end
+    return doc
+end
+
 local function coordinate_pdf_layout(doc)
     if not FORMAT:match("latex") or pdf_layout_mode ~= "coordinated" then
         return doc
@@ -4102,5 +4131,6 @@ end
 return {traverse='topdown',
     {Meta=Meta}, -- Must be first
     {Code=Code},
+    {Pandoc=normalize_pdf_image_figures},
     {Image=Image},
     {Pandoc=coordinate_pdf_layout}}

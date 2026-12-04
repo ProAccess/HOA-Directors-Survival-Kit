@@ -2348,6 +2348,11 @@ local function apply_makeup_to_para(
             if el.t == 'Image' then
                 return true
             end
+            if el.t == 'RawInline' and
+                (el.format:match('latex') or el.format:match('tex')) and
+                el.text:find('\\includegraphics', 1, true) then
+                return true
+            end
             if el.content and
                 inline_has_image(
                     el.content) then
@@ -2462,15 +2467,30 @@ local function apply_makeup_to_para(
         return pandoc.Null()
     end
 
-    -- If image or float wrapper present, strip markers but do not style
+    local coordinatedImage
+    if FORMAT:match('latex') and parsed.pstyle
+        and parsed.pstyle:lower():match('^dropcap[23]$')
+        and newInlines[1] and newInlines[1].t == 'RawInline'
+        and newInlines[1].format == 'latex'
+        and newInlines[1].text:match('^\\ifHOAPdfImageStandalone\\noindent') then
+        local remainder = pandoc.List()
+        for i = 2, #newInlines do remainder:insert(newInlines[i]) end
+        if not inline_has_image(remainder) and not has_float_raw(remainder) then
+            coordinatedImage = newInlines[1]
+            newInlines = remainder
+        end
+    end
+
+    -- Other images and floating content cannot be styled as paragraphs.
     if inline_has_image(
         para.content) or
         has_float_raw(para.content) then
-        if parsed.pstyle then
+        if parsed.pstyle and not coordinatedImage then
             error('HOA_MARKDOWN_STYLE_ERROR: Paragraph styles cannot be applied to images or floating content.', 0)
         end
-        return pandoc.Para(
-            newInlines)
+        if not coordinatedImage then
+            return pandoc.Para(newInlines)
+        end
     end
 
     if not parsed or
@@ -2562,7 +2582,10 @@ local function apply_makeup_to_para(
                     end
                     before = before .. '\\color[HTML]{' .. color .. '}'
                 end
-                local content = pandoc.List({pandoc.RawInline('latex', before .. '\\HOADropCap{' .. lines .. '}{')})
+                local content = pandoc.List()
+                if coordinatedImage then content:insert(coordinatedImage) end
+                local dropcapCommand = coordinatedImage and '\\HOAFloatDropCap' or '\\HOADropCap'
+                content:insert(pandoc.RawInline('latex', before .. dropcapCommand .. '{' .. lines .. '}{'))
                 if initialFont then
                     local font = dropcap_fonts[initialFont]
                     local directory = PANDOC_SCRIPT_FILE:match('^(.*)/[^/]+$') or '.'
@@ -2591,7 +2614,8 @@ local function apply_makeup_to_para(
                 for _, inline in ipairs(initial) do content:insert(inline) end
                 content:insert(pandoc.RawInline('latex', '}'))
                 for _, inline in ipairs(remainder) do content:insert(inline) end
-                content:insert(pandoc.RawInline('latex', '\\HOADropCapEnd{' .. lines .. '}' ..
+                local endCommand = coordinatedImage and '\\HOAFloatDropCapEnd' or '\\HOADropCapEnd'
+                content:insert(pandoc.RawInline('latex', endCommand .. '{' .. lines .. '}' ..
                     (linePost or '') .. (sizePost or '') .. '\\endgroup'))
                 dropcap_latex_used = true
                 return pandoc.Para(content)
@@ -2883,42 +2907,87 @@ local function apply_makeup_to_header(
     end
 end
 
-function Para(para)
-    local styled =
-        apply_makeup_to_para(para)
-    if styled then
-        return styled
+local function style_search_text(inlines)
+    local parts = {}
+    local function collect(items)
+        for _, inline in ipairs(items) do
+            if inline.t == 'Str' then
+                parts[#parts + 1] = inline.text
+            elseif inline.t == 'Space' then
+                parts[#parts + 1] = ' '
+            elseif inline.t ~= 'Image' and inline.content
+                and inline.t ~= 'Note' then
+                parts[#parts + 1] = '\0'
+                collect(inline.content)
+                parts[#parts + 1] = '\0'
+            else
+                parts[#parts + 1] = '\0'
+            end
+        end
     end
-    return nil
+    collect(inlines)
+    local text = table.concat(parts):gsub('%{[^}]*style[^}]*%}', '\0')
+    local longest = ''
+    for part in text:gmatch('[^%z]+') do
+        part = part:gsub('%s+', ' '):match('^%s*(.-)%s*$')
+        if #part > #longest then longest = part end
+    end
+    return pandoc.text.sub(longest, 1, 120)
+end
+
+local function with_style_context(block, handler)
+    local original = style_marker_text(block.content)
+    local nearby = original:match('%{[^}]*style[^}]*%}') and style_search_text(block.content) or ''
+    local ok, result = pcall(handler, block)
+    if ok then
+        return result
+    end
+    if type(result) == 'string' and result:find('HOA_MARKDOWN_STYLE_ERROR:', 1, true) then
+        local markers = {}
+        for marker in original:gmatch('%{[^}]*style[^}]*%}') do
+            markers[#markers + 1] = pandoc.text.sub(marker:gsub('%z', ' '):gsub('%s+', ' '), 1, 200)
+            if #markers == 3 then break end
+        end
+        if #markers > 0 then
+            local context = 'Style marker: ' .. table.concat(markers, ' ')
+            if nearby ~= '' then
+                context = context .. ' | Nearby text: ' .. nearby
+            end
+            error(result .. '\nHOA_MARKDOWN_STYLE_CONTEXT: ' .. context, 0)
+        end
+    end
+    error(result, 0)
+end
+
+function Para(para)
+    return with_style_context(para, apply_makeup_to_para)
 end
 
 function Plain(el)
-    local marker = style_marker_text(el.content):match('%{[^}]*style[^}]*%}')
-    if marker and marker:lower():match('%f[%w]pstyle%f[%W]') then
-        error('HOA_MARKDOWN_STYLE_ERROR: Paragraph styles cannot be applied to list items or plain blocks.', 0)
-    end
-    local styled =
-        apply_makeup_to_para(
-            pandoc.Para(el.content))
-    if styled then
-        return styled
-    end
-    return nil
+    return with_style_context(el, function(block)
+        local marker = style_marker_text(block.content):match('%{[^}]*style[^}]*%}')
+        if marker and marker:lower():match('%f[%w]pstyle%f[%W]') then
+            error('HOA_MARKDOWN_STYLE_ERROR: Paragraph styles cannot be applied to list items or plain blocks.', 0)
+        end
+        return apply_makeup_to_para(pandoc.Para(block.content))
+    end)
 end
 
 local function reject_list_paragraph_styles(list)
     local function check(block)
-        local marker = style_marker_text(block.content):match('%{[^}]*style[^}]*%}')
-        if marker and marker:lower():match('%f[%w]pstyle%f[%W]') then
-            error('HOA_MARKDOWN_STYLE_ERROR: Paragraph styles cannot be applied to list items.', 0)
-        end
+        return with_style_context(block, function(item)
+            local marker = style_marker_text(item.content):match('%{[^}]*style[^}]*%}')
+            if marker and marker:lower():match('%f[%w]pstyle%f[%W]') then
+                error('HOA_MARKDOWN_STYLE_ERROR: Paragraph styles cannot be applied to list items.', 0)
+            end
+        end)
     end
     pandoc.walk_block(list, {Para=check, Plain=check})
 end
 
 return {{Meta=Meta}, {BulletList=reject_list_paragraph_styles, OrderedList=reject_list_paragraph_styles},
     {Para=Para, Plain=Plain,
-    Header=apply_makeup_to_header,
+    Header=function(header) return with_style_context(header, apply_makeup_to_header) end,
     Str=handle_formline_inline,
     RawInline=handle_formline_inline,
     Pandoc=Pandoc}}

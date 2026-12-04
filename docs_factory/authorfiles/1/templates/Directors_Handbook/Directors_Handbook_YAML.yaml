@@ -3,7 +3,7 @@ title: '{assn_name} Director’s Handbook'
 subtitle: An orientation and guide for operating {assn_name}
 author: George Markle
 author_id: '1'
-date: Rev. November 1, 2026
+date: Rev. January 1, 2027
 titlepage: false
 titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
@@ -236,5 +236,6 @@ cover:
   output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.jpg
   byline: George Markle, Author, HOA Directors Survival Kit
 cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
+customize: true
 
 ---

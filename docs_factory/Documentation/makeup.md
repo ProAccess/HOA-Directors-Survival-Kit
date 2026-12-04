@@ -90,7 +90,7 @@ Use `dropcap2` or `dropcap3` to enlarge the opening letter over approximately tw
 {style pstyle=dropcap2}This paragraph begins with a drop cap.
 ```
 
-These styles are for ordinary paragraphs, not headings, lists, images, or floating content. The browser handles the initial and any opening punctuation. Browsers without `initial-letter` support use a floating-letter fallback, so the appearance can vary.
+These styles are for ordinary paragraphs, not headings, lists, or images. In coordinated PDF layout, a paragraph may begin with one floating image followed by drop-cap text; other floating-image contexts are not supported. The browser handles the initial and any opening punctuation. Browsers without `initial-letter` support use a floating-letter fallback, so the appearance can vary.
 
 To color only the initial, use `dropcap.color` with a hex color or a palette shade:
 
@@ -111,7 +111,7 @@ The full regular and bold faces of Poppins and Tinos are embedded in the HTML; M
 
 PDF embeds only the used glyphs. It uses regular, bold, italic, and bold-italic Poppins and Tinos faces when needed; Mea Culpa is available only in regular upright form, so bold or italic decorative initials report an error. The available characters depend on the selected font and PDF engine; pdfLaTeX is limited to its supported text encodings. PDF publishing requires the prepared font files in [`pdf_fonts/`](../gendocs/lua_filters/makeup_styles/dropcap/pdf_fonts/). Without a font option, the initial inherits the paragraph font.
 
-PDF aligns the wrapped lines beside the initial and allows space for decorative letters that extend beyond their normal width. Review the published result when choosing an ornate initial.
+PDF aligns the wrapped lines beside the initial and allows space for decorative letters that extend beyond their normal width. A coordinated floating image at the start of the paragraph can share those lines. If the paragraph ends before the image, the next paragraph starts below the image. Review the published result when choosing an ornate initial.
 
 PDF supports opening quotation marks and cased letters, including precomposed accented letters, with bold or italic formatting. Combining accents on the initial are not supported. Links and footnotes later in the paragraph are preserved, but the initial itself cannot be a link, code, or another non-text element. Centered or right-aligned drop caps and paragraph offsets are not supported. PDF rendering requires the `lettrine` TeX package, listed in `latex-packages.txt`. Advanced raw PDF text-rendering modes around a drop-cap paragraph are not supported.
 

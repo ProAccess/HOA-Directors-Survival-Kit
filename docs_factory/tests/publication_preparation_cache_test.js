@@ -24,11 +24,14 @@ let failGeneration = false;
 let failCache = false;
 let coverSettings = {};
 let failConversion = false;
+let conversionMessage = 'Saved cover could not be loaded';
 let clock = 0;
 const rendered = [];
 const context = vm.createContext({
     console: { log() {}, info() {}, warn() {}, error() {} },
     Logger: { debug() {}, verbose() {} },
+    escapeHtml: text => String(text).replace(/[&<>"']/g, char =>
+        ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char])),
     FormData, Date, setInterval, clearInterval, setTimeout,
     performance: { now: () => (clock += 1000) },
     FILE_UTILS_URL: '/file-utils',
@@ -79,7 +82,7 @@ const context = vm.createContext({
         return { isValid: true, errors: [], processedContent: 'Validated source' };
     },
     convertProcessedTemplate: async (content, publication) => {
-        if (failConversion) return { success: false, message: 'Saved cover could not be loaded' };
+        if (failConversion) return { success: false, message: conversionMessage };
         rendered.push({ content, format: publication.format, entry: publication.markdownFile });
         return { success: true, outputFile: publication.name + '.' + publication.format };
     },
@@ -181,6 +184,12 @@ async function run() {
     failConversion = true;
     await assert.rejects(context.pubDoc('Test', 'variant.md', 'pdf', null, 'Test', false), /Saved cover could not be loaded/);
     await assert.rejects(context.pubDoc('Test', 'variant.md', 'html', null, 'Test', false), /Saved cover could not be loaded/);
+    conversionMessage = 'Style marker: {style pstyle=dropcap3} | Nearby text: <img src=x onerror=alert(1)>';
+    errorArea.innerHTML = '';
+    await assert.rejects(context.pubDoc('Test', 'variant.md', 'pdf', null, 'Test', false), /Style marker/);
+    assert.ok(errorArea.innerHTML.includes('{style pstyle=dropcap3}'), 'style marker is shown');
+    assert.ok(errorArea.innerHTML.includes('&lt;img src=x onerror=alert(1)&gt;'), 'source is displayed as text');
+    assert.ok(!errorArea.innerHTML.includes('<img src=x'), 'source cannot inject HTML');
     failConversion = false;
     context.genDoc2 = async () => ({ success: true });
     await assert.rejects(context.pubDoc('Test', 'variant.md', 'pdf', null, 'Test', false), /did not produce publishable content/);

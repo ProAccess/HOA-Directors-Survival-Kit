@@ -347,3 +347,46 @@ foreach ([
     }
 }
 echo "PASS unsupported named styles and contexts fail explicitly\n";
+foreach ([
+    ['{style pstyle=dropcap2}![Image](example.png) Nearby text to find.', 'Nearby text to find.'],
+    ['# {style pstyle=sandwich}Heading text to find', 'Heading text to find'],
+    ['- {style pstyle=dropcap3}List text to find', 'List text to find'],
+    ['{style pstyle=dropcap3 dropcap.font=unknown}Paragraph text to find.', 'Paragraph text to find.'],
+] as [$input, $nearby]) {
+    [$status, , $errors] = $convert($input, 'html');
+    if ($status === 0 || !str_contains($errors, 'HOA_MARKDOWN_STYLE_CONTEXT: Style marker: {style ')
+        || !str_contains($errors, 'Nearby text: ' . $nearby)) {
+        throw new RuntimeException("Style error did not include searchable source context: $input\n$errors");
+    }
+}
+echo "PASS style errors identify markers and nearby text in paragraphs, headings and lists\n";
+
+$imagePath = tempnam(sys_get_temp_dir(), 'hoa-style-image-');
+if ($imagePath === false) throw new RuntimeException('Cannot create test image.');
+try {
+    $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l3sAAAAASUVORK5CYII=', true);
+    if ($png === false || file_put_contents($imagePath, $png) !== strlen($png)) {
+        throw new RuntimeException('Cannot write test image.');
+    }
+    $process = proc_open([
+        getenv('PANDOC_BIN') ?: 'pandoc', '-f', 'markdown', '-t', 'latex',
+        '--lua-filter=' . $gendocs . '/lua_filters/place-image.lua',
+        '--lua-filter=' . $gendocs . '/lua_filters/makeup.lua',
+    ], [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes);
+    if (!is_resource($process)) throw new RuntimeException('Cannot start image and style filters.');
+    fwrite($pipes[0], "![A caption]($imagePath){width=40% position=float-right}\n"
+        . "Every successful organization needs reliable records.{style pstyle=sandwich}\n");
+    fclose($pipes[0]);
+    $output = stream_get_contents($pipes[1]); fclose($pipes[1]);
+    $errors = stream_get_contents($pipes[2]); fclose($pipes[2]);
+    $status = proc_close($process);
+    require_once dirname(__DIR__) . '/utilities/conversion_errors.php';
+    $explanation = explainConversionFailure(explode("\n", $errors), 'pdf', $status);
+    if ($status === 0 || !str_contains($explanation['message'], 'Style marker: {style pstyle=sandwich}')
+        || !str_contains($explanation['message'], 'Nearby text: Every successful organization needs reliable records.')) {
+        throw new RuntimeException("The publishing filters lost the styled image's source context: $errors\n$output");
+    }
+} finally {
+    if (!unlink($imagePath)) throw new RuntimeException('Cannot remove test image.');
+}
+echo "PASS publishing filters and conversion errors preserve styled floating-image context\n";

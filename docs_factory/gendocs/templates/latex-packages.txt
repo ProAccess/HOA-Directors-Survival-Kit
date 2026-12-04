@@ -11,6 +11,7 @@ collectbox
 colortbl
 ctablestack
 csquotes
+etoolbox
 fontawesome5
 fontspec
 footnotebackref

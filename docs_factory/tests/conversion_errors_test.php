@@ -75,6 +75,21 @@ $check(isInlineSymbolConversionFailure($symbolConfig)
     && str_contains(explainConversionFailure($symbolConfig, 'docx', 83)['message'], 'site administrator'),
     'invalid symbol configuration is explicit and cannot use stale output');
 
+$styleOutput = [
+    'Error running filter makeup.lua:',
+    'HOA_MARKDOWN_STYLE_ERROR: Paragraph styles cannot be applied to images or floating content.',
+    'HOA_MARKDOWN_STYLE_CONTEXT: Style marker: {style pstyle=dropcap3} | Nearby text: Every successful organization',
+];
+$style = explainConversionFailure($styleOutput, 'pdf', 83);
+$check(isMarkdownStyleConversionFailure($styleOutput)
+    && str_contains($style['message'], 'Style marker: {style pstyle=dropcap3}')
+    && str_contains($style['message'], 'Nearby text: Every successful organization')
+    && !str_contains($style['detail'], 'HOA_MARKDOWN_STYLE_CONTEXT:'),
+    'style failures include searchable context without changing their technical detail');
+$styleWithoutContext = explainConversionFailure([$styleOutput[1]], 'pdf', 83);
+$check($styleWithoutContext['message'] === "The PDF couldn't be created: Paragraph styles cannot be applied to images or floating content.",
+    'style failures without source context retain their existing explanation');
+
 $yaml = explainConversionFailure(['Error in yaml::yaml.load(..., eval.expr = TRUE) :', 'Scanner error: mapping values are not allowed in this context at line 3, column 9'], 'pdf', 1);
 $check(str_contains($yaml['message'], 'settings at the top'), 'YAML problem explained');
 

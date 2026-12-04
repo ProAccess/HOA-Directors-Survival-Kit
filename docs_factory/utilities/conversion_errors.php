@@ -76,7 +76,9 @@ function explainConversionFailure(array $output, string $format, int $exitCode):
             $lines[$hit[0]]);
     }
     if ($hit = $find('/HOA_MARKDOWN_STYLE_ERROR:\s*(.+)$/')) {
-        return $result("$label couldn't be created: " . $hit[1][1], $lines[$hit[0]]);
+        $context = $find('/^HOA_MARKDOWN_STYLE_CONTEXT:\s*(.+)$/');
+        return $result("$label couldn't be created: " . $hit[1][1]
+            . ($context ? ' ' . $context[1][1] : ''), $lines[$hit[0]]);
     }
     if ($hit = $find("/The 'HOME' environment variable must be set/")) {
         return $result("$label couldn't be created because the server isn't set up to run the document "
