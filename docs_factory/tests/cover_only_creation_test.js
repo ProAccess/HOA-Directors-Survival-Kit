@@ -157,8 +157,10 @@ async function run() {
             if (failFormats) throw new Error('Cannot read publication formats');
         },
         savePublicationSelection: (...args) => { savedSelection = args; },
+        HOAWorkspaceStorage: { setItem() {} },
+        getPublicationVariantStorageKey: () => 'variant',
     });
-    vm.runInContext(section(publish, '    async function selectPublicationVariant(', '    function bindPublicationVariantSelectionHandlers('), variantContext);
+    vm.runInContext(section(publish, '    function setPublicationVariantOnRow(', '    function bindPublicationVariantSelectionHandlers('), variantContext);
     await variantContext.selectPublicationVariant(radio);
     assert.equal(radio.checked, true);
     assert.equal(row.dataset.selectedYamlFile, 'Cover_Inserts/Explicit_Cover_YAML.yaml',

@@ -1976,6 +1976,10 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 
     // Note: Using getAuthorID() from profiler_form.php (shared scope) instead of local function
 
+    function getPublicationVariantStorageKey(assnId, templateName) {
+        return `publicationVariant_${JSON.stringify([assnId, templateName])}`;
+    }
+
     function savePublicationSelection(publicationName, selectedMdFile, formatKey) {
         const currentMode = getCurrentModeForStorage();
         const selectionData = {
@@ -2433,6 +2437,8 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                             publicationsDiv.innerHTML = templateCache.data;
                             console.log('📋 Restored cached template table');
 
+                            restoreCachedPublicationVariants(assn_ID);
+                            document.querySelectorAll('#publish_publications_table tr[data-pub-name]').forEach(restoreLegalOptimizationPreference);
                             // Restore saved format preferences for all templates
                             await restoreFormatPreferences(assn_ID);
                             HOASharedContent.refresh();
@@ -2686,7 +2692,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         }
     }
 
-    async function selectPublicationVariant(radio) {
+    function setPublicationVariantOnRow(radio) {
         const templateName = radio.getAttribute('data-template-name') || '';
         const entryFile = radio.getAttribute('data-entry-file') || '';
         const fullEntryPath = radio.getAttribute('data-full-entry-path') || '';
@@ -2702,14 +2708,29 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         row.setAttribute('data-selected-publication-id', radio.value || '');
         row.setAttribute('data-pub-kind', radio.dataset.pubKind || 'publication');
         row.setAttribute('data-selected-yaml-file', yamlFile ? `${templateName}/${yamlFile}` : '');
+        return { row, templateName, selectedPath };
+    }
 
-        await refreshPublicationAvailableFormats(row, fields.assn_ID.value);
-        if (row.dataset.selectedMdFile !== selectedPath) {
+    function restoreCachedPublicationVariants(assnId) {
+        document.querySelectorAll('#publish_publications_table tr[data-pub-name]').forEach(row => {
+            const rememberedId = HOAWorkspaceStorage.getItem(getPublicationVariantStorageKey(assnId, row.dataset.pubName));
+            const radio = Array.from(row.querySelectorAll('.publish-variant-radio'))
+                .find(item => item.value === rememberedId);
+            if (radio) setPublicationVariantOnRow(radio);
+        });
+    }
+
+    async function selectPublicationVariant(radio) {
+        const { row, templateName, selectedPath } = setPublicationVariantOnRow(radio);
+        const assnId = fields.assn_ID.value;
+        await refreshPublicationAvailableFormats(row, assnId);
+        if (row.dataset.selectedMdFile !== selectedPath || fields.assn_ID.value !== assnId) {
             throw new Error('The selected publication changed while loading its properties. Please try again.');
         }
 
         const fmt = row.querySelector('.publish-format-select')?.value || 'html';
         savePublicationSelection(templateName, selectedPath, fmt);
+        HOAWorkspaceStorage.setItem(getPublicationVariantStorageKey(assnId, templateName), radio.value);
 
         const yamlContainer = document.getElementById('yamlEditorControlsContainer');
         const currentPub = yamlContainer ? yamlContainer.dataset.currentPubName : '';
@@ -3007,7 +3028,9 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     primaryPublicationId = manifestHasVariants ?
                         (manifestResult.manifest?.primary_publication || '') :
                         '';
-                    selectedPublicationId = primaryPublicationId;
+                    const rememberedId = HOAWorkspaceStorage.getItem(getPublicationVariantStorageKey(assn_ID, pubName));
+                    selectedPublicationId = manifestVariants.some(v => v.id === rememberedId) ?
+                        rememberedId : primaryPublicationId;
 
                     if (mdFiles.length > 0) {
                         let defaultEntryName = mdFiles[0].name;

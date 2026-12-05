@@ -1672,12 +1672,13 @@ At least 30 days before mailing this announcement, send members a notice — via
 
 ![Annual Meeting and ballot announcement mailer](images-md/Election materials.jpg){#elections_packet width=60% position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
 Our Annual Meeting and ballot announcement mailer should include
-* Envelope for mailing the materials to members.
-* A letter announcing the meeting and elections and encouraging members to attend.
-* Agenda.
-* Statements by candidates running for the Board. Ensure you coordinate with the Nominating Committee to have their list in time for the mailing, and include statements from other candidates as well. All candidates — including those not nominated by the committee — must be allowed the same opportunity to include such statements. We may set a limit on the length of such statements, e.g., 200 words.
-* Proxy form (if permitted by your governing documents), which allows one to transfer their voting right to another person or to the Board.
-* A secret ballot for electing Board members and any pending issues votes. It must meet requirements for a mailed secret ballot:
+
+- Envelope for mailing the materials to members.
+- A letter announcing the meeting and elections and encouraging members to attend.
+- Agenda.
+- Statements by candidates running for the Board. Ensure you coordinate with the Nominating Committee to have their list in time for the mailing, and include statements from other candidates as well. All candidates — including those not nominated by the committee — must be allowed the same opportunity to include such statements. We may set a limit on the length of such statements, e.g., 200 words.
+- Proxy form (if permitted by your governing documents), which allows one to transfer their voting right to another person or to the Board.
+- A secret ballot for electing Board members and any pending issues votes. It must meet requirements for a mailed secret ballot:
   + It must be on a separate sheet or detachable from any other page containing ballot instructions or member ID.
   + It must not contain any marks that would enable the voter to be identified.
   + A separate [ballot envelope](#elections_mailer_illus) must be included for the voter to enclose and seal the ballot. Such envelope must not contain any information that would allow identification of the voter.
@@ -1691,7 +1692,7 @@ Our Annual Meeting and ballot announcement mailer should include
 
 **{formal_name}**{style align=center color=accent size=1.2em}
 
-{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + "; " + mg_address1 + "; " + ifThen(valueExists(mg_address2), mg_address2 + "; ") + mg_city + ", " + mg_state + " " + mg_zip + " " +  ifThen(valueExists(mg_email), "; " + mg_email), address1 + "; " + ifThen(valueExists(address2), address2) + "; " + city + ", " + state + " " + zip)}{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + "; " + mg_address1 + "; " + ifThen(valueExists(mg_address2), mg_address2 + "; ") + mg_city + ", " + mg_state + " " + mg_zip + " " +  ifThen(valueExists(mg_email), "; " + mg_email), address1 + "; " + ifThen(valueExists(address2), address2) + "; " + city + ", " + state + " " + zip)}{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-10pt}
 
 <br>
 
@@ -1949,23 +1950,23 @@ Annual Meeting Elections for {formal_name}{style align=center}\
 
 Hint: To expedite counting, use tick marks to tally votes, e.g., 12 = ![](images-md/tally-marks-12.png){height=13px class="inline-icon"}
 
-| **Candidates** | **Votes** | **Total**
-| :------------------ | :------------------------------------------------------------------------: | :------------------------------------------------: |
-| [Pre-announced candidate] | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; |
-| [Pre-announced candidate] | &nbsp; | &nbsp; |
-| [Pre-announced candidate] | &nbsp;| &nbsp; |
-| Write-in: | &nbsp; | &nbsp; |
-| Write-in: | &nbsp; | &nbsp; |
-| Write-in: | &nbsp; | &nbsp; |
+| **Candidates** | **Votes**  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| **Total** |
+| :---------------- | :------------------------------------------------: | :-----: |
+| Pre-announced candidate | | |
+| Pre-announced candidate | | |
+| Pre-announced candidate | | |
+| Write-in: | | |
+| Write-in: | | |
+| Write-in: | | |
 
 &nbsp; 
 
 | **Issues** (if any) | Yes | No |
-| :---------------- | :----------------------------: | :----------------------------: |
-| Issue 1  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; |
-| Issue 2 | &nbsp; | &nbsp; |
-| Issue 3 | &nbsp; | &nbsp; |
-| **Totals** | &nbsp; | &nbsp; |
+| :---------------- | :------------------------------------------: | :------------------------------------------: |
+| issue 1 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
+| Issue 2 | | |
+| Issue 3 | | |
+| **Totals** | | |
 
 <hr />
 \newpage

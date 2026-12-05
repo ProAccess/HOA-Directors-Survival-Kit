@@ -189,6 +189,12 @@ Use this quick checklist when validating `ifThenElse(cond1, value1, cond2, value
 
 The Publish area is where you choose an output format, set document properties, configure optional features like a cover page, and produce your final file. The steps below walk through each part.
 
+When a publication offers multiple variants, select the one you want before
+publishing or opening its properties. The app remembers your choice for that
+publication and association in this browser, separately for Normal and Author
+mode. If the saved variant is no longer available, the app selects the primary
+variant instead.
+
 ---
 
 #### 6a. Choosing an Output Format

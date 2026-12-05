@@ -11,7 +11,7 @@
         'useSymfonyProcessing', 'templateHelperLastTab'
     ]);
     function storageFor(key) {
-        return preferences.has(key) ? localStorage : sessionStorage;
+        return preferences.has(key) || key.startsWith('publicationVariant_') ? localStorage : sessionStorage;
     }
     function storageKey(key) {
         if (preferences.has(key)) return key;

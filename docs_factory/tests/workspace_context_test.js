@@ -64,6 +64,16 @@ function windowFor(mode, session = storage(), account = '1', explicit = true) {
     assert.equal(sameTabAuthor.context.HOAWorkspaceStorage.getItem('currentPathFile'), null);
     assert.throws(() => normal.context.HOAWorkspaceStorage.setItem('isAuthorMode', 'true'), /confirmed workspace/);
 
+    const variantKey = 'publicationVariant_["association-A","Guide"]';
+    normal.context.HOAWorkspaceStorage.setItem(variantKey, 'second');
+    assert.equal(windowFor('normal').context.HOAWorkspaceStorage.getItem(variantKey), 'second',
+        'Publication variants survive a new browser session.');
+    assert.equal(author.context.HOAWorkspaceStorage.getItem(variantKey), null,
+        'Publication variants are isolated by mode.');
+    assert.equal(otherAccount.context.HOAWorkspaceStorage.getItem(variantKey), null,
+        'Publication variants are isolated by account.');
+    normal.context.HOAWorkspaceStorage.removeItem(variantKey);
+
     author.context.HOAWorkspaceStorage.setItem('lastSelectedTestProfile', 'Profile_A.json');
     const switchingAuthor = windowFor('author', author.session);
     await switchingAuthor.context.HOAWorkspace.switchMode(false);

@@ -211,7 +211,7 @@ async function run() {
     context.loadYamlData = async () => ({ available_formats: ['pdf'] });
     await context.refreshPublicationAvailableFormats(row, '1');
     assert.equal(row.input.value, 'html', 'new variant retains HTML for separate web publishing');
-    assert.ok(source.includes('await refreshPublicationAvailableFormats(row, fields.assn_ID.value)'));
+    assert.ok(source.includes('await refreshPublicationAvailableFormats(row, assnId)'));
     assert.ok(source.includes('applyPublicationAvailableFormats(savedRow, yamlData)'));
     assert.ok(source.includes('await refreshPublicationAvailableFormats(row, assn_ID)'));
     console.log('PASS available format defaults, validation, properties, save/reload, both-mode dropdowns, variants, stale loads, and explicit errors');

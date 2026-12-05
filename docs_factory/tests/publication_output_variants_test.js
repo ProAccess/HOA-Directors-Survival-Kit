@@ -11,7 +11,102 @@ function section(start, end) {
     return source.slice(from, to);
 }
 
+async function checkVariantSelectionPersistence() {
+    const stored = new Map();
+    const context = vm.createContext({
+        HOAWorkspaceStorage: {
+            getItem: key => stored.get(key) ?? null,
+            setItem: (key, value) => stored.set(key, value)
+        },
+        fields: { assn_ID: { value: 'association-A' } },
+        savePublicationSelection() {},
+        refreshPublicationAvailableFormats: async () => {},
+        document: { getElementById: () => null, querySelectorAll: () => [] }
+    });
+    vm.runInContext(
+        section('    function getPublicationVariantStorageKey(', '    function savePublicationSelection(') +
+        section('    function setPublicationVariantOnRow(', '    function bindPublicationVariantSelectionHandlers('),
+        context
+    );
+    function rowFor(template) {
+        const row = {
+            dataset: { pubName: template },
+            setAttribute(name, value) {
+                this.dataset[name.slice(5).replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = value;
+            },
+            querySelector: () => ({ value: 'pdf' }),
+            querySelectorAll: () => row.radios
+        };
+        row.radios = ['first', 'second'].map(id => ({
+            value: id,
+            dataset: { pubKind: id === 'second' ? 'companion' : 'publication' },
+            closest: () => row,
+            getAttribute: name => ({
+                'data-template-name': template,
+                'data-entry-file': `${id}.md`,
+                'data-full-entry-path': `${template}/${id}.md`,
+                'data-yaml-file': `${id}.yaml`
+            })[name]
+        }));
+        return row;
+    }
+
+    const row = rowFor('Guide');
+    await context.selectPublicationVariant(row.radios[1]);
+    assert.equal(stored.get(context.getPublicationVariantStorageKey('association-A', 'Guide')), 'second');
+    const cachedRow = rowFor('Guide');
+    context.document.querySelectorAll = () => [cachedRow];
+    context.restoreCachedPublicationVariants('association-A');
+    assert.equal(cachedRow.radios[1].checked, true);
+    assert.equal(cachedRow.dataset.selectedMdFile, 'Guide/second.md');
+    assert.equal(cachedRow.dataset.selectedYamlFile, 'Guide/second.yaml');
+    assert.equal(cachedRow.dataset.selectedPublicationId, 'second');
+    assert.equal(cachedRow.dataset.pubKind, 'companion');
+
+    const initialSelection = section('                    const rememberedId = HOAWorkspaceStorage.getItem(getPublicationVariantStorageKey(assn_ID, pubName));',
+        '                    if (mdFiles.length > 0) {');
+    const renderVariants = section('                if (manifestHasVariants && manifestVariants.length > 0) {',
+        '                publicationCellHTML += `<div style="font-size: 90%; margin-top: 5px;">`;');
+    const build = vm.runInContext(`(assn_ID, pubName, manifestVariants, primaryPublicationId) => {
+        let selectedPublicationId = '', defaultMdFile = '', defaultYamlFile = '', publicationKind = '';
+        let publicationCellHTML = '', templateId = 'guide', manifestHasVariants = true;
+        ${initialSelection}
+        ${renderVariants}
+        return { selectedPublicationId, defaultMdFile, defaultYamlFile, publicationKind, publicationCellHTML };
+    }`, context);
+    const variants = [
+        { id: 'first', entry_file: 'first.md', yaml_file: 'first.yaml', type: 'publication' },
+        { id: 'second', entry_file: 'second.md', yaml_file: 'second.yaml', type: 'companion' }
+    ];
+    const restored = build('association-A', 'Guide', variants, 'first');
+    assert.equal(restored.selectedPublicationId, 'second');
+    assert.equal(restored.defaultMdFile, 'Guide/second.md');
+    assert.equal(restored.defaultYamlFile, 'Guide/second.yaml');
+    assert.equal(restored.publicationKind, 'companion');
+    assert.match(restored.publicationCellHTML, /value="second"[^>]*checked/);
+    assert.equal(build('association-B', 'Guide', variants, 'first').selectedPublicationId, 'first');
+    assert.equal(build('association-A', 'Other', variants, 'first').selectedPublicationId, 'first');
+    assert.equal(build('association-A', 'Guide', [variants[0]], 'first').selectedPublicationId, 'first');
+    assert.equal(build('association-A', 'Guide', [variants[0]], 'missing').selectedPublicationId, 'first');
+
+    context.refreshPublicationAvailableFormats = async () => { throw new Error('Cannot load formats'); };
+    await assert.rejects(context.selectPublicationVariant(row.radios[0]), /Cannot load formats/);
+    assert.equal(stored.get(context.getPublicationVariantStorageKey('association-A', 'Guide')), 'second',
+        'A failed variant load must not overwrite the remembered selection');
+    let finish;
+    context.refreshPublicationAvailableFormats = () => new Promise(resolve => { finish = resolve; });
+    const pending = context.selectPublicationVariant(row.radios[0]);
+    context.fields.assn_ID.value = 'association-B';
+    finish();
+    await assert.rejects(pending, /selected publication changed/);
+    assert.equal(stored.get(context.getPublicationVariantStorageKey('association-B', 'Guide')), undefined,
+        'An association change during loading must not save the selection to the new association');
+    assert.ok(source.indexOf('restoreCachedPublicationVariants(assn_ID);') <
+        source.indexOf('await restoreFormatPreferences(assn_ID);'));
+}
+
 async function run() {
+    await checkVariantSelectionPersistence();
     for (const mode of ['author', 'normal']) {
         const storage = new Map();
         const requests = [];
