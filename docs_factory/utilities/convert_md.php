@@ -1379,7 +1379,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 });
             }
             $needsTemporaryFile = true;
-            $rInputPath = $paletteTemp;
+            $temporaryFile = $rInputPath = $paletteTemp;
             $originalInputPath = $markdown_path_file; // ensure rename logic uses original name
 
             $content = file_get_contents($paletteTemp);

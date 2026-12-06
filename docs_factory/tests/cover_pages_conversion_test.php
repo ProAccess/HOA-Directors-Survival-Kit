@@ -152,14 +152,22 @@ try {
     checkConversion(!$failed['success'], 'cover-only endpoint also reports mismatched page sizes');
     checkConversion(file_get_contents("$dir/Fixture.pdf") === $before, 'cover-only failure preserves the previous published PDF');
 
-    $isolatedInput = 'temp_hoakit_' . bin2hex(random_bytes(16)) . '_Fixture.Rmd';
+    $isolatedInput = 'temp_hoakit_' . bin2hex(random_bytes(16)) . '_Fixture With Spaces.Rmd';
+    $isolatedPdf = substr($isolatedInput, 0, -4) . '.pdf';
+    $paletteInput = 'palette_' . str_replace(' ', '_', $isolatedInput);
+    $palettePdf = substr($paletteInput, 0, -4) . '.pdf';
     file_put_contents("$dir/$isolatedInput", fixtureYaml(false) . "\n# Isolated body\n\nISOLATED CONTENT.\n");
     file_put_contents("$dir/palette_unrelated.Rmd", 'keep');
     $isolated = convertFixture('pdf', null, true, $isolatedInput);
-    checkConversion($isolated['success'] && !file_exists("$dir/palette_$isolatedInput"),
-        'successful isolated PDF conversion cleans its palette input');
+    checkConversion($isolated['success'] && $isolated['output_file'] === "$name/$isolatedPdf"
+        && is_file("$dir/$isolatedPdf") && !file_exists("$dir/$paletteInput") && !file_exists("$dir/$palettePdf"),
+        'isolated PDF with spaces publishes under its original name and cleans palette files');
+    $isolatedText = shell_exec('pdftotext ' . escapeshellarg("$dir/$isolatedPdf") . ' -');
+    checkConversion(strpos($isolatedText, 'FRONT GRAPHIC') < strpos($isolatedText, 'ISOLATED CONTENT')
+        && str_contains($isolatedText, 'FRONT GRAPHIC') && str_contains($isolatedText, 'ISOLATED CONTENT'),
+        'isolated PDF with spaces includes its cover and body');
     $failedIsolated = convertFixture('pdf', '/usr/bin/false', true, $isolatedInput);
-    checkConversion(!$failedIsolated['success'] && !file_exists("$dir/palette_$isolatedInput")
+    checkConversion(!$failedIsolated['success'] && !file_exists("$dir/$paletteInput")
         && file_get_contents("$dir/palette_unrelated.Rmd") === 'keep',
         'failed isolated PDF conversion cleans only its own palette input');
 } finally {
