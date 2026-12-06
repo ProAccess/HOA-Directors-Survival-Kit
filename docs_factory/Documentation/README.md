@@ -636,8 +636,11 @@ the editor controls—are documented in the Authors Guide section
 
 Text Fitting below Weight/Style/Align maps to artwork suffixes: Wrap only
 (`-fit-wrap`), Wrap & shrink (`-fit-shrink`), Single line & shrink (`-fit-line`),
-and Single line & grow/shrink (`-fit-grow`). Default (legacy) removes explicit
-fitting. `-baseline-fixed` is supported with either single-line mode. The UI
+Single line & grow/shrink (`-fit-grow`), and Single Line Sandwich
+(`-fit-sandwich`). Sandwich uses the same fitting as `-fit-grow` and adds
+text-width borders in the text color. The borders extend outside the text box;
+leave clearance around nearby artwork. Default (legacy) removes explicit
+fitting. `-baseline-fixed` is supported with all single-line modes. The UI
 checkbox captures the baseline when checked; the authored suffix uses the SVG
 baseline. Fixed-baseline text may grow above the box, while width and space for
 descenders below the baseline constrain fitting. Color and fitting suffixes

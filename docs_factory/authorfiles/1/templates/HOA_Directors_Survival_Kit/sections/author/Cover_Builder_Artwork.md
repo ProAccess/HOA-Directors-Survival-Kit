@@ -137,7 +137,8 @@ these optional suffixes to a text element or its simple text-wrapper group:
 | `-fit-shrink`     | Wrap & shrink             | Wrap and reduce font size as necessary to fit width and height. Never enlarge above the design size.                                                  |
 | `-fit-line`       | Single line & shrink      | Keep one line and shrink as necessary. Never enlarge above the design size.                                                                           |
 | `-fit-grow`       | Single line & grow/shrink | Keep one line and enlarge or shrink to fit.                                                                                                           |
-| `-baseline-fixed` | Keep baseline fixed       | Combine with `-fit-line` or `-fit-grow` to keep a fixed baseline; allow growth above the box while respecting width and space below the baseline. |
+| `-fit-sandwich`   | Single Line Sandwich      | Fit one line like `-fit-grow`, with a border above and below the text. |
+| `-baseline-fixed` | Keep baseline fixed       | Combine with any single-line fitting mode to keep a fixed baseline; allow growth above the box while respecting width and space below the baseline. |
 
 For example, use `Title-accent-dark-fit-line` for an association name,
 `Subtitle-accent-dark-fit-shrink` for an address, and
@@ -169,7 +170,9 @@ its previous behavior.
 
 Select editable text, then use **Text Fitting** below the Weight, Style, and
 Align controls. The dropdown shows the instruction imported from your artwork:
-Wrap only, Wrap & shrink, Single line & shrink, or Single line & grow/shrink.
+Wrap only, Wrap & shrink, Single line & shrink, Single line & grow/shrink,
+or Single Line Sandwich. The sandwich borders follow the text's width, color,
+and alignment. They extend beyond the text box, so leave space around nearby artwork.
 **Default (legacy)** removes the explicit instruction and restores the element's
 existing automatic-fit behavior.
 
@@ -183,7 +186,7 @@ as the fitting area. Canceling leaves the design unchanged. Fitting is available
 only for editable, unlocked text, not artwork groups. Undo and Redo include
 fitting changes, and Save and Save as Template preserve your choice.
 
-For either single-line mode, **Keep baseline fixed** captures the baseline at the
+For any single-line mode, **Keep baseline fixed** captures the baseline at the
 moment you check it, without moving the line. Changes to wording, font size, or typeface then
 resize around that line rather than keeping the capital top fixed. Fitting
 checks the text box's width and the space below the baseline for descenders.

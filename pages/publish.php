@@ -6,6 +6,10 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 ?>
 <script>
     window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalog_csrf']); ?>;
+    window.HOA_COVER_SANDWICH_STYLE = <?php
+        $coverStyleCatalog = json_decode(file_get_contents(__DIR__ . '/../docs_factory/gendocs/lua_filters/makeup_styles/markdown_styles.json'), true);
+        echo json_encode($coverStyleCatalog['sandwich'] ?? null);
+    ?>;
 </script>
 <script src="<?php echo $url_base; ?>js/author-publication.js?v=<?php echo (int)@filemtime(__DIR__ . '/../js/author-publication.js'); ?>"></script>
 <script src="<?php echo $url_base; ?>js/shared-content.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/shared-content.js'); ?>"></script>
@@ -12126,6 +12130,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                                                 <option value="shrink">Wrap &amp; shrink</option>
                                                 <option value="line">Single line &amp; shrink</option>
                                                 <option value="grow">Single line &amp; grow/shrink</option>
+                                                <option value="sandwich">Single Line Sandwich</option>
                                             </select>
                                             <label style="margin:0; font-size:0.8em; white-space:nowrap;" title="Keep the baseline at its position when checked. Text may grow above the box; width and space below the baseline still limit fitting. Moving the text box moves the baseline with it.">
                                                 <input id="coverInputBaselineFixed" type="checkbox" disabled onchange="HOACoverEditor.forElement(this).actions.updateCoverElementField('baselineFixed', this.checked)"> Keep baseline fixed

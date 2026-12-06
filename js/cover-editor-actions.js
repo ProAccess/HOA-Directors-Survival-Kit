@@ -95,7 +95,7 @@
                 const fitting = base.match(/-fit-([^-]*)$/i);
                 if (fitting) {
                     const mode = fitting[1].toLowerCase();
-                    if (!['wrap', 'shrink', 'line', 'grow'].includes(mode)) throw new Error(`Unknown cover text fitting instruction: ${name}`);
+                    if (!['wrap', 'shrink', 'line', 'grow', 'sandwich'].includes(mode)) throw new Error(`Unknown cover text fitting instruction: ${name}`);
                     if (fit) throw new Error(`Conflicting cover text fitting instructions: ${name}`);
                     fit = mode;
                     base = base.slice(0, fitting.index);
@@ -677,7 +677,7 @@
                 if ((groupStyles.display || group.getAttribute('display')) === 'none') text.style.setProperty('display', 'none');
                 group.replaceWith(text);
             });
-            const nodeList = Array.from(overlay.children).filter(node => !isContainer(node));
+            const nodeList = Array.from(overlay.children).filter(node => !isContainer(node) && !node.hasAttribute('data-cover-sandwich'));
             nodeList.forEach(node => {
                 if (!node || node.nodeType !== 1) return;
                 const tag = (node.tagName || '').toLowerCase();
@@ -762,10 +762,10 @@
                     const fitMode = node.getAttribute('data-fit-mode') || fitting;
                     const baselineFixed = node.getAttribute('data-baseline-fixed') === '1' ||
                         parseCoverColorName(authoredName).baselineFixed;
-                    if (baselineFixed && !['line', 'grow'].includes(fitMode)) {
+                    if (baselineFixed && !['line', 'grow', 'sandwich'].includes(fitMode)) {
                         throw new Error(`A fixed baseline requires single-line fitting: ${authoredName}`);
                     }
-                    if (fitMode && !['wrap', 'shrink', 'line', 'grow'].includes(fitMode)) {
+                    if (fitMode && !['wrap', 'shrink', 'line', 'grow', 'sandwich'].includes(fitMode)) {
                         throw new Error(`Unknown cover text fitting mode: ${fitMode}`);
                     }
                     if (fitMode && !(container || (box && box.width > 0 && box.height > 0))) {
@@ -1337,10 +1337,23 @@
                     if (!path || !expected.get(path)) throw new Error('The cover text layout needs to be saved again.');
                     const text = createCoverTextSvgElement(el, svgDoc);
                     if (el.visible === false) text.setAttribute('opacity', '0');
+                    let rules = null;
+                    if (el.fitMode === 'sandwich') {
+                        if (node.nextElementSibling?.getAttribute('data-cover-sandwich') !== '1') {
+                            throw new Error('The sandwich borders are missing. Save the cover again.');
+                        }
+                        rules = createCoverSandwichRules(el, text, svgDoc);
+                    }
                     Array.from(text.attributes).forEach(attribute => {
                         if (attribute.name === 'id' || attribute.name.startsWith('data-')) text.removeAttributeNode(attribute);
                     });
                     const patch = { text_svg: new XMLSerializer().serializeToString(text) };
+                    if (rules) {
+                        const lines = rules.querySelectorAll('line');
+                        patch.sandwich = ['x1', 'x2', 'y1', 'stroke-width'].map(name =>
+                            Number(lines[0].getAttribute(name)));
+                        patch.sandwich.push(Number(lines[1].getAttribute('y1')));
+                    }
                     if (options.templateMode) {
                         patch.template_text = String(el.text ?? '');
                         patch.template_placeholder = coverTemplatePlaceholder(el);
@@ -1777,7 +1790,15 @@
                 if (overlay) {
                     elements.filter(el => el.type === 'text').forEach(el => {
                         const node = Array.from(overlay.children).find(child => child.getAttribute('id') === el.svgId);
-                        if (node) node.replaceWith(createCoverTextSvgElement(el, doc));
+                        if (node) {
+                            const text = createCoverTextSvgElement(el, doc);
+                            if (el.fitMode === 'sandwich') {
+                                const oldRules = node.nextElementSibling;
+                                if (oldRules?.getAttribute('data-cover-sandwich') !== '1') throw new Error('The sandwich borders are missing.');
+                                oldRules.replaceWith(createCoverSandwichRules(el, text, doc));
+                            }
+                            node.replaceWith(text);
+                        }
                     });
                 }
                 // Isolate Illustrator's class names while sharing the application's loaded fonts.
@@ -1873,12 +1894,13 @@
             }
             if (el.type === 'text') {
                 const text = createCoverTextSvgElement(el);
+                const rules = el.fitMode === 'sandwich' ? createCoverSandwichRules(el, text) : null;
                 text.removeAttribute('id');
                 text.setAttribute('pointer-events', 'none');
                 const hitbox = `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="transparent" opacity="0" ${drag} ${click} style="pointer-events:auto;"></rect>`;
                 // The outline, hitbox, and handles turn with rotated text so they cover what is drawn.
                 const turned = rotation ? ` transform="rotate(${rotation} ${x + w / 2} ${y + h / 2})"` : '';
-                return `<g cursor="move"><g${turned}>${outline}${hitbox}</g>${text.outerHTML}<g${turned}>${handles}</g></g>`;
+                return `<g cursor="move"><g${turned}>${outline}${hitbox}</g>${text.outerHTML}${rules ? rules.outerHTML : ''}<g${turned}>${handles}</g></g>`;
             }
             if (el.type === 'image' && el.imagePath) {
                 const href = hoaRequestUrl(el.imagePath);
@@ -3152,7 +3174,7 @@
             const baselineInput = publicationCoverEditor.element('coverInputBaselineFixed');
             if (baselineInput) {
                 baselineInput.checked = !!el?.baselineFixed;
-                baselineInput.disabled = el?.type !== 'text' || !!el?.locked || !['line', 'grow'].includes(el?.fitMode);
+                baselineInput.disabled = el?.type !== 'text' || !!el?.locked || !['line', 'grow', 'sandwich'].includes(el?.fitMode);
             }
             updateCoverFitStatus();
             const containerAlign = publicationCoverEditor.element('coverContainerAlign');
@@ -3388,14 +3410,14 @@
             if (!ids.length) return;
             if (field === 'baselineFixed') {
                 const selected = publicationCoverEditor.state.elements.filter(el => ids.includes(el.id) && !el.locked);
-                if (selected.some(el => el.type !== 'text' || !['line', 'grow'].includes(el.fitMode))) {
+                if (selected.some(el => el.type !== 'text' || !['line', 'grow', 'sandwich'].includes(el.fitMode))) {
                     alert('A fixed baseline is available only for single-line text fitting.');
                     syncCoverElementControls();
                     return;
                 }
             }
             if (field === 'fitMode') {
-                if (!['', 'wrap', 'shrink', 'line', 'grow'].includes(value)) {
+                if (!['', 'wrap', 'shrink', 'line', 'grow', 'sandwich'].includes(value)) {
                     alert('Select a valid text fitting mode.');
                     syncCoverElementControls();
                     return;
@@ -3457,7 +3479,7 @@
                     el.displayId = cleanCoverArtworkName(el.displayId || el.id).replace(/-fit-[^-]+/i, '') +
                         (value ? `-fit-${value}` : '');
                     el.fitMode = value || null;
-                    if (!['line', 'grow'].includes(value)) {
+                    if (!['line', 'grow', 'sandwich'].includes(value)) {
                         el.baselineFixed = false;
                         el.baselineOffset = null;
                         el.displayId = el.displayId.replace(/-baseline-fixed/gi, '');
@@ -5401,11 +5423,11 @@
             const glyphScaleX = Number(el.glyphScaleX) > 0 ? Number(el.glyphScaleX) : 1;
             const designSpacing = Number(el.letterSpacing) || 0;
             const fitMode = el.fitMode;
-            if (fitMode && (!['wrap', 'shrink', 'line', 'grow'].includes(fitMode) ||
+            if (fitMode && (!['wrap', 'shrink', 'line', 'grow', 'sandwich'].includes(fitMode) ||
                 !el.container || !(w > 0 && h > 0))) {
                 throw new Error(`Invalid fitting mode or missing text container for ${el.displayId || el.id}`);
             }
-            const singleLine = fitMode === 'line' || fitMode === 'grow';
+            const singleLine = ['line', 'grow', 'sandwich'].includes(fitMode);
             const baselineOffset = Number(el.baselineOffset);
             const fixedBaseline = singleLine && el.baselineFixed;
             if (fixedBaseline && (!Number.isFinite(baselineOffset) || baselineOffset <= 0 || baselineOffset >= h)) {
@@ -5458,7 +5480,7 @@
                 // Height bounds growth; binary search also handles unbroken names without
                 // a four-point floor that could leave encoded fitting overflowing.
                 let low = 0;
-                let high = fitMode === 'grow' ? h / 1.2 : Math.min(designSize, h / 1.2);
+                let high = ['grow', 'sandwich'].includes(fitMode) ? h / 1.2 : Math.min(designSize, h / 1.2);
                 if (fixedBaseline) {
                     ctx.font = `${fst} ${fw} ${designSize}px ${fam}`;
                     const line = coverDisplayText(el).replace(/\s+/g, ' ').trim();
@@ -5467,7 +5489,7 @@
                     const width = measureAt(line, designSize) * glyphScaleX;
                     const widthLimit = width > 0 ? w * designSize / width : Infinity;
                     const heightLimit = descent > 0 ? (h - baselineOffset) * designSize / descent : Infinity;
-                    high = fitMode === 'grow' ? Math.min(widthLimit, heightLimit) : designSize;
+                    high = ['grow', 'sandwich'].includes(fitMode) ? Math.min(widthLimit, heightLimit) : designSize;
                     if (!Number.isFinite(high)) high = designSize;
                 }
                 if (wrapAt(high).fits) {
@@ -5608,6 +5630,59 @@
             return text;
         }
 
+        function createCoverSandwichRules(el, text, doc = document) {
+            const style = global.HOA_COVER_SANDWICH_STYLE;
+            const border = Number(style?.border_em);
+            const margin = Number(style?.pdf_margin_em);
+            if (!(border > 0 && border <= 1 && margin > 0 && margin <= 1)) {
+                throw new Error('The sandwich style settings are unavailable or invalid.');
+            }
+            const size = Number(text.getAttribute('font-size'));
+            const baseline = Number(text.getAttribute('data-first-baseline'));
+            const x = Number(el.x) || 0;
+            const width = Number(el.width) || 0;
+            const designSize = Number(el.font?.size) || 16;
+            const spacing = (Number(el.letterSpacing) || 0) * size / designSize;
+            const line = coverDisplayText(el).replace(/\s+/g, ' ').trim();
+            const ctx = createCoverTextSvgElement.wrapContext;
+            ctx.font = `${el.font?.style || 'normal'} ${el.font?.weight || 'normal'} ${size}px ${canonicalizeFontFamilyForSvg(el.font?.family || 'sans-serif')}`;
+            const metrics = ctx.measureText(line || 'H');
+            const cap = ctx.measureText('H').actualBoundingBoxAscent;
+            const descent = Math.max(ctx.measureText('gjpqy').actualBoundingBoxDescent, metrics.actualBoundingBoxDescent);
+            const lineWidth = line ? ctx.measureText(line).width + Math.max(0, Array.from(line).length - 1) * spacing : 0;
+            const align = ['center', 'right'].includes(el.align) ? el.align : 'left';
+            const start = align === 'center' ? x + (width - lineWidth) / 2 :
+                align === 'right' ? x + width - lineWidth : x;
+            const thickness = size * border;
+            if (![size, baseline, cap, descent, lineWidth, start, thickness].every(Number.isFinite) ||
+                !(size > 0 && cap > 0 && descent >= 0 && lineWidth >= 0 && thickness > 0)) {
+                throw new Error('Unable to measure sandwich text and borders.');
+            }
+            const ns = 'http://www.w3.org/2000/svg';
+            const group = doc.createElementNS(ns, 'g');
+            group.setAttribute('data-cover-sandwich', '1');
+            group.setAttribute('pointer-events', 'none');
+            const fillRule = { ...el.inheritedColorRules, ...parseCoverColorName(el.displayId || el.id).rules }.fill;
+            if (fillRule) group.setAttribute('data-cover-inherited-stroke', fillRule);
+            const transform = text.getAttribute('transform');
+            if (transform) group.setAttribute('transform', transform);
+            for (const name of ['opacity', 'visibility', 'display']) {
+                if (text.getAttribute(name) !== null) group.setAttribute(name, text.getAttribute(name));
+            }
+            const fill = text.getAttribute('fill') || '#000000';
+            const opacity = text.getAttribute('fill-opacity') || '1';
+            for (const y of [baseline - cap - descent - size * margin - thickness / 2,
+                baseline + descent + size * margin + thickness / 2]) {
+                const rule = doc.createElementNS(ns, 'line');
+                for (const [name, value] of Object.entries({
+                    x1: start, x2: start + lineWidth, y1: y, y2: y,
+                    stroke: fill, 'stroke-width': thickness, 'stroke-opacity': opacity
+                })) rule.setAttribute(name, value);
+                group.appendChild(rule);
+            }
+            return group;
+        }
+
         function buildOverlaySvgString(elems) {
             if (!Array.isArray(elems) || !elems.length) return '';
             const ordered = [...elems].sort((a, b) => (a.z || 0) - (b.z || 0));
@@ -5627,7 +5702,9 @@
                 if (el.type === 'group' && el.groupSvg) {
                     parts.push(new XMLSerializer().serializeToString(createCoverGroupSvgElement(el)));
                 } else if (el.type === 'text') {
-                    parts.push(new XMLSerializer().serializeToString(createCoverTextSvgElement(el)));
+                    const text = createCoverTextSvgElement(el);
+                    parts.push(new XMLSerializer().serializeToString(text));
+                    if (el.fitMode === 'sandwich') parts.push(new XMLSerializer().serializeToString(createCoverSandwichRules(el, text)));
                 } else if (el.type === 'image' && el.imagePath) {
                     parts.push(`<image id="${elId}" data-z="${elZ}" href="${esc(el.imagePath)}" x="${x}" y="${y}"${w ? ` width="${w}"` : ''}${h ? ` height="${h}"` : ''} opacity="${opacity}" />`);
                 } else if (el.type === 'shape') {
@@ -6001,6 +6078,11 @@
                         const t = createCoverTextSvgElement(el, doc);
                         applyHidden(t, el);
                         overlayGroup.appendChild(t);
+                        if (el.fitMode === 'sandwich') {
+                            const rules = createCoverSandwichRules(el, t, doc);
+                            applyHidden(rules, el);
+                            overlayGroup.appendChild(rules);
+                        }
                     } else if (type === 'image' && el.imagePath) {
                         // Skip background proxy elements: they are UI-only helpers and the real
                         // photo image (with its clip-path) already lives in the base SVG.

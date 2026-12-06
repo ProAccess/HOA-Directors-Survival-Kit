@@ -44,6 +44,68 @@ checkCoverPatch($texts->item(1)->textContent === 'Current group'
 checkCoverPatch(!str_contains($rendered, 'Old profile') && !str_contains($rendered, 'Old group')
     && str_contains($original, 'Old profile'), 'rendering does not retain prior profile text or alter the source');
 
+$sandwichOriginal = '<svg xmlns="http://www.w3.org/2000/svg"><g id="hoakit-overlays">'
+    . '<text id="Title" data-fit-mode="sandwich" data-cover-template-placeholder="{assn_name}" '
+    . 'data-text="Old profile"><tspan>Old profile</tspan></text>'
+    . '<g data-cover-sandwich="1" data-cover-inherited-stroke="accent-dark"><line/><line/></g>'
+    . '<text id="Other"><tspan>Other</tspan></text></g></svg>';
+$sandwichRequest = [
+    'sha256' => hash('sha256', $sandwichOriginal),
+    'patches' => [
+        ['path' => [0, 0], 'sandwich' => [12, 72, 10, 1.5, 40],
+            'text_svg' => '<text xmlns="http://www.w3.org/2000/svg" fill="#123456" fill-opacity="0.5" '
+                . 'transform="rotate(10 20 30)"><tspan>Current</tspan></text>'],
+        ['path' => [0, 2], 'text_svg' => '<text xmlns="http://www.w3.org/2000/svg"><tspan>Other</tspan></text>'],
+    ],
+];
+$sandwichOutput = CoverTextPatches::apply($sandwichOriginal, $sandwichOriginal, $sandwichRequest);
+$sandwichDoc = new DOMDocument();
+$sandwichDoc->loadXML($sandwichOutput);
+$sandwichXpath = new DOMXPath($sandwichDoc);
+$sandwichXpath->registerNamespace('svg', 'http://www.w3.org/2000/svg');
+$lines = $sandwichXpath->query('//svg:g[@data-cover-sandwich="1"]/svg:line');
+checkCoverPatch($lines->length === 2 && $lines->item(0)->getAttribute('x1') === '12'
+    && $lines->item(0)->getAttribute('x2') === '72' && $lines->item(1)->getAttribute('y1') === '40'
+    && $lines->item(0)->getAttribute('stroke') === '#123456'
+    && $lines->item(0)->getAttribute('stroke-opacity') === '0.5'
+    && $lines->item(0)->parentNode->getAttribute('transform') === 'rotate(10 20 30)'
+    && str_contains($sandwichOutput, '>Other<'),
+    'sandwich patch updates both rules without shifting other text paths');
+$transparent = $sandwichRequest;
+$transparent['patches'][0]['text_svg'] = str_replace('fill-opacity="0.5"', 'fill-opacity="0"',
+    $transparent['patches'][0]['text_svg']);
+$transparentOutput = CoverTextPatches::apply($sandwichOriginal, $sandwichOriginal, $transparent);
+checkCoverPatch(str_contains($transparentOutput, 'stroke-opacity="0"'), 'transparent text keeps transparent borders');
+$sandwichTemplate = $sandwichRequest;
+$sandwichTemplate['patches'][0]['template_text'] = '{assn_name}';
+$sandwichTemplate['patches'][0]['template_placeholder'] = '{assn_name}';
+$sandwichTemplate['patches'][0]['text_svg'] = str_replace('Current', '{assn_name}',
+    $sandwichTemplate['patches'][0]['text_svg']);
+$sandwichTemplate['patches'][1]['template_text'] = 'Other';
+$sandwichTemplate['patches'][1]['template_placeholder'] = null;
+$result = CoverTextPatches::apply($sandwichOriginal, $sandwichOriginal, $sandwichTemplate, true);
+checkCoverPatch(str_contains($result, 'data-fit-mode="sandwich"') && str_contains($result, '{assn_name}')
+    && str_contains($result, 'data-cover-inherited-stroke="accent-dark"')
+    && !str_contains($result, 'Old profile'), 'sandwich template preserves fitting and restores the expression');
+foreach ([[12, 72, 10, -1, 40], [12, 'url(file:///etc/passwd)', 10, 1, 40], [12, 72, 40, 1, 10]] as $geometry) {
+    $bad = $sandwichRequest;
+    $bad['patches'][0]['sandwich'] = $geometry;
+    try {
+        CoverTextPatches::apply($sandwichOriginal, $sandwichOriginal, $bad);
+        throw new LogicException('Invalid sandwich geometry was accepted.');
+    } catch (RuntimeException $error) {
+        checkCoverPatch(true, 'invalid sandwich geometry is rejected');
+    }
+}
+$bad = $sandwichRequest;
+$bad['patches'][0] = ['path' => [0, 0], 'group_text' => 'Current'];
+try {
+    CoverTextPatches::apply($sandwichOriginal, $sandwichOriginal, $bad);
+    throw new LogicException('A sandwich text update without borders was accepted.');
+} catch (RuntimeException $error) {
+    checkCoverPatch(true, 'sandwich text cannot bypass border updates');
+}
+
 $invalidRequests = [
     array_replace($request, ['sha256' => str_repeat('0', 64)]),
     array_replace($request, ['patches' => [$request['patches'][0]]]),

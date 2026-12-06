@@ -300,13 +300,15 @@ const actionFunction = name => {
         coverDisplayText: el => el.text,
         coverTemplatePlaceholder: () => 'Title',
         writeCoverColorMetadata() {},
+        global: { HOA_COVER_SANDWICH_STYLE: JSON.parse(fs.readFileSync(
+            path.join(root, 'docs_factory/gendocs/lua_filters/makeup_styles/markdown_styles.json'), 'utf8')).sandwich },
         console: { warn: (...args) => warnings.push(args) }
     });
     for (const name of ['cleanCoverArtworkName', 'parseCoverColorName', 'coverFieldKey',
-        'setCoverElementColorRule', 'createCoverTextSvgElement']) {
+        'setCoverElementColorRule', 'createCoverTextSvgElement', 'createCoverSandwichRules']) {
         vm.runInContext(actionFunction(name), context);
     }
-    for (const mode of ['wrap', 'shrink', 'line', 'grow']) {
+    for (const mode of ['wrap', 'shrink', 'line', 'grow', 'sandwich']) {
         for (const name of [`Title-2-accent-dark-fit-${mode}`, `Title-2-fit-${mode}-accent-dark`]) {
             const parsed = context.parseCoverColorName(name);
             assert.equal(parsed.base, 'Title-2');
@@ -356,7 +358,27 @@ const actionFunction = name => {
     }
     assert.equal(Number(render('line', 'Short').attributes['font-size']), 20);
     assert.equal(Number(render('grow', 'Short').attributes['font-size']), 25, 'growth is bounded by height');
-    for (const mode of ['line', 'grow']) {
+    for (const align of ['left', 'center', 'right']) {
+        const el = { id: 'title', x: 10, y: 20, width: 100, height: 30, text: 'Short',
+            color: '#123456', opacity: .5, font: { size: 20, family: 'serif' }, align,
+            fitMode: 'sandwich', container: { x: 10, y: 20, width: 100, height: 30 } };
+        const text = context.createCoverTextSvgElement(el);
+        const rules = context.createCoverSandwichRules(el, text);
+        const [top, bottom] = rules.children;
+        const size = Number(text.attributes['font-size']);
+        const start = Number(top.attributes.x1);
+        const end = Number(top.attributes.x2);
+        assert.equal(size, Number(render('grow', 'Short', { align }).attributes['font-size']),
+            'sandwich uses the same growth as single-line fitting');
+        assert.equal(end - start, 'Short'.length * size * .6, 'rules match fitted text width');
+        assert.equal(start, align === 'left' ? 10 : align === 'right' ? 110 - (end - start) : 60 - (end - start) / 2);
+        assert.equal(Number(top.attributes['stroke-width']), size * .075);
+        assert.equal(top.attributes.stroke, '#123456');
+        assert.equal(top.attributes['stroke-opacity'], '0.5');
+        assert.ok(Number(top.attributes.y1) < Number(text.attributes['data-first-baseline']));
+        assert.ok(Number(bottom.attributes.y1) > Number(text.attributes['data-first-baseline']));
+    }
+    for (const mode of ['line', 'grow', 'sandwich']) {
         for (const wording of ['Short', 'A much longer association name', 'gy']) {
             const node = render(mode, wording, { baselineFixed: true, baselineOffset: 12 });
             const size = Number(node.attributes['font-size']);
@@ -369,7 +391,7 @@ const actionFunction = name => {
         assert.ok(Number(enlarged.attributes['font-size']) * .7 > 12, 'growth is not capped by space above the baseline');
     }
     assert.throws(() => render('line', 'Short', { baselineFixed: true, baselineOffset: 40 }), /inside/);
-    for (const mode of ['line', 'grow']) {
+    for (const mode of ['line', 'grow', 'sandwich']) {
         for (const wording of ['Short', 'Redwood Acres Homeowners Association', 'gy lowercase']) {
             for (const align of ['left', 'center', 'right']) {
                 const node = render(mode, wording, { align, leading: 100 });
@@ -1161,7 +1183,7 @@ back.actions = context.HOACreateCoverEditorActions(back);
     assert.equal(text.fitMode, 'wrap', 'declining container creation preserves the fitting mode');
     assert.equal(text.container, undefined);
     context.confirm = () => true;
-    for (const mode of ['line', 'shrink', 'grow', 'wrap', '']) {
+    for (const mode of ['line', 'shrink', 'grow', 'sandwich', 'wrap', '']) {
         fitting.actions.updateCoverElementField('fitMode', mode);
         assert.equal(text.fitMode, mode || null);
         assert.equal(text.displayId, 'Title-accent-dark' + (mode ? `-fit-${mode}` : ''));
@@ -1170,17 +1192,17 @@ back.actions = context.HOACreateCoverEditorActions(back);
     }
     assert.equal(back.state.elements.length, 0, 'front fitting changes do not affect the back editor');
     fitting.markDesignSaved('document');
-    fitting.actions.updateCoverElementField('fitMode', 'line');
+    fitting.actions.updateCoverElementField('fitMode', 'sandwich');
     assert.notEqual(fitting.designSignature(), fitting.savedDesigns.document, 'a fitting change requires saving');
     fitting.actions.undoCoverChange();
     assert.equal(fitting.state.elements[0].fitMode, null, 'undo restores the previous fitting mode');
     fitting.actions.redoCoverChange();
-    assert.equal(fitting.state.elements[0].fitMode, 'line', 'redo restores fitting and its suffix');
+    assert.equal(fitting.state.elements[0].fitMode, 'sandwich', 'redo restores fitting and its suffix');
     const alerts = [];
     context.alert = message => alerts.push(message);
     fitting.state.elements[0].locked = true;
     fitting.actions.updateCoverElementField('fitMode', 'grow');
-    assert.equal(fitting.state.elements[0].fitMode, 'line', 'locked text cannot change fitting');
+    assert.equal(fitting.state.elements[0].fitMode, 'sandwich', 'locked text cannot change fitting');
     fitting.state.elements[0].locked = false;
     fitting.actions.updateCoverElementField('fitMode', 'width');
     assert.ok(alerts.length >= 2, 'invalid modes and locked selections are reported');
@@ -1189,7 +1211,7 @@ back.actions = context.HOACreateCoverEditorActions(back);
     fitting.dispose();
     assert.ok(publishing.indexOf('id="coverInputFitMode"') > publishing.indexOf('id="coverInputAlign"'),
         'Text Fitting is below the Weight/Style/Align row');
-    for (const mode of ['wrap', 'shrink', 'line', 'grow']) {
+    for (const mode of ['wrap', 'shrink', 'line', 'grow', 'sandwich']) {
         assert.ok(publishing.includes(`<option value="${mode}">`), `the UI includes ${mode}`);
     }
     console.log('PASS fitting UI changes, container confirmation, suffixes, isolation, undo/redo and save state');

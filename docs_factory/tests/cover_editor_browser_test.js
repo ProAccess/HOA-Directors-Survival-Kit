@@ -1,4 +1,74 @@
 // Run in a signed-in application page; only independent scratch editors are used.
+async function runCoverSandwichTests() {
+    const editor = new HOACoverEditor();
+    editor.actions = HOACreateCoverEditorActions(editor);
+    const parse = xml => new DOMParser().parseFromString(xml, 'image/svg+xml');
+    let checks = 0;
+    const check = (condition, message) => { if (!condition) throw new Error(message); checks++; };
+    try {
+        const bg = { width: 400, height: 200, svgDoc: parse(
+            '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200"/>') };
+        const element = {
+            id: 'title', displayId: 'Title-fit-sandwich', type: 'text', x: 20, y: 30, width: 250, height: 45,
+            font: { size: 20, family: 'Open Sans', weight: '400', style: 'normal' },
+            align: 'center', color: '#245578', opacity: .7, text: '{assn_name}', field: 'title',
+            originalText: '{assn_name}', templatePlaceholder: '{assn_name}', fitMode: 'sandwich',
+            container: { x: 20, y: 30, width: 250, height: 45 }
+        };
+        const merged = await editor.actions.buildMergedSvg(bg, [element]);
+        const doc = parse(merged);
+        const text = doc.querySelector('#hoakit-overlays > text');
+        const rules = text.nextElementSibling;
+        const preview = parse(`<svg xmlns="http://www.w3.org/2000/svg">${editor.actions.renderCoverElementSvg(element)}</svg>`);
+        check(rules.getAttribute('data-cover-sandwich') === '1' && rules.querySelectorAll('line').length === 2,
+            'export has exactly two attached borders');
+        check(preview.querySelector('g[data-cover-sandwich]').outerHTML === rules.outerHTML,
+            'preview and exported borders match');
+        let current = merged;
+        for (let i = 0; i < 3; i++) {
+            const restored = editor.actions.extractOverlayElements(parse(current));
+            check(restored.length === 1 && restored[0].fitMode === 'sandwich' && restored[0].align === 'center',
+                'save/reopen preserves one editable sandwich field and its alignment');
+            current = await editor.actions.buildMergedSvg(bg, restored);
+            check(parse(current).querySelectorAll('g[data-cover-sandwich] line').length === 2,
+                'repeated saves do not duplicate borders');
+        }
+        const patches = [];
+        for (const value of ['Pine', 'A considerably longer association name']) {
+            patches.push((await editor.actions.prepareRuntimeCoverPatches(parse(merged), { title: value },
+                async input => input.replace('{assn_name}', value), '#5cac34'))[0]);
+        }
+        check(patches.every(p => p.sandwich?.length === 5 && p.sandwich.every(Number.isFinite)),
+            'profile rendering emits bounded numeric border geometry');
+        check(patches[0].sandwich[1] - patches[0].sandwich[0] !== patches[1].sandwich[1] - patches[1].sandwich[0],
+            'profile changes recompute the border width');
+        const reusable = await editor.actions.prepareReusableCoverPatches(parse(merged), '#5cac34');
+        check(reusable[0].template_text === '{assn_name}' && reusable[0].sandwich.length === 5,
+            'reusable cover restores its expression and recomputes borders');
+        const template = parse(await editor.actions.buildMergedSvg(bg, editor.actions.coverElementsForTemplate(
+            [{ ...element, text: 'Previous association' }]), true));
+        check(template.querySelector('#hoakit-overlays > text').getAttribute('data-text') === '{assn_name}'
+            && template.querySelectorAll('g[data-cover-sandwich] line').length === 2
+            && !new XMLSerializer().serializeToString(template).includes('Previous association'),
+            'Save as Template restores the expression without losing sandwich borders');
+        const rotated = { ...element, displayId: 'Title-accent-dark-fit-sandwich',
+            rotation: 30, glyphScaleX: .8, baselineFixed: true, baselineOffset: 25 };
+        const rotatedDoc = parse(await editor.actions.buildMergedSvg(bg, [rotated]));
+        const rotatedText = rotatedDoc.querySelector('#hoakit-overlays > text');
+        const rotatedRules = rotatedText.nextElementSibling;
+        check(rotatedText.getAttribute('transform') === rotatedRules.getAttribute('transform'),
+            'borders turn and scale with the text');
+        check(rotatedRules.firstElementChild.getAttribute('stroke') === rotatedText.getAttribute('fill'),
+            'palette changes recolor the borders with the text');
+        const restoredRotated = editor.actions.extractOverlayElements(rotatedDoc)[0];
+        check(restoredRotated.baselineFixed && restoredRotated.baselineOffset === 25,
+            'fixed baseline survives a sandwich save/reopen');
+        return `${checks} sandwich browser checks passed.`;
+    } finally {
+        editor.dispose();
+    }
+}
+
 async function runCoverFieldUndoTests(factory = HOACreateCoverEditorActions) {
     const editor = new HOACoverEditor();
     editor.actions = factory(editor);

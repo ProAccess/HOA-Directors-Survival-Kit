@@ -60,6 +60,29 @@ final class CoverTextPatches
             }
 
             if (isset($patch['text_svg'])) {
+                $sandwich = $target->getAttribute('data-fit-mode') === 'sandwich';
+                if ($sandwich !== array_key_exists('sandwich', $patch)) {
+                    throw new RuntimeException('The cover sandwich update does not match the saved design.');
+                }
+                $rules = null;
+                if ($sandwich) {
+                    $rules = $target->nextElementSibling;
+                    $geometry = $patch['sandwich'];
+                    if (!$rules || $rules->namespaceURI !== self::SVG_NS || $rules->localName !== 'g'
+                        || $rules->getAttribute('data-cover-sandwich') !== '1'
+                        || !is_array($geometry) || !array_is_list($geometry) || count($geometry) !== 5) {
+                        throw new RuntimeException('The saved sandwich borders are invalid.');
+                    }
+                    foreach ($geometry as $number) {
+                        if ((!is_int($number) && !is_float($number)) || !is_finite((float)$number)
+                            || abs((float)$number) > 10000000) {
+                            throw new RuntimeException('The sandwich border geometry is invalid.');
+                        }
+                    }
+                    if ($geometry[1] < $geometry[0] || $geometry[3] <= 0 || $geometry[4] <= $geometry[2]) {
+                        throw new RuntimeException('The sandwich border geometry is invalid.');
+                    }
+                }
                 if (!is_string($patch['text_svg']) || strlen($patch['text_svg']) > 1048576) {
                     throw new RuntimeException('Invalid cover text artwork.');
                 }
@@ -93,7 +116,38 @@ final class CoverTextPatches
                     }
                 }
                 $target->parentNode->replaceChild($doc->importNode($replacement, true), $target);
+                if ($rules) {
+                    [$x1, $x2, $top, $width, $bottom] = $geometry;
+                    $group = $doc->createElementNS(self::SVG_NS, 'g');
+                    $group->setAttribute('data-cover-sandwich', '1');
+                    $group->setAttribute('pointer-events', 'none');
+                    if ($rules->hasAttribute('data-cover-inherited-stroke')) {
+                        $colorRule = $rules->getAttribute('data-cover-inherited-stroke');
+                        if (!preg_match('/^(?:accent(?:-(?:darkest|darker|dark|medium|lightest|lighter|light))?|hex-[a-f0-9]{6}|none)$/i', $colorRule)) {
+                            throw new RuntimeException('The saved sandwich color rule is invalid.');
+                        }
+                        $group->setAttribute('data-cover-inherited-stroke', $colorRule);
+                    }
+                    foreach (['transform', 'opacity', 'visibility', 'display'] as $name) {
+                        if ($replacement->hasAttribute($name)) $group->setAttribute($name, $replacement->getAttribute($name));
+                    }
+                    foreach ([$top, $bottom] as $y) {
+                        $line = $doc->createElementNS(self::SVG_NS, 'line');
+                        foreach (['x1' => $x1, 'x2' => $x2, 'y1' => $y, 'y2' => $y,
+                            'stroke' => $replacement->getAttribute('fill') ?: '#000000',
+                            'stroke-width' => $width,
+                            'stroke-opacity' => $replacement->hasAttribute('fill-opacity')
+                                ? $replacement->getAttribute('fill-opacity') : '1'] as $name => $value) {
+                            $line->setAttribute($name, (string)$value);
+                        }
+                        $group->appendChild($line);
+                    }
+                    $rules->parentNode->replaceChild($group, $rules);
+                }
             } else {
+                if (array_key_exists('sandwich', $patch) || $target->getAttribute('data-fit-mode') === 'sandwich') {
+                    throw new RuntimeException('Invalid cover sandwich update.');
+                }
                 $text = $patch['group_text'];
                 if (!is_string($text) || strlen($text) > 1048576) throw new RuntimeException('Invalid cover group text.');
                 if ($forTemplate) {
