@@ -74,6 +74,10 @@ final class PublicationPreparationCache
         if ($kind === 'templates' && preg_match('/^(?:Customized_|palette_|html_dependencies_|docx_(?:cover|svg)_|cover_pages_)/i', $name)) {
             return false;
         }
+        if (in_array($kind, ['templates', 'document'], true)
+            && preg_match('/^temp_hoakit_[a-f0-9]{32}_/i', $name)) {
+            return false;
+        }
         if (preg_match('/(?:\.analysis|\.validation|\.validated)\.json$/i', $name)) {
             return false;
         }

@@ -92,6 +92,124 @@ function loadPublicationsManifest(string $templatePath): ?array
     return $decoded;
 }
 
+function assertTestPublishTemporaryFilename(string $templatePath, string $filename): void
+{
+    $manifestPath = rtrim($templatePath, '/') . '/_publications.json';
+    if (!file_exists($manifestPath)) return;
+    $manifest = loadPublicationsManifest($templatePath);
+    if ($manifest === null || !validatePublicationsManifest($manifest)['ok']) {
+        throw new RuntimeException('The publications manifest is invalid. Fix it before Test Publish.');
+    }
+    foreach ($manifest['publications'] as $publication) {
+        if (strtolower($publication['entry_file']) === strtolower($filename)) {
+            throw new RuntimeException('Test Publish cannot overwrite the registered publication entry '
+                . $publication['entry_file'] . '. Rename that entry before publishing.');
+        }
+    }
+}
+
+function writeTestPublishTemporary(string $templatePath, string $filename, string $content): void
+{
+    if (basename($filename) !== $filename
+        || !preg_match('/^temp_hoakit_[a-f0-9]{32}_.+\.md$/i', $filename)) {
+        throw new RuntimeException('Invalid Test Publish temporary file.');
+    }
+    assertTestPublishTemporaryFilename($templatePath, $filename);
+    $path = rtrim($templatePath, '/') . '/' . $filename;
+    $handle = @fopen($path, 'x');
+    if ($handle === false) throw new RuntimeException('Cannot create the Test Publish temporary file without replacing an existing file.');
+    $success = false;
+    try {
+        if (!chmod($path, 0600)) throw new RuntimeException('Cannot protect the Test Publish temporary file.');
+        $length = strlen($content);
+        $written = 0;
+        while ($written < $length) {
+            $count = fwrite($handle, substr($content, $written));
+            if ($count === false || $count === 0) throw new RuntimeException('Cannot write the Test Publish temporary file.');
+            $written += $count;
+        }
+        if (!fflush($handle)) throw new RuntimeException('Cannot finish the Test Publish temporary file.');
+        $success = true;
+    } finally {
+        fclose($handle);
+        if (!$success && !unlink($path)) error_log('Cannot remove incomplete Test Publish temporary file: ' . $path);
+    }
+}
+
+function replacePreparedPublishOutput(string $templatePath, string $temporary, string $destination, ?string $entryFile = null, ?string $storageRoot = null): void
+{
+    if (basename($temporary) !== $temporary || basename($destination) !== $destination
+        || !preg_match('/^temp_hoakit_[a-f0-9]{32}_(.+)\.(pdf|docx|html|tex)$/i', $temporary, $match)
+        || strtolower(pathinfo($destination, PATHINFO_EXTENSION)) !== strtolower($match[2])) {
+        throw new RuntimeException('Invalid prepared publication output.');
+    }
+    $stem = pathinfo($destination, PATHINFO_FILENAME);
+    if ($match[1] !== $stem && $match[1] !== str_replace(' ', '-', $stem)) {
+        throw new RuntimeException('The prepared output does not match the selected publication.');
+    }
+    $source = rtrim($templatePath, '/') . '/' . $temporary;
+    $target = rtrim($templatePath, '/') . '/' . $destination;
+    if (is_link($source) || is_link($target) || !is_file($source) || filesize($source) === 0) {
+        throw new RuntimeException('The prepared publication output is missing or invalid.');
+    }
+    if ($entryFile === null) {
+        if (!rename($source, $target)) {
+            throw new RuntimeException('Cannot replace the published output. The previous output was retained.');
+        }
+        return;
+    }
+    if ($storageRoot === null || pathinfo($entryFile, PATHINFO_FILENAME) !== $stem
+        || !in_array(strtolower($match[2]), ['pdf', 'docx'], true)) {
+        throw new RuntimeException('Invalid publication entry for the downloadable copy.');
+    }
+    $templateRoot = realpath($templatePath);
+    if ($templateRoot === false) throw new RuntimeException('Publication folder does not exist.');
+    $lockDir = \HOAKit\PublicationPreparationCache::directoryForStorageRoot($storageRoot) . '/output-locks';
+    if ((!is_dir($lockDir) && !mkdir($lockDir, 0700, true) && !is_dir($lockDir)) || is_link($lockDir)) {
+        throw new RuntimeException('Cannot create the publication output lock directory.');
+    }
+    $lockPath = $lockDir . '/' . hash('sha256', $templateRoot . '/' . $destination) . '.lock';
+    if (is_link($lockPath)) throw new RuntimeException('Invalid publication output lock.');
+    $lock = fopen($lockPath, 'c');
+    if ($lock === false) throw new RuntimeException('Cannot open the publication output lock.');
+    try {
+        if (!flock($lock, LOCK_EX)) throw new RuntimeException('Cannot lock the publication output.');
+        [$staged, $example] = stagePublicationExampleOutput($templatePath, $entryFile, $source, strtolower($match[2]));
+        $backup = null;
+        $preserveBackup = false;
+        try {
+            if (is_link($example) || (file_exists($example) && !is_file($example))) {
+                throw new RuntimeException('The publication download is not a regular file.');
+            }
+            if (is_file($example)) {
+                $backup = tempnam(dirname($example), '.publication-backup-');
+                if ($backup === false) throw new RuntimeException('Cannot preserve the previous publication download.');
+                if (!copy($example, $backup) || !chmod($backup, 0644)) {
+                    throw new RuntimeException('Cannot preserve the previous publication download.');
+                }
+            }
+            if (!@rename($staged, $example)) {
+                throw new RuntimeException('Cannot replace the publication download. The previous download was retained.');
+            }
+            if (!@rename($source, $target)) {
+                $restored = $backup !== null ? @rename($backup, $example) : @unlink($example);
+                if (!$restored) {
+                    $preserveBackup = $backup !== null;
+                    if ($preserveBackup) error_log('Previous publication download preserved at: ' . $backup);
+                    throw new RuntimeException('Cannot replace the published output or restore the previous download. Check the publication examples folder.');
+                }
+                throw new RuntimeException('Cannot replace the published output. The previous output and download were retained.');
+            }
+        } finally {
+            if (is_file($staged) && !unlink($staged)) error_log('Cannot remove staged publication download: ' . $staged);
+            if (!$preserveBackup && $backup !== null && is_file($backup) && !unlink($backup)) error_log('Cannot remove publication download backup: ' . $backup);
+        }
+    } finally {
+        flock($lock, LOCK_UN);
+        fclose($lock);
+    }
+}
+
 /**
  * Save publications manifest to a template folder.
  *
@@ -392,6 +510,18 @@ function importPublicationDownloadFiles(string $templatePath, string $entryFile,
 
 function savePublicationExampleOutput(string $templatePath, string $entryFile, string $outputPath, string $format): void
 {
+    [$temporary, $destination] = stagePublicationExampleOutput($templatePath, $entryFile, $outputPath, $format);
+    try {
+        if (!rename($temporary, $destination)) {
+            throw new RuntimeException('Cannot replace the publication download. The previous download was retained.');
+        }
+    } finally {
+        if (is_file($temporary) && !unlink($temporary)) error_log('Cannot remove staged publication download: ' . $temporary);
+    }
+}
+
+function stagePublicationExampleOutput(string $templatePath, string $entryFile, string $outputPath, string $format): array
+{
     if (!in_array($format, ['docx', 'pdf'], true) || basename($entryFile) !== $entryFile ||
         strtolower(pathinfo($entryFile, PATHINFO_EXTENSION)) !== 'md' ||
         !is_file(rtrim($templatePath, '/') . '/' . $entryFile)) {
@@ -402,19 +532,16 @@ function savePublicationExampleOutput(string $templatePath, string $entryFile, s
     }
     $folder = rtrim($templatePath, '/') . '/examples';
     if (is_link($folder)) throw new RuntimeException('The examples folder cannot be a symbolic link.');
-    if (!is_dir($folder) && !mkdir($folder, 0755)) {
+    if (!is_dir($folder) && !mkdir($folder, 0755) && !is_dir($folder)) {
         throw new RuntimeException('Cannot create the publication examples folder.');
     }
     $temporary = tempnam($folder, '.publication-');
     if ($temporary === false) throw new RuntimeException('Cannot stage the publication download.');
-    try {
-        if (!copy($outputPath, $temporary) || !chmod($temporary, 0644) ||
-            !rename($temporary, $folder . '/' . pathinfo($entryFile, PATHINFO_FILENAME) . '.' . $format)) {
-            throw new RuntimeException('Cannot replace the publication download. The previous download was retained.');
-        }
-    } finally {
-        if (is_file($temporary)) unlink($temporary);
+    if (!copy($outputPath, $temporary) || !chmod($temporary, 0644)) {
+        if (!unlink($temporary)) error_log('Cannot remove staged publication download: ' . $temporary);
+        throw new RuntimeException('Cannot stage the publication download. The previous download was retained.');
     }
+    return [$temporary, $folder . '/' . pathinfo($entryFile, PATHINFO_FILENAME) . '.' . $format];
 }
 
 function requirePackagedPublicationsManifest(string $templatePath, ?array &$settingsDefinitionFiles = null): array

@@ -359,6 +359,6 @@ assert.ok(!generate.includes('.pub-checkbox'), 'generation no longer depends on 
 assert.ok(generate.includes('const pubContainer = sel_pub_div;'), 'template copy uses the item selected by its Create & Edit action');
 assert.ok(publish.includes("if (templateRow.dataset.customized === 'false')"));
 assert.ok(publish.includes("if (currentMode === 'author' && customizedPublication)"));
-assert.ok(publish.includes("convertFormData.append('publicationEntryFile'"));
-assert.ok(publish.includes('markdownFile.split(\'/\').pop()'), 'download name comes from originating publication, not later row selection');
+assert.ok(publish.includes("formData.append('publicationEntryFile', publicationEntryFile)"));
+assert.ok(publish.includes('sourceMarkdownFile.split(\'/\').pop()'), 'download name comes from originating publication, not later row selection');
 console.log('PASS Customized initialization/toggle, hidden settings, per-card AI, retired global actions, and fixed author publishing route');

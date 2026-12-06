@@ -23,6 +23,37 @@ Preview and Download must not reuse another variant's output. Older folder-only
 output records are ignored; existing output files can still be discovered for
 the selected entry without republishing.
 
+Packaged `examples/` files remain in the catalog for Create Documents previews
+and fixed downloads. They are not copied into a user's new document folder.
+Test Publish creates a unique temporary Markdown file for each run without
+replacing an existing file. Packaging excludes these temporary files and their
+outputs. For compatibility with older Test Publish files, packaging also
+excludes legacy `Customized_` intermediates and rejects manifests where a
+legacy intermediate name is also a publication entry.
+Temporary-named HTML resource folders are included only when a packaged HTML
+example references them, so its preview works without retaining older runs'
+resources.
+Publishing prepares a separate Rmd for each run and replaces the final output
+only after that run succeeds. Concurrent runs targeting the same output each
+produce a complete file; the last completed replacement is the one available
+at the shared output path. When automatic cleanup is enabled, each PDF run's
+palette-patched temporary input is removed on success or failure.
+For Test Publish PDF and Word outputs, the final output and catalog download
+are finalized together under a per-output lock. If the final replacement fails,
+the previous download is restored. The two paths are separate files, so they
+cannot be replaced in a single filesystem operation.
+Test Publish checks that the selected profile and preparation settings remain
+unchanged from validation through conversion preparation. If they change,
+publish again; jurisdiction is captured with the prepared publication.
+For customizable publications, packaging restores marked cover text to its
+saved expressions while preserving the authored layout. Matching rendered
+PDF/image siblings are omitted from the package; the author's source files and
+catalog examples are not changed. Packaging stops if it cannot safely restore
+marked text, a recognized legacy field contains rendered text, or an omitted
+asset is referenced by other cover artwork. These checks cannot identify all
+profile data embedded in unmarked text or images, so authors must review
+legacy cover artwork before submitting it.
+
 The Publish page remembers the last **Legal optimization** choice separately
 for each variant in workspace storage, including across reloads. A publication
 without a saved choice starts checked. If its properties disallow AI enhancement
@@ -468,7 +499,9 @@ paper size. Front and back artwork must have the same physical page size.
 
 Word publishing embeds the saved SVG as native Office SVG artwork, with a
 raster fallback for older Word versions and other viewers without SVG support.
-The fallback is rendered from the same SVG when possible. Linked cover photos
+For customizable covers, both versions are rendered from the current profile;
+publishing reports an error instead of using an older cover if this fails.
+Cover backs are supported in PDF and HTML, not Word. Linked cover photos
 are embedded in the SVG so the document does not depend on local file paths or
 authenticated URLs. Photos remain raster images; SVG text and shapes retain
 their vector quality. Source cover files are not modified.

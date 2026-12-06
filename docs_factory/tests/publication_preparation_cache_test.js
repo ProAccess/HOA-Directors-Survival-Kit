@@ -27,6 +27,7 @@ let failConversion = false;
 let conversionMessage = 'Saved cover could not be loaded';
 let clock = 0;
 const rendered = [];
+const statuses = [];
 const context = vm.createContext({
     console: { log() {}, info() {}, warn() {}, error() {} },
     Logger: { debug() {}, verbose() {} },
@@ -54,7 +55,7 @@ const context = vm.createContext({
     getSelectedTestProfile: () => ({ filename: 'Profile_test-association.json' }),
     extractAssociationIdFromProfileFilename: filename => filename?.replace(/^Profile_|\.json$/g, ''),
     appendExplicitModeFlags: (fd, authorMode) => fd.append('isAuthorMode', String(authorMode)),
-    showProcessingStatusInTemplateRow() {},
+    showProcessingStatusInTemplateRow: (_id, message) => statuses.push(message),
     clearTemplateRowStatus() {},
     showValidationSuccessInTemplateRow() {},
     markTemplateAsValidated: async () => {},
@@ -134,6 +135,37 @@ async function run() {
     assert.ok(context.fields.operating_share && context.fields.budget_base_example,
         'production let() and Symfony-style runtime fields were added during generation without aborting');
 
+    const fetchNormally = context.hoaFetch;
+    let cacheReads = 0;
+    const rendersBeforeCacheSwitch = rendered.length;
+    context.hoaFetch = async (url, options) => {
+        const response = await fetchNormally(url, options);
+        if (options.body.get('action') === 'publicationPreparationCache'
+            && options.body.get('operation') === 'read' && ++cacheReads === 2) {
+            context.fields.assn_name.value = 'Changed during cache lookup';
+        }
+        return response;
+    };
+    await context.testPublishTemplate('Test', 'source.md', true);
+    assert.equal(rendered.length, rendersBeforeCacheSwitch, 'cache-hit assembly cannot render under a changed profile');
+    assert.match(statuses.at(-1), /profile or preparation settings changed/);
+    context.hoaFetch = fetchNormally;
+    context.fields.assn_name.value = 'Acres';
+
+    const validateNormally = context.validateSelectedTemplate;
+    revision++;
+    const rendersBeforeSwitch = rendered.length;
+    context.validateSelectedTemplate = async () => {
+        context.fields.assn_name.value = 'Changed during validation';
+        return { isValid: true, errors: [], processedContent: 'Old profile content' };
+    };
+    await context.testPublishTemplate('Test', 'source.md', true);
+    assert.equal(rendered.length, rendersBeforeSwitch, 'profile changes during validation cannot reach conversion');
+    assert.match(statuses.at(-1), /profile or preparation settings changed/);
+    context.validateSelectedTemplate = validateNormally;
+    context.fields.assn_name.value = 'Acres';
+    revision--;
+
     format.value = 'pdf';
     await context.testPublishTemplate('Test', 'source.md', true);
     assert.equal(generationCalls, 1, 'Word to PDF reuses assembly');
@@ -159,6 +191,13 @@ async function run() {
     assert.equal(JSON.stringify(Array.from(records)), recordsBeforeFailure, 'failed generation cannot poison existing cache');
     failGeneration = false;
     const generateNormally = context.genDoc2;
+    context.genDoc2 = async () => {
+        context.fields.assn_name.value = 'Changed during cover-only assembly';
+        return { success: true, processedContent: '' };
+    };
+    await assert.rejects(context.pubDoc('Test', 'variant.md', 'pdf', null, 'Test', false), /changed during publishing/,
+        'cover-only assembly checks the original profile even without caching a body');
+    context.fields.assn_name.value = 'Other Acres';
     context.genDoc2 = async () => ({ success: true, processedContent: '' });
     await assert.rejects(context.pubDoc('Test', 'variant.md', 'pdf', null, 'Test', false), /did not produce publishable content/);
     await assert.rejects(context.pubDoc('Test', 'variant.md', 'html', null, 'Test', false), /did not produce publishable content/);
@@ -234,6 +273,171 @@ async function run() {
     assert.equal(previewArguments[0][4], reservedWindow, 'normal publishing forwards the reserved window');
     await context.pubDoc('Test', 'source.md', 'pdf');
     assert.equal(previewArguments[1][4], null, 'packaging conversion does not reserve a preview window');
+    let conversionAttempted = false;
+    const temporaryContext = vm.createContext({
+        console, FormData,
+        crypto: { randomUUID: () => 'aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa' },
+        getFileDetails: () => ({ dirName: 'Test', baseName: 'Spine', extension: '.md' }),
+        appendExplicitModeFlags: (data, author) => data.append('isAuthorMode', String(author)),
+        hoaFetch: async (_url, { body }) => {
+            assert.equal(body.get('pathFile'), `Test/temp_hoakit_${'a'.repeat(32)}_Spine.md`);
+            assert.equal(body.get('testPublishTemporary'), 'true');
+            assert.equal(body.get('isAuthorMode'), 'true');
+            return { json: async () => ({ success: false, message: 'registered publication entry' }) };
+        },
+        convertSinglePublication: async () => { conversionAttempted = true; }
+    });
+    vm.runInContext(section('    async function convertProcessedTemplate(', '    async function renameOutputFileToOriginalBaseName('), temporaryContext);
+    await assert.rejects(temporaryContext.convertProcessedTemplate('resolved text',
+        { markdownFile: 'Test/Spine.md', format: 'pdf' }, 'test-association', null), /registered publication entry/);
+    assert.equal(conversionAttempted, false, 'a rejected temporary write cannot start conversion');
+    let nextId = 0;
+    const pending = [];
+    const files = new Map();
+    const cleanupPaths = [];
+    const concurrentContext = vm.createContext({
+        console, FormData,
+        crypto: { randomUUID: () => (++nextId).toString().repeat(32) },
+        getFileDetails: () => ({ dirName: 'Test', baseName: 'Spine', extension: '.md' }),
+        appendExplicitModeFlags: (data, author) => data.append('isAuthorMode', String(author)),
+        Logger: { debug() {}, verbose() {}, warn() {}, error() {} },
+        hoaFetch: async (_url, { body }) => {
+            const name = body.get('pathFile');
+            if (body.get('action') === 'saveAs') files.set(name, body.get('content'));
+            else if (body.get('action') === 'deleteFile') {
+                cleanupPaths.push(name);
+                files.delete(name);
+            } else throw new Error('Unexpected request');
+            return { ok: true, json: async () => ({success: true}) };
+        },
+        convertSinglePublication: async (...args) => {
+            assert.equal(args[5], 'Test/Spine.md', 'conversion retains the original publication entry');
+            return new Promise(resolve => pending.push({path: args[1], resolve}));
+        },
+        cleanupRMarkdownArtifacts: async () => {}
+    });
+    vm.runInContext(section('    async function convertProcessedTemplate(', '    async function renameOutputFileToOriginalBaseName('), concurrentContext);
+    const first = concurrentContext.convertProcessedTemplate('First profile',
+        { markdownFile: 'Test/Spine.md', format: 'pdf' }, 'test-association', null);
+    const second = concurrentContext.convertProcessedTemplate('Second profile',
+        { markdownFile: 'Test/Spine.md', format: 'pdf' }, 'test-association', null);
+    await new Promise(setImmediate);
+    assert.equal(pending.length, 2);
+    assert.notEqual(pending[0].path, pending[1].path);
+    assert.equal(files.get(pending[0].path), 'First profile');
+    assert.equal(files.get(pending[1].path), 'Second profile');
+    pending[0].resolve({success: false});
+    await first;
+    assert.equal(files.get(pending[1].path), 'Second profile', 'one cleanup does not delete another publish input');
+    pending[1].resolve({success: false});
+    await second;
+    assert.equal(files.size, 0);
+    assert.equal(cleanupPaths.length, 2, 'both failed conversions clean their own inputs');
+    const outputRequests = [];
+    const outputContext = vm.createContext({
+        console, FormData,
+        document: {body: {classList: {contains: name => name === 'author-mode'}}},
+        getAuthorID: () => '1',
+        appendExplicitModeFlags: (data, author) => data.append('isAuthorMode', String(author)),
+        Logger: { debug() {}, verbose() {}, error() {} },
+        hoaFetch: async (_url, { body }) => {
+            outputRequests.push(body);
+            return {ok: true, json: async () => ({success: true})};
+        }
+    });
+    vm.runInContext(section('    async function renameOutputFileToOriginalBaseName(', '    async function cleanupRMarkdownArtifacts('), outputContext);
+    const output = await outputContext.renameOutputFileToOriginalBaseName('test-association',
+        `Test/temp_hoakit_${'a'.repeat(32)}_Spine.pdf`, 'Spine', 'pdf', 'Test', true, 'Spine.md');
+    assert.equal(output, 'Test/Spine.pdf');
+    assert.equal(outputRequests.length, 1, 'output replacement does not delete the previous file first');
+    assert.equal(outputRequests[0].get('action'), 'publishPreparedOutput');
+    assert.equal(outputRequests[0].get('targetPathFile'), 'Test/Spine.pdf');
+    assert.equal(outputRequests[0].get('publicationEntryFile'), 'Spine.md');
+    await outputContext.renameOutputFileToOriginalBaseName('association',
+        `Test/temp_hoakit_${'b'.repeat(32)}_Spine.pdf`, 'Spine', 'pdf', 'Test', false);
+    assert.equal(outputRequests[1].get('isAuthorMode'), 'false', 'normal publishing retains its workspace mode');
+    assert.equal(outputRequests[1].get('publicationEntryFile'), null, 'normal publishing does not save catalog examples');
+    let publishSequence = 0;
+    let activeFingerprint = 'profile';
+    let changeDuringPreparation = false;
+    let currentMode = 'normal';
+    let switchModeDuringPreparation = false;
+    const conversions = [];
+    const removed = [];
+    const finalized = [];
+    const normalContext = vm.createContext({
+        console: {log() {}, error() {}, warn() {}},
+        FormData,
+        document: {getElementById: () => null},
+        setTimeout() {},
+        escapeHtml: text => String(text),
+        getCurrentModeForStorage: () => currentMode,
+        getFileDetails: name => {
+            const slash = name.lastIndexOf('/');
+            const dirName = name.slice(0, slash);
+            const fileName = name.slice(slash + 1);
+            const dot = fileName.lastIndexOf('.');
+            return {dirName, baseName: fileName.slice(0, dot), extension: fileName.slice(dot)};
+        },
+        ensureYamlExists: async () => {},
+        prepareFileForConversion: async () => ({
+            path: `Test/temp_hoakit_${String(++publishSequence).repeat(32)}_Spine.Rmd`,
+            allowAiEnhancement: true,
+            runtimeCoverPatches: null,
+            profileFingerprint: changeDuringPreparation ? (activeFingerprint = 'changed', 'profile') : activeFingerprint,
+            stateAbbr: switchModeDuringPreparation ? (currentMode = 'author', 'CA') : 'CA'
+        }),
+        publicationProfileFingerprint: () => activeFingerprint,
+        convertFile: (path, _format, _id, _ai, _patches, state, authorMode) =>
+            new Promise(resolve => conversions.push({path, resolve, state, authorMode})),
+        renameOutputFileToOriginalBaseName: async (_id, path) => {
+            finalized.push(path);
+            return 'Test/Spine.pdf';
+        },
+        appendExplicitModeFlags: (data, author) => data.append('isAuthorMode', String(author)),
+        hoaFetch: async (_url, {body}) => {
+            assert.equal(body.get('action'), 'deleteFile');
+            assert.equal(body.get('isAuthorMode'), 'false');
+            removed.push(body.get('pathFile'));
+            return {ok: true, json: async () => ({success: true})};
+        },
+        hideWorkingAnimation() {},
+        PUBLISH_CONFIG: {supported_formats: {pdf: {ext: 'pdf', display_name: 'PDF'}}}
+    });
+    vm.runInContext(section('    async function convertSinglePublication(', '    // Main publishing function'), normalContext);
+    const normalOne = normalContext.convertSinglePublication('association', 'Test/Spine.md', 'pdf', {innerHTML: ''}, 'Test');
+    const normalTwo = normalContext.convertSinglePublication('association', 'Test/Spine.md', 'pdf', {innerHTML: ''}, 'Test');
+    await new Promise(setImmediate);
+    assert.equal(conversions.length, 2);
+    assert.equal(conversions[0].state, 'CA', 'conversion receives jurisdiction captured with preparation');
+    assert.equal(conversions[0].authorMode, false, 'conversion uses the initial workspace mode');
+    assert.notEqual(conversions[0].path, conversions[1].path);
+    conversions[1].resolve({success: true, output_file: conversions[1].path.replace(/\.Rmd$/, '.pdf')});
+    assert.equal((await normalTwo).outputFile, 'Test/Spine.pdf');
+    assert.deepEqual(removed, [conversions[1].path]);
+    conversions[0].resolve({success: true, output_file: conversions[0].path.replace(/\.Rmd$/, '.pdf')});
+    assert.equal((await normalOne).outputFile, 'Test/Spine.pdf');
+    assert.deepEqual(removed, [conversions[1].path, conversions[0].path]);
+    assert.equal(finalized.length, 2, 'each normal publish finalizes its own conversion result');
+    const invalid = normalContext.convertSinglePublication('association', 'Test/Spine.md', 'pdf', {innerHTML: ''}, 'Test');
+    await new Promise(setImmediate);
+    conversions[2].resolve({success: true, output_file: 'Test/Spine.pdf'});
+    assert.equal((await invalid).success, false, 'a stale final output cannot stand in for the current run');
+    assert.equal(finalized.length, 2);
+    changeDuringPreparation = true;
+    const changed = await normalContext.convertSinglePublication('association', 'Test/Spine.md', 'pdf', {innerHTML: ''}, 'Test');
+    assert.equal(changed.success, false);
+    assert.match(changed.message, /profile changed while preparing/);
+    assert.equal(conversions.length, 3, 'a profile switch during Rmd preparation prevents conversion');
+    assert.equal(removed.length, 4, 'the rejected run still removes its prepared Rmd');
+    changeDuringPreparation = false;
+    activeFingerprint = 'profile';
+    switchModeDuringPreparation = true;
+    const changedMode = await normalContext.convertSinglePublication('association', 'Test/Spine.md', 'pdf', {innerHTML: ''}, 'Test');
+    assert.equal(changedMode.success, false);
+    assert.match(changedMode.message, /publishing mode changed/);
+    assert.equal(conversions.length, 3, 'a mode switch during Rmd preparation prevents conversion');
+    assert.equal(removed.length, 5, 'the prepared Rmd is removed from the original workspace');
     assert.ok(source.includes("prepareMdFormData.append('forceRebuild'"), 'rebuild reaches Rmd preparation');
     assert.ok(source.includes('publication-rebuild-checkbox'), 'rebuild control is present in publishing rows');
     console.log('PASS preparation reuse through actual author publish/validation routing, both render orders, rebuilds, input changes, and errors');

@@ -1184,6 +1184,8 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         evaluateCoverExpression,
         applyCoverTextFromDialog,
         coverElementsForTemplate,
+        prepareRuntimeCoverPatches,
+        prepareReusableCoverPatches,
         renderCoverColorSwatches,
         selectCoverColorSwatch,
         handleCoverColorInputChange,
@@ -3935,7 +3937,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             window.FORCE_BYPASS_CACHE === true || !!window.HOA_CONFIG?.validationForceFresh;
     }
 
-    async function requestPublicationAssemblyCache(markdownFile, aiEnabled, previousState = null, processedContent = null) {
+    function capturePublicationPreparationState(aiEnabled) {
         const authorMode = getCurrentModeForStorage() === 'author';
         const profile = getSelectedTestProfile();
         if (typeof formsdata !== 'object' || formsdata === null) {
@@ -3965,7 +3967,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         if (!Object.prototype.hasOwnProperty.call(profileValues, 'assn_ID')) {
             throw new Error('The association profile is not loaded. Reload the page before publishing.');
         }
-        const currentState = JSON.parse(JSON.stringify({
+        return JSON.parse(JSON.stringify({
             context: {
                 profileAssociationId: extractAssociationIdFromProfileFilename(profile?.filename) || fields.assn_ID.value,
                 profileFilename: profile?.filename || '',
@@ -3976,12 +3978,32 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             fileOperationID: authorMode ? getAuthorID() : fields.assn_ID.value,
             authorMode
         }));
-        if (previousState && (previousState.authorMode !== currentState.authorMode ||
+    }
+
+    function assertPublicationPreparationState(previousState) {
+        const currentState = capturePublicationPreparationState(previousState.context.aiEnabled);
+        if (previousState.authorMode !== currentState.authorMode ||
                 previousState.fileOperationID !== currentState.fileOperationID ||
-                JSON.stringify(previousState.context) !== JSON.stringify(currentState.context))) {
+                JSON.stringify(previousState.context) !== JSON.stringify(currentState.context)) {
             throw new Error('The profile or preparation settings changed during publishing. Publish again with the current settings.');
         }
-        const state = previousState || currentState;
+    }
+
+    function publicationProfileFingerprint() {
+        return JSON.stringify(Object.fromEntries(
+            Object.entries(fields).filter(([name]) => !name.startsWith('pub_'))
+                .map(([name, field]) => [name, expressionFieldValue(field)])
+        ));
+    }
+
+    async function requestPublicationAssemblyCache(markdownFile, aiEnabled, previousState = null, processedContent = null) {
+        if (previousState) {
+            assertPublicationPreparationState(previousState);
+            if (previousState.context.aiEnabled !== aiEnabled) {
+                throw new Error('The profile or preparation settings changed during publishing. Publish again with the current settings.');
+            }
+        }
+        const state = previousState || capturePublicationPreparationState(aiEnabled);
         const fd = new FormData();
         fd.append('action', 'publicationPreparationCache');
         fd.append('assn_ID', state.fileOperationID);
@@ -4018,9 +4040,13 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         const fileDetails = getFileDetails(pub.markdownFile);
         const publicationName = fileDetails.dirName;
         const authorModeActive = getCurrentModeForStorage() === 'author';
+        const startingProfile = publicationProfileFingerprint();
+        const stateAbbr = String(fields.state_abbr?.value || '');
 
-        const selectedYamlFileForMdSource = resolveYamlPathForMarkdown(pub.markdownFile) || `${publicationName}/${publicationName}_YAML.yaml`;
-        const generatedRmdOutputPath = `${fileDetails.dirName}/${fileDetails.baseName}${PUBLISH_CONFIG.temp_suffixes.generated}`;
+        const selectedYamlFileForMdSource = resolveYamlPathForMarkdown(pub.sourceMarkdownFile || pub.markdownFile) || `${publicationName}/${publicationName}_YAML.yaml`;
+        const sourceDetails = getFileDetails(pub.sourceMarkdownFile || pub.markdownFile);
+        const nonce = crypto.randomUUID().replace(/-/g, '');
+        const generatedRmdOutputPath = `${fileDetails.dirName}/temp_hoakit_${nonce}_${sourceDetails.baseName}${PUBLISH_CONFIG.temp_suffixes.generated}`;
 
         // Read the selected publication afresh so profile switches and YAML edits cannot
         // reuse another publication's resolved metadata. This copy is never saved.
@@ -4046,13 +4072,129 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         if (!runtimeYaml || typeof runtimeYaml !== 'object' || Array.isArray(runtimeYaml)) {
             throw new Error('Publication YAML must contain a metadata object.');
         }
+        let resolvedMetadata = null;
         if (runtimeYaml.customized !== false && runtimeYaml.customize !== false) {
-            const resolvedMetadata = await evaluatePublicationMetadataFields(runtimeYaml, selectedYamlFileForMdSource);
+            resolvedMetadata = await evaluatePublicationMetadataFields(runtimeYaml, selectedYamlFileForMdSource);
+            if (publicationProfileFingerprint() !== startingProfile) {
+                throw new Error('The profile changed while preparing the publication. Please publish again.');
+            }
             for (const key of Object.keys(runtimeYaml)) {
                 if (Object.prototype.hasOwnProperty.call(resolvedMetadata, key)) {
                     runtimeYaml[key] = resolvedMetadata[key];
                 }
             }
+        }
+
+        let runtimeCoverPatches = null;
+        if (resolvedMetadata && runtimeYaml.cover_enabled !== false && ['pdf', 'html', 'docx'].includes(pub.format)) {
+            const cover = runtimeYaml.cover || {};
+            const back = runtimeYaml.cover_back_enabled === true && Array.isArray(runtimeYaml.cover_pages) ?
+                runtimeYaml.cover_pages.find(page => page?.id === 'back') : null;
+            const sources = {
+                front: cover.output_svg || (cover.template ? `cover/${String(cover.template).split('/').pop()}` : ''),
+                back: back?.output_svg || ''
+            };
+            const rawFields = () => Object.fromEntries(Object.entries(fields).map(([name, field]) =>
+                [name, expressionFieldValue(field)]));
+            const profileData = JSON.parse(JSON.stringify(rawFields()));
+            const coverFieldFingerprint = JSON.stringify(profileData);
+            const evaluateText = async input => {
+                const text = String(input ?? '');
+                let result = '';
+                let offset = 0;
+                for (const expression of findBalancedExpressions(text)) {
+                    if (expression.isIncomplete) throw new Error(`Cover text has an incomplete expression: ${expression.fullMatch}`);
+                    const evaluated = await evaluateExpression(expression.innerExpression, profileData);
+                    if (!evaluated.success) throw new Error(`Cover text: ${evaluated.error || 'Expression evaluation failed'}`);
+                    result += text.slice(offset, expression.startIndex) + String(evaluated.value ?? '');
+                    offset = expression.endIndex;
+                }
+                return result + text.slice(offset);
+            };
+            const values = {
+                title: Object.hasOwn(runtimeYaml, 'title') ? resolvedMetadata.title : (cover.title || ''),
+                subtitle: Object.hasOwn(runtimeYaml, 'subtitle') ? resolvedMetadata.subtitle : (cover.subtitle || ''),
+                date: Object.hasOwn(runtimeYaml, 'date') ? resolvedMetadata.date : (cover.date || ''),
+                author: resolvedMetadata.author || '',
+                position: resolvedMetadata.author_position || '',
+                byline: resolvedMetadata.author_complete ||
+                    buildAuthorDisplayString(resolvedMetadata.author_prefix || '', resolvedMetadata.author || '',
+                        resolvedMetadata.author_suffix || '', resolvedMetadata.author_position || '',
+                        resolvedMetadata.author_organization || '')
+            };
+            const fileUserId = authorModeActive ? getAuthorID() : assn_ID;
+            if (!fileUserId) throw new Error('The publication workspace is not available for cover rendering.');
+            if (!fileDetails.dirName || fileDetails.dirName.split('/').some(part => !part || part === '.' || part === '..')) {
+                throw new Error('The publication folder is invalid.');
+            }
+            const area = authorModeActive ? 'authorfiles' : 'userfiles';
+            const folder = authorModeActive ? 'templates' : 'documents';
+            const encodePath = path => path.split('/').map(segment => encodeURIComponent(segment)).join('/');
+            const docRoot = `${window.location.origin}/docs_factory/${area}/${encodeURIComponent(fileUserId)}/${folder}/${encodePath(fileDetails.dirName)}/`;
+            const fetchCover = async (source, optional) => {
+                let raw = String(source);
+                try {
+                    const parsed = new URL(raw, window.location.origin);
+                    raw = parsed.searchParams.get('path') || parsed.pathname;
+                    for (let i = 0; i < 3; i++) {
+                        const next = decodeURIComponent(raw);
+                        if (next === raw) break;
+                        raw = next;
+                    }
+                } catch (error) {
+                    throw new Error(`Invalid cover artwork path: ${error.message}`);
+                }
+                raw = raw.replace(/^\/+/, '');
+                const workspaceCover = raw.match(/^docs_factory\/(?:authorfiles|userfiles)\/[^/]+\/(?:(?:templates|documents)\/[^/]+\/cover|cover_templates)\/(.+)$/i);
+                const relative = workspaceCover ? `cover/${workspaceCover[1]}` :
+                    raw.startsWith('cover/') ? raw :
+                    raw.startsWith('docs_factory/') ? null : raw;
+                const validRelative = relative && !relative.split('/').some(part => !part || part === '.' || part === '..') &&
+                    !relative.includes('\\');
+                let url = validRelative ? docRoot + encodePath(relative) : null;
+                if (!url && /^docs_factory\/cover_templates\/[^/]+$/i.test(raw)) {
+                    url = `${window.location.origin}/${encodePath(raw)}`;
+                }
+                if (!url) throw new Error('The cover artwork must be in the current publication or the shared cover library.');
+                let response = await hoaFetch(url, { credentials: 'same-origin', cache: 'no-store' });
+                if (!response.ok && response.status === 404 && authorModeActive && workspaceCover &&
+                    raw.startsWith(`docs_factory/authorfiles/${fileUserId}/cover_templates/`)) {
+                    response = await hoaFetch(`${window.location.origin}/${encodePath(raw)}`, {
+                        credentials: 'same-origin', cache: 'no-store'
+                    });
+                }
+                if (!response.ok && response.status === 404 && optional) return null;
+                if (!response.ok) throw new Error(`The publication cover artwork could not be loaded (HTTP ${response.status}).`);
+                return response.arrayBuffer();
+            };
+            const updates = {};
+            for (const [side, source] of Object.entries(sources)) {
+                if (!source) continue;
+                const bytes = await fetchCover(source, side === 'front' && !cover.output_svg);
+                if (!bytes) continue;
+                const svg = new DOMParser().parseFromString(new TextDecoder('utf-8', { fatal: true }).decode(bytes), 'image/svg+xml');
+                if (svg.querySelector('parsererror') || svg.documentElement?.localName !== 'svg') {
+                    throw new Error(`The saved ${side} cover SVG is invalid.`);
+                }
+                const overlay = svg.querySelector('#hoakit-overlays');
+                if (!overlay || !overlay.querySelector('text')) continue;
+                const editor = new HOACoverEditor();
+                editor.actions = HOACreateCoverEditorActions(editor);
+                try {
+                    const patches = await editor.actions.prepareRuntimeCoverPatches(svg, values, evaluateText, runtimeYaml.accent_color);
+                    const digest = await crypto.subtle.digest('SHA-256', bytes);
+                    updates[side] = {
+                        sha256: Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join(''),
+                        patches
+                    };
+                } finally {
+                    editor.dispose();
+                }
+            }
+            if (JSON.stringify(rawFields()) !== coverFieldFingerprint || publicationProfileFingerprint() !== startingProfile) {
+                throw new Error('The profile or publication changed while preparing the cover. Please publish again.');
+            }
+            if (Object.keys(updates).length) runtimeCoverPatches = updates;
         }
 
         // Call the shared utility to prepare the file
@@ -4062,6 +4204,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         prepareMdFormData.append('markdownFileRelativePath', pub.markdownFile);
         prepareMdFormData.append('yamlFileRelativePath', selectedYamlFileForMdSource);
         prepareMdFormData.append('outputRmdFileRelativePath', generatedRmdOutputPath);
+        prepareMdFormData.append('isolatedPublish', 'true');
         prepareMdFormData.append('isAuthorMode', authorModeActive ? 'true' : 'false');
         prepareMdFormData.append('forceAuthorMode', authorModeActive ? 'true' : 'false');
         prepareMdFormData.append('forceRebuild', isPublicationPreparationRebuildRequested(pub.markdownFile) ? 'true' : 'false');
@@ -4083,6 +4226,9 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         console.info(prepareMdResult.cacheHit ? 'Reusing prepared Rmd with a fresh conversion copy.' : 'Prepared a new Rmd master.');
         return {
             path: prepareMdResult.rmdPathForConversion,
+            profileFingerprint: startingProfile,
+            stateAbbr,
+            runtimeCoverPatches,
             allowAiEnhancement: runtimeYaml.customized !== false && runtimeYaml.customize !== false &&
                 runtimeYaml.allow_ai_enhancement !== false
         };
@@ -4239,7 +4385,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         }
     };
 
-    async function convertFile(rmdPath, format, assn_ID, publicationEntryFile = '', allowAiEnhancement = true) {
+    async function convertFile(rmdPath, format, assn_ID, allowAiEnhancement = true, runtimeCoverPatches = null, stateAbbr = '', authorMode = false) {
         const conversionStartTime = performance.now();
         const operationId = `convert_${format}_${rmdPath}_${Date.now()}`;
 
@@ -4254,9 +4400,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         }
 
         // In Author Mode, use the author ID for file operations, not the test profile association ID
-        const bodyIsAuthorMode = document.body.classList.contains('author-mode');
-        const bodyIsNormalMode = document.body.classList.contains('normal-mode');
-        const isAuthorMode = bodyIsAuthorMode && !bodyIsNormalMode;
+        const isAuthorMode = authorMode;
         const fileOperationID = isAuthorMode ? getAuthorID() : assn_ID;
 
         // File operation mode determined: ${isAuthorMode ? 'Author' : 'Normal'}
@@ -4292,13 +4436,11 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             convertFormData.append('assn_ID', fileOperationID);
             convertFormData.append('markdownFile', rmdPath);
             convertFormData.append('format', format);
+            if (runtimeCoverPatches) convertFormData.append('runtime_cover_patches', JSON.stringify(runtimeCoverPatches));
 
             // Add Author mode information for proper path resolution
             convertFormData.append('isAuthorMode', isAuthorMode ? 'true' : 'false');
-            convertFormData.append('state_abbr', fields.state_abbr?.value || '');
-            if (isAuthorMode && publicationEntryFile) {
-                convertFormData.append('publicationEntryFile', publicationEntryFile);
-            }
+            convertFormData.append('state_abbr', stateAbbr);
 
             // Append legal optimization flag — read from per-template checkbox (author mode only).
             // Normal-mode users always get legal optimization; the checkbox only affects author Test Publish.
@@ -4504,17 +4646,22 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         }
     }
 
-    async function convertSinglePublication(assn_ID, markdownFile, format, errMsgEl, templateName = null) {
+    async function convertSinglePublication(assn_ID, markdownFile, format, errMsgEl, templateName = null, sourceMarkdownFile = markdownFile, preparationState = null) {
         console.log(`🚀 convertSinglePublication ENTRY: ${markdownFile}, format: ${format}, templateName: ${templateName || 'undefined'}`);
         const fileDetails = getFileDetails(markdownFile);
         const publicationName = fileDetails.dirName;
+        const conversionAuthorMode = getCurrentModeForStorage() === 'author';
+        let rmdPathForConversion = null;
         try {
             console.log(`🔧 ensureYamlExists starting for ${publicationName}`);
             // Ensure YAML file exists and is fully written
-            await ensureYamlExists(assn_ID, publicationName, markdownFile);
+            await ensureYamlExists(assn_ID, publicationName, sourceMarkdownFile);
+            if ((getCurrentModeForStorage() === 'author') !== conversionAuthorMode) {
+                throw new Error('The publishing mode changed. Please publish again.');
+            }
+            if (preparationState) assertPublicationPreparationState(preparationState);
             console.log(`✅ ensureYamlExists completed for ${publicationName}`);
             const propsContainer = document.getElementById('yamlEditorControlsContainer');
-            let rmdPathForConversion = null;
 
             // Update working animation text (only for non-template-specific calls)
             if (!templateName) {
@@ -4529,13 +4676,23 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             // Prepare file with explicit promise handling
             const pub = {
                 markdownFile,
+                sourceMarkdownFile,
                 format
             };
             console.log(`🔧 prepareFileForConversion starting with:`, pub);
             try {
                 const preparation = await prepareFileForConversion(pub, propsContainer, assn_ID);
                 rmdPathForConversion = preparation.path;
+                if ((getCurrentModeForStorage() === 'author') !== conversionAuthorMode) {
+                    throw new Error('The publishing mode changed. Please publish again.');
+                }
+                if (preparationState) assertPublicationPreparationState(preparationState);
+                if (publicationProfileFingerprint() !== preparation.profileFingerprint) {
+                    throw new Error('The profile changed while preparing the publication. Please publish again.');
+                }
                 pub.allowAiEnhancement = preparation.allowAiEnhancement;
+                pub.runtimeCoverPatches = preparation.runtimeCoverPatches;
+                pub.stateAbbr = preparation.stateAbbr;
                 console.log(`✅ prepareFileForConversion SUCCESS: ${rmdPathForConversion}`);
 
                 // For HTML format, ensure css-md folder exists with mdstyles.css
@@ -4564,8 +4721,24 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             // Convert with added reliability measures
             console.log(`🚀 convertFile starting: ${rmdPathForConversion}, format: ${format}`);
             try {
-                const convertResult = await convertFile(rmdPathForConversion, format, assn_ID, markdownFile.split('/').pop(), pub.allowAiEnhancement);
+                const convertResult = await convertFile(rmdPathForConversion, format, assn_ID,
+                    pub.allowAiEnhancement, pub.runtimeCoverPatches, pub.stateAbbr, conversionAuthorMode);
                 console.log(`🎯 convertFile RESULT:`, convertResult);
+                if (convertResult.success) {
+                    const rmdDetails = getFileDetails(rmdPathForConversion);
+                    const outputDetails = getFileDetails(convertResult.output_file);
+                    const extension = PUBLISH_CONFIG.supported_formats[format]?.ext;
+                    if (!convertResult.output_file || !extension
+                        || outputDetails.dirName !== rmdDetails.dirName
+                        || ![rmdDetails.baseName, rmdDetails.baseName.replace(/ /g, '-')].includes(outputDetails.baseName)
+                        || outputDetails.extension.toLowerCase() !== `.${extension.toLowerCase()}`) {
+                        throw new Error('The converter returned an output that does not match this publication run.');
+                    }
+                    convertResult.output_file = await renameOutputFileToOriginalBaseName(
+                        assn_ID, convertResult.output_file, getFileDetails(sourceMarkdownFile).baseName,
+                        format, fileDetails.dirName, conversionAuthorMode, sourceMarkdownFile.split('/').pop()
+                    );
+                }
 
                 // Clear working text only for non-template-specific calls
                 if (!templateName) {
@@ -4675,11 +4848,28 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 success: false,
                 message: error.message
             };
+        } finally {
+            if (rmdPathForConversion) {
+                try {
+                    const formData = new FormData();
+                    formData.append('action', 'deleteFile');
+                    formData.append('assn_ID', assn_ID);
+                    formData.append('pathFile', rmdPathForConversion);
+                    appendExplicitModeFlags(formData, conversionAuthorMode);
+                    const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", { method: 'POST', body: formData });
+                    const result = await response.json();
+                    if (!response.ok || !result.success) {
+                        console.warn('Could not remove the prepared publication:', result.message || 'Unknown error');
+                    }
+                } catch (error) {
+                    console.warn('Could not remove the prepared publication:', error.message);
+                }
+            }
         }
     }
 
     // Main publishing function
-    async function pubDoc(templateName = null, rootMdFile = null, selectedFormat = null, preProcessedContent = null, templateRowId = null, aiOptimizationEnabled = null, previewWindow = null) {
+    async function pubDoc(templateName = null, rootMdFile = null, selectedFormat = null, preProcessedContent = null, templateRowId = null, aiOptimizationEnabled = null, previewWindow = null, preparationState = null) {
         const errMsgEl = document.getElementById('publish_pubGenErrMsg');
         const assn_ID = fields.assn_ID.value;
         const propsContainer = document.getElementById('yamlEditorControlsContainer');
@@ -4794,7 +4984,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 
                 try {
                     const assemblyCache = await requestPublicationAssemblyCache(
-                        selectedPublication.markdownFile, legalOptimizationEnabledForGeneration
+                        selectedPublication.markdownFile, legalOptimizationEnabledForGeneration, preparationState
                     );
                     // Load template content (or use pre-processed content from validation)
                     let templateContent;
@@ -4870,6 +5060,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     }
 
                     if (genResult.success) {
+                        assertPublicationPreparationState(assemblyCache);
                         if (typeof genResult.processedContent !== 'string') {
                             throw new Error('Template generation did not produce publishable content.');
                         }
@@ -4914,7 +5105,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 
                         // 🚀 UNIFIED PIPELINE: Both Test & Debug and Test Publish now use the same enhanced conversion
 
-                        const convertResult = await convertProcessedTemplate(genResult.processedContent, selectedPublication, testProfileAssociationID, errMsgEl);
+                        const convertResult = await convertProcessedTemplate(genResult.processedContent, selectedPublication, testProfileAssociationID, errMsgEl, assemblyCache);
 
                         if (convertResult.success) {
                             console.log("🎉 Template conversion successful - proceeding with preview setup");
@@ -7530,17 +7721,22 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         return `${normalizedBase}docs_factory/authorfiles/${authorId}/templates/${folderName}`;
     }
 
-    async function convertProcessedTemplate(processedContent, selectedPublication, assn_ID, errMsgEl) {
+    async function convertProcessedTemplate(processedContent, selectedPublication, assn_ID, errMsgEl, preparationState = null) {
+        let tempFilePath = null;
+        let tempFileName = null;
+        let fileDetails = null;
+        let renamingSuccessful = false;
+        let temporarySaved = false;
         try {
             // For Test Publish in Author Mode, create temporary file WITHOUT overwriting original
             // This prevents the original template from being replaced with evaluated content
-            const fileDetails = getFileDetails(selectedPublication.markdownFile);
+            fileDetails = getFileDetails(selectedPublication.markdownFile);
             const originalBaseName = fileDetails.baseName; // e.g., "Directors Handbook"
             const originalExtension = fileDetails.extension; // e.g., ".md" (includes dot)
 
-            // Use customized filename that won't overwrite original template
-            const tempFileName = `Customized_${originalBaseName}${originalExtension}`;
-            const tempFilePath = `${fileDetails.dirName}/${tempFileName}`;
+            const nonce = crypto.randomUUID().replace(/-/g, '');
+            tempFileName = `temp_hoakit_${nonce}_${originalBaseName}${originalExtension}`;
+            tempFilePath = `${fileDetails.dirName}/${tempFileName}`;
 
             console.log(`📄 Test Publish: Using customized filename: ${tempFileName} (preserving original)`);
 
@@ -7550,6 +7746,8 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             formData.append('assn_ID', assn_ID);
             formData.append('pathFile', tempFilePath);
             formData.append('content', processedContent);
+            formData.append('testPublishTemporary', 'true');
+            appendExplicitModeFlags(formData, true);
 
             const saveResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
@@ -7560,6 +7758,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             if (!saveResult.success) {
                 throw new Error(`Failed to save processed template: ${saveResult.message}`);
             }
+            temporarySaved = true;
 
             console.log(`✅ Processed template saved to: ${tempFilePath}`);
 
@@ -7570,13 +7769,14 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 tempFilePath,
                 selectedPublication.format,
                 errMsgEl,
-                selectedPublication.name // Pass template name to suppress global status messages
+                selectedPublication.name, // Pass template name to suppress global status messages
+                selectedPublication.markdownFile,
+                preparationState
             );
 
             Logger.debug(`convertProcessedTemplate result:`, convertResult);
 
             // If conversion successful, rename output file to use original base name
-            let renamingSuccessful = false;
             if (convertResult.success && convertResult.outputFile) {
                 try {
                     Logger.debug(`Attempting to rename output file: ${convertResult.outputFile}`);
@@ -7598,33 +7798,32 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 }
             }
 
-            // Clean up temporary files and artifacts (original template is preserved)
-            setTimeout(async () => {
-                try {
-                    // Clean up the main temporary markdown file
-                    const deleteFormData = new FormData();
-                    deleteFormData.append('action', 'deleteFile');
-                    deleteFormData.append('assn_ID', assn_ID);
-                    deleteFormData.append('pathFile', tempFilePath);
-
-                    await hoaFetch("<?php echo $url_path_file_utils; ?>", {
-                        method: 'POST',
-                        body: deleteFormData
-                    });
-                    Logger.debug(`Cleaned up temporary file: ${tempFilePath} (original template preserved)`);
-
-                    // Also clean up any RMarkdown companion files/directories with temporary names
-                    await cleanupRMarkdownArtifacts(assn_ID, fileDetails.dirName, tempFileName, selectedPublication.format, renamingSuccessful);
-
-                } catch (e) {
-                    Logger.warn('Failed to clean up temporary files:', e.message);
-                }
-            }, 5000); // Clean up after 5 seconds
-
             return convertResult;
 
         } catch (error) {
             throw new Error(`Error converting processed template: ${error.message}`);
+        } finally {
+            if (temporarySaved) {
+                try {
+                    const deleteFormData = new FormData();
+                    deleteFormData.append('action', 'deleteFile');
+                    deleteFormData.append('assn_ID', assn_ID);
+                    deleteFormData.append('pathFile', tempFilePath);
+                    appendExplicitModeFlags(deleteFormData, true);
+
+                    const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
+                        method: 'POST',
+                        body: deleteFormData
+                    });
+                    const result = await response.json();
+                    if (!response.ok || !result.success) {
+                        Logger.warn(`Failed to clean up temporary file ${tempFilePath}: ${result.message || 'Unknown error'}`);
+                    }
+                } catch (e) {
+                    Logger.warn('Failed to clean up temporary file:', e.message);
+                }
+                await cleanupRMarkdownArtifacts(assn_ID, fileDetails.dirName, tempFileName, selectedPublication.format, renamingSuccessful);
+            }
         }
     }
 
@@ -7632,12 +7831,12 @@ if (empty($_SESSION['author_catalog_csrf'])) {
      * Rename the converted output file to use the original template's base name
      * This ensures that output files use the clean base name instead of temporary names
      */
-    async function renameOutputFileToOriginalBaseName(assn_ID, currentOutputFile, originalBaseName, format, dirName) {
+    async function renameOutputFileToOriginalBaseName(assn_ID, currentOutputFile, originalBaseName, format, dirName, authorModeOverride = null, publicationEntryFile = '') {
         try {
             // Check if we're in Author Mode
             const bodyIsAuthorMode = document.body.classList.contains('author-mode');
             const bodyIsNormalMode = document.body.classList.contains('normal-mode');
-            const isAuthorMode = bodyIsAuthorMode && !bodyIsNormalMode;
+            const isAuthorMode = authorModeOverride ?? (bodyIsAuthorMode && !bodyIsNormalMode);
 
             // In Author Mode, we need to use the author ID for file operations, not the test profile association ID
             const fileOperationID = isAuthorMode ? getAuthorID() : assn_ID;
@@ -7667,11 +7866,32 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             const currentFilePath = currentOutputFile; // Use the path as returned from convert_md.php
             const desiredFileName = `${originalBaseName}${outputExtension}`;
             const desiredFilePath = currentOutputFile.includes('/') ?
-                currentOutputFile.replace(currentFileName, desiredFileName) : desiredFileName;
+                currentOutputFile.slice(0, currentOutputFile.lastIndexOf('/') + 1) + desiredFileName : desiredFileName;
 
             // Check if the file already has the desired name (no rename needed)
             if (currentFilePath === desiredFilePath) {
                 Logger.verbose(`Output file already has correct name, skipping rename: ${desiredFilePath}`);
+                return desiredFilePath;
+            }
+
+            if (/^temp_hoakit_[a-f0-9]{32}_/i.test(currentFileName)) {
+                const formData = new FormData();
+                formData.append('action', 'publishPreparedOutput');
+                formData.append('assn_ID', fileOperationID);
+                formData.append('pathFile', currentFilePath);
+                formData.append('targetPathFile', desiredFilePath);
+                if (isAuthorMode && ['pdf', 'docx'].includes(format)) {
+                    formData.append('publicationEntryFile', publicationEntryFile);
+                }
+                appendExplicitModeFlags(formData, isAuthorMode);
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || 'Cannot replace the published output.');
+                }
                 return desiredFilePath;
             }
 
@@ -7852,13 +8072,13 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 
             // Common RMarkdown artifact patterns to clean up
             const artifactPatterns = [
-                `${tempBaseName}_files`, // HTML companion directory
                 `${tempBaseName}_cache`, // RMarkdown cache directory
                 `${tempBaseName}.Rmd`, // Generated RMarkdown file
                 `${tempBaseName}.tex`, // LaTeX intermediate file
                 `${tempBaseName}.log`, // LaTeX log file
                 `${tempBaseName}.aux`, // LaTeX auxiliary file
             ];
+            if (format !== 'html') artifactPatterns.push(`${tempBaseName}_files`);
 
             // Only clean up output files if renaming was successful
             if (renamingSuccessful) {
@@ -7887,6 +8107,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     checkFormData.append('action', 'getFileList');
                     checkFormData.append('assn_ID', assn_ID);
                     checkFormData.append('pathDir', dirName);
+                    appendExplicitModeFlags(checkFormData, true);
 
                     const checkResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                         method: 'POST',
@@ -7905,6 +8126,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                         deleteFileData.append('action', 'deleteFile');
                         deleteFileData.append('assn_ID', assn_ID);
                         deleteFileData.append('pathFile', artifactPath);
+                        appendExplicitModeFlags(deleteFileData, true);
 
                         const deleteResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                             method: 'POST',
@@ -16925,7 +17147,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 
             const processedContent = validationResult?.result?.processedContent || validationResult?.processedContent || null;
             window.Logger.debug(`Calling pubDoc() with template: ${templateName}/${rootMdFile}, format: ${selectedFormat}, processedContent: ${processedContent ? 'provided' : 'will load fresh'}`);
-            const pubDocResult = await pubDoc(templateName, rootMdFile, selectedFormat, processedContent, templateId, legalOptimizationEnabled, previewWindow);
+            const pubDocResult = await pubDoc(templateName, rootMdFile, selectedFormat, processedContent, templateId, legalOptimizationEnabled, previewWindow, preparedAssembly);
             if (!pubDocResult || pubDocResult.success !== true) {
                 throw new Error('Publish pipeline did not complete successfully.');
             }

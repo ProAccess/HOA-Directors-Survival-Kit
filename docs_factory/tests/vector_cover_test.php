@@ -7,9 +7,10 @@ require_once dirname(__DIR__) . '/utilities/cover_pdf_svg.php';
 require_once dirname(__DIR__, 2) . '/vendor/autoload.php';
 
 class_alias(HOAKit\CoverPages::class, 'CoverPages');
+class_alias(HOAKit\CoverTextPatches::class, 'CoverTextPatches');
 $source = file_get_contents(dirname(__DIR__) . '/utilities/convert_md.php');
 $helperCode = '';
-foreach (['resolve_cover_path', 'resolve_cover_path_for_html', 'prepare_cover_svg', 'resolve_cover_svg', 'resolve_cover_svg_for_html', 'embed_cover_svg_in_docx',
+foreach (['acquire_conversion_lock', 'resolve_cover_path', 'resolve_cover_path_for_html', 'prepare_cover_svg', 'resolve_cover_svg', 'resolve_cover_svg_for_html', 'embed_cover_svg_in_docx',
     'rasterize_cover_svg_for_docx', 'merge_cover_pdf', 'convert_cover_asset_to_pdf', 'resolve_cover_pdf_for_prepend',
     'write_cover_only_pdf', 'write_cover_pages_pdf'] as $name) {
     $start = strpos($source, 'function ' . $name . '(');
@@ -28,6 +29,7 @@ foreach (['resolve_cover_path', 'resolve_cover_path_for_html', 'prepare_cover_sv
         if (!is_array($token) && $token === '}' && --$depth === 0 && $opened) break;
     }
     eval($code);
+    if ($name === 'acquire_conversion_lock') $lockHelperCode = $code;
     $helperCode .= $code . "\n";
 }
 define('RSVG_BIN', 'rsvg-convert');
@@ -37,6 +39,7 @@ function cover_log($message)
     global $logs;
     $logs[] = $message;
 }
+function log_debug_msg($message) {}
 function checkVector(bool $ok, string $label): void
 {
     if (!$ok) throw new RuntimeException($label);
@@ -66,6 +69,29 @@ $svg = '<svg xmlns="http://www.w3.org/2000/svg" width="612" height="792" viewBox
 file_put_contents($dir . '/cover/saved.svg', $svg);
 file_put_contents($dir . '/photo.svg', '<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50"><rect width="50" height="50" fill="blue"/></svg>');
 try {
+    $lockInput = $dir . '/one.Rmd';
+    $otherInput = $dir . '/two.Rmd';
+    $firstLock = acquire_conversion_lock($dir, $lockInput);
+    $childCode = 'require $argv[1]; eval($argv[2]); try { $h = acquire_conversion_lock($argv[3], $argv[4]); echo "acquired"; }'
+        . ' catch (RuntimeException $error) { echo $error->getMessage(); }';
+    $runLockCheck = static fn(string $input): string => runVectorCommand([
+        PHP_BINARY, '-r', $childCode, dirname(__DIR__, 2) . '/vendor/autoload.php', $lockHelperCode, $dir, $input
+    ]);
+    try {
+        checkVector(str_contains($runLockCheck($lockInput), 'already in progress'),
+            'a separate process cannot convert the same input concurrently');
+        checkVector($runLockCheck($otherInput) === 'acquired',
+            'different publication inputs do not block each other');
+        checkVector($runLockCheck($otherInput) === 'acquired',
+            'a completed process releases its conversion lock');
+    } finally {
+        fclose($firstLock);
+    }
+    checkVector($runLockCheck($lockInput) === 'acquired', 'conversion lock releases when its owner closes it');
+    $lockDirectory = HOAKit\PublicationPreparationCache::directoryForStorageRoot($dir) . '/conversion-locks';
+    foreach ([$lockInput, $otherInput] as $input) unlink($lockDirectory . '/' . hash('sha256', $input) . '.lock');
+    rmdir($lockDirectory);
+    rmdir(dirname($lockDirectory));
     foreach (['', " \r\n\t", "---\ntitle: Insert\n---\n", "---\r\ncover_enabled: true\r\n---\r\n \r\n",
         "\xEF\xBB\xBF---\ntitle: Insert\n...\n"] as $empty) {
         checkVector(markdown_body_is_empty($empty), 'empty or metadata-only document has no body');
@@ -76,6 +102,166 @@ try {
     }
     runVectorCommand(['rsvg-convert', '-f', 'png', '-o', $dir . '/photo.png', $dir . '/photo.svg']);
     $meta = ['output_svg' => 'cover/saved.svg', 'output_png' => 'photo.png'];
+    $runtimeSource = '<svg xmlns="http://www.w3.org/2000/svg" width="612" height="792" viewBox="0 0 612 792">'
+        . '<g id="hoakit-overlays"><text id="Title" data-cover-template-placeholder="{assn_name}" '
+        . 'data-text="Previous association"><tspan x="30" y="80">Previous association</tspan></text></g></svg>';
+    file_put_contents($dir . '/cover/runtime-source.svg', $runtimeSource);
+    checkVector(str_contains(prepare_cover_svg($dir . '/cover/runtime-source.svg', $dir, null, $svg), 'VECTOR COVER TEST'),
+        'SVG preparation uses the captured source bytes rather than rereading changed artwork');
+    foreach (['First association', 'Second association'] as $index => $profile) {
+        $patches = ['sha256' => hash('sha256', $runtimeSource), 'patches' => [[
+            'path' => [0, 0],
+            'text_svg' => '<text xmlns="http://www.w3.org/2000/svg" font-size="30">'
+                . '<tspan x="30" y="80">' . $profile . '</tspan></text>'
+        ]]];
+        $runtimePath = $dir . '/runtime-' . $index . '.svg';
+        file_put_contents($runtimePath, HOAKit\CoverTextPatches::apply($runtimeSource, $runtimeSource, $patches));
+        $runtimeMeta = ['_runtime_svg' => $runtimePath, 'output_pdf' => 'cover/old.pdf'];
+        $runtimePdf = $dir . '/runtime-' . $index . '.pdf';
+        write_cover_only_pdf($runtimeMeta, $dir, $runtimePdf);
+        $text = runVectorCommand(['pdftotext', $runtimePdf, '-']);
+        checkVector(str_contains($text, $profile) && !str_contains($text, 'Previous association'),
+            'profile-specific staged SVG produces current selectable PDF text');
+        $htmlSvg = resolve_cover_svg_for_html($runtimeMeta, $dir);
+        $svgContent = base64_decode(substr($htmlSvg, strpos($htmlSvg, ',') + 1), true);
+        checkVector($svgContent !== false && str_contains($svgContent, $profile)
+            && !str_contains($svgContent, 'Previous association'), 'HTML embeds the current staged SVG');
+    }
+    checkVector(file_get_contents($dir . '/cover/runtime-source.svg') === $runtimeSource,
+        'isolated profile renders leave the source design unchanged');
+    try {
+        resolve_cover_pdf_for_prepend(['_runtime_svg' => $dir . '/missing-runtime.svg', 'output_png' => 'photo.png'], $dir);
+        throw new LogicException('A missing current cover was replaced by a stale fallback.');
+    } catch (RuntimeException $error) {
+        checkVector(str_contains($error->getMessage(), 'current cover'),
+            'a missing runtime cover cannot silently fall back to an old asset');
+    }
+    $runtimeBlockStart = strpos($source, "if (isset(\$_POST['runtime_cover_patches'])) {");
+    $runtimeBlockEnd = strpos($source, '$coverBackHtmlSvg = null;', $runtimeBlockStart);
+    if ($runtimeBlockStart === false || $runtimeBlockEnd === false) throw new RuntimeException('Runtime cover staging is missing.');
+    $conversionSource = $source;
+    $previousPost = $_POST;
+    $coverMeta = ['enabled' => true, 'output_svg' => 'cover/runtime-source.svg'];
+    $coverBack = ['output_svg' => 'cover/runtime-source.svg'];
+    $originalInputPath = $dir . '/document.Rmd';
+    $outputFileExtension = 'pdf';
+    $response = ['success' => false, 'message' => ''];
+    $_POST['runtime_cover_patches'] = json_encode(['front' => $patches, 'back' => $patches], JSON_THROW_ON_ERROR);
+    try {
+        eval(substr($conversionSource, $runtimeBlockStart, $runtimeBlockEnd - $runtimeBlockStart));
+        $source = $conversionSource;
+        $stagingDir = dirname($coverMeta['_runtime_svg']);
+        checkVector(is_file($coverMeta['_runtime_svg']) && is_file($coverBack['_runtime_svg'])
+            && (fileperms($stagingDir) & 0777) === 0700 && dirname($coverBack['_runtime_svg']) === $stagingDir,
+            'conversion stages both cover sides in a private directory');
+        checkVector(str_contains(file_get_contents($coverMeta['_runtime_svg']), 'Second association'),
+            'conversion stages the validated current-profile text');
+    } finally {
+        $source = $conversionSource;
+        $_POST = $previousPost;
+        if (isset($coverMeta['_runtime_svg']) && is_file($coverMeta['_runtime_svg'])) unlink($coverMeta['_runtime_svg']);
+        if (isset($coverBack['_runtime_svg']) && is_file($coverBack['_runtime_svg'])) unlink($coverBack['_runtime_svg']);
+        if (isset($stagingDir) && is_dir($stagingDir)) rmdir($stagingDir);
+        $coverBack = null;
+    }
+    $wordBlockStart = strpos($source, "if (\$outputFileExtension === 'docx') {", strpos($source, '// Sanitize DOCX XML'));
+    $wordBlockEnd = strpos($source, '            //} else {', $wordBlockStart);
+    if ($wordBlockStart === false || $wordBlockEnd === false) throw new RuntimeException('Word cover processing is missing.');
+    file_put_contents($dir . '/word-runtime.md', "Body text\n");
+    foreach (['First association', 'Second association', null] as $profile) {
+        runVectorCommand(['pandoc', $dir . '/word-runtime.md', '-o', $dir . '/word-runtime.docx']);
+        $profileText = $profile ?? 'Third association';
+        $patches = ['sha256' => hash('sha256', $runtimeSource), 'patches' => [[
+            'path' => [0, 0],
+            'text_svg' => '<text xmlns="http://www.w3.org/2000/svg" font-size="30">'
+                . '<tspan x="30" y="80">' . $profileText . '</tspan></text>'
+        ]]];
+        $coverMeta = ['enabled' => true, 'output_svg' => 'cover/runtime-source.svg', 'output_png' => 'photo.png'];
+        $coverBack = null;
+        $originalInputPath = $dir . '/document.Rmd';
+        $outputFileExtension = 'docx';
+        $response = ['success' => false, 'message' => ''];
+        $_POST['runtime_cover_patches'] = json_encode(['front' => $patches], JSON_THROW_ON_ERROR);
+        $stage = null;
+        try {
+            eval(substr($conversionSource, $runtimeBlockStart, $runtimeBlockEnd - $runtimeBlockStart));
+            $source = $conversionSource;
+            $stage = dirname($coverMeta['_runtime_svg']);
+            $expectedRaster = file_get_contents($runtimeDocxCoverRaster['path']);
+            if ($profile === null) unlink($runtimeDocxCoverRaster['path']);
+            $actualOutputPath = $dir . '/word-runtime.docx';
+            $markdown_path_file = $originalInputPath;
+            $docxCoverPrependedInSource = false;
+            eval(substr($source, $wordBlockStart, $wordBlockEnd - $wordBlockStart));
+            checkVector($runtimeDocxCoverInserted === ($profile !== null),
+                $profile === null ? 'missing staged Word raster cannot fall back to old cover artwork'
+                    : 'Word cover processing inserts the current profile');
+            if ($profile === null) {
+                $failureStart = strpos($source, "if (\$outputFileExtension === 'docx' && isset(\$coverMeta['_runtime_svg'])", $wordBlockEnd);
+                $failureEnd = strpos($source, '        if ($coverOnlyPdf) {', $failureStart);
+                if ($failureStart === false || $failureEnd === false) throw new RuntimeException('Word failure handling is missing.');
+                $response = ['success' => true, 'message' => ''];
+                eval(substr($source, $failureStart, $failureEnd - $failureStart));
+                checkVector(!$response['success'] && str_contains($response['message'], 'current Word cover'),
+                    'Word reports an explicit failure when current artwork cannot be inserted');
+            }
+            $word = new ZipArchive();
+            if ($word->open($actualOutputPath) !== true) throw new RuntimeException('Cannot open Word test output.');
+            try {
+                if ($profile !== null) {
+                    $vector = $word->getFromName('word/media/cover_prepend.svg');
+                    $raster = $word->getFromName('word/media/cover_prepend.' . $runtimeDocxCoverRaster['ext']);
+                    checkVector(is_string($vector) && str_contains($vector, $profile)
+                        && !str_contains($vector, 'Previous association') && $raster === $expectedRaster,
+                        'Word embeds the current vector and matching raster fallback');
+                } else {
+                    checkVector($word->getFromName('word/media/cover_prepend.svg') === false
+                        && $word->getFromName('word/media/cover_prepend.png') === false,
+                        'failed Word cover processing does not embed stale fallback assets');
+                }
+            } finally {
+                $word->close();
+            }
+        } finally {
+            $_POST = $previousPost;
+            if ($stage) {
+                foreach (['front.svg', 'front.png', 'front.jpg'] as $name) {
+                    if (is_file($stage . '/' . $name)) unlink($stage . '/' . $name);
+                }
+                if (is_dir($stage)) rmdir($stage);
+            }
+            unset($runtimeDocxCoverRaster);
+        }
+    }
+    write_cover_pages_pdf(['_runtime_svg' => $dir . '/runtime-0.svg'],
+        ['_runtime_svg' => $dir . '/runtime-1.svg', 'output_svg' => 'cover/old-back.svg'],
+        $dir, null, $dir . '/runtime-pages.pdf');
+    $runtimePagesText = runVectorCommand(['pdftotext', $dir . '/runtime-pages.pdf', '-']);
+    checkVector(str_contains($runtimePagesText, 'First association') && str_contains($runtimePagesText, 'Second association'),
+        'front and back assembly uses both staged designs');
+    $userDoc = $dir . '/docs_factory/userfiles/123/documents/Guide';
+    mkdir($userDoc . '/cover', 0700, true);
+    file_put_contents($userDoc . '/cover/Business cards.svg', $svg);
+    $authorUrl = 'https://old-host/docs_factory/authorfiles/1/templates/Business_Cards/cover/Business%20cards.svg';
+    checkVector(resolve_cover_path($authorUrl, $userDoc) === realpath($userDoc . '/cover/Business cards.svg'),
+        'copied cover URL resolves to the current document, not the author artwork');
+    checkVector(resolve_cover_path_for_html($authorUrl, $userDoc) === realpath($userDoc . '/cover/Business cards.svg'),
+        'HTML uses the same document-local cover resolution');
+    $authorLibraryUrl = 'https://old-host/docs_factory/authorfiles/1/cover_templates/Business%20cards.svg';
+    checkVector(resolve_cover_path($authorLibraryUrl, $userDoc) === realpath($userDoc . '/cover/Business cards.svg'),
+        'author cover-template URLs use the document-local copy');
+    $proxyUrl = 'https://old-host/docs_factory/utilities/file_functions.php?action=getFile&path=' .
+        rawurlencode('docs_factory/authorfiles/1/templates/Business_Cards/cover/Business cards.svg');
+    checkVector(resolve_cover_path($proxyUrl, $userDoc) === realpath($userDoc . '/cover/Business cards.svg'),
+        'proxied author cover URL also resolves to the current document');
+    unlink($userDoc . '/cover/Business cards.svg');
+    checkVector(resolve_cover_path($authorUrl, $userDoc) === null,
+        'missing document cover cannot fall back to another user or author');
+    checkVector(resolve_cover_path($authorLibraryUrl, $userDoc) === null,
+        'missing document cover cannot fall back to an author cover template');
+    file_put_contents($userDoc . '/cover/other.svg', $svg);
+    checkVector(resolve_cover_svg(['output_svg' => $authorUrl, 'template' => 'other.svg'], $userDoc) === null,
+        'missing saved document SVG cannot silently switch to a different template');
     $coverOnlyPath = $dir . '/Cover only.pdf';
     file_put_contents($coverOnlyPath, 'stale output');
     write_cover_only_pdf($meta, $dir, $coverOnlyPath);
@@ -130,6 +316,16 @@ try {
     $renameEnd = strpos($source, '// Prepend cover PDF when requested', $renameStart);
     eval(substr($source, $renameStart, $renameEnd - $renameStart));
     checkVector(file_get_contents($coverOnlyPath) === $coverBytes, 'stale palette and hyphenated outputs cannot replace a cover-only PDF');
+    $coverOnlyPdf = false;
+    $coverBack = null;
+    $markdown_path_file = $dir . '/Expected.Rmd';
+    $baseNameWithSpaces = $baseNameWithHyphens = 'Expected';
+    $actualOutputFileName = 'Expected.pdf';
+    $actualOutputPath = $dir . '/Expected.pdf';
+    file_put_contents($dir . '/palette_Other.pdf', 'Another publication');
+    eval(substr($source, $renameStart, $renameEnd - $renameStart));
+    checkVector(!file_exists($actualOutputPath) && file_get_contents($dir . '/palette_Other.pdf') === 'Another publication',
+        'another publication palette output cannot be selected as the current result');
     $failureReported = false;
     try {
         write_cover_only_pdf([], $dir, $coverOnlyPath);
@@ -371,10 +567,18 @@ try {
     foreach ($temporaryAssets as $asset) {
         if (is_file($asset)) unlink($asset);
     }
-    foreach (['cover/saved.svg', 'cover/fonts.svg', 'cover/broken.svg', 'cover/back.svg', 'cover/sized.svg',
+    foreach (['cover/saved.svg', 'cover/fonts.svg', 'cover/broken.svg', 'cover/back.svg', 'cover/sized.svg', 'cover/runtime-source.svg',
+        'docs_factory/userfiles/123/documents/Guide/cover/Business cards.svg',
+        'docs_factory/userfiles/123/documents/Guide/cover/other.svg',
         'photo.png', 'photo.svg', 'body.md', 'body.docx', 'body.pdf', 'single-body.pdf', 'assembled.pdf',
-        'body.html', 'Cover only.pdf', 'palette_Cover only.pdf', 'Cover-only.pdf'] as $file) {
+        'body.html', 'Cover only.pdf', 'palette_Cover only.pdf', 'Cover-only.pdf',
+        'runtime-0.svg', 'runtime-1.svg', 'runtime-0.pdf', 'runtime-1.pdf', 'runtime-pages.pdf',
+        'word-runtime.md', 'word-runtime.docx', 'palette_Other.pdf'] as $file) {
         if (is_file($dir . '/' . $file)) unlink($dir . '/' . $file);
+    }
+    foreach (['docs_factory/userfiles/123/documents/Guide/cover', 'docs_factory/userfiles/123/documents/Guide',
+        'docs_factory/userfiles/123/documents', 'docs_factory/userfiles/123', 'docs_factory/userfiles', 'docs_factory'] as $folder) {
+        if (is_dir($dir . '/' . $folder)) rmdir($dir . '/' . $folder);
     }
     rmdir($dir . '/cover');
     rmdir($dir);

@@ -51,7 +51,64 @@ ob_end_clean();
 try {
     $action = $_POST['action'] ?? '';
 
-    if ($action === 'createPackage') {
+    if ($action === 'listCoverSources') {
+        $templateName = $_POST['templateName'] ?? '';
+        $authorId = $_SESSION['uid'] ?? $_SESSION['author_id'] ?? '';
+        $base = realpath(getFileOperationBasePath($authorId));
+        if (!is_string($templateName) || $templateName === '' || basename($templateName) !== $templateName
+            || in_array($templateName, ['.', '..'], true) || !$base) {
+            throw new RuntimeException('Invalid template selection.');
+        }
+        $template = realpath($base . '/' . $templateName);
+        if (!$template || dirname($template) !== $base || is_link($base . '/' . $templateName)) {
+            throw new RuntimeException('The selected template folder is unavailable.');
+        }
+        $cover = $template . '/cover';
+        $sources = [];
+        $manifest = requirePackagedPublicationsManifest($template);
+        $customizable = false;
+        foreach ($manifest['publications'] as $publication) {
+            $delivery = getPublicationDeliverySettings($template, $publication['entry_file']);
+            if ($delivery['customized'] && $delivery['customize']) {
+                $customizable = true;
+                break;
+            }
+        }
+        if ($customizable && is_dir($cover)) {
+            if (is_link($cover)) throw new RuntimeException('The cover folder cannot be a symbolic link.');
+            foreach (packagePublishDirectoryIterator($cover, RecursiveIteratorIterator::LEAVES_ONLY) as $file) {
+                if (!$file->isFile() || strtolower($file->getExtension()) !== 'svg') continue;
+                $real = $file->getRealPath();
+                if (!$real || is_link($file->getPathname()) || !str_starts_with($real, $cover . DIRECTORY_SEPARATOR)) {
+                    throw new RuntimeException('A cover source is outside the selected template.');
+                }
+                $content = file_get_contents($real);
+                if ($content === false) throw new RuntimeException('Cannot read a cover source.');
+                $previous = libxml_use_internal_errors(true);
+                try {
+                    $doc = new DOMDocument();
+                    if (!$doc->loadXML($content, LIBXML_NONET) || $doc->doctype
+                        || !$doc->documentElement || $doc->documentElement->localName !== 'svg'
+                        || $doc->documentElement->namespaceURI !== 'http://www.w3.org/2000/svg') {
+                        throw new RuntimeException('Invalid cover SVG: ' . $file->getFilename());
+                    }
+                    $xpath = new DOMXPath($doc);
+                    $xpath->registerNamespace('svg', 'http://www.w3.org/2000/svg');
+                    if ($xpath->query('//*[@id="hoakit-overlays"]//svg:text')->length) {
+                        $sources[] = [
+                            'path' => substr($file->getPathname(), strlen($cover) + 1),
+                            'content' => $content,
+                            'sha256' => hash('sha256', $content),
+                        ];
+                    }
+                } finally {
+                    libxml_clear_errors();
+                    libxml_use_internal_errors($previous);
+                }
+            }
+        }
+        echo json_encode(['success' => true, 'sources' => $sources], JSON_THROW_ON_ERROR);
+    } elseif ($action === 'createPackage') {
         $templateName = $_POST['templateName'] ?? '';
         $templatePath = $_POST['templatePath'] ?? '';
 
@@ -83,7 +140,12 @@ try {
         error_log("  - Markdown File: " . $markdownFile);
 
         // Call the packaging function from package_publish.php utilities
-        $result = packageTemplateForPublication($author_id, $templateFolder, $markdownFile);
+        $coverPatches = isset($_POST['coverPatches'])
+            ? json_decode((string)$_POST['coverPatches'], true, 64, JSON_THROW_ON_ERROR) : null;
+        if ($coverPatches !== null && !is_array($coverPatches)) {
+            throw new RuntimeException('Invalid reusable cover artwork request.');
+        }
+        $result = packageTemplateForPublication($author_id, $templateFolder, $markdownFile, null, $coverPatches);
 
         if ($result['success']) {
             // Add the zip file name to the response

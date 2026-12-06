@@ -120,7 +120,8 @@
         }
 
         function coverColorPalette() {
-            return buildAccentPalette(getElementValue('modal_accentColor') || ACCENT_DEFAULT);
+            return publicationCoverEditor.runtimeCoverPalette ||
+                buildAccentPalette(getElementValue('modal_accentColor') || ACCENT_DEFAULT);
         }
 
         function applyCoverSvgColorRules(svgDoc, palette, inherited = {}) {
@@ -281,6 +282,10 @@
             const field = el.field || coverFieldKey(el.displayId || el.id);
             const firstLine = (el.text || '').split(/\r?\n/)[0].trim();
             if (coverPublicationFields.includes(field)) {
+                if (typeof el.originalText === 'string' && el.originalText.includes('{') &&
+                    findBalancedExpressions(el.originalText).some(expression => !expression.isIncomplete)) {
+                    return el.originalText;
+                }
                 if (coverFieldKey(firstLine) === field || coverPlaceholderMatch(firstLine, field)) return el.text;
                 return field[0].toUpperCase() + field.slice(1);
             }
@@ -294,6 +299,13 @@
             if (parsed.querySelector('parsererror') || parsed.documentElement.localName !== 'text') {
                 throw new Error('Invalid saved cover template text');
             }
+            for (const name of ['data-text', 'data-text-override', 'data-cover-original-text', 'data-cover-template-placeholder']) {
+                if (parsed.documentElement.hasAttribute(name)) {
+                    node.setAttribute(name, parsed.documentElement.getAttribute(name));
+                } else {
+                    node.removeAttribute(name);
+                }
+            }
             while (node.firstChild) node.removeChild(node.firstChild);
             Array.from(parsed.documentElement.childNodes).forEach(child => node.appendChild(node.ownerDocument.importNode(child, true)));
         }
@@ -302,7 +314,13 @@
             return elements.map(el => {
                 if (el?.type === 'text') {
                     const placeholder = coverTemplatePlaceholder(el);
-                    return placeholder === null ? el : { ...el, text: placeholder, textOverride: false, templatePlaceholder: placeholder };
+                    return placeholder === null ? el : {
+                        ...el,
+                        text: placeholder,
+                        originalText: placeholder,
+                        textOverride: false,
+                        templatePlaceholder: placeholder
+                    };
                 }
                 if (el?.type === 'group' && el.groupSvg) {
                     const doc = new DOMParser().parseFromString(el.groupSvg, 'image/svg+xml');
@@ -518,14 +536,14 @@
             focusCoverBuilderSoon();
         }
 
-        function extractOverlayElements(svgDoc, context = 'default') {
+        function extractOverlayElements(svgDoc, context = 'default', options = {}) {
             console.log('cover overlay extract start', {
                 hasDoc: !!svgDoc,
                 context
             });
             if (!svgDoc) return [];
             normalizeCoverSvgNames(svgDoc);
-            applyCoverSvgColorRules(svgDoc, coverColorPalette());
+            if (!options.preserveColors) applyCoverSvgColorRules(svgDoc, coverColorPalette());
             // getElementById is unreliable on DOMParser SVG docs; use querySelector
             const overlay = svgDoc.querySelector('#hoakit-overlays') || svgDoc.getElementById('hoakit-overlays');
             if (!overlay) {
@@ -1146,27 +1164,29 @@
             return text;
         }
 
-        async function applyCoverTextFromDialog() {
+        async function applyCoverTextFromDialog(options = {}) {
             const isCurrent = publicationCoverEditor.sessionGuard();
-            const rawTitle = (getElementValue('modal_yamlTitle') || fullYamlObjectForModal?.cover?.title || '').trim();
-            const rawSubtitle = (getElementValue('modal_yamlSubtitle') || fullYamlObjectForModal?.cover?.subtitle || '').trim();
-            const rawDate = (getElementValue('modal_yamlDate') || fullYamlObjectForModal?.cover?.date || '').trim();
-            const rawByline = (
+            const values = options.values;
+            const evaluate = options.evaluateText || evaluateCoverExpression;
+            const rawTitle = String(values?.title ?? (getElementValue('modal_yamlTitle') || fullYamlObjectForModal?.cover?.title || '')).trim();
+            const rawSubtitle = String(values?.subtitle ?? (getElementValue('modal_yamlSubtitle') || fullYamlObjectForModal?.cover?.subtitle || '')).trim();
+            const rawDate = String(values?.date ?? (getElementValue('modal_yamlDate') || fullYamlObjectForModal?.cover?.date || '')).trim();
+            const rawByline = String(values?.byline ?? (
                 getElementValue('modal_yamlAuthorPreview') ||
                 fullYamlObjectForModal?.author_byline ||
                 fullYamlObjectForModal?.byline ||
                 fullYamlObjectForModal?.cover?.byline ||
                 ''
-            ).trim();
-            const rawAuthor = (getElementValue('modal_yamlAuthor') || fullYamlObjectForModal?.author || '').trim();
-            const rawPosition = (getElementValue('modal_yamlAuthorPosition') || fullYamlObjectForModal?.author_position || '').trim();
+            )).trim();
+            const rawAuthor = String(values?.author ?? (getElementValue('modal_yamlAuthor') || fullYamlObjectForModal?.author || '')).trim();
+            const rawPosition = String(values?.position ?? (getElementValue('modal_yamlAuthorPosition') || fullYamlObjectForModal?.author_position || '')).trim();
             const [title, subtitle, date, byline, author, position] = await Promise.all([
-                evaluateCoverExpression(rawTitle),
-                evaluateCoverExpression(rawSubtitle),
-                evaluateCoverExpression(rawDate),
-                evaluateCoverExpression(rawByline),
-                evaluateCoverExpression(rawAuthor),
-                evaluateCoverExpression(rawPosition)
+                evaluate(rawTitle),
+                evaluate(rawSubtitle),
+                evaluate(rawDate),
+                evaluate(rawByline),
+                evaluate(rawAuthor),
+                evaluate(rawPosition)
             ]);
             if (!isCurrent()) return;
             const map = {
@@ -1187,8 +1207,8 @@
                         const raw = node.textContent || '';
                         const field = coverFieldKey(node.getAttribute('data-name') || node.getAttribute('id'));
                         const key = Object.keys(map).find(key => field === key || coverPlaceholderMatch(raw, key));
-                        const text = key ? map[key] : await evaluateCoverExpression(raw);
-                        if (!text || text === raw) return;
+                        const text = key ? map[key] : await evaluate(raw);
+                        if ((!text && !options.allowEmpty) || text === raw) return;
                         if (!node.hasAttribute('data-cover-template-node')) {
                             node.setAttribute('data-cover-template-node', new XMLSerializer().serializeToString(node));
                         }
@@ -1203,6 +1223,17 @@
                     return { el, svg: new XMLSerializer().serializeToString(doc.documentElement) };
                 }));
             if (!isCurrent()) return;
+            const expressionUpdates = await Promise.all(publicationCoverEditor.state.elements
+                .filter(el => el?.type === 'text' && !el.textOverride)
+                .map(async el => {
+                    const field = el.field || coverFieldKey(el.displayId || el.id);
+                    const source = coverTemplatePlaceholder(el) ?? el.originalText ?? el.text;
+                    if (typeof source !== 'string' || !source.includes('{') || coverPlaceholderMatch(source, field) ||
+                        !findBalancedExpressions(source).some(expression => !expression.isIncomplete)) return null;
+                    return { el, text: await evaluate(source) };
+                }));
+            if (!isCurrent()) return;
+            const expressionText = new Map(expressionUpdates.filter(Boolean).map(({ el, text }) => [el, text]));
             groupUpdates.forEach(({ el, svg }) => { el.resolvedGroupSvg = svg; });
 
             publicationCoverEditor.state.elements.forEach(el => {
@@ -1213,10 +1244,14 @@
                 }
                 if (el.textOverride && (el.text || '').trim()) return;
                 el.textOverride = false;
+                if (expressionText.has(el)) {
+                    el.text = expressionText.get(el);
+                    return;
+                }
                 if (!(el.text || '').trim() && el.originalText != null) el.text = el.originalText;
                 const key = el.field || coverFieldKey(el.displayId || el.id);
                 const mapped = map[key];
-                if (mapped) {
+                if (mapped || (options.allowEmpty && Object.prototype.hasOwnProperty.call(map, key))) {
                     // Line breaks typed into the Text box survive while the wording still matches the value.
                     const words = text => (text || '').replace(/\s+/g, ' ').trim();
                     if (words(el.text) !== words(mapped)) el.text = mapped;
@@ -1226,6 +1261,104 @@
                     el.text = map.byline;
                 }
             });
+        }
+
+        async function prepareRuntimeCoverPatches(svgDoc, values, evaluateText, accentColor, options = {}) {
+            if (!svgDoc?.documentElement || svgDoc.documentElement.localName !== 'svg' ||
+                svgDoc.querySelector('parsererror') || typeof evaluateText !== 'function') {
+                throw new Error('The saved cover SVG is invalid.');
+            }
+            const overlays = svgDoc.querySelectorAll('#hoakit-overlays');
+            if (overlays.length !== 1 || overlays[0] === svgDoc.documentElement) {
+                throw new Error('The cover needs one editable overlay. Save it again in Cover Builder.');
+            }
+            const overlay = overlays[0];
+            const pathOf = node => {
+                const path = [];
+                while (node !== svgDoc.documentElement) {
+                    if (!node.parentElement) throw new Error('Invalid cover text location.');
+                    path.unshift(Array.from(node.parentElement.children).indexOf(node));
+                    node = node.parentElement;
+                }
+                return path;
+            };
+            const expected = new Map(Array.from(overlay.querySelectorAll('text')).map(node => {
+                const path = pathOf(node);
+                node.setAttribute('data-runtime-cover-path', JSON.stringify(path));
+                return [JSON.stringify(path), node.parentElement === overlay];
+            }));
+
+            if (svgDoc.querySelector('script, foreignObject, iframe, object, embed, animate, animateTransform, set')) {
+                throw new Error('The cover contains unsupported active artwork.');
+            }
+            const checkCss = value => {
+                if (/@import|\\/i.test(value)) throw new Error('The cover contains an unsupported stylesheet.');
+                for (const match of value.matchAll(/url\s*\(\s*(['"]?)(.*?)\1\s*\)/gi)) {
+                    if (!match[2].trim().startsWith('#')) throw new Error('The cover contains an external style resource.');
+                }
+            };
+            svgDoc.querySelectorAll('*').forEach(node => {
+                Array.from(node.attributes).forEach(attribute => {
+                    if (/^on/i.test(attribute.localName)) throw new Error('The cover contains an active event handler.');
+                    if (attribute.localName === 'base' && attribute.namespaceURI === 'http://www.w3.org/XML/1998/namespace') {
+                        node.removeAttributeNode(attribute);
+                        return;
+                    }
+                    if (attribute.localName === 'href') {
+                        if (node.localName === 'image') {
+                            node.removeAttributeNode(attribute);
+                        } else if (attribute.value && !attribute.value.startsWith('#')) {
+                            throw new Error('The cover contains an external artwork reference.');
+                        }
+                    }
+                    if (!attribute.name.startsWith('data-') && attribute.localName !== 'href') checkCss(attribute.value);
+                });
+                if (node.localName === 'style') checkCss(node.textContent || '');
+            });
+
+            publicationCoverEditor.runtimeCoverPalette = buildAccentPalette(accentColor || ACCENT_DEFAULT);
+            let elements = extractOverlayElements(svgDoc, 'runtime cover', { preserveColors: !!options.templateMode });
+            if (options.templateMode) elements = coverElementsForTemplate(elements);
+            publicationCoverEditor.state.elements = elements;
+            if (!options.templateMode) await applyCoverTextFromDialog({ values, evaluateText, allowEmpty: true });
+            await ensureCoverFontsLoaded(elements);
+
+            const patches = [];
+            const emitted = new Set();
+            const add = (path, patch) => {
+                if (!expected.has(path) || emitted.has(path)) throw new Error('Cover text no longer matches its saved design.');
+                emitted.add(path);
+                patches.push({ path: JSON.parse(path), ...patch });
+            };
+            for (const el of elements) {
+                if (el.type === 'text') {
+                    const node = Array.from(overlay.children).find(child => child.getAttribute('id') === el.svgId);
+                    const path = node?.getAttribute('data-runtime-cover-path');
+                    if (!path || !expected.get(path)) throw new Error('The cover text layout needs to be saved again.');
+                    const text = createCoverTextSvgElement(el, svgDoc);
+                    if (el.visible === false) text.setAttribute('opacity', '0');
+                    Array.from(text.attributes).forEach(attribute => {
+                        if (attribute.name === 'id' || attribute.name.startsWith('data-')) text.removeAttributeNode(attribute);
+                    });
+                    const patch = { text_svg: new XMLSerializer().serializeToString(text) };
+                    if (options.templateMode) {
+                        patch.template_text = String(el.text ?? '');
+                        patch.template_placeholder = coverTemplatePlaceholder(el);
+                    }
+                    add(path, patch);
+                } else if (el.type === 'group' && el.groupSvg) {
+                    const group = new DOMParser().parseFromString(el.resolvedGroupSvg || el.groupSvg, 'image/svg+xml');
+                    if (group.querySelector('parsererror')) throw new Error('Invalid grouped cover artwork.');
+                    group.querySelectorAll('text[data-runtime-cover-path]').forEach(node =>
+                        add(node.getAttribute('data-runtime-cover-path'), { group_text: node.textContent || '' }));
+                }
+            }
+            if (emitted.size !== expected.size) throw new Error('Some cover text could not be prepared. Save the cover again.');
+            return patches;
+        }
+
+        async function prepareReusableCoverPatches(svgDoc, accentColor) {
+            return prepareRuntimeCoverPatches(svgDoc, {}, async text => text, accentColor, { templateMode: true });
         }
 
         function renderCoverColorSwatches() {
@@ -6343,6 +6476,8 @@
             evaluateCoverExpression,
             applyCoverTextFromDialog,
             coverElementsForTemplate,
+            prepareRuntimeCoverPatches,
+            prepareReusableCoverPatches,
             renderCoverColorSwatches,
             selectCoverColorSwatch,
             handleCoverColorInputChange,

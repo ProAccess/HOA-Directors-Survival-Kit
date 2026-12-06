@@ -13,6 +13,7 @@ require_once __DIR__ . '/../src/LegalZoneProcessor.php';
 use HOAKit\LegalPackageResolver;
 use HOAKit\LegalZoneProcessor;
 use HOAKit\CoverPages;
+use HOAKit\CoverTextPatches;
 
 // R/pandoc renders can run for minutes; holding the session lock would block every
 // other request for this user. $_SESSION stays readable after this call.
@@ -49,17 +50,23 @@ function add_debug_output(array &$response, $msg)
     }
 }
 
-// Global lock file variable for cleanup
-$globalLockFile = null;
-
-// Register shutdown function to ensure lock cleanup on ANY exit (including 500 errors)
-register_shutdown_function(function () {
-    global $globalLockFile;
-    if ($globalLockFile && file_exists($globalLockFile)) {
-        unlink($globalLockFile);
-        log_debug_msg("[SHUTDOWN-CLEANUP] Lock file cleaned up on exit: " . basename($globalLockFile));
+function acquire_conversion_lock(string $storageRoot, string $inputPath)
+{
+    $directory = \HOAKit\PublicationPreparationCache::directoryForStorageRoot($storageRoot) . '/conversion-locks';
+    if ((!is_dir($directory) && !mkdir($directory, 0700, true) && !is_dir($directory))
+        || is_link($directory)) {
+        throw new RuntimeException('Cannot create the publication conversion lock directory.');
     }
-});
+    $path = $directory . '/' . hash('sha256', $inputPath) . '.lock';
+    if (is_link($path)) throw new RuntimeException('Invalid publication conversion lock.');
+    $handle = fopen($path, 'c');
+    if ($handle === false) throw new RuntimeException('Cannot open the publication conversion lock.');
+    if (!flock($handle, LOCK_EX | LOCK_NB)) {
+        fclose($handle);
+        throw new RuntimeException('Document conversion is already in progress. Please try again in a moment.');
+    }
+    return $handle;
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $assn_ID = $_POST['assn_ID'] ?? null;
@@ -128,6 +135,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ob_clean();
         }
         header('Content-Type: application/json');
+        echo json_encode($response);
+        exit;
+    }
+
+    try {
+        $canonicalInput = realpath($markdown_path_file);
+        if ($canonicalInput === false) throw new RuntimeException('Cannot resolve the publication conversion input.');
+        $conversionLock = acquire_conversion_lock($baseUserFilesPath, $canonicalInput);
+        register_shutdown_function(static function () use ($conversionLock): void {
+            fclose($conversionLock);
+        });
+    } catch (RuntimeException $error) {
+        $response['message'] = $error->getMessage();
+        error_log('convert_md.php: ' . $response['message']);
         echo json_encode($response);
         exit;
     }
@@ -232,15 +253,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         });
     }
 
-    // Cleanup any orphaned R processes from previous failed attempts
-    $cleanupCmd = "pkill -f " . escapeshellarg('R.*rmarkdown::render.*' . preg_quote(basename((string)$markdown_path_file))) . " 2>/dev/null || true";
-    shell_exec($cleanupCmd);
-
     // Ensure clean environment variable state
     if (is_dir($pandocDirectory)) {
         putenv("RSTUDIO_PANDOC=" . $pandocDirectory);
         $response['debug_RSTUDIO_PANDOC_SET'] = getenv('RSTUDIO_PANDOC');
-        $response['debug_environment_cleanup'] = 'Process cleanup executed';
     } else {
         error_log("convert_md.php: Specified pandoc directory for RSTUDIO_PANDOC ('" . $pandocDirectory . "') not found.");
     }
@@ -339,36 +355,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Helper: resolve cover path/URL to local file (if exists)
     function resolve_cover_path_for_html($val, $docDir)
     {
-        if (empty($val)) return null;
-        $candidate = $val;
-        if (preg_match('/[?&]path=([^&]+)/', $candidate, $m)) {
-            $candidate = urldecode($m[1]);
-        }
-        if (preg_match('#https?://[^/]+(/.+)$#', $candidate, $m)) {
-            $candidate = $m[1];
-        }
-        $candidate = ltrim($candidate, '/');
-        $appRoot = defined('APP_ROOT') ? rtrim(APP_ROOT, '/') : null;
-        $variants = [$candidate];
-        $decoded = $candidate;
-        for ($i = 0; $i < 3; $i++) {
-            $next = urldecode($decoded);
-            if ($next === $decoded) break;
-            $decoded = $next;
-            $variants[] = $decoded;
-        }
-        $paths = [];
-        foreach ($variants as $cand) {
-            if ($appRoot) $paths[] = $appRoot . '/' . $cand;
-            $paths[] = $docDir . '/' . $cand;
-            $paths[] = '/' . $cand;
-        }
-        foreach ($paths as $p) {
-            if ($p && file_exists($p)) {
-                return realpath($p) ?: $p;
-            }
-        }
-        return null;
+        return resolve_cover_path($val, $docDir);
     }
 
     // Resolve a cover path for PDF merge; accepts relative paths, app-rooted paths, or full URLs
@@ -392,6 +379,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $decoded = $next;
             $variants[] = $decoded;
         }
+        if (str_starts_with($decoded, 'cover/')) {
+            $localRoot = realpath($docDir . '/cover');
+            $local = $localRoot ? realpath($docDir . '/' . $decoded) : false;
+            return $local && str_starts_with($local, $localRoot . DIRECTORY_SEPARATOR) && is_file($local) ? $local : null;
+        }
+        // A catalog cover URL describes the author's saved output. Once copied into
+        // a user's document, only that document's own cover may be used.
+        if (preg_match('#(?:^|/)docs_factory/(?:authorfiles|userfiles)/[^/]+/(?:(?:templates|documents)/[^/]+/cover|cover_templates)/(.+)$#i', $decoded, $cover)) {
+            $localRoot = realpath($docDir . '/cover');
+            $local = $localRoot ? realpath($localRoot . '/' . $cover[1]) : false;
+            if ($local && str_starts_with($local, $localRoot . DIRECTORY_SEPARATOR) && is_file($local)) {
+                return $local;
+            }
+            if (preg_match('#(?:^|/)docs_factory/userfiles/[^/]+/documents/#', str_replace('\\', '/', $docDir))) {
+                return null;
+            }
+        }
         $paths = [];
         foreach ($variants as $cand) {
             if ($appRoot) $paths[] = $appRoot . '/' . $cand;
@@ -407,10 +411,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     // Make the vector cover self-contained for offline PDF conversion and Word.
-    function prepare_cover_svg($svgPath, $docDir, $preferredPhotoPath = null)
+    function prepare_cover_svg($svgPath, $docDir, $preferredPhotoPath = null, $sourceXml = null)
     {
         if (!$svgPath || !file_exists($svgPath)) return null;
-        $svgXml = @file_get_contents($svgPath);
+        $svgXml = $sourceXml ?? @file_get_contents($svgPath);
         if ($svgXml === false || $svgXml === '') return null;
         $inlinedCount = 0;
         $missedCount = 0;
@@ -537,6 +541,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     function resolve_cover_svg($coverMeta, $docDir)
     {
+        if (isset($coverMeta['_runtime_svg'])) {
+            return is_file($coverMeta['_runtime_svg']) ? $coverMeta['_runtime_svg'] : null;
+        }
         $candidates = [$coverMeta['output_svg'] ?? null];
         if (!empty($coverMeta['template'])) {
             $candidates[] = 'cover/' . basename($coverMeta['template']);
@@ -545,6 +552,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $path = resolve_cover_path($candidate, $docDir);
             if ($path && strtolower(pathinfo($path, PATHINFO_EXTENSION)) === 'svg') {
                 return $path;
+            }
+            if ($candidate && $candidate === ($coverMeta['output_svg'] ?? null)
+                && preg_match('#(?:^|/)docs_factory/userfiles/[^/]+/documents/#', str_replace('\\', '/', $docDir))) {
+                return null;
             }
         }
         return null;
@@ -850,6 +861,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     function resolve_cover_pdf_for_prepend($coverMeta, $docDir)
     {
+        if (isset($coverMeta['_runtime_svg'])) {
+            $pdf = convert_cover_asset_to_pdf($coverMeta['_runtime_svg']);
+            if (!$pdf) throw new RuntimeException('The current cover artwork could not be rendered.');
+            return $pdf;
+        }
         // Render the saved SVG first to preserve vector text and artwork.
         $candidates = [
             resolve_cover_svg($coverMeta, $docDir),
@@ -907,7 +923,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             if (!$frontPdf) throw new RuntimeException('The front cover could not be loaded. Save it before publishing a cover back.');
             // Do not fall back to a possibly stale sibling when saved back artwork is broken.
-            $backSvg = resolve_cover_path($back['output_svg'], $docDir);
+            $backSvg = isset($back['_runtime_svg'])
+                ? resolve_cover_svg($back, $docDir)
+                : resolve_cover_path($back['output_svg'], $docDir);
             if (!$backSvg || strtolower(pathinfo($backSvg, PATHINFO_EXTENSION)) !== 'svg') {
                 throw new RuntimeException('The saved cover-back SVG is missing. Save Publication Properties again.');
             }
@@ -917,6 +935,66 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } finally {
             if (!empty($frontPdf['is_temp'])) unlink($frontPdf['path']);
             if (!empty($backPdf['is_temp'])) unlink($backPdf['path']);
+        }
+    }
+
+    if (isset($_POST['runtime_cover_patches'])) {
+        $runtimeCoverDir = null;
+        try {
+            $updates = json_decode((string)$_POST['runtime_cover_patches'], true, 64, JSON_THROW_ON_ERROR);
+            if (!is_array($updates) || array_diff(array_keys($updates), ['front', 'back'])
+                || !$updates || (isset($updates['front']) && !is_array($updates['front']))
+                || $coverMeta['enabled'] === false
+                || (isset($updates['back']) && !is_array($updates['back']))
+                || (!$coverBack && isset($updates['back']))
+                || !in_array($outputFileExtension, ['pdf', 'html', 'docx'], true)) {
+                throw new RuntimeException('Invalid current cover artwork request.');
+            }
+            $runtimeCoverDir = rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR
+                . 'hoakit-cover-' . bin2hex(random_bytes(16));
+            if (!mkdir($runtimeCoverDir, 0700)) throw new RuntimeException('Cannot create private cover staging.');
+            register_shutdown_function(static function () use ($runtimeCoverDir): void {
+                foreach (['front.svg', 'back.svg', 'front.png', 'front.jpg'] as $name) {
+                    $path = $runtimeCoverDir . DIRECTORY_SEPARATOR . $name;
+                    if (is_file($path) && !unlink($path)) error_log('[cover] Cannot clean staged artwork: ' . $path);
+                }
+                if (is_dir($runtimeCoverDir) && !rmdir($runtimeCoverDir)) {
+                    error_log('[cover] Cannot remove private staging directory: ' . $runtimeCoverDir);
+                }
+            });
+            $docDir = dirname($originalInputPath);
+            foreach (['front', 'back'] as $side) {
+                if (!isset($updates[$side])) continue;
+                $metadata = $side === 'front' ? $coverMeta : $coverBack;
+                $source = resolve_cover_svg($metadata, $docDir);
+                $original = $source ? file_get_contents($source) : false;
+                $prepared = $source && $original !== false ? prepare_cover_svg($source, $docDir, null, $original) : null;
+                if ($original === false || $prepared === null) {
+                    throw new RuntimeException('The saved ' . $side . ' cover artwork could not be loaded.');
+                }
+                $rendered = CoverTextPatches::apply($original, $prepared, $updates[$side]);
+                $target = $runtimeCoverDir . DIRECTORY_SEPARATOR . $side . '.svg';
+                if (file_put_contents($target, $rendered, LOCK_EX) === false) {
+                    throw new RuntimeException('The current ' . $side . ' cover artwork could not be staged.');
+                }
+                if ($side === 'front') $coverMeta['_runtime_svg'] = $target;
+                else $coverBack['_runtime_svg'] = $target;
+            }
+            if ($outputFileExtension === 'docx' && isset($coverMeta['_runtime_svg'])) {
+                $raster = rasterize_cover_svg_for_docx($coverMeta['_runtime_svg'], $docDir);
+                if (!$raster) throw new RuntimeException('The current Word cover could not be rendered. Check the cover artwork and try again.');
+                $rasterPath = $runtimeCoverDir . DIRECTORY_SEPARATOR . 'front.' . $raster['ext'];
+                if (!rename($raster['path'], $rasterPath)) {
+                    if (is_file($raster['path'])) unlink($raster['path']);
+                    throw new RuntimeException('The current Word cover could not be staged.');
+                }
+                $runtimeDocxCoverRaster = ['path' => $rasterPath, 'ext' => $raster['ext']];
+            }
+        } catch (RuntimeException | JsonException $error) {
+            $response['message'] = $error->getMessage();
+            cover_log('Current cover preparation failed: ' . $error->getMessage());
+            echo json_encode($response);
+            exit;
         }
     }
 
@@ -1292,6 +1370,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!copy($rInputPath, $paletteTemp)) {
             error_log("convert_md.php: Failed to create palette temporary file: $paletteTemp");
         } else {
+            if (($publish_config['cleanup_config']['auto_cleanup_enabled'] ?? true)
+                && preg_match('/^temp_hoakit_[a-f0-9]{32}_.+\.Rmd$/i', $safeBasename)) {
+                register_shutdown_function(static function () use ($paletteTemp): void {
+                    if (is_file($paletteTemp) && !unlink($paletteTemp)) {
+                        error_log('convert_md.php: Failed to clean palette temporary file: ' . $paletteTemp);
+                    }
+                });
+            }
             $needsTemporaryFile = true;
             $rInputPath = $paletteTemp;
             $originalInputPath = $markdown_path_file; // ensure rename logic uses original name
@@ -1359,7 +1445,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             error_log("convert_md.php: [ENV-ERROR] RSTUDIO_PANDOC not properly set: '$pandocEnv'");
             $response['status'] = 'error';
             $response['message'] = 'Environment configuration error. Please try again.';
-            if (isset($lockFile) && file_exists($lockFile)) unlink($lockFile);
             echo json_encode($response);
             exit;
         }
@@ -2329,27 +2414,6 @@ LUA;
     useConfiguredTex();
     log_debug_msg("[ENV] TeX bin folder: " . (TEX_BIN_DIR ?: 'none found'));
 
-    // File lock management - prevent concurrent conversions of same file
-    $lockFile = dirname($markdown_path_file) . '/.conversion_' . basename($markdown_path_file) . '.lock';
-    global $globalLockFile;
-    $globalLockFile = $lockFile; // Set global for shutdown cleanup
-
-    if (file_exists($lockFile)) {
-        $lockAge = time() - filemtime($lockFile);
-        if ($lockAge > 60) { // 1 minute - cleanup stale locks (reduced from 5 minutes for faster retry)
-            unlink($lockFile);
-            log_verbose_msg("Removed stale lock file (age: {$lockAge}s)");
-        } else {
-            $response['status'] = 'error';
-            $response['message'] = 'Document conversion already in progress. Please try again in a moment.';
-            log_verbose_msg("Active lock detected, conversion blocked (age: {$lockAge}s)");
-            echo json_encode($response);
-            exit;
-        }
-    }
-    file_put_contents($lockFile, time());
-    log_debug_msg("Lock file created: " . basename($lockFile));
-
     // Change to the directory of the input file so relative paths work
     $original_dir = getcwd();
     chdir(dirname($markdown_path_file));
@@ -2471,14 +2535,6 @@ LUA;
         foreach ($exec_output as $line) {
             log_debug_msg("[EXEC-OUTPUT] " . $line);
         }
-    }
-
-    // Cleanup lock file immediately after execution
-    if (isset($lockFile) && file_exists($lockFile)) {
-        unlink($lockFile);
-        global $globalLockFile;
-        $globalLockFile = null; // Clear global to prevent double cleanup
-        log_debug_msg("Lock file cleaned up after execution");
     }
 
     $exec_end = microtime(true);
@@ -3047,19 +3103,6 @@ $(document).ready(function() {
                 } else {
                     log_debug_msg("Failed to rename palette output " . $paletteOutputPathHyphens . " to " . $desiredOutputPath);
                 }
-            } elseif (!$coverOnlyPdf && !$coverBack) {
-                // Fallback: glob any palette_*.<ext> in the directory and rename the first found
-                $paletteGlob = glob(dirname($markdown_path_file) . '/palette_*.' . $outputFileExtension);
-                if (!empty($paletteGlob)) {
-                    $found = $paletteGlob[0];
-                    if (rename($found, $desiredOutputPath)) {
-                        log_verbose_msg("Renamed palette output (fallback) " . basename($found) . " to " . basename($desiredOutputPath));
-                        $actualOutputFileName = basename($desiredOutputPath);
-                        $paletteRenamed = true;
-                    } else {
-                        log_debug_msg("Failed to rename palette output (fallback) " . $found . " to " . $desiredOutputPath);
-                    }
-                }
             }
 
             // Handle hyphenated outputs (spaces -> hyphens) as before
@@ -3116,6 +3159,9 @@ $(document).ready(function() {
                             if ($merged) {
                                 cover_log('Cover PDF prepended successfully: ' . basename($coverPdf));
                             } else {
+                                if (isset($coverMeta['_runtime_svg'])) {
+                                    throw new RuntimeException('The current cover could not be added to the PDF.');
+                                }
                                 cover_log('Cover PDF merge skipped or failed (cover=' . ($coverPdf ?: 'none') . ').');
                             }
 
@@ -3132,6 +3178,7 @@ $(document).ready(function() {
 
             // Sanitize DOCX XML to escape bare ampersands that can corrupt Word docs
             if ($outputFileExtension === 'docx') {
+                $runtimeDocxCoverInserted = false;
                 $docxPath = isset($actualOutputPath) ? $actualOutputPath : (dirname($markdown_path_file) . '/' . $actualOutputFileName);
                 $actualOutputPath = $docxPath;
                 if (file_exists($docxPath)) {
@@ -3307,7 +3354,7 @@ $(document).ready(function() {
                                         $coverImageExt = null;
                                         $coverSvgPath = resolve_cover_svg($coverMeta, $docDir);
                                         $coverSvgXml = $coverSvgPath ? prepare_cover_svg($coverSvgPath, $docDir) : null;
-                                        $coverRasterTemp = null;
+                                        $coverRasterTemp = $runtimeDocxCoverRaster ?? null;
 
                                         // Saved raster assets remain available if SVG rendering is unavailable.
                                         $pickCoverImage = function () use (&$coverMeta, $docDir) {
@@ -3338,18 +3385,21 @@ $(document).ready(function() {
                                             return null;
                                         };
 
-                                        if ($coverSvgXml !== null) {
-                                            $coverRasterTemp = rasterize_cover_svg_for_docx($coverSvgPath, $docDir);
-                                            $coverImagePath = $coverRasterTemp['path'] ?? null;
+                                        if ($coverRasterTemp && !is_file($coverRasterTemp['path'])) {
+                                            $coverRasterTemp = null;
                                         }
-                                        if (!$coverImagePath) $coverImagePath = $pickCoverImage();
+                                        if ($coverSvgXml !== null && !$coverRasterTemp && !isset($coverMeta['_runtime_svg'])) {
+                                            $coverRasterTemp = rasterize_cover_svg_for_docx($coverSvgPath, $docDir);
+                                        }
+                                        $coverImagePath = $coverRasterTemp['path'] ?? null;
+                                        if (!$coverImagePath && !isset($coverMeta['_runtime_svg'])) $coverImagePath = $pickCoverImage();
                                         if ($coverImagePath) {
                                             $coverImageExt = strtolower(pathinfo($coverImagePath, PATHINFO_EXTENSION));
                                             cover_log('DOCX ZIP prepend: raster candidate selected ' . $coverImagePath . ' ext=' . $coverImageExt);
                                         } else {
                                             cover_log('DOCX ZIP prepend: no raster candidate found in output_jpg/output_path/template cover folder.');
                                         }
-                                        if (!$coverImagePath && !empty($coverMeta['output_pdf'])) {
+                                        if (!$coverImagePath && !isset($coverMeta['_runtime_svg']) && !empty($coverMeta['output_pdf'])) {
                                             $coverPdfPath = resolve_cover_path($coverMeta['output_pdf'], $docDir);
                                             if ($coverPdfPath && file_exists($coverPdfPath)) {
                                                 $tmpJpg = tempnam(sys_get_temp_dir(), 'cover_docx_');
@@ -3479,23 +3529,35 @@ $(document).ready(function() {
 
                                                     $body->insertBefore($coverBreak, $firstBodyChild);
                                                     $body->insertBefore($coverPara, $coverBreak);
+                                                    $runtimeDocxCoverInserted = $coverSvgXml !== null;
                                                     log_debug_msg('DOCX cover page prepended from: ' . basename($coverImagePath));
                                                 }
-                                                $zip->addFromString('word/_rels/document.xml.rels', $relsDom->saveXML());
+                                                if (!$zip->addFromString('word/_rels/document.xml.rels', $relsDom->saveXML())) {
+                                                    $runtimeDocxCoverInserted = false;
+                                                }
                                             }
                                         }
                                     }
 
-                                    $zip->addFromString('word/document.xml', $docDom->saveXML());
+                                    if (!$zip->addFromString('word/document.xml', $docDom->saveXML())) {
+                                        $runtimeDocxCoverInserted = false;
+                                    }
                                 }
                             }
                         }
-                        $zip->close();
+                        if (!$zip->close()) $runtimeDocxCoverInserted = false;
                     }
                 }
             }
             //} else {
             $response['message'] = 'Pandoc conversion completed successfully.';
+        }
+
+        if ($outputFileExtension === 'docx' && isset($coverMeta['_runtime_svg'])
+            && empty($runtimeDocxCoverInserted)) {
+            $response['success'] = false;
+            $response['message'] = 'The current Word cover could not be added to the document. Please try publishing again.';
+            cover_log($response['message']);
         }
 
         if ($coverOnlyPdf) {
@@ -3605,20 +3667,6 @@ $(document).ready(function() {
                 }
             }
         }
-        if ($response['success'] && $isAuthorMode && !$isProof &&
-            in_array($outputFormatKey, ['docx', 'pdf'], true) && !empty($_POST['publicationEntryFile'])) {
-            try {
-                require_once __DIR__ . '/publications_manifest.php';
-                guardCatalogWritePaths([dirname($markdown_path_file) . '/examples'], $path_authorfiles,
-                    (int)($_SESSION['author_id'] ?? $_SESSION['uid'] ?? 0));
-                savePublicationExampleOutput(dirname($markdown_path_file), (string)$_POST['publicationEntryFile'],
-                    $actualOutputPath, $outputFormatKey);
-            } catch (Exception $e) {
-                $response['success'] = false;
-                $response['message'] = 'Output was generated, but its downloadable copy could not be saved: ' . $e->getMessage();
-                error_log('convert_md.php: ' . $response['message']);
-            }
-        }
         $response['output_file'] = $response['success']
             ? dirname($markdownFileRelativePath) . '/' . $actualOutputFileName : null;
     } else {
@@ -3668,14 +3716,6 @@ $(document).ready(function() {
         'start_time' => date('Y-m-d H:i:s.u', $conversion_start_time),
         'end_time' => date('Y-m-d H:i:s.u', $conversion_end_time)
     ];
-
-    // Final cleanup before response
-    if (isset($lockFile) && file_exists($lockFile)) {
-        unlink($lockFile);
-        global $globalLockFile;
-        $globalLockFile = null; // Clear global to prevent double cleanup
-        log_debug_msg("Final lock cleanup completed");
-    }
 
     header('Content-Type: application/json');   // Set the content type to JSON
     ob_clean(); // Clear any previous output

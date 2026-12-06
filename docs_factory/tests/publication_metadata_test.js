@@ -23,6 +23,7 @@ const context = vm.createContext({
     Logger: { debug() {} },
     jsyaml: yaml,
     FormData,
+    crypto: require('node:crypto').webcrypto,
     getFileDetails: () => ({ dirName: 'Handbook', baseName: 'Customized_Handbook' }),
     getCurrentModeForStorage: () => 'author',
     isPublicationPreparationRebuildRequested: () => false,
@@ -57,7 +58,7 @@ const context = vm.createContext({
         }
         assert.equal(form.get('action'), 'prepareRmdFile');
         preparedRequest = form;
-        return { ok: true, json: async () => ({ success: true, rmdPathForConversion: 'Handbook/Customized_Handbook.Rmd' }) };
+        return { ok: true, json: async () => ({ success: true, rmdPathForConversion: form.get('outputRmdFileRelativePath') }) };
     },
 });
 context.window = context;
@@ -73,6 +74,7 @@ function loadSection(source, start, end) {
 loadSection(profiler, 'function findBalancedExpressions(', '// Build fix queue');
 loadSection(profiler, 'function expressionFieldValue(', '// Helper function to call Symfony processor');
 loadSection(profiler, 'function syncPublicationMetadataFieldsFromYaml(', '// Load publication metadata from YAML');
+loadSection(publish, 'function publicationProfileFingerprint(', 'async function requestPublicationAssemblyCache(');
 loadSection(publish, 'async function prepareFileForConversion(', '// Race condition detection');
 
 async function run() {
@@ -89,7 +91,23 @@ async function run() {
     yamlSource = '---\r\n' + yaml.dump(metadata).replace(/\n/g, '\r\n') + '\r\n---\r\n';
     const originalSource = yamlSource;
     const prepare = () => context.prepareFileForConversion({ markdownFile: 'Handbook/Customized_Handbook.md' }, null, 'test-association');
-    await prepare();
+    const firstPreparation = await prepare();
+    const secondPreparation = await prepare();
+    assert.equal(firstPreparation.profileFingerprint, context.publicationProfileFingerprint());
+    assert.notEqual(firstPreparation.path, secondPreparation.path, 'each publish uses its own prepared Rmd');
+    assert.match(firstPreparation.path, /^Handbook\/temp_hoakit_[a-f0-9]{32}_Customized_Handbook\.Rmd$/);
+    assert.equal(preparedRequest.get('isolatedPublish'), 'true');
+    let yamlSelection;
+    context.resolveYamlPathForMarkdown = source => {
+        yamlSelection = source;
+        return 'Handbook/Handbook_YAML.yaml';
+    };
+    await context.prepareFileForConversion({
+        markdownFile: 'Handbook/temp_hoakit_fixture_Handbook.md',
+        sourceMarkdownFile: 'Handbook/Registered Variant.md'
+    }, null, 'test-association');
+    assert.equal(yamlSelection, 'Handbook/Registered Variant.md',
+        'Test Publish resolves YAML from the registered entry, not its temporary file');
     let generated = yaml.load(preparedRequest.get('runtimeYamlContent').replace(/\n---$/, ''));
     assert.equal(fields.pub_title.value, 'RedWood Acres Directors Handbook');
     assert.equal(fields.pub_subtitle.value, 'An orientation and guide for operating RedWood Acres');
@@ -153,6 +171,102 @@ async function run() {
     yamlSource = 'title: Valid metadata\n';
     await assert.rejects(prepare(), /Invalid template settings/);
     assert.equal(preparedRequest, null, 'invalid settings never reach Rmd generation');
+
+    rejectSettings = false;
+    fields.assn_name.value = 'Current Association';
+    const fetchForMetadata = context.hoaFetch;
+    const fetchedCovers = [];
+    let changeProfileDuringCover = false;
+    let expectedCoverTitle = 'Current Association Directors Handbook';
+    let expectedProfile = 'Current Association';
+    context.window.location = { origin: 'https://local.test' };
+    context.URL = URL;
+    context.TextDecoder = TextDecoder;
+    context.crypto = require('node:crypto').webcrypto;
+    context.getAuthorID = () => '1';
+    context.buildAuthorDisplayString = (...parts) => parts.filter(Boolean).join(', ');
+    context.DOMParser = class {
+        parseFromString() {
+            return { documentElement: { localName: 'svg' }, querySelector: selector =>
+                selector === '#hoakit-overlays' ? { querySelector: () => ({}) } : null };
+        }
+    };
+    context.HOACoverEditor = class { dispose() {} };
+    context.HOACreateCoverEditorActions = () => ({
+        async prepareRuntimeCoverPatches(_svg, values, evaluateText) {
+            assert.equal(values.title, expectedCoverTitle);
+            assert.equal(await evaluateText('{assn_name}'), expectedProfile);
+            if (changeProfileDuringCover) fields.assn_name.value = 'Changed while publishing';
+            return [{ path: [0, 0], text_svg: '<text>fixture</text>' }];
+        }
+    });
+    context.hoaFetch = async (url, options) => {
+        if (options.body) return fetchForMetadata(url, options);
+        fetchedCovers.push(url);
+        const bytes = new TextEncoder().encode('<svg xmlns="http://www.w3.org/2000/svg"/>');
+        return { ok: true, arrayBuffer: async () => bytes.buffer };
+    };
+    yamlSource = yaml.dump({
+        ...metadata, cover_enabled: true,
+        cover: { output_svg: 'https://old.test/docs_factory/authorfiles/1/cover_templates/Front.svg' },
+        cover_back_enabled: true, cover_pages: [{ id: 'back', output_svg: 'cover/Back.svg' }]
+    });
+    const withCovers = await context.prepareFileForConversion(
+        { markdownFile: 'Handbook/Customized_Handbook.md', format: 'pdf' }, null, 'test-association');
+    assert.deepEqual(fetchedCovers, [
+        'https://local.test/docs_factory/authorfiles/1/templates/Handbook/cover/Front.svg',
+        'https://local.test/docs_factory/authorfiles/1/templates/Handbook/cover/Back.svg'
+    ], 'front and back are loaded from the current publication');
+    assert.ok(withCovers.runtimeCoverPatches.front.sha256 && withCovers.runtimeCoverPatches.back.sha256);
+    assert.equal(withCovers.runtimeCoverPatches.front.patches.length, 1);
+    yamlSource = yaml.dump({
+        ...metadata, cover_enabled: true, cover: { output_svg: 'cover/Front.svg' }
+    });
+    const wordCover = await context.prepareFileForConversion(
+        { markdownFile: 'Handbook/Customized_Handbook.md', format: 'docx' }, null, 'test-association');
+    assert.ok(wordCover.runtimeCoverPatches.front.sha256, 'Word receives current-profile cover patches');
+    for (const disabled of [{ cover_enabled: false }, { customize: false }, { customized: false }]) {
+        yamlSource = yaml.dump({ ...metadata, cover: { output_svg: 'cover/Front.svg' }, ...disabled });
+        const before = fetchedCovers.length;
+        const result = await context.prepareFileForConversion(
+            { markdownFile: 'Handbook/Customized_Handbook.md', format: 'docx' }, null, 'test-association');
+        assert.equal(result.runtimeCoverPatches, null);
+        assert.equal(fetchedCovers.length, before, 'disabled or fixed covers do not render profile patches');
+    }
+    yamlSource = yaml.dump({
+        ...metadata, cover_enabled: true,
+        cover: { output_svg: 'https://old.test/docs_factory/authorfiles/1/cover_templates/Front.svg' },
+        cover_back_enabled: true, cover_pages: [{ id: 'back', output_svg: 'cover/Back.svg' }]
+    });
+    changeProfileDuringCover = true;
+    preparedRequest = null;
+    await assert.rejects(context.prepareFileForConversion(
+        { markdownFile: 'Handbook/Customized_Handbook.md', format: 'pdf' }, null, 'test-association'),
+    /profile or publication changed/);
+    assert.equal(preparedRequest, null, 'changed profiles fail before preparing the document');
+    changeProfileDuringCover = false;
+    fields.assn_name.value = '';
+    expectedProfile = '';
+    expectedCoverTitle = '';
+    yamlSource = yaml.dump({
+        ...metadata, title: '{assn_name}', cover_enabled: true,
+        cover: { output_svg: 'cover/Front.svg', title: 'Old profile' }
+    });
+    await context.prepareFileForConversion(
+        { markdownFile: 'Handbook/Customized_Handbook.md', format: 'pdf' }, null, 'test-association');
+    fields.assn_name.value = 'Current Association';
+    const originalEvaluate = context.evaluateExpression;
+    context.evaluateExpression = async (...args) => {
+        const result = await originalEvaluate(...args);
+        fields.assn_name.value = 'Changed during metadata';
+        return result;
+    };
+    preparedRequest = null;
+    await assert.rejects(context.prepareFileForConversion(
+        { markdownFile: 'Handbook/Customized_Handbook.md', format: 'pdf' }, null, 'test-association'),
+    /profile changed while preparing/);
+    assert.equal(preparedRequest, null, 'profile changes during metadata resolution fail before document preparation');
+    context.evaluateExpression = originalEvaluate;
 
     let titlePage = false;
     let savedYaml;

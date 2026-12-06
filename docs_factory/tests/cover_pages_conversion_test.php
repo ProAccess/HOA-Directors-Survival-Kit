@@ -18,14 +18,14 @@ function checkConversion(bool $condition, string $message): void
     echo "PASS $message\n";
 }
 
-function convertFixture(string $format = 'pdf', ?string $rBinary = null, bool $authorMode = true): array
+function convertFixture(string $format = 'pdf', ?string $rBinary = null, bool $authorMode = true, string $input = 'Fixture.Rmd'): array
 {
     global $root, $name, $sessionDir;
     $bootstrap = 'session_save_path(' . var_export($sessionDir, true) . ');'
         . 'session_id("fixture"); session_start();'
         . '$_SESSION = ["login"=>true, "uid"=>1, "author_id"=>"1", "is_author"=>true, "is_author_mode"=>true]; session_write_close();'
         . '$_SERVER["REQUEST_METHOD"]="POST"; $_SERVER["HTTP_HOST"]="proaccess:8890";'
-        . '$_POST=' . var_export(['assn_ID' => $authorMode ? '1' : $name, 'markdownFile' => "$name/Fixture.Rmd",
+        . '$_POST=' . var_export(['assn_ID' => $authorMode ? '1' : $name, 'markdownFile' => "$name/$input",
             'format' => $format, 'isAuthorMode' => $authorMode ? 'true' : 'false', 'legal_optimization' => 'false'], true) . ';'
         . 'chdir(' . var_export($root . '/docs_factory/utilities', true) . '); include "convert_md.php";';
     $stderr = tmpfile();
@@ -151,17 +151,26 @@ try {
     $failed = convertFixture();
     checkConversion(!$failed['success'], 'cover-only endpoint also reports mismatched page sizes');
     checkConversion(file_get_contents("$dir/Fixture.pdf") === $before, 'cover-only failure preserves the previous published PDF');
+
+    $isolatedInput = 'temp_hoakit_' . bin2hex(random_bytes(16)) . '_Fixture.Rmd';
+    file_put_contents("$dir/$isolatedInput", fixtureYaml(false) . "\n# Isolated body\n\nISOLATED CONTENT.\n");
+    file_put_contents("$dir/palette_unrelated.Rmd", 'keep');
+    $isolated = convertFixture('pdf', null, true, $isolatedInput);
+    checkConversion($isolated['success'] && !file_exists("$dir/palette_$isolatedInput"),
+        'successful isolated PDF conversion cleans its palette input');
+    $failedIsolated = convertFixture('pdf', '/usr/bin/false', true, $isolatedInput);
+    checkConversion(!$failedIsolated['success'] && !file_exists("$dir/palette_$isolatedInput")
+        && file_get_contents("$dir/palette_unrelated.Rmd") === 'keep',
+        'failed isolated PDF conversion cleans only its own palette input');
 } finally {
     foreach ([$dir, $normalDir] as $fixtureDir) {
         if (!is_dir($fixtureDir)) continue;
-        foreach (new DirectoryIterator($fixtureDir) as $entry) {
-            if ($entry->isFile()) unlink($entry->getPathname());
-        }
-        foreach (['cover', 'css-md'] as $folder) {
-            foreach (new DirectoryIterator("$fixtureDir/$folder") as $entry) {
-                if ($entry->isFile()) unlink($entry->getPathname());
-            }
-            rmdir("$fixtureDir/$folder");
+        $entries = new RecursiveIteratorIterator(
+            new RecursiveDirectoryIterator($fixtureDir, FilesystemIterator::SKIP_DOTS),
+            RecursiveIteratorIterator::CHILD_FIRST
+        );
+        foreach ($entries as $entry) {
+            $entry->isDir() && !$entry->isLink() ? rmdir($entry->getPathname()) : unlink($entry->getPathname());
         }
         rmdir($fixtureDir);
     }

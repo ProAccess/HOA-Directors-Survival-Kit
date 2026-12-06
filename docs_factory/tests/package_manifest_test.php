@@ -29,6 +29,9 @@ $yaml = "title: '{assn_name} Binder'\nsubtitle: Cover Inserts\ndescription: A us
 file_put_contents($root . '/Binder/_publications.json', json_encode($manifest));
 file_put_contents($root . '/Binder/Cover Inserts.md', "# Cover\n");
 file_put_contents($root . '/Binder/Spine.md', "# Spine\n");
+file_put_contents($root . '/Binder/Customized_Cover Inserts.md', "Test profile data\n");
+file_put_contents($root . '/Binder/Customized_Spine.md', "Another test profile\n");
+file_put_contents($root . '/Binder/Customized_Notes.md', "Reusable included notes\n");
 file_put_contents($root . '/Binder/Cover_Inserts_YAML.yaml', $yaml);
 file_put_contents($root . '/Binder/Spine_YAML.yaml', "title: Spine\n");
 file_put_contents($root . '/Binder/Binder_YAML.yaml', "title: Wrong metadata\ndescription: ''\n");
@@ -101,6 +104,14 @@ try {
     checkPackage($zip->getFromName('_publications.json') === json_encode($manifest), 'ZIP includes manifest without modification');
     checkPackage($zip->getFromName('Cover_Inserts_YAML.yaml') === $yaml, 'ZIP preserves complete source YAML');
     checkPackage($zip->getFromName('Spine_YAML.yaml') !== false, 'ZIP includes secondary publication YAML');
+    checkPackage($zip->locateName('Customized_Cover Inserts.md') === false &&
+        $zip->locateName('Customized_Spine.md') === false &&
+        !file_exists($package . '/Customized_Cover Inserts.md') &&
+        !file_exists($package . '/Customized_Spine.md'),
+        'temporary test-published Markdown for every variant is excluded from folder and ZIP');
+    checkPackage($zip->getFromName('Customized_Notes.md') === "Reusable included notes\n" &&
+        file_get_contents($root . '/Binder/Customized_Cover Inserts.md') === "Test profile data\n",
+        'unrelated source Markdown and original test files remain unchanged');
     checkPackage($zip->getFromName('template-settings.json') === $settingsDefinition, 'ZIP includes the validated settings definition without modification');
     foreach (['images-md', 'css-md', 'examples/images-md', 'examples/css-md'] as $folder) {
         checkPackage($zip->getFromName($folder . '/asset.txt') === 'retained resource' &&
@@ -131,7 +142,241 @@ try {
         !in_array($package . '/examples/images-md/._asset.txt', $zipCandidates, true),
         'final ZIP iterator also excludes metadata arriving after resources were copied');
 
-    mkdir($root . '/Binder/examples');
+    mkdir($root . '/Binder/cover');
+    $coverPath = $root . '/Binder/cover/Front.svg';
+    $renderedCover = '<svg xmlns="http://www.w3.org/2000/svg"><g id="hoakit-overlays">'
+        . '<text id="Title" data-cover-template-placeholder="{assn_name}" data-text="Test association" '
+        . 'data-cover-original-text="Test association" transform="translate(5 8)">Test association</text></g></svg>';
+    file_put_contents($coverPath, $renderedCover);
+    $previousZipHash = hash_file('sha256', $result['zip_path']);
+    $blocked = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
+    checkPackage(!$blocked['success'] && str_contains($blocked['message'], 'test-profile text')
+        && hash_file('sha256', $result['zip_path']) === $previousZipHash
+        && file_get_contents($coverPath) === $renderedCover,
+        'rendered cover text blocks packaging without changing the prior package or source');
+    file_put_contents($root . '/Binder/cover/Front.pdf', 'test-profile PDF');
+    $coverUpdates = ['Front.svg' => [
+        'sha256' => hash('sha256', $renderedCover),
+        'patches' => [['path' => [0, 0], 'template_text' => '{assn_name}',
+            'template_placeholder' => '{assn_name}',
+            'text_svg' => '<text xmlns="http://www.w3.org/2000/svg" transform="translate(5 8)">{assn_name}</text>']]
+    ]];
+    $preparedPackage = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md', null, $coverUpdates);
+    checkPackage($preparedPackage['success'], 'validated reusable cover patches permit packaging');
+    $preparedCover = file_get_contents($preparedPackage['package_info']['package_path'] . '/cover/Front.svg');
+    checkPackage(str_contains($preparedCover, '{assn_name}') && !str_contains($preparedCover, 'Test association')
+        && str_contains($preparedCover, 'translate(5 8)')
+        && !file_exists($preparedPackage['package_info']['package_path'] . '/cover/Front.pdf')
+        && file_get_contents($coverPath) === $renderedCover
+        && file_get_contents($root . '/Binder/cover/Front.pdf') === 'test-profile PDF',
+        'package contains the reusable design without rendered siblings, preserving author files');
+    $previousZipHash = hash_file('sha256', $preparedPackage['zip_path']);
+    $staleUpdates = $coverUpdates;
+    $staleUpdates['Front.svg']['sha256'] = str_repeat('0', 64);
+    $stale = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md', null, $staleUpdates);
+    checkPackage(!$stale['success'] && hash_file('sha256', $preparedPackage['zip_path']) === $previousZipHash,
+        'stale cover patches cannot replace the previous package');
+    unlink($root . '/Binder/cover/Front.pdf');
+    $reusableCover = str_replace('Test association', '{assn_name}', $renderedCover);
+    file_put_contents($coverPath, str_replace('>{assn_name}</text>', '>Test association</text>', $reusableCover));
+    $blocked = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
+    checkPackage(!$blocked['success'] && str_contains($blocked['message'], 'test-profile text'),
+        'placeholder metadata cannot hide rendered visible cover text');
+    $groupSource = '<text xmlns="http://www.w3.org/2000/svg" data-text="{assn_name}"><tspan>{assn_name}</tspan></text>';
+    file_put_contents($coverPath, '<svg xmlns="http://www.w3.org/2000/svg"><g id="hoakit-overlays"><g>'
+        . '<text data-cover-template-node="' . htmlspecialchars($groupSource, ENT_QUOTES | ENT_XML1, 'UTF-8')
+        . '" data-text="Test association"><tspan>Test association</tspan></text></g></g></svg>');
+    $blocked = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
+    checkPackage(!$blocked['success'] && str_contains($blocked['message'], 'test-profile text'),
+        'rendered grouped text blocks packaging');
+    $legacy = '<svg xmlns="http://www.w3.org/2000/svg"><g id="hoakit-overlays">'
+        . '<text id="Title" data-text="Test association">Test association</text></g></svg>';
+    file_put_contents($coverPath, $legacy);
+    $blocked = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
+    checkPackage(!$blocked['success'] && str_contains($blocked['message'], 'legacy cover contains rendered text')
+        && hash_file('sha256', $result['zip_path']) === $previousZipHash,
+        'legacy named fields without provenance cannot package rendered profile text');
+    file_put_contents($coverPath, str_replace('Test association', 'Title', $legacy));
+    file_put_contents($root . '/Binder/cover/Front.pdf', 'test-profile PDF');
+    $blocked = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
+    checkPackage(!$blocked['success'] && str_contains($blocked['message'], 'rendered PDF or image'),
+        'legacy placeholders also protect against rendered cover siblings');
+    unlink($root . '/Binder/cover/Front.pdf');
+    file_put_contents($coverPath, $reusableCover);
+    file_put_contents($root . '/Binder/cover/Front.pdf', 'test-profile PDF');
+    $blocked = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
+    checkPackage(!$blocked['success'] && str_contains($blocked['message'], 'rendered PDF or image')
+        && hash_file('sha256', $result['zip_path']) === $previousZipHash,
+        'rendered cover siblings block packaging without changing the prior package');
+    unlink($root . '/Binder/cover/Front.pdf');
+    $cleanResult = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
+    checkPackage($cleanResult['success']
+        && file_get_contents($cleanResult['package_info']['package_path'] . '/cover/Front.svg') === $reusableCover,
+        'clean reusable cover retains its expression and design in the package');
+    unlink($coverPath);
+    rmdir($root . '/Binder/cover');
+
+    $temporaryOne = 'temp_hoakit_' . str_repeat('a', 32) . '_Spine.md';
+    $temporaryTwo = 'temp_hoakit_' . str_repeat('b', 32) . '_Spine.md';
+    writeTestPublishTemporary($root . '/Binder', $temporaryOne, 'First profile');
+    writeTestPublishTemporary($root . '/Binder', $temporaryTwo, 'Second profile');
+    try {
+        writeTestPublishTemporary($root . '/Binder', $temporaryOne, 'Replacement');
+        throw new RuntimeException('An existing temporary file was replaced.');
+    } catch (RuntimeException $error) {
+        checkPackage(str_contains($error->getMessage(), 'without replacing') &&
+            file_get_contents($root . '/Binder/' . $temporaryOne) === 'First profile' &&
+            file_get_contents($root . '/Binder/' . $temporaryTwo) === 'Second profile',
+            'concurrent Test Publish files are isolated and cannot overwrite existing content');
+    }
+    file_put_contents($root . '/Binder/' . substr($temporaryOne, 0, -3) . '.pdf', 'Temporary output');
+    $currentResources = substr($temporaryOne, 0, -3) . ' cover_files';
+    $staleResources = substr($temporaryTwo, 0, -3) . '_files';
+    mkdir($root . '/Binder/' . $currentResources);
+    mkdir($root . '/Binder/' . $staleResources);
+    file_put_contents($root . '/Binder/' . $currentResources . '/script.js', 'current dependency');
+    file_put_contents($root . '/Binder/' . $staleResources . '/script.js', 'stale dependency');
+    file_put_contents($root . '/Binder/Spine.html', '<script src="' . rawurlencode($currentResources) . '/script.js"></script>');
+    $temporaryPackage = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
+    $packageDir = $temporaryPackage['package_info']['package_path'];
+    checkPackage($temporaryPackage['success'] && !file_exists($packageDir . '/' . $temporaryOne)
+        && !file_exists($packageDir . '/' . $temporaryTwo)
+        && !file_exists($packageDir . '/examples/' . substr($temporaryOne, 0, -3) . '.pdf'),
+        'active Test Publish inputs and outputs are excluded from the package');
+    checkPackage(is_file($packageDir . '/examples/' . $currentResources . '/script.js')
+        && !file_exists($packageDir . '/examples/' . $staleResources),
+        'only the current HTML example retains its temporary-named resource folder');
+    unlink($root . '/Binder/' . $currentResources . '/script.js');
+    unlink($root . '/Binder/' . $staleResources . '/script.js');
+    rmdir($root . '/Binder/' . $currentResources);
+    rmdir($root . '/Binder/' . $staleResources);
+    unlink($root . '/Binder/Spine.html');
+    file_put_contents($root . '/Binder/Spine.pdf', 'Previous output');
+    try {
+        replacePreparedPublishOutput($root . '/Binder', substr($temporaryOne, 0, -3) . '.pdf', 'Cover Inserts.pdf');
+        throw new RuntimeException('An unrelated output was accepted.');
+    } catch (RuntimeException $error) {
+        checkPackage(str_contains($error->getMessage(), 'does not match')
+            && is_file($root . '/Binder/' . substr($temporaryOne, 0, -3) . '.pdf'),
+            'a temporary output cannot replace a different publication');
+    }
+    replacePreparedPublishOutput($root . '/Binder', substr($temporaryOne, 0, -3) . '.pdf', 'Spine.pdf');
+    checkPackage(file_get_contents($root . '/Binder/Spine.pdf') === 'Temporary output',
+        'Test Publish replaces the prior output with a complete file');
+    try {
+        replacePreparedPublishOutput($root . '/Binder', substr($temporaryOne, 0, -3) . '.pdf', 'Spine.pdf');
+        throw new RuntimeException('Missing output was accepted.');
+    } catch (RuntimeException $error) {
+        checkPackage(str_contains($error->getMessage(), 'missing or invalid')
+            && file_get_contents($root . '/Binder/Spine.pdf') === 'Temporary output',
+            'a missing Test Publish output leaves the prior output intact');
+    }
+    $outputOne = substr($temporaryOne, 0, -3) . '.pdf';
+    $outputTwo = substr($temporaryTwo, 0, -3) . '.pdf';
+    file_put_contents($root . '/Binder/' . $outputOne, 'First run');
+    file_put_contents($root . '/Binder/' . $outputTwo, 'Second run');
+    $lockDir = \HOAKit\PublicationPreparationCache::directoryForStorageRoot($root) . '/output-locks';
+    if (!is_dir($lockDir)) mkdir($lockDir, 0700, true);
+    $lockPath = $lockDir . '/' . hash('sha256', realpath($root . '/Binder') . '/Spine.pdf') . '.lock';
+    $lock = fopen($lockPath, 'c');
+    if ($lock === false || !flock($lock, LOCK_EX)) throw new RuntimeException('Cannot set up concurrency test.');
+    $workerCode = 'require $argv[1]; require $argv[2]; replacePreparedPublishOutput($argv[3], $argv[4], "Spine.pdf", "Spine.md", $argv[5]);';
+    $workers = [];
+    foreach ([$outputOne, $outputTwo] as $outputName) {
+        $process = proc_open([PHP_BINARY, '-r', $workerCode, dirname(__DIR__, 2) . '/vendor/autoload.php',
+            dirname(__DIR__) . '/utilities/publications_manifest.php', $root . '/Binder', $outputName, $root],
+            [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+        if (!is_resource($process)) throw new RuntimeException('Cannot start publication worker.');
+        fclose($pipes[0]);
+        $workers[] = [$process, $pipes];
+    }
+    usleep(200000);
+    $bothWaiting = array_reduce($workers, static fn($waiting, $worker) =>
+        $waiting && proc_get_status($worker[0])['running'], true);
+    flock($lock, LOCK_UN);
+    fclose($lock);
+    foreach ($workers as [$process, $pipes]) {
+        $stdout = stream_get_contents($pipes[1]);
+        $stderr = stream_get_contents($pipes[2]);
+        fclose($pipes[1]);
+        fclose($pipes[2]);
+        if (proc_close($process) !== 0) throw new RuntimeException('Publication worker failed: ' . $stdout . $stderr);
+    }
+    checkPackage($bothWaiting && file_get_contents($root . '/Binder/Spine.pdf') ===
+        file_get_contents($root . '/Binder/examples/Spine.pdf'),
+        'concurrent Test Publish promotions serialize and leave matching output and download');
+    file_put_contents($root . '/Binder/' . $outputOne, 'New run');
+    unlink($root . '/Binder/Spine.pdf');
+    mkdir($root . '/Binder/Spine.pdf');
+    file_put_contents($root . '/Binder/examples/Spine.pdf', 'Previous download');
+    try {
+        replacePreparedPublishOutput($root . '/Binder', $outputOne, 'Spine.pdf', 'Spine.md', $root);
+        throw new RuntimeException('A directory was accepted as an output file.');
+    } catch (RuntimeException $error) {
+        checkPackage(str_contains($error->getMessage(), 'previous output and download')
+            && file_get_contents($root . '/Binder/examples/Spine.pdf') === 'Previous download'
+            && file_get_contents($root . '/Binder/' . $outputOne) === 'New run',
+            'a failed final output replacement restores the prior download');
+    }
+    rmdir($root . '/Binder/Spine.pdf');
+    file_put_contents($root . '/Binder/Spine.pdf', 'Previous output');
+    unlink($root . '/Binder/examples/Spine.pdf');
+    mkdir($root . '/Binder/examples/Spine.pdf');
+    try {
+        replacePreparedPublishOutput($root . '/Binder', $outputOne, 'Spine.pdf', 'Spine.md', $root);
+        throw new RuntimeException('A directory was accepted as a download.');
+    } catch (RuntimeException $error) {
+        checkPackage(str_contains($error->getMessage(), 'not a regular file')
+            && file_get_contents($root . '/Binder/Spine.pdf') === 'Previous output'
+            && file_get_contents($root . '/Binder/' . $outputOne) === 'New run',
+            'an invalid download destination leaves the prior output intact');
+    }
+    rmdir($root . '/Binder/examples/Spine.pdf');
+    unlink($root . '/Binder/' . $outputOne);
+    unlink($root . '/Binder/Spine.pdf');
+    unlink($root . '/Binder/' . $temporaryOne);
+    unlink($root . '/Binder/' . $temporaryTwo);
+
+    $explicitManifest = $manifest;
+    $explicitManifest['publications'][] = [
+        'id' => 'customized-notes', 'label' => 'Customized Notes',
+        'entry_file' => 'Customized_Notes.md', 'yaml_file' => 'Customized_Notes_YAML.yaml'
+    ];
+    file_put_contents($root . '/Binder/_publications.json', json_encode($explicitManifest));
+    file_put_contents($root . '/Binder/Customized_Notes_YAML.yaml', "title: Registered variant\n");
+    $explicitResult = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
+    checkPackage($explicitResult['success'] &&
+        file_get_contents($explicitResult['package_info']['package_path'] . '/Customized_Notes.md') === "Reusable included notes\n",
+        'an unrelated registered Customized_ entry remains in the package');
+    $explicitManifest['publications'][] = [
+        'id' => 'customized-spine', 'label' => 'Customized Spine',
+        'entry_file' => 'Customized_Spine.md', 'yaml_file' => 'Customized_Spine_YAML.yaml'
+    ];
+    file_put_contents($root . '/Binder/_publications.json', json_encode($explicitManifest));
+    file_put_contents($root . '/Binder/Customized_Spine_YAML.yaml', "title: Conflicting variant\n");
+    try {
+        assertTestPublishTemporaryFilename($root . '/Binder', 'Customized_Spine.md');
+        throw new RuntimeException('Conflicting Test Publish temporary filename was allowed.');
+    } catch (RuntimeException $error) {
+        checkPackage(str_contains($error->getMessage(), 'registered publication entry') &&
+            file_get_contents($root . '/Binder/Customized_Spine.md') === "Another test profile\n",
+            'Test Publish rejects a registered entry before it can be overwritten');
+    }
+    assertTestPublishTemporaryFilename($root . '/Binder', 'Customized_Cover Inserts.md');
+    try {
+        assertTestPublishTemporaryFilename($root . '/Binder', 'customized_spine.md');
+        throw new RuntimeException('Case-insensitive Test Publish collision was allowed.');
+    } catch (RuntimeException $error) {
+        checkPackage(str_contains($error->getMessage(), 'registered publication entry'),
+            'Test Publish protects entries on case-insensitive filesystems');
+    }
+    $collision = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
+    checkPackage(!$collision['success'] && str_contains($collision['message'], 'Customized_Spine.md') &&
+        is_file($package . '/Customized_Notes.md'),
+        'ambiguous test filename blocks packaging without changing the prior package');
+    file_put_contents($root . '/Binder/_publications.json', json_encode($manifest));
+
+    if (!is_dir($root . '/Binder/examples')) mkdir($root . '/Binder/examples');
     file_put_contents($root . '/Binder/examples/Cover Inserts.pdf', 'Ready PDF');
     file_put_contents($root . '/Binder/Cover_Inserts_YAML.yaml', $yaml . "customized: false\navailable_formats: [pdf]\n");
     $fixedResult = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
@@ -139,6 +384,18 @@ try {
     checkPackage($zip->open($fixedResult['zip_path']) === true, 'fixed package ZIP opens');
     checkPackage($zip->getFromName('examples/Cover Inserts.pdf') === 'Ready PDF', 'fixed package includes exact uploaded PDF bytes');
     $zip->close();
+    file_put_contents($root . '/Binder/Spine_YAML.yaml', "title: Spine\ncustomized: false\navailable_formats: [pdf]\n");
+    file_put_contents($root . '/Binder/examples/Spine.pdf', 'Ready fixed spine');
+    mkdir($root . '/Binder/cover');
+    file_put_contents($coverPath, $renderedCover);
+    file_put_contents($root . '/Binder/cover/Front.pdf', 'Fixed cover');
+    $allFixed = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
+    checkPackage($allFixed['success'], 'fixed-only packages keep their intentionally rendered cover assets');
+    unlink($root . '/Binder/cover/Front.pdf');
+    unlink($coverPath);
+    rmdir($root . '/Binder/cover');
+    unlink($root . '/Binder/examples/Spine.pdf');
+    file_put_contents($root . '/Binder/Spine_YAML.yaml', "title: Spine\n");
 
     $legacyManifest = $manifest;
     $legacyManifest['publications'][0]['yaml_file'] = 'Binder-Cover_YAML.yaml';
@@ -162,6 +419,13 @@ try {
     $failure = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
     checkPackage(!$failure['success'] && str_contains($failure['message'], '_publications.json'), 'no legacy fallback without manifest');
     file_put_contents($root . '/Binder/_publications.json', '{invalid json');
+    try {
+        assertTestPublishTemporaryFilename($root . '/Binder', 'Customized_Spine.md');
+        throw new RuntimeException('Invalid manifest was accepted for Test Publish.');
+    } catch (RuntimeException $error) {
+        checkPackage(str_contains($error->getMessage(), 'manifest is invalid'),
+            'invalid manifest blocks Test Publish before writing temporary Markdown');
+    }
     $failure = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
     checkPackage(!$failure['success'], 'malformed manifest is rejected');
     $invalid = $manifest;
@@ -198,6 +462,11 @@ try {
     checkPackage(strpos($catalog, 'catalogPackageDetails($sourcePath, $templateName, $requireValidMetadata)')
         < strpos($catalog, 'rename($destPath, $previous)'), 'catalog validates package before replacing existing template');
 } finally {
+    if (isset($lockPath) && is_file($lockPath)) unlink($lockPath);
+    if (isset($lockDir) && is_dir($lockDir)) {
+        rmdir($lockDir);
+        rmdir(dirname($lockDir));
+    }
     // Delete only the unique temporary fixture created by this test.
     $iterator = new RecursiveIteratorIterator(new RecursiveDirectoryIterator($root, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
     foreach ($iterator as $item) {

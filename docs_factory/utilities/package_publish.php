@@ -138,6 +138,176 @@ function packagePublishDirectoryIterator(string $path, int $mode = RecursiveIter
     );
 }
 
+function validateReusableCoverAssets(string $templatePath, array $replacements = [], array $excluded = []): void
+{
+    $coverDir = rtrim($templatePath, '/') . '/cover';
+    if (!is_dir($coverDir)) return;
+    foreach (packagePublishDirectoryIterator($coverDir, RecursiveIteratorIterator::LEAVES_ONLY) as $file) {
+        if (!$file->isFile() || strtolower($file->getExtension()) !== 'svg') continue;
+        $previous = libxml_use_internal_errors(true);
+        try {
+            $doc = new DOMDocument();
+            $relative = substr($file->getPathname(), strlen($coverDir) + 1);
+            $loaded = isset($replacements[$relative])
+                ? $doc->loadXML($replacements[$relative], LIBXML_NONET)
+                : $doc->load($file->getPathname(), LIBXML_NONET);
+            if (!$loaded || $doc->doctype
+                || !$doc->documentElement || $doc->documentElement->localName !== 'svg'
+                || $doc->documentElement->namespaceURI !== 'http://www.w3.org/2000/svg') {
+                throw new RuntimeException('Invalid cover SVG: ' . $file->getFilename());
+            }
+            $xpath = new DOMXPath($doc);
+            $xpath->registerNamespace('svg', 'http://www.w3.org/2000/svg');
+            $legacyTexts = $xpath->query('//*[@id="hoakit-overlays"]//svg:text'
+                . '[not(@data-cover-template-placeholder) and not(@data-cover-template-node)]');
+            $legacyFields = 0;
+            $normal = static fn(string $value): string => strtolower((string)preg_replace('/\s+/u', '', $value));
+            foreach ($legacyTexts as $text) {
+                $name = $text->getAttribute('data-name') ?: $text->getAttribute('id');
+                if (!preg_match('/^(title|subtitle|date|byline|author|position)(?:[-_ ]?[0-9]+)?$/i', $name, $match)) continue;
+                $legacyFields++;
+                $field = strtolower($match[1]);
+                $source = $text->hasAttribute('data-text') ? $text->getAttribute('data-text') : $text->textContent;
+                $placeholder = in_array($normal($source), [$field, $field . ':', '{' . $field . '}',
+                    '{' . $field . '_complete}'], true);
+                $original = $text->getAttribute('data-cover-original-text');
+                $expression = $original !== '' && str_contains($original, '{') && str_contains($original, '}')
+                    && $original === $source;
+                if ((!$placeholder && !$expression)
+                    || $normal($text->textContent) !== $normal($source)
+                    || ($text->hasAttribute('data-cover-original-text') && $original !== $source)) {
+                    throw new RuntimeException('The legacy cover contains rendered text without a reusable placeholder: '
+                        . $file->getFilename());
+                }
+            }
+            $texts = $xpath->query('//svg:text[@data-cover-template-placeholder or @data-cover-template-node]');
+            foreach ($texts as $text) {
+                if ($text->hasAttribute('data-cover-template-node')) {
+                    $source = new DOMDocument();
+                    if (!$source->loadXML($text->getAttribute('data-cover-template-node'), LIBXML_NONET)
+                        || $source->doctype || !$source->documentElement
+                        || $source->documentElement->localName !== 'text'
+                        || $source->documentElement->namespaceURI !== 'http://www.w3.org/2000/svg'
+                        || $source->documentElement->textContent !== $text->textContent) {
+                        throw new RuntimeException('The cover contains rendered test-profile text: ' . $file->getFilename());
+                    }
+                    foreach (['data-text', 'data-text-override', 'data-cover-original-text', 'data-cover-template-placeholder'] as $name) {
+                        if ($text->hasAttribute($name) !== $source->documentElement->hasAttribute($name)
+                            || ($text->hasAttribute($name) && $text->getAttribute($name) !== $source->documentElement->getAttribute($name))) {
+                            throw new RuntimeException('The cover contains rendered test-profile metadata: ' . $file->getFilename());
+                        }
+                    }
+                }
+                if ($text->hasAttribute('data-cover-template-placeholder')) {
+                    $placeholder = $text->getAttribute('data-cover-template-placeholder');
+                    foreach (['data-text', 'data-cover-original-text'] as $name) {
+                        if ($text->hasAttribute($name) && $text->getAttribute($name) !== $placeholder) {
+                            throw new RuntimeException('The cover contains rendered test-profile text: ' . $file->getFilename());
+                        }
+                    }
+                    $visible = strtolower((string)preg_replace('/\s+/u', '', $text->textContent));
+                    $expected = strtolower((string)preg_replace('/\s+/u', '', $placeholder));
+                    if ($visible !== $expected) {
+                        throw new RuntimeException('The cover contains rendered test-profile text: ' . $file->getFilename());
+                    }
+                }
+            }
+            if ($texts->length || $legacyFields) {
+                $stem = pathinfo($file->getFilename(), PATHINFO_FILENAME);
+                foreach (new DirectoryIterator($file->getPath()) as $sibling) {
+                    if (!$sibling->isFile()) continue;
+                    $relativeSibling = substr($sibling->getPathname(), strlen($coverDir) + 1);
+                    if (isset($excluded[$relativeSibling])) continue;
+                    if (strcasecmp(pathinfo($sibling->getFilename(), PATHINFO_FILENAME), $stem) === 0
+                        && in_array(strtolower($sibling->getExtension()), ['pdf', 'png', 'jpg', 'jpeg'], true)) {
+                        throw new RuntimeException('The cover has a rendered PDF or image that may contain test-profile data: '
+                            . $sibling->getFilename() . '. Reusable cover packaging is not ready.');
+                    }
+                }
+            }
+        } finally {
+            libxml_clear_errors();
+            libxml_use_internal_errors($previous);
+        }
+    }
+}
+
+function prepareReusableCoverAssets(string $templatePath, array $requests): array
+{
+    $coverDir = rtrim($templatePath, '/') . '/cover';
+    if (!is_dir($coverDir)) {
+        if ($requests) throw new RuntimeException('The publication cover folder is missing.');
+        return ['replacements' => [], 'excluded' => []];
+    }
+    $svgFiles = [];
+    foreach (packagePublishDirectoryIterator($coverDir, RecursiveIteratorIterator::LEAVES_ONLY) as $file) {
+        if ($file->isFile() && strtolower($file->getExtension()) === 'svg') {
+            $relative = substr($file->getPathname(), strlen($coverDir) + 1);
+            $svgFiles[$relative] = $file->getPathname();
+        }
+    }
+    $replacements = [];
+    $excluded = [];
+    foreach ($requests as $relative => $request) {
+        if (!is_string($relative) || !isset($svgFiles[$relative]) || !is_array($request)
+            || is_link($svgFiles[$relative])) {
+            throw new RuntimeException('Invalid reusable cover artwork request.');
+        }
+        $original = file_get_contents($svgFiles[$relative]);
+        if ($original === false) throw new RuntimeException('Cannot read the saved cover artwork.');
+        $reusable = \HOAKit\CoverTextPatches::apply($original, $original, $request, true);
+        $doc = new DOMDocument();
+        if (!$doc->loadXML($reusable, LIBXML_NONET)) throw new RuntimeException('Invalid reusable cover artwork.');
+        $xpath = new DOMXPath($doc);
+        $xpath->registerNamespace('svg', 'http://www.w3.org/2000/svg');
+        if (!$xpath->query('//svg:text[@data-cover-template-placeholder or @data-cover-template-node]')->length) continue;
+        $replacements[$relative] = $reusable;
+        $stem = pathinfo($relative, PATHINFO_FILENAME);
+        $folder = dirname($relative);
+        foreach (new DirectoryIterator(dirname($svgFiles[$relative])) as $sibling) {
+            if (!$sibling->isFile() || strcasecmp(pathinfo($sibling->getFilename(), PATHINFO_FILENAME), $stem) !== 0
+                || !in_array(strtolower($sibling->getExtension()), ['pdf', 'png', 'jpg', 'jpeg'], true)) continue;
+            $key = ($folder === '.' ? '' : $folder . '/') . $sibling->getFilename();
+            $excluded[$key] = true;
+        }
+    }
+    foreach ($excluded as $relative => $_) {
+        $name = basename($relative);
+        foreach ($svgFiles as $path) {
+            $content = file_get_contents($path);
+            if ($content === false) throw new RuntimeException('Cannot inspect cover artwork references.');
+            if (stripos($content, $name) !== false || stripos($content, rawurlencode($name)) !== false) {
+                throw new RuntimeException('A rendered cover asset is also referenced by SVG artwork: ' . $name);
+            }
+        }
+    }
+    validateReusableCoverAssets($templatePath, $replacements, $excluded);
+    return ['replacements' => $replacements, 'excluded' => $excluded];
+}
+
+function copyReusableCoverAssets(string $source, string $destination, array $plan): void
+{
+    if (!is_dir($destination) && !mkdir($destination, 0755, true)) {
+        throw new RuntimeException('Cannot create the package cover folder.');
+    }
+    foreach (packagePublishDirectoryIterator($source) as $entry) {
+        $relative = substr($entry->getPathname(), strlen($source) + 1);
+        if (isset($plan['excluded'][$relative])) continue;
+        $target = $destination . '/' . $relative;
+        if ($entry->isDir()) {
+            if (!is_dir($target) && !mkdir($target, 0755, true)) {
+                throw new RuntimeException('Cannot create a package cover resource folder.');
+            }
+        } elseif (isset($plan['replacements'][$relative])) {
+            if (file_put_contents($target, $plan['replacements'][$relative]) === false) {
+                throw new RuntimeException('Cannot save reusable cover artwork to the package.');
+            }
+        } elseif (!copy($entry->getPathname(), $target)) {
+            throw new RuntimeException('Cannot copy a cover resource to the package.');
+        }
+    }
+}
+
 function copyDirectoryRecursive($src, $dst, $replaceExisting = false)
 {
     require_once __DIR__ . '/publication_retirement.php';
@@ -222,7 +392,7 @@ function copyDirectoryRecursive($src, $dst, $replaceExisting = false)
  *                                           author-mode path (the CLI passes it explicitly)
  * @return array - Success status and package info
  */
-function packageTemplateForPublication($author_id, $template_folder, $markdown_file, ?string $templates_base_path = null)
+function packageTemplateForPublication($author_id, $template_folder, $markdown_file, ?string $templates_base_path = null, ?array $coverPatches = null)
 {
     try {
         require_once __DIR__ . '/../../vendor/autoload.php';
@@ -266,10 +436,28 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
             throw new RuntimeException($templateIdError);
         }
         $primaryPublication = getPrimaryPublicationFromManifest($manifest);
+        $entryFiles = array_column($manifest['publications'], 'entry_file');
+        $testMarkdownFiles = array_map(static fn(string $entry): string => 'Customized_' . $entry, $entryFiles);
+        $testMarkdownNames = array_map('strtolower', $testMarkdownFiles);
+        $collisions = array_values(array_filter($entryFiles, static fn(string $entry): bool =>
+            in_array(strtolower($entry), $testMarkdownNames, true)));
+        if ($collisions) {
+            throw new RuntimeException('A publication entry conflicts with a Test Publish temporary filename: '
+                . implode(', ', $collisions) . '. Rename the entry before packaging.');
+        }
         $sharedContentIssues = sharedContentPackagingIssues($authorfiles_base, (string)$template_folder);
         if ($sharedContentIssues) {
             throw new RuntimeException('Shared content is not ready. Open Manage shared content for this template: '
                 . implode(' ', $sharedContentIssues));
+        }
+        $coverPlan = null;
+        foreach ($manifest['publications'] as $publication) {
+            $delivery = getPublicationDeliverySettings($template_path, $publication['entry_file']);
+            if ($delivery['customized'] && $delivery['customize']) {
+                if ($coverPatches === null) validateReusableCoverAssets($template_path);
+                else $coverPlan = prepareReusableCoverAssets($template_path, $coverPatches);
+                break;
+            }
         }
 
         // Create package folder name: author_id + "_" + template_folder
@@ -352,10 +540,11 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
                     $should_copy = true;
                     $destination = $package_path . '/' . $item;
                 }
-                // Copy ALL .md files (templates may use include() function)
+                // Copy source .md files (templates may use include() function)
                 elseif ($mdMode === 'all' && pathinfo($item, PATHINFO_EXTENSION) === 'md') {
-                    // Skip temporary files (temp_, _temp patterns, but NOT html_dependencies_ or Customized_ files)
+                    // Test Publish removes its generated Markdown asynchronously.
                     if (
+                        in_array($item, $testMarkdownFiles, true) ||
                         (strpos($item, 'temp_') === 0 && strpos($item, 'html_dependencies_') !== 0) ||
                         (strpos($item, '_temp') !== false && strpos($item, 'Customized_') !== 0)
                     ) {
@@ -552,6 +741,7 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
 
         // Now scan and move new resource folders from template root
         $root_files_scan = scandir($template_path);
+        $exampleHtml = null;
         foreach ($root_files_scan as $item) {
             if ($item === '.' || $item === '..') continue;
 
@@ -559,6 +749,21 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
             // Skip backup/duplicate folders containing " copy"
             if (stripos($item, ' copy') !== false) continue;
             if (is_dir($item_path) && str_ends_with($item, '_files')) {
+                if (preg_match('/^temp_hoakit_[a-f0-9]{32}_.+_files$/i', $item)) {
+                    if ($exampleHtml === null) {
+                        $exampleHtml = [];
+                        foreach (is_dir($examples_path) ? scandir($examples_path) : [] as $example) {
+                            $htmlPath = $examples_path . '/' . $example;
+                            if (!is_file($htmlPath) || strtolower(pathinfo($example, PATHINFO_EXTENSION)) !== 'html') continue;
+                            $content = file_get_contents($htmlPath);
+                            if ($content === false) throw new RuntimeException('Cannot read packaged HTML example: ' . $example);
+                            $exampleHtml[] = rawurldecode(html_entity_decode($content, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+                        }
+                    }
+                    if (!array_filter($exampleHtml, static fn(string $html): bool => str_contains($html, $item . '/'))) {
+                        continue;
+                    }
+                }
                 error_log("Packaging: Moving HTML resource folder to examples: $item");
 
                 // Create examples folder if it doesn't exist
@@ -581,7 +786,7 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
                         $copied_files[] = $examplesFolderName . '/' . $item . '/' . $relative_path;
                     }
                 } else {
-                    error_log("Packaging: Failed to copy resource folder: $item");
+                    throw new RuntimeException('Failed to copy HTML resource folder: ' . $item);
                 }
             }
         }
@@ -670,17 +875,17 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
         if (is_dir($cover_path)) {
             error_log("Packaging: Including cover folder");
             $package_cover_path = $package_path . '/cover';
-            if (!copyDirectoryRecursive($cover_path, $package_cover_path)) {
-                error_log("Packaging: Failed to copy cover folder");
-            } else {
-                // Track copied cover files
-                $cover_iterator = packagePublishDirectoryIterator($package_cover_path, RecursiveIteratorIterator::LEAVES_ONLY);
-                foreach ($cover_iterator as $file) {
-                    if ($file->isFile()) {
-                        $relative_path = substr($file->getRealPath(), strlen($package_cover_path) + 1);
-                        $package_info['examples'][] = 'cover/' . $relative_path;
-                        $copied_files[] = 'cover/' . $relative_path;
-                    }
+            if ($coverPlan !== null) {
+                copyReusableCoverAssets($cover_path, $package_cover_path, $coverPlan);
+            } elseif (!copyDirectoryRecursive($cover_path, $package_cover_path)) {
+                throw new RuntimeException('Failed to copy the cover folder into the package.');
+            }
+            $cover_iterator = packagePublishDirectoryIterator($package_cover_path, RecursiveIteratorIterator::LEAVES_ONLY);
+            foreach ($cover_iterator as $file) {
+                if ($file->isFile()) {
+                    $relative_path = substr($file->getRealPath(), strlen($package_cover_path) + 1);
+                    $package_info['examples'][] = 'cover/' . $relative_path;
+                    $copied_files[] = 'cover/' . $relative_path;
                 }
             }
         }

@@ -106,7 +106,7 @@ async function checkSubmissionSpinner(response, reject = false) {
     const packageSource = source.slice(readinessStart, start) +
         source.slice(initializeStart, initializeEnd) + source.slice(packageStart, packageEnd) +
         source.slice(submitStart, submitEnd);
-    function packageFixture() {
+    function packageFixture(sources = [], sourceFailure = false) {
         const nodes = Object.fromEntries(['submitPackageBtn', 'packageTemplateBtn', 'finalizePublicationInfoBtn',
             'packageCheckmark', 'finalizeCheckmark', 'submitCheckmark', 'selectedTemplateInfo',
             'templateActionButtons', 'validateTemplateButton', 'catalogDestinationLive'].map(id =>
@@ -124,9 +124,26 @@ async function checkSubmissionSpinner(response, reject = false) {
                     prepare: async () => { livePrepares++; }},
             },
             document: {getElementById: id => nodes[id], querySelector: () => null},
+            URLSearchParams,
+            DOMParser: class { parseFromString(text) { return { text }; } },
+            HOACoverEditor: class { dispose() {} },
+            HOACreateCoverEditorActions: () => ({
+                prepareReusableCoverPatches: async svg => [{path: [0, 0], template_text: svg.text}]
+            }),
             console: {log() {}, error() {}},
             detectAvailableFormats: async () => 'PDF',
-            hoaFetch: (...args) => { calls.push(args); return request; },
+            hoaFetch: (...args) => {
+                calls.push(args);
+                if (String(args[1]?.body).includes('action=listCoverSources')) {
+                    return Promise.resolve({
+                        ok: true,
+                        json: async () => sourceFailure
+                            ? {success: false, message: 'Cover sources are unavailable.'}
+                            : {success: true, sources}
+                    });
+                }
+                return request;
+            },
             showAlert: (...args) => notices.push(args),
         });
         vm.runInContext(packageSource, fixture);
@@ -149,9 +166,10 @@ async function checkSubmissionSpinner(response, reject = false) {
     assert.equal(f.nodes.submitPackageBtn.disabled, true, 'Publishing must stay disabled while packaging.');
     assert.equal(f.fixture.window.currentTemplateData.packageInProgress, true);
     await f.fixture.packageTemplate();
-    assert.equal(f.calls.length, 1, 'Repeated packaging clicks must not start overlapping requests.');
+    await new Promise(setImmediate);
+    assert.equal(f.calls.length, 2, 'Repeated packaging clicks must not start overlapping requests.');
     await f.fixture.submitPackage();
-    assert.equal(f.calls.length, 1, 'Submission while packaging must not start a request.');
+    assert.equal(f.calls.length, 2, 'Submission while packaging must not start a request.');
     f.finish.resolve({ok: true, json: async () => ({success: true, packageFile: 'Guide.zip'})});
     await packaging;
     assert.equal(f.fixture.window.currentTemplateData.packageReady, true);
@@ -173,6 +191,22 @@ async function checkSubmissionSpinner(response, reject = false) {
     assert.equal(f.fixture.window.currentTemplateData.packageReady, false);
     assert.equal(f.nodes.finalizeCheckmark.style.visibility, 'hidden');
 
+    const withCover = packageFixture([{path: 'Front.svg', content: 'fixture', sha256: 'digest'}]);
+    const coverRun = withCover.fixture.packageTemplate();
+    await new Promise(setImmediate);
+    const body = new URLSearchParams(withCover.calls[1][1].body);
+    assert.deepEqual(JSON.parse(body.get('coverPatches')), {
+        'Front.svg': {sha256: 'digest', patches: [{path: [0, 0], template_text: 'fixture'}]}
+    }, 'packaging sends instance-generated cover patches and the captured source hash');
+    withCover.finish.resolve({ok: true, json: async () => ({success: true})});
+    await coverRun;
+
+    const sourceFailed = packageFixture([], true);
+    await sourceFailed.fixture.packageTemplate();
+    assert.equal(sourceFailed.calls.length, 1, 'A failed source listing must not create a package.');
+    assert.equal(sourceFailed.nodes.submitPackageBtn.disabled, true);
+    assert.equal(sourceFailed.notices.at(-1)[0], 'Cover sources are unavailable.');
+
     for (const failure of ['backend', 'http', 'json', 'network', 'properties-changed']) {
         const failed = packageFixture();
         failed.fixture.setTemplatePackageReadiness(true);
@@ -192,6 +226,9 @@ async function checkSubmissionSpinner(response, reject = false) {
         assert.equal(failed.fixture.window.currentTemplateData.packageReady, false);
         assert.equal(failed.fixture.window.currentTemplateData.packageInProgress, false);
         assert.ok(failed.notices.length > 0, `${failure} must surface an explicit error.`);
+        if (failure === 'properties-changed') {
+            assert.equal(failed.calls.length, 1, 'Changed properties must stop packaging before the create request.');
+        }
         const [message, title, type] = failed.notices.at(-1);
         assert.equal(title, 'Package Error', `${failure} must show the error title in the header.`);
         assert.equal(type, 'error');

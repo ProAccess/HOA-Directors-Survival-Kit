@@ -104,6 +104,7 @@ try {
     foreach (['Customized_source.md', 'Customized_source.Rmd', 'source.docx', 'source.pdf', 'examples/source.pdf'] as $file) {
         file_put_contents($testDir . 'sources/Test/' . $file, 'Rendered output');
     }
+    file_put_contents($testDir . 'sources/Test/temp_hoakit_' . str_repeat('a', 32) . '_source.md', 'Another profile');
     checkPreparation(PublicationPreparationCache::fingerprint($roots, $context) === $fingerprint,
         'format preferences, download availability, and rendered artifacts do not invalidate assembly');
     checkPreparation(PublicationPreparationCache::yamlFingerprint("title: Guide\nvalue: !r 1 + 2\n") !==
@@ -141,6 +142,40 @@ try {
     checkPreparation(!prepareRmdDocument('association', 'source.md', 'source.yaml', 'working.Rmd', $changedYaml)['cacheHit'],
         'edited body rebuilds Rmd');
     checkPreparation(file_get_contents($testDir . 'source.yaml') === $yaml, 'author YAML stays untouched');
+
+    $reservationStart = strpos($source, "if ((\$_POST['isolatedPublish'] ?? '') === 'true') {");
+    $reservationEnd = strpos($source, '            $result = prepareRmdDocument(', $reservationStart);
+    if ($reservationStart === false || $reservationEnd === false) throw new RuntimeException('Cannot find isolated preparation reservation.');
+    $reservationCode = substr($source, $reservationStart, $reservationEnd - $reservationStart);
+    $rel_pages_base_dir = $testDir;
+    $markdownFileRelativePath = 'source.md';
+    $outputRmdFileRelativePath = 'temp_hoakit_' . str_repeat('a', 32) . '_source.Rmd';
+    $previousPost = $_POST;
+    $_POST['isolatedPublish'] = 'true';
+    try {
+        $reservedOutput = null;
+        eval($reservationCode);
+        file_put_contents($reservedOutput, 'Existing content');
+        try {
+            eval($reservationCode);
+            throw new LogicException('An existing preparation was replaced.');
+        } catch (RuntimeException $error) {
+            checkPreparation(str_contains($error->getMessage(), 'separate publication preparation')
+                && file_get_contents($testDir . $outputRmdFileRelativePath) === 'Existing content',
+                'isolated preparation reserves its file without overwriting an existing file');
+        }
+        unlink($testDir . $outputRmdFileRelativePath);
+        $firstIsolated = 'temp_hoakit_' . str_repeat('b', 32) . '_source.Rmd';
+        $secondIsolated = 'temp_hoakit_' . str_repeat('c', 32) . '_source.Rmd';
+        $firstResult = prepareRmdDocument('association', 'source.md', 'source.yaml', $firstIsolated, $yaml);
+        $secondResult = prepareRmdDocument('association', 'source.md', 'source.yaml', $secondIsolated, $changedYaml);
+        checkPreparation($firstResult['success'] && $secondResult['success']
+            && str_contains(file_get_contents($testDir . $firstIsolated), 'title: Guide')
+            && str_contains(file_get_contents($testDir . $secondIsolated), 'title: Updated'),
+            'isolated Rmd inputs retain their own profile metadata');
+    } finally {
+        $_POST = $previousPost;
+    }
 
     $recordPath = glob($testDir . 'cache/*.json')[0];
     file_put_contents($recordPath, '{"fingerprint":"bad","content":"tampered","content_hash":"bad"}');

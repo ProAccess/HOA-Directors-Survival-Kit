@@ -216,6 +216,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($action === 'saveAs') {
         header('Content-Type: application/json');
+        if (($_POST['testPublishTemporary'] ?? '') === 'true') {
+            try {
+                if (!hoaIsAuthorMode()) {
+                    throw new RuntimeException('Invalid Test Publish temporary file.');
+                }
+                writeTestPublishTemporary(dirname($rel_pages_base_dir . $pathFile), basename($pathFile), $content);
+                echo json_encode(['success' => true]);
+            } catch (RuntimeException $error) {
+                error_log('Test Publish temporary file: ' . $error->getMessage());
+                http_response_code(409);
+                echo json_encode(['success' => false, 'message' => $error->getMessage()]);
+            }
+            exit;
+        }
         if (saveToFile($assn_ID, $rel_pages_base_dir . $pathFile, $content)) {
             $response = ['success' => true];
             $libraryPrefix = SHARED_CONTENT_LIBRARY_FOLDER . '/';
@@ -236,6 +250,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             http_response_code(500);
             echo json_encode(['error' => 'Failed to save the file.']);
         }
+    } elseif ($action === 'publishPreparedOutput') {
+        header('Content-Type: application/json');
+        try {
+            $target = validatePath($targetPathFile);
+            if ($pathFile === '' || $target === ''
+                || dirname($pathFile) !== dirname($target)) {
+                throw new RuntimeException('Invalid publication output location.');
+            }
+            $format = strtolower(pathinfo($target, PATHINFO_EXTENSION));
+            $entryFile = null;
+            if (hoaIsAuthorMode() && in_array($format, ['pdf', 'docx'], true)) {
+                $entryFile = (string)($_POST['publicationEntryFile'] ?? '');
+                guardCatalogWritePaths([$rel_pages_base_dir . dirname($pathFile) . '/examples'], $path_authorfiles,
+                    (int)($_SESSION['author_id'] ?? $_SESSION['uid'] ?? 0));
+            }
+            replacePreparedPublishOutput($rel_pages_base_dir . dirname($pathFile), basename($pathFile), basename($target),
+                $entryFile, $rel_pages_base_dir);
+            echo json_encode(['success' => true]);
+        } catch (RuntimeException $error) {
+            error_log('Publication output: ' . $error->getMessage());
+            http_response_code(409);
+            echo json_encode(['success' => false, 'message' => $error->getMessage()]);
+        }
+        exit;
     } elseif ($action === 'getFileList') {
         $fullPath = $rel_pages_base_dir . $pathFile;
 
@@ -3696,7 +3734,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     deleteDirectory($destinationPath);
                 }
 
-                copyDirectory($sourcePath, $destinationPath);
+                copyDirectory($sourcePath, $destinationPath, true);
             } finally {
                 $strayOutput = trim((string)ob_get_clean());
             }
@@ -4186,7 +4224,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Call the YAML processing function (defined in this file)
         error_log("prepareRmdFile: About to call prepareRmdDocument with params - assn_ID: $assn_ID, markdown: $markdownFileRelativePath, yaml: $yamlFileRelativePath, output: $outputRmdFileRelativePath");
 
+        $reservedOutput = null;
         try {
+            if (($_POST['isolatedPublish'] ?? '') === 'true') {
+                $input = validatePath($markdownFileRelativePath);
+                $output = validatePath($outputRmdFileRelativePath);
+                if (dirname($input) !== dirname($output)
+                    || !preg_match('/^temp_hoakit_[a-f0-9]{32}_.+\.Rmd$/i', basename($output))) {
+                    throw new RuntimeException('Invalid isolated publication preparation path.');
+                }
+                $reservedOutput = $rel_pages_base_dir . $output;
+                $reservation = @fopen($reservedOutput, 'x');
+                if ($reservation === false) {
+                    $reservedOutput = null;
+                    throw new RuntimeException('Cannot create a separate publication preparation file.');
+                }
+                fclose($reservation);
+            }
             $result = prepareRmdDocument(
                 $assn_ID,
                 $markdownFileRelativePath,
@@ -4199,6 +4253,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } catch (Exception $e) {
             error_log("prepareRmdFile: Exception in prepareRmdDocument - " . $e->getMessage());
             $result = ['success' => false, 'message' => 'Error: ' . $e->getMessage()];
+        }
+        if ($reservedOutput !== null && !$result['success'] && is_file($reservedOutput) && !unlink($reservedOutput)) {
+            error_log('Cannot remove failed publication preparation: ' . $reservedOutput);
         }
 
         // Add backwards compatibility fields if needed
@@ -7868,7 +7925,9 @@ function prepareRmdDocument($assn_ID, $markdownPath, $yamlPath, $outputRmdPath, 
         $cache = new \HOAKit\PublicationPreparationCache(
             \HOAKit\PublicationPreparationCache::directoryForStorageRoot($rel_pages_base_dir)
         );
-        $cacheSlot = 'rmd:' . $markdownPath . ':' . $yamlPath;
+        $cacheMarkdownName = preg_replace('/^temp_hoakit_[a-f0-9]{32}_/i', '', basename($markdownPath));
+        $cacheMarkdownPath = dirname($markdownPath) === '.' ? $cacheMarkdownName : dirname($markdownPath) . '/' . $cacheMarkdownName;
+        $cacheSlot = 'rmd:' . $cacheMarkdownPath . ':' . $yamlPath;
         $cacheFingerprint = \HOAKit\PublicationPreparationCache::fingerprint(
             ['assembler' => ['path' => __FILE__, 'kind' => 'code'],
              'cache_engine' => ['path' => __DIR__ . '/../src/PublicationPreparationCache.php', 'kind' => 'code']],
@@ -8059,7 +8118,7 @@ function isConflictCopyWithBaseSibling(string $fullPath): bool
     return file_exists($baseSibling);
 }
 
-function copyDirectory($source, $dest)
+function copyDirectory($source, $dest, bool $excludeCatalogExamples = false)
 {
     require_once __DIR__ . '/publication_retirement.php';
     assertCatalogDevelopmentWrite($dest);
@@ -8075,7 +8134,11 @@ function copyDirectory($source, $dest)
     }
 
     $iterator = new \RecursiveIteratorIterator(
-        new \RecursiveDirectoryIterator($source, \RecursiveDirectoryIterator::SKIP_DOTS),
+        new \RecursiveCallbackFilterIterator(
+            new \RecursiveDirectoryIterator($source, \RecursiveDirectoryIterator::SKIP_DOTS),
+            static fn(\SplFileInfo $item, string $key, \RecursiveDirectoryIterator $directory): bool =>
+                !$excludeCatalogExamples || !$item->isDir() || $directory->getSubPathname() !== 'examples'
+        ),
         \RecursiveIteratorIterator::SELF_FIRST
     );
 

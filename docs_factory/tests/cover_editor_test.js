@@ -1626,6 +1626,50 @@ console.log('PASS independent action closures, DOM ownership, zoom, history, asp
     }
     assert.equal(templateElements.find(item => item.field === 'custom').text, 'Custom custom',
         'unlinked manual text remains unchanged');
+    const editedField = {
+        id: 'title', field: 'title', type: 'text', text: 'Test association',
+        originalText: 'Previous test association', templatePlaceholder: '{assn_name}',
+        x: 42, y: 17, width: 200, rotation: 15, font: { family: 'Serif', size: 24 }
+    };
+    const [savedField] = front.actions.coverElementsForTemplate([editedField]);
+    assert.equal(savedField.text, '{assn_name}', 'the original expression is restored');
+    assert.equal(savedField.originalText, '{assn_name}', 'saved metadata does not retain the old profile text');
+    assert.equal(savedField.x, 42);
+    assert.equal(savedField.y, 17);
+    assert.equal(savedField.width, 200);
+    assert.equal(savedField.rotation, 15);
+    assert.deepEqual(savedField.font, { family: 'Serif', size: 24 });
+    assert.equal(editedField.originalText, 'Previous test association', 'the live editor is not modified');
+    vm.runInContext(fs.readFileSync(path.join(root, 'js/template-balanced-expressions.js'), 'utf8'), context);
+    context.findBalancedExpressions = context.window.HOATemplateBalancedExpressions.find;
+    const [legacyField] = front.actions.coverElementsForTemplate([{
+        ...editedField, originalText: 'For {assn_name}', templatePlaceholder: null
+    }]);
+    assert.equal(legacyField.text, 'For {assn_name}', 'a legacy field retains its original expression');
+    assert.equal(legacyField.originalText, 'For {assn_name}');
+    context.getElementValue = id => id === 'modal_yamlTitle' ? 'Publication title' : '';
+    context.evalExpressions = async (_profile, _context, source) => source.replace('{assn_name}', 'Current association');
+    front.state.elements = [legacyField];
+    await front.actions.applyCoverTextFromDialog();
+    assert.equal(front.state.elements[0].text, 'For Current association',
+        'reopened expressions use the current profile rather than the publication title');
+    assert.equal(front.actions.coverElementsForTemplate(front.state.elements)[0].text, 'For {assn_name}',
+        'the reusable expression survives preview evaluation');
+    const snapshotValues = { title: '', subtitle: '', date: '', byline: '', author: '', position: '' };
+    await front.actions.applyCoverTextFromDialog({
+        values: snapshotValues,
+        evaluateText: async source => source.replace('{assn_name}', 'Snapshot association'),
+        allowEmpty: true
+    });
+    assert.equal(front.state.elements[0].text, 'For Snapshot association', 'isolated evaluation uses the supplied profile');
+    front.state.elements = [{ id: 'title', field: 'title', type: 'text', text: 'Previous profile', templatePlaceholder: 'Title' }];
+    await front.actions.applyCoverTextFromDialog({ values: snapshotValues, evaluateText: async source => source, allowEmpty: true });
+    assert.equal(front.state.elements[0].text, '', 'empty profile fields cannot retain old cover text');
+    await assert.rejects(front.actions.applyCoverTextFromDialog({
+        values: snapshotValues, evaluateText: async () => { throw new Error('Invalid expression'); }, allowEmpty: true
+    }), /Invalid expression/);
+    context.getElementValue = id => id === 'modal_yamlTitle' ? '{assn_name}' : '';
+    context.evalExpressions = () => new Promise(resolve => pending.push(resolve));
     front.state.elements = [linkedTitle];
     const staleUpdate = front.actions.applyCoverTextFromDialog();
     front.reset();

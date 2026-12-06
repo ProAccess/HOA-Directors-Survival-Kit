@@ -18,7 +18,8 @@ async function runTests() {
     const source = sources.join('\n');
     const names = [
         'normalizeFontFamilyName', 'canonicalizeFontFamilyForSvg', 'createCoverTextSvgElement',
-        'renderCoverElementSvg', 'buildOverlaySvgString', 'buildMergedSvg', 'extractOverlayElements'
+        'renderCoverElementSvg', 'buildOverlaySvgString', 'buildMergedSvg', 'extractOverlayElements',
+        'restoreCoverGroupTemplateText'
     ];
     const functions = names.map(name => {
         const start = source.search(new RegExp(`(?:async )?function ${name}\\(`));
@@ -47,6 +48,14 @@ async function runTests() {
     }
     const parse = svg => new DOMParser().parseFromString(svg, 'image/svg+xml');
     const svgNS = 'http://www.w3.org/2000/svg';
+    const originalGroupText = parse(`<text xmlns="${svgNS}" data-text="{assn_name}"><tspan>{assn_name}</tspan></text>`).documentElement;
+    const groupText = parse(`<text xmlns="${svgNS}" x="42" style="fill:blue" data-text="Test association" data-cover-original-text="Old profile"><tspan>Test association</tspan></text>`).documentElement;
+    groupText.setAttribute('data-cover-template-node', new XMLSerializer().serializeToString(originalGroupText));
+    api.restoreCoverGroupTemplateText(groupText);
+    check(groupText.textContent === '{assn_name}' && groupText.getAttribute('data-text') === '{assn_name}',
+        'group text and its metadata return to the original expression');
+    check(!groupText.hasAttribute('data-cover-original-text') && groupText.getAttribute('x') === '42' &&
+        groupText.getAttribute('style') === 'fill:blue', 'group restoration removes old profile metadata without changing formatting');
     const background = {
         width: 612, height: 792,
         svgDoc: parse(`<svg xmlns="${svgNS}" viewBox="0 0 612 792" width="612" height="792"/>`)

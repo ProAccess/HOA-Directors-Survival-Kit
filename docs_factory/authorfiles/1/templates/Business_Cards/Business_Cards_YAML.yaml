@@ -3,7 +3,7 @@ titlepage: 'no'
 titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
 titlepage-rule-height: '3'
-toc: true
+toc: false
 toc_depth: 3
 toc-own-page: 'no'
 book: 'no'
@@ -35,7 +35,7 @@ output:
       - '--lua-filter=../../../../gendocs/lua_filters/place-image.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/makeup.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua'
-    toc: true
+    toc: false
     toc_depth: 3
     toc_float: true
     css: css-md/mdstyles.css
@@ -48,7 +48,7 @@ output:
       - '--lua-filter=../../../../gendocs/lua_filters/place-image.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/makeup.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua'
-    toc: true
+    toc: false
     toc_depth: 3
     keep_tex: false
     template: ../../../../gendocs/templates/eisvogel.latex
@@ -60,14 +60,14 @@ output:
       - '--lua-filter=../../../../gendocs/lua_filters/makeup.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua'
     reference_docx: ../../../../gendocs/templates/reference_template.dotx
-    toc: true
+    toc: false
     toc_depth: 3
   latex_document:
     pandoc_args:
       - '--lua-filter=../../../../gendocs/lua_filters/place-image.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/makeup.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua'
-    toc: true
+    toc: false
     toc_depth: 3
     template: ../../../../gendocs/templates/eisvogel.latex
     includes:
@@ -85,7 +85,7 @@ title: '{assn_name}'
 subtitle: '{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + " • " + mg_address1 + " • " + ifThen(valueExists(mg_address2), mg_address2 + " • ") + mg_city + ", " + mg_state + " " + mg_zip + " " +  ifThen(valueExists(mg_email), " • " + mg_email) +  ifThen(valueExists(mg_phone), " • " + mg_phone), address1 + " • " + ifThen(valueExists(address2), address2) + " • " + city + ", " + state + " " + zip)}'
 author: George Markle
 author_id: '1'
-date: November 23, 2026
+date: January 1, 2027
 description: Directors’ and Committee Members’ Contact Cards
 author_prefix: ''
 author_suffix: ''
@@ -96,7 +96,7 @@ author_omit_byline_permission: false
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: pdf
+preferred_format: html
 accent_color: '#5cac34'
 accent_palette:
   accent-darkest: '#294d17'
@@ -119,16 +119,16 @@ index:
 cover:
   template: Business%20cards.svg
   template_source: author
-  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Business_Cards/cover/Business%20cards.png
+  output_png: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/Business%20cards.png
   output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Business_Cards/cover/Business cards.jpg
-  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Business_Cards/cover/Business%20cards.pdf
+  output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/Business%20cards.pdf
   export_format: jpeg-high
   export_quality: 0.9
-  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Business_Cards/cover/Business%20cards.svg
+  output_svg: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/Business%20cards.svg
   author_omit_byline_permission: false
-  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Business_Cards/cover/Business%20cards.jpg
+  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/Business%20cards.jpg
   byline: George Markle, Director, HOA Directors Survival Kit
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Business_Cards/cover/Business%20cards.svg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/Business%20cards.svg
 customize: true
 
 ---

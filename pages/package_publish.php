@@ -822,6 +822,37 @@ if (!defined('APP_ROOT')) {
 
         try {
             const sharedRevision = await window.HOASharedContent.reviewRevision(templateName);
+            const sourceResponse = await hoaFetch('/docs_factory/utilities/package_zip.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ action: 'listCoverSources', templateName }).toString()
+            });
+            if (!sourceResponse.ok) throw new Error('Cannot load the publication cover sources.');
+            const sourceResult = await sourceResponse.json();
+            if (!sourceResult.success || !Array.isArray(sourceResult.sources)) {
+                throw new Error(sourceResult.message || 'Cannot load the publication cover sources.');
+            }
+            const coverPatches = {};
+            for (const source of sourceResult.sources) {
+                if (typeof source.path !== 'string' || typeof source.content !== 'string'
+                    || typeof source.sha256 !== 'string' || Object.prototype.hasOwnProperty.call(coverPatches, source.path)) {
+                    throw new Error('Invalid publication cover source.');
+                }
+                const svg = new DOMParser().parseFromString(source.content, 'image/svg+xml');
+                const editor = new HOACoverEditor();
+                editor.actions = HOACreateCoverEditorActions(editor);
+                try {
+                    coverPatches[source.path] = {
+                        sha256: source.sha256,
+                        patches: await editor.actions.prepareReusableCoverPatches(svg)
+                    };
+                } finally {
+                    editor.dispose();
+                }
+            }
+            if (window.currentTemplateData !== templateData || templateData.packageRevision !== revision) {
+                throw new Error('The template selection or publication properties changed while packaging. Click Package Template again before publishing.');
+            }
             // Create package using existing infrastructure
             console.log('📦 Step 3: Sending package creation request to backend...');
             console.log('📤 Request URL: /docs_factory/utilities/package_zip.php');
@@ -836,7 +867,10 @@ if (!defined('APP_ROOT')) {
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
                 },
-                body: `action=createPackage&templateName=${encodeURIComponent(templateName)}&templatePath=${encodeURIComponent(templatePath)}`
+                body: new URLSearchParams({
+                    action: 'createPackage', templateName, templatePath,
+                    coverPatches: JSON.stringify(coverPatches)
+                }).toString()
             });
 
             console.log('📦 Step 4: Received response from backend');
