@@ -171,10 +171,10 @@ message to your technical contact.
 nothing more than `./deploy.sh --live`. A few files, though, mean the server needs an
 extra step after the update finishes:
 
-| If the list includes...                                                | After the update, follow...       |
-| ---------------------------------------------------------------------- | --------------------------------- |
-| `Dockerfile.web`, `docker-compose.prod.yml`, anything in `docker/`, or `latex-packages.txt` | "Rebuilding the app," Steps 1–5 |
-| `composer.lock` or `composer.json` (and none of the files above)   | "Rebuilding the app," Step 4 only |
+| If the list includes...                                                                             | After the update, follow...       |
+| --------------------------------------------------------------------------------------------------- | --------------------------------- |
+| `Dockerfile.web`, `docker-compose.prod.yml`, anything in `docker/`, or `latex-packages.txt` | "Rebuilding the app," Steps 1–5  |
+| `composer.lock` or `composer.json` (and none of the files above)                                | "Rebuilding the app," Step 4 only |
 
 If you're not sure, follow the full rebuild recipe. Running it when it wasn't needed does
 no harm; the app is just unavailable for a minute or two while it restarts.
@@ -241,8 +241,8 @@ passwords or run commands each time you publish.
    Nothing has been published yet.
    Click **Confirm Live Publication** to activate the reviewed release, or
    **Cancel preparation** to dismiss the review without publishing.
-   The action row reads **Confirm Live Publication**, **Check live publication
-   status**, then **Cancel preparation**. The top three preparation buttons stay
+   The action row reads **Cancel preparation**, **Check live publication
+   status**, then **Confirm Live Publication**. The top three preparation buttons stay
    disabled while this release awaits confirmation. Cancel preparation before
    editing publication information or rebuilding the package. Successful
    publication also unlocks those buttons; an uncertain result keeps them locked

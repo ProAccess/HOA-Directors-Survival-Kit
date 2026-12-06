@@ -319,13 +319,15 @@ function fixture(available = true, packageReady = true) {
     assert.ok(page.indexOf('id="catalogDeploymentStatus"') > page.indexOf('id="submitCheckmark"'),
         'Live result details must appear below the action buttons, not above them.');
     const layoutIds = ['catalogDeploymentControls', 'templateActionButtons', 'catalogDeploymentVisibility',
-        'catalogDeploymentReview', 'catalogDeploymentActions', 'catalogDeploymentConfirm', 'catalogDeploymentCheckStatus',
-        'catalogDeploymentCancel', 'catalogDeploymentStatus'];
+        'catalogDeploymentReview', 'catalogDeploymentActions', 'catalogDeploymentCancel', 'catalogDeploymentCheckStatus',
+        'catalogDeploymentConfirm', 'catalogDeploymentStatus'];
     for (let i = 1; i < layoutIds.length; i++) {
         assert.ok(page.indexOf(`id="${layoutIds[i]}"`) > page.indexOf(`id="${layoutIds[i - 1]}"`),
             `${layoutIds[i]} must follow ${layoutIds[i - 1]} in the publishing workflow.`);
     }
     assert.match(page, /Review catalog visibility beside the publishing button above\./);
+    assert.match(page, /id="catalogDeploymentConfirm"[^>]*class="dialog-button button-default"/,
+        'Live confirmation must be visually distinguished as the primary action.');
     assert.match(page, /id="catalogDeploymentActions" style="margin-top: 10px;" hidden/,
         'The bottom action row must have a 10px top gap without overriding its hidden state.');
     async function streamingFixture(events, expectedError = null) {

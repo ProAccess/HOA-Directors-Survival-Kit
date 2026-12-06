@@ -781,8 +781,8 @@ only with an approved template:
    **Cancel preparation** dismisses the review without
    publishing. **Confirm Live Publication** is the separate confirmation that
    changes the live catalog; click it only when that change is authorized.
-   **Check live publication status** follows confirmation in the same action row,
-   with cancellation last. Finalize, Package, and Publish stay disabled while a
+   The action row places **Cancel preparation** first, followed by **Check live
+   publication status** and **Confirm Live Publication**. Finalize, Package, and Publish stay disabled while a
    prepared release awaits confirmation, including after an uncertain response.
    Cancel preparation or obtain a successful publication result to unlock them.
    Status checking remains available after success.

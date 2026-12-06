@@ -202,12 +202,12 @@ if (!defined('APP_ROOT')) {
         <p>To change publication information or rebuild the package, cancel this preparation first.</p>
     </section>
     <div id="catalogDeploymentActions" style="margin-top: 10px;" hidden>
-        <button id="catalogDeploymentConfirm" type="button" class="dialog-button" data-toggle="tooltip"
-            title="Install the reviewed package on the live website and apply the catalog visibility choice shown above. This may replace an existing live package.">Confirm Live Publication</button>
-        <button id="catalogDeploymentCheckStatus" type="button" class="dialog-button" data-toggle="tooltip"
-            title="Check whether this prepared release was published, especially after a lost connection. This does not start another publication." hidden>Check live publication status</button>
         <button id="catalogDeploymentCancel" type="button" class="dialog-button" data-toggle="tooltip"
             title="Dismiss this preparation without changing the live catalog.">Cancel preparation</button>
+        <button id="catalogDeploymentCheckStatus" type="button" class="dialog-button" data-toggle="tooltip"
+            title="Check whether this prepared release was published, especially after a lost connection. This does not start another publication." hidden>Check live publication status</button>
+        <button id="catalogDeploymentConfirm" type="button" class="dialog-button button-default" data-toggle="tooltip"
+            title="Install the reviewed package on the live website and apply the catalog visibility choice shown above. This may replace an existing live package.">Confirm Live Publication</button>
     </div>
     <div id="catalogDeploymentProgress" style="margin: 12px 0;" hidden>
         <label for="catalogDeploymentProgressBar">Live website preparation — upload progress, not publication</label>

@@ -129,5 +129,6 @@ cover:
   output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Business_Cards/cover/Business%20cards.jpg
   byline: George Markle, Director, HOA Directors Survival Kit
 cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Business_Cards/cover/Business%20cards.svg
+customize: true
 
 ---

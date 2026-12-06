@@ -3,7 +3,7 @@ titlepage: 'no'
 titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
 titlepage-rule-height: '3'
-toc: true
+toc: false
 toc_depth: 3
 toc-own-page: 'no'
 book: 'no'
@@ -35,7 +35,7 @@ output:
       - '--lua-filter=../../../../gendocs/lua_filters/place-image.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/makeup.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua'
-    toc: true
+    toc: false
     toc_depth: 3
     toc_float: true
     css: css-md/mdstyles.css
@@ -48,7 +48,7 @@ output:
       - '--lua-filter=../../../../gendocs/lua_filters/place-image.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/makeup.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua'
-    toc: true
+    toc: false
     toc_depth: 3
     keep_tex: false
     template: ../../../../gendocs/templates/eisvogel.latex
@@ -60,14 +60,14 @@ output:
       - '--lua-filter=../../../../gendocs/lua_filters/makeup.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua'
     reference_docx: ../../../../gendocs/templates/reference_template.dotx
-    toc: true
+    toc: false
     toc_depth: 3
   latex_document:
     pandoc_args:
       - '--lua-filter=../../../../gendocs/lua_filters/place-image.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/makeup.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua'
-    toc: true
+    toc: false
     toc_depth: 3
     template: ../../../../gendocs/templates/eisvogel.latex
     includes:
@@ -1096,5 +1096,6 @@ cover:
   byline: George Markle, Author, HOA Directors Survival Kit
   output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.png
 cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.svg
+customize: true
 
 ---

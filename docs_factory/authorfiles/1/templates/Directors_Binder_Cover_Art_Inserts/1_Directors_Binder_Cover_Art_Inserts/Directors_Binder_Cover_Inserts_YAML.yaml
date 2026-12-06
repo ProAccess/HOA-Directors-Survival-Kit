@@ -3,7 +3,7 @@ titlepage: 'no'
 titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
 titlepage-rule-height: '3'
-toc: false
+toc: true
 toc_depth: 3
 toc-own-page: 'no'
 book: 'no'
@@ -35,7 +35,7 @@ output:
       - '--lua-filter=../../../../gendocs/lua_filters/place-image.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/makeup.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua'
-    toc: false
+    toc: true
     toc_depth: 3
     toc_float: true
     css: css-md/mdstyles.css
@@ -48,7 +48,7 @@ output:
       - '--lua-filter=../../../../gendocs/lua_filters/place-image.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/makeup.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua'
-    toc: false
+    toc: true
     toc_depth: 3
     keep_tex: false
     template: ../../../../gendocs/templates/eisvogel.latex
@@ -60,14 +60,14 @@ output:
       - '--lua-filter=../../../../gendocs/lua_filters/makeup.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua'
     reference_docx: ../../../../gendocs/templates/reference_template.dotx
-    toc: false
+    toc: true
     toc_depth: 3
   latex_document:
     pandoc_args:
       - '--lua-filter=../../../../gendocs/lua_filters/place-image.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/makeup.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua'
-    toc: false
+    toc: true
     toc_depth: 3
     template: ../../../../gendocs/templates/eisvogel.latex
     includes:
@@ -86,7 +86,7 @@ subtitle: An orientation and guide for operating {assn_name}
 author: George Markle
 author_id: '1'
 date: Rev. January 1, 2027
-description: Art for insertion into Director's Binder transparent cover sleeve, for a professional touch.
+description: As a new director, where do you start? The Directors' Handbook explores key concepts as well as practical &ldquo;how to&rdquo; information in a well-organized orientation. Existing material can easily be integrated to provide a customized reference for future directors. This will become key document infrastructure, that you can edit and augment as your compendium of invaluable <em>institutional knowledge essential for a successful business.</em>
 author_prefix: ''
 author_suffix: ''
 author_position: Author
@@ -138,7 +138,7 @@ cover:
   output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/cover/Binder%20cover%20inserts.pdf
   output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/cover/Binder%20cover%20inserts.svg
   output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/cover/Binder%20cover%20inserts.jpg
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/cover/Binder%20cover%20inserts.svg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
 available_formats:
   - pdf
 customized: true
