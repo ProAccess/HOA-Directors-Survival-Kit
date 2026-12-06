@@ -303,6 +303,11 @@ retain the detailed validation panel and carry include/expression metadata throu
 the error handlers. The row status includes up to three specific errors, with
 the expression and source location when supplied by validation.
 
+Author validation is retained in the current browser tab across navigation and
+refresh. Publish checks saved files and recorded includes for changes before
+restoring their badges; editing an include also invalidates dependent entries.
+Older validation records without include information require one fresh test.
+
 PDF output uses coordinated image layout by default for top-level, text-wrapped
 images that begin a paragraph containing no other wrapped image. During
 conversion, the image and caption are measured and space is reserved before any

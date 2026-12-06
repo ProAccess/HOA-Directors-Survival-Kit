@@ -2419,6 +2419,10 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         // Determine current author mode
         const bodyIsAuthorMode = document.body.classList.contains('author-mode');
         const isAuthorMode = bodyIsAuthorMode;
+        if (isAuthorMode) {
+            await verifyValidationTracking();
+            updatePackagePublishTabState();
+        }
 
         // Check if we can use cached data
         if (!forceReload && isTemplateCacheValid(assn_ID, isAuthorMode)) {
@@ -2449,6 +2453,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                             document.querySelectorAll('#publish_publications_table tr[data-pub-name]').forEach(restoreLegalOptimizationPreference);
                             // Restore saved format preferences for all templates
                             await restoreFormatPreferences(assn_ID);
+                            if (isAuthorMode) await refreshTemplateValidationIndicators();
                             HOASharedContent.refresh();
 
                             return;
@@ -5242,6 +5247,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 
     // Initialize validation tracking on page load
     window.validatedTemplates = new Map();
+    window.validationTrackingPending = false;
     window.currentTemplateBeingEdited = null;
 
     function getValidationStorageKeyForCurrentMode() {
@@ -5272,10 +5278,46 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             } else {
                 window.validatedTemplates = new Map();
             }
+            window.validationTrackingPending = window.validatedTemplates.size > 0;
         } catch (error) {
             console.warn('PERSISTENCE ERROR: Error loading validation tracking state:', error);
             window.validatedTemplates = new Map();
+            window.validationTrackingPending = false;
         }
+    }
+
+    async function verifyValidationTracking() {
+        const tracked = window.validatedTemplates;
+        if (!(tracked instanceof Map) || tracked.size === 0) {
+            window.validationTrackingPending = false;
+            return;
+        }
+        window.validationTrackingPending = true;
+        const checks = new Map();
+        const modified = (path, timestamp) => {
+            const key = JSON.stringify([path, timestamp]);
+            if (!checks.has(key)) checks.set(key, checkFileModificationTime(path, timestamp));
+            return checks.get(key);
+        };
+        const entries = Array.from(tracked.entries());
+        const stale = await Promise.all(entries.map(async ([path, record]) => {
+            if (record?.validated !== true) return false;
+            if (!Number.isFinite(record.timestamp) || record.timestamp <= 0) return true;
+            if (!record.isIncludedFile && !Array.isArray(record.dependencies)) return true;
+            const paths = [path, ...(Array.isArray(record.dependencies) ? record.dependencies : [])];
+            const results = await Promise.all(paths.map(dependency => modified(dependency, record.timestamp)));
+            return results.some(Boolean);
+        }));
+        if (window.validatedTemplates !== tracked) return;
+        let changed = false;
+        entries.forEach(([path, record], index) => {
+            if (stale[index] && tracked.get(path) === record) {
+                tracked.delete(path);
+                changed = true;
+            }
+        });
+        window.validationTrackingPending = false;
+        if (changed) saveValidationTracking();
     }
 
     // Save validation state to localStorage
@@ -5335,7 +5377,8 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             validated: true,
             errorCount: 0,
             timestamp: Date.now(),
-            validatedBy: 'test-publish'
+            validatedBy: 'test-publish',
+            dependencies: includedFiles.map(normalizeValidationPath)
         });
 
         // Also mark all included files as validated
@@ -5404,7 +5447,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         console.log(`🔍 CHECKING TEMPLATE VALIDATION: ${templatePath}`);
         if (!templatePath) return false;
 
-        if (!window.validatedTemplates) {
+        if (!window.validatedTemplates || window.validationTrackingPending) {
             return false;
         }
 
@@ -5429,7 +5472,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             const now = Date.now();
             const minIntervalMs = 3000;
             if (now - lastCheck < minIntervalMs) {
-                const isValid = validation && validation.validated === true;
+                const isValid = !!validation && validation.validated === true;
                 return isValid;
             }
             window._validationModCheckTimes.set(templatePath, now);
@@ -5437,6 +5480,9 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             // Check file modification time via server (async - fire and forget for cache cleanup)
             checkFileModificationTime(templatePath, validation.timestamp)
                 .then(isModified => {
+                    if (isModified && window.validatedTemplates.get(templatePath) !== validation &&
+                        window.validatedTemplates.get(normalizedPath) !== validation &&
+                        window.validatedTemplates.get(prefixedPath) !== validation) return;
                     if (isModified) {
                         console.log(`🚨 CACHE INVALIDATION: Template modified since validation, clearing cache entry`);
                         // Remove from cache - all possible path formats
@@ -5445,6 +5491,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                         window.validatedTemplates.delete(prefixedPath);
                         // Save updated cache
                         saveValidationTracking();
+                        refreshSpecificTemplateValidation(normalizedPath);
                         console.log(`🔄 CACHE CLEARED: Template will be re-validated on next check`);
                     } else {
                         console.log(`✅ CACHE VALID: Template has not been modified since validation`);
@@ -5453,17 +5500,22 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 .catch(error => {
                     console.log(`⚠️ CACHE CHECK ERROR: Could not check file modification time, invalidating cache to be safe:`, error);
                     // On error, invalidate cache to be safe
-                    window.validatedTemplates.delete(templatePath);
-                    window.validatedTemplates.delete(normalizedPath);
-                    window.validatedTemplates.delete(prefixedPath);
-                    saveValidationTracking();
+                    if (window.validatedTemplates.get(templatePath) === validation ||
+                        window.validatedTemplates.get(normalizedPath) === validation ||
+                        window.validatedTemplates.get(prefixedPath) === validation) {
+                        window.validatedTemplates.delete(templatePath);
+                        window.validatedTemplates.delete(normalizedPath);
+                        window.validatedTemplates.delete(prefixedPath);
+                        saveValidationTracking();
+                        refreshSpecificTemplateValidation(normalizedPath);
+                    }
                 });
 
             // For immediate response, we'll trust the cache for this call
             // but the async check above will clean it up if the file was modified
         }
 
-        const isValid = validation && validation.validated === true;
+        const isValid = !!validation && validation.validated === true;
 
         console.log(`PATH NORMALIZATION: Template validation check for "${templatePath}"`, {
             originalPath: templatePath,
@@ -5556,6 +5608,14 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 console.log(`✅ Found and deleted validation key: ${pathVar}`);
             }
         }
+        for (const [path, record] of window.validatedTemplates) {
+            if (Array.isArray(record?.dependencies) &&
+                record.dependencies.some(dependency => normalizeValidationPath(dependency) === normalizedPath)) {
+                window.validatedTemplates.delete(path);
+                removedKeys.push(path);
+                deletedCount++;
+            }
+        }
 
         if (window.HOA_CONFIG?.debug) {
             console.log('🧪 Validation invalidation trace:', {
@@ -5571,7 +5631,9 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             updatePackagePublishTabState();
 
             // Use targeted refresh for better performance
-            await refreshSpecificTemplateValidation(normalizedPath);
+            for (const path of new Set([normalizedPath, ...removedKeys])) {
+                await refreshSpecificTemplateValidation(normalizeValidationPath(path));
+            }
 
             console.log(`❌ Template validation invalidated: ${foundKey} (${deletedCount} entries removed)`);
         } else {
@@ -5726,18 +5788,9 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         const templateRow = document.querySelector(`tr[data-pub-name="${templateName}"]`);
         if (!templateRow) return null;
 
-        // In the new template row approach, get the selected file from row data
-        const selectedMdFile = templateRow.dataset.selectedMdFile;
-        const files = [];
-        if (selectedMdFile) {
-            // Extract just the filename from the path  
-            const fileName = selectedMdFile.split('/').pop();
-            files.push({
-                name: fileName
-            });
-        }
-
-        return files;
+        return Array.from(templateRow.querySelectorAll('.file-validation-badge[data-file-path]'), badge => ({
+            name: badge.getAttribute('data-file-path').slice(templateName.length + 1)
+        }));
     }
 
     /**
@@ -5921,7 +5974,10 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 
                     for (const path of pathsToVerify) {
                         const entry = getValidationEntry(path);
-                        if (!entry || !entry.timestamp) continue;
+                        if (!entry || entry.validated !== true || !entry.timestamp) {
+                            staleDetected = true;
+                            break;
+                        }
                         const isModified = await checkFileModificationTime(path, entry.timestamp);
                         if (isModified) {
                             staleDetected = true;

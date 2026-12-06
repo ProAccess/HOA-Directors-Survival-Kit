@@ -120,3 +120,86 @@ async function testValidationContext() {
     console.log('PASS fresh publication settings before include evaluation and persistent nested/generic validation errors');
 }
 testValidationContext().catch(error => { console.error(error); process.exitCode = 1; });
+
+async function testValidationRestoration() {
+    const saved = new Map();
+    const storage = {
+        getItem: key => saved.get(key) ?? null,
+        setItem: (key, value) => saved.set(key, value)
+    };
+    const tracking = vm.createContext({
+        console: {log() {}, warn() {}, error() {}}, HOAWorkspaceStorage: storage,
+        getCurrentModeForStorage: () => 'author',
+        updatePackagePublishTabState() {}, refreshSpecificTemplateValidation: async () => {}
+    });
+    tracking.window = tracking;
+    const start = publish.indexOf('    window.validatedTemplates = new Map();');
+    const end = publish.indexOf('    // Invalidate a template (when it gets edited)', start);
+    assert.ok(start >= 0 && end > start);
+    vm.runInContext(publish.slice(start, end), tracking);
+    tracking.checkFileModificationTime = async () => false;
+    await tracking.markTemplateAsValidated('Guide/main.md', ['Guide/included.md']);
+    tracking.initializeValidationTracking();
+    assert.equal(tracking.isTemplateValidated('Guide/main.md'), false, 'Stored validation is not trusted before checking files.');
+    await tracking.verifyValidationTracking();
+    assert.equal(tracking.isTemplateValidated('Guide/main.md'), true, 'An unchanged validation survives refresh.');
+    assert.equal(tracking.isTemplateValidated('Guide/included.md'), true, 'Included files retain their validation.');
+    tracking.initializeValidationTracking();
+    tracking.checkFileModificationTime = async file => file === 'Guide/included.md';
+    await tracking.verifyValidationTracking();
+    assert.equal(tracking.isTemplateValidated('Guide/main.md'), false, 'An edited include invalidates the dependent entry.');
+    assert.equal(tracking.isTemplateValidated('Guide/included.md'), false, 'An edited file loses its own validation.');
+    const invalidationStart = publish.indexOf('    async function invalidateTemplate(');
+    const invalidationEnd = publish.indexOf('    // 🎯 TARGETED UPDATE FUNCTIONS', invalidationStart);
+    vm.runInContext(publish.slice(invalidationStart, invalidationEnd), tracking);
+    await tracking.markTemplateAsValidated('Guide/main.md', ['Guide/included.md']);
+    await tracking.invalidateTemplate('Guide/included.md');
+    assert.equal(tracking.isTemplateValidated('Guide/main.md'), false, 'An editor save also invalidates dependent entries.');
+    tracking.validatedTemplates.set('Guide/legacy.md', {validated: true, timestamp: Date.now()});
+    await tracking.verifyValidationTracking();
+    assert.equal(tracking.isTemplateValidated('Guide/legacy.md'), false,
+        'Older records without dependency information require a new validation.');
+    await tracking.markTemplateAsValidated('Guide/race.md');
+    let finishCheck;
+    tracking.checkFileModificationTime = () => new Promise(resolve => { finishCheck = resolve; });
+    const checking = tracking.verifyValidationTracking();
+    await tracking.markTemplateAsValidated('Guide/race.md');
+    finishCheck(true);
+    await checking;
+    assert.equal(tracking.validatedTemplates.has('Guide/race.md'), true,
+        'An older modification check cannot erase a newly validated result.');
+
+    const row = {querySelectorAll: () => [
+        {getAttribute: () => 'Guide/main.md'}, {getAttribute: () => 'Guide/included.md'}
+    ]};
+    tracking.document = {querySelector: () => row};
+    const filesStart = publish.indexOf('    function getTemplateFiles(');
+    const filesEnd = publish.indexOf('    /**', filesStart);
+    vm.runInContext(publish.slice(filesStart, filesEnd), tracking);
+    assert.deepEqual(Array.from(tracking.getTemplateFiles('Guide'), file => file.name), ['main.md', 'included.md'],
+        'The overall badge counts every Markdown file, not just the selected one.');
+
+    let restoredBadges = 0;
+    let verified = 0;
+    Object.assign(tracking, {
+        fields: {assn_ID: {value: '1'}},
+        document: {body: {classList: {contains: () => true}},
+            getElementById: () => ({innerHTML: ''}), querySelectorAll: () => []},
+        templateCache: {data: 'old badge', publicationListHash: 'same'},
+        isTemplateCacheValid: () => true,
+        getFileList: async () => ({files: []}),
+        generatePublicationListHash: () => 'same',
+        verifyValidationTracking: async () => { verified++; },
+        restoreCachedPublicationVariants() {}, restoreLegalOptimizationPreference() {}, restoreFormatPreferences: async () => {},
+        refreshTemplateValidationIndicators: async () => { restoredBadges++; },
+        HOASharedContent: {refresh() {}}
+    });
+    const cacheStart = publish.indexOf('    async function loadPublicationsForPublishingSmart(');
+    const cacheEnd = publish.indexOf('    /**', cacheStart);
+    vm.runInContext(publish.slice(cacheStart, cacheEnd), tracking);
+    await tracking.loadPublicationsForPublishingSmart();
+    assert.equal(verified, 1, 'Returning to Publish verifies saved validation.');
+    assert.equal(restoredBadges, 1, 'Cached table HTML receives current badges before display.');
+    console.log('PASS restored validation, edited dependencies, full row badges, and cached Publish table');
+}
+testValidationRestoration().catch(error => { console.error(error); process.exitCode = 1; });
