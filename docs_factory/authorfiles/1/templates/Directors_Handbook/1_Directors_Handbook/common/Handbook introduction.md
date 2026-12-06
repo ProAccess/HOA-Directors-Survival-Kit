@@ -13,12 +13,12 @@
 
 ### This is a customized draft of {pub_title}
 
-Because each community is unique, it is impossible to anticipate every highly specific requirement when developing an intelligent automated document generation system. Although information provided about {assn_name} enabled substantial customization during the generation process, this material should not be regarded as complete or final. Rather, this is a ***starter*** draft—ready for your volunteer association members to review and then further refine for your association. Your Board may wish to designate an editor to make such changes.
+{style pstyle=dropcap3 dropcap.color=accent-dark dropcap.font=serif}Because each community is unique, it is impossible to anticipate every highly specific requirement when developing an intelligent automated document generation system. Although information provided about {assn_name} enabled substantial customization during the generation process, this material should not be regarded as complete or final. Rather, this is a ***starter*** draft—ready for your volunteer association members to review and then further refine for your association. Your Board may wish to designate an editor to make such changes.
 
 #### Appoint an editor
 
 Since {assn_name} has been in operation for {ifThen(yearsSince(yr_assn) < 5, "only about " + numberToWords(yearsSince(yr_assn)) + " years, it may be useful to have a member with business or management and/or previous homeowners association experience serve as the editor. This person would be responsible to submit subsequent drafts for comments and suggestions by the Homeowners Association Board of Directors prior to its approval for publishing.\n\nAs a new association, you should anticipate amending this handbook after one or two years. The experience you will have gained while operating your association over this period can translate into significant improvements to your handbook. ", numberToWords(yearsSince(yr_assn)) + " years, your collective experience enables you to tune this draft into a superior handbook.\n\nIdeally, the person chosen as editor should be the person most intimate with the affairs, management and history of your association---possibly the President or other senior or retired Board member or other experienced and trusted association member. This editor would be responsible to submit subsequent drafts for comments and suggestions by the Board prior to its approval for publishing.")}
 
-![](images-md/divider-decoration.svg){width=100px fill=accent-dark}
+![](common/divider-decoration.svg){width=100px fill=accent-dark}
 
 <hr />

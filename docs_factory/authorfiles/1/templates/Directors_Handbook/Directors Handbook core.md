@@ -156,7 +156,7 @@ We educate members through
 * our committees
 * neighbor-to-neighbor conversations
 
-Our newsletter and website carry most of the weight. For many residents these are the only face of the Association they will ever see. Both are covered in more depth under *Newsletter & Website Committee* in the Committees Handbook section.
+<!-- Our newsletter and website carry most of the weight. For many residents these are the only face of the Association they will ever see. Both are covered in more depth under *Newsletter & Website Committee* in the Committees Handbook section. -->
 
 {ifThen(!hasText(mg_type, "self"), "#### Administrative insulation\n\nWe have some degree of insulation through our professional " + mg_reference + ". Having a " + mg_ref + ", the Board can concentrate objectively on the rules, standards and policies, while the " + mg_ref + " has the administrative duties, sending notices and contacting homeowners for most violations. A good " + mg_reference + " will also have diplomatic skills to resolve problems amicably and without further involvement by the Board.")}
 
@@ -319,7 +319,7 @@ Discard or ignore them and we pay the cost twice: once when we lose what they ca
 #### Former Directors
 
 ![Former directors, committee members and our manager represent a wealth of institutional knowledge.](images-md/institutional-knowledge-in-vault.jpg){width=60% position=float-right}
-Former Board and committee members are a valuable resource that is easy to overlook. Our Board Advisory Committee charter (in the Committees Handbook) gives us a formal way to draw on their experience. Less formally, when a deliberation reaches into a topic a former director worked on, call them — most are flattered to be asked.
+Former Board and committee members are a valuable resource that is easy to overlook. Our Board Advisory Committee charter <!-- (in the Committees Handbook) -->gives us a formal way to draw on their experience. Less formally, when a deliberation reaches into a topic a former director worked on, call them — most will be willing.
 
 {ifThen(!hasText(mg_type, "self"), "#### Our " + mg_reference + "\n\nOur " + mg_reference + " is one of our most valuable experience resources. A primary reason we contract with a " + mg_ref + " is the continuity their knowledge provides Board-to-Board, year after year. They have worked through far more issues than any of our directors will ever see. Ask their opinion often. (See the dedicated chapter on our " + mg_reference + " later in this handbook.)")}
 
@@ -333,11 +333,11 @@ Recruiting volunteers is only the start; talent has to be managed. Managing comm
 * ensuring each committee has the resources it needs to fulfill that charter
 * appointing a Board liaison for each committee to keep Board-committee communication healthy (without a designated liaison, the President should fill the role)
 * giving committee work visibility through the newsletter and website and at the Annual Meeting
-* thanking committee members publicly through the newsletter, the website, and our awards program at the Annual Meeting (see the charter for our Awards Committee in the Committees Handbook section)
+* thanking committee members publicly through the newsletter, the website, and our awards program at the Annual Meeting <!--(see the charter for our Awards Committee in the Committees Handbook section)-->
 
 Helping volunteers succeed on committees pays compound interest: we get their direct contributions, they learn how {assn_name} works, and we develop the bench of future Board candidates.
 
-A fuller discussion of recruiting and retaining committee volunteers, along with committee charters, lives in the Committees Handbook section of this Directors' Binder.
+<!-- A fuller discussion of recruiting and retaining committee volunteers, along with committee charters, lives in the Committees Handbook section of this Directors' Binder.-->
 
 ### Use these assets!
 
@@ -577,7 +577,7 @@ Many of these records — especially newsletters, correspondence, and notices �
 
 Every Board seat is an important one. A director not serving as an officer may chair or serve on one or more committees and may volunteer for special tasks and projects as they arise. Distributing the load keeps it manageable for everyone.
 
-Any director may be asked by the President or the Board to serve as liaison to a committee. (See the Committees Handbook section of this binder.) The function is more important than it sounds — a committee's success often depends on its liaison.
+Any director may be asked by the President or the Board to serve as liaison to a committee. <!--(See the Committees Handbook section of this binder.) -->The function is more important than it sounds — a committee's success often depends on its liaison.
 
 As a committee liaison, you are the committee's principal contact with the Board. You are responsible to:
 
@@ -1640,7 +1640,7 @@ Traditionally, toward the end of our Annual Meeting we have presented awards to
 * retiring Board and committee volunteers who have contributed at least a full {numberToWords(yrs_dir_term)} year term of service with good effort.
 * volunteers who have made especially notable contributions.
 
-You may wish to read the charter for our Awards Committee in the Committees Handbook section of this Directors' binder. (And don't forget: if someone on the Awards Committee deserves an award, make sure an *unofficial* awards committee takes care of it.)
+<!-- You may wish to read the charter for our Awards Committee in the Committees Handbook section of this Directors' binder. (And don't forget: if someone on the Awards Committee deserves an award, make sure an *unofficial* awards committee takes care of it.)-->
 
 Awards don't have to be expensive — a plaque, certificate, or bouquet is enough. It's the public acknowledgment that matters. The Awards Committee charter includes a certificate example you can produce with any computer. {ifThen(has_seal, "Emboss it with our corporate seal, kept by our Secretary. ")}Signed by the President and framed, it becomes a lasting expression of thanks for little more than the cost of a frame.
 
@@ -2195,7 +2195,7 @@ Our enforcement flowchart refers to the following tools we use to enforce our ru
 
 ### Courtesy Reminder and Vehicle Violation forms
 
-Parking violations are among the most common—and most time-sensitive—enforcement situations. Copies of both notices are in the *Parking and Vehicles Committee* charter in the Committees Handbook. Have them printed as two-part NCR forms so every posted notice produces a copy for records.
+Parking violations are among the most common—and most time-sensitive—enforcement situations. <!-- Copies of both notices are in the *Parking and Vehicles Committee* charter in the Committees Handbook. Have them printed as two-part NCR forms so every posted notice produces a copy for records.-->
 
 The two notices are our *Courtesy Reminder* and *Vehicle Violation* forms:
 
@@ -2413,6 +2413,7 @@ The effective date of any determined penalties will be either 15 days from the d
 
 ☐ If this box is checked, you may elect not to contest this violation and not to attend this hearing by paying a fine of $ {formline width=100px thickness=1px color=#ccc}. Otherwise, it is very important that you attend this hearing. Pursuant to our Bylaws and Rules Enforcement Policy, fines may be levied against your property up to $100 for *each* violation or month or partial month during which your property is in violation, and other penalties may be imposed including, but not limited to, suspension of voting rights, restrictions on use of common facilities, recovery of any damages and/or injunctive relief sought through the court. You may bear the costs for any of these enforcement actions.
 {formline width=100px thickness=1px color=#ccc}
+
 Sincerely, 
 
 Board of Directors

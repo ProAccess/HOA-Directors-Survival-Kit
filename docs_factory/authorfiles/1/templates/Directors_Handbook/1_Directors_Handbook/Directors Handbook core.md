@@ -1,6 +1,6 @@
 # Welcome to our Board of Directors
 
-Welcome — and thank you for stepping forward to serve. You've taken on a role that affects the daily lives of everyone who lives at {assn_name} and helps to protect what for many members is the single largest investment they will ever make. The decisions you'll help make over the next {ifThen(yrs_dir_term<3, "year or two", "few years")} will affect what your neighbors see when they walk out their front door, how secure they feel about their largest financial asset, and how confident they are that the people running this place know what they're doing. That's not a small thing.
+{style pstyle=dropcap3 dropcap.font=serif dropcap.color=accent-dark}Welcome — and thank you for stepping forward to serve. You've taken on a role that affects the daily lives of everyone who lives at {assn_name} and helps to protect what for many members is the single largest investment they will ever make. The decisions you'll help make over the next {ifThen(yrs_dir_term<3, "year or two", "few years")} will affect what your neighbors see when they walk out their front door, how secure they feel about their largest financial asset, and how confident they are that the people running this place know what they're doing. That's not a small thing.
 
 You'll learn a lot, too. Most directors are surprised by how much. Over the course of a {numberToWords(yrs_dir_term)}-year term you'll pick up working skills in running a small business, reading financial statements, planning and overseeing construction and maintenance projects, negotiating, mediating disputes, and dealing constructively with City of {city} officials — and now and then with neighboring associations. None of this requires that you arrive an expert. It does require that you be willing to learn, and this document and senior directors will help.
 
@@ -20,7 +20,7 @@ Most of our work as a Board is internal: managing our assets and tending to the 
 
 ### Managing our assets
 
-![](images-md/hoa-finances-homes-piggybank.jpg){width=45% position=float-left cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=italic cap_label_style=plain   adjust_frame_ht=-1}
+![](images-md/hoa-finances-homes-piggybank.jpg){width=50% position=float-left cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=italic cap_label_style=plain   adjust_frame_ht=-1}
 
 Our financial assets include operating and reserve funds held in bank checking, savings, and Certificates of Deposit. Our physical assets include {ifThen(valueExists(streets), pluralize(streets, "street") + ", ")}{ifThen(valueExists(streets), "curbs, ") + "sidewalks, "}{conditionalPlural(driveways, 2, "driveway", ", ")}{conditionalPlural(parking_lots, 2, "parking area", ", ")}{ifThen(assn_type !== "Planned Development", "buildings, ")}{conditionalPlural(pools, 2, "pool", ", ")}{conditionalPlural(tennis_courts, 2, "tennis court", ", ")}{conditionalPlural({pickle_ball_courts}, 2, "pickle ball court", ", ")}{conditionalPlural(hot_tubs, 2, "hot tub", ", ")}{conditionalPlural(clubhouses > 0, 2, clubhouse_ref, ", ")}exterior lighting, children's play equipment, trees and landscaping, and the rest of the common-area inventory.
 
@@ -30,7 +30,7 @@ At every Board meeting we take up the maintenance decisions in front of us — p
 
 ### Managing our living environment
 
-![Neighborhood events provide numerous benefits!](images-md/neighborhood-picnic.png){position=float-right width=50% close_frame=true}
+![Neighborhood events provide numerous benefits!](images-md/neighborhood-picnic.png){position=float-right width=55%}
 At the same meetings, we also tend to the everyday quality of life here: rules, architectural standards, and community events.
 
 We adopt and enforce rules to protect each member's interest in the quiet enjoyment of their property. Mutual respect for those rights is what keeps the community pleasant to live in, and a pleasant community is a meaningful part of what people pay for when they buy here.
@@ -48,9 +48,9 @@ We can also help shape the legal environment we operate in. Supporting HOA educa
 
 As a director you operate in a layered environment — business, legal, political, and social — and each layer has its own expectations. Knowing which one you're in at any given moment is an important part of the job.
 
-## The business environment
+## The business environment{keep_with_next=20}
 
-![Stepping into the role of 'Director' means a whole new way of decision-making.](images-md/crossing-fiduciary-bridge.jpg){width=50% position=float-left adjust_frame_ht=-2 close_frame=true}
+![Stepping into the role of 'Director' means a whole new way of decision-making.](images-md/crossing-fiduciary-bridge.jpg){width=50% position=float-left adjust_frame_ht=-2}
 Few new HOA directors arrive with formal business-management experience, and that's fine — but it does create a common trap. The natural instinct is to manage Association business the way one manages personal affairs: informally, by instinct, and in whatever order things come up. However, the complexity of the issues and the fiduciary duties attached to them call for a more disciplined approach.
 
 We have obligations imposed upon us by {state} law and our governing documents and must follow generally accepted standards and practices in our industry. Professionals in every field — doctors, accountants, engineers, public officials — stay current on such standards in their respective fields through journals, newsletters, and conferences. As HOA directors we do so primarily through {ifThen(valueExists(edu_org), edu_org, "HOA industry")} publications and events.
@@ -73,9 +73,9 @@ Strap in!
 
 {adaptiveTopic("corp_structure/governing_hierarchy")}
 
-### We're a hybrid of both a *Government* and a *Corporation*{#hybrid keep_with_next=4}
+### We're a hybrid of both a *Government* and a *Corporation*{#hybrid keep_with_next=20}
 
-![We are a hybrid of a corporation and a government.](images-md/Law book collection.png){width=45%  position=float-right cap_text_style=italic close_frame=true adjust_frame_ht=-2}
+![We are a hybrid of a corporation and a government.](images-md/Law book collection.png){width=40%  position=float-right cap_text_style=italic}
 This hybrid character — part corporation, part mini-government — creates a genuinely complex legal environment. It is one of the strongest reasons every association should have an ongoing relationship with an attorney who specializes in common interest law.
 
 {adaptiveTopic("corp_structure/quasi_government")}
@@ -156,7 +156,7 @@ We educate members through
 * our committees
 * neighbor-to-neighbor conversations
 
-Our newsletter and website carry most of the weight. For many residents these are the only face of the Association they will ever see. Both are covered in more depth under *Newsletter & Website Committee* in the Committees Handbook section.
+<!-- Our newsletter and website carry most of the weight. For many residents these are the only face of the Association they will ever see. Both are covered in more depth under *Newsletter & Website Committee* in the Committees Handbook section. -->
 
 {ifThen(!hasText(mg_type, "self"), "#### Administrative insulation\n\nWe have some degree of insulation through our professional " + mg_reference + ". Having a " + mg_ref + ", the Board can concentrate objectively on the rules, standards and policies, while the " + mg_ref + " has the administrative duties, sending notices and contacting homeowners for most violations. A good " + mg_reference + " will also have diplomatic skills to resolve problems amicably and without further involvement by the Board.")}
 
@@ -166,11 +166,13 @@ Participation — attending meetings, volunteering on a project, joining a commi
 
 Promote participation actively, during your term and after. Encourage newcomers. Support the volunteers already serving. Acknowledge those stepping down. *Recognition and thanks are the only currencies we have to spend* — spend them generously. Honor contributions at the Annual Meeting with awards and public acknowledgment; the gesture costs us little and pays back for years.
 
+\newpage
+
 # Getting started
 
 ## Preparing to serve
 
-Board membership rotates; the Association's business does not. Projects start under one Board and finish under another, so new directors should arrive ready to pick up where their predecessors left off. Before you take your seat:
+{style pstyle=dropcap3 dropcap.font=serif dropcap.color=accent-dark}Board membership rotates; the Association's business does not. Projects start under one Board and finish under another, so new directors should arrive ready to pick up where their predecessors left off. Before you take your seat:
 
 * Attend a few Board meetings to learn what's on our plate and how we run
 * Skim Board minutes from the previous year
@@ -222,7 +224,7 @@ Once you're on the Board, make every effort to attend every meeting. The occasio
 
 ### At the meeting
 
-![](images-md/meeting-with-cat.jpg){width=50% position=float-right  adjust_frame_ht=-1}
+![](images-md/meeting-with-cat.jpg){width=60% position=float-right  adjust_frame_ht=-1}
 
 Stay on the agenda. By law we cannot act on any matter that isn't on it.
 
@@ -250,9 +252,9 @@ Except for *executive sessions* permitted by statute, meetings must be open and 
 
 {adaptiveTopic("meetings/notice_requirement")}
 
-### Hybrid and virtual meetings{#virtual_meetings}
+### Hybrid and virtual meetings{#virtual_meetings keep_with_next=30}
 
-![](images-md/zoom meeting.jpg){position=float-left cap_width=50% cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
+![](images-md/zoom meeting.jpg){position=float-left cap_width=60% cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
 
 {adaptiveTopic("meetings/virtual_meetings")}
 
@@ -312,12 +314,12 @@ Discard or ignore them and we pay the cost twice: once when we lose what they ca
 * **Preventive Maintenance Plan** — A plan, prepared and overseen by our Grounds and Maintenance Committee, for maintaining our common physical assets. It typically includes an inventory of major components and checklists describing maintenance tasks and frequencies for our contractors. We periodically engage outside professionals to study our physical assets and contribute to this plan.
 * **Forms and letter templates** — These include the {arc_name} forms, *Courtesy Reminder* and *Vehicle Violation* notices, the *Request to correct condition*, and various letter and notice templates. Most are kept in computer files for easy editing. Examples appear under [*Directors' Topics*](#directors_topics) toward the back of this section. Many of these forms look unremarkable but were drafted with care — some include subtle language that protects us legally. If you revise one, treat it like the legal document it quietly is.
 
-### Our experience resources — valuable institutional knowledge{keep_with_next=8}
+### Our experience resources — valuable institutional knowledge{keep_with_next=15}
 
 #### Former Directors
 
-![Former directors, committee members and our manager represent a wealth of institutional knowledge.](images-md/institutional-knowledge-in-vault.jpg){width=50% position=float-right  adjust_frame_ht=-2}
-Former Board and committee members are a valuable resource that is easy to overlook. Our Board Advisory Committee charter (in the Committees Handbook) gives us a formal way to draw on their experience. Less formally, when a deliberation reaches into a topic a former director worked on, call them — most are flattered to be asked.
+![Former directors, committee members and our manager represent a wealth of institutional knowledge.](images-md/institutional-knowledge-in-vault.jpg){width=60% position=float-right}
+Former Board and committee members are a valuable resource that is easy to overlook. Our Board Advisory Committee charter <!-- (in the Committees Handbook) -->gives us a formal way to draw on their experience. Less formally, when a deliberation reaches into a topic a former director worked on, call them — most will be willing.
 
 {ifThen(!hasText(mg_type, "self"), "#### Our " + mg_reference + "\n\nOur " + mg_reference + " is one of our most valuable experience resources. A primary reason we contract with a " + mg_ref + " is the continuity their knowledge provides Board-to-Board, year after year. They have worked through far more issues than any of our directors will ever see. Ask their opinion often. (See the dedicated chapter on our " + mg_reference + " later in this handbook.)")}
 
@@ -331,11 +333,11 @@ Recruiting volunteers is only the start; talent has to be managed. Managing comm
 * ensuring each committee has the resources it needs to fulfill that charter
 * appointing a Board liaison for each committee to keep Board-committee communication healthy (without a designated liaison, the President should fill the role)
 * giving committee work visibility through the newsletter and website and at the Annual Meeting
-* thanking committee members publicly through the newsletter, the website, and our awards program at the Annual Meeting (see the charter for our Awards Committee in the Committees Handbook section)
+* thanking committee members publicly through the newsletter, the website, and our awards program at the Annual Meeting <!--(see the charter for our Awards Committee in the Committees Handbook section)-->
 
 Helping volunteers succeed on committees pays compound interest: we get their direct contributions, they learn how {assn_name} works, and we develop the bench of future Board candidates.
 
-A fuller discussion of recruiting and retaining committee volunteers, along with committee charters, lives in the Committees Handbook section of this Directors' Binder.
+<!-- A fuller discussion of recruiting and retaining committee volunteers, along with committee charters, lives in the Committees Handbook section of this Directors' Binder.-->
 
 ### Use these assets!
 
@@ -343,7 +345,7 @@ Every director should know that this body of management assets exists — writte
 
 *Build upon what we have rather than reinvent the wheel — keep {assn_name} moving forward rather than in circles. Make full and constructive use of our written tools and our experience resources.*
 
-![](images-md/divider-decoration.svg){width=100px fill=accent-dark}
+![](common/divider-decoration.svg){width=100px fill=accent-dark position=center}
 
 <hr>
 
@@ -354,7 +356,7 @@ Every director should know that this body of management assets exists — writte
 ## Why this handbook matters
 
 ![Treat this handbook and its companion documents as your homeowners association *Directors' Survival Kit*.](images-md/Kit case 750 transparent.png){width=40% position=float-right cap_text_style=italic}
-Every successful organization runs on documented policies, guidelines, rules, and procedures. Without them comes confusion, then decline, then failure. Treat this handbook and its companion documents as your homeowners association *Directors' Survival Kit*.
+Every successful organization runs on documented policies, guidelines, rules, and procedures. Without them comes loss of direction, disorganization, confusion, decline, then failure. Treat this handbook and its companion documents as your homeowners association *Directors' Survival Kit*.{style pstyle=dropcap3 dropcap.font=serif dropcap.color=accent-dark}
 
 Running a community association draws on more disciplines than most directors expect — project management, accounting, construction, horticulture, pest control, government, and law — and a wide range of skills: planning, problem-solving, facilitating, organizing, delegating, motivating, diplomacy, human resources, and negotiating, among others. This handbook is not, and cannot be, a comprehensive *everything-you-need-to-know* source. What it *does* provide is a practical orientation for directors and a framework for applying those disciplines and skills as needs arise.
 
@@ -385,7 +387,7 @@ This handbook is subordinate to the {docs_abbrev} ({docs_name}), Bylaws, other g
 
 This handbook reflects the practical experience of current and former Board and committee members of {assn_name} and other community associations. The contributions are offered as lay perspectives on community association management — none of the contributors is acting as a legal, accounting, or other professional. Consult appropriate professionals in the normal course of operations and before implementing any major change.
 
-![](images-md/divider-decoration.svg){width=100px fill=accent-dark}
+![](common/divider-decoration.svg){width=100px fill=accent-dark position=center}
 
 <hr>
 
@@ -397,9 +399,7 @@ This handbook reflects the practical experience of current and former Board and 
 
 # Directors' topics introduction
 
-The previous orientation section gave you an overview of our responsibilities as directors.
-
-This section gets specific: it covers the *how-to* methods we, as a Board, use to manage {assn_name}. The intent is to pass to succeeding Boards the actual nuts-and-bolts approaches we've developed and refined over time. Topics include:
+{style pstyle=dropcap3 dropcap.font=serif dropcap.color=accent-dark}The previous orientation section gave you an overview of our responsibilities as directors. This section gets specific: it covers the *how-to* methods we, as a Board, use to manage {assn_name}. The intent is to pass to succeeding Boards the actual nuts-and-bolts approaches we've developed and refined over time. Topics include:
 
 * Duties of officers and directors
 * Regular meeting agenda
@@ -577,7 +577,7 @@ Many of these records — especially newsletters, correspondence, and notices �
 
 Every Board seat is an important one. A director not serving as an officer may chair or serve on one or more committees and may volunteer for special tasks and projects as they arise. Distributing the load keeps it manageable for everyone.
 
-Any director may be asked by the President or the Board to serve as liaison to a committee. (See the Committees Handbook section of this binder.) The function is more important than it sounds — a committee's success often depends on its liaison.
+Any director may be asked by the President or the Board to serve as liaison to a committee. <!--(See the Committees Handbook section of this binder.) -->The function is more important than it sounds — a committee's success often depends on its liaison.
 
 As a committee liaison, you are the committee's principal contact with the Board. You are responsible to:
 
@@ -716,7 +716,7 @@ Sound financial management is among the most important responsibilities of a Boa
 
 ## Our financial structure
 
-![](images-md/dues-to-operations-and-reserves.jpg){width=60% position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain  adjust_frame_ht=-1}
+![](images-md/dues-to-operations-and-reserves.jpg){width=60% position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain }
 
 Our finances are divided into two distinct pools, each serving a different purpose.
 
@@ -1640,7 +1640,7 @@ Traditionally, toward the end of our Annual Meeting we have presented awards to
 * retiring Board and committee volunteers who have contributed at least a full {numberToWords(yrs_dir_term)} year term of service with good effort.
 * volunteers who have made especially notable contributions.
 
-You may wish to read the charter for our Awards Committee in the Committees Handbook section of this Directors' binder. (And don't forget: if someone on the Awards Committee deserves an award, make sure an *unofficial* awards committee takes care of it.)
+<!-- You may wish to read the charter for our Awards Committee in the Committees Handbook section of this Directors' binder. (And don't forget: if someone on the Awards Committee deserves an award, make sure an *unofficial* awards committee takes care of it.)-->
 
 Awards don't have to be expensive — a plaque, certificate, or bouquet is enough. It's the public acknowledgment that matters. The Awards Committee charter includes a certificate example you can produce with any computer. {ifThen(has_seal, "Emboss it with our corporate seal, kept by our Secretary. ")}Signed by the President and framed, it becomes a lasting expression of thanks for little more than the cost of a frame.
 
@@ -1670,15 +1670,15 @@ At least 30 days before mailing this announcement, send members a notice — via
 
 ### Annual Meeting and ballot announcement mailer{#elections_mailer_illus}
 
-![Annual Meeting and ballot announcement mailer](images-md/Election materials.jpg){#elections_packet width=60% position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain close_frame=true adjust_frame_ht=-1}
+![Annual Meeting and ballot announcement mailer](images-md/Election materials.jpg){#elections_packet width=60% position=float-right cap_position=above cap_h_position=center cap_text_size=normal cap_text_style=plain cap_label_style=plain}
 Our Annual Meeting and ballot announcement mailer should include
 
-* Envelope for mailing the materials to members.
-* A letter announcing the meeting and elections and encouraging members to attend.
-* Agenda.
-* Statements by candidates running for the Board. Ensure you coordinate with the Nominating Committee to have their list in time for the mailing, and include statements from other candidates as well. All candidates — including those not nominated by the committee — must be allowed the same opportunity to include such statements. We may set a limit on the length of such statements, e.g., 200 words.
-* Proxy form (if permitted by your governing documents), which allows one to transfer their voting right to another person or to the Board.
-* A secret ballot for electing Board members and any pending issues votes. It must meet requirements for a mailed secret ballot:
+- Envelope for mailing the materials to members.
+- A letter announcing the meeting and elections and encouraging members to attend.
+- Agenda.
+- Statements by candidates running for the Board. Ensure you coordinate with the Nominating Committee to have their list in time for the mailing, and include statements from other candidates as well. All candidates — including those not nominated by the committee — must be allowed the same opportunity to include such statements. We may set a limit on the length of such statements, e.g., 200 words.
+- Proxy form (if permitted by your governing documents), which allows one to transfer their voting right to another person or to the Board.
+- A secret ballot for electing Board members and any pending issues votes. It must meet requirements for a mailed secret ballot:
   + It must be on a separate sheet or detachable from any other page containing ballot instructions or member ID.
   + It must not contain any marks that would enable the voter to be identified.
   + A separate [ballot envelope](#elections_mailer_illus) must be included for the voter to enclose and seal the ballot. Such envelope must not contain any information that would allow identification of the voter.
@@ -1690,9 +1690,9 @@ Our Annual Meeting and ballot announcement mailer should include
 
 ![](images-md/Example-sticker-200.png){width=80px pdf.width=80px position=float-right}\  
 
-**{formal_name}**{style align=center size=1.2em}
+**{formal_name}**{style align=center color=accent size=1.2em}
 
-{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + ", " + mg_address1 + ifThen(valueExists(mg_address2), ", " + mg_address2) + "; " + mg_city + ", " + mg_state + " " + mg_zip, address1 + " " + ifThen(valueExists(address2), ", " + address2) + "; " + city + ", " + state + " " + zip)}{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-12pt}
+{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + "; " + mg_address1 + "; " + ifThen(valueExists(mg_address2), mg_address2 + "; ") + mg_city + ", " + mg_state + " " + mg_zip + " " +  ifThen(valueExists(mg_email), "; " + mg_email), address1 + "; " + ifThen(valueExists(address2), address2) + "; " + city + ", " + state + " " + zip)}{style  color=accent size=0.8em align=center lineheight=1.1 offset=-8pt pdf.offset=-10pt}
 
 <br>
 
@@ -1847,12 +1847,12 @@ Annual Meeting — {formal_name}{style align=center}\
 
 | **Issues** | | |
 | :------------------- | --- | --- |
-| [Issue 1 description ] | ![](images-md/checkbox-24.png){width=12px class="inline-icon"} Yes | ![](images-md/checkbox-24.png){width=12px class="inline-icon"} No |
-| [Issue 2 description ] | ![](images-md/checkbox-24.png){width=12px class="inline-icon"} Yes | ![](images-md/checkbox-24.png){width=12px class="inline-icon"} No |
+| [Issue 1 description ] | ☐ Yes | ☐ No |
+| [Issue 2 description ] | ☐ Yes | ☐ No |
 
 <hr>
 
-Seal your ballot within the envelope marked *Ballot*. Either return in the enclosed mailing envelope or hand-deliver to the Election Inspector at the Annual Meeting. *It must be received before the polls are closed at the Annual Meeting to be counted.*
+Seal your ballot within the envelope marked Ballot*. Either return in the enclosed mailing envelope or hand-deliver to the Election Inspector at the Annual Meeting. *It must be received before the polls are closed at the Annual Meeting to be counted.*
 
 <hr />
 \newpage
@@ -1930,20 +1930,9 @@ Using a prepared list of eligible voters helps to ensure only one vote is receiv
 | Date Received (before meeting) | Rcvd at Annual Meeting (checkmark) | Eligible Members | Property Address |
 | ---------- | ---------- | -------------------------- | ------------------------- |
 | | | [Pre-populate this list with our eligible members and addresses] | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
-| &nbsp; | | | |
+| &nbsp;. |  &nbsp;  |  &nbsp; |  &nbsp; |
+| &nbsp;. |  &nbsp;  |  &nbsp; |  &nbsp; |
+| &nbsp;. |  &nbsp;  |  &nbsp; |  &nbsp; |
 
 <hr />
 \newpage
@@ -1961,20 +1950,20 @@ Annual Meeting Elections for {formal_name}{style align=center}\
 
 Hint: To expedite counting, use tick marks to tally votes, e.g., 12 = ![](images-md/tally-marks-12.png){height=13px class="inline-icon"}
 
-| **Candidates** | **Votes** | **Total**
-| :----------------------- | :-------------------------------------------------: | :--: |
-| [Pre-announced candidate] | |
-| [Pre-announced candidate] | |
-| [Pre-announced candidate] | |
-| Write-in: | |
-| Write-in: | |
-| Write-in: | |
+| **Candidates** | **Votes**  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| **Total** |
+| :---------------- | :------------------------------------------------: | :-----: |
+| Pre-announced candidate | | |
+| Pre-announced candidate | | |
+| Pre-announced candidate | | |
+| Write-in: | | |
+| Write-in: | | |
+| Write-in: | | |
 
 &nbsp; 
 
 | **Issues** (if any) | Yes | No |
-| :--------------------- | :----------------------------: | :----------------------------: |
-| Issue 1  &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; | &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; |
+| :---------------- | :------------------------------------------: | :------------------------------------------: |
+| issue 1 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|
 | Issue 2 | | |
 | Issue 3 | | |
 | **Totals** | | |
@@ -2206,7 +2195,7 @@ Our enforcement flowchart refers to the following tools we use to enforce our ru
 
 ### Courtesy Reminder and Vehicle Violation forms
 
-Parking violations are among the most common—and most time-sensitive—enforcement situations. Copies of both notices are in the *Parking and Vehicles Committee* charter in the Committees Handbook. Have them printed as two-part NCR forms so every posted notice produces a copy for records.
+Parking violations are among the most common—and most time-sensitive—enforcement situations. <!-- Copies of both notices are in the *Parking and Vehicles Committee* charter in the Committees Handbook. Have them printed as two-part NCR forms so every posted notice produces a copy for records.-->
 
 The two notices are our *Courtesy Reminder* and *Vehicle Violation* forms:
 
@@ -2253,11 +2242,11 @@ The value of your {dwelling_type}, one of your most important investments, can b
 
 Your neighbors would appreciate your attention to the following. Please review your Residents' Handbook for a description of our {ifThen(!maint_yard_assn, "maintenance obligations, ", "")} rules, architectural standards and approval procedures and take the steps indicated below:
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} **Advisory only** —No violation is being reported. We are using this form simply to inform you about the following. (See below.)
+☐ **Advisory only** —No violation is being reported. We are using this form simply to inform you about the following. (See below.)
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} **Condition of non-conformance**  — Activities, objects and/or conditions exist on your property not in conformance with our rules, architectural or maintenance standards. We would very much appreciate your correcting them within ![](images-md/line_1px.png){width=50px height=1px style="vertical-align:baseline" .inline-icon} days of the date at the top of this notice.
+☐ **Condition of non-conformance**  — Activities, objects and/or conditions exist on your property not in conformance with our rules, architectural or maintenance standards. We would very much appreciate your correcting them within {formline width=50px thickness=1px color=#ccc} days of the date at the top of this notice.
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} **Application Required** — A change may have been made to your property that requires approval, but no application has been received. Before making any significant exterior change to property, our {docs_abbrev} require that a homeowner submit an application to the {arc_name} and obtain approval through the Architectural Review process. (Please see "The Architectural Review Process" in your Residents' Handbook.) Please complete and submit an application with drawings within two weeks of the date at the top of this notice. This is *important*. Making a modification without prior approval may result in changes having to be undone at the homeowner's expense. Your neighbors on our {arc_name} look forward to working with you on your project. The exterior change requiring approval is described below.
+☐ **Application Required** — A change may have been made to your property that requires approval, but no application has been received. Before making any significant exterior change to property, our {docs_abbrev} require that a homeowner submit an application to the {arc_name} and obtain approval through the Architectural Review process. (Please see "The Architectural Review Process" in your Residents' Handbook.) Please complete and submit an application with drawings within two weeks of the date at the top of this notice. This is *important*. Making a modification without prior approval may result in changes having to be undone at the homeowner's expense. Your neighbors on our {arc_name} look forward to working with you on your project. The exterior change requiring approval is described below.
 
 **Explanation:**
 
@@ -2422,7 +2411,8 @@ The effective date of any determined penalties will be either 15 days from the d
 
 **IMPORTANT NOTICE:&nbsp; ** 
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} If this box is checked, you may elect not to contest this violation and not to attend this hearing by paying a fine of $ ![](images-md/line_1px.png){width=100px height=1px style="vertical-align:baseline" .inline-icon}. Otherwise, it is very important that you attend this hearing. Pursuant to our Bylaws and Rules Enforcement Policy, fines may be levied against your property up to $100 for *each* violation or month or partial month during which your property is in violation, and other penalties may be imposed including, but not limited to, suspension of voting rights, restrictions on use of common facilities, recovery of any damages and/or injunctive relief sought through the court. You may bear the costs for any of these enforcement actions.
+☐ If this box is checked, you may elect not to contest this violation and not to attend this hearing by paying a fine of $ {formline width=100px thickness=1px color=#ccc}. Otherwise, it is very important that you attend this hearing. Pursuant to our Bylaws and Rules Enforcement Policy, fines may be levied against your property up to $100 for *each* violation or month or partial month during which your property is in violation, and other penalties may be imposed including, but not limited to, suspension of voting rights, restrictions on use of common facilities, recovery of any damages and/or injunctive relief sought through the court. You may bear the costs for any of these enforcement actions.
+{formline width=100px thickness=1px color=#ccc}
 
 Sincerely, 
 
@@ -2686,15 +2676,15 @@ Below is a form that has been used successfully by other homeowners associations
 
 **{formal_name}**
 
-Date: ![](images-md/line_1px.png){width=150px height=1px style="vertical-align:baseline" .inline-icon}
+Date: {formline width=150px thickness=1px color=#ccc}
 
-Management company: ![](images-md/line_1px.png){width=400px height=1px style="vertical-align:baseline" .inline-icon}
+Management company: {formline width=400px thickness=1px color=#ccc}
 
-Association: ![](images-md/line_1px.png){width=400px height=1px style="vertical-align:baseline" .inline-icon}
+Association: {formline width=400px thickness=1px color=#ccc}
 
-Contact name: ![](images-md/line_1px.png){width=400px height=1px style="vertical-align:baseline" .inline-icon}
+Contact name: {formline width=400px thickness=1px color=#ccc}
 
-Survey taken by: ![](images-md/line_1px.png){width=400px height=1px style="vertical-align:baseline" .inline-icon}
+Survey taken by: {formline width=400px thickness=1px color=#ccc}
 
 | **Please rate the following from 1 to 5** | **Failed** | **Poor** | **Average** | **Above Average** | **Excellent** |
 | :----------- | :--: | :--: | :--: | :--: | :--: |
@@ -2728,17 +2718,11 @@ Survey taken by: ![](images-md/line_1px.png){width=400px height=1px style="verti
 
 In your opinion, is your dues schedule adequate to cover your...
 
-Operating and maintenance costs? &nbsp; 
+Operating and maintenance costs? &nbsp; ☐ Yes &nbsp; ☐ No &nbsp; &nbsp; Reserves for replacement? &nbsp; ☐ Yes &nbsp; ☐ No
 
-![](images-md/checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; Reserves for replacement? &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes ![](images-md/checkbox-24.png){width=12px .inline-icon} No
+In your opinion, are the grounds and common area maintained in such condition as to enhance the value of your home?  &nbsp; &nbsp; ☐ Yes &nbsp; ☐ No
 
-In your opinion, are the grounds and common area maintained in such condition as to enhance the value of your home?  &nbsp; &nbsp; 
-
-![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No
-
-Would you favor renewal of their contract at the expiration of its current term?  &nbsp; &nbsp; 
-
-![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No
+Would you favor renewal of their contract at the expiration of its current term?  &nbsp; &nbsp; ☐ Yes &nbsp; ☐ No
 
 In your opinion, what are the strongest points of the Management Company?  
 <br><br>
@@ -2749,9 +2733,7 @@ In your opinion, what are the weakest points of the Management Company?
 Scope of services provided:  
 <br><br>
 
-Full service &nbsp; &nbsp; 
-
-![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Take meeting minutes &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Full accounting services &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Landscape maintenance &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; Common area maintenance &nbsp; &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} Yes &nbsp; ![](images-md/checkbox-24.png){width=12px .inline-icon} No &nbsp; &nbsp; &nbsp; 
+Full service &nbsp; ☐ Yes &nbsp; ☐ No &nbsp; &nbsp; Take meeting minutes &nbsp; ☐ Yes &nbsp; ☐ No &nbsp; &nbsp; Full accounting services &nbsp; ☐ Yes &nbsp; ☐ No &nbsp; &nbsp; Landscape maintenance &nbsp; ☐ Yes &nbsp; ☐ No &nbsp; &nbsp; Common area maintenance &nbsp; ☐ Yes &nbsp; ☐ No &nbsp; &nbsp;
 
 "Thank you very much for taking the time to help us with our survey. If we can ever help you in a similar way, please don't hesitate to contact me."
 
@@ -2775,4 +2757,4 @@ Written by George Markle, [include names of additional contributors from your co
 
 This is the end of our Director's Handbook. Remember, this is a living document. Annotate it, note lessons learned, and pass suggestions to the President or designated editor so the master file can be updated and republished periodically.
 
-![](images-md/divider-decoration.svg){width=100px fill=accent-dark}
+![](common/divider-decoration.svg){width=100px fill=accent-dark position=center}
