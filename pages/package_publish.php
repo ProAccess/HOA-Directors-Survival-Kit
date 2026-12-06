@@ -1346,8 +1346,7 @@ if (!defined('APP_ROOT')) {
                     document.getElementById('packageCheckmark').style.visibility = 'visible';
                     console.log('✅ All checkmarks displayed');
 
-                    console.log('📤 Step 12: Launching confetti celebration...');
-                    if (publicationSuccess && publishResult.published && publishResult.validation?.valid !== false) confetti({
+                    if (<?php echo APP_ENV === 'production' ? 'true' : 'false'; ?> && publicationSuccess && publishResult.published && publishResult.validation?.valid !== false) confetti({
                         particleCount: 150,
                         spread: 90,
                         origin: {
@@ -1355,7 +1354,6 @@ if (!defined('APP_ROOT')) {
                         },
                         zIndex: 1060 // Display above Bootstrap modals (z-index: 1050)
                     });
-                    console.log('✅ Confetti launched!');
                     console.log('📤 ========== SUBMIT PACKAGE SUCCESS ==========');
                 } else {
                     console.error('❌ Backend reported email failure:', result.message);

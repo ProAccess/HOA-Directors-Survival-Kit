@@ -12,7 +12,7 @@ if ($path === false) throw new RuntimeException('Cannot create Word style test o
 try {
     $args = [
         getenv('PANDOC_BIN') ?: 'pandoc', '-f', 'markdown', '-t', 'docx',
-        '--reference-doc=' . $gendocs . '/templates/reference_palette.dotx',
+        '--reference-doc=' . $gendocs . '/templates/reference_template.dotx',
         '--lua-filter=' . $gendocs . '/lua_filters/inline-symbol.lua',
         '--lua-filter=' . $gendocs . '/lua_filters/makeup.lua', '-o', $path
     ];
@@ -49,16 +49,14 @@ MD);
     $stderr = stream_get_contents($pipes[2]); fclose($pipes[2]);
     if (proc_close($process) !== 0) throw new RuntimeException("Pandoc failed: $stderr $stdout");
     $processor = new WordSandwichPostProcessor($gendocs . '/lua_filters/makeup_styles/markdown_styles.json');
-    foreach (['reference_palette.dotx', 'reference_template.dotx'] as $reference) {
-        $processor->validateReference($gendocs . '/templates/' . $reference);
-    }
+    $processor->validateReference($gendocs . '/templates/reference_template.dotx');
     $symbols = new WordSymbolPostProcessor(new WordSymbolFontEmbedder(
         $gendocs . '/fonts/NotoSansSymbols2/NotoSansSymbols2-Regular-subset.ttf',
         $gendocs . '/fonts/NotoSansSymbols2/OFL.txt'
     ));
     if ($symbols->process($path) !== 1) throw new RuntimeException('Word symbol formatting was not applied.');
     $badReference = tempnam(sys_get_temp_dir(), 'hoa-bad-ref-');
-    if ($badReference === false || !copy($gendocs . '/templates/reference_palette.dotx', $badReference)) {
+    if ($badReference === false || !copy($gendocs . '/templates/reference_template.dotx', $badReference)) {
         throw new RuntimeException('Cannot create an invalid reference fixture.');
     }
     try {
@@ -88,7 +86,7 @@ MD);
     } finally {
         if (file_exists($badReference) && !unlink($badReference)) error_log("Cannot remove reference fixture: $badReference");
     }
-    if ($processor->process($path, $gendocs . '/templates/reference_palette.dotx') !== 9) {
+    if ($processor->process($path, $gendocs . '/templates/reference_template.dotx') !== 9) {
         throw new RuntimeException('Expected nine sandwich paragraphs.');
     }
     $zip = new ZipArchive();

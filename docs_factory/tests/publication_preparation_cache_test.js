@@ -439,6 +439,7 @@ async function run() {
     assert.equal(conversions.length, 3, 'a mode switch during Rmd preparation prevents conversion');
     assert.equal(removed.length, 5, 'the prepared Rmd is removed from the original workspace');
     assert.ok(source.includes("prepareMdFormData.append('forceRebuild'"), 'rebuild reaches Rmd preparation');
+    assert.ok(source.includes("convertFormData.append('forceRebuild'"), 'rebuild reaches legal preparation');
     assert.ok(source.includes('publication-rebuild-checkbox'), 'rebuild control is present in publishing rows');
     console.log('PASS preparation reuse through actual author publish/validation routing, both render orders, rebuilds, input changes, and errors');
 }

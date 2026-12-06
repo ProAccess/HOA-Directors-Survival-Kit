@@ -3,6 +3,8 @@
 require_once dirname(__DIR__, 2) . '/vendor/autoload.php';
 
 use HOAKit\PublicationPreparationCache;
+use HOAKit\LegalPackageResolver;
+use HOAKit\LegalZoneProcessor;
 
 $source = file_get_contents(dirname(__DIR__) . '/utilities/file_functions.php');
 foreach ([
@@ -176,6 +178,65 @@ try {
     } finally {
         $_POST = $previousPost;
     }
+
+    mkdir($testDir . 'author-legal');
+    $legalDependencies = [
+        'author' => ['path' => $testDir . 'author-legal', 'kind' => 'inputs'],
+        'system' => ['path' => $testDir . 'legal', 'kind' => 'inputs'],
+    ];
+    $legalCache = new PublicationPreparationCache($testDir . 'optimized-cache');
+    $resolver = new LegalPackageResolver($testDir . 'author-legal', $testDir . 'legal');
+    $newProcessor = static function () use ($testDir, $resolver, $legalDependencies) {
+        return new class($testDir . 'legal/cache', $resolver,
+            PublicationPreparationCache::fingerprint($legalDependencies, [])) extends LegalZoneProcessor {
+            public int $calls = 0;
+            public function processZones(string $content, string $jurisdictionKey): array
+            {
+                $this->calls++;
+                return parent::processZones($content, $jurisdictionKey);
+            }
+        };
+    };
+    $legalInput = "---\ntitle: Guide\n---\n\n<!-- LEGAL:START meetings/overview -->\nOriginal guidance.\n<!-- LEGAL:END -->\n";
+    $processor = $newProcessor();
+    $firstLegal = $processor->prepareWithCache($legalInput, 'us/ca', $legalCache, 'guide', $legalDependencies);
+    checkPreparation(!$firstLegal['cacheHit'] && $processor->calls === 1 &&
+        !str_contains($firstLegal['content'], 'LEGAL:START'), 'initial legal optimization creates an optimized master');
+    $secondLegal = $processor->prepareWithCache($legalInput, 'us/ca', $legalCache, 'guide', $legalDependencies);
+    checkPreparation($secondLegal['cacheHit'] && $processor->calls === 1 &&
+        $secondLegal['content'] === $firstLegal['content'], 'another format reuses the fully optimized master');
+    $forcedLegal = $processor->prepareWithCache($legalInput, 'us/ca', $legalCache, 'guide', $legalDependencies, true);
+    checkPreparation(!$forcedLegal['cacheHit'] && $processor->calls === 2,
+        'explicit rebuild reruns legal preparation while retaining zone cache rules');
+    $editedLegal = $processor->prepareWithCache(str_replace('Original', 'Changed', $legalInput),
+        'us/ca', $legalCache, 'guide', $legalDependencies);
+    checkPreparation(!$editedLegal['cacheHit'] && str_contains($editedLegal['content'], 'Changed guidance'),
+        'changed prepared content invalidates the optimized master');
+    $otherJurisdiction = $processor->prepareWithCache($legalInput, 'us/ny', $legalCache, 'guide', $legalDependencies);
+    checkPreparation(!$otherJurisdiction['cacheHit'], 'jurisdiction changes invalidate the optimized master');
+    file_put_contents($testDir . 'legal/authority.json', '{"version":3}');
+    $changedProcessor = $newProcessor();
+    $changedLegal = $changedProcessor->prepareWithCache($legalInput, 'us/ca', $legalCache, 'guide', $legalDependencies);
+    checkPreparation(!$changedLegal['cacheHit'] && $changedLegal['report'][0]['source'] === 'ai_generated',
+        'changed legal sources invalidate both the optimized master and individual zone results');
+    $zonePath = $testDir . 'legal/cache/' . $changedLegal['report'][0]['cache_key'] . '.md';
+    file_put_contents($zonePath, 'Updated cached guidance.');
+    $updatedLegal = $changedProcessor->prepareWithCache($legalInput, 'us/ca', $legalCache, 'guide', $legalDependencies);
+    checkPreparation(!$updatedLegal['cacheHit'] && str_contains($updatedLegal['content'], 'Updated cached guidance.'),
+        'updated legal-zone results invalidate the optimized master');
+    unlink($zonePath);
+    $missingLegal = $changedProcessor->prepareWithCache($legalInput, 'us/ca', $legalCache, 'guide', $legalDependencies);
+    checkPreparation(!$missingLegal['cacheHit'] && $missingLegal['report'][0]['source'] === 'ai_generated',
+        'removed legal-zone results cannot be hidden by an optimized master');
+    $zoneMeta = glob($testDir . 'legal/cache/*.meta.json');
+    foreach ($zoneMeta as $metaPath) {
+        $meta = json_decode(file_get_contents($metaPath), true, 512, JSON_THROW_ON_ERROR);
+        $meta['created'] = '2000-01-01T00:00:00';
+        file_put_contents($metaPath, json_encode($meta, JSON_THROW_ON_ERROR));
+    }
+    $expiredLegal = $changedProcessor->prepareWithCache($legalInput, 'us/ca', $legalCache, 'guide', $legalDependencies);
+    checkPreparation(!$expiredLegal['cacheHit'] && $expiredLegal['report'][0]['source'] === 'ai_generated',
+        'expired zone results cannot be hidden by an optimized master');
 
     $recordPath = glob($testDir . 'cache/*.json')[0];
     file_put_contents($recordPath, '{"fingerprint":"bad","content":"tampered","content_hash":"bad"}');

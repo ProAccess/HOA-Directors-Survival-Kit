@@ -1,6 +1,9 @@
 (function (global) {
     'use strict';
 
+    const coverFontLoads = new Map();
+    const loadedCoverFonts = new Set();
+
     global.HOACreateCoverEditorActions = function (publicationCoverEditor) {
         const fontCandidates = new Set();
 
@@ -2555,10 +2558,24 @@
             publicationCoverEditor.notifyStateChanged?.();
         }
 
+        function bundledCoverFont(el) {
+            const family = canonicalizeFontFamilyForSvg(el.font?.family || 'sans-serif');
+            if (!global.HOA_COVER_BUNDLED_FAMILIES?.includes(family)) return null;
+            const weight = normalizeFontWeightValue(el.font?.weight || '400');
+            const style = el.font?.style === 'italic' ? 'italic' : 'normal';
+            return { family, weight, style, key: `${family}:${weight}:${style}` };
+        }
+
+        function coverMeasurementFamily(el) {
+            const font = bundledCoverFont(el);
+            return font && loadedCoverFonts.has(font.key) ? JSON.stringify(`HOA Cover ${font.family}`) :
+                canonicalizeFontFamilyForSvg(el.font?.family || 'sans-serif');
+        }
+
         // Line breaks are measured on a canvas; a web font still loading would be measured with fallback metrics.
         function coverTextFontsPending(elements) {
             if (!global.document?.fonts) return [];
-            const specs = new Set((elements || []).filter(el => el?.type === 'text').map(el =>
+            const specs = new Set((elements || []).filter(el => el?.type === 'text' && !bundledCoverFont(el)).map(el =>
                 `${el.font?.style || 'normal'} ${el.font?.weight || 'normal'} ${Number(el.font?.size) || 16}px "${canonicalizeFontFamilyForSvg(el.font?.family || 'sans-serif')}"`));
             return [...specs].filter(spec => {
                 try {
@@ -2570,10 +2587,36 @@
         }
 
         async function ensureCoverFontsLoaded(elements = publicationCoverEditor.state.elements) {
+            if (!global.document?.fonts) return false;
+            const fonts = new Map((elements || []).filter(el => el?.type === 'text')
+                .map(bundledCoverFont).filter(Boolean).map(font => [font.key, font]));
+            const newlyLoaded = [...fonts.keys()].some(key => !loadedCoverFonts.has(key));
+            await Promise.all([...fonts.values()].map(font => {
+                if (!coverFontLoads.has(font.key)) {
+                    const load = (async () => {
+                        if (!global.HOA_COVER_FONT_URL) throw new Error('The bundled cover font endpoint is unavailable.');
+                        const url = new URL(global.HOA_COVER_FONT_URL, global.location.href);
+                        url.search = new URLSearchParams({ family: font.family, weight: font.weight, style: font.style });
+                        const response = await fetch(url);
+                        if (!response.ok) throw new Error(`Cannot load cover font ${font.family} (${response.status}).`);
+                        const style = response.headers.get('X-Cover-Font-Style');
+                        if (!['normal', 'italic'].includes(style)) throw new Error(`Invalid cover font response for ${font.family}.`);
+                        const face = new FontFace(`HOA Cover ${font.family}`, await response.arrayBuffer(),
+                            { weight: font.weight, style });
+                        await face.load();
+                        document.fonts.add(face);
+                        loadedCoverFonts.add(font.key);
+                    })().catch(error => {
+                        coverFontLoads.delete(font.key);
+                        throw error;
+                    });
+                    coverFontLoads.set(font.key, load);
+                }
+                return coverFontLoads.get(font.key);
+            }));
             const pending = coverTextFontsPending(elements);
-            if (!pending.length) return false;
-            await Promise.all(pending.map(spec => document.fonts.load(spec).catch(() => [])));
-            return true;
+            await Promise.all(pending.map(spec => document.fonts.load(spec)));
+            return newlyLoaded || pending.length > 0;
         }
 
         function rerenderAfterCoverFontsLoad() {
@@ -2584,7 +2627,7 @@
                 if (loaded && isCurrent() && publicationCoverEditor.state.background) {
                     renderCoverOverlay(publicationCoverEditor.state.background);
                 }
-            });
+            }).catch(error => console.error('Unable to load cover fonts:', error));
         }
 
         function applyCoverPreviewZoom() {
@@ -5417,6 +5460,7 @@
             const fw = el.font?.weight || 'normal';
             const fst = el.font?.style || 'normal';
             const fam = canonicalizeFontFamilyForSvg(el.font?.family || 'sans-serif');
+            const measureFamily = coverMeasurementFamily(el);
             const align = ['center', 'right'].includes(el.align) ? el.align : 'left';
             const leading = Number(el.leading) > 0 ? Number(el.leading) : null;
             const rotation = Number(el.rotation) || 0;
@@ -5443,7 +5487,7 @@
             const measureAt = (text, size) => ctx.measureText(text).width +
                 Math.max(0, Array.from(text).length - 1) * spacingAt(size);
             const wrapAt = size => {
-                ctx.font = `${fst} ${fw} ${size}px ${fam}`;
+                ctx.font = `${fst} ${fw} ${size}px ${measureFamily}`;
                 if (singleLine) {
                     const line = coverDisplayText(el).replace(/\s+/g, ' ').trim();
                     const metrics = ctx.measureText(line || 'H');
@@ -5482,7 +5526,7 @@
                 let low = 0;
                 let high = ['grow', 'sandwich'].includes(fitMode) ? h / 1.2 : Math.min(designSize, h / 1.2);
                 if (fixedBaseline) {
-                    ctx.font = `${fst} ${fw} ${designSize}px ${fam}`;
+                    ctx.font = `${fst} ${fw} ${designSize}px ${measureFamily}`;
                     const line = coverDisplayText(el).replace(/\s+/g, ' ').trim();
                     const descent = Math.max(ctx.measureText('Hg').actualBoundingBoxDescent,
                         ctx.measureText(line).actualBoundingBoxDescent);
@@ -5584,14 +5628,14 @@
                 firstBaseline = y + baselineOffset;
             } else if (singleLine) {
                 // A fixed capital reference avoids wording-dependent jumps and size-dependent top padding.
-                ctx.font = `${fst} ${fw} 1000px ${fam}`;
+                ctx.font = `${fst} ${fw} 1000px ${measureFamily}`;
                 const ascent = ctx.measureText('H').actualBoundingBoxAscent;
                 if (!Number.isFinite(ascent) || ascent <= 0) {
                     throw new Error(`Unable to measure the cover font's capital height: ${fam}`);
                 }
                 firstBaseline = y + fs * ascent / 1000;
             }
-            if (placeEachLetter || singleLine) ctx.font = `${fst} ${fw} ${fs}px ${fam}`;
+            if (placeEachLetter || singleLine) ctx.font = `${fst} ${fw} ${fs}px ${measureFamily}`;
             text.setAttribute('data-first-baseline', firstBaseline);
             lines.forEach((line, index) => {
                 // Element coordinates are the text-box origin, not the first baseline.
@@ -5645,7 +5689,7 @@
             const spacing = (Number(el.letterSpacing) || 0) * size / designSize;
             const line = coverDisplayText(el).replace(/\s+/g, ' ').trim();
             const ctx = createCoverTextSvgElement.wrapContext;
-            ctx.font = `${el.font?.style || 'normal'} ${el.font?.weight || 'normal'} ${size}px ${canonicalizeFontFamilyForSvg(el.font?.family || 'sans-serif')}`;
+            ctx.font = `${el.font?.style || 'normal'} ${el.font?.weight || 'normal'} ${size}px ${coverMeasurementFamily(el)}`;
             const metrics = ctx.measureText(line || 'H');
             const cap = ctx.measureText('H').actualBoundingBoxAscent;
             const descent = Math.max(ctx.measureText('gjpqy').actualBoundingBoxDescent, metrics.actualBoundingBoxDescent);

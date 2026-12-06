@@ -19,7 +19,7 @@ $filters = ['chapter-links.lua', 'inline-symbol.lua', 'place-image.lua', 'makeup
 $args = array_map(static fn(string $name): string => '--lua-filter=' . $base . '/lua_filters/' . $name, $filters);
 $rString = static fn(string $s): string => json_encode($s, JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
 $expression = 'rmarkdown::render(' . $rString($input) . ', output_format = rmarkdown::word_document(reference_docx = '
-    . $rString($base . '/templates/reference_palette.dotx') . ', pandoc_args = c('
+    . $rString($base . '/templates/reference_template.dotx') . ', pandoc_args = c('
     . implode(', ', array_map($rString, $args)) . ')), quiet = TRUE)';
 $run = static function () use ($expression): array {
     $process = proc_open(['Rscript', '--vanilla', '-e', $expression], [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes);

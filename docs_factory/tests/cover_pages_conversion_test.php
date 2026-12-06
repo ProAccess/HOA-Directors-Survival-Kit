@@ -7,6 +7,8 @@ $dir = $root . '/docs_factory/authorfiles/1/templates/' . $name;
 $normalRoot = $root . '/docs_factory/userfiles/' . $name;
 $normalDir = $normalRoot . '/documents/' . $name;
 $sessionDir = sys_get_temp_dir() . '/' . $name;
+$legalTopic = 'fixture/' . $name;
+require_once $root . '/vendor/autoload.php';
 mkdir($dir);
 mkdir($dir . '/cover');
 mkdir($dir . '/css-md');
@@ -18,7 +20,8 @@ function checkConversion(bool $condition, string $message): void
     echo "PASS $message\n";
 }
 
-function convertFixture(string $format = 'pdf', ?string $rBinary = null, bool $authorMode = true, string $input = 'Fixture.Rmd'): array
+function convertFixture(string $format = 'pdf', ?string $rBinary = null, bool $authorMode = true,
+    string $input = 'Fixture.Rmd', bool $legalOptimization = false, bool $forceRebuild = false): array
 {
     global $root, $name, $sessionDir;
     $bootstrap = 'session_save_path(' . var_export($sessionDir, true) . ');'
@@ -26,7 +29,9 @@ function convertFixture(string $format = 'pdf', ?string $rBinary = null, bool $a
         . '$_SESSION = ["login"=>true, "uid"=>1, "author_id"=>"1", "is_author"=>true, "is_author_mode"=>true]; session_write_close();'
         . '$_SERVER["REQUEST_METHOD"]="POST"; $_SERVER["HTTP_HOST"]="proaccess:8890";'
         . '$_POST=' . var_export(['assn_ID' => $authorMode ? '1' : $name, 'markdownFile' => "$name/$input",
-            'format' => $format, 'isAuthorMode' => $authorMode ? 'true' : 'false', 'legal_optimization' => 'false'], true) . ';'
+            'format' => $format, 'isAuthorMode' => $authorMode ? 'true' : 'false',
+            'legal_optimization' => $legalOptimization ? 'true' : 'false',
+            'forceRebuild' => $forceRebuild ? 'true' : 'false', 'state_abbr' => 'CA'], true) . ';'
         . 'chdir(' . var_export($root . '/docs_factory/utilities', true) . '); include "convert_md.php";';
     $stderr = tmpfile();
     $env = null;
@@ -58,6 +63,41 @@ function fixtureYaml(bool $back = true): string
 function pdfPages(string $path): int
 {
     return (int) shell_exec('qpdf --show-npages ' . escapeshellarg($path));
+}
+
+function checkWordPalette(ZipArchive $zip, string $dark, string $medium): void
+{
+    $styles = new DOMDocument();
+    $theme = new DOMDocument();
+    if (!$styles->loadXML($zip->getFromName('word/styles.xml'), LIBXML_NONET)
+        || !$theme->loadXML($zip->getFromName('word/theme/theme1.xml'), LIBXML_NONET)) {
+        throw new RuntimeException('Cannot read Word palette styles or theme.');
+    }
+    $sx = new DOMXPath($styles);
+    $sx->registerNamespace('w', 'http://schemas.openxmlformats.org/wordprocessingml/2006/main');
+    $tx = new DOMXPath($theme);
+    $tx->registerNamespace('a', 'http://schemas.openxmlformats.org/drawingml/2006/main');
+    $matches = true;
+    foreach ([
+        ['Heading1', 'w:rPr/w:color', 'val', 'accent3', $dark],
+        ['Heading1', 'w:pPr/w:pBdr/w:bottom', 'color', 'accent3', $dark],
+        ['Title', 'w:rPr/w:color', 'val', 'accent3', $dark],
+        ['Title', 'w:pPr/w:pBdr/w:bottom', 'color', 'accent3', $dark],
+        ['Subtitle', 'w:rPr/w:color', 'val', 'accent3', $dark],
+        ['Header', 'w:pPr/w:pBdr/w:bottom', 'color', 'accent4', $medium],
+        ['Footer', 'w:pPr/w:pBdr/w:top', 'color', 'accent4', $medium],
+    ] as [$style, $path, $attribute, $slot, $value]) {
+        $node = $sx->query("/w:styles/w:style[@w:styleId='$style']/$path")->item(0);
+        $ns = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+        $matches = $matches && $node instanceof DOMElement
+            && $node->getAttributeNS($ns, 'themeColor') === $slot
+            && $node->getAttributeNS($ns, $attribute) === $value;
+    }
+    foreach (['accent3' => $dark, 'accent4' => $medium] as $slot => $value) {
+        $node = $tx->query("//a:clrScheme/a:$slot/a:srgbClr")->item(0);
+        $matches = $matches && $node instanceof DOMElement && $node->getAttribute('val') === $value;
+    }
+    checkConversion($matches, "Word theme and heading/header/footer fallback colors match palette $dark/$medium");
 }
 
 try {
@@ -132,6 +172,48 @@ try {
     checkConversion(strpos($html, 'id="cover-page"') < strpos($html, 'id="cover-back-page"')
         && strpos($html, 'id="cover-back-page"') < strpos($html, 'BODY CONTENT'),
         'HTML body follows both artwork pages');
+
+    file_put_contents("$dir/float.png", base64_decode(
+        'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l3sAAAAASUVORK5CYII=', true));
+    $floatYaml = str_replace("title: Fixture\n", "title: Fixture\ndate: 'Rev. January 1, 2027'\n"
+        . "accent_color: '#994422'\naccent_palette:\n  accent-dark: '#773311'\n  accent-medium: '#aa5533'\n",
+        fixtureYaml(false));
+    file_put_contents("$dir/Float.Rmd", $floatYaml . "\n# Float fixture\n\n"
+        . "![A caption](float.png){width=40% position=float-right cap_text_style=italic}\n"
+        . "Every successful organization needs reliable records.{style pstyle=dropcap3 dropcap.font=serif}\n");
+    $floatWord = convertFixture('docx', null, true, 'Float.Rmd');
+    checkConversion($floatWord['success'], 'actual Word endpoint publishes a right-floated image beside a drop cap: '
+        . $floatWord['message']);
+    $floatZip = new ZipArchive();
+    checkConversion($floatZip->open("$dir/Float.docx") === true, 'float/drop-cap Word output is a valid package');
+    $floatDoc = new DOMDocument();
+    checkConversion($floatDoc->loadXML($floatZip->getFromName('word/document.xml'), LIBXML_NONET),
+        'float/drop-cap Word body is valid XML');
+    $floatXPath = new DOMXPath($floatDoc);
+    $floatXPath->registerNamespace('w', 'http://schemas.openxmlformats.org/wordprocessingml/2006/main');
+    checkConversion($floatXPath->query('//w:p[w:pPr/w:framePr[@w:xAlign="right"]]//w:drawing')->length === 1
+        && $floatXPath->query('//w:p[w:pPr/w:framePr[@w:dropCap="drop"]]//w:t[text()="E"]')->length === 1
+        && str_contains($floatDoc->textContent, 'A caption')
+        && str_contains($floatDoc->textContent, 'very successful organization needs reliable records.'),
+        'actual Word output retains the image, caption, drop cap, and paragraph text');
+    $header = new DOMDocument();
+    checkConversion($header->loadXML($floatZip->getFromName('word/header2.xml'), LIBXML_NONET),
+        'actual Word output has a valid reference header');
+    $headerXPath = new DOMXPath($header);
+    $headerXPath->registerNamespace('w', 'http://schemas.openxmlformats.org/wordprocessingml/2006/main');
+    checkConversion($headerXPath->query('//w:fldSimple[contains(@w:instr,"DOCPROPERTY") and contains(@w:instr,"date")]'
+        . '//w:rPr[w:b[@w:val="false"] and w:bCs[@w:val="false"]]')->length > 0,
+        'actual Word output uses the standard reference and keeps its revision date unbolded');
+    checkWordPalette($floatZip, '773311', 'AA5533');
+    $floatZip->close();
+    $blueYaml = str_replace(['#994422', '#773311', '#aa5533'], ['#335599', '#223377', '#4466aa'], $floatYaml);
+    file_put_contents("$dir/Color.Rmd", $blueYaml . "\n# Palette fixture\n\nBody text.\n");
+    $colorWord = convertFixture('docx', null, true, 'Color.Rmd');
+    checkConversion($colorWord['success'], 'actual Word endpoint publishes with a different accent color');
+    $colorZip = new ZipArchive();
+    checkConversion($colorZip->open("$dir/Color.docx") === true, 'second Word palette output is a valid package');
+    checkWordPalette($colorZip, '223377', '4466AA');
+    $colorZip->close();
     $failed = convertFixture('pdf', '/usr/bin/false');
     checkConversion(!$failed['success'], 'body render failure is reported rather than serving an old output');
     checkConversion(file_get_contents("$dir/Fixture.pdf") === $before, 'body render failure preserves the previous published PDF');
@@ -170,7 +252,43 @@ try {
     checkConversion(!$failedIsolated['success'] && !file_exists("$dir/$paletteInput")
         && file_get_contents("$dir/palette_unrelated.Rmd") === 'keep',
         'failed isolated PDF conversion cleans only its own palette input');
+
+    $legalRmd = fixtureYaml(false) . "\n# Legal fixture\n\n<!-- LEGAL:START $legalTopic -->\n"
+        . "SAME LEGAL GUIDANCE $name.\n<!-- LEGAL:END -->\n";
+    $firstInput = 'temp_hoakit_' . bin2hex(random_bytes(16)) . '_Legal Fixture.Rmd';
+    $secondInput = 'temp_hoakit_' . bin2hex(random_bytes(16)) . '_Legal Fixture.Rmd';
+    $thirdInput = 'temp_hoakit_' . bin2hex(random_bytes(16)) . '_Legal Fixture.Rmd';
+    foreach ([$firstInput, $secondInput, $thirdInput] as $input) file_put_contents("$dir/$input", $legalRmd);
+    $legalHtml = convertFixture('html', null, true, $firstInput, true);
+    checkConversion($legalHtml['success'] && in_array('Legal zone processing: 1 zone(s) processed.', $legalHtml['debug_output'], true),
+        'actual HTML conversion creates the legally optimized master');
+    $legalWord = convertFixture('docx', null, true, $secondInput, true);
+    checkConversion($legalWord['success'] && in_array('Reused the optimized publication master.', $legalWord['debug_output'], true),
+        'actual Word conversion reuses the HTML optimized master');
+    $wordPath = "$dir/" . substr($secondInput, 0, -4) . '.docx';
+    $zip = new ZipArchive();
+    checkConversion($zip->open($wordPath) === true, 'optimized Word output is a valid package');
+    $wordXml = $zip->getFromName('word/document.xml');
+    $zip->close();
+    checkConversion(str_contains($wordXml, "SAME LEGAL GUIDANCE $name"),
+        'reused optimized guidance appears in Word output');
+    $forcedWord = convertFixture('docx', null, true, $thirdInput, true, true);
+    checkConversion($forcedWord['success'] && in_array('Legal zone processing: 1 zone(s) processed.', $forcedWord['debug_output'], true),
+        'actual conversion honors forced legal preparation');
 } finally {
+    $legalCacheDir = $root . '/docs_factory/gendocs/legal_packages/cache';
+    foreach (glob($legalCacheDir . '/*.meta.json') ?: [] as $metaPath) {
+        $meta = json_decode(file_get_contents($metaPath), true);
+        if (($meta['topic'] ?? null) !== $legalTopic) continue;
+        $zonePath = substr($metaPath, 0, -strlen('.meta.json')) . '.md';
+        if (is_file($zonePath)) unlink($zonePath);
+        unlink($metaPath);
+    }
+    $preparationDir = \HOAKit\PublicationPreparationCache::directoryForStorageRoot(
+        $root . '/docs_factory/authorfiles/1/templates'
+    );
+    $optimizedRecord = $preparationDir . '/' . hash('sha256', "optimized:$name/Legal Fixture.Rmd") . '.json';
+    if (is_file($optimizedRecord)) unlink($optimizedRecord);
     foreach ([$dir, $normalDir] as $fixtureDir) {
         if (!is_dir($fixtureDir)) continue;
         $entries = new RecursiveIteratorIterator(

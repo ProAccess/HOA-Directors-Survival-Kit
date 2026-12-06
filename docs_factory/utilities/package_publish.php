@@ -895,13 +895,6 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
             if (($publication['type'] ?? '') === 'internal') continue;
             $entryFile = $publication['entry_file'];
             try {
-                try {
-                    if (publicationCoverThumbnailSource($package_path, '', $entryFile) !== null) continue;
-                } catch (RuntimeException $e) {
-                    $warning = $entryFile . ': ' . $e->getMessage() . ' Using the PDF first page for the catalog thumbnail.';
-                    error_log('Packaging thumbnail: ' . $warning);
-                    $package_info['thumbnail_warnings'][] = $warning;
-                }
                 $relative = publicationFirstPageThumbnail($entryFile);
                 $pdf = $package_path . '/examples/' . pathinfo($entryFile, PATHINFO_FILENAME) . '.pdf';
                 if (!is_dir($package_path . '/examples') && !mkdir($package_path . '/examples', 0755, true)) {

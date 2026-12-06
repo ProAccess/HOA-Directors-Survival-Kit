@@ -6,6 +6,8 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 ?>
 <script>
     window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalog_csrf']); ?>;
+    window.HOA_COVER_FONT_URL = <?php echo json_encode($url_base . 'docs_factory/utilities/cover_font.php'); ?>;
+    window.HOA_COVER_BUNDLED_FAMILIES = <?php echo json_encode(\HOAKit\CoverFonts::families()); ?>;
     window.HOA_COVER_SANDWICH_STYLE = <?php
         $coverStyleCatalog = json_decode(file_get_contents(__DIR__ . '/../docs_factory/gendocs/lua_filters/makeup_styles/markdown_styles.json'), true);
         echo json_encode($coverStyleCatalog['sandwich'] ?? null);
@@ -4455,6 +4457,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             const legalOptEnabled = allowAiEnhancement && !fixedPublication && !legalOptCheckbox?.disabled &&
                 (!isAuthorMode || !legalOptCheckbox || legalOptCheckbox.checked);
             convertFormData.append('legal_optimization', legalOptEnabled ? 'true' : 'false');
+            convertFormData.append('forceRebuild', isPublicationPreparationRebuildRequested(rmdPath) ? 'true' : 'false');
 
             // Enhanced retry logic with intelligent delay scaling
             let attempts = 0;
@@ -14483,7 +14486,9 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             HOAWorkspaceStorage.setItem('currentPathFile', desiredPath);
         }
 
+        let pickerActive = true;
         const restorePickerState = () => {
+            pickerActive = false;
             if (window.imagePickerOverride && window.imagePickerOverride !== onImageSelected) return;
             if (desiredPath) {
                 if (prevPath !== null) HOAWorkspaceStorage.setItem('currentPath', prevPath);
@@ -14499,7 +14504,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             fileName,
             absolutePath
         }) => {
-            const el = isCurrent() ? editor.state.elements.find(e => e.id === targetId) : null;
+            const el = pickerActive && isCurrent() ? editor.state.elements.find(e => e.id === targetId) : null;
             if (!el) {
                 restorePickerState();
                 return true;
@@ -14510,7 +14515,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             const lower = href.toLowerCase();
             if (lower.endsWith('.svg')) {
                 const converted = await editor.actions.convertSvgImageToShape(el, href);
-                if (!isCurrent()) {
+                if (!pickerActive || !isCurrent()) {
                     restorePickerState();
                     return true;
                 }
@@ -14547,7 +14552,8 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         }
         window.imagePickerForceModal = true;
         try {
-            await showImageSelectionDialog();
+            const opened = await showImageSelectionDialog(null, { onClose: restorePickerState });
+            if (opened === false) restorePickerState();
         } finally {
             window.imagePickerForceModal = false;
         }

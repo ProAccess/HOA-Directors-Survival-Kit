@@ -81,12 +81,12 @@ header-includes:
 editor_options:
   markdown:
     wrap: 90
-title: '{assn_name} Director’s Handbook'
-subtitle: An orientation and guide for operating {assn_name}
+title: '{assn_name}'
+subtitle: '{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + " • " + mg_address1 + " • " + ifThen(valueExists(mg_address2), mg_address2 + " • ") + mg_city + ", " + mg_state + " " + mg_zip + " " +  ifThen(valueExists(mg_email), " • " + mg_email) +  ifThen(valueExists(mg_phone), " • " + mg_phone), address1 + " • " + ifThen(valueExists(address2), address2) + " • " + city + ", " + state + " " + zip)}tion and guide for operating {assn_name}'
 author: George Markle
 author_id: '1'
 date: Rev. November 1, 2026
-description: As a new director, where do you start? The Directors' Handbook explores key concepts as well as practical &ldquo;how to&rdquo; information in a well-organized orientation. Existing material can easily be integrated to provide a customized reference for future directors. This will become key document infrastructure, that you can edit and augment as your compendium of invaluable <em>institutional knowledge essential for a successful business.</em>
+description: By creating this once, a customized letterhead will be placed into your cover templates folder.
 author_prefix: ''
 author_suffix: ''
 author_position: Author
@@ -96,7 +96,7 @@ author_omit_byline_permission: true
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: pdf
+preferred_format: html
 accent_color: '#5cac34'
 accent_palette:
   accent-darkest: '#294d17'
@@ -122,12 +122,13 @@ cover:
   author_omit_byline_permission: true
   export_format: jpeg-high
   export_quality: 0.9
+  byline: George Markle, Author, HOA Directors Survival Kit
   output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.jpg
   output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.pdf
   output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.svg
-  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.jpg
-  byline: George Markle, Author, HOA Directors Survival Kit
   output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.png
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/cover/cover-example-1.svg
+  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.jpg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.svg
+customize: true
 
 ---

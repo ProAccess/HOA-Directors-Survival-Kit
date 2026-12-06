@@ -227,23 +227,17 @@ author endpoint is `shared_content_actions.php`, and the editor and Publish
 interface is `js/shared-content.js`. Run `php docs_factory/tests/shared_content_test.php`
 and `node docs_factory/tests/shared_content_ui_test.js`.
 
-## Catalog cover and first-page thumbnails
+## Catalog example thumbnails
 
 Normal-mode catalog entries show a 100 px-wide thumbnail beside the description,
 with automatic proportional height and a faint shadow below and to the right.
-The cover named by the publication's YAML is preferred. SVG-linked raster images
-are embedded from the published template's own assets, avoiding dependencies on
-an author's private files or an old hostname. Author-mode entries are unchanged.
-If an SVG has unavailable linked photos, the catalog logs the problem and uses
-its matching saved JPEG or PNG cover export when available.
-
-For a publication without an enabled, available cover, packaging renders page 1
-of `examples/<entry-file-stem>.pdf` into
-`examples/<entry-file-stem>.first-page.jpg`, at 200 px wide. Each publication in a
+Author-mode entries are unchanged. Packaging renders page 1 of
+`examples/<entry-file-stem>.pdf` into
+`examples/<entry-file-stem>.example-first-page.jpg`, at 200 px wide. Each publication in a
 multi-publication template gets its own thumbnail. Repackaging regenerates it;
 the catalog only reads the saved asset and never renders PDFs on page load.
-Existing coverless catalog packages need repackaging and resubmission to acquire
-the fallback. Missing PDFs or rendering failures produce packaging advisories
+Existing catalog packages need repackaging and resubmission to acquire the
+PDF-derived thumbnail. Missing PDFs or rendering failures produce packaging advisories
 without blocking the otherwise usable publication. Create a PDF example and
 repackage to resolve them.
 
@@ -655,10 +649,13 @@ Condensed, Mea Culpa, Oswald, and Poppins. `Dockerfile.web` installs Open Sans f
 (`fonts-open-sans`) and copies the others, which Debian does not package, from
 [`docker/fonts/`](../../docker/fonts/) (SIL Open Font License, with each
 `OFL.txt`) into `/usr/local/share/fonts/hoakit/`.
+Cover Builder measures the bundled families using those same font files, served by
+`cover_font.php`; HTML cover SVGs embed the corresponding files. A missing bundled
+face stops the cover operation rather than measuring with a different font.
 
 To add a cover font, keep these in step: the font files and license in
-`docker/fonts/<Folder>/`, `COVER_FONT_FAMILIES`, `GOOGLE_FONT_MAP` (editor preview and
-line-break measurement), the weight catalog in
+`docker/fonts/<Folder>/`, `CoverFonts`, `COVER_FONT_FAMILIES`, `GOOGLE_FONT_MAP` (editor preview),
+the weight catalog in
 `updateFontWeightOptionsForFamily()`, `resolve_font_path()` in `compose_cover.php`
 (both the family-to-file map and the `/usr/local/share/fonts/hoakit/<Folder>/` entry
 in its directory list), the expected family and folder lists in
@@ -1061,6 +1058,8 @@ other guide — without renaming anything.
   Preview and Download share output discovery when no generated-file information is cached. Discovery uses the session author ID in Author mode (the association ID in Normal mode), explicit mode flags, and the selected Markdown entry's basename. It does not require an `author_id` profile field. File-check failures appear in the template row. An available-output tooltip confirms an existing file, not completion of the latest Test Publish. Run `node docs_factory/tests/template_output_discovery_test.js` for cached/uncached access, identity, filenames, and error handling.
 
   Cover-only PDF conversion bypasses palette temporary-file preparation and output remapping. Its response must name the PDF actually written (including the `Customized_` prefix when present); author finalization then replaces the final-named publication. Otherwise a pre-existing final-named PDF can incorrectly pass output verification and be shown instead of the new cover.
+
+  Word publishing uses `gendocs/templates/reference_template.dotx` and applies the publication palette to a temporary copy. Heading and title colors use the dark accent; header and footer rules use the medium accent. The matching fallback colors are updated along with the Word theme. Run `php docs_factory/tests/cover_pages_conversion_test.php` to verify multiple palettes and the revision-date header through the conversion endpoint.
 
   PDF Preview uses the app-owned `pages/pdf_preview.html` viewer with PDF.js, rather than a browser PDF plugin. This also supports VS Code's integrated browser. Pages scroll continuously and open fitted to the available height; controls provide page navigation, zoom, fit height or width, download, and opening the original PDF externally. Load/render errors appear inside the viewer; PDF resources are released when the preview closes or changes documents. Run `node docs_factory/tests/pdf_preview_test.js` for viewer behavior checks.
 

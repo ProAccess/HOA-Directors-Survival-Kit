@@ -126,8 +126,9 @@ cover:
   output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.jpg
   output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.pdf
   output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.svg
-  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.jpg
   output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.png
+  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.jpg
 cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.svg
+customize: true
 
 ---

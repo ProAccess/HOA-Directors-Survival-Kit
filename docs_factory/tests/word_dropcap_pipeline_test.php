@@ -14,7 +14,7 @@ if ($path === false) throw new RuntimeException('Cannot create a test document.'
 try {
     $process = proc_open([
         getenv('PANDOC_BIN') ?: 'pandoc', '-f', 'markdown', '-t', 'docx',
-        '--reference-doc=' . $gendocs . '/templates/reference_palette.dotx',
+        '--reference-doc=' . $gendocs . '/templates/reference_template.dotx',
         '--lua-filter=' . $gendocs . '/lua_filters/inline-symbol.lua',
         '--lua-filter=' . $gendocs . '/lua_filters/makeup.lua',
         '-o', $path,
@@ -168,6 +168,62 @@ MD);
         throw new RuntimeException('Repeated Word drop-cap processing changed the output.');
     }
     echo "PASS Word drop-cap frames, rich body content, full fonts, and repeat processing\n";
+
+    $floatImage = tempnam(sys_get_temp_dir(), 'hoa-dropcap-image-');
+    $floatDocx = tempnam(sys_get_temp_dir(), 'hoa-dropcap-float-');
+    if ($floatImage === false || $floatDocx === false) throw new RuntimeException('Cannot create float fixtures.');
+    try {
+        $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l3sAAAAASUVORK5CYII=', true);
+        file_put_contents($floatImage, $png);
+        $process = proc_open([
+            getenv('PANDOC_BIN') ?: 'pandoc', '-f', 'markdown', '-t', 'docx',
+            '--lua-filter=' . $gendocs . '/lua_filters/place-image.lua',
+            '--lua-filter=' . $gendocs . '/lua_filters/makeup.lua', '-o', $floatDocx,
+        ], [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes, $base);
+        if (!is_resource($process)) throw new RuntimeException('Cannot start float conversion.');
+        fwrite($pipes[0], "![A caption]($floatImage){width=40% position=float-right cap_text_style=italic}\n"
+            . "Every successful organization needs reliable records.{style pstyle=dropcap3 dropcap.font=serif}\n");
+        fclose($pipes[0]);
+        $stdout = stream_get_contents($pipes[1]); fclose($pipes[1]);
+        $stderr = stream_get_contents($pipes[2]); fclose($pipes[2]);
+        if (proc_close($process) !== 0) throw new RuntimeException("Float conversion failed: $stderr $stdout");
+        $symbols->process($floatDocx);
+        if ($drop->process($floatDocx) !== 1) throw new RuntimeException('The floated image lost its drop cap.');
+        $floatZip = new ZipArchive();
+        if ($floatZip->open($floatDocx) !== true) throw new RuntimeException('Cannot open float output.');
+        $floatXml = new DOMDocument();
+        if (!$floatXml->loadXML($floatZip->getFromName('word/document.xml'), LIBXML_NONET)) {
+            throw new RuntimeException('Invalid floated image document.');
+        }
+        $fx = new DOMXPath($floatXml);
+        $fx->registerNamespace('w', 'http://schemas.openxmlformats.org/wordprocessingml/2006/main');
+        if ($fx->query('//w:p[w:pPr/w:framePr[@w:xAlign="right"]]//w:drawing')->length !== 1
+            || $fx->query('//w:p[w:pPr/w:framePr[@w:dropCap="drop"]]//w:t[text()="E"]')->length !== 1
+            || !str_contains($floatXml->textContent, 'very successful organization needs reliable records.')
+            || !str_contains($floatXml->textContent, 'A caption')) {
+            throw new RuntimeException('Word did not preserve the right-floated image, caption, and drop-cap paragraph.');
+        }
+        $floatZip->close();
+        echo "PASS right-floated image and caption coexist with a Word drop cap\n";
+        $process = proc_open([
+            getenv('PANDOC_BIN') ?: 'pandoc', '-f', 'markdown', '-t', 'docx',
+            '--lua-filter=' . $gendocs . '/lua_filters/place-image.lua',
+            '--lua-filter=' . $gendocs . '/lua_filters/makeup.lua', '-o', $floatDocx,
+        ], [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes, $base);
+        if (!is_resource($process)) throw new RuntimeException('Cannot start unsupported float conversion.');
+        fwrite($pipes[0], "![]($floatImage){width=40% position=float-left}\n"
+            . "Every successful organization needs reliable records.{style pstyle=dropcap3}\n");
+        fclose($pipes[0]);
+        stream_get_contents($pipes[1]); fclose($pipes[1]);
+        $stderr = stream_get_contents($pipes[2]); fclose($pipes[2]);
+        if (proc_close($process) === 0 || !str_contains($stderr, 'Paragraph styles cannot be applied to images or floating content')) {
+            throw new RuntimeException('Unsupported left-floated Word drop cap must fail explicitly.');
+        }
+        echo "PASS unsupported left-floated Word drop cap remains an explicit error\n";
+    } finally {
+        if (is_file($floatImage)) unlink($floatImage);
+        if (is_file($floatDocx)) unlink($floatDocx);
+    }
 } finally {
     if (file_exists($path) && !unlink($path)) error_log("Cannot remove test DOCX: $path");
 }

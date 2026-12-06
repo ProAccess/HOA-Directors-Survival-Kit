@@ -90,7 +90,7 @@ Use `dropcap2` or `dropcap3` to enlarge the opening letter over approximately tw
 {style pstyle=dropcap2}This paragraph begins with a drop cap.
 ```
 
-These styles are for ordinary paragraphs, not headings, lists, or images. In coordinated PDF layout, a paragraph may begin with one floating image followed by drop-cap text; other floating-image contexts are not supported. The browser handles the initial and any opening punctuation. Browsers without `initial-letter` support use a floating-letter fallback, so the appearance can vary.
+These styles are for ordinary paragraphs, not headings, lists, or images. In coordinated PDF layout, a paragraph may begin with one floating image followed by drop-cap text. Word also accepts a leading right-floated image in this arrangement; its image and drop-cap frames should be checked in Word. Other floating-image contexts are not supported. The browser handles the initial and any opening punctuation. Browsers without `initial-letter` support use a floating-letter fallback, so the appearance can vary.
 
 To color only the initial, use `dropcap.color` with a hex color or a palette shade:
 

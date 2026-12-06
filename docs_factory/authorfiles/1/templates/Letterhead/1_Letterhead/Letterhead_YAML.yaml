@@ -3,7 +3,7 @@ titlepage: 'no'
 titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
 titlepage-rule-height: '3'
-toc: false
+toc: true
 toc_depth: 3
 toc-own-page: 'no'
 book: 'no'
@@ -35,7 +35,7 @@ output:
       - '--lua-filter=../../../../gendocs/lua_filters/place-image.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/makeup.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua'
-    toc: false
+    toc: true
     toc_depth: 3
     toc_float: true
     css: css-md/mdstyles.css
@@ -48,7 +48,7 @@ output:
       - '--lua-filter=../../../../gendocs/lua_filters/place-image.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/makeup.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua'
-    toc: false
+    toc: true
     toc_depth: 3
     keep_tex: false
     template: ../../../../gendocs/templates/eisvogel.latex
@@ -81,12 +81,12 @@ header-includes:
 editor_options:
   markdown:
     wrap: 90
-title: '{formal_name}'
-subtitle: '{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + " • " + mg_address1 + " • " + ifThen(valueExists(mg_address2), mg_address2 + " • ") + mg_city + ", " + mg_state + " " + mg_zip + " " +  ifThen(valueExists(mg_email), " • " + mg_email) +  ifThen(valueExists(mg_phone), " • " + mg_phone), address1 + " • " + ifThen(valueExists(address2), address2) + " • " + city + ", " + state + " " + zip)}'
+title: '{assn_name}'
+subtitle: '{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + " • " + mg_address1 + " • " + ifThen(valueExists(mg_address2), mg_address2 + " • ") + mg_city + ", " + mg_state + " " + mg_zip + " " +  ifThen(valueExists(mg_email), " • " + mg_email) +  ifThen(valueExists(mg_phone), " • " + mg_phone), address1 + " • " + ifThen(valueExists(address2), address2) + " • " + city + ", " + state + " " + zip)}tion and guide for operating {assn_name}'
 author: George Markle
 author_id: '1'
-date: November 23, 2026
-description: By creating this once, a letterhead will be customized and placed into your cover templates folder, suitable for correspondence.
+date: Rev. November 1, 2026
+description: By creating this once, a customized letterhead will be placed into your cover templates folder.
 author_prefix: ''
 author_suffix: ''
 author_position: Author
@@ -96,7 +96,7 @@ author_omit_byline_permission: true
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: pdf
+preferred_format: html
 accent_color: '#5cac34'
 accent_palette:
   accent-darkest: '#294d17'
@@ -112,7 +112,7 @@ allow_ai_enhancement: false
 byline: George Markle, Author, HOA Directors Survival Kit
 cover_enabled: true
 index:
-  enabled: false
+  enabled: true
   columns: 2
   headings: true
   heading_style: ''
@@ -122,12 +122,13 @@ cover:
   author_omit_byline_permission: true
   export_format: jpeg-high
   export_quality: 0.9
+  byline: George Markle, Author, HOA Directors Survival Kit
   output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.jpg
   output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.pdf
   output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.svg
-  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.jpg
-  byline: George Markle, Author, HOA Directors Survival Kit
   output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.png
+  output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.jpg
 cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_complete.svg
+customize: true
 
 ---

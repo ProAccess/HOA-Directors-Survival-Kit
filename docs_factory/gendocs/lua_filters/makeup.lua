@@ -2468,6 +2468,7 @@ local function apply_makeup_to_para(
     end
 
     local coordinatedImage
+    local coordinatedWordImage
     if FORMAT:match('latex') and parsed.pstyle
         and parsed.pstyle:lower():match('^dropcap[23]$')
         and newInlines[1] and newInlines[1].t == 'RawInline'
@@ -2481,14 +2482,38 @@ local function apply_makeup_to_para(
         end
     end
 
+    if FORMAT:match('docx') and parsed.pstyle
+        and parsed.pstyle:lower():match('^dropcap[23]$')
+        and newInlines[1] and newInlines[1].t == 'RawInline'
+        and newInlines[1].format == 'openxml'
+        and newInlines[1].text:match('^<w:pPr><w:framePr ')
+        and newInlines[1].text:find('w:xAlign="right"', 1, true)
+        and newInlines[2] and newInlines[2].t == 'Image'
+        and newInlines[3] and newInlines[3].t == 'RawInline'
+        and newInlines[3].format == 'openxml'
+        and newInlines[3].text:sub(-11) == '</w:p><w:p>' then
+        local remainder = pandoc.List()
+        for i = 4, #newInlines do remainder:insert(newInlines[i]) end
+        while remainder[1] and (remainder[1].t == 'SoftBreak' or remainder[1].t == 'Space') do
+            remainder:remove(1)
+        end
+        if #remainder > 0 and not inline_has_image(remainder) and not has_float_raw(remainder) then
+            local image = pandoc.List({newInlines[1], newInlines[2]})
+            local caption = newInlines[3].text:sub(1, -12)
+            if caption ~= '' then image:insert(pandoc.RawInline('openxml', caption)) end
+            coordinatedWordImage = pandoc.Para(image)
+            newInlines = remainder
+        end
+    end
+
     -- Other images and floating content cannot be styled as paragraphs.
     if inline_has_image(
         para.content) or
         has_float_raw(para.content) then
-        if parsed.pstyle and not coordinatedImage then
+        if parsed.pstyle and not coordinatedImage and not coordinatedWordImage then
             error('HOA_MARKDOWN_STYLE_ERROR: Paragraph styles cannot be applied to images or floating content.', 0)
         end
-        if not coordinatedImage then
+        if not coordinatedImage and not coordinatedWordImage then
             return pandoc.Para(newInlines)
         end
     end
@@ -2641,7 +2666,9 @@ local function apply_makeup_to_para(
                 content:insert(pandoc.RawInline('openxml', '<w:bookmarkEnd w:id="' .. id .. '"/>'))
                 for _, inline in ipairs(remainder) do content:insert(inline) end
                 parsed.pstyle = nil
-                return wrap_docx(content, parsed, markers, nil, true)
+                local paragraph = wrap_docx(content, parsed, markers, nil, true)
+                if coordinatedWordImage then return {coordinatedWordImage, paragraph} end
+                return paragraph
             end
             error('HOA_MARKDOWN_STYLE_ERROR: The ' .. paragraphStyle .. ' style is not supported for ' .. FORMAT .. '.', 0)
         end

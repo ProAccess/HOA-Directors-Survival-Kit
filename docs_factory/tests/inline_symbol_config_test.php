@@ -17,7 +17,7 @@ $run = static function () use ($dir, $base): array {
     $process = proc_open([
         getenv('PANDOC_BIN') ?: 'pandoc', '-f', 'markdown', '-t', 'docx',
         '--lua-filter=' . $dir . '/lua_filters/inline-symbol.lua',
-        '--reference-doc=' . $base . '/templates/reference_palette.dotx',
+        '--reference-doc=' . $base . '/templates/reference_template.dotx',
         '-o', $dir . '/test.docx'
     ], [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes, sys_get_temp_dir());
     if (!is_resource($process)) throw new RuntimeException('Cannot start Pandoc.');

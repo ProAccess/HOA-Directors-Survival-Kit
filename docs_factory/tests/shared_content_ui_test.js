@@ -278,10 +278,12 @@ assert.match(profiler, /const includeFunction = \(functionSignature\.match\(\/\^
     let editingShared = false;
     let sharedPickerCalls = 0;
     const imageDialogs = [];
+    const pickerAlerts = [];
     let closed = 0;
     const picker = {
         console: {log() {}, error() {}},
-        document: {body: {classList: {contains: (name) => name === mode}}, getElementById: () => null},
+        document: {body: {classList: {contains: (name) => name === mode}}, getElementById: () => null,
+            querySelectorAll: () => []},
         HOAWorkspaceStorage: {getItem: (key) => key === 'currentPathFile' ? 'templates/Guide/Guide.md' : ''},
         HOA_CONFIG_READY: true,
         HOA_CONFIG: {url_base: 'https://example.test', url_path_file_utils: '/files'},
@@ -293,7 +295,7 @@ assert.match(profiler, /const includeFunction = \(functionSignature\.match\(\/\^
         showDialog: (options) => imageDialogs.push(options),
         closeDialog: () => { closed++; },
         setTimeout() {},
-        alert: (message) => { throw new Error(message); }
+        alert: (message) => pickerAlerts.push(message)
     };
     picker.window = picker;
     vm.createContext(picker);
@@ -309,6 +311,8 @@ assert.match(profiler, /const includeFunction = \(functionSignature\.match\(\/\^
     assert.equal(sharedPickerCalls, 1, 'Shared Files opens the existing shared image picker');
     await picker.showImageSelectionDialog('template');
     assert.match(imageDialogs.at(-1).dialogMsg, /No images found in images-md folder/);
+    assert.match(imageDialogs.at(-1).dialogMsg, /<button[^>]*handleImageUploadFromSelection\(event\)[^>]*>Upload Image<\/button>/,
+        'the upload action is visible beside its instruction, not only in the footer');
     assert.doesNotMatch(imageDialogs.at(-1).dialogMsg, /common_content images/);
     editingShared = true;
     await picker.showImageSelectionDialog();
@@ -332,6 +336,49 @@ assert.match(profiler, /const includeFunction = \(functionSignature\.match\(\/\^
         ? {querySelector: (selector) => selector.includes('.modal-title') ? {textContent: 'Insert Image'} : null}
         : null;
     assert.equal(picker.isImageDialogOpen(), true, 'the modal source choice is recognized as an open image dialog');
+
+    const selectionStart = edit.indexOf('        async function selectImageFile(');
+    const selectionEnd = edit.indexOf('        // Insert the selected image into the editor', selectionStart);
+    const uploadStart = edit.indexOf('        async function handleImageUploadFromSelection(');
+    const uploadEnd = edit.indexOf('        // Global flag to prevent multiple image dialogs', uploadStart);
+    vm.runInContext(edit.slice(selectionStart, selectionEnd) + edit.slice(uploadStart, uploadEnd), picker);
+    let input;
+    let selected;
+    let insertions = 0;
+    let uploads = 0;
+    const pickerDialog = {isConnected: true, closest() { return this; }};
+    picker.document.createElement = () => (input = {click() {}});
+    picker.isImageFile = name => name.endsWith('.png');
+    picker.uploadFileToImagesFolder = async (file, id, project, refreshBrowser) => {
+        uploads++;
+        assert.equal(project, 'Guide/');
+        assert.equal(refreshBrowser, false, 'image picker uploads must not reopen an unrelated file browser');
+        return {success: true};
+    };
+    picker.insertSelectedImage = () => { insertions++; };
+    picker.imagePickerOverride = async image => { selected = image; };
+    picker.closeDialog = ({target}) => { assert.equal(target, pickerDialog); closed++; };
+    const uploadEvent = {preventDefault() {}, target: {closest: () => pickerDialog}};
+    await picker.handleImageUploadFromSelection(uploadEvent);
+    assert.equal(uploads, 0, 'cancelling the file chooser leaves the picker open');
+    await input.onchange({target: {files: [{name: 'new.png'}]}});
+    assert.equal(selected.absolutePath, 'Guide/images-md/new.png', 'uploads use the same cover selection handoff');
+    assert.equal(insertions, 0, 'cover uploads do not insert into the Markdown editor');
+    picker.imagePickerOverride = null;
+    await picker.handleImageUploadFromSelection(uploadEvent);
+    await input.onchange({target: {files: [{name: 'normal.png'}]}});
+    assert.equal(insertions, 1, 'normal editor uploads still open image insertion');
+    await picker.handleImageUploadFromSelection(uploadEvent);
+    pickerDialog.isConnected = false;
+    await input.onchange({target: {files: [{name: 'late.png'}]}});
+    assert.equal(uploads, 2, 'a closed picker cannot start a late upload');
+    pickerDialog.isConnected = true;
+    picker.imagePickerOverride = async image => { selected = image; };
+    picker.uploadFileToImagesFolder = async () => ({success: false, error: 'disk full'});
+    await picker.handleImageUploadFromSelection(uploadEvent);
+    await input.onchange({target: {files: [{name: 'failed.png'}]}});
+    assert.match(pickerAlerts.at(-1), /disk full/, 'upload failures are reported without closing the picker');
+    assert.equal(selected.fileName, 'new.png', 'failed uploads are never selected');
 
     const browserStart = edit.indexOf('        async function openFileBrowser(');
     const browserEnd = edit.indexOf('        // --- Function to update existing browser view ---', browserStart);

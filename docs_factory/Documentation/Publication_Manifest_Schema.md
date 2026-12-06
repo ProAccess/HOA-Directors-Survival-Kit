@@ -263,6 +263,11 @@ to repeat unchanged preparation before each PDF, Word, or HTML conversion:
 - Both modes cache the prepared Rmd content separately from conversion files.
   Every conversion receives a fresh working Rmd restored from that master.
   PDF/Word preprocessing cannot modify the reusable master.
+- When legal-zone optimization is enabled, the fully optimized Rmd is also
+  cached for reuse across formats. Its source content, jurisdiction, legal
+  packages, and processing code must still match, and each underlying legal
+  zone result must remain available and unexpired. Changes to legal packages
+  also invalidate the affected zone-cache context.
 - Editing content, includes, publication metadata, profiles, governing documents,
   legal-package sources, AI settings, or preparation code invalidates reuse.
   Author source dependencies are checked conservatively across the available

@@ -248,6 +248,7 @@ const actionFunction = name => {
             createElementNS: makeNode
         },
         canonicalizeFontFamilyForSvg: value => value,
+        coverMeasurementFamily: el => el.font?.family || 'sans-serif',
         coverDisplayText: element => element.text,
         coverTemplatePlaceholder: () => null,
         writeCoverColorMetadata() {}, console
@@ -297,6 +298,7 @@ const actionFunction = name => {
             })
         },
         canonicalizeFontFamilyForSvg: value => value,
+        coverMeasurementFamily: el => el.font?.family || 'sans-serif',
         coverDisplayText: el => el.text,
         coverTemplatePlaceholder: () => 'Title',
         writeCoverColorMetadata() {},
@@ -1724,7 +1726,8 @@ console.log('PASS independent action closures, DOM ownership, zoom, history, asp
     context.window.HOA_CONFIG = { url_path_file_utils: '/files', session: { authorId: '1' } };
     context.fields = { assn_ID: { value: 'association' } };
     context.getLastPublicationSelection = () => ({ publicationName: 'Fixture' });
-    context.showImageSelectionDialog = async () => {};
+    let pickerOptions;
+    context.showImageSelectionDialog = async (source, options) => { pickerOptions = options; };
     const pickerEditor = new Editor();
     let pickerRenders = 0;
     pickerEditor.actions = {
@@ -1741,6 +1744,20 @@ console.log('PASS independent action closures, DOM ownership, zoom, history, asp
     assert.equal(front.state.photoLocalPath, '');
     assert.equal(storage.get('currentPath'), 'previous/');
     assert.equal(context.window.imagePickerOverride, null);
+    await context.openCoverImageBrowser('photo', pickerEditor);
+    const closedPickerSelection = context.window.imagePickerOverride;
+    pickerOptions.onClose();
+    assert.equal(storage.get('currentPath'), 'previous/', 'closing the picker restores the workspace path');
+    assert.equal(storage.get('currentPathFile'), 'previous/file');
+    assert.equal(context.window.imagePickerOverride, null);
+    await closedPickerSelection({ absolutePath: 'Fixture/images-md/closed.png' });
+    assert.equal(pickerEditor.state.photoLocalPath, 'Fixture/images-md/photo.png',
+        'a selection completing after the picker closes cannot alter the cover');
+    context.showImageSelectionDialog = async () => false;
+    await context.openCoverImageBrowser('photo', pickerEditor);
+    assert.equal(storage.get('currentPath'), 'previous/', 'a picker load failure restores the workspace path');
+    assert.equal(context.window.imagePickerOverride, null);
+    context.showImageSelectionDialog = async (source, options) => { pickerOptions = options; };
     await context.openCoverImageBrowser('photo', pickerEditor);
     const stalePicker = context.window.imagePickerOverride;
     pickerEditor.reset();

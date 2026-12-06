@@ -69,6 +69,77 @@ async function runCoverSandwichTests() {
     }
 }
 
+// Run on a fresh application page, before any cover loads Cormorant SC.
+async function runCoverSandwichFontLoadTests() {
+    const editor = new HOACoverEditor();
+    editor.actions = HOACreateCoverEditorActions(editor);
+    const parse = xml => new DOMParser().parseFromString(xml, 'image/svg+xml');
+    const value = 'A Practical Guide for Directors and Their Communities';
+    const svg = parse(`<svg xmlns="http://www.w3.org/2000/svg" width="500" height="100" viewBox="0 0 500 100">
+        <g id="hoakit-overlays"><text id="Subtitle-fit-sandwich" data-text="{subtitle}"
+            data-x="30" data-y="20" data-width="400" data-height="30" data-align="center"
+            data-fit-mode="sandwich" data-container-x="30" data-container-y="20"
+            data-container-width="400" data-container-height="30"
+            font-family="Cormorant SC" font-weight="500" font-size="20" fill="#0000ff">{subtitle}</text>
+            <g data-cover-sandwich="1"><line/><line/></g></g></svg>`);
+    const check = (ok, message) => { if (!ok) throw new Error(message); };
+    try {
+        check(!Array.from(document.fonts).some(face => face.family === 'HOA Cover Cormorant SC'),
+            'The test requires a fresh page without the measurement font');
+        const patches = await editor.actions.prepareRuntimeCoverPatches(svg, { subtitle: value },
+            async input => input.replace('{subtitle}', value), '#5cac34');
+        const patch = patches[0];
+        check(Array.from(document.fonts).some(face => face.family === 'HOA Cover Cormorant SC'
+            && face.weight === '500' && face.status === 'loaded'), 'Bundled Cormorant face loads before fitting');
+        const text = parse(`<svg xmlns="http://www.w3.org/2000/svg">${patch.text_svg}</svg>`).querySelector('text');
+        const [left, right] = patch.sandwich;
+        check(right - left <= 400.01 && left >= 29.99 && right <= 430.01, 'Borders fit the text container');
+        const response = await fetch(`${HOA_COVER_FONT_URL}?family=Cormorant%20SC&weight=500&style=normal`);
+        check(response.ok, 'Bundled face is available for the rendered SVG');
+        const bytes = new Uint8Array(await response.arrayBuffer());
+        let binary = '';
+        for (let i = 0; i < bytes.length; i += 8192) binary += String.fromCharCode(...bytes.subarray(i, i + 8192));
+        const output = parse(`<svg xmlns="http://www.w3.org/2000/svg" width="500" height="100" viewBox="0 0 500 100">
+            <style>@font-face{font-family:'HOA Isolated Test Font';font-weight:500;src:url(data:font/ttf;base64,${btoa(binary)})}</style>
+            </svg>`);
+        text.setAttribute('font-family', 'HOA Isolated Test Font');
+        output.documentElement.appendChild(output.importNode(text, true));
+        const image = new Image();
+        image.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(new XMLSerializer().serializeToString(output))));
+        await image.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = 1500; canvas.height = 300;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+        const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+        let min = canvas.width, max = -1;
+        for (let y = 0; y < canvas.height; y++) for (let x = 0; x < canvas.width; x++) {
+            if (pixels[(y * canvas.width + x) * 4 + 3] > 80) { min = Math.min(min, x); max = Math.max(max, x); }
+        }
+        check(max >= 0 && min / 3 >= left - 1.5 && max / 3 <= right + 1.5,
+            `Rendered text (${min / 3}–${max / 3}) must stay within its borders (${left}–${right})`);
+        check(min / 3 - left < 4 && right - max / 3 < 4,
+            'The isolated SVG must actually render the embedded face, not a narrower fallback');
+        const oldUrl = window.HOA_COVER_FONT_URL;
+        try {
+            window.HOA_COVER_FONT_URL = '/missing-cover-font-endpoint';
+            svg.querySelector('text').setAttribute('font-family', 'Poppins');
+            let failed = false;
+            try {
+                await editor.actions.prepareRuntimeCoverPatches(svg, { subtitle: value }, async input => input, '#5cac34');
+            } catch (error) {
+                failed = /Cannot load cover font Poppins/.test(error.message);
+            }
+            check(failed, 'Font delivery failure must be reported instead of measuring a fallback');
+        } finally {
+            window.HOA_COVER_FONT_URL = oldUrl;
+        }
+        return 'PASS fresh-page font fitting, rendered sandwich bounds, and font-load failure';
+    } finally {
+        editor.dispose();
+    }
+}
+
 async function runCoverFieldUndoTests(factory = HOACreateCoverEditorActions) {
     const editor = new HOACoverEditor();
     editor.actions = factory(editor);

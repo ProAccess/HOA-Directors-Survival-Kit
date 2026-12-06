@@ -34,13 +34,15 @@ function fixture(available = true, packageReady = true) {
     const errors = new Map();
     let failPublish = false;
     let stream = null;
+    const celebrations = [];
     const completed = {
         success: true, status: 'completed',
         result: {success: true, published: true, message: 'Template published.', warnings: []},
     };
     const context = vm.createContext({
-        window: {HOA_AUTHOR_CATALOG_CSRF: 'fixture-csrf', currentTemplateData: {name: 'Handbook', packageReady}},
-        FormData, TextDecoder, console: {error() {}},
+        window: {HOA_AUTHOR_CATALOG_CSRF: 'fixture-csrf', currentTemplateData: {name: 'Handbook', packageReady},
+            confetti: options => celebrations.push(options)},
+        FormData, TextDecoder, console: {error() {}, warn() {}},
         document: {readyState: 'complete', getElementById: id => elements[id], createElement: tag => ({tagName: tag, textContent: '', style: {}})},
         hoaFetch: async (url, options) => {
             const action = options.body.get('action');
@@ -67,7 +69,7 @@ function fixture(available = true, packageReady = true) {
     vm.runInContext(source, context);
     assert.deepEqual(requests, [], 'Normal windows must not initialize an author-only endpoint.');
     context.window.HOACatalogDeployment.configure();
-    return {elements, requests, fields, context, completed, setFailure: value => { failPublish = value; },
+    return {elements, requests, fields, context, completed, celebrations, setFailure: value => { failPublish = value; },
         setReply: (action, value) => replies.set(action, value),
         setStream: value => { stream = value; },
         setError: (action, error) => errors.set(action, error),
@@ -153,6 +155,7 @@ function fixture(available = true, packageReady = true) {
     assert.equal(f.elements.catalogDestinationLive.disabled, false);
     await f.context.window.HOACatalogDeployment.prepare();
     assert.deepEqual(f.requests, ['configuration', 'stage'], 'Upload must not immediately publish.');
+    assert.equal(f.celebrations.length, 0, 'Preparation must not celebrate before live publication.');
     assert.equal(f.elements.catalogDeploymentReview.hidden, false);
     assert.equal(f.elements.catalogDeploymentActions.hidden, false);
     assert.equal(f.elements.finalizePublicationInfoBtn.disabled, true);
@@ -182,6 +185,7 @@ function fixture(available = true, packageReady = true) {
     assert.equal(f.requests.filter(action => action === 'publish').length, 1, 'Double-click confirmation must send one request.');
     releasePublish();
     await publishing;
+    assert.equal(f.celebrations.length, 0, 'An unconfirmed publication must not celebrate.');
     assert.match(f.elements.catalogDeploymentStatus.textContent, /Check live publication status/);
     assert.equal(f.elements.catalogDeploymentCheckStatus.hidden, false);
     assert.equal(f.elements.submitCheckmark.children.length, 0);
@@ -195,6 +199,9 @@ function fixture(available = true, packageReady = true) {
     assert.equal(f.elements.submitCheckmark.children[0].src, '/images/processing.gif');
     releaseStatus();
     await checking;
+    assert.equal(f.celebrations.length, 1, 'A status-confirmed live publication celebrates.');
+    await f.elements.catalogDeploymentCheckStatus.listeners.click();
+    assert.equal(f.celebrations.length, 1, 'Repeated status checks must not replay the celebration.');
     assert.match(f.elements.submitCheckmark.textContent, /Published to live catalog/);
     assert.equal(f.elements.finalizePublicationInfoBtn.disabled, false, 'Status-confirmed success must unlock preparation.');
     assert.equal(f.elements.submitPackageBtn.disabled, false);
@@ -238,6 +245,22 @@ function fixture(available = true, packageReady = true) {
     await cancelled.context.window.HOACatalogDeployment.prepare();
     await cancelled.elements.catalogDeploymentConfirm.listeners.click();
     assert.equal(cancelled.elements.submitPackageBtn.disabled, false, 'Direct successful confirmation must unlock preparation too.');
+    assert.equal(cancelled.celebrations.length, 1, 'Direct live confirmation celebrates.');
+
+    const restricted = fixture();
+    await new Promise(resolve => setImmediate(resolve));
+    restricted.completed.result.published = false;
+    await restricted.context.window.HOACatalogDeployment.prepare();
+    await restricted.elements.catalogDeploymentConfirm.listeners.click();
+    assert.equal(restricted.celebrations.length, 0, 'A release with restricted catalog visibility does not claim publication success.');
+
+    const animationFailure = fixture();
+    animationFailure.context.window.confetti = () => { throw new Error('Animation unavailable'); };
+    await new Promise(resolve => setImmediate(resolve));
+    await animationFailure.context.window.HOACatalogDeployment.prepare();
+    await animationFailure.elements.catalogDeploymentConfirm.listeners.click();
+    assert.match(animationFailure.elements.submitCheckmark.textContent, /Published to live catalog/,
+        'An animation failure must not turn a successful publication into a reported failure.');
 
     const invalidated = fixture();
     await new Promise(resolve => setImmediate(resolve));
@@ -314,6 +337,8 @@ function fixture(available = true, packageReady = true) {
     assert.equal(localCalls, 0, 'Live destination must bypass local catalog and email submission.');
     assert.ok(page.includes("APP_ENV === 'development' && (int)($_SESSION['user_type'] ?? 0) === USER_TYPE_ADMIN"));
     assert.ok(page.includes('src="/js/catalog-deployment.js"'));
+    assert.match(page, /APP_ENV === 'production' \? 'true' : 'false'.*publicationSuccess && publishResult\.published/,
+        'Local catalog publication must not celebrate outside production.');
     assert.match(page, /<button[^>]*id="submitPackageBtn"[^>]*\bdisabled\b/,
         'Publishing must be disabled in the initial HTML before any scripts run.');
     assert.ok(page.indexOf('id="catalogDeploymentStatus"') > page.indexOf('id="submitCheckmark"'),

@@ -6069,7 +6069,7 @@ setTimeout(() => {
         }
 
         // Show the image selection dialog for project folders
-        async function showImageSelectionDialog(source = null) {
+        async function showImageSelectionDialog(source = null, options = {}) {
             try {
                 // A shared library file may use only shared library images.
                 if (window.HOASharedContent?.editingLibrary() && !window.imagePickerOverride) {
@@ -6181,7 +6181,8 @@ setTimeout(() => {
                     } catch (createError) {
                         console.error("Error creating publication directories:", createError);
                         alert("Could not create publication directories: " + createError.message);
-                        return;
+                        imageDialogInProgress = false;
+                        return false;
                     }
                 }
 
@@ -6194,8 +6195,9 @@ setTimeout(() => {
                 let dialogHTML = `
                     <div id="imagePickerDialogRoot" style="margin:0; padding:0; width:100%; min-height:100%; box-sizing:border-box; background:#fff; opacity:1; position:relative;">
                         <div id="imagePickerDialogInner" style="padding:5px 20px 20px 20px; margin:0; background:#fff; box-sizing:border-box;">
-                        <div style="padding: 0 0 10px 0; margin:0; font-style: italic; color: <?php echo $color_inactive; ?>; background:#fff;">
-                            If desired image is not listed, click "Upload Image".
+                        <div style="padding: 0 0 10px 0; margin:0; display:flex; flex-wrap:wrap; align-items:center; gap:10px; background:#fff;">
+                            <span style="font-style:italic; color: <?php echo $color_inactive; ?>;">If the desired image is not listed:</span>
+                            <button type="button" class="dialog-button button-default" onclick="handleImageUploadFromSelection(event)">Upload Image</button>
                         </div>
                 `;
 
@@ -6245,33 +6247,28 @@ setTimeout(() => {
 
                 // Default non-modal for editor usage, but allow callers (cover builder)
                 // to force modal so the picker appears above existing modal dialogs.
+                const forceModal = !!window.imagePickerForceModal;
                 showDialog({
-                    modal: !!window.imagePickerForceModal,
+                    modal: forceModal,
                     title: "Select Image to Insert",
                     dialogMsg: dialogHTML,
+                    onClose: () => {
+                        pickerDialog?._thumbResizeObserver?.disconnect();
+                        imageDialogInProgress = false;
+                        if (typeof options.onClose === 'function') options.onClose();
+                    },
                     rightButtons: [{
                         class: "dialog-button",
                         text: "Cancel",
                         onClick: "closeImageDialog(event)"
-                    }, {
-                        class: "dialog-button button-default",
-                        text: "Upload Image",
-                        onClick: "handleImageUploadFromSelection(event)"
                     }]
                 });
 
+                const dialogs = document.querySelectorAll(forceModal ? '#modal_dialog' : '#nonModal_dialog');
+                const pickerDialog = dialogs[dialogs.length - 1];
                 const applyImagePickerDialogLayout = () => {
-                    const modalDlg = document.getElementById('modal_dialog');
-                    const nonModalDlg = document.getElementById('nonModal_dialog');
-                    // Pick the active dialog deterministically. Cover builder forces modal.
-                    let dlg = null;
-                    if (window.imagePickerForceModal) {
-                        dlg = modalDlg || nonModalDlg;
-                    } else {
-                        const isVisible = (el) => !!(el && el.offsetParent !== null && getComputedStyle(el).display !== 'none' && getComputedStyle(el).visibility !== 'hidden');
-                        dlg = isVisible(nonModalDlg) ? nonModalDlg : (isVisible(modalDlg) ? modalDlg : (nonModalDlg || modalDlg));
-                    }
-                    if (!dlg) return;
+                    const dlg = pickerDialog;
+                    if (!dlg || !dlg.isConnected) return;
 
                     // Add a dialog-scoped class so CSS/inline overrides are deterministic.
                     dlg.classList.add('image-picker-dialog-active');
@@ -6389,24 +6386,28 @@ setTimeout(() => {
                 applyImagePickerDialogLayout();
                 setTimeout(applyImagePickerDialogLayout, 0);
                 setTimeout(applyImagePickerDialogLayout, 80);
+                return true;
 
             } catch (error) {
                 console.error("Error showing image selection dialog:", error);
                 alert("Error loading images: " + error.message);
                 imageDialogInProgress = false; // Reset flag on error
+                return false;
             }
         }
 
         // Handle image file selection from the grid
-        function selectImageFile(relativePath, fileName, element) {
+        async function selectImageFile(relativePath, fileName, element, pickerDialog = element?.closest('.modal, .non-modal-dialog')) {
             // Remove selection from other items
             document.querySelectorAll('.image-selection-item').forEach(item => {
                 item.style.borderColor = 'transparent';
             });
 
             // Highlight selected item
-            element.style.borderColor = '#007bff';
-            element.style.backgroundColor = '#f8f9fa';
+            if (element) {
+                element.style.borderColor = '#007bff';
+                element.style.backgroundColor = '#f8f9fa';
+            }
 
             // Store selected image path
             window.selectedImagePath = relativePath;
@@ -6415,17 +6416,17 @@ setTimeout(() => {
             // If a custom picker override is set (e.g., cover builder), hand off the selection
             if (typeof window.imagePickerOverride === 'function') {
                 try {
-                    window.imagePickerOverride({
+                    await window.imagePickerOverride({
                         relativePath,
                         fileName,
                         absolutePath: (window.lastImagesPath || '') + fileName
                     });
                 } catch (err) {
                     console.error('imagePickerOverride error:', err);
+                    alert('Could not select the image: ' + err.message);
+                    return;
                 }
-                window.imagePickerOverride = null;
-                imageDialogInProgress = false;
-                closeDialog();
+                if (pickerDialog?.isConnected) closeDialog({target: pickerDialog});
                 return;
             }
 
@@ -6655,28 +6656,11 @@ setTimeout(() => {
         // Handle upload from image selection dialog
         async function handleImageUploadFromSelection(event) {
             event.preventDefault();
-            closeDialog();
+            const pickerDialog = event.target.closest('.modal, .non-modal-dialog');
 
             // Check if this is a temp workspace or untitled workspace - if so, skip HOA_CONFIG dependency
             const pathFile = HOAWorkspaceStorage.getItem("currentPathFile") || "";
             const isTempWorkspace = pathFile.includes('temp-workspace-') || pathFile.includes('untitled/');
-
-            // Wait for HOA_CONFIG to be ready before proceeding (skip for temp workspaces)
-            if (!window.HOA_CONFIG_READY && !isTempWorkspace) {
-                console.log("⏳ Waiting for HOA_CONFIG to be ready (upload)...");
-                let attempts = 0;
-                while (!window.HOA_CONFIG_READY && attempts < 50) { // Wait up to 5 seconds
-                    await new Promise(resolve => setTimeout(resolve, 100));
-                    attempts++;
-                }
-                if (!window.HOA_CONFIG_READY) {
-                    console.error("🚨 TIMEOUT: HOA_CONFIG never became ready (upload)");
-                    throw new Error("HOA_CONFIG initialization timeout");
-                }
-                console.log("✅ HOA_CONFIG is now ready, proceeding with upload");
-            } else if (isTempWorkspace) {
-                console.log("📝 Temp workspace or untitled workspace detected - skipping HOA_CONFIG dependency for upload");
-            }
 
             // Create file input for image upload
             const fileInput = document.createElement('input');
@@ -6686,7 +6670,7 @@ setTimeout(() => {
 
             fileInput.onchange = async function(e) {
                 const file = e.target.files[0];
-                if (file) {
+                if (file && pickerDialog?.isConnected) {
                     try {
                         // Validate file type
                         if (!isImageFile(file.name)) {
@@ -6729,6 +6713,7 @@ setTimeout(() => {
                         });
 
                         const pathData = await response.json();
+                        if (!pickerDialog.isConnected) return;
                         if (!response.ok) {
                             throw new Error(pathData.error || `Server error: ${response.status} ${response.statusText}`);
                         }
@@ -6743,13 +6728,12 @@ setTimeout(() => {
                         console.log("✅ Using reliable server project path for upload:", projectPath);
 
                         // Ensure images-md directory exists and upload
-                        const result = await uploadFileToImagesFolder(file, assn_ID, projectPath);
+                        const result = await uploadFileToImagesFolder(file, assn_ID, projectPath, false);
 
+                        if (!pickerDialog.isConnected) return;
                         if (result.success) {
-                            // Set the uploaded image as selected and insert it
-                            window.selectedImagePath = 'images-md/' + file.name;
-                            window.selectedImageName = file.name;
-                            insertSelectedImage();
+                            window.lastImagesPath = pathData.images_path;
+                            await selectImageFile('images-md/' + file.name, file.name, null, pickerDialog);
                         } else {
                             alert("Failed to upload image: " + (result.error || "Unknown error"));
                         }
@@ -11672,7 +11656,7 @@ setTimeout(() => {
         }
 
         // Function to upload file to images-md folder (simplified wrapper)
-        async function uploadFileToImagesFolder(file, assn_ID, basePath = null) {
+        async function uploadFileToImagesFolder(file, assn_ID, basePath = null, refreshBrowser = true) {
             try {
                 // Determine base path - use parameter, sessionStorage, or default
                 const currentPath = basePath ||
@@ -11698,7 +11682,7 @@ setTimeout(() => {
                 const result = await uploadFile(file, assn_ID, normalizedPath, {
                     createDirectory: true,
                     directoryName: 'images-md',
-                    refreshBrowser: true,
+                    refreshBrowser,
                     showSuccessLog: true
                 });
 

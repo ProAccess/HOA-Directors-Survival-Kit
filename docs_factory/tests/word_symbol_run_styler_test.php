@@ -103,7 +103,7 @@ try {
         getenv('PANDOC_BIN') ?: 'pandoc', '-f', 'markdown', '-t', 'docx',
         '--lua-filter=' . $base . '/tests/fixtures/word_symbol_marker.lua',
         '--lua-filter=' . $base . '/gendocs/lua_filters/makeup.lua',
-        '--reference-doc=' . $base . '/gendocs/templates/reference_palette.dotx',
+        '--reference-doc=' . $base . '/gendocs/templates/reference_template.dotx',
         '-o', $file,
     ], [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes);
     if (!is_resource($process)) {

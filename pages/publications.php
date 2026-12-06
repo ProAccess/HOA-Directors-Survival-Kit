@@ -334,7 +334,7 @@ function renderPublicationEntry(array $entry, string $url_path_kit_images): void
     echo "</div>";
 
     $thumbnailHtml = !empty($entry['thumbnail'])
-        ? "<img class='pub-cover-thumbnail' src='" . $attr($entry['thumbnail']) . "' alt='" . $attr($catalogTitle . ' — cover or first page') . "' loading='lazy' decoding='async'>"
+        ? "<img class='pub-cover-thumbnail' src='" . $attr($entry['thumbnail']) . "' alt='" . $attr($catalogTitle . ' — example PDF first page') . "' loading='lazy' decoding='async'>"
         : '';
     echo "<div class='pub-description'>$thumbnailHtml$pub_description</div>";
     // Companion items (e.g. binder inserts) are not legal documents

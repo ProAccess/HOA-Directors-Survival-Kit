@@ -428,6 +428,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                 dialog.remove(); // Remove the dialog element
 
+                if (typeof dialog._onClose === 'function') {
+                    dialog._onClose();
+                }
+
                 // Use '.modal.show' (not '.modal') to avoid matching Bootstrap's dormant
                 // modal elements that are always present in the DOM but never visible.
                 // The dialog system marks its own active modals with class 'show'.
@@ -13619,6 +13623,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
 
             document.body.appendChild(dlg);
+            dlg._onClose = params.onClose;
 
             // Give the dialog focus so buttons are immediately responsive
             // Use setTimeout to ensure DOM is fully updated

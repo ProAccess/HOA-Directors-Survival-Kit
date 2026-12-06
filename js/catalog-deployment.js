@@ -7,6 +7,7 @@
     let visibilityOverride = null;
     let uploadPhase = null;
     let awaitingConfirmation = false;
+    let celebratedReleaseId = null;
     const preparationButtons = ['submitPackageBtn', 'packageTemplateBtn', 'finalizePublicationInfoBtn'];
     const reviewDisabledStates = new Map();
     const disabledStates = new Map();
@@ -212,6 +213,19 @@
         status(`Live website ${origin}: ${result.result.message}${warnings.length ? ' ' + warnings.join(' ') : ''}`,
             result.result.published ? '✓ Published to live catalog' : '✓ Installed on live site; catalog visibility restricted',
             result.result.published && !warnings.length ? 'success' : 'warning');
+        if (result.result.published === true && result.result.validation?.valid !== false &&
+            celebratedReleaseId !== release.releaseId) {
+            celebratedReleaseId = release.releaseId;
+            if (typeof window.confetti === 'function') {
+                try {
+                    window.confetti({particleCount: 150, spread: 90, origin: {y: 0.6}, zIndex: 1060});
+                } catch (error) {
+                    console.warn('Live publication succeeded, but the confetti animation failed:', error);
+                }
+            } else {
+                console.warn('Live publication succeeded, but the confetti animation is unavailable.');
+            }
+        }
     }
 
     async function prepare() {

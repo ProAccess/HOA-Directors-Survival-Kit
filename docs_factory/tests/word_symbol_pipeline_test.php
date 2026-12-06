@@ -17,7 +17,7 @@ try {
         getenv('PANDOC_BIN') ?: 'pandoc', '-f', 'markdown', '-t', 'docx',
         '--lua-filter=' . $gendocs . '/lua_filters/inline-symbol.lua',
         '--lua-filter=' . $gendocs . '/lua_filters/makeup.lua',
-        '--reference-doc=' . $gendocs . '/templates/reference_palette.dotx',
+        '--reference-doc=' . $gendocs . '/templates/reference_template.dotx',
         '-o', $path
     ], [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes, $base);
     if (!is_resource($process)) throw new RuntimeException('Cannot start Pandoc.');

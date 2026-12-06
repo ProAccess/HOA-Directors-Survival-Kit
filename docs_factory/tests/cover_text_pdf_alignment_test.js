@@ -35,6 +35,7 @@ const context = vm.createContext({
         createElementNS: (_ns, tag) => node(tag)
     },
     canonicalizeFontFamilyForSvg: value => value,
+    coverMeasurementFamily: el => el.font?.family || 'sans-serif',
     coverDisplayText: element => element.text,
     coverTemplatePlaceholder: () => null,
     writeCoverColorMetadata() {}, console

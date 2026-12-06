@@ -1,7 +1,7 @@
 <?php
 
 $root = dirname(__DIR__, 2);
-$reference = $root . '/docs_factory/gendocs/templates/reference_palette.dotx';
+$reference = $root . '/docs_factory/gendocs/templates/reference_template.dotx';
 $assertHeading = static function (string $path, string $styleId = 'Heading1', string $spacing = '3'): void {
     $zip = new ZipArchive();
     if ($zip->open($path) !== true) throw new RuntimeException("Cannot open Word package: $path");

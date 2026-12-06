@@ -195,9 +195,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($legalOptimization && LegalZoneProcessor::hasZones($markdownContent)) {
         try {
             $authorIdForZones = $isAuthorMode ? ($_SESSION['author_id'] ?? OUR_AUTHOR_ID) : OUR_AUTHOR_ID;
+            $authorLegalPath = rtrim(getAuthorfilesLegalPackagesPath($authorIdForZones), '/');
+            $systemLegalPath = $path_gendocs_abs . '/legal_packages';
+            $dependencies = [
+                'author_legal' => ['path' => $authorLegalPath, 'kind' => 'inputs'],
+                'system_legal' => ['path' => $systemLegalPath, 'kind' => 'inputs'],
+                'processor' => ['path' => __DIR__ . '/../src/LegalZoneProcessor.php', 'kind' => 'code'],
+                'resolver' => ['path' => __DIR__ . '/../src/LegalPackageResolver.php', 'kind' => 'code'],
+                'cache' => ['path' => __DIR__ . '/../src/PublicationPreparationCache.php', 'kind' => 'code'],
+                'converter' => ['path' => __FILE__, 'kind' => 'code'],
+                'configuration' => ['path' => __DIR__ . '/../config.php', 'kind' => 'code'],
+            ];
+            $legalContext = \HOAKit\PublicationPreparationCache::fingerprint($dependencies, []);
             $zoneResolver = new LegalPackageResolver(
-                rtrim(getAuthorfilesLegalPackagesPath($authorIdForZones), '/'),
-                $path_gendocs_abs . '/legal_packages'
+                $authorLegalPath,
+                $systemLegalPath
             );
             // Derive jurisdiction from profile state_abbr stored in session or request context.
             // Falls back to 'us/default' if not available — correct for most US associations.
@@ -205,13 +217,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $jKey      = LegalPackageResolver::jurisdictionKey($stateAbbr);
 
             $zoneProcessor = new LegalZoneProcessor(
-                $path_gendocs_abs . '/legal_packages/cache',
-                $zoneResolver
+                $systemLegalPath . '/cache',
+                $zoneResolver,
+                $legalContext
             );
-            $zoneResult    = $zoneProcessor->processZones($markdownContent, $jKey);
+            $cache = new \HOAKit\PublicationPreparationCache(
+                \HOAKit\PublicationPreparationCache::directoryForStorageRoot($baseUserFilesPath)
+            );
+            $inputName = preg_replace('/^temp_hoakit_[a-f0-9]{32}_/i', '', basename($markdown_path_file));
+            $slot = 'optimized:' . dirname($markdownFileRelativePath) . '/' . $inputName;
+            $zoneResult = $zoneProcessor->prepareWithCache(
+                $markdownContent, $jKey, $cache, $slot, $dependencies,
+                ($_POST['forceRebuild'] ?? 'false') === 'true'
+            );
             $markdownContent = $zoneResult['content'];
 
-            if (!empty($zoneResult['report'])) {
+            if ($zoneResult['cacheHit']) {
+                $response['debug_output'][] = 'Reused the optimized publication master.';
+            } elseif (!empty($zoneResult['report'])) {
                 $response['debug_output'][] = 'Legal zone processing: ' . count($zoneResult['report']) . ' zone(s) processed.';
                 if (!empty($debug)) {
                     foreach ($zoneResult['report'] as $zr) {
@@ -221,12 +244,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             // Write processed content back to the markdown file so R/pandoc uses the final content.
-            file_put_contents($markdown_path_file, $markdownContent);
+            if (file_put_contents($markdown_path_file, $markdownContent) !== strlen($markdownContent)) {
+                throw new RuntimeException('Cannot write the optimized publication working file.');
+            }
             log_verbose_msg('Legal zone processing complete, updated: ' . $markdown_path_file);
-        } catch (Exception $e) {
-            // Non-fatal: log and continue with unprocessed content
+        } catch (Throwable $e) {
             error_log('convert_md.php: Legal zone processing error: ' . $e->getMessage());
-            $response['debug_output'][] = 'Legal zone processing skipped due to error: ' . $e->getMessage();
+            $response['message'] = 'Legal optimization failed: ' . $e->getMessage();
+            echo json_encode($response);
+            exit;
         }
     }
 
@@ -575,16 +601,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!$doc->loadXML($svgXml, LIBXML_NONET)) {
             throw new RuntimeException('Cannot embed cover fonts: the prepared SVG is invalid.');
         }
-        $fontRoot = APP_ROOT . '/docker/fonts/';
-        $families = [
-            'Cormorant SC' => 'CormorantSC',
-            'Encode Sans Semi Condensed' => 'EncodeSansSemiCondensed',
-            'Mea Culpa' => 'MeaCulpa',
-            'Oswald' => 'Oswald',
-            'Poppins' => 'Poppins',
-        ];
-        $weights = [100 => 'Thin', 200 => 'ExtraLight', 300 => 'Light', 400 => 'Regular',
-            500 => 'Medium', 600 => 'SemiBold', 700 => 'Bold', 800 => 'ExtraBold', 900 => 'Black'];
+        $families = \HOAKit\CoverFonts::families();
         $faces = [];
         $xpath = new DOMXPath($doc);
         foreach ($xpath->query('//*[local-name()="text" or local-name()="tspan"]') as $text) {
@@ -608,7 +625,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $family = null;
             foreach (explode(',', $properties['font-family'] ?? '') as $candidate) {
                 $candidate = trim($candidate, " \t\n\r\"'");
-                if (isset($families[$candidate])) {
+                if (in_array($candidate, $families, true)) {
                     $family = $candidate;
                     break;
                 }
@@ -617,28 +634,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $weight = $properties['font-weight'] ?? '400';
             $weight = $weight === 'bold' ? 700 : ($weight === 'normal' ? 400 : (int)$weight);
             $italic = ($properties['font-style'] ?? '') === 'italic';
-            $stem = $families[$family];
-            $suffix = $weights[$weight] ?? null;
-            if ($suffix === null) {
-                throw new RuntimeException('Cannot embed cover font ' . $family . ': unsupported weight ' . $weight . '.');
-            }
-            $face = $italic ? ($weight === 400 ? 'Italic' : $suffix . 'Italic') : $suffix;
-            $filename = $stem === 'Oswald' ? 'Oswald-VariableFont_wght.ttf' : $stem . '-' . $face . '.ttf';
-            $path = $fontRoot . $stem . '/' . $filename;
-            // Families without italic faces use browser-synthesized italics from the upright font.
-            if ($italic && !is_file($path)) {
-                $filename = $stem === 'Oswald' ? 'Oswald-VariableFont_wght.ttf' : $stem . '-' . $suffix . '.ttf';
-                $path = $fontRoot . $stem . '/' . $filename;
-                $italic = false;
-            }
+            $font = \HOAKit\CoverFonts::resolve($family, $weight, $italic);
+            $italic = $font['italic'];
             $key = $family . ':' . $weight . ':' . ($italic ? 'italic' : 'normal');
             if (isset($faces[$key])) continue;
-            $bytes = file_get_contents($path);
+            $bytes = file_get_contents($font['path']);
             if ($bytes === false || $bytes === '') {
-                throw new RuntimeException('Cannot read the bundled cover font ' . $filename . '. Restore the font file and publish again.');
+                throw new RuntimeException('Cannot read the bundled cover font ' . basename($font['path']) . '. Restore the font file and publish again.');
             }
             $faces[$key] = "@font-face{font-family:'" . $family . "';font-weight:"
-                . ($stem === 'Oswald' ? '100 900' : $weight)
+                . ($font['variable'] ? '100 900' : $weight)
                 . ';font-style:' . ($italic ? 'italic' : 'normal')
                 . ";src:url(data:font/ttf;base64," . base64_encode($bytes) . ") format('truetype');}";
         }
@@ -1578,7 +1583,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 json_encode($pdfStyleFonts, JSON_UNESCAPED_SLASHES)
             );
         } else {
-            // DOCX via RMarkdown: apply reference palette/template through reference_docx
+            // DOCX via RMarkdown: apply the reference template through reference_docx
             if ($format === 'word_document' || $outputFileExtension === 'docx') {
                 // DOCX cover fallback: prepend cover image into markdown before render.
                 // This is more resilient than post-zip XML insertion across Word variants.
@@ -2083,8 +2088,7 @@ LUA;
                     }
                 }
                 $gendocsBase = rtrim($path_gendocs_abs ?? '', '/');
-                $paletteRef = $gendocsBase ? $gendocsBase . '/templates/reference_palette.dotx' : null;
-                $fallbackRef = $gendocsBase ? $gendocsBase . '/templates/reference_template.dotx' : null;
+                $referencePath = $gendocsBase ? $gendocsBase . '/templates/reference_template.dotx' : null;
 
                 // Ensure lua filters are passed even when overriding output_format
                 $luaFilters = ['--lua-filter=' . __DIR__ . '/../gendocs/lua_filters/inline-symbol.lua'];
@@ -2105,14 +2109,11 @@ LUA;
                 $pandocArgs[] = $indexFeatureMetaArg;
 
                 $selectedRef = null;
-                if ($paletteRef && file_exists($paletteRef)) {
-                    $selectedRef = $paletteRef;
-                    add_debug_output($response, "DOCX reference_palette.dotx mtime=" . @filemtime($paletteRef));
-                } elseif ($fallbackRef && file_exists($fallbackRef)) {
-                    $selectedRef = $fallbackRef;
-                    add_debug_output($response, "DOCX reference_template.dotx mtime=" . @filemtime($fallbackRef));
+                if ($referencePath && file_exists($referencePath)) {
+                    $selectedRef = $referencePath;
+                    add_debug_output($response, "DOCX reference_template.dotx mtime=" . @filemtime($referencePath));
                 } else {
-                    add_debug_output($response, "DOCX reference template not found (checked palette and fallback)");
+                    add_debug_output($response, "DOCX reference template not found");
                 }
 
                 // If we have a selected reference and a palette, create a temp reference with patched theme colors
@@ -2198,10 +2199,10 @@ LUA;
                         $stylesXml = $zip->getFromName('word/styles.xml');
                         if ($stylesXml !== false) {
                             $styleReplaceMap = [
-                                '2A5F93' => $norm($paletteVals['accent3'] ?? $paletteVals['accent'] ?? '2A5F93'),
-                                '3069A6' => $norm($paletteVals['accent4'] ?? $paletteVals['accent'] ?? '3069A6'),
-                                '162B46' => $norm($paletteVals['accent1'] ?? $paletteVals['accent'] ?? '162B46'),
-                                '598DC2' => $norm($paletteVals['accent5'] ?? $paletteVals['accent'] ?? '598DC2'),
+                                '2A5F93' => $norm($paletteVals['accent-dark'] ?? $paletteVals['accent'] ?? '2A5F93'),
+                                '3069A6' => $norm($paletteVals['accent-medium'] ?? $paletteVals['accent'] ?? '3069A6'),
+                                '162B46' => $norm($paletteVals['accent-darkest'] ?? $paletteVals['accent'] ?? '162B46'),
+                                '598DC2' => $norm($paletteVals['accent-light'] ?? $paletteVals['accent'] ?? '598DC2'),
                             ];
                             $styleCounts = [];
                             foreach ($styleReplaceMap as $oldHex => $newHex) {
@@ -2215,6 +2216,25 @@ LUA;
                                 );
                                 $styleCounts[$oldHex] = $count;
                             }
+                            $stylesDom = new DOMDocument();
+                            if (!$stylesDom->loadXML($stylesXml, LIBXML_NONET)) {
+                                throw new RuntimeException('Cannot apply the Word palette: reference styles are invalid.');
+                            }
+                            $styleXPath = new DOMXPath($stylesDom);
+                            $styleXPath->registerNamespace('w', 'http://schemas.openxmlformats.org/wordprocessingml/2006/main');
+                            $wordNs = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+                            foreach (['Heading1', 'Title', 'Subtitle', 'Header', 'Footer'] as $styleId) {
+                                $nodes = $styleXPath->query('/w:styles/w:style[@w:styleId="' . $styleId
+                                    . '"]/w:rPr/w:color | /w:styles/w:style[@w:styleId="' . $styleId . '"]/w:pPr/w:pBdr/*');
+                                foreach ($nodes as $node) {
+                                    $theme = $node->getAttributeNS($wordNs, 'themeColor');
+                                    if (!empty($map[$theme])) {
+                                        $attribute = $node->localName === 'color' ? 'val' : 'color';
+                                        $node->setAttributeNS($wordNs, 'w:' . $attribute, $norm($map[$theme]));
+                                    }
+                                }
+                            }
+                            $stylesXml = $stylesDom->saveXML();
                             $zip->addFromString('word/styles.xml', $stylesXml);
                             add_debug_output($response, 'DOCX styles fallback replacements: ' . json_encode($styleCounts));
                             log_debug_msg('DOCX styles fallback replacements=' . json_encode($styleCounts));

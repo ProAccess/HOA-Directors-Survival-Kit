@@ -39,7 +39,7 @@ async function run() {
     assert.equal(await context.resolvePublicationAiEnhancementAllowed(settings, 'Body.md'), true);
     assert.equal(await context.resolvePublicationAiEnhancementAllowed({}, 'Body.md'), true);
     assert.equal(await context.resolvePublicationAiEnhancementAllowed({ ...settings, cover_enabled: false }, 'Body.md'), true);
-    await assert.rejects(context.resolvePublicationAiEnhancementAllowed({ allow_ai_enhancement: 'yes' }, 'Body.md'), /Allow AI Enhancement/);
+    await assert.rejects(context.resolvePublicationAiEnhancementAllowed({ allow_ai_enhancement: 'yes' }, 'Body.md'), /AI Enhancement must be checked or unchecked/);
     body = null;
     await assert.rejects(context.resolvePublicationAiEnhancementAllowed(settings, 'Cover.md'), /Cannot read publication/);
 
@@ -154,7 +154,7 @@ async function run() {
         assert.equal(context.yamlData.allow_ai_enhancement, allowed, 'save persists both checked and unchecked');
     }
     assert.ok(publish.indexOf('id="modal_customize"') < publish.indexOf('id="modal_allowAiEnhancement"'));
-    assert.ok(publish.includes('Allow AI enhancement of Adaptive Topics. Requires Customize.'));
+    assert.ok(publish.includes('Allow AI enhancement for legal topics. If unsure, leave checked.'));
     console.log('PASS AI enhancement settings, legacy defaults, Properties save, Publish visibility, optimization guards, and invalid input');
 }
 run().catch(error => { console.error(error); process.exitCode = 1; });

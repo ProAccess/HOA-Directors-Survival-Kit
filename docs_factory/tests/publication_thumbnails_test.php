@@ -72,38 +72,21 @@ try {
     imagedestroy($image);
     thumbnailCheck((($pixel >> 16) & 255) > 240 && ($pixel & 255) < 10,
         'thumbnail renders the red first page, not the blue second page');
-    thumbnailCheck(publicationCatalogThumbnail($template, '/templates/Guide/', 'Guide.md') ===
-        '/templates/Guide/examples/Guide.first-page.jpg', 'coverless catalog uses the packaged JPEG');
-    $photo = imagecreatetruecolor(10, 10);
-    imagepng($photo, $template . '/images-md/photo.png');
-    imagedestroy($photo);
-    $svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 612 792">'
-        . '<image href="https://old-host/docs_factory/authorfiles/1/templates/Guide/images-md/photo.png" width="612" height="792"/></svg>';
-    file_put_contents($template . '/cover/Front cover.svg', $svg);
-    file_put_contents($template . '/cover/Back.svg', '<svg xmlns="http://www.w3.org/2000/svg"/>');
+    $url = publicationCatalogThumbnail($template, '/templates/Guide/', 'Guide.md');
+    thumbnailCheck($url === '/templates/Guide/examples/Guide.example-first-page.jpg?v=' . hash_file('sha256', $thumbnail),
+        'coverless catalog uses the packaged JPEG with a content-based cache key');
+    file_put_contents($template . '/cover/Front cover.svg', '<svg xmlns="http://www.w3.org/2000/svg"/>');
     file_put_contents($template . '/Guide_YAML.yaml', $yaml . "cover_enabled: true\ncover:\n  output_svg: https://old-host/templates/Guide/cover/Front%20cover.svg\n");
-    thumbnailCheck(publicationCoverThumbnail($template, 'Guide.md') === 'cover/Front cover.svg',
-        'cover selection follows publication YAML, including encoded spaces');
-    $data = publicationCatalogThumbnail($template, '/templates/Guide/', 'Guide.md');
-    $xml = base64_decode(substr($data, strlen('data:image/svg+xml;base64,')));
-    thumbnailCheck(str_contains($xml, 'data:image/png;base64,') && str_contains($xml, 'viewBox="0 0 612 792"'),
-        'SVG thumbnail embeds the published local photo and preserves page proportions');
-    file_put_contents($template . '/cover/Front cover.svg', str_replace('images-md/photo.png', 'images-md/missing.png', $svg));
-    try {
-        publicationCoverThumbnailSource($template, '/templates/Guide/', 'Guide.md');
-        throw new RuntimeException('Missing SVG photo accepted.');
-    } catch (RuntimeException $expected) {
-        thumbnailCheck(str_contains($expected->getMessage(), 'unavailable linked image'), 'missing SVG photo fails explicitly');
-    }
-    thumbnailCheck(publicationCatalogThumbnail($template, '/templates/Guide/', 'Guide.md') ===
-        '/templates/Guide/examples/Guide.first-page.jpg', 'unavailable cover uses saved first-page fallback');
-    $raster = imagecreatetruecolor(200, 260);
-    imagejpeg($raster, $template . '/cover/Front cover.jpg');
-    imagedestroy($raster);
-    thumbnailCheck(publicationCatalogThumbnail($template, '/templates/Guide/', 'Guide.md') ===
-        '/templates/Guide/cover/Front%20cover.jpg', 'saved matching raster cover is used when SVG linked photos are unavailable');
-    file_put_contents($template . '/cover/Front cover.svg', $svg);
-    file_put_contents($template . '/Guide_YAML.yaml', $yaml . "cover_enabled: false\n");
+    thumbnailCheck(publicationCatalogThumbnail($template, '/templates/Guide/', 'Guide.md') === $url,
+        'enabled template cover cannot override the PDF example');
+    unlink($thumbnail);
+    file_put_contents($template . '/examples/Guide.first-page.jpg', 'obsolete thumbnail');
+    thumbnailCheck(publicationCatalogThumbnail($template, '/templates/Guide/', 'Guide.md') === null,
+        'legacy thumbnails cannot be mistaken for PDF-derived previews');
+    createPublicationFirstPageThumbnail($template . '/examples/Guide.pdf', $thumbnail);
+    unlink($template . '/examples/Guide.pdf');
+    thumbnailCheck(publicationCatalogThumbnail($template, '/templates/Guide/', 'Guide.md') === null,
+        'a missing example PDF cannot display a stale thumbnail or template cover');
     file_put_contents($template . '/examples/Guide.pdf', str_replace('1 0 0 rg', '0 1 0 rg', thumbnailFixturePdf()));
     $result = packageTemplateForPublication('1', 'Guide', 'Guide.md', $root . '/');
     thumbnailCheck($result['success'], 'thumbnail generation preserves packaging success');
@@ -112,8 +95,8 @@ try {
         'missing PDF is reported as a per-publication advisory');
     $zip = new ZipArchive();
     $zip->open($result['zip_path']);
-    $bytes = $zip->getFromName('examples/Guide.first-page.jpg');
-    $secondBytes = $zip->getFromName('examples/Second.first-page.jpg');
+    $bytes = $zip->getFromName('examples/Guide.example-first-page.jpg');
+    $secondBytes = $zip->getFromName('examples/Second.example-first-page.jpg');
     $zip->close();
     thumbnailCheck($bytes !== false && getimagesizefromstring($bytes)[0] === 200,
         'generated thumbnail is included in the submitted package ZIP');
@@ -121,7 +104,7 @@ try {
     $pixel = imagecolorat($image, 100, 100);
     imagedestroy($image);
     thumbnailCheck((($pixel >> 8) & 255) > 240 && (($pixel >> 16) & 255) < 10,
-        'repackaging replaces the old red thumbnail with the updated green PDF page');
+        'repackaging a publication with a cover replaces the old thumbnail with the updated PDF page');
     $image = imagecreatefromstring($secondBytes);
     $pixel = imagecolorat($image, 100, 100);
     imagedestroy($image);
@@ -146,7 +129,7 @@ try {
         'base_pub_filename' => 'Guide.md', 'link_example_pdf' => '', 'link_example_html' => '',
         'pub_examples_folder_filesystem' => $template . '/examples/', 'pub_examples_folder_url' => '/examples/',
         'template_folder_url' => '/templates/Guide/', 'generated_doc_folder_base' => 'Guide',
-        'kind' => 'publication', 'pin_order' => null, 'thumbnail' => '/examples/Guide.first-page.jpg',
+        'kind' => 'publication', 'pin_order' => null, 'thumbnail' => '/examples/Guide.example-first-page.jpg',
     ];
     ob_start();
     renderPublicationEntry($entry, '/images/');

@@ -126,7 +126,7 @@ try {
     $process = proc_open([
         getenv('PANDOC_BIN') ?: 'pandoc', '-f', 'markdown', '-t', 'docx',
         '--lua-filter=' . $base . '/gendocs/lua_filters/makeup.lua',
-        '--reference-doc=' . $base . '/gendocs/templates/reference_palette.dotx',
+        '--reference-doc=' . $base . '/gendocs/templates/reference_template.dotx',
         '-o', $outputFile,
     ], [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes);
     if (!is_resource($process)) {

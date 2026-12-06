@@ -96,7 +96,7 @@ author_omit_byline_permission: true
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: pdf
+preferred_format: html
 accent_color: '#5cac34'
 accent_palette:
   accent-darkest: '#294d17'
@@ -138,7 +138,7 @@ cover:
   output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/cover/Binder%20cover%20inserts.pdf
   output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/cover/Binder%20cover%20inserts.svg
   output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/cover/Binder%20cover%20inserts.jpg
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.svg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/cover/Binder%20cover%20inserts.svg
 available_formats:
   - pdf
 customized: true
