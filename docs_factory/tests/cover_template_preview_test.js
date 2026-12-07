@@ -84,6 +84,83 @@ async function runCoverPhotoPersistenceTests() {
 }
 
 // Run in a signed-in application page. No covers are saved or selected in the real editor.
+async function runHandbookCoverTextTest() {
+    const url = '/docs_factory/publications/authors/1/templates/Directors_Handbook/cover/Cover-Directors%20Handbook.svg';
+    const response = await fetch(url, { cache: 'no-store' });
+    if (!response.ok) throw new Error(`Cannot load Handbook artwork: HTTP ${response.status}`);
+    const source = await response.text();
+    const editor = new HOACoverEditor();
+    editor.actions = HOACreateCoverEditorActions(editor);
+    try {
+        for (const name of ['Example Association', 'Another Association']) {
+            const title = `${name} Directors Handbook`;
+            const subtitle = `A guide for ${name}`;
+            const svg = new DOMParser().parseFromString(source, 'image/svg+xml');
+            const patches = await editor.actions.prepareRuntimeCoverPatches(svg,
+                { title, subtitle, date: '', byline: '', author: '', position: '' },
+                async text => text, '#52992e');
+            const texts = patches.map(patch => {
+                if (!patch.text_svg) return patch.group_text || '';
+                const text = new DOMParser().parseFromString(patch.text_svg, 'image/svg+xml');
+                return Array.from(text.querySelectorAll('tspan'), span => span.textContent).join(' ');
+            });
+            if (!texts.includes(title) || !texts.includes(subtitle)) {
+                throw new Error(`Handbook cover did not render the current profile: ${name}`);
+            }
+        }
+        if (!source.includes('data-text="Title"') || !source.includes('data-text="Subtitle"')) {
+            throw new Error('The reusable Handbook cover no longer contains its placeholders.');
+        }
+        return 'PASS Handbook cover renders current title and subtitle without changing its source';
+    } finally {
+        editor.dispose();
+    }
+}
+
+// Run in a signed-in application page. No covers are saved or selected in the real editor.
+async function runCopiedCoverPreviewTest() {
+    const [pageResponse, actionsResponse] = await Promise.all([
+        fetch('/pages/profiler_form.php?hoa_mode=author'),
+        fetch('/js/cover-editor-actions.js')
+    ]);
+    if (!pageResponse.ok || !actionsResponse.ok) throw new Error('Cannot load cover preview code.');
+    const page = await pageResponse.text();
+    const start = page.indexOf('    function resolveDocumentCoverAssetUrl(');
+    const end = page.indexOf('    function normalizeCoverAssetUrl(', start);
+    if (start < 0 || end <= start) throw new Error('Cannot find document cover resolver.');
+    const resolve = new Function('window', 'getCurrentModeForStorage', 'getLastPublicationSelection',
+        'getCoverRuntimeContext', page.slice(start, end) + ';return resolveDocumentCoverAssetUrl;')(
+        window, () => 'normal', () => ({selectedMdFile: 'Handbook/Handbook.md'}),
+        () => ({fileUserId: 'fixture'}));
+    const imageUrl = `${location.origin}/docs_factory/userfiles/fixture/documents/Handbook/images-md/meadow.jpg`;
+    const coverUrl = `${location.origin}/docs_factory/userfiles/fixture/documents/Handbook/cover/Cover.svg`;
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">' +
+        '<image id="photo-1" width="100" height="100" href="https://old.example/docs_factory/authorfiles/1/templates/Handbook/images-md/meadow.jpg"/></svg>';
+    const requests = [];
+    const factory = new Function('globalThis', 'hoaFetch', 'resolveDocumentCoverAssetUrl', 'toDataUrl',
+        await actionsResponse.text() + ';return globalThis.HOACreateCoverEditorActions;')(
+        {location}, async url => {
+            requests.push(String(url));
+            if (url === coverUrl) return new Response(svg, {headers: {'Content-Type': 'image/svg+xml'}});
+            if (url === imageUrl) return new Response('fixture image');
+            throw new Error(`Unexpected preview request: ${url}`);
+        }, resolve, async () => 'data:image/png;base64,AA==');
+    const editor = new HOACoverEditor();
+    editor.actions = factory(editor);
+    try {
+        const source = resolve('https://old.example/docs_factory/authorfiles/1/templates/Handbook/cover/Cover.svg');
+        const background = await editor.actions.loadCoverTemplateBackground(source);
+        if (!background?.svgDoc || background.svgDoc.querySelector('image')?.getAttribute('href') !== imageUrl ||
+            !requests.includes(coverUrl) || !requests.includes(imageUrl)) {
+            throw new Error('Copied cover preview did not use both document-local assets.');
+        }
+        return 'PASS copied cover preview uses the document-local cover and photo';
+    } finally {
+        editor.dispose();
+    }
+}
+
+// Run in a signed-in application page. No covers are saved or selected in the real editor.
 async function runCoverTemplatePreviewTests() {
     const actionsResponse = await fetch('../js/cover-editor-actions.js');
     if (!actionsResponse.ok) throw new Error(`Cannot load cover actions: HTTP ${actionsResponse.status}`);

@@ -53,6 +53,8 @@ try {
         Db::execute("CREATE TEMPORARY TABLE $table LIKE {$table}_import_schema");
         Db::execute("DROP TEMPORARY TABLE {$table}_import_schema");
     }
+    // Keep oversized-title failure fixtures independent of production column widths.
+    Db::execute('ALTER TABLE publications MODIFY COLUMN pub_title VARCHAR(255) NULL');
     Db::execute(str_replace('CREATE TABLE', 'CREATE TEMPORARY TABLE', file_get_contents(dirname(__DIR__, 2) . '/migrations/0006_publication_retirements.sql')));
     Db::execute('SET SESSION sql_mode = ?', ['STRICT_ALL_TABLES']);
     Db::execute('INSERT INTO users (uid, login_email, pw_hash, user_type, is_suspended) VALUES (?, ?, ?, ?, 0)',
@@ -130,6 +132,10 @@ try {
     $replacement = $import->stage($zipPath, 'Deploy');
     importCheck($replacement['publications'][0]['enabled'] === false, 'Review must reflect existing hidden visibility.');
     $replaced = $import->publish($replacement['releaseId'], $replacement['confirmation']);
+    importCheck(file_get_contents($destination . '/Guide.md') === '# Version two',
+        'Republishing must replace files in the original catalog folder.');
+    importCheck(array_values(array_diff(scandir(dirname($destination)), ['.', '..'])) === ['Deploy'],
+        'Republishing must not leave numbered versions or temporary release folders in the catalog.');
     $row = Db::fetchOne('SELECT pub_id, pub_enable, pub_author_withdrawn FROM publications');
     importCheck((int)$row['pub_id'] === $id && (int)$row['pub_enable'] === 0 && (int)$row['pub_author_withdrawn'] === 1,
         'Update must preserve identity, administrator visibility and author withdrawal.');

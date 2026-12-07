@@ -15449,28 +15449,10 @@ setTimeout(() => {
                 // Allow YAML file verification to fully complete before proceeding
                 await new Promise(resolve => setTimeout(resolve, 100));
 
-                // Step 1: Prepare the Rmd file by combining YAML and markdown
-                const prepareFormData = new FormData();
-                prepareFormData.append('action', 'prepareRmdFile');
-                prepareFormData.append('assn_ID', assn_ID);
-                prepareFormData.append('markdownFileRelativePath', mdFilePath);
-                prepareFormData.append('yamlFileRelativePath', yamlFilePath);
-                prepareFormData.append('outputRmdFileRelativePath', tempRmdPath);
-
-                const prepareResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
-                    method: 'POST',
-                    body: prepareFormData
-                });
-
-                if (!prepareResponse.ok) {
-                    throw new Error(`Failed to prepare Rmd file: ${prepareResponse.status}`);
-                }
-
-                const prepareResult = await prepareResponse.json();
-
-                if (!prepareResult.success) {
-                    throw new Error(`Failed to prepare Rmd file: ${prepareResult.message}`);
-                }
+                const preparation = await prepareFileForConversion(
+                    { markdownFile: mdFilePath, format: 'html' }, null, assn_ID,
+                    { yamlPath: yamlFilePath, outputRmdPath: tempRmdPath }
+                );
 
                 // Allow Rmd file preparation to fully complete before conversion
                 await new Promise(resolve => setTimeout(resolve, 100));
@@ -15478,9 +15460,16 @@ setTimeout(() => {
                 // Step 2: Convert the temporary Rmd file to HTML
                 const convertFormData = new FormData();
                 convertFormData.append('assn_ID', assn_ID);
-                convertFormData.append('markdownFile', tempRmdPath);
+                convertFormData.append('markdownFile', preparation.path);
                 convertFormData.append('format', 'html');
-                convertFormData.append('isProof', 'true'); // Add this new parameter
+                convertFormData.append('isProof', 'true');
+                convertFormData.append('state_abbr', preparation.stateAbbr);
+                if (preparation.runtimeCoverPatches) {
+                    convertFormData.append('runtime_cover_patches', JSON.stringify(preparation.runtimeCoverPatches));
+                }
+                if (publicationProfileFingerprint() !== preparation.profileFingerprint) {
+                    throw new Error('The profile changed while preparing the preview. Please try again.');
+                }
                 
                 // Add delay before heavy R/pandoc processing to prevent server overload
                 console.log("Starting R/pandoc conversion...");

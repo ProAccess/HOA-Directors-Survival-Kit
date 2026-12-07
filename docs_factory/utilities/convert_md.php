@@ -405,8 +405,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $decoded = $next;
             $variants[] = $decoded;
         }
-        if (str_starts_with($decoded, 'cover/')) {
-            $localRoot = realpath($docDir . '/cover');
+        if (preg_match('#^(cover|images-md)/#i', $decoded, $relativeAsset)) {
+            $localRoot = realpath($docDir . '/' . $relativeAsset[1]);
             $local = $localRoot ? realpath($docDir . '/' . $decoded) : false;
             return $local && str_starts_with($local, $localRoot . DIRECTORY_SEPARATOR) && is_file($local) ? $local : null;
         }
@@ -415,6 +415,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (preg_match('#(?:^|/)docs_factory/(?:authorfiles|userfiles)/[^/]+/(?:(?:templates|documents)/[^/]+/cover|cover_templates)/(.+)$#i', $decoded, $cover)) {
             $localRoot = realpath($docDir . '/cover');
             $local = $localRoot ? realpath($localRoot . '/' . $cover[1]) : false;
+            if ($local && str_starts_with($local, $localRoot . DIRECTORY_SEPARATOR) && is_file($local)) {
+                return $local;
+            }
+            if (preg_match('#(?:^|/)docs_factory/userfiles/[^/]+/documents/#', str_replace('\\', '/', $docDir))) {
+                return null;
+            }
+        }
+        if (preg_match('#(?:^|/)docs_factory/(?:authorfiles|userfiles)/[^/]+/(?:templates|documents)/[^/]+/images-md/(.+)$#i', $decoded, $image)) {
+            $localRoot = realpath($docDir . '/images-md');
+            $local = $localRoot ? realpath($localRoot . '/' . $image[1]) : false;
             if ($local && str_starts_with($local, $localRoot . DIRECTORY_SEPARATOR) && is_file($local)) {
                 return $local;
             }
@@ -454,7 +464,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $preferredPhotoLocal = null;
             if (!empty($preferredPhotoPath)) {
                 $preferredPhotoLocal = resolve_cover_path($preferredPhotoPath, $docDir);
-                if ((!$preferredPhotoLocal || !is_file($preferredPhotoLocal)) && defined('APP_ROOT')) {
+                $decodedPhotoPath = $preferredPhotoPath;
+                for ($i = 0; $i < 3; $i++) {
+                    $next = urldecode($decodedPhotoPath);
+                    if ($next === $decodedPhotoPath) break;
+                    $decodedPhotoPath = $next;
+                }
+                $localPhotoRequired = preg_match('#(?:^|/)docs_factory/userfiles/[^/]+/documents/#', str_replace('\\', '/', $docDir))
+                    && preg_match('#(?:^|/)docs_factory/(?:authorfiles|userfiles)/[^/]+/(?:templates|documents)/[^/]+/images-md/#i', $decodedPhotoPath);
+                if (!$localPhotoRequired && (!$preferredPhotoLocal || !is_file($preferredPhotoLocal)) && defined('APP_ROOT')) {
                     $appRoot = rtrim(APP_ROOT, '/');
                     $candidatePreferred = $appRoot . '/docs_factory/' . ltrim($preferredPhotoPath, '/');
                     if (is_file($candidatePreferred)) {
@@ -488,6 +506,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $local = resolve_cover_path($href, $docDir);
                     }
 
+                    $decodedHref = $href;
+                    for ($i = 0; $i < 3; $i++) {
+                        $next = urldecode($decodedHref);
+                        if ($next === $decodedHref) break;
+                        $decodedHref = $next;
+                    }
+                    $localWorkspaceImageRequired = preg_match('#(?:^|/)docs_factory/userfiles/[^/]+/documents/#', str_replace('\\', '/', $docDir))
+                        && preg_match('#(?:^|/)docs_factory/(?:authorfiles|userfiles)/[^/]+/(?:templates|documents)/[^/]+/images-md/#i', $decodedHref);
+
                     // Resolve relative hrefs from SVG location first (../images-md/...)
                     if ((!$local || !is_file($local)) && !preg_match('#^(?:https?:|/)#i', $href)) {
                         $relCandidate = realpath(dirname($svgPath) . '/' . $href);
@@ -497,14 +524,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     }
 
                     // Direct URL-path mapping fallback for docs_factory URLs.
-                    if ((!$local || !is_file($local)) && preg_match('#https?://[^/]+/(docs_factory/.+)$#i', $href, $mDf)) {
+                    if (!$localWorkspaceImageRequired && (!$local || !is_file($local)) && preg_match('#https?://[^/]+/(docs_factory/.+)$#i', $href, $mDf)) {
                         $appRoot = defined('APP_ROOT') ? rtrim(APP_ROOT, '/') : '';
                         if ($appRoot) {
                             $candidate = $appRoot . '/' . ltrim($mDf[1], '/');
                             if (is_file($candidate)) $local = $candidate;
                         }
                     }
-                    if ((!$local || !is_file($local)) && strpos($href, '/docs_factory/') === 0) {
+                    if (!$localWorkspaceImageRequired && (!$local || !is_file($local)) && strpos($href, '/docs_factory/') === 0) {
                         $appRoot = defined('APP_ROOT') ? rtrim(APP_ROOT, '/') : '';
                         if ($appRoot) {
                             $candidate = $appRoot . '/' . ltrim($href, '/');
@@ -514,7 +541,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     // If href is a file_functions URL with a mode-relative path (templates/... or documents/...),
                     // resolve it against the same author/user root as the SVG itself.
-                    if ((!$local || !is_file($local)) && preg_match('/[?&]path=([^&]+)/', $href, $mPath)) {
+                    if (!$localWorkspaceImageRequired && (!$local || !is_file($local)) && preg_match('/[?&]path=([^&]+)/', $href, $mPath)) {
                         $rawPath = urldecode($mPath[1]);
                         if ($rawPath !== '') {
                             $svgPathNorm = str_replace('\\', '/', $svgPath);

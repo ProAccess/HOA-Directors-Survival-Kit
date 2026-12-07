@@ -495,8 +495,31 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         }
     }
 
+    function resolveDocumentCoverAssetUrl(rawUrl) {
+        if (!rawUrl || getCurrentModeForStorage() === 'author') return rawUrl;
+        const url = new URL(rawUrl, window.location.origin);
+        let path = url.searchParams.get('path') || url.pathname;
+        for (let i = 0; i < 3; i++) {
+            const decoded = decodeURIComponent(path);
+            if (decoded === path) break;
+            path = decoded;
+        }
+        const match = path.match(/(?:^|\/)(?:docs_factory\/)?(?:authorfiles|userfiles)\/[^/]+\/(?:templates|documents)\/.+?\/(cover|images-md)\/(.+)$/i);
+        if (!match) return rawUrl;
+        const selection = getLastPublicationSelection();
+        const selectedFile = selection?.selectedMdFile || '';
+        const folder = selectedFile.slice(0, selectedFile.lastIndexOf('/'));
+        const assnId = getCoverRuntimeContext().fileUserId;
+        const parts = [...folder.split('/'), match[1], ...match[2].split('/')];
+        if (!assnId || !folder || parts.some(part => !part || part === '.' || part === '..' || part.includes('\\'))) {
+            throw new Error('Cannot resolve the cover asset in the current document.');
+        }
+        return `${window.location.origin}/docs_factory/userfiles/${encodeURIComponent(assnId)}/documents/${parts.map(encodeURIComponent).join('/')}`;
+    }
+
     function normalizeCoverAssetUrl(u) {
         if (!u) return '';
+        u = resolveDocumentCoverAssetUrl(u);
         try {
             const parsed = new URL(u, window.location.origin);
             const path = parsed.pathname || '';
@@ -4047,17 +4070,17 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         };
     }
 
-    async function prepareFileForConversion(pub, propsContainer, assn_ID) {
+    async function prepareFileForConversion(pub, propsContainer, assn_ID, options = {}) {
         const fileDetails = getFileDetails(pub.markdownFile);
         const publicationName = fileDetails.dirName;
         const authorModeActive = getCurrentModeForStorage() === 'author';
         const startingProfile = publicationProfileFingerprint();
         const stateAbbr = String(fields.state_abbr?.value || '');
 
-        const selectedYamlFileForMdSource = resolveYamlPathForMarkdown(pub.sourceMarkdownFile || pub.markdownFile) || `${publicationName}/${publicationName}_YAML.yaml`;
+        const selectedYamlFileForMdSource = options.yamlPath || resolveYamlPathForMarkdown(pub.sourceMarkdownFile || pub.markdownFile) || `${publicationName}/${publicationName}_YAML.yaml`;
         const sourceDetails = getFileDetails(pub.sourceMarkdownFile || pub.markdownFile);
         const nonce = crypto.randomUUID().replace(/-/g, '');
-        const generatedRmdOutputPath = `${fileDetails.dirName}/temp_hoakit_${nonce}_${sourceDetails.baseName}${PUBLISH_CONFIG.temp_suffixes.generated}`;
+        const generatedRmdOutputPath = options.outputRmdPath || `${fileDetails.dirName}/temp_hoakit_${nonce}_${sourceDetails.baseName}${PUBLISH_CONFIG.temp_suffixes.generated}`;
 
         // Read the selected publication afresh so profile switches and YAML edits cannot
         // reuse another publication's resolved metadata. This copy is never saved.
@@ -4215,7 +4238,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         prepareMdFormData.append('markdownFileRelativePath', pub.markdownFile);
         prepareMdFormData.append('yamlFileRelativePath', selectedYamlFileForMdSource);
         prepareMdFormData.append('outputRmdFileRelativePath', generatedRmdOutputPath);
-        prepareMdFormData.append('isolatedPublish', 'true');
+        if (!options.outputRmdPath) prepareMdFormData.append('isolatedPublish', 'true');
         prepareMdFormData.append('isAuthorMode', authorModeActive ? 'true' : 'false');
         prepareMdFormData.append('forceAuthorMode', authorModeActive ? 'true' : 'false');
         prepareMdFormData.append('forceRebuild', isPublicationPreparationRebuildRequested(pub.markdownFile) ? 'true' : 'false');
@@ -12831,6 +12854,8 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             publicationCoverEditor.savedTemplate ||
             (publicationCoverEditor.state.savedSvgUrl || '')
         ).trim();
+        publicationCoverEditor.currentTemplate = resolveDocumentCoverAssetUrl(publicationCoverEditor.currentTemplate);
+        publicationCoverEditor.savedTemplate = resolveDocumentCoverAssetUrl(publicationCoverEditor.savedTemplate);
         if (!publicationCoverEditor.savedTemplate && publicationCoverEditor.currentTemplate) {
             publicationCoverEditor.savedTemplate = publicationCoverEditor.currentTemplate;
         }
@@ -12891,12 +12916,12 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             publicationCoverEditor.state.photoLocalPath = storedPath || '';
             // Prefer doc-local served URL when a path exists; otherwise fall back to stored href
             const docLocalHref = storedPath ? buildServedPhotoUrl(storedPath) : '';
-            publicationCoverEditor.state.photoHref = storedHref || docLocalHref;
+            publicationCoverEditor.state.photoHref = resolveDocumentCoverAssetUrl(storedHref || docLocalHref);
             publicationCoverEditor.state.photoId = fullYamlObjectForModal.cover.photo_id || '';
             publicationCoverEditor.state.exportFormat = fullYamlObjectForModal.cover.export_format || publicationCoverEditor.state.exportFormat || 'jpeg-high';
             publicationCoverEditor.state.exportQuality = fullYamlObjectForModal.cover.export_quality || getExportQualityForFormat(publicationCoverEditor.state.exportFormat);
             publicationCoverEditor.state.authorOmitBylinePermission = !!(fullYamlObjectForModal.cover.author_omit_byline_permission || fullYamlObjectForModal.author_omit_byline_permission);
-            publicationCoverEditor.state.savedSvgUrl = fullYamlObjectForModal.cover.output_svg || publicationCoverEditor.state.savedSvgUrl;
+            publicationCoverEditor.state.savedSvgUrl = resolveDocumentCoverAssetUrl(fullYamlObjectForModal.cover.output_svg || publicationCoverEditor.state.savedSvgUrl);
             publicationCoverEditor.state.savedSvgPath = fullYamlObjectForModal.cover.output_svg_path || publicationCoverEditor.state.savedSvgPath;
 
             // If a raster/PDF output family doesn't match the currently saved SVG family,
@@ -14929,6 +14954,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 
     function toServedCoverUrl(rawUrl, assnOverride = null) {
         if (!rawUrl) return rawUrl;
+        rawUrl = resolveDocumentCoverAssetUrl(rawUrl);
         if (/authorfiles\//i.test(rawUrl) || /userfiles\//i.test(rawUrl) || /path=authorfiles%2F/i.test(rawUrl) || /path=userfiles%2F/i.test(rawUrl)) return rawUrl;
         const ctx = getCoverRuntimeContext();
         try {

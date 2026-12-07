@@ -54,6 +54,12 @@ asset is referenced by other cover artwork. These checks cannot identify all
 profile data embedded in unmarked text or images, so authors must review
 legacy cover artwork before submitting it.
 
+When a reader creates a document, its copied publication properties and cover
+artwork remain attached. In normal mode, copied cover and background-image
+references resolve to that document's own files, including references saved
+with an author's development-site address. A missing copied image does not
+silently substitute the author's image.
+
 The Publish page remembers the last **Legal optimization** choice separately
 for each variant in workspace storage, including across reloads. A publication
 without a saved choice starts checked. If its properties disallow AI enhancement

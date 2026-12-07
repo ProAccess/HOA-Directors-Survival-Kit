@@ -218,6 +218,12 @@ async function run() {
         'https://local.test/docs_factory/authorfiles/1/templates/Handbook/cover/Back.svg'
     ], 'front and back are loaded from the current publication');
     assert.ok(withCovers.runtimeCoverPatches.front.sha256 && withCovers.runtimeCoverPatches.back.sha256);
+    const proof = await context.prepareFileForConversion(
+        { markdownFile: 'Handbook/Customized_Handbook.md', format: 'html' }, null, 'test-association',
+        { yamlPath: 'Handbook/Handbook_YAML.yaml', outputRmdPath: 'Handbook/temp_Customized_Handbook.Rmd' });
+    assert.equal(proof.path, 'Handbook/temp_Customized_Handbook.Rmd');
+    assert.equal(preparedRequest.get('isolatedPublish'), null, 'proof retains its stable output path');
+    assert.ok(proof.runtimeCoverPatches.front.sha256, 'proof prepares the same current-profile cover patches');
     assert.equal(withCovers.runtimeCoverPatches.front.patches.length, 1);
     yamlSource = yaml.dump({
         ...metadata, cover_enabled: true, cover: { output_svg: 'cover/Front.svg' }

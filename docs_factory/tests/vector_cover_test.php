@@ -254,6 +254,22 @@ try {
         rawurlencode('docs_factory/authorfiles/1/templates/Business_Cards/cover/Business cards.svg');
     checkVector(resolve_cover_path($proxyUrl, $userDoc) === realpath($userDoc . '/cover/Business cards.svg'),
         'proxied author cover URL also resolves to the current document');
+    mkdir($userDoc . '/images-md');
+    copy($dir . '/photo.png', $userDoc . '/images-md/meadow.png');
+    $authorPhotoUrl = 'https://old-host/docs_factory/authorfiles/1/templates/Guide/images-md/meadow.png';
+    checkVector(resolve_cover_path($authorPhotoUrl, $userDoc) === realpath($userDoc . '/images-md/meadow.png'),
+        'copied cover photo resolves to the current document');
+    $photoSvg = str_replace('../photo.png', $authorPhotoUrl, $svg);
+    file_put_contents($userDoc . '/cover/photo.svg', $photoSvg);
+    $preparedPhoto = prepare_cover_svg($userDoc . '/cover/photo.svg', $userDoc, $authorPhotoUrl);
+    checkVector(str_contains($preparedPhoto, base64_encode(file_get_contents($userDoc . '/images-md/meadow.png'))),
+        'published cover embeds the copied document photo');
+    unlink($userDoc . '/images-md/meadow.png');
+    checkVector(resolve_cover_path($authorPhotoUrl, $userDoc) === null &&
+        prepare_cover_svg($userDoc . '/cover/photo.svg', $userDoc, $authorPhotoUrl) === null,
+        'missing copied photo cannot fall back to author artwork');
+    unlink($userDoc . '/cover/photo.svg');
+    rmdir($userDoc . '/images-md');
     unlink($userDoc . '/cover/Business cards.svg');
     checkVector(resolve_cover_path($authorUrl, $userDoc) === null,
         'missing document cover cannot fall back to another user or author');

@@ -1573,7 +1573,7 @@
                         const href = img.getAttribute('href') || img.getAttribute('xlink:href') || img.getAttributeNS('http://www.w3.org/1999/xlink', 'href');
                         if (href && !href.startsWith('data:')) {
                             try {
-                                const absBase = hoaRequestUrl(new URL(href, baseForSvg).toString());
+                                const absBase = hoaRequestUrl(resolveDocumentCoverAssetUrl(new URL(href, baseForSvg).toString()));
                                 const candidates = [absBase];
                                 // Some assets are stored with literal "%20" in filename; browser decodes %20 to spaces.
                                 // Try an escaped-percent variant to address files literally named with "%20".

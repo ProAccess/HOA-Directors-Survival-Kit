@@ -1522,7 +1522,7 @@ console.log('PASS independent action closures, DOM ownership, zoom, history, asp
     backgroundOnlyEditor.state.elements = [];
     backgroundOnlyContext.parseCoverTemplateLocation = () => ({ source: 'shared' });
     assert.match(publishFunction('initializePublicationPropertiesForm'),
-        /state\.photoHref = storedHref \|\| docLocalHref/,
+        /state\.photoHref = resolveDocumentCoverAssetUrl\(storedHref \|\| docLocalHref\)/,
         'a saved photo URL is preferred over an incompatible file proxy');
     let legacySeeded = false;
     backgroundOnlyContext.seedElementsFromSvg = async () => {

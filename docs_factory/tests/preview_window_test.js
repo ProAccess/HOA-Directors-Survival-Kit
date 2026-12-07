@@ -120,11 +120,21 @@ async function run() {
     const previewEnd = editor.indexOf('\n        }\n', previewStart);
     const previewSource = editor.slice(previewStart, previewEnd + 10);
     assert.ok(previewStart >= 0 && previewEnd > previewStart);
-    for (const fail of [false, true]) {
+    for (const scenario of ['success', 'render-failure', 'profile-change']) {
         const requests = [], nodes = new Set();
         const scope = {
             console, URL, fields: { assn_ID: { value: 'hoa' } }, currentPathFile: 'Handbook/Handbook.md',
             getCurrentAreaSegment: () => 'documents/', isDocumentChanged: true,
+            prepareFileForConversion: async (pub, _container, association, options) => {
+                assert.equal(pub.markdownFile, 'Handbook/Handbook.md');
+                assert.equal(pub.format, 'html');
+                assert.equal(association, 'hoa');
+                assert.equal(options.yamlPath, 'Handbook/Handbook_YAML.yaml');
+                assert.equal(options.outputRmdPath, 'Handbook/temp_Handbook.Rmd');
+                return { path: options.outputRmdPath, stateAbbr: 'CA', profileFingerprint: 'profile',
+                    runtimeCoverPatches: { front: { sha256: 'fixture', patches: [] } } };
+            },
+            publicationProfileFingerprint: () => scenario === 'profile-change' ? 'changed' : 'profile',
             window: { location: { origin: 'https://example.test' } },
             document: { createElement: () => ({ style: {} }), body: {
                 appendChild: node => nodes.add(node), removeChild: node => nodes.delete(node),
@@ -134,22 +144,28 @@ async function run() {
             setTimeout: fn => fn(),
             hoaFetch: async (_url, options) => {
                 requests.push(options.body.data);
-                return { ok: true, json: async () => requests.length === 3
-                    ? { success: !fail, message: 'render failed', output_file: 'Handbook/temp_Handbook.html' }
+                return { ok: true, json: async () => requests.length === 2
+                    ? { success: scenario !== 'render-failure', message: 'render failed', output_file: 'Handbook/temp_Handbook.html' }
                     : { success: true } };
             }
         };
         vm.runInNewContext(previewSource, scope);
-        if (fail) await assert.rejects(scope.previewDocument({ prepareOnly: true }), /render failed/);
+        if (scenario === 'render-failure') await assert.rejects(scope.previewDocument({ prepareOnly: true }), /render failed/);
+        else if (scenario === 'profile-change') await assert.rejects(scope.previewDocument({ prepareOnly: true }), /profile changed/);
         else {
             const result = new URL(await scope.previewDocument({ prepareOnly: true }));
             assert.equal(result.origin + result.pathname,
                 'https://example.test/docs_factory/userfiles/hoa/documents/Handbook/temp_Handbook.html');
             assert.ok(result.searchParams.has('cb'), 'regenerated previews bypass cached proof output');
         }
-        assert.equal(requests.length, 3);
-        assert.equal(requests[2].isProof, 'true', 'generated previews use the existing floating-TOC proof');
-        assert.equal(requests[2].format, 'html');
+        assert.equal(requests.length, scenario === 'profile-change' ? 1 : 2);
+        if (scenario !== 'profile-change') {
+            assert.equal(requests[1].isProof, 'true', 'generated previews use the existing floating-TOC proof');
+            assert.equal(requests[1].format, 'html');
+            assert.equal(requests[1].markdownFile, 'Handbook/temp_Handbook.Rmd');
+            assert.equal(requests[1].state_abbr, 'CA');
+            assert.equal(JSON.parse(requests[1].runtime_cover_patches).front.sha256, 'fixture');
+        }
         assert.equal(scope.window.previewInProgress, false);
         assert.equal(nodes.size, 0);
     }
@@ -278,9 +294,10 @@ async function run() {
         const events = [];
         const scope = {
             console, isCurrentlyInAuthorMode: () => mode === 'author',
+            window: { HOASharedContent: { reviewRevision: async () => '' } },
             document: {
                 getElementById: () => null, querySelectorAll: () => [],
-                querySelector: () => ({ querySelector: () => ({ value: format }) })
+                querySelector: () => ({ dataset: {}, querySelector: () => ({ value: format }) })
             },
             Logger: { debug() {} }, clearTemplateRowStatus() {}, showProcessingStatusInTemplateRow() {},
             HOAPreviewWindow: { reserve: () => {
