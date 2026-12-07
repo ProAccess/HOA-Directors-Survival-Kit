@@ -75,6 +75,7 @@ function loadPublishFunction(start, end) {
 }
 loadPublishFunction('    function showValidationErrorsInTemplateRow(', '    /**\n     * Show validation success');
 loadPublishFunction('    function showValidationErrorsInTestPublish(', '    /**\n     * Show dialog for handling file switch');
+loadPublishFunction('    function normalizeValidationPath(', '    // Mark a template as validated');
 loadPublishFunction('    async function validateSelectedTemplate(', '    async function validateTemplateWithDifferentiatedApproach(');
 
 const failure = {
@@ -127,8 +128,14 @@ async function testValidationRestoration() {
         getItem: key => saved.get(key) ?? null,
         setItem: (key, value) => saved.set(key, value)
     };
+    const oldSession = new Map();
     const tracking = vm.createContext({
         console: {log() {}, warn() {}, error() {}}, HOAWorkspaceStorage: storage,
+        HOA_WORKSPACE_BOOTSTRAP: {account: '1'},
+        sessionStorage: {
+            getItem: key => oldSession.get(key) ?? null,
+            removeItem: key => oldSession.delete(key)
+        },
         getCurrentModeForStorage: () => 'author',
         updatePackagePublishTabState() {}, refreshSpecificTemplateValidation: async () => {}
     });
@@ -137,6 +144,44 @@ async function testValidationRestoration() {
     const end = publish.indexOf('    // Invalidate a template (when it gets edited)', start);
     assert.ok(start >= 0 && end > start);
     vm.runInContext(publish.slice(start, end), tracking);
+    tracking.checkFileModificationTime = async () => false;
+    oldSession.set('hoa.workspace.v1:1:author:hoakit_validated_templates_author',
+        JSON.stringify({'Guide/old.md': {validated: true, timestamp: Date.now(), dependencies: []}}));
+    tracking.initializeValidationTracking();
+    assert.equal(tracking.isTemplateValidated('Guide/old.md'), false, 'Migrated validation waits for file checks.');
+    await tracking.verifyValidationTracking();
+    assert.equal(tracking.isTemplateValidated('Guide/old.md'), true, 'An existing session migrates unchanged validation.');
+    assert.equal(oldSession.size, 0, 'Migrated session data cannot resurrect invalidated records later.');
+    saved.clear();
+    tracking.validatedTemplates.clear();
+    const available = new Set(['Guide/main.md', 'Guide/common/Introduction.md', 'Guide/nested/Section.md']);
+    tracking.checkFileModificationTime = async file => !available.has(file);
+    assert.equal(tracking.resolveValidationIncludePath('Guide', 'common/Introduction.md'), 'Guide/common/Introduction.md');
+    assert.equal(tracking.resolveValidationIncludePath('Guide', 'Guide/nested/Section.md'), 'Guide/nested/Section.md');
+    assert.equal(tracking.resolveValidationIncludePath('Guide', 'templates/Guide/nested/Section.md'), 'Guide/nested/Section.md');
+    await tracking.markTemplateAsValidated('Guide/main.md', [
+        tracking.resolveValidationIncludePath('Guide', 'common/Introduction.md'),
+        tracking.resolveValidationIncludePath('Guide', 'nested/Section.md')
+    ]);
+    tracking.initializeValidationTracking();
+    await tracking.verifyValidationTracking();
+    assert.equal(tracking.isTemplateValidated('Guide/main.md'), true,
+        'Returning to Publish keeps a root verified when nested includes are unchanged.');
+    available.delete('Guide/common/Introduction.md');
+    await tracking.verifyValidationTracking();
+    assert.equal(tracking.isTemplateValidated('Guide/main.md'), false,
+        'Removing a nested include still invalidates its root.');
+    tracking.validatedTemplates.clear();
+    available.add('Guide/common/Introduction.md');
+    tracking.validatedTemplates.set('Guide/main.md', {
+        validated: true, timestamp: Date.now(), dependencies: ['common/Introduction.md']
+    });
+    await tracking.verifyValidationTracking();
+    assert.equal(tracking.isTemplateValidated('Guide/main.md'), true,
+        'An older record with a template-relative nested dependency is repaired after verification.');
+    assert.equal(tracking.validatedTemplates.get('Guide/main.md').dependencies[0], 'Guide/common/Introduction.md');
+    assert.match(saved.get('hoakit_validated_templates_author'), /Guide\/common\/Introduction\.md/);
+    tracking.validatedTemplates.clear();
     tracking.checkFileModificationTime = async () => false;
     await tracking.markTemplateAsValidated('Guide/main.md', ['Guide/included.md']);
     tracking.initializeValidationTracking();

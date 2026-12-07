@@ -5278,11 +5278,20 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         return `hoakit_validated_templates_${mode}`;
     }
 
-    // Load validation state from localStorage on page load
+    // Load mode-scoped validation state and verify its files before reuse.
     function initializeValidationTracking() {
         try {
             const modeKey = getValidationStorageKeyForCurrentMode();
-            const stored = HOAWorkspaceStorage.getItem(modeKey);
+            let stored = HOAWorkspaceStorage.getItem(modeKey);
+
+            // Existing author sessions stored this map in sessionStorage.
+            if (!stored && modeKey === 'hoakit_validated_templates_author') {
+                const account = String(window.HOA_WORKSPACE_BOOTSTRAP.account || 'guest');
+                const legacyKey = `hoa.workspace.v1:${account}:author:${modeKey}`;
+                stored = sessionStorage.getItem(legacyKey);
+                if (stored) HOAWorkspaceStorage.setItem(modeKey, stored);
+                sessionStorage.removeItem(legacyKey);
+            }
 
             // One-time backward compatibility: migrate legacy shared key into
             // the current mode-scoped key, then stop using the shared key.
@@ -5324,18 +5333,25 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         };
         const entries = Array.from(tracked.entries());
         const stale = await Promise.all(entries.map(async ([path, record]) => {
-            if (record?.validated !== true) return false;
-            if (!Number.isFinite(record.timestamp) || record.timestamp <= 0) return true;
-            if (!record.isIncludedFile && !Array.isArray(record.dependencies)) return true;
-            const paths = [path, ...(Array.isArray(record.dependencies) ? record.dependencies : [])];
+            if (record?.validated !== true) return null;
+            if (!Number.isFinite(record.timestamp) || record.timestamp <= 0) return {stale: true};
+            if (!record.isIncludedFile && !Array.isArray(record.dependencies)) return {stale: true};
+            const folder = normalizeValidationPath(path).split('/')[0];
+            const dependencies = Array.isArray(record.dependencies) ?
+                record.dependencies.map(dependency => resolveValidationIncludePath(folder, dependency)) : [];
+            const paths = [path, ...dependencies];
             const results = await Promise.all(paths.map(dependency => modified(dependency, record.timestamp)));
-            return results.some(Boolean);
+            return {stale: results.some(Boolean), dependencies};
         }));
         if (window.validatedTemplates !== tracked) return;
         let changed = false;
         entries.forEach(([path, record], index) => {
-            if (stale[index] && tracked.get(path) === record) {
+            if (stale[index]?.stale && tracked.get(path) === record) {
                 tracked.delete(path);
+                changed = true;
+            } else if (stale[index] && tracked.get(path) === record && Array.isArray(record.dependencies) &&
+                record.dependencies.some((dependency, i) => dependency !== stale[index].dependencies[i])) {
+                tracked.set(path, {...record, dependencies: stale[index].dependencies});
                 changed = true;
             }
         });
@@ -5343,7 +5359,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         if (changed) saveValidationTracking();
     }
 
-    // Save validation state to localStorage
+    // Save validation state to mode-scoped storage.
     function saveValidationTracking() {
         try {
             const data = Object.fromEntries(window.validatedTemplates);
@@ -5385,6 +5401,12 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         p = p.replace(/^\/+/, '');
 
         return p;
+    }
+
+    function resolveValidationIncludePath(templateFolder, includePath) {
+        const folder = normalizeValidationPath(templateFolder);
+        const path = normalizeValidationPath(includePath).replace(/^\.\/+/, '');
+        return path.startsWith(folder + '/') ? path : `${folder}/${path}`;
     }
 
     // Mark a template as validated
@@ -5987,7 +6009,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 const templateFolder = selectedPath.split('/')[0] || '';
                 const includeSet = window.templateIncludedFiles?.get(templateFolder) || new Set();
                 const includePaths = Array.from(includeSet)
-                    .map(file => (String(file).includes('/') ? String(file) : `${templateFolder}/${file}`));
+                    .map(file => resolveValidationIncludePath(templateFolder, file));
                 const pathsToVerify = [selectedPath, ...includePaths];
 
                 // Validate staleness synchronously before trusting a cached pass.
@@ -6155,7 +6177,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             }
             window.templateIncludedFiles.set(templateFolder, discoveredIncludes);
 
-            const includePaths = Array.from(discoveredIncludes).map(fileName => `${templateFolder}/${fileName}`);
+            const includePaths = Array.from(discoveredIncludes).map(fileName => resolveValidationIncludePath(templateFolder, fileName));
             Logger.debug(`📌 Include-chain precheck: discovered ${includePaths.length} include file(s).`);
             updateValidationProgress(`include chain discovered (${includePaths.length} file${includePaths.length === 1 ? '' : 's'})`);
 
@@ -7134,7 +7156,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     // Get included files from the existing tracking system
                     const templateFolder = validationFilePath.split('/')[0];
                     const includedFilesSet = window.templateIncludedFiles?.get(templateFolder);
-                    const includedFilesList = includedFilesSet ? Array.from(includedFilesSet).map(fileName => `${templateFolder}/${fileName}`) : [];
+                    const includedFilesList = includedFilesSet ? Array.from(includedFilesSet).map(fileName => resolveValidationIncludePath(templateFolder, fileName)) : [];
 
                     await markTemplateAsValidated(validationFilePath, includedFilesList);
                     console.log(`✅ Test Publish: Marked ${validationFilePath} as validated (no errors found)`);
@@ -7157,7 +7179,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 
                 // Invalidate only included files explicitly flagged with errors.
                 for (const fileName of errorFileNames) {
-                    const fullPath = String(fileName).includes('/') ? String(fileName) : `${templateFolder}/${fileName}`;
+                    const fullPath = resolveValidationIncludePath(templateFolder, fileName);
                     if (typeof invalidateTemplate === 'function') {
                         await invalidateTemplate(fullPath);
                         console.log(`  ❌ File invalidated: ${fullPath}`);
@@ -17163,7 +17185,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                             for (const fileErr of filesWithErrors) {
                                 const rawFile = fileErr?.filename || fileErr?.filePath || '';
                                 if (!rawFile) continue;
-                                const fullPath = String(rawFile).includes('/') ? String(rawFile) : `${templateFolder}/${rawFile}`;
+                                const fullPath = resolveValidationIncludePath(templateFolder, rawFile);
                                 await invalidateTemplate(fullPath);
                                 console.log(`❌ Invalidated error-attributed include file: ${fullPath}`);
                             }
@@ -17202,7 +17224,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     const templateFolder = selectedMdFile.split('/')[0] || '';
                     const includeSet = window.templateIncludedFiles?.get(templateFolder) || new Set();
                     const includePaths = Array.from(includeSet).map(file =>
-                        String(file).includes('/') ? String(file) : `${templateFolder}/${file}`
+                        resolveValidationIncludePath(templateFolder, file)
                     );
                     await markTemplateAsValidated(selectedMdFile, includePaths);
                     console.log(`✅ Immediate badge update: marked ${1 + includePaths.length} file(s) validated after validation gate passed`);
@@ -17253,7 +17275,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     const templateFolder = selectedMdFile.split('/')[0] || '';
                     const includeSet = window.templateIncludedFiles?.get(templateFolder) || new Set();
                     const includePaths = Array.from(includeSet).map(file =>
-                        String(file).includes('/') ? String(file) : `${templateFolder}/${file}`
+                        resolveValidationIncludePath(templateFolder, file)
                     );
 
                     await markTemplateAsValidated(selectedMdFile, includePaths);
@@ -17324,7 +17346,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     const implicated = new Set();
                     const includeSet = window.templateIncludedFiles?.get(templateFolder) || new Set();
                     const knownIncludePaths = Array.from(includeSet).map(file =>
-                        String(file).includes('/') ? String(file) : `${templateFolder}/${file}`
+                        resolveValidationIncludePath(templateFolder, file)
                     );
 
                     const ingestPath = (rawPath) => {
@@ -17335,7 +17357,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                             implicated.add(p);
                             return;
                         }
-                        const withFolder = `${templateFolder}/${p}`;
+                        const withFolder = resolveValidationIncludePath(templateFolder, p);
                         if (knownIncludePaths.includes(withFolder)) {
                             implicated.add(withFolder);
                         }
@@ -17895,10 +17917,13 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             if (templateRow.dataset.customized === 'false') {
                 const readiness = await requestFixedPublicationReadiness(selectedMdFile);
                 if (!readiness.ready || readiness.customized !== false) throw new Error(readiness.reason);
-            } else if (templateRow.dataset.customize !== 'false' && !isTemplateValidated(selectedMdFile)) {
-                console.log('⚠️ Template not validated yet. Must validate before packaging.');
-                alert(`Template "${templateName}" must be tested and validated before packaging. Please click "Test Publish" first.`);
-                return;
+            } else if (templateRow.dataset.customize !== 'false') {
+                await verifyValidationTracking();
+                if (!isTemplateValidated(selectedMdFile)) {
+                    console.log('⚠️ Template not validated yet. Must validate before packaging.');
+                    alert(`Template "${templateName}" must be tested and validated before packaging. Please click "Test Publish" first.`);
+                    return;
+                }
             }
 
             console.log('✅ Template already validated, proceeding to Package & Publish tab');

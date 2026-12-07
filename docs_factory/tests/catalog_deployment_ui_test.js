@@ -330,6 +330,7 @@ function fixture(available = true, packageReady = true) {
         window: {currentTemplateData: {name: 'Handbook', packageReady: true, packageSharedRevision: ''},
             HOASharedContent: {reviewRevision: async () => ''},
             HOACatalogDeployment: {prepare: async () => { remoteCalls++; }}},
+        requestTemplatePackageReadiness: async () => ({ready: true}),
         local: () => { localCalls++; },
     });
     await route();

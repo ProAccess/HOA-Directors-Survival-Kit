@@ -8,6 +8,7 @@ require 'docs_factory/utilities/shared_content.php';
 $sandbox = getcwd() . '/.catalog-freeze-' . bin2hex(random_bytes(6));
 mkdir("$sandbox/authorfiles/77/templates/Frozen", 0700, true);
 mkdir("$sandbox/authorfiles/77/templates/Other", 0700, true);
+mkdir("$sandbox/authorfiles/77/templates/Ready", 0700, true);
 mkdir("$sandbox/authorfiles/77/templates/Frozen/cover", 0700);
 file_put_contents("$sandbox/authorfiles/77/templates/Frozen/cover/cover.svg", '<svg/>');
 symlink("$sandbox/authorfiles/77/templates/Frozen/cover", "$sandbox/authorfiles/77/cover_templates");
@@ -18,6 +19,12 @@ $templates = "$sandbox/authorfiles/77/templates";
 mkdir("$templates/common_content");
 file_put_contents("$templates/common_content/Shared.md", 'original master');
 file_put_contents("$templates/Other/_publications.json", json_encode(['publications' => [['entry_file' => 'Guide.md']]]));
+file_put_contents("$templates/Ready/_publications.json", json_encode([
+    'template_id' => 'ready', 'template_label' => 'Ready', 'primary_publication' => 'guide',
+    'publications' => [['id' => 'guide', 'label' => 'Guide', 'entry_file' => 'Guide.md', 'yaml_file' => 'Guide_YAML.yaml']]
+]));
+file_put_contents("$templates/Ready/Guide.md", "# Ready\n");
+file_put_contents("$templates/Ready/Guide_YAML.yaml", "title: Guide\ndescription: A guide.\nauthor: Author\n");
 sharedContentApply($templates, 'Other', 'ensure', 'Shared.md');
 sharedContentApply($templates, 'Frozen', 'ensure', 'Shared.md');
 $harness = <<<'PHP'
@@ -111,6 +118,12 @@ try {
         $run('file_functions.php', ['action' => $action, 'assn_ID' => 77] + $fields);
     }
     $run('package_zip.php', ['action' => 'createPackage', 'templateName' => 'Frozen', 'templatePath' => 'Frozen/Guide.md']);
+    $run('package_zip.php', ['action' => 'createPackage', 'templateName' => 'Ready', 'templatePath' => 'Ready/Guide.md'], null, false);
+    $ready = $run('package_zip.php', ['action' => 'packageReadiness', 'templateName' => 'Ready'], null, false);
+    if (($ready['ready'] ?? false) !== true) throw new RuntimeException('An unchanged package was not restored across requests.');
+    file_put_contents("$templates/Ready/Guide.md", "# Changed\n");
+    $stale = $run('package_zip.php', ['action' => 'packageReadiness', 'templateName' => 'Ready'], null, false);
+    if (($stale['ready'] ?? true) !== false) throw new RuntimeException('Changed template source restored stale readiness.');
     $run('publish_to_catalog.php', ['action' => 'publishToCatalog', 'authorId' => 77, 'templateName' => 'Frozen']);
     $run('submit_template.php', ['action' => 'submitTemplate', 'authorId' => 77, 'templateName' => 'Frozen']);
     $run('submit_package_to_admin.php', ['action' => 'submitPackageToAdmin', 'templateName' => 'Frozen',

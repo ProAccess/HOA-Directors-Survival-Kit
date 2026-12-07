@@ -108,20 +108,32 @@ try {
             }
         }
         echo json_encode(['success' => true, 'sources' => $sources], JSON_THROW_ON_ERROR);
-    } elseif ($action === 'createPackage') {
+    } elseif ($action === 'createPackage' || $action === 'packageReadiness') {
         $templateName = $_POST['templateName'] ?? '';
         $templatePath = $_POST['templatePath'] ?? '';
 
-        if (empty($templateName) || empty($templatePath)) {
-            echo json_encode([
-                'success' => false,
-                'message' => 'Template name and path are required'
-            ]);
-            exit;
+        if (!is_string($templateName) || $templateName === '' || basename($templateName) !== $templateName ||
+            in_array($templateName, ['.', '..'], true) || str_contains($templateName, '\\')) {
+            throw new RuntimeException('Invalid template selection.');
         }
 
         // Get author ID from session
         $author_id = $_SESSION['uid'] ?? $_SESSION['author_id'] ?? '1';
+        $base = realpath(getFileOperationBasePath($author_id));
+        $folder = $base ? realpath($base . '/' . $templateName) : false;
+        if (!$folder || dirname($folder) !== $base || is_link($base . '/' . $templateName)) {
+            throw new RuntimeException('The selected template folder is unavailable.');
+        }
+        $packageName = $author_id . '_' . $templateName;
+        if ($action === 'packageReadiness') {
+            echo json_encode(['success' => true] + packagePublishReadiness($folder, $packageName), JSON_THROW_ON_ERROR);
+            exit;
+        }
+        require_once __DIR__ . '/publication_retirement.php';
+        assertCatalogDevelopmentWrite($folder);
+        if (!is_string($templatePath) || $templatePath === '') {
+            throw new RuntimeException('Template name and path are required.');
+        }
 
         // Extract the markdown filename from the full path
         // Path format: Directors_Handbook/Directors_Handbook.md (relative to templates folder)
@@ -145,9 +157,26 @@ try {
         if ($coverPatches !== null && !is_array($coverPatches)) {
             throw new RuntimeException('Invalid reusable cover artwork request.');
         }
+        $sourceFingerprint = packagePublishSourceFingerprint($folder, $packageName);
+        $recordPath = $folder . '/.package-readiness.json';
+        if (is_link($recordPath) || (file_exists($recordPath) && !unlink($recordPath))) {
+            throw new RuntimeException('Cannot clear the previous package readiness record.');
+        }
         $result = packageTemplateForPublication($author_id, $templateFolder, $markdownFile, null, $coverPatches);
 
         if ($result['success']) {
+            if (!hash_equals($sourceFingerprint, packagePublishSourceFingerprint($folder, $packageName))) {
+                throw new RuntimeException('Template files changed while packaging. Package the template again.');
+            }
+            $packageFingerprint = packagePublishFingerprint([
+                'package' => $folder . '/' . $packageName,
+                'package.zip' => $folder . '/' . $packageName . '.zip'
+            ]);
+            sharedContentWriteFile($recordPath, json_encode([
+                'version' => 1,
+                'source' => $sourceFingerprint,
+                'package' => $packageFingerprint
+            ], JSON_THROW_ON_ERROR) . "\n");
             // Add the zip file name to the response
             $zipFilename = $author_id . '_' . $templateName . '.zip';
             $result['packageFile'] = $zipFilename;

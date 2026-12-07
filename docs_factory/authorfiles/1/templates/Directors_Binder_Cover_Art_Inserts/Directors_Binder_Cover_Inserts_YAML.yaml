@@ -85,8 +85,8 @@ title: '{assn_name} Director’s Binder'
 subtitle: Governing Documents and Guidance for Operating {assn_name}
 author: George Markle
 author_id: '1'
-date: January 1, 2017
-description: Upload an attractive photo of your development. Then use 'Publish > Publication Properties' to customize the cover to your liking. Publish to a PDF and print. Then slip into the transparent cover sleeve of your binder. A 2-to-3-inch D-ring binder is recommended.
+date: October 29, 2026
+description: Use 'Publish > Publication Properties' to customize the spine art to your liking, then publish a PDF version to slip into the transparent spine sleeve of your binder.
 author_prefix: ''
 author_suffix: ''
 author_position: Author
@@ -138,7 +138,7 @@ cover:
   output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/cover/Binder%20cover%20inserts.pdf
   output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/cover/Binder%20cover%20inserts.svg
   output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/cover/Binder%20cover%20inserts.jpg
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Cover_Art_Inserts/cover/Binder%20cover%20inserts.svg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Binder_Spine_Art_Inserts/cover/Binder%20spine%20front.svg
 available_formats:
   - pdf
 customized: true

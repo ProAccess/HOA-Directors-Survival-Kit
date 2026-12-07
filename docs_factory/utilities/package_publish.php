@@ -138,6 +138,115 @@ function packagePublishDirectoryIterator(string $path, int $mode = RecursiveIter
     );
 }
 
+/** Hash package inputs and the resulting artifacts without following links. */
+function packagePublishFingerprint(array $paths, array $context = []): string
+{
+    $entries = [];
+    $walk = static function (string $path, string $relative) use (&$walk, &$entries): void {
+        if (is_link($path)) throw new RuntimeException('Cannot verify a symbolic link in the package: ' . $relative);
+        if (is_dir($path)) {
+            $entries[$relative . '/'] = 'directory';
+            $children = scandir($path);
+            if ($children === false) throw new RuntimeException('Cannot inspect package input: ' . $relative);
+            foreach ($children as $name) {
+                if ($name === '.' || $name === '..' || packagePublishShouldSkipCopyEntry($path . '/' . $name)) continue;
+                $walk($path . '/' . $name, $relative . '/' . $name);
+            }
+        } elseif (is_file($path)) {
+            $hash = hash_file('sha256', $path);
+            if ($hash === false) throw new RuntimeException('Cannot verify package file: ' . $relative);
+            $entries[$relative] = $hash;
+        } else {
+            throw new RuntimeException('Package input is missing or not a regular file: ' . $relative);
+        }
+    };
+    foreach ($paths as $relative => $path) $walk($path, $relative);
+    ksort($entries);
+    return hash('sha256', json_encode([$context, $entries], JSON_THROW_ON_ERROR));
+}
+
+function packagePublishSourceFingerprint(string $templatePath, string $packageName): string
+{
+    global $publish_config;
+    $rules = $publish_config['packaging_rules'] ?? [];
+    $settingsFiles = [];
+    $manifest = requirePackagedPublicationsManifest($templatePath, $settingsFiles);
+    $testMarkdown = array_map(static fn(string $entry): string => 'Customized_' . $entry,
+        array_column($manifest['publications'], 'entry_file'));
+    $rootRules = $rules['include_root_files'] ?? [];
+    $extensions = array_map('strtolower', (array)($rules['examples_folder']['source_extensions'] ?? ['html', 'pdf']));
+    $folders = array_merge((array)($rules['include_folders'] ?? ['images-md', 'css-md']),
+        ['cover', SHARED_CONTENT_TEMPLATE_FOLDER, $rules['examples_folder']['folder_name'] ?? 'examples']);
+    $paths = [];
+    $items = scandir($templatePath);
+    if ($items === false) throw new RuntimeException('Cannot inspect template files.');
+    foreach ($items as $name) {
+        if ($name === '.' || $name === '..' || $name === $packageName || stripos($name, ' copy') !== false) continue;
+        $path = $templatePath . '/' . $name;
+        if (is_dir($path) && (in_array($name, $folders, true) || str_ends_with($name, '_files'))) {
+            $paths[$name] = $path;
+        } elseif (is_file($path)) {
+            $temporary = (str_starts_with($name, 'temp_') && !str_starts_with($name, 'html_dependencies_')) ||
+                (str_contains($name, '_temp') && !str_starts_with($name, 'Customized_'));
+            $extension = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+            if ($name === '_publications.json' || in_array($name, $settingsFiles, true) ||
+                (($rootRules['md'] ?? 'all') === 'all' && $extension === 'md' && !$temporary && !in_array($name, $testMarkdown, true)) ||
+                str_ends_with($name, (string)($rootRules['yaml'] ?? '_YAML.yaml')) ||
+                str_ends_with($name, '_YAML.txt') || (in_array($extension, $extensions, true) && !$temporary)) {
+                $paths[$name] = $path;
+            }
+        }
+    }
+    $html = null;
+    foreach ($paths as $name => $path) {
+        if (!is_dir($path) || !preg_match('/^temp_hoakit_[a-f0-9]{32}_.+_files$/i', $name)) continue;
+        if ($html === null) {
+            $html = [];
+            $examplePath = $templatePath . '/' . ($rules['examples_folder']['folder_name'] ?? 'examples');
+            $candidates = array_values(array_filter($paths, static fn(string $item): bool =>
+                is_file($item) && strtolower(pathinfo($item, PATHINFO_EXTENSION)) === 'html'));
+            if (is_dir($examplePath)) {
+                $examples = scandir($examplePath);
+                if ($examples === false) throw new RuntimeException('Cannot inspect the examples folder.');
+                foreach ($examples as $example) {
+                    $candidate = $examplePath . '/' . $example;
+                    if (is_file($candidate) && strtolower(pathinfo($example, PATHINFO_EXTENSION)) === 'html') $candidates[] = $candidate;
+                }
+            }
+            foreach ($candidates as $candidate) {
+                $content = file_get_contents($candidate);
+                if ($content === false) throw new RuntimeException('Cannot inspect an HTML example.');
+                $html[] = rawurldecode(html_entity_decode($content, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+            }
+        }
+        if (!array_filter($html, static fn(string $content): bool => str_contains($content, $name . '/'))) {
+            unset($paths[$name]);
+        }
+    }
+    return packagePublishFingerprint($paths, $rules);
+}
+
+function packagePublishReadiness(string $templatePath, string $packageName): array
+{
+    $recordPath = $templatePath . '/.package-readiness.json';
+    if (!file_exists($recordPath)) return ['ready' => false, 'reason' => 'Package this template to record its readiness.'];
+    if (is_link($recordPath) || !is_file($recordPath)) throw new RuntimeException('Unsafe package readiness record.');
+    $record = json_decode((string)file_get_contents($recordPath), true, 512, JSON_THROW_ON_ERROR);
+    if (!is_array($record) || ($record['version'] ?? null) !== 1 ||
+        !is_string($record['source'] ?? null) || !is_string($record['package'] ?? null)) {
+        throw new RuntimeException('Package readiness record is unreadable. Package the template again.');
+    }
+    $packagePath = $templatePath . '/' . $packageName;
+    $zipPath = $templatePath . '/' . $packageName . '.zip';
+    if (!is_dir($packagePath) || !is_file($zipPath)) return ['ready' => false, 'reason' => 'The package folder or ZIP is missing.'];
+    if (!hash_equals($record['source'], packagePublishSourceFingerprint($templatePath, $packageName)) ||
+        !hash_equals($record['package'], packagePublishFingerprint(['package' => $packagePath, 'package.zip' => $zipPath]))) {
+        return ['ready' => false, 'reason' => 'Template or package files changed since packaging.'];
+    }
+    sharedContentAssertPackageCurrent($templatePath, $packagePath, $zipPath);
+    return ['ready' => true, 'revision' => sharedContentReview($templatePath)['revision']];
+}
+
 function validateReusableCoverAssets(string $templatePath, array $replacements = [], array $excluded = []): void
 {
     $coverDir = rtrim($templatePath, '/') . '/cover';

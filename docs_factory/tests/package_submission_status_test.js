@@ -3,6 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '../../pages/package_publish.php'), 'utf8');
+const js = text => text.replace(/<\?php[\s\S]*?\?>/g, 'false');
 const start = source.indexOf('function displayPackageSubmissionOutcome(');
 const end = source.indexOf('\n    /**', start);
 assert.ok(start >= 0 && end > start);
@@ -81,10 +82,11 @@ async function checkSubmissionSpinner(response, reject = false) {
             HOASharedContent: {reviewRevision: async () => ''}, HOA_CONFIG: {session: {authorId: 1}}},
         FormData,
         console: {log() {}, warn() {}, error() {}},
+        requestTemplatePackageReadiness: async () => ({ready: true}),
         hoaFetch: () => request,
         showAlert() {},
     });
-    vm.runInContext(source.slice(submitStart, submitEnd), sandbox);
+    vm.runInContext(js(source.slice(submitStart, submitEnd)), sandbox);
     const submitting = sandbox.submitPackage();
     await new Promise(setImmediate);
     assert.match(status.innerHTML, /processing\.gif/);
@@ -102,10 +104,17 @@ async function checkSubmissionSpinner(response, reject = false) {
     const packageEnd = source.indexOf('\n    /**', packageStart);
     const initializeStart = source.indexOf('    async function initializePackagePublish(');
     const initializeEnd = source.indexOf('\n    /**', initializeStart);
+    const handleStart = source.indexOf('    async function handleValidationResult(');
+    const handleEnd = source.indexOf('\n    /**', handleStart);
     assert.ok(readinessStart >= 0 && packageStart >= 0 && packageEnd > packageStart && initializeStart >= 0);
     const packageSource = source.slice(readinessStart, start) +
-        source.slice(initializeStart, initializeEnd) + source.slice(packageStart, packageEnd) +
+        source.slice(initializeStart, initializeEnd) + source.slice(handleStart, handleEnd) +
+        source.slice(packageStart, packageEnd) +
         source.slice(submitStart, submitEnd);
+    const publishSourceForPaths = fs.readFileSync(path.join(__dirname, '../../pages/publish.php'), 'utf8');
+    const pathsStart = publishSourceForPaths.indexOf('    function normalizeValidationPath(');
+    const pathsEnd = publishSourceForPaths.indexOf('    // Mark a template as validated', pathsStart);
+    assert.ok(pathsStart >= 0 && pathsEnd > pathsStart);
     function packageFixture(sources = [], sourceFailure = false) {
         const nodes = Object.fromEntries(['submitPackageBtn', 'packageTemplateBtn', 'finalizePublicationInfoBtn',
             'packageCheckmark', 'finalizeCheckmark', 'submitCheckmark', 'selectedTemplateInfo',
@@ -116,6 +125,7 @@ async function checkSubmissionSpinner(response, reject = false) {
         const calls = [];
         const notices = [];
         let livePrepares = 0;
+        let packageStatus = {success: true, ready: true, revision: ''};
         const fixture = vm.createContext({
             window: {
                 currentTemplateData: {name: 'Guide', path: 'Guide/Guide.md'},
@@ -132,8 +142,19 @@ async function checkSubmissionSpinner(response, reject = false) {
             }),
             console: {log() {}, error() {}},
             detectAvailableFormats: async () => 'PDF',
+            verifyValidationTracking: async () => {},
+            isTemplateValidated: () => false,
+            disablePackagingButtons: () => { nodes.submitPackageBtn.disabled = true; },
+            enablePackagingButtons: () => { nodes.submitPackageBtn.disabled = false; },
+            updateValidationStatus() {},
+            markTemplateAsValidated: async (file, dependencies) => { fixture.recordedValidation = {file, dependencies}; },
+            showValidationSuccess() {},
+            showValidationErrors() {},
             hoaFetch: (...args) => {
                 calls.push(args);
+                if (String(args[1]?.body).includes('action=packageReadiness')) {
+                    return Promise.resolve({ok: true, json: async () => await packageStatus});
+                }
                 if (String(args[1]?.body).includes('action=listCoverSources')) {
                     return Promise.resolve({
                         ok: true,
@@ -146,8 +167,9 @@ async function checkSubmissionSpinner(response, reject = false) {
             },
             showAlert: (...args) => notices.push(args),
         });
-        vm.runInContext(packageSource, fixture);
-        return {nodes, calls, notices, finish, fixture, livePrepares: () => livePrepares};
+        vm.runInContext(publishSourceForPaths.slice(pathsStart, pathsEnd) + js(packageSource), fixture);
+        return {nodes, calls, notices, finish, fixture, livePrepares: () => livePrepares,
+            setPackageStatus: value => { packageStatus = value; }};
     }
 
     for (const live of [false, true]) {
@@ -190,6 +212,47 @@ async function checkSubmissionSpinner(response, reject = false) {
     assert.equal(f.nodes.submitPackageBtn.disabled, true, 'A new selection must not inherit the previous package success.');
     assert.equal(f.fixture.window.currentTemplateData.packageReady, false);
     assert.equal(f.nodes.finalizeCheckmark.style.visibility, 'hidden');
+
+    const restored = packageFixture();
+    restored.fixture.isTemplateValidated = () => true;
+    await restored.fixture.initializePackagePublish({name: 'Guide', path: 'Guide/Guide.md'});
+    assert.equal(restored.fixture.window.currentTemplateData.packageReady, true,
+        'A verified, unchanged package restores publishing readiness.');
+    assert.equal(restored.nodes.submitPackageBtn.disabled, false);
+    restored.nodes.catalogDestinationLive.checked = true;
+    restored.setPackageStatus({success: true, ready: false, reason: 'Template changed.'});
+    await restored.fixture.submitPackage();
+    assert.equal(restored.livePrepares(), 0, 'A stale package cannot be sent to the live catalog.');
+    assert.equal(restored.fixture.window.currentTemplateData.packageReady, false);
+    assert.equal(restored.notices.at(-1)[0], 'Template changed.');
+
+    const staleRestore = packageFixture();
+    staleRestore.fixture.isTemplateValidated = () => true;
+    staleRestore.setPackageStatus({success: true, ready: false});
+    await staleRestore.fixture.initializePackagePublish({name: 'Guide', path: 'Guide/Guide.md'});
+    assert.equal(staleRestore.nodes.submitPackageBtn.disabled, true, 'A stale package is not restored.');
+
+    const pendingRestore = packageFixture();
+    pendingRestore.fixture.isTemplateValidated = () => true;
+    let finishReadiness;
+    pendingRestore.setPackageStatus(new Promise(resolve => { finishReadiness = resolve; }));
+    const restoring = pendingRestore.fixture.initializePackagePublish({name: 'Guide', path: 'Guide/Guide.md'});
+    await new Promise(setImmediate);
+    pendingRestore.fixture.setTemplatePackageReadiness(false);
+    finishReadiness({success: true, ready: true, revision: ''});
+    await restoring;
+    assert.equal(pendingRestore.nodes.submitPackageBtn.disabled, true,
+        'An obsolete readiness response cannot undo a concurrent invalidation.');
+
+    const validated = packageFixture();
+    validated.fixture.window.templateIncludedFiles = new Map([['Guide', new Set(['included.md', 'common/Introduction.md'])]]);
+    validated.fixture.setTemplatePackageReadiness(false);
+    assert.equal(await validated.fixture.handleValidationResult({success: true},
+        {name: 'Guide', markdownFile: 'Guide/Guide.md'}), true);
+    assert.equal(validated.fixture.recordedValidation.file, 'Guide/Guide.md');
+    assert.deepEqual(Array.from(validated.fixture.recordedValidation.dependencies), ['Guide/included.md', 'Guide/common/Introduction.md']);
+    assert.equal(validated.fixture.window.currentTemplateData.packageReady, true,
+        'Manual validation restores the unchanged package without repackaging.');
 
     const withCover = packageFixture([{path: 'Front.svg', content: 'fixture', sha256: 'digest'}]);
     const coverRun = withCover.fixture.packageTemplate();

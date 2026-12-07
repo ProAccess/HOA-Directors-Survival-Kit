@@ -271,6 +271,46 @@ if (!defined('APP_ROOT')) {
         }
     }
 
+    async function requestTemplatePackageReadiness(templateName) {
+        const response = await hoaFetch('/docs_factory/utilities/package_zip.php', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: new URLSearchParams({action: 'packageReadiness', templateName}).toString()
+        });
+        if (!response.ok) throw new Error('Cannot check the prepared package (HTTP ' + response.status + ').');
+        const result = await response.json();
+        if (!result.success || typeof result.ready !== 'boolean') {
+            throw new Error(result.message || 'Cannot check the prepared package.');
+        }
+        return result;
+    }
+
+    async function restoreTemplatePackageReadiness(templateData) {
+        const revision = templateData.packageRevision;
+        try {
+            const packageStatus = await requestTemplatePackageReadiness(templateData.name);
+            if (window.currentTemplateData !== templateData || templateData.packageRevision !== revision) return;
+            if (packageStatus.ready) {
+                templateData.packageSharedRevision = packageStatus.revision;
+                setTemplatePackageReadiness(true);
+                const checkmark = document.getElementById('packageCheckmark');
+                checkmark.textContent = '✓';
+                checkmark.style.color = '#28a745';
+                checkmark.style.fontSize = '24px';
+                checkmark.style.visibility = 'visible';
+                document.getElementById('finalizeCheckmark').style.visibility = 'visible';
+            } else {
+                setTemplatePackageReadiness(false);
+            }
+        } catch (error) {
+            if (window.currentTemplateData !== templateData || templateData.packageRevision !== revision) return;
+            setTemplatePackageReadiness(false);
+            const safeError = String(error.message).replace(/[&<>"']/g, (char) =>
+                ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
+            showAlert(safeError, 'Package verification failed', 'error');
+        }
+    }
+
     function displayPackageSubmissionOutcome(result) {
         if (result?.success) window.HOASharedContent?.refresh();
         const indicator = document.getElementById('submitCheckmark');
@@ -331,7 +371,10 @@ if (!defined('APP_ROOT')) {
         if (templateData) {
             window.currentTemplateData = templateData;
             setTemplatePackageReadiness(false);
+            disablePackagingButtons();
+            updateValidationStatus('not-verified', 'Not validated');
             await window.HOASharedContent?.refresh();
+            if (window.currentTemplateData !== templateData) return;
             document.getElementById('finalizeCheckmark').style.visibility = 'hidden';
             // Detect available formats by checking which files exist
             // Extract just the filename without folder path or .md extension
@@ -343,8 +386,10 @@ if (!defined('APP_ROOT')) {
             const expressionsDisabled = row?.dataset.customize === 'false';
             const readiness = fixed ? await requestFixedPublicationReadiness(fullPath) : null;
             if (fixed && (!readiness.ready || readiness.customized !== false)) throw new Error(readiness.reason);
+            if (!fixed && !expressionsDisabled) await verifyValidationTracking();
             const availableFormats = fixed ? readiness.available_formats.map(format => format.toUpperCase()).join(', ') :
                 await detectAvailableFormats(templateData.name, baseFilename);
+            if (window.currentTemplateData !== templateData) return;
 
             // Display template name without underscores for readability
             const displayName = templateData.name.replace(/_/g, ' ');
@@ -371,6 +416,13 @@ if (!defined('APP_ROOT')) {
             } else if (expressionsDisabled) {
                 enablePackagingButtons();
                 updateValidationStatus('ready', 'Customization is disabled; expression validation is not applicable');
+            } else if (isTemplateValidated(fullPath)) {
+                enablePackagingButtons();
+                updateValidationStatus('verified', 'Template verified');
+            }
+            document.getElementById('submitPackageBtn').disabled = true;
+            if (fixed || expressionsDisabled || isTemplateValidated(fullPath)) {
+                await restoreTemplatePackageReadiness(templateData);
             }
         }
     }
@@ -458,7 +510,7 @@ if (!defined('APP_ROOT')) {
 
             console.log('📊 Validation result:', validationResult);
 
-            return handleValidationResult(validationResult, selectedTemplate);
+            return await handleValidationResult(validationResult, selectedTemplate);
 
         } catch (error) {
             console.error('❌ Template validation failed:', error);
@@ -476,7 +528,7 @@ if (!defined('APP_ROOT')) {
     /**
      * Handle validation results and update UI accordingly
      */
-    function handleValidationResult(result, selectedTemplate) {
+    async function handleValidationResult(result, selectedTemplate) {
         // Check for actual errors even if result.success is true
         // The validation system can return success=true but still have expression errors
         const hasIncludeErrors = result.includeErrors && result.includeErrors.length > 0;
@@ -501,11 +553,23 @@ if (!defined('APP_ROOT')) {
         });
 
         if (isActuallyValid) {
+            const templateData = window.currentTemplateData;
+            if (!templateData || templateData.name !== selectedTemplate.name ||
+                templateData.path !== selectedTemplate.markdownFile) {
+                throw new Error('The selected template changed during validation. Validate it again.');
+            }
+            const templateFolder = selectedTemplate.markdownFile.split('/')[0];
+            const included = window.templateIncludedFiles?.get(templateFolder) || new Set();
+            const dependencies = Array.from(included, file =>
+                resolveValidationIncludePath(templateFolder, file));
+            await markTemplateAsValidated(selectedTemplate.markdownFile, dependencies);
+            if (window.currentTemplateData !== templateData) return false;
             // Template is truly valid - enable packaging buttons
             console.log('✅ Template validation passed - no errors found');
             showValidationSuccess(selectedTemplate);
             enablePackagingButtons();
             updateValidationStatus('verified', 'Template verified');
+            await restoreTemplatePackageReadiness(templateData);
             return true;
         } else {
             // Template has errors - show detailed error info and navigation
@@ -701,10 +765,10 @@ if (!defined('APP_ROOT')) {
         const packageButtons = document.querySelectorAll('.package-action-button');
         packageButtons.forEach(button => {
             if (button.id !== 'validateTemplateButton') { // Don't disable the validate button itself
-                button.disabled = false;
+                button.disabled = button.id === 'submitPackageBtn' && window.currentTemplateData?.packageReady !== true;
                 button.classList.remove('disabled');
-                button.style.cursor = 'pointer';
-                button.style.opacity = '1';
+                button.style.cursor = button.disabled ? 'not-allowed' : 'pointer';
+                button.style.opacity = button.disabled ? '0.6' : '1';
             }
         });
 
@@ -944,7 +1008,18 @@ if (!defined('APP_ROOT')) {
             return;
         }
         try {
-            if (await window.HOASharedContent.reviewRevision(window.currentTemplateData.name) !== window.currentTemplateData.packageSharedRevision) {
+            const templateData = window.currentTemplateData;
+            const revision = templateData.packageRevision;
+            const packageStatus = await requestTemplatePackageReadiness(templateData.name);
+            if (window.currentTemplateData !== templateData || templateData.packageRevision !== revision || !templateData.packageReady) return;
+            if (!packageStatus.ready) {
+                setTemplatePackageReadiness(false);
+                showAlert(packageStatus.reason || 'The package is no longer current. Click Package Template again.', 'Package out of date', 'warning');
+                return;
+            }
+            const sharedRevision = await window.HOASharedContent.reviewRevision(templateData.name);
+            if (window.currentTemplateData !== templateData || templateData.packageRevision !== revision || !templateData.packageReady) return;
+            if (sharedRevision !== templateData.packageSharedRevision) {
                 setTemplatePackageReadiness(false);
                 showAlert('Shared content changed after packaging. Click Package Template again before publishing.', 'Package out of date', 'warning');
                 return;
@@ -953,7 +1028,7 @@ if (!defined('APP_ROOT')) {
             setTemplatePackageReadiness(false);
             const safeError = String(error.message).replace(/[&<>"']/g, (char) =>
                 ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
-            showAlert('Could not verify shared content: ' + safeError, 'Package verification failed', 'error');
+            showAlert('Could not verify the package: ' + safeError, 'Package verification failed', 'error');
             return;
         }
         if (document.getElementById('catalogDestinationLive')?.checked) {

@@ -131,6 +131,42 @@ try {
             !is_dir($package . '/' . $folder . '/assets copy'), "$folder is clean in the unpacked local catalog package too");
     }
     $zip->close();
+    $readinessPath = $root . '/Binder/.package-readiness.json';
+    $sourceFingerprint = packagePublishSourceFingerprint($root . '/Binder', '1_Binder');
+    $packageFingerprint = packagePublishFingerprint(['package' => $package, 'package.zip' => $result['zip_path']]);
+    checkPackage(!packagePublishReadiness($root . '/Binder', '1_Binder')['ready'],
+        'an existing package without a readiness record is not assumed current');
+    sharedContentWriteFile($readinessPath, json_encode([
+        'version' => 1, 'source' => $sourceFingerprint, 'package' => $packageFingerprint
+    ], JSON_THROW_ON_ERROR));
+    checkPackage(packagePublishReadiness($root . '/Binder', '1_Binder')['ready'],
+        'unchanged source, package folder and ZIP restore readiness from disk');
+    $tempResources = $root . '/Binder/temp_hoakit_' . str_repeat('a', 32) . '_Guide_files';
+    mkdir($tempResources);
+    file_put_contents($tempResources . '/asset.js', 'temporary');
+    checkPackage(packagePublishReadiness($root . '/Binder', '1_Binder')['ready'],
+        'unreferenced temporary Test Publish resources do not invalidate a package');
+    unlink($tempResources . '/asset.js');
+    rmdir($tempResources);
+    file_put_contents($root . '/Binder/Spine.md', "# Changed\n");
+    checkPackage(!packagePublishReadiness($root . '/Binder', '1_Binder')['ready'],
+        'a changed source file invalidates persisted readiness');
+    file_put_contents($root . '/Binder/Spine.md', "# Spine\n");
+    file_put_contents($root . '/Binder/Additional.md', "# New include\n");
+    checkPackage(!packagePublishReadiness($root . '/Binder', '1_Binder')['ready'],
+        'a newly added source file invalidates persisted readiness');
+    unlink($root . '/Binder/Additional.md');
+    file_put_contents($package . '/Spine.md', "# Tampered\n");
+    checkPackage(!packagePublishReadiness($root . '/Binder', '1_Binder')['ready'],
+        'a changed package folder invalidates persisted readiness');
+    file_put_contents($package . '/Spine.md', "# Spine\n");
+    $zipBytes = file_get_contents($result['zip_path']);
+    file_put_contents($result['zip_path'], $zipBytes . 'changed');
+    checkPackage(!packagePublishReadiness($root . '/Binder', '1_Binder')['ready'],
+        'a changed ZIP invalidates persisted readiness');
+    file_put_contents($result['zip_path'], $zipBytes);
+    checkPackage(packagePublishReadiness($root . '/Binder', '1_Binder')['ready'],
+        'unchanged bytes remain ready regardless of modification times');
     HOAKit\CatalogPackageImport::extractArchive($result['zip_path'], $root . '/received-package');
     checkPackage(file_get_contents($root . '/received-package/images-md/asset.txt') === 'retained resource',
         'generated ZIP passes the real live-import extractor without relaxing hidden-path validation');

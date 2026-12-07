@@ -74,6 +74,15 @@ function windowFor(mode, session = storage(), account = '1', explicit = true) {
         'Publication variants are isolated by account.');
     normal.context.HOAWorkspaceStorage.removeItem(variantKey);
 
+    author.context.HOAWorkspaceStorage.setItem('hoakit_validated_templates_author', '{"Guide":{"validated":true}}');
+    assert.equal(windowFor('author').context.HOAWorkspaceStorage.getItem('hoakit_validated_templates_author'),
+        '{"Guide":{"validated":true}}', 'Author validation survives a new browser session.');
+    assert.equal(windowFor('author', storage(), '2').context.HOAWorkspaceStorage.getItem('hoakit_validated_templates_author'),
+        null, 'Persisted validation is scoped to the author account.');
+    assert.equal(normal.context.HOAWorkspaceStorage.getItem('hoakit_validated_templates_author'), null,
+        'Persisted author validation is isolated from normal mode.');
+    author.context.HOAWorkspaceStorage.removeItem('hoakit_validated_templates_author');
+
     author.context.HOAWorkspaceStorage.setItem('lastSelectedTestProfile', 'Profile_A.json');
     const switchingAuthor = windowFor('author', author.session);
     await switchingAuthor.context.HOAWorkspace.switchMode(false);

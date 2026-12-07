@@ -28,6 +28,7 @@ let conversionMessage = 'Saved cover could not be loaded';
 let clock = 0;
 const rendered = [];
 const statuses = [];
+const validations = [];
 const context = vm.createContext({
     console: { log() {}, info() {}, warn() {}, error() {} },
     Logger: { debug() {}, verbose() {} },
@@ -58,7 +59,7 @@ const context = vm.createContext({
     showProcessingStatusInTemplateRow: (_id, message) => statuses.push(message),
     clearTemplateRowStatus() {},
     showValidationSuccessInTemplateRow() {},
-    markTemplateAsValidated: async () => {},
+    markTemplateAsValidated: async (file, dependencies) => { validations.push({file, dependencies}); },
     updatePreviewDownloadButtonStates: async () => {},
     updatePackagePublishButtonState: async () => {},
     saveYamlChanges: async () => ({ success: true }),
@@ -109,6 +110,7 @@ const context = vm.createContext({
     },
 });
 context.window = context;
+context.templateIncludedFiles = new Map([['Test', new Set(['common/Introduction.md', 'nested/Section.md'])]]);
 context.formsdata = {
     setup: { assn_ID: context.fields.assn_ID },
     identification: { assn_name: context.fields.assn_name },
@@ -118,6 +120,7 @@ const letStart = profiler.indexOf('                function let(varName, value) 
 const letEnd = profiler.indexOf('                // -------------------------------------------------------', letStart);
 assert.ok(letStart >= 0 && letEnd > letStart);
 vm.runInContext(profiler.slice(letStart, letEnd), context);
+vm.runInContext(section('    function normalizeValidationPath(', '    // Mark a template as validated'), context);
 vm.runInContext(section('    function isPublicationPreparationRebuildRequested(', '    async function prepareFileForConversion('), context);
 vm.runInContext(section('    async function pubDoc(', '    /**\n     * Template Validation Tracking System'), context);
 vm.runInContext(section('    async function testPublishTemplate(', '    async function findTemplateOutputFileInfo('), context);
@@ -126,6 +129,9 @@ async function run() {
     await context.testPublishTemplate('Test', 'source.md', true);
     assert.equal(generationCalls, 1);
     assert.equal(validationCalls, 1);
+    assert.deepEqual(Array.from(validations.at(-1).dependencies),
+        ['Test/common/Introduction.md', 'Test/nested/Section.md'],
+        'Test Publish records nested includes relative to the selected template.');
     format.value = 'docx';
     await context.testPublishTemplate('Test', 'source.md', true);
     assert.equal(generationCalls, 1, 'PDF to Word skips unchanged assembly');

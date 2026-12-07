@@ -328,6 +328,16 @@ manifest entry, including companion publications. Packaging retains the full
 relative Markdown path; the properties dialog receives the entry filename so
 the template folder is not duplicated during manifest or YAML lookup.
 
+Author validation records persist in the same browser and are rechecked against
+the recorded Markdown files and dependencies before reuse. A successful Package
+Template operation also records fingerprints on the authoring machine. On a
+later visit, the app restores package readiness only when the packaging inputs,
+package folder, ZIP, and shared content still match. Changes require packaging
+again; missing or changed validation files require validation again. Packages
+created before readiness records were introduced must be packaged once more to
+establish a verifiable record. Publishing status remains separate for the local
+and live catalogs.
+
 ### Catalog identity
 
 Each row in the `publications` table is identified by author
