@@ -85,8 +85,8 @@ title: '{assn_name} Director’s Binder'
 subtitle: Governing Documents and Guidance for Operating {assn_name}
 author: George Markle
 author_id: '1'
-date: October 29, 2026
-description: Art for insertion into Director's Binder transparent spine sleeve for a professional touch. A 2-to-3-inch D-ring binder is recommended.
+date: January 1, 2017
+description: Upload an attractive photo of your development, customize to your liking, then publish to a PDF to print and slip into the transparent cover sleeve of your binder. A 2-to-3-inch D-ring binder is recommended.
 author_prefix: ''
 author_suffix: ''
 author_position: Author
@@ -96,7 +96,7 @@ author_omit_byline_permission: true
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: html
+preferred_format: pdf
 accent_color: '#5cac34'
 accent_palette:
   accent-darkest: '#294d17'

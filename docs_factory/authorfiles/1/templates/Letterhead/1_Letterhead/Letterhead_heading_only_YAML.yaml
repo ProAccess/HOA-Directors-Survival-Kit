@@ -86,7 +86,7 @@ subtitle: '{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + " • " + mg_addr
 author: George Markle
 author_id: '1'
 date: November 23, 2026
-description: By creating this once, a letterhead graphic will be customized and placed into your cover templates folder, suitable for including on correspondence.
+description: By creating this once, a customized letterhead graphic will be placed into your cover templates folder, suitable for including on correspondence
 author_prefix: ''
 author_suffix: ''
 author_position: Director
@@ -126,8 +126,8 @@ cover:
   output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.jpg
   output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.pdf
   output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.svg
-  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.png
   output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.jpg
+  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.png
 cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.svg
 customize: true
 

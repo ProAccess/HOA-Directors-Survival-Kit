@@ -48,7 +48,7 @@ output:
       - '--lua-filter=../../../../gendocs/lua_filters/place-image.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/makeup.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua'
-    toc: false
+    toc: true
     toc_depth: 3
     keep_tex: false
     template: ../../../../gendocs/templates/eisvogel.latex
@@ -95,7 +95,7 @@ cover:
   output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Parliamentary_Procedure_Cheat-Sheet/cover/Binder%20cover%20inserts.png
   output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Parliamentary_Procedure_Cheat-Sheet/cover/Binder%20cover%20inserts.jpg
   output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Parliamentary_Procedure_Cheat-Sheet/cover/Binder%20cover%20inserts.pdf
-description: A quick reference to rules of parliamentary procedure, optimized for community associations
+description: A quick reference to Rules of Parliamentary Procedure for Community Associations contains an overview summary of procedure on the front and a convenient table of specific motions on the back to help quickly locate and correctly make any of over thirty common motions.
 author_prefix: ''
 author_suffix: ''
 author_position: Author
@@ -140,5 +140,6 @@ index:
   heading_style: ''
 cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Parliamentary_Procedure_Cheat-Sheet/cover/Binder%20cover%20inserts.svg
 allow_ai_enhancement: false
+customize: true
 
 ---

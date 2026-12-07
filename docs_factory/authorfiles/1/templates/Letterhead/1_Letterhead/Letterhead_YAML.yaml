@@ -86,7 +86,7 @@ subtitle: '{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + " • " + mg_addr
 author: George Markle
 author_id: '1'
 date: Rev. November 1, 2026
-description: By creating this once, a customized letterhead will be placed into your cover templates folder.
+description: By creating this once, a customized letterhead will be placed into your cover templates folder for convenient downloading and use with correspondence.
 author_prefix: ''
 author_suffix: ''
 author_position: Author

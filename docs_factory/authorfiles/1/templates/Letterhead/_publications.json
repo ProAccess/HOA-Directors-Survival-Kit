@@ -10,7 +10,7 @@
             "yaml_file": "Letterhead_YAML.yaml",
             "type": "companion",
             "special_label": "Letterhead",
-            "special_description": ""
+            "special_description": "Your association’s letterhead"
         },
         {
             "id": "letterhead-heading-only",
@@ -24,7 +24,7 @@
             "created": "2026-11-24T12:48:56-08:00",
             "created_by": 1,
             "special_label": "Letterhead heading only",
-            "special_description": ""
+            "special_description": "Customized letterhead, heading only, for insertion into your correspondence"
         }
     ]
 }

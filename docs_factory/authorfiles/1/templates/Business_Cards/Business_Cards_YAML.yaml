@@ -86,7 +86,7 @@ subtitle: '{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + " • " + mg_addr
 author: George Markle
 author_id: '1'
 date: January 1, 2027
-description: Directors’ and Committee Members’ Contact Cards
+description: Directors’ and Committee Members’ Business Cards, handy when working with services vendors or on projects with homeowners.
 author_prefix: ''
 author_suffix: ''
 author_position: Director
@@ -96,7 +96,7 @@ author_omit_byline_permission: false
 toc_separate: false
 toc_float: true
 number_sections: false
-preferred_format: pdf
+preferred_format: html
 accent_color: '#5cac34'
 accent_palette:
   accent-darkest: '#294d17'

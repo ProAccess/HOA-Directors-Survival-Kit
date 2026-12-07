@@ -3071,6 +3071,17 @@
 
 <div id="app" class="b-container create-documents-layout">
     <style>
+        body.normal-mode #pubGenErrMsgTop > img:first-child[src$="processing.gif"],
+        body.normal-mode #pubGenErrMsg > img:first-child[src$="processing.gif"] {
+            float: right;
+            margin: 0 0 0 8px !important;
+        }
+
+        body.normal-mode #pubGenErrMsgTop,
+        body.normal-mode #pubGenErrMsg {
+            display: flow-root;
+        }
+
         .ai-enhance-checkbox {
             transform: scale(1.28);
             transform-origin: center;
