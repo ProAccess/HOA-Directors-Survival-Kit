@@ -92,7 +92,7 @@ include_once("./docs_factory/config.php"); // Inlude globals;
                 <div id="topOfPage" class="col-md-7 col-lg-8" style="margin-top: 15px">
                     <div class="box-photo-container">
                         <img src="images/Box-photo-1000.jpg" class="img-fluid" alt="Product box">
-                        <p class="product-photo-caption box-photo-notice">No longer shipped in this box, everything you need for creating your customized HOA document Word files is downloadable here. You provide your own binders, tabs and materials.</p>
+                        <p class="product-photo-caption box-photo-notice">No longer shipped in this box, everything you need for creating your customized HOA document Word files is online here. You provide your own binders, tabs and materials.</p>
                     </div>
                 </div>
                 <div class="col-md-5 col-lg-4" style="align-self: center">
@@ -113,7 +113,7 @@ include_once("./docs_factory/config.php"); // Inlude globals;
         <div class="row">
             <div class="text-left col-md-5 col-lg-4">
                 <h3>Practical how-to guidance for operating your homeowners association</h3>
-                <h5>You are about to create a $30,000-to-$50,000 set of manuals, forms and essential tools <em>customized for your Homeowners Association</em> — completely editable Word documents you can update any time.</h5>
+                <h5>You are about to create a $30,000-to-$50,000 set of essential tools <em>customized for your Homeowners Association</em> — completely editable Word documents you can update any time.</h5>
                 <p>A for-profit corporation could easily spend tens of thousands of dollars for operations manuals and management tools of this caliber—and then only after committing hundreds of thousands accumulating the experience and knowledge embodied within them.</p>
                 <p>See for yourself.&nbsp;&nbsp;Enter your association's profile on the convenient profiler form on this web site to create documents customized for your association.</p>
                 <p style="color:#53A551; font-style: italic; font-weight: bold;">For a limited time for members, AI fees are being covered by a donor, allowing you to create your customized documents at no cost.</p>
@@ -136,7 +136,7 @@ include_once("./docs_factory/config.php"); // Inlude globals;
                     <div id="parachute"><img src="images/Kit & parachute 1500 alpha.png" alt="Kit on parachute" width="95%" class="responsive img-fluid"></div>
                 </div>
                 <div class="col-md-5 col-lg-4">
-                    <h3>Easily create your own Directors&#8216;, Committees&#8216; and Residents&#8216; handbooks</h3>
+                    <h3>Easily create your own Directors&#8216; handbooks</h3>
                     <p id="triggerParachute">Made possible by AI, you can have the same proven management technologies used by successful businesses for your homeowners association.</p>
                     <p>Stop having to <em>reinvent the wheel.</em> Acquire essential operations
                         guides embodying decades of experience and best practices. And as the volunteer using the Kit to generate documents, you
@@ -145,7 +145,7 @@ include_once("./docs_factory/config.php"); // Inlude globals;
                         Microsoft<sup>&reg;</sup> Word<sup>&reg;</sup> format, so you can update and
                         modify them all you like to further optimize them for your association&#8212; forever!
                         Include material you&#8216;ve already developed, like rules, architectural guidelines,
-                        policies, or use the included examples to get you started. You're also encouraged to purchase binders and tabs for organizing these and existing documents, such as
+                        policies, or modify the included examples to get you started. You're also encouraged to purchase binders and tabs for organizing these and existing documents, such as
                         your (CC&amp;R&#8216;s), Bylaws, etc.</p>
                 </div>
             </div>
@@ -221,8 +221,6 @@ include_once("./docs_factory/config.php"); // Inlude globals;
     <script src="js/bootstrap-4.4.1.js"></script>
     <script>
         // Animation scripts
-
-
 
         function setTranslate(xPos, yPos, el) {
             /*el.style.transform = "translate(" + xPos + "px, " + yPos + "px)";*/

@@ -63,15 +63,16 @@ function test(name, run) {
     console.log('PASS ' + name);
 }
 
-test('registry has the requested names, abbreviations, and website logos', () => {
+test('registry has the configured names, abbreviations, and website logos', () => {
     assert.deepEqual({
         cai: settings.educationalOrganizations.cai,
         echo: settings.educationalOrganizations.echo,
     }, {
         cai: { edu_org: 'Community Associations Institute', edu_org_abbrev: 'CAI', edu_org_logo: 'logo-cai.png' },
-        echo: { edu_org: 'Educational Community of Home Owners', edu_org_abbrev: 'ECHO', edu_org_logo: 'logo-echo.png' },
+        echo: { edu_org: 'Educational Community for HOA Homeowners', edu_org_abbrev: 'ECHO', edu_org_logo: 'logo-echo.png' },
     });
-    for (const entry of Object.values(settings.educationalOrganizations)) {
+    for (const [id, entry] of Object.entries(settings.educationalOrganizations)) {
+        if (id === 'null') continue;
         const image = fs.readFileSync(path.join(root, 'images', entry.edu_org_logo));
         assert.equal(image.subarray(1, 4).toString(), 'PNG');
     }
@@ -103,6 +104,64 @@ test('identifier ignores case and surrounding spaces', () => {
     const fields = {};
     api.applyToFields(fields);
     assert.deepEqual(values(fields), expected('echo'));
+});
+
+test('null clears branding across pages and new profiles until another organization is selected', () => {
+    const first = setup('?edu_id=%20NULL%20', { HOA_EDU_ID: 'cai_bay' });
+    assert.equal(first.storage.get('HOA_EDU_ID'), 'null');
+    assert.equal(first.api.getStored().id, '');
+    const fields = {};
+    first.api.applyToFields(fields);
+    assert.deepEqual(values(fields), {
+        edu_id: '', edu_org: '', edu_org_abbrev: '', edu_org_logo: '',
+    });
+
+    const next = setup('', Object.fromEntries(first.storage));
+    assert.equal(next.api.getStored().id, '');
+    const nextFields = {};
+    next.api.applyToFields(nextFields);
+    assert.deepEqual(values(nextFields), values(fields));
+
+    const unknown = setup('?edu_id=unknown', Object.fromEntries(first.storage));
+    assert.equal(unknown.storage.get('HOA_EDU_ID'), 'null');
+    const unknownFields = {};
+    unknown.api.applyToFields(unknownFields);
+    assert.deepEqual(values(unknownFields), values(fields));
+
+    const selected = setup('?edu_id=echo', Object.fromEntries(first.storage));
+    assert.equal(selected.storage.get('HOA_EDU_ID'), 'echo');
+    assert.equal(selected.api.getStored().id, 'echo');
+    const selectedFields = {};
+    selected.api.applyToFields(selectedFields);
+    assert.deepEqual(values(selectedFields), expected('echo'));
+});
+
+test('null preserves saved profile organization and custom fields', () => {
+    for (const search of ['?edu_id=null', '']) {
+        const { api } = setup(search, { HOA_EDU_ID: 'null' });
+        const fields = {};
+        api.applyToFields(fields, { edu_id: 'cai_bay', edu_org: 'Outdated' });
+        assert.deepEqual(values(fields), expected('cai_bay'));
+        api.applyToFields(fields, { edu_org: 'Local Education Group', edu_org_abbrev: 'LEG' });
+        assert.deepEqual(values(fields), {
+            edu_id: '', edu_org: 'Local Education Group', edu_org_abbrev: 'LEG', edu_org_logo: '',
+        });
+        api.applyToFields(fields, { edu_id: 'null', edu_org: 'Local Education Group' });
+        assert.deepEqual(values(fields), {
+            edu_id: 'null', edu_org: 'Local Education Group', edu_org_abbrev: '', edu_org_logo: '',
+        });
+    }
+});
+
+test('null works for the current page when browser storage is blocked', () => {
+    const { api, warnings } = setup('?edu_id=null', {}, true);
+    const fields = {};
+    api.applyToFields(fields);
+    assert.equal(api.getStored().id, '');
+    assert.deepEqual(values(fields), {
+        edu_id: '', edu_org: '', edu_org_abbrev: '', edu_org_logo: '',
+    });
+    assert.ok(warnings.length > 0);
 });
 
 test('no URL preserves a known profile instead of the remembered identifier', () => {
@@ -334,7 +393,7 @@ test('landing page welcome uses the selected logo at 250px and stays hidden with
     const script = landingPage.slice(start + marker.length, landingPage.indexOf('</script>', start));
     assert.match(landingPage, /id="edu-org-welcome" hidden/);
     assert.match(landingPage, /id="edu-org-welcome-logo" width="250"/);
-    assert.match(landingPage, /Welcome to members of/);
+    assert.match(landingPage, /For members of/);
     assert.ok(landingPage.indexOf('id="edu-org-welcome"') < landingPage.indexOf('id="topOfPage"'));
     for (const [search, stored, blocked, expectedId] of [
         ['?edu_id=cai', {}, false, 'cai'],
@@ -343,6 +402,9 @@ test('landing page welcome uses the selected logo at 250px and stays hidden with
         ['', {}, false, ''],
         ['?edu_id=unknown', {}, false, ''],
         ['?edu_id=echo', {}, true, 'echo'],
+        ['?edu_id=null', { HOA_EDU_ID: 'cai' }, false, ''],
+        ['', { HOA_EDU_ID: 'null' }, false, ''],
+        ['?edu_id=null', {}, true, ''],
     ]) {
         const { context } = setup(search, stored, blocked);
         const elements = {

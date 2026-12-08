@@ -961,8 +961,8 @@ Registry entries currently contain `edu_org`, `edu_org_abbrev`, and
 Additional string-valued fields added to registry entries are exposed in the
 same way; use unique organization-related field names to avoid profile-field conflicts.
 
-A recognized URL identifier replaces the profile's organization as a complete
-set and is remembered in this browser. Without a recognized URL identifier,
+A recognized organization URL identifier replaces the profile's organization as
+a complete set and is remembered in this browser. Without such an identifier,
 saved profile values are restored; a recognized saved identifier refreshes the
 organization fields from the registry. Profiles without a recognized saved
 identifier retain their saved values, including blanks. Only new profiles are
@@ -971,6 +971,12 @@ Unknown identifiers are reported in the browser console and ignored. Storage
 failures are also reported; an explicit URL identifier still works for that page.
 Only `edu_id` selects an organization from the URL; names and abbreviations are
 not accepted as URL configuration.
+
+Use `?edu_id=null` to clear the browser's referral branding. This selection is
+remembered until another recognized organization is selected: the landing-page
+banner stays hidden and new profiles start without an organization instead of
+using the default. Existing saved profiles retain their own organization values,
+including when opened through the `null` link.
 
 Logo values are filenames, such as `logo-cai.png`, with website assets stored in
 the repository's root `images/` folder. Website code can use `/images/` followed

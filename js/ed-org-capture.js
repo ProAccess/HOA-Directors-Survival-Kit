@@ -55,6 +55,7 @@
 
     function getStored() {
         const id = readStoredId();
+        if (id === 'null') return { id: '' };
         return { id, ...(id ? registry[id] : {}) };
     }
 
@@ -79,10 +80,10 @@
             }
         } else {
             // A saved profile without a known edu_id is unlinked; keep its saved values exactly.
-            id = urlId || normalize(fieldsObj.edu_id.value);
-            if (!isKnown(id)) return;
+            id = (urlId === 'null' ? '' : urlId) || normalize(fieldsObj.edu_id.value);
+            if (id === 'null' || !isKnown(id)) return;
         }
-        fieldsObj.edu_id.value = id;
+        fieldsObj.edu_id.value = id === 'null' ? '' : id;
         for (const key of fieldNames) {
             if (key !== 'edu_id') fieldsObj[key].value = '';
         }

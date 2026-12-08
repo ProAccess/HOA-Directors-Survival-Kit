@@ -1021,6 +1021,7 @@ function makeConfiguredAiClient(?string $modelOverride = null, ?int $timeoutOver
 }
 
 $educational_organizations = [
+    'null' => [],
     'cai' => [
         'edu_org' => 'Community Associations Institute',
         'edu_org_abbrev' => 'CAI',
@@ -1032,7 +1033,7 @@ $educational_organizations = [
         'edu_org_logo' => 'logo-cai-bay.png',
     ],
     'echo' => [
-        'edu_org' => 'Educational Community of Homeowners',
+        'edu_org' => 'Educational Community for HOA Homeowners',
         'edu_org_abbrev' => 'ECHO',
         'edu_org_logo' => 'logo-echo.png',
     ],
