@@ -71,7 +71,7 @@ include_once("./docs_factory/config.php"); // Inlude globals;
             class="img-fluid d-block mx-auto my-3" alt="Website under construction">
         <hr>
         <div id="edu-org-welcome" hidden>
-            <p style="color:#777; font-size: smaller;">Welcome to members of...</p>
+            <p style="color:#777; font-size: smaller;">For members of</p>
             <div class="d-flex align-items-center flex-wrap my-3">
                 <!-- <span class="mr-3">Welcome, members of </span> -->
                 <img id="edu-org-welcome-logo" width="250" style="max-width: 100%; height: auto;" alt="">

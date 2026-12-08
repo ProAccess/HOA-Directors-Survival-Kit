@@ -1027,12 +1027,12 @@ $educational_organizations = [
         'edu_org_logo' => 'logo-cai.png',
     ],
     'cai_bay' => [
-        'edu_org' => 'Community Associations Institute',
-        'edu_org_abbrev' => 'CAI',
+        'edu_org' => 'Community Associations Institute, Bay Area/Central California Chapter',
+        'edu_org_abbrev' => 'CAI-BayCen',
         'edu_org_logo' => 'logo-cai-bay.png',
     ],
     'echo' => [
-        'edu_org' => 'Educational Community of Home Owners',
+        'edu_org' => 'Educational Community of Homeowners',
         'edu_org_abbrev' => 'ECHO',
         'edu_org_logo' => 'logo-echo.png',
     ],
