@@ -87,6 +87,63 @@ async function run() {
     assert.equal(messages.length, 1, 'stopped ticker cannot overwrite a later phase');
     assert.deepEqual(rowMessages, ['working', 'Assembling components and evaluating expressions...']);
 
+    const progressHelpers = section(generate, '    let processingStatusLocked = false;',
+        '    var is_author =');
+    const messageHelper = section(generate, '    function showProcessingMessage(',
+        '    // The tab switch and editor initialization');
+    let now = 0, progressTick;
+    const statusNodes = {
+        pubGenErrMsg: { innerHTML: '', style: {} },
+        pubGenErrMsgTop: { innerHTML: '', style: {} }
+    };
+    const progressScope = {
+        performance: { now: () => now },
+        setInterval: callback => { progressTick = callback; return 42; },
+        clearInterval: id => assert.equal(id, 42),
+        document: { getElementById: id => statusNodes[id], querySelectorAll: () => [] },
+        canCreateDocument: true
+    };
+    vm.runInNewContext(progressHelpers + messageHelper, progressScope);
+    progressScope.startCreateDocProgressTimer();
+    progressScope.showProcessingMessage('Extracting...');
+    assert.match(statusNodes.pubGenErrMsg.innerHTML, /Elapsed: 0s/);
+    now = 12500;
+    progressTick();
+    assert.match(statusNodes.pubGenErrMsg.innerHTML, /Elapsed: 12s/);
+    progressScope.showProcessingMessage('Assembling...', '', 'Elapsed: 0s');
+    assert.match(statusNodes.pubGenErrMsg.innerHTML, /Assembling/);
+    assert.match(statusNodes.pubGenErrMsg.innerHTML, /Elapsed: 12s/);
+    assert.equal((statusNodes.pubGenErrMsg.innerHTML.match(/Elapsed:/g) || []).length, 1);
+    progressScope.lockProcessingStatusMessage('Preparing preview...');
+    now = 21400;
+    progressTick();
+    assert.match(statusNodes.pubGenErrMsgTop.innerHTML, /Preparing preview/);
+    assert.match(statusNodes.pubGenErrMsgTop.innerHTML, /Elapsed: 21s/);
+    progressScope.clearProcessingState();
+    progressTick();
+    assert.equal(statusNodes.pubGenErrMsg.innerHTML, '', 'stopped timer cannot restore a cleared status');
+    progressScope.startCreateDocProgressTimer();
+    progressScope.showProcessingMessage('Next document...');
+    assert.match(statusNodes.pubGenErrMsg.innerHTML, /Elapsed: 0s/, 'a new document gets a fresh timer');
+    progressScope.clearProcessingState();
+
+    const statusRouteNodes = {
+        pubGenErrMsg: { innerHTML: '', style: {} },
+        pubGenErrMsgTop: { innerHTML: '', style: {} }
+    };
+    const statusRouteScope = {
+        window: { _genStatusContext: { isAuthorModeTestPublish: false } },
+        document: { getElementById: id => statusRouteNodes[id] },
+        updateErrorMessage: message => progressScope.updateErrorMessage(message),
+        console
+    };
+    progressScope.startCreateDocProgressTimer();
+    now += 9000;
+    vm.runInNewContext(`${updater}\nupdateGenerationProgressStatus('Evaluating expressions...');`, statusRouteScope);
+    assert.match(statusNodes.pubGenErrMsg.innerHTML, /Evaluating expressions/);
+    assert.match(statusNodes.pubGenErrMsg.innerHTML, /Elapsed: 9s/, 'expression progress uses the same creation timer');
+    progressScope.clearProcessingState();
+
     const generation = section(generate, '    async function genDoc2(', '    // Note: writeToEditor function');
     let evaluations = 0, includes = 0, saved = '', editorContent = '';
     const literal = '\n# Codes\n\n{assn_name}\n\n{requireOnce("part.md")}\n\n{3 + 2}\n';

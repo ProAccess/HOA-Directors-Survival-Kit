@@ -178,7 +178,7 @@ async function run() {
     const agreeEnd = generate.indexOf('function registerAgree(', agreeStart);
     assert.ok(agreeStart >= 0 && agreeEnd > agreeStart);
     assert.match(generate.slice(agreeStart, agreeEnd), /sel_pub_div\?\.dataset\?\.coverOnly === 'true' \? null : \{\s*window: HOAPreviewWindow\.reserve\(\{ compact: true \}\)/, 'non-cover creation reserves a compact window during the click');
-    assert.match(generate.slice(agreeStart, agreeEnd), /\.finally\(\(\) => previewState\?\.window\?\.closePending\(\)\)/, 'cancelled and failed creation closes the current pending reservation');
+    assert.match(generate.slice(agreeStart, agreeEnd), /\.finally\(\(\) => \{[\s\S]*?previewState\?\.window\?\.closePending\(\);[\s\S]*?\}\)/, 'cancelled and failed creation closes the current pending reservation');
     const overwriteStart = generate.indexOf("                if (!copyResult.success && copyResult.message.includes('already exists')) {");
     const overwriteEnd = generate.indexOf(" else if (!copyResult.success)", overwriteStart);
     assert.ok(overwriteStart >= 0 && overwriteEnd > overwriteStart);

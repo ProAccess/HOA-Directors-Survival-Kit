@@ -45,6 +45,10 @@ existing processing animation remains visible. Synchronization stops when the
 document opens or the pending preview is closed; popup-blocked publishing is
 unchanged. Run `node docs_factory/tests/preview_window_test.js` for coverage.
 
+When creating a document, the in-page elapsed time runs from agreement through
+the processing phases and preview preparation. A new creation starts a new timer.
+Run `node docs_factory/tests/generation_progress_test.js` for coverage.
+
 ## Editor search shortcuts
 
 On the active Edit page, Command-F (Mac) or Control-F opens our custom Find box,

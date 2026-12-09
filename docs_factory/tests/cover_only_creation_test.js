@@ -172,13 +172,14 @@ async function run() {
     let clicked;
     let inserted;
     const button = { style: {}, addEventListener: (_name, listener) => { clicked = listener; } };
-    const header = { firstChild: {}, insertBefore: element => { inserted = element; } };
+    const body = { firstChild: {}, insertBefore: element => { inserted = element; } };
     const event = {};
     let closedWith;
-    const returnStart = publish.indexOf("const body = dlgEl.querySelector('.modal-body');");
+    const returnStart = publish.indexOf("const returnButton = document.createElement('button');");
     const returnEnd = publish.indexOf('publicationCoverEditor.bind(dlgEl);', returnStart);
+    assert.ok(returnStart >= 0 && returnEnd > returnStart, 'Return button setup exists');
     vm.runInNewContext(publish.slice(returnStart, returnEnd), {
-        dlgEl: { querySelector: () => header },
+        body,
         document: { createElement: () => button },
         closeDialog: value => { closedWith = value; },
     });

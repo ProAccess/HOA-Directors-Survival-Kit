@@ -7558,6 +7558,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     }
 
                     const processingMsg = `<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> ${message}</span>`;
+                    if (statusCtx && !statusCtx.isAuthorModeTestPublish && typeof updateErrorMessage === 'function') {
+                        updateErrorMessage(processingMsg);
+                        return;
+                    }
                     if (topStatus) {
                         topStatus.style.display = '';
                         topStatus.innerHTML = processingMsg;

@@ -55,6 +55,24 @@
 
     let processingStatusLocked = false;
     let lockedProcessingHtml = '';
+    let createDocProgressStartedAt = null;
+    let createDocProgressTimer = null;
+    let createDocProgressHtml = '';
+
+    function startCreateDocProgressTimer() {
+        stopCreateDocProgressTimer();
+        createDocProgressStartedAt = performance.now();
+        createDocProgressTimer = setInterval(() => {
+            if (createDocProgressHtml) updateErrorMessage(createDocProgressHtml, true);
+        }, 1000);
+    }
+
+    function stopCreateDocProgressTimer() {
+        if (createDocProgressTimer !== null) clearInterval(createDocProgressTimer);
+        createDocProgressTimer = null;
+        createDocProgressStartedAt = null;
+        createDocProgressHtml = '';
+    }
 
     // Helper function to update both error message elements
     function updateErrorMessage(message, force = false) {
@@ -63,6 +81,13 @@
         }
 
         const hasMessage = String(message || '').trim() !== '';
+        if (createDocProgressStartedAt !== null) {
+            createDocProgressHtml = hasMessage ? message : '';
+            if (hasMessage) {
+                const elapsedSecs = Math.max(0, Math.floor((performance.now() - createDocProgressStartedAt) / 1000));
+                message += `<br><span style="color: var(--icon-color); font-size: 0.95em; margin-left: 32px; display: inline-block;">Elapsed: ${elapsedSecs}s</span>`;
+            }
+        }
 
         const bottomError = document.getElementById('pubGenErrMsg');
         const topError = document.getElementById('pubGenErrMsgTop');
@@ -427,6 +452,7 @@
         closeDialog();
         registerAgree(true); // Register agreement
 
+        startCreateDocProgressTimer();
         // Show processing message immediately (using theme color instead of red)
         const processingMsg = '<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> Processing...</span>';
         updateErrorMessage(processingMsg);
@@ -449,6 +475,7 @@
             newDocWindow = window.open("", "DocumentGeneration", `width=1,height=1,left=-3000,top=-3000,menubar=no,toolbar=no,resizable=yes,scrollbars=yes,location=no,status=no`);
             if (!newDocWindow) { // Check if window opening was blocked
                 showAlert("Pop-up blocked! Please allow pop-ups for this site to generate documents.", "Pop-up Blocked", "error");
+                stopCreateDocProgressTimer();
                 updateErrorMessage("Pop-up blocked. Please allow pop-ups.");
                 // Re-enable buttons on error
                 createButtons.forEach(btn => {
@@ -478,7 +505,10 @@
                 clearProcessingState();
                 updateErrorMessage(`Error creating document: ${error.message}`);
             })
-            .finally(() => previewState?.window?.closePending());
+            .finally(() => {
+                stopCreateDocProgressTimer();
+                previewState?.window?.closePending();
+            });
     };
 
     function registerAgree(agreed) {
@@ -493,13 +523,14 @@
 
     function showProcessingMessage(message, detailLine = '', elapsedLine = '') {
         const detailHtml = detailLine ? `<br><span style="color: var(--icon-color); font-size: 0.95em; margin-left: 32px; display: inline-block;">${detailLine}</span>` : '';
-        const elapsedHtml = elapsedLine ? `<br><span style="color: var(--icon-color); font-size: 0.95em; margin-left: 32px; display: inline-block;">${elapsedLine}</span>` : '';
+        const elapsedHtml = elapsedLine && createDocProgressStartedAt === null ? `<br><span style="color: var(--icon-color); font-size: 0.95em; margin-left: 32px; display: inline-block;">${elapsedLine}</span>` : '';
         const html = `<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> ${message}</span>${detailHtml}${elapsedHtml}`;
         updateErrorMessage(html);
     }
 
     // Helper function to clear processing message and re-enable buttons
     function clearProcessingState() {
+        stopCreateDocProgressTimer();
         unlockProcessingStatusMessage();
         // Clear processing messages
         updateErrorMessage("", true);
@@ -1505,7 +1536,8 @@
                                         ` [${failedTopics.slice(0, 3).join(', ')}${failedTopics.length > 3 ? ` +${failedTopics.length - 3} more` : ''}]` :
                                         '';
                                     const shortErr = lastError ? `; last failure: ${lastError.slice(0, 140)}${lastError.length > 140 ? '...' : ''}` : '';
-                                    renderExtractionStatus(`Analyzing governing-documents... Topic ${n}/${total}${topicLabel} (${changed} changed, ${unchanged} unchanged, ${cached} cached, ${conflicts} conflict(s), ${errors} failed topic(s)${failedTopicsLabel}, ${malformedJson} malformed JSON${waitLabel}, ${elapsedSecs}s total${shortErr})`);
+                                    const totalLabel = createDocProgressStartedAt === null ? `, ${elapsedSecs}s total` : '';
+                                    renderExtractionStatus(`Analyzing governing-documents... Topic ${n}/${total}${topicLabel} (${changed} changed, ${unchanged} unchanged, ${cached} cached, ${conflicts} conflict(s), ${errors} failed topic(s)${failedTopicsLabel}, ${malformedJson} malformed JSON${waitLabel}${totalLabel}${shortErr})`);
                                 } else if (p.phase === 'starting') {
                                     renderExtractionStatus('Analyzing governing-documents... Initializing extraction context');
                                 }
