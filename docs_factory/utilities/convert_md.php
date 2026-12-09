@@ -337,7 +337,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ] as $key => $yamlKey
             ) {
                 if (empty($coverMeta[$key]) && preg_match('/^\s*' . preg_quote($yamlKey, '/') . '\s*:\s*(.+)$/mi', $body, $mVal)) {
-                    $coverMeta[$key] = trim($mVal[1], " \"'\t");
+                    $coverMeta[$key] = trim($mVal[1], " \"'\t\r\n");
                 }
             }
         }

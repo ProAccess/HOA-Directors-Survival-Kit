@@ -21,17 +21,22 @@ function checkConversion(bool $condition, string $message): void
 }
 
 function convertFixture(string $format = 'pdf', ?string $rBinary = null, bool $authorMode = true,
-    string $input = 'Fixture.Rmd', bool $legalOptimization = false, bool $forceRebuild = false): array
+    string $input = 'Fixture.Rmd', bool $legalOptimization = false, bool $forceRebuild = false,
+    ?array $runtimeCoverPatches = null): array
 {
     global $root, $name, $sessionDir;
+    $post = ['assn_ID' => $authorMode ? '1' : $name, 'markdownFile' => "$name/$input",
+        'format' => $format, 'isAuthorMode' => $authorMode ? 'true' : 'false',
+        'legal_optimization' => $legalOptimization ? 'true' : 'false',
+        'forceRebuild' => $forceRebuild ? 'true' : 'false', 'state_abbr' => 'CA'];
+    if ($runtimeCoverPatches !== null) {
+        $post['runtime_cover_patches'] = json_encode($runtimeCoverPatches, JSON_THROW_ON_ERROR);
+    }
     $bootstrap = 'session_save_path(' . var_export($sessionDir, true) . ');'
         . 'session_id("fixture"); session_start();'
         . '$_SESSION = ["login"=>true, "uid"=>1, "author_id"=>"1", "is_author"=>true, "is_author_mode"=>true]; session_write_close();'
         . '$_SERVER["REQUEST_METHOD"]="POST"; $_SERVER["HTTP_HOST"]="proaccess:8890";'
-        . '$_POST=' . var_export(['assn_ID' => $authorMode ? '1' : $name, 'markdownFile' => "$name/$input",
-            'format' => $format, 'isAuthorMode' => $authorMode ? 'true' : 'false',
-            'legal_optimization' => $legalOptimization ? 'true' : 'false',
-            'forceRebuild' => $forceRebuild ? 'true' : 'false', 'state_abbr' => 'CA'], true) . ';'
+        . '$_POST=' . var_export($post, true) . ';'
         . 'chdir(' . var_export($root . '/docs_factory/utilities', true) . '); include "convert_md.php";';
     $stderr = tmpfile();
     $env = null;
@@ -126,6 +131,30 @@ try {
         'explicit normal conversion publishes in userfiles despite legacy author session mode');
     checkConversion(file_get_contents("$dir/Fixture.pdf") === $before,
         'normal conversion cannot replace the author workspace output');
+    mkdir("$normalDir/images-md");
+    $photo = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l3sAAAAASUVORK5CYII=', true);
+    file_put_contents("$normalDir/images-md/meadow.png", $photo);
+    $front = '<svg xmlns="http://www.w3.org/2000/svg" width="612pt" height="792pt" viewBox="0 0 612 792">'
+        . '<image href="https://old.example/docs_factory/authorfiles/1/templates/Handbook/images-md/meadow.png" width="50" height="50"/>'
+        . '<g id="hoakit-overlays"><text x="30" y="80">Template title</text></g></svg>';
+    file_put_contents("$normalDir/cover/Cover Handbook.svg", $front);
+    $url = 'https://old.example/docs_factory/authorfiles/1/templates/Handbook/cover/Cover%20Handbook.svg';
+    $yaml = str_replace('cover/front.svg', $url, fixtureYaml(false));
+    file_put_contents("$normalDir/Fixture.Rmd", str_replace("\n", "\r\n", $yaml));
+    $patches = ['front' => ['sha256' => hash('sha256', $front), 'patches' => [[
+        'path' => [1, 0],
+        'text_svg' => '<text xmlns="http://www.w3.org/2000/svg" x="30" y="80">Current association</text>'
+    ]]]];
+    $preview = convertFixture('html', null, false, 'Fixture.Rmd', false, false, $patches);
+    checkConversion($preview['success'], 'normal preview resolves a copied cover from CRLF publication metadata: ' . $preview['message']);
+    $previewHtml = file_get_contents("$normalDir/Fixture.html");
+    preg_match('/<img src="data:image\/svg\+xml;base64,([^"]+)" alt="Cover"/', $previewHtml, $coverImage);
+    $previewSvg = isset($coverImage[1]) ? base64_decode($coverImage[1], true) : false;
+    checkConversion(is_string($previewSvg) && str_contains($previewSvg, 'Current association')
+        && str_contains($previewSvg, base64_encode($photo)),
+        'normal preview displays the copied design, current profile text, and copied photo');
+    checkConversion(file_get_contents("$normalDir/cover/Cover Handbook.svg") === $front,
+        'normal preview leaves the reusable copied cover unchanged');
     $unsupported = convertFixture('docx');
     checkConversion(!$unsupported['success'] && str_contains($unsupported['message'], 'PDF and HTML publishing only'),
         'actual endpoint explicitly rejects unsupported back formats');
