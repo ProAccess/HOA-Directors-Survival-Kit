@@ -37,6 +37,47 @@ The official administrator instructions are in the
 One-time setup, recovery, retention and regression checks are in its companion
 [Server Deployment Technical Reference](../authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/admin/Server_Deployment_Technical_Reference.md#live-catalog-publishing).
 
+## Abandoned test fixtures
+
+Daily housekeeping also removes project-root directories matching
+`.catalog-freeze-` or `.catalog-submit-` followed by 12 lowercase hexadecimal
+characters, or `.package-manifest-` followed by 16. It requires at least 24 hours
+since the newest modification anywhere in the directory and skips active test
+locks and root symbolic links. Links inside expired fixtures are unlinked, never
+followed. Removal failures fail housekeeping explicitly.
+
+The tests still remove their fixtures immediately on completion. This retention
+is a safety net for interrupted runs, including on developer machines; it does
+not change retention of test-published documents. Production already schedules
+housekeeping daily. On a developer machine, run
+`php docs_factory/utilities/housekeeping.php` or schedule it locally to obtain
+periodic cleanup. Run `php docs_factory/tests/housekeeping_test.php` for coverage.
+
+The local macOS development machine uses
+`~/Library/LaunchAgents/org.hoakit.housekeeping.plist` to run daily at noon
+and when the agent loads at login. It runs MAMP PHP in the project directory with
+`APP_ENV=development`; output and errors go to
+`~/Library/Logs/HOAKit/housekeeping.log` and `housekeeping-error.log`.
+The user must be logged in, and MAMP's database must be available for a complete
+run. Update the agent's paths when moving the checkout or upgrading MAMP PHP.
+Local private retirement storage is configured in `.env` and the agent as
+`~/Library/Application Support/HOAKit/retirements`, outside the website with
+directory permissions `0700`.
+
+On macOS in `APP_ENV=development`, an administrator opening the app is prompted
+when the schedule is missing, its PHP/checkout paths are stale, protected storage
+is missing, or the last run failed. **Not now** makes no changes.
+**Install and verify** recreates protected storage and the daily noon LaunchAgent,
+then waits up to two minutes for the first run to exit successfully. Failures are
+shown explicitly with the local log location. MAMP must run as the Mac user who
+owns the checkout and has a logged-in GUI session; installation never uses sudo.
+Missing or obsolete local private-storage paths default to the current user's
+Library folder without creating anything until approval. Existing retirement
+archives must still be restored from backup. Production has no recovery prompt
+and keeps its existing server scheduler and private-storage configuration.
+Run `php docs_factory/tests/local_housekeeping_test.php` and
+`node docs_factory/tests/local_housekeeping_ui_test.js` for regression checks.
+
 ## Publication preview progress
 
 While Publish prepares an HTML or PDF document, its reserved Preview window

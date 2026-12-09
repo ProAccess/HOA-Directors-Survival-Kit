@@ -196,6 +196,12 @@ function resolveAppProtocol(?string $host): string
 if (!defined('APP_ENV')) {
     define('APP_ENV', trim((string)(getenv('APP_ENV') ?: 'development')));
 }
+if (APP_ENV === 'development' && PHP_OS_FAMILY === 'Darwin'
+    && function_exists('posix_geteuid') && posix_geteuid() !== 0
+    && !is_dir((string)getenv('CATALOG_RETIREMENT_PRIVATE_DIR'))) {
+    require_once __DIR__ . '/utilities/local_housekeeping.php';
+    putenv('CATALOG_RETIREMENT_PRIVATE_DIR=' . LocalHousekeeping::defaultPrivateRoot());
+}
 if (!defined('TURNSTILE_SITE_KEY')) {
     define('TURNSTILE_SITE_KEY', trim((string)(getenv('TURNSTILE_SITE_KEY') ?: '')));
 }

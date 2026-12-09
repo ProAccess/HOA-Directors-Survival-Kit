@@ -4,6 +4,10 @@ require_once dirname(__DIR__) . '/utilities/package_publish.php';
 
 $root = dirname(__DIR__, 2) . '/.package-manifest-' . bin2hex(random_bytes(8));
 mkdir($root);
+$fixtureLock = fopen("$root/.test-active.lock", 'x+');
+if (!$fixtureLock || !flock($fixtureLock, LOCK_EX)) {
+    throw new RuntimeException('Cannot lock package manifest test fixture.');
+}
 mkdir($root . '/Binder');
 $publish_config = [];
 function getFileOperationBasePath($authorId)
@@ -509,4 +513,5 @@ try {
         $item->isDir() ? rmdir($item->getPathname()) : unlink($item->getPathname());
     }
     rmdir($root);
+    fclose($fixtureLock);
 }

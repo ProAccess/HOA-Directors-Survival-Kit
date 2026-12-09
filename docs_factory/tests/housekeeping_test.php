@@ -1,7 +1,7 @@
 <?php
 /**
  * Daily housekeeping (docs_factory/utilities/housekeeping.php): removes only expired
- * generated files, and nothing on a developer machine unless configured.
+ * generated files and abandoned test fixtures, preserving active runs.
  *
  *     php docs_factory/tests/housekeeping_test.php
  */
@@ -92,6 +92,72 @@ try {
         && housekeepingDebugSnapshots(["$sandbox/authorfiles"], 1800, $now)['items'] === 0
         && is_file("$template/Frozen.pdf") && is_file("$template/Frozen_pre-optimized.md"), 'ordinary housekeeping preserves frozen development files');
     unset($GLOBALS['housekeeping_retirement_folders']);
+
+    $fixturesRoot = "$sandbox/project";
+    mkdir($fixturesRoot);
+    $expired = $now - 86401;
+    foreach (['.catalog-freeze-aaaaaaaaaaaa', '.catalog-submit-bbbbbbbbbbbb', '.package-manifest-cccccccccccccccc'] as $name) {
+        $make("$fixturesRoot/$name/fixture.txt", $expired);
+        touch("$fixturesRoot/$name", $expired);
+    }
+    $stale = "$fixturesRoot/.catalog-submit-bbbbbbbbbbbb";
+    $make("$stale/.test-active.lock", $expired, '');
+    touch($stale, $expired);
+    $recent = "$fixturesRoot/.catalog-freeze-dddddddddddd";
+    $make("$recent/nested/recent.txt", $now - 60);
+    touch("$recent/nested", $expired);
+    touch($recent, $expired);
+    $boundary = "$fixturesRoot/.catalog-submit-eeeeeeeeeeee";
+    $make("$boundary/fixture.txt", $now - 86400);
+    touch($boundary, $now - 86400);
+    $active = "$fixturesRoot/.package-manifest-ffffffffffffffff";
+    $make("$active/.test-active.lock", $expired, '');
+    $activeLock = fopen("$active/.test-active.lock", 'r+');
+    if (!$activeLock || !flock($activeLock, LOCK_EX)) {
+        throw new RuntimeException('Cannot lock active fixture for housekeeping test.');
+    }
+    touch($active, $expired);
+    $make("$fixturesRoot/.catalog-freeze-not-a-test/fixture.txt", $expired);
+    $make("$fixturesRoot/nested/.catalog-freeze-111111111111/fixture.txt", $expired);
+    $make("$fixturesRoot/.catalog-submit-222222222222", $expired);
+    symlink($template, "$fixturesRoot/.catalog-freeze-333333333333");
+    try {
+        clearstatcache();
+        $fixtures = housekeepingTestFixtures($fixturesRoot, $now);
+        $check($fixtures['items'] === 3 && $fixtures['bytes'] === 3
+            && !is_dir($stale), 'all three exact expired fixture patterns removed, including abandoned locks');
+        $check(is_dir($recent) && is_dir($boundary), 'newest nested change and exact 24-hour boundary protect fixtures');
+        $check(is_dir($active), 'locked active fixture survives even when older than 24 hours');
+        $check(is_file("$template/Directors Handbook.md")
+            && is_link("$fixturesRoot/.catalog-freeze-333333333333"),
+            'fixture links never remove or traverse external targets');
+        $check(is_dir("$fixturesRoot/.catalog-freeze-not-a-test")
+            && is_dir("$fixturesRoot/nested/.catalog-freeze-111111111111")
+            && is_file("$fixturesRoot/.catalog-submit-222222222222"),
+            'unmatched names, nested fixtures and matching regular files preserved');
+    } finally {
+        fclose($activeLock);
+    }
+    $check(housekeepingTestFixtures($fixturesRoot, $now)['items'] === 1 && !is_dir($active),
+        'released expired test lock permits later cleanup');
+    $linkRoot = "$sandbox/link-project";
+    $linkedFixture = "$linkRoot/.catalog-submit-555555555555";
+    mkdir($linkedFixture, 0700, true);
+    symlink($template, "$linkedFixture/outside");
+    $check(housekeepingTestFixtures($linkRoot, $now + 2 * 86400)['items'] === 1
+        && is_file("$template/Directors Handbook.md"),
+        'expired fixture containing a directory link is removed without touching its target');
+    $invalidLock = "$fixturesRoot/.catalog-freeze-444444444444";
+    mkdir("$invalidLock/.test-active.lock", 0700, true);
+    touch("$invalidLock/.test-active.lock", $expired);
+    touch($invalidLock, $expired);
+    try {
+        housekeepingTestFixtures($fixturesRoot, $now);
+        throw new RuntimeException('Invalid fixture lock was silently ignored.');
+    } catch (RuntimeException $error) {
+        $check(str_contains($error->getMessage(), 'Cannot open test fixture lock') && is_dir($invalidLock),
+            'invalid lock fails explicitly without deleting the fixture');
+    }
     require 'docs_factory/config.php';
 
     $check(($publish_config['cleanup_config']['test_output_days'] ?? null) === (APP_ENV === 'production' ? 60 : 0),

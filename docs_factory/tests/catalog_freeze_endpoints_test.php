@@ -6,6 +6,11 @@ require 'vendor/autoload.php';
 require 'docs_factory/utilities/publication_retirement.php';
 require 'docs_factory/utilities/shared_content.php';
 $sandbox = getcwd() . '/.catalog-freeze-' . bin2hex(random_bytes(6));
+mkdir($sandbox, 0700);
+$fixtureLock = fopen("$sandbox/.test-active.lock", 'x+');
+if (!$fixtureLock || !flock($fixtureLock, LOCK_EX)) {
+    throw new RuntimeException('Cannot lock catalog freeze test fixture.');
+}
 mkdir("$sandbox/authorfiles/77/templates/Frozen", 0700, true);
 mkdir("$sandbox/authorfiles/77/templates/Other", 0700, true);
 mkdir("$sandbox/authorfiles/77/templates/Ready", 0700, true);
@@ -171,4 +176,5 @@ try {
     echo "$passed endpoint checks passed; frozen source unchanged.\n";
 } finally {
     removeCatalogDeletionTree($sandbox);
+    fclose($fixtureLock);
 }

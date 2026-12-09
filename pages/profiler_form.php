@@ -51,6 +51,11 @@ use HOAKit\TemplateExpressionHandler;
 
 // Initialize Symfony Expression Handler for enhanced template processing
 $templateExpressionHandler = new TemplateExpressionHandler();
+$localHousekeepingEnabled = APP_ENV === 'development' && PHP_OS_FAMILY === 'Darwin'
+    && !empty($_SESSION['login']) && (int)($_SESSION['user_type'] ?? 0) === USER_TYPE_ADMIN;
+if ($localHousekeepingEnabled) {
+    $_SESSION['local_housekeeping_csrf'] ??= bin2hex(random_bytes(32));
+}
 ?>
 
 <!DOCTYPE html>
@@ -97,6 +102,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
     <script src="../js/jquery-3.5.1.min.js"></script> <!-- Still required -->
     <script src="/js/session-monitor.js"></script> <!-- Session timeout monitoring -->
+    <?php if ($localHousekeepingEnabled): ?>
+    <script>
+        window.HOA_LOCAL_HOUSEKEEPING = <?php echo json_encode([
+            'csrf' => $_SESSION['local_housekeeping_csrf'],
+        ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
+    </script>
+    <script src="/js/local-housekeeping.js?v=<?php echo filemtime(__DIR__ . '/../js/local-housekeeping.js'); ?>"></script>
+    <?php endif; ?>
     <script src="../js/popper.min.js"></script> <!-- Must be loaded before bootstrap.min.js -->
     <script src="../js/bootstrap-4.4.1.js"></script> <!-- Bootstrap-Vue requires bootstrap -->
 
@@ -13928,6 +13941,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     applyThemeColors(isAuthorMode);
 
                     console.log('initializeAuthorMode completed successfully');
+                    if (window.HOALocalHousekeeping) {
+                        await window.HOALocalHousekeeping.check();
+                    }
                 } catch (error) {
                     console.error('Error in initializeAuthorMode:', error);
                     showAlert(error.message, 'Workspace initialization failed', 'error');

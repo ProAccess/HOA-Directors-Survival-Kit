@@ -200,6 +200,11 @@ try {
     Db::fetchOne("SELECT RELEASE_LOCK('hoakit-author-1') released");
     Db::fetchOne("SELECT RELEASE_LOCK('hoakit-author-2') released");
     $sandbox = getcwd() . '/.catalog-submit-' . bin2hex(random_bytes(6));
+    mkdir($sandbox, 0700);
+    $fixtureLock = fopen("$sandbox/.test-active.lock", 'x+');
+    if (!$fixtureLock || !flock($fixtureLock, LOCK_EX)) {
+        throw new RuntimeException('Cannot lock catalog submission test fixture.');
+    }
     $package = $sandbox . '/authorfiles/1/templates/Binder/1_Binder';
     mkdir($package, 0777, true);
     mkdir($sandbox . '/publications', 0777, true);
@@ -473,6 +478,7 @@ include "docs_factory/utilities/publish_to_catalog.php";
             $item->isDir() ? rmdir($item->getPathname()) : unlink($item->getPathname());
         }
         rmdir($sandbox);
+        fclose($fixtureLock);
     }
 
     echo "\nC: Create Documents catalog\n";

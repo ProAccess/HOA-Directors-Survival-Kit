@@ -8,6 +8,8 @@
  *     default on developer machines (APP_ENV other than 'production').
  *   - HTML download packages (documents/temp/html_pkg_*) older than temp_file_max_age.
  *   - *_pre-optimized.md debug snapshots older than test_debug_file_max_age.
+ *   - Abandoned project-root catalog/packaging test fixtures older than 24 hours;
+ *     active test locks and symbolic links are preserved.
  *   - Due publication retirements and failed-cleanup retries; active development
  *     folders are protected from ordinary output/debug retention.
  *
@@ -39,11 +41,13 @@ function housekeepingNewest(string $path): int
 }
 
 /** Deletes a file, or a folder and its contents, without following links. Returns bytes freed. */
-function housekeepingRemove(string $path): int
+function housekeepingRemove(string $path, bool $strict = false): int
 {
     if (is_link($path) || !is_dir($path)) {
         $bytes = is_link($path) ? 0 : (int)@filesize($path);
-        return @unlink($path) ? $bytes : 0;
+        if (@unlink($path)) return $bytes;
+        if ($strict) throw new RuntimeException("Failed to remove housekeeping file: $path");
+        return 0;
     }
     $bytes = 0;
     $items = new RecursiveIteratorIterator(
@@ -53,14 +57,56 @@ function housekeepingRemove(string $path): int
     foreach ($items as $item) {
         $itemPath = $item->getPathname();
         if ($item->isDir() && !$item->isLink()) {
-            @rmdir($itemPath);
+            if (!@rmdir($itemPath) && $strict) {
+                throw new RuntimeException("Failed to remove housekeeping directory: $itemPath");
+            }
         } else {
             $bytes += $item->isLink() ? 0 : (int)$item->getSize();
-            @unlink($itemPath);
+            if (!@unlink($itemPath) && $strict) {
+                throw new RuntimeException("Failed to remove housekeeping file: $itemPath");
+            }
         }
     }
-    @rmdir($path);
+    if (!@rmdir($path) && $strict) {
+        throw new RuntimeException("Failed to remove housekeeping directory: $path");
+    }
     return $bytes;
+}
+
+/** Removes only expired, inactive test fixtures directly under the project root. */
+function housekeepingTestFixtures(string $projectRoot, int $now): array
+{
+    $result = ['items' => 0, 'bytes' => 0];
+    foreach (new FilesystemIterator($projectRoot, FilesystemIterator::SKIP_DOTS) as $entry) {
+        if ($entry->isLink() || !$entry->isDir()
+            || !preg_match('/^\.(?:catalog-(?:freeze|submit)-[a-f0-9]{12}|package-manifest-[a-f0-9]{16})$/D', $entry->getFilename())) {
+            continue;
+        }
+        $path = $entry->getPathname();
+        if (housekeepingNewest($path) >= $now - 86400) continue;
+        $lockPath = "$path/.test-active.lock";
+        if (is_link($lockPath)) continue;
+        $lock = null;
+        try {
+            if (file_exists($lockPath)) {
+                if (!is_file($lockPath) || !($lock = @fopen($lockPath, 'r+'))) {
+                    throw new RuntimeException("Cannot open test fixture lock: $lockPath");
+                }
+                $wouldBlock = 0;
+                if (!flock($lock, LOCK_EX | LOCK_NB, $wouldBlock)) {
+                    if ($wouldBlock) continue;
+                    throw new RuntimeException("Cannot acquire test fixture lock: $lockPath");
+                }
+            }
+            clearstatcache();
+            if (is_link($path) || housekeepingNewest($path) >= $now - 86400) continue;
+            $result['bytes'] += housekeepingRemove($path, true);
+            $result['items']++;
+        } finally {
+            if (is_resource($lock)) fclose($lock);
+        }
+    }
+    return $result;
 }
 
 /**
@@ -197,6 +243,8 @@ if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
     require_once __DIR__ . '/publication_retirement.php';
     $settings = $publish_config['cleanup_config'] ?? [];
     $now = time();
+    $fixtures = housekeepingTestFixtures(dirname(__DIR__, 2), $now);
+    echo "Abandoned test fixtures: removed {$fixtures['items']} item(s), " . housekeepingSize($fixtures['bytes']) . ".\n";
     $auditRemoved = \HOAKit\AI\AiUsageAudit::prune();
     echo "AI usage audit: removed {$auditRemoved} record(s) older than one year (UTC).\n";
     $days = (int)($settings['test_output_days'] ?? 0);
@@ -224,8 +272,8 @@ if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
         ? "Test-publish output older than $days days: removed {$outputs['items']} item(s), " . housekeepingSize($outputs['bytes']) . ".\n"
         : "Test-publish output is kept on this machine (test_output_days is 0).\n";
     echo "HTML download packages: removed {$packages['items']}. Debug snapshots: removed {$snapshots['items']}.\n";
-    $freed = $outputs['bytes'] + $packages['bytes'] + $snapshots['bytes'];
-    echo "Cleanup complete: " . ($outputs['items'] + $packages['items'] + $snapshots['items']) . " item(s) removed, "
+    $freed = $outputs['bytes'] + $packages['bytes'] + $snapshots['bytes'] + $fixtures['bytes'];
+    echo "Cleanup complete: " . ($outputs['items'] + $packages['items'] + $snapshots['items'] + $fixtures['items']) . " item(s) removed, "
         . housekeepingSize($freed) . " freed.\n";
     exit($retirements['failed'] > 0 ? 1 : 0);
 }
