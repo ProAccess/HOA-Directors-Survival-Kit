@@ -21,7 +21,7 @@ include_once("./docs_factory/config.php"); // Inlude globals;
     <title>Directors' Survival Kit</title>
     <link href="css/bootstrap-4.4.1.css" rel="stylesheet" type="text/css">
     <link href="css/style_sheet.css" rel="stylesheet" type="text/css">
-    <?php require __DIR__ . '/docs_factory/educational_org_config.php'; ?>
+    <?php require __DIR__ . '/pages/educational_org_bootstrap.php'; ?>
     <meta NAME="description" CONTENT="Word files and materials for producing customized Homeowners Association handbooks and management tools -- a 'Must-Have' for associations.">
     <meta NAME="keywords" CONTENT="homeowners association, home owner association, homeowners association software, hoa, cc&r, guide, rules, policy, manage, ProAccess">
     <style>

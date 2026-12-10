@@ -4,12 +4,15 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync('js/local-housekeeping.js', 'utf8');
 
-function fixture(statuses) {
+function fixture(statuses, mode = 'author') {
     const calls = [];
     const dialogs = [];
     const alerts = [];
     let closed = 0;
-    const window = { HOA_LOCAL_HOUSEKEEPING: { csrf: 'fixture-csrf' } };
+    const window = {
+        HOA_LOCAL_HOUSEKEEPING: { csrf: 'fixture-csrf' },
+        HOA_WORKSPACE_BOOTSTRAP: { mode }
+    };
     vm.runInNewContext(source, {
         window,
         document: { getElementById: () => null },
@@ -31,7 +34,17 @@ function fixture(statuses) {
 }
 
 async function run() {
-    let test = fixture([{ success: true, needsRepair: false, running: false, lastExit: 0 }]);
+    let test = fixture([], 'normal');
+    await test.api.check();
+    assert.equal(test.calls.length, 0, 'normal mode does not request housekeeping status');
+    assert.equal(test.dialogs.length, 0);
+    assert.equal(test.alerts.length, 0);
+
+    const profilePage = fs.readFileSync('pages/profiler_form.php', 'utf8');
+    assert.match(profilePage, /\$localHousekeepingEnabled\s*=\s*APP_ENV === 'development'[\s\S]*?USER_TYPE_ADMIN\s*&&\s*hoaIsAuthorMode\(\);/,
+        'normal mode does not receive housekeeping configuration or script');
+
+    test = fixture([{ success: true, needsRepair: false, running: false, lastExit: 0 }]);
     await test.api.check();
     assert.equal(test.dialogs.length, 0);
     assert.equal(test.calls.length, 1);
@@ -73,7 +86,7 @@ async function run() {
     await test.api.check();
     assert.equal(test.dialogs.length, 0);
     assert.equal(test.alerts[0][0], 'Not authorized');
-    console.log('PASS developer approval, healthy schedule, first-run verification, failed-run retry and explicit errors');
+    console.log('PASS normal-mode isolation, developer approval, first-run verification and explicit errors');
 }
 
 run().catch(error => { console.error(error); process.exitCode = 1; });

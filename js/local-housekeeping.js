@@ -24,11 +24,13 @@
 
     window.HOALocalHousekeeping = {
         async check() {
+            if (window.HOA_WORKSPACE_BOOTSTRAP?.mode !== 'author') return;
             try {
                 const status = await request('status');
                 const failed = !status.running && status.lastExit !== null && status.lastExit !== 0;
                 if (!status.needsRepair && !failed) return;
                 await waitForDialog();
+                if (window.HOA_WORKSPACE_BOOTSTRAP?.mode !== 'author') return;
                 showDialog({
                     modal: true,
                     title: 'Restore local housekeeping?',
@@ -42,6 +44,7 @@
             } catch (error) {
                 console.error('Local housekeeping check failed:', error);
                 await waitForDialog();
+                if (window.HOA_WORKSPACE_BOOTSTRAP?.mode !== 'author') return;
                 showAlert(error.message, 'Local housekeeping check failed', 'error');
             }
         },

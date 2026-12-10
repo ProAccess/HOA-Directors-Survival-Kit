@@ -297,7 +297,7 @@ test('clearStored removes the identifier and permits the default again', () => {
 
 test('real profile assignment integrates registry fields on every profile load', () => {
     const page = fs.readFileSync(path.join(root, 'pages/profiler_form.php'), 'utf8');
-    assert.ok(page.indexOf('window.HOA_CONFIG =') < page.indexOf("require __DIR__ . '/../docs_factory/educational_org_config.php'"));
+    assert.ok(page.indexOf('window.HOA_CONFIG =') < page.indexOf("require __DIR__ . '/educational_org_bootstrap.php'"));
     assert.match(page, /hoaEdOrgCapture\.applyToFields\(fields\);/);
     const start = page.indexOf('function assignFields(data)');
     const end = page.indexOf('//=============== Test Profile Management', start);
@@ -329,17 +329,17 @@ test('real profile assignment integrates registry fields on every profile load',
 });
 
 test('all active capture pages supply the shared registry before loading the helper', () => {
-    const partial = fs.readFileSync(path.join(root, 'docs_factory/educational_org_config.php'), 'utf8');
+    const partial = fs.readFileSync(path.join(root, 'pages/educational_org_bootstrap.php'), 'utf8');
     assert.ok(partial.indexOf('window.HOA_CONFIG.educationalOrganizations =') < partial.indexOf('<script src="/js/ed-org-capture.js?'));
     assert.ok(partial.indexOf('<script src="/js/ed-org-field-edits.js?') < partial.indexOf('<script src="/js/ed-org-capture.js?'));
     for (const file of ['index.php', 'pages/profiler_form.php']) {
         const page = fs.readFileSync(path.join(root, file), 'utf8');
-        assert.match(page, /require __DIR__ .*educational_org_config\.php/);
+        assert.match(page, /require __DIR__ .*educational_org_bootstrap\.php/);
         assert.doesNotMatch(page, /<script src="\/js\/ed-org-capture.js"/);
     }
     const rendered = execFileSync(php, ['-r',
         config.slice(registryStart, registryEnd)
-        + 'include ' + JSON.stringify(path.join(root, 'docs_factory/educational_org_config.php')) + ';'
+        + 'include ' + JSON.stringify(path.join(root, 'pages/educational_org_bootstrap.php')) + ';'
     ], { encoding: 'utf8' });
     const inline = rendered.slice(rendered.indexOf('<script>') + '<script>'.length, rendered.indexOf('</script>'));
     const context = vm.createContext({ window: {} });

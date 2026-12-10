@@ -59,7 +59,9 @@ _Archived items/
 !docs_factory/gendocs/render_check/render_check.Rmd
 ~$*.*
 *deprecated*.*
-Documentation/Construction_Notes
+Documentation/Construction_Notes/
+Documentation-Private/
+work-area/
 Debug log.txt
 
 # Additional patterns for test and copy files

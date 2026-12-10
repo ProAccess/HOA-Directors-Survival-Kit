@@ -52,7 +52,8 @@ use HOAKit\TemplateExpressionHandler;
 // Initialize Symfony Expression Handler for enhanced template processing
 $templateExpressionHandler = new TemplateExpressionHandler();
 $localHousekeepingEnabled = APP_ENV === 'development' && PHP_OS_FAMILY === 'Darwin'
-    && !empty($_SESSION['login']) && (int)($_SESSION['user_type'] ?? 0) === USER_TYPE_ADMIN;
+    && !empty($_SESSION['login']) && (int)($_SESSION['user_type'] ?? 0) === USER_TYPE_ADMIN
+    && hoaIsAuthorMode();
 if ($localHousekeepingEnabled) {
     $_SESSION['local_housekeeping_csrf'] ??= bin2hex(random_bytes(32));
 }
@@ -1618,7 +1619,7 @@ if ($localHousekeepingEnabled) {
         var isDocGenerated = false;
         var formVerifiedAtLeastOnce = false; // Flag to indicate form has been verified at least once
     </script>
-    <?php require __DIR__ . '/../docs_factory/educational_org_config.php'; ?>
+    <?php require __DIR__ . '/educational_org_bootstrap.php'; ?>
 
     <!-- ================================================================
          SECTION 2: HTML STRUCTURE & NAVIGATION

@@ -64,9 +64,11 @@ Local private retirement storage is configured in `.env` and the agent as
 `~/Library/Application Support/HOAKit/retirements`, outside the website with
 directory permissions `0700`.
 
-On macOS in `APP_ENV=development`, an administrator opening the app is prompted
+On macOS in `APP_ENV=development`, an administrator opening an Author Mode
+window is prompted
 when the schedule is missing, its PHP/checkout paths are stale, protected storage
 is missing, or the last run failed. **Not now** makes no changes.
+Normal Mode never shows this developer housekeeping prompt, even for an administrator.
 **Install and verify** recreates protected storage and the daily noon LaunchAgent,
 then waits up to two minutes for the first run to exit successfully. Failures are
 shown explicitly with the local log location. MAMP must run as the Mac user who
@@ -469,11 +471,10 @@ assignments rather than evaluating them again in JavaScript.
 Run `node docs_factory/tests/financial_runtime_values_test.js` and
 `php docs_factory/tests/financial_runtime_values_test.php` for runtime and reserve
 reconciliation regressions.
-See the financial examples guide for usage and
-[the shared form editor plan](Template_Settings_Form_Editor_Plan.md) for the visual
-definition editor, author-workspace permissions, backup recovery, and
-administrator-only profile inspection/local preview. Live profile-definition
-saving remains disabled. Run `php docs_factory/tests/form_definition_editor_test.php`
+See the financial examples guide for usage. The visual definition editor supports
+author-workspace permissions, backup recovery, and administrator-only profile
+inspection/local preview. Live profile-definition saving remains disabled.
+Run `php docs_factory/tests/form_definition_editor_test.php`
 and `node docs_factory/tests/profile_definition_adapter_test.js`.
 The profile definition's partially implemented `setup` section remains active for
 association identity and common appearance defaults; the settings form does not edit it.
@@ -490,7 +491,7 @@ application windows and clears their working state.
 Deploy these server and client changes together. Existing open pages must reload
 before mode-sensitive operations; they receive an explicit reload error rather
 than falling back to shared session mode. No database or document migration is
-required. See [the implementation plan](./multiwindow-mode-isolation-plan.md).
+required.
 
 Run `node docs_factory/tests/workspace_context_test.js` and
 `php docs_factory/tests/request_context_test.php`. The browser regression in
@@ -1036,18 +1037,16 @@ configured MAMP installation.
 
 ## Documentation structure
 
-This folder holds internal engineering documentation only — deployment specs, schemas,
-diagrams, implementation notes, and the jurisdiction rollout research workbench. It is never
-published and nothing here is mirrored anywhere.
+This folder holds engineering documentation, schemas, diagrams, and the jurisdiction
+rollout research workbench. Historical working notes are archived separately in
+`docs_factory/Documentation-Private/` on the development machine.
 
 The two published guides (Authors Guide, Administrators Guide) are **not** in this folder.
 They live directly in the `HOA_Directors_Survival_Kit` author template, which is their single
 source of truth — see "The Two Published Guides" below.
 
-* **internal/** — Never published: deployment specs, schemas, and implementation notes.
 * **AI_Jurisdiction_Context_Engine_Rollout/** — Developer workbench **data**, not documentation: research queues, batch manifests, prompt packs, source registers, verification reports. Read and written by `legal_maint.php`,   `admin_legal_packages.php`, and several CLI utilities, which hardcode this path — do not move or archive it.
 * **Template_Expression_QA/** — Regression fixtures for template expression evaluation (for example,   `ifThenElse`).
-* **Construction_Notes/** — In-progress and historical development notes. Not final documentation.
 
 ## The Two Published Guides
 
@@ -1282,7 +1281,8 @@ When material from an older or duplicate document is folded into a canonical cha
 
 ## Guidelines
 
-* Place all new construction/architecture notes in the `Construction_Notes/` subfolder.
+* Keep durable, current technical references here; use the local
+  `Documentation-Private/Construction_Notes/` archive for internal working notes.
 * Use clear, descriptive filenames for all documents.
 * When a feature is finalized, migrate its documentation to a top-level .md file or integrate into the comprehensive system manual.
-* Keep machine-readable specs (JSON Schema, sample payloads) at the top level of `Documentation/` unless they are experimental, in which case store them in `Construction_Notes/`.
+* Keep machine-readable specs (JSON Schema, sample payloads) at the top level of `Documentation/` unless they are experimental, in which case use the local construction-notes archive.
