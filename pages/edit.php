@@ -1025,6 +1025,7 @@ if ($inlineSymbolDefault === false) {
                         <a href="#" onclick="event.preventDefault(); showFileManager(); return false;">File Manager</a>
                         <hr>
                         <a href="#" onclick="event.preventDefault(); handleNewPublicationFromMain(); return false;">New Publication</a>
+                        <a href="#" id="mainNewPublicationVariantMenuItem" style="display: none;" onclick="event.preventDefault(); handleNewPublicationVariantFromMain(); return false;">New Publication Variant...</a>
                         <a href="#" onclick="event.preventDefault(); handleNewFileFromMain(); return false;">New Markdown Doc</a>
                         <hr>
                         <a href="#" onclick="event.preventDefault(); handleOpenFromMain(); return false;">Open</a>
@@ -6068,6 +6069,32 @@ setTimeout(() => {
             return null;
         }
 
+        function getTemplateImagePickerRoot() {
+            const file = (HOAWorkspaceStorage.getItem('currentPathFile') || '')
+                .replace(/^\/+/, '').replace(/^(?:(?:templates|documents)\/)+/, '');
+            const parts = file.split('/');
+            if (parts.length < 2 || !parts[0] || parts.some(part => part === '.' || part === '..')) {
+                return null;
+            }
+            return parts[0] + '/';
+        }
+
+        async function showTemplateImagePicker() {
+            const root = getTemplateImagePickerRoot();
+            if (!root) throw new Error('Open a file in a template before choosing its images.');
+            const userId = getAssnID();
+            const listing = await getFileList(userId, root);
+            if (listing.error) throw new Error(listing.error);
+            const imagesFolder = (listing.files || []).find(file => file.name === 'images-md');
+            if (imagesFolder && (imagesFolder.type !== 'directory' || imagesFolder.is_symlink)) {
+                throw new Error('The template images-md path is not a regular folder.');
+            }
+            if (!imagesFolder) {
+                alert('This template has no images-md folder yet. Browse another image folder or upload an image to create it.');
+            }
+            await openFileBrowser(userId, imagesFolder ? root + 'images-md/' : root, null, 'template_image_selection');
+        }
+
         // Show the image selection dialog for project folders
         async function showImageSelectionDialog(source = null, options = {}) {
             try {
@@ -6093,6 +6120,10 @@ setTimeout(() => {
                 if (source === 'shared') {
                     await HOASharedContent.showLibraryImagePicker();
                     return;
+                }
+                if (source === 'template' && document.body.classList.contains('author-mode') && !window.imagePickerOverride) {
+                    await showTemplateImagePicker();
+                    return true;
                 }
                 // Check if this is a temp workspace or untitled workspace - if so, skip HOA_CONFIG dependency
                 const pathFile = HOAWorkspaceStorage.getItem("currentPathFile") || "";
@@ -6124,7 +6155,6 @@ setTimeout(() => {
                 if (currentPathFile && currentPathFile.includes('/')) {
                     pathForAPI = currentPathFile.substring(0, currentPathFile.lastIndexOf('/') + 1);
                 }
-
                 // Call server-side API for reliable path determination
                 // Provide fallback URL for temp workspaces and untitled workspace
                 let apiUrlBase = window.HOA_CONFIG?.url_base;
@@ -6688,6 +6718,10 @@ setTimeout(() => {
                         let pathForAPI = currentPath;
                         if (currentPathFile && currentPathFile.includes('/')) {
                             pathForAPI = currentPathFile.substring(0, currentPathFile.lastIndexOf('/') + 1);
+                        }
+                        if (pickerDialog.dataset.templateImagePicker === 'true') {
+                            pathForAPI = getTemplateImagePickerRoot();
+                            if (!pathForAPI) throw new Error('Open a file in a template before uploading an image.');
                         }
 
                         // Call server-side API for reliable path determination
@@ -8781,6 +8815,9 @@ setTimeout(() => {
             } else if (mode === 'publication_download_selection') {
                 dialogTitle = "Select download file";
                 moveMessageHTML = `<div style="padding:5px 0 10px;">Select PDF (.pdf) or Word (.docx) file for user to download:</div>`;
+            } else if (mode === 'template_image_selection') {
+                dialogTitle = "Select Image to Insert";
+                moveMessageHTML = `<div style="padding:5px 0 10px;">Double-click an image or choose Select. Browse this template for folders named with "images".</div>`;
             } else if (mode === 'include_file_selection') {
                 const includeFunction = window._includePickerFunction || 'include';
                 dialogTitle = `Select File for ${includeFunction}()`;
@@ -8806,7 +8843,7 @@ setTimeout(() => {
 
             // --- Fetch file list, generate options/table ---
             const fileList = await getFileList(assn_ID, currentPath);
-            if (mode === 'publication_download_selection' && fileList.error) {
+            if ((mode === 'publication_download_selection' || mode === 'template_image_selection') && fileList.error) {
                 throw new Error(fileList.error);
             }
             const directoryOptions = generateDirectoryOptions(currentPath);
@@ -8817,7 +8854,7 @@ setTimeout(() => {
                 fileTypeFilter = 'editable'; // Only show editable files for editing
             } else if (mode === 'open') {
                 fileTypeFilter = 'editable'; // Also filter editable files for open mode
-            } else if (mode === 'image_browse') {
+            } else if (mode === 'image_browse' || mode === 'template_image_selection') {
                 fileTypeFilter = 'image'; // Only show image files for image selection
             } else if (mode === 'publication_download_selection') {
                 fileTypeFilter = 'publication_download';
@@ -8837,7 +8874,7 @@ setTimeout(() => {
             // 🔧 ENHANCED: Use the proper isEditingMarkdownFile() function for consistent validation
             const insertImageDisabled = !isEditingMarkdownFile();
             let topActionButtonsContainerHTML = '';
-            if (mode !== 'move_target_selection' && mode !== 'multi_move_target_selection' && mode !== 'upload_target_selection' && mode !== 'open' && mode !== 'save' && mode !== 'include_file_selection' && mode !== 'publication_download_selection') {
+            if (mode !== 'move_target_selection' && mode !== 'multi_move_target_selection' && mode !== 'upload_target_selection' && mode !== 'open' && mode !== 'save' && mode !== 'include_file_selection' && mode !== 'publication_download_selection' && mode !== 'template_image_selection') {
                 topActionButtonsContainerHTML = `
                 <div class="file-browser-actions" style="padding-bottom: 8px; border-bottom: 1px solid #ccc; margin-bottom: 10px; text-align: left; display: flex; align-items: flex-start; gap: 10px;">
                     <div class="file-dropdown dialog-buttons-left" style="flex-shrink: 0; padding-bottom: 6px;">
@@ -8891,7 +8928,7 @@ setTimeout(() => {
             // --- Main structure of the file browser dialog content ---
             let fileBrowserHTML = `
             ${uploadTipHTML}
-            <div style="margin: 0 auto; z-index: 20;" class="file-browser-dialog" data-mode="${mode}" data-current-path="${currentPath}">
+            <div style="margin: 0 auto; z-index: 20;" class="file-browser-dialog" data-mode="${mode}" data-current-path="${mode === 'template_image_selection' ? escapeHtml(currentPath).replace(/"/g, '&quot;') : currentPath}">
                 ${moveMessageHTML}
                 ${saveAsFieldHTML}
                 <div style="margin: auto; text-align: center; padding-bottom: 10px;">
@@ -8914,7 +8951,18 @@ setTimeout(() => {
             let leftButtons = [];
             let rightButtons = [];
 
-            if (mode === 'open') {
+            if (mode === 'template_image_selection') {
+                leftButtons = [{
+                    class: "dialog-button",
+                    text: "Upload Image to images-md",
+                    onClick: "handleImageUploadFromSelection(event)"
+                }];
+                rightButtons = [{
+                    class: "dialog-button",
+                    text: "Cancel",
+                    onClick: "closeImageDialog(event)"
+                }];
+            } else if (mode === 'open') {
                 rightButtons = [{
                     class: "dialog-button",
                     text: "Cancel",
@@ -9022,7 +9070,7 @@ setTimeout(() => {
 
             // --- HTML for the "New Folder" button
             let newFolderBtnContainerHTML = '';
-            if (mode !== 'move_target_selection' && mode !== 'multi_move_target_selection' && mode !== 'upload_target_selection' && mode !== 'publication_download_selection') { // Don't show "New Folder" when selecting target
+            if (mode !== 'move_target_selection' && mode !== 'multi_move_target_selection' && mode !== 'upload_target_selection' && mode !== 'publication_download_selection' && mode !== 'template_image_selection') { // Don't show "New Folder" when selecting target
                 newFolderBtnContainerHTML = `<div class="dialog-buttons-left"><button class="dialog-button" onclick="newFolderDialog('${assn_ID}', getCurrentDirectoryPath(), '${mode}')"><span">&#10133;</span> New Folder</button></div>`;
             }
 
@@ -9033,6 +9081,7 @@ setTimeout(() => {
                 dialogMsg: fileBrowserHTML,
                 leftButtons: leftButtons,
                 rightButtons: rightButtons,
+                onClose: mode === 'template_image_selection' ? () => { imageDialogInProgress = false; } : undefined,
                 onOpen: () => {
                     // Target only the file browser modal specifically
                     const fileBrowserModal = document.querySelector('.modal .file-browser-dialog, .non-modal-dialog .file-browser-dialog');
@@ -9041,6 +9090,54 @@ setTimeout(() => {
                     // Find footer in both modal and non-modal contexts
                     const dialog = fileBrowserModal.closest('.modal, .non-modal-dialog');
                     const footer = dialog?.querySelector('.modal-footer, .dialog-footer');
+
+                    if (mode === 'template_image_selection') {
+                        const root = getTemplateImagePickerRoot();
+                        dialog.dataset.templateImagePicker = 'true';
+                        fileBrowserModal.dataset.templateRoot = root;
+                        fileBrowserModal.renderImageBreadcrumb = path => {
+                            const breadcrumb = fileBrowserModal.querySelector('#directoryBreadcrumb');
+                            breadcrumb.replaceChildren();
+                            const segments = path.slice(root.length).split('/').filter(Boolean);
+                            const parts = [root.slice(0, -1), ...segments];
+                            let builtPath = '';
+                            parts.forEach((part, index) => {
+                                builtPath += part + '/';
+                                if (index) breadcrumb.append(document.createTextNode(' › '));
+                                const item = document.createElement(index === parts.length - 1 ? 'span' : 'a');
+                                item.textContent = part;
+                                if (index !== parts.length - 1) {
+                                    item.href = '#';
+                                    item.dataset.imageDirectory = builtPath;
+                                }
+                                breadcrumb.append(item);
+                            });
+                        };
+                        fileBrowserModal.addEventListener('click', event => {
+                            const breadcrumb = event.target.closest('[data-image-directory]');
+                            if (breadcrumb) {
+                                event.preventDefault();
+                                updateBrowserView(assn_ID, breadcrumb.dataset.imageDirectory, mode);
+                                return;
+                            }
+                            const button = event.target.closest('.template-image-select');
+                            if (button) {
+                                const row = button.closest('tr');
+                                const path = row.dataset.filePath;
+                                selectImageFile(path.slice(root.length), path.split('/').pop(), null, dialog);
+                            }
+                        });
+                        fileBrowserModal.addEventListener('dblclick', event => {
+                            const row = event.target.closest('tr[data-file-path]');
+                            if (!row) return;
+                            if (row.dataset.isDirectory === 'true') {
+                                updateBrowserView(assn_ID, row.dataset.filePath, mode);
+                            } else {
+                                const path = row.dataset.filePath;
+                                selectImageFile(path.slice(root.length), path.split('/').pop(), null, dialog);
+                            }
+                        });
+                    }
 
                     // Add keyboard event listener for spacebar preview
                     const handleFilePreviewKeyPress = (event) => {
@@ -9092,7 +9189,9 @@ setTimeout(() => {
 
                     // Create breadcrumb navigation with actual current path
                     const breadcrumbDiv = document.getElementById('directoryBreadcrumb');
-                    if (breadcrumbDiv) {
+                    if (breadcrumbDiv && mode === 'template_image_selection') {
+                        fileBrowserModal.renderImageBreadcrumb(currentPath);
+                    } else if (breadcrumbDiv) {
                         // Use the actual currentPath variable from JavaScript scope
                         const path = currentPath;
                         const segments = path.replace(/\/$/, '').split('/');
@@ -9210,8 +9309,30 @@ setTimeout(() => {
                     tableDiv: !!tableDiv
                 });
                 // Fall back to full refresh
+                if (mode === 'template_image_selection') {
+                    showAlert('The image browser is no longer open.');
+                    return;
+                }
                 await openFileBrowser(assn_ID, newPath, null, mode);
                 return;
+            }
+
+            let imageRequest;
+            if (mode === 'template_image_selection') {
+                const root = dialogDiv.dataset.templateRoot;
+                const current = dialogDiv.dataset.currentPath;
+                const validPath = root && newPath.startsWith(root) && newPath.endsWith('/') &&
+                    !newPath.split('/').some(part => part === '.' || part === '..' || part.includes('\\'));
+                const isAncestor = validPath && current.startsWith(newPath);
+                const isChild = validPath && currentFileList.some(file => file.type === 'directory' &&
+                    !file.is_symlink && file.name && !file.name.startsWith('.') && !/[\\/]/.test(file.name) &&
+                    current + file.name + '/' === newPath);
+                if (!isAncestor && !isChild) {
+                    showAlert('Choose a folder within the current template.');
+                    return;
+                }
+                imageRequest = (dialogDiv.imageRequest || 0) + 1;
+                dialogDiv.imageRequest = imageRequest;
             }
 
             // Show some loading indicator (optional)
@@ -9222,6 +9343,8 @@ setTimeout(() => {
                 // Fetch new data
                 console.log("Fetching file list for:", newPath);
                 const newFileList = await getFileList(assn_ID, newPath);
+                if (mode === 'template_image_selection' &&
+                    (dialogDiv.imageRequest !== imageRequest || !dialogDiv.isConnected)) return;
 
                 // Check if getFileList returned an error
                 if (newFileList.error) {
@@ -9232,7 +9355,7 @@ setTimeout(() => {
                 let fileTypeFilter = null;
                 if (mode === 'browse') {
                     fileTypeFilter = 'editable'; // Only show editable files for editing
-                } else if (mode === 'image_browse') {
+                } else if (mode === 'image_browse' || mode === 'template_image_selection') {
                     fileTypeFilter = 'image'; // Only show image files for image selection
                 } else if (mode === 'publication_download_selection') {
                     fileTypeFilter = 'publication_download';
@@ -9249,7 +9372,9 @@ setTimeout(() => {
 
                 // Update breadcrumb navigation
                 const breadcrumbDiv = document.getElementById('directoryBreadcrumb');
-                if (breadcrumbDiv) {
+                if (breadcrumbDiv && mode === 'template_image_selection') {
+                    dialogDiv.renderImageBreadcrumb(newPath);
+                } else if (breadcrumbDiv) {
                     const segments = newPath.replace(/\/$/, '').split('/');
                     let breadcrumbHTML = '';
                     let builtPath = '';
@@ -9279,15 +9404,25 @@ setTimeout(() => {
                 dialogDiv.dataset.currentPath = newPath;
 
                 // Also update sessionStorage for use by other dialogs
-                HOAWorkspaceStorage.setItem("currentPath", newPath);
+                if (mode !== 'template_image_selection') {
+                    HOAWorkspaceStorage.setItem("currentPath", newPath);
+                }
 
                 // Reset selection state
-                selectedFilePathForOpen = null;
-                clearFileSelection();
+                if (mode !== 'template_image_selection') {
+                    selectedFilePathForOpen = null;
+                    clearFileSelection();
+                }
 
             } catch (error) {
+                if (mode === 'template_image_selection' &&
+                    (dialogDiv.imageRequest !== imageRequest || !dialogDiv.isConnected)) return;
                 console.error("Error updating browser view:", error);
-                tableDiv.innerHTML = `<tr><td colspan="${colspanValue}" style="text-align: center; padding: 10px; color: red;">Error loading directory: ${error.message}</td></tr>`;
+                if (mode === 'template_image_selection') {
+                    tableDiv.textContent = 'Error loading directory: ' + error.message;
+                } else {
+                    tableDiv.innerHTML = `<tr><td colspan="${colspanValue}" style="text-align: center; padding: 10px; color: red;">Error loading directory: ${error.message}</td></tr>`;
+                }
             }
         }
 
@@ -9536,6 +9671,27 @@ setTimeout(() => {
 
         // Function to generate file table rows HTML from sorted file list
         function generateFileTableRows(fileList, assn_ID, currentPath, mode, fileTypeFilter = null) {
+            if (mode === 'template_image_selection') {
+                const root = getTemplateImagePickerRoot();
+                const imageFolder = root && currentPath.startsWith(root) &&
+                    currentPath.slice(root.length).split('/').some(part => /images/i.test(part));
+                return fileList.filter(file => !file.is_symlink && file.name &&
+                    !file.name.startsWith('.') && !/[\\/]/.test(file.name) &&
+                    (file.type === 'directory' || (file.type === 'file' && imageFolder && isImageFile(file.name))))
+                    .map(file => {
+                        const directory = file.type === 'directory';
+                        const path = currentPath + file.name + (directory ? '/' : '');
+                        const preview = directory ? '&#128193;' :
+                            `<img src="${escapeHtml(hoaRequestUrl(`${window.HOA_CONFIG.url_path_file_utils}?action=getFile&assn_ID=${encodeURIComponent(assn_ID)}&path=${encodeURIComponent(path)}`)).replace(/"/g, '&quot;')}" alt="" style="width:40px;height:30px;object-fit:contain;vertical-align:middle;">`;
+                        return `<tr class="${directory ? 'directory-row' : 'file-row'}" style="cursor:pointer"
+                            data-file-path="${escapeHtml(path).replace(/"/g, '&quot;')}" data-is-directory="${directory}">
+                            <td class="checkbox-cell"></td><td>${preview} <span class="file-table-cell-text">${escapeHtml(file.name)}</span></td>
+                            <td>${file.size != null ? formatFileSize(file.size) : ''}</td>
+                            <td>${file.modified ? new Date(file.modified * 1000).toLocaleString() : ''}</td>
+                            <td class="actions-cell">${directory ? '' : '<button type="button" class="dialog-button include-file-select template-image-select">Select</button>'}</td>
+                        </tr>`;
+                    }).join('');
+            }
             if (fileTypeFilter === 'publication_download') {
                 fileList = fileList.filter(file => file.type === 'directory' || /\.(pdf|docx)$/i.test(file.name));
             }
@@ -9791,8 +9947,12 @@ setTimeout(() => {
                 const sortedFiles = sortFiles(filteredFiles, currentSortColumn, currentSortDirection);
 
                 tableBodyHTML = generateFileTableRows(sortedFiles, assn_ID, currentPath, mode, fileTypeFilter);
+                if (mode === 'template_image_selection' && !tableBodyHTML) {
+                    tableBodyHTML = '<tr><td colspan="5" style="text-align:center; padding:10px; font-style:italic;">No images or subfolders found</td></tr>';
+                }
             } else {
                 // Display message if directory is empty
+                if (mode === 'template_image_selection') currentFileList = [];
                 if (mode === 'upload_target_selection') {
                     tableBodyHTML = `<tr><td colspan="5" style="text-align: center; padding: 20px; font-style: italic; background-color: #f9f9f9; border: 1px solid #ddd;">No subdirectories found in this location</td></tr>`;
                 } else {
@@ -9845,7 +10005,7 @@ setTimeout(() => {
                             <th style="width: 55px; min-width: 55px; max-width: 55px; cursor: pointer; user-select: none;" onclick="sortFileTable('modified')" id="sort-modified">
                                 Date Modified <span id="sort-modified-indicator"></span>
                             </th>
-                            <th class="actions-column" style="width: 155px !important; min-width: 155px !important; max-width: 155px !important; text-align:center">${mode === 'include_file_selection' ? 'Select' : 'Action Shortcuts'}</th>
+                            <th class="actions-column" style="width: 155px !important; min-width: 155px !important; max-width: 155px !important; text-align:center">${mode === 'include_file_selection' || mode === 'template_image_selection' ? 'Select' : 'Action Shortcuts'}</th>
                         </tr>
                     </thead>`;
             }
@@ -9853,7 +10013,7 @@ setTimeout(() => {
             // Determine if actions column should be hidden
             const hideActionsColumn = (mode === 'open' || mode === 'save' || mode === 'move_target_selection' || mode === 'multi_move_target_selection' || mode === 'upload_target_selection' || mode === 'publication_download_selection');
             const tableClass = hideActionsColumn ? 'browse-table hide-actions-column'
-                : mode === 'include_file_selection' ? 'browse-table hide-checkbox-column' : 'browse-table';
+                : mode === 'include_file_selection' || mode === 'template_image_selection' ? 'browse-table hide-checkbox-column' : 'browse-table';
 
             const tableHTML = `
                 <style>
@@ -11134,7 +11294,10 @@ setTimeout(() => {
         // Create the image configuration form HTML
         function createImageConfigForm(imagePath, imageName) {
             // Construct the proper URL for the image preview
-            const projectPath = getProjectFolderPath();
+            const projectPath = document.body.classList.contains('author-mode') &&
+                !window.HOASharedContent?.editingLibrary() &&
+                (HOAWorkspaceStorage.getItem('currentPathFile') || '').includes('/') ?
+                (getTemplateImagePickerRoot() || getProjectFolderPath()) : getProjectFolderPath();
             const previewPath = imagePath.replace(/^<|>$/g, '').replace(/\\([\\() ])/g, '$1');
             const fullImagePath = window.HOASharedContent?.libraryImagePreviewPath(previewPath) ?? (projectPath + previewPath);
             const assn_ID = getAssnID();
@@ -11829,6 +11992,11 @@ setTimeout(() => {
             // Get menu items
             const saveMenuItem = document.getElementById('mainSaveMenuItem');
             const insertImageMenuItem = document.getElementById('mainInsertImageMenuItem');
+            const newPublicationVariantMenuItem = document.getElementById('mainNewPublicationVariantMenuItem');
+
+            if (newPublicationVariantMenuItem) {
+                newPublicationVariantMenuItem.style.display = getCurrentTemplateRootForNewPublicationVariant() ? '' : 'none';
+            }
 
             // Handle Save button
             if (saveMenuItem) {
@@ -11850,6 +12018,203 @@ setTimeout(() => {
                     insertImageMenuItem.classList.remove('file-dropdown-disabled');
                     insertImageMenuItem.style.pointerEvents = '';
                 }
+            }
+        }
+
+        function publicationVariantFilenameError(entryFile) {
+            if (!entryFile) {
+                return 'Enter a Markdown master filename.';
+            }
+            if (/[#\\/<>:"|?*\x00]/.test(entryFile) || entryFile.startsWith('.') || /[. ]$/.test(entryFile)) {
+                return 'The filename contains invalid characters, including #, which the app treats as a URL fragment.';
+            }
+            if (entryFile.toLowerCase().endsWith('.rmd')) {
+                return 'The master filename must use the .md extension, not .Rmd.';
+            }
+            return '';
+        }
+
+        function getCurrentTemplateRootForNewPublicationVariant() {
+            if (getCurrentAreaSegment() !== 'templates/') {
+                return '';
+            }
+
+            const candidatePaths = [
+                typeof currentPathFile === 'undefined' ? '' : currentPathFile,
+                HOAWorkspaceStorage.getItem('currentPathFile'),
+                typeof currentPath === 'undefined' ? '' : currentPath,
+                HOAWorkspaceStorage.getItem('currentPath')
+            ];
+
+            for (const candidate of candidatePaths) {
+                const normalizedPath = String(candidate || '').replace(/^\/+/, '');
+                if (!normalizedPath.startsWith('templates/')) {
+                    continue;
+                }
+
+                const templateFolder = normalizedPath.slice('templates/'.length).split('/')[0];
+                if (!templateFolder) {
+                    continue;
+                }
+                if (templateFolder === 'common_content') {
+                    return '';
+                }
+                return `templates/${templateFolder}/`;
+            }
+
+            return '';
+        }
+
+        async function handleNewPublicationVariantFromMain() {
+            document.querySelector('.file-menu .file-dropdown')?.classList.remove('show');
+            const templateRoot = getCurrentTemplateRootForNewPublicationVariant();
+            if (!templateRoot) {
+                alert('Open a file in a template folder before creating a publication variant.');
+                return;
+            }
+
+            if (isDocumentChanged) {
+                const result = await resolveOpenAction();
+                if (!['saved', 'notsaved', 'proceed'].includes(result)) {
+                    return;
+                }
+            }
+
+            showDialog({
+                modal: true,
+                title: 'New Publication Variant',
+                dialogMsg: `
+                    <div style="padding: 10px;">
+                        <p id="newPublicationVariantDescription"></p>
+                        <label for="newPublicationVariantLabel">Publication label:</label>
+                        <input type="text" id="newPublicationVariantLabel" placeholder="For example, User Guide" style="width: 100%; margin: 4px 0 10px;">
+                        <label for="newPublicationVariantFile">Markdown master filename:</label>
+                        <input type="text" id="newPublicationVariantFile" placeholder="User Guide.md" style="width: 100%; margin: 4px 0 10px;">
+                        <label for="newPublicationVariantType">Publication type:</label>
+                        <select id="newPublicationVariantType" style="width: 100%; margin: 4px 0 8px;">
+                            <option value="internal" selected>Internal — not listed in Create Documents</option>
+                            <option value="publication">Publication — listed in Create Documents</option>
+                            <option value="companion">Companion — listed as a supporting item</option>
+                        </select>
+                        <p style="font-size: 0.9em; color: #666;">The new variant gets its own YAML properties, seeded from the current primary publication. An existing primary selection will remain unchanged. Review the copied title, subtitle, description, and cover before publishing.</p>
+                    </div>
+                `,
+                rightButtons: [{
+                    class: 'dialog-button',
+                    text: 'Cancel',
+                    onClick: 'closeDialog(event)'
+                }, {
+                    class: 'dialog-button button-default',
+                    text: 'Create Variant',
+                    onClick: 'handleCreatePublicationVariantFromMain()'
+                }],
+                onOpen: () => {
+                    const templateName = templateRoot
+                        .slice('templates/'.length)
+                        .replace(/\/$/, '')
+                        .replace(/_/g, ' ');
+                    const description = document.getElementById('newPublicationVariantDescription');
+                    if (description) {
+                        description.textContent = `Create another publication variant for the current template, '${templateName}'.`;
+                    }
+
+                    const labelInput = document.getElementById('newPublicationVariantLabel');
+                    const fileInput = document.getElementById('newPublicationVariantFile');
+                    if (labelInput && fileInput) {
+                        labelInput.addEventListener('input', () => {
+                            if (fileInput.dataset.userEdited !== 'true') {
+                                fileInput.value = labelInput.value.trim()
+                                    .replace(/[\\/<>:"|?*]/g, '')
+                                    .replace(/\s+/g, ' ')
+                                    .trim() + '.md';
+                            }
+                        });
+                        fileInput.addEventListener('input', () => {
+                            fileInput.dataset.userEdited = 'true';
+                        });
+                        labelInput.focus();
+                    }
+                }
+            });
+        }
+
+        async function handleCreatePublicationVariantFromMain() {
+            const label = document.getElementById('newPublicationVariantLabel')?.value.trim() || '';
+            let entryFile = document.getElementById('newPublicationVariantFile')?.value.trim() || '';
+            const type = document.getElementById('newPublicationVariantType')?.value || '';
+            const templateRoot = getCurrentTemplateRootForNewPublicationVariant();
+
+            if (!templateRoot) {
+                alert('The current template folder is unavailable. Reopen a file in the template and try again.');
+                return;
+            }
+            if (!label) {
+                alert('Enter a publication label.');
+                return;
+            }
+            const filenameError = publicationVariantFilenameError(entryFile);
+            if (filenameError) {
+                alert(filenameError);
+                return;
+            }
+            if (!entryFile.toLowerCase().endsWith('.md')) {
+                entryFile += '.md';
+            }
+            if (!['internal', 'publication', 'companion'].includes(type)) {
+                alert('Choose a valid publication type.');
+                return;
+            }
+
+            const assn_ID = getAssnID();
+            const fullPath = templateRoot + entryFile;
+            let markdownCreated = false;
+            try {
+                const createRequest = new FormData();
+                createRequest.append('action', 'saveAs');
+                createRequest.append('createOnly', 'true');
+                createRequest.append('assn_ID', assn_ID);
+                createRequest.append('pathFile', fullPath);
+                createRequest.append('content', `# ${label}\n`);
+
+                const createResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
+                    method: 'POST',
+                    body: createRequest
+                });
+                const createResult = await createResponse.json();
+                if (!createResponse.ok || !createResult.success) {
+                    throw new Error(createResult.error || createResult.message || 'Failed to create the Markdown master.');
+                }
+                markdownCreated = true;
+
+                const registerRequest = new FormData();
+                registerRequest.append('action', 'setPublicationRegistration');
+                registerRequest.append('assn_ID', assn_ID);
+                registerRequest.append('pathFile', fullPath);
+                registerRequest.append('registered', 'true');
+                registerRequest.append('label', label);
+                registerRequest.append('type', type);
+
+                const registerResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
+                    method: 'POST',
+                    body: registerRequest
+                });
+                const registerResult = await registerResponse.json();
+                if (!registerResponse.ok || !registerResult.success) {
+                    throw new Error(registerResult.error || 'Failed to register the new publication variant.');
+                }
+
+                closeDialog();
+                const loadResult = await loadFileIntoEditor(assn_ID, fullPath);
+                if (!loadResult.success) {
+                    throw new Error(`The variant was created and registered, but could not be opened: ${loadResult.error}`);
+                }
+                alert(`Created "${entryFile}" as a ${type} variant. Its YAML properties were seeded from the primary publication; review them before publishing.`);
+            } catch (error) {
+                console.error('New publication variant creation failed:', error);
+                const partialState = markdownCreated
+                    ? ` The Markdown master remains at ${fullPath}; check its registration before trying again.`
+                    : '';
+                alert(`Could not create the publication variant: ${error.message}.${partialState}`);
             }
         }
 
@@ -15308,6 +15673,10 @@ setTimeout(() => {
             const isCurrentlyAuthorMode = getCurrentAreaSegment() === "templates/";
 
             if (isCurrentlyAuthorMode) {
+                if (!window.HOASharedContent?.editingLibrary() &&
+                    (HOAWorkspaceStorage.getItem('currentPathFile') || '').includes('/')) {
+                    basePath = getTemplateImagePickerRoot() || basePath;
+                }
                 // Author mode: use authorfiles path with proper author_id structure
                 // Strip "templates/" prefix from basePath if present to avoid duplication
                 const cleanBasePath = basePath.startsWith('templates/') ? basePath.substring('templates/'.length) : basePath;
@@ -18610,11 +18979,13 @@ You can test various expressions:
                     console.log('ℹ️ No calculated_values.md found (or not accessible) - proceeding without prepend');
                 }
 
-                while ((matches = regex.exec(currentTextContent)) !== null) {
+                while ((matches = regex.exec(maskFencedCodeForScanning(currentTextContent))) !== null) {
                     // Check iteration limit to prevent infinite loops
                     if (++iteration > maxIterations) {
                         console.error(`❌ Include processing stopped: exceeded ${maxIterations} iterations (possible circular dependency)`);
-                        currentTextContent = currentTextContent.replace(matches[0], `[INCLUDE_ERROR: Maximum include depth exceeded - check for circular dependencies]`);
+                        currentTextContent = currentTextContent.slice(0, matches.index) +
+                            '[INCLUDE_ERROR: Maximum include depth exceeded - check for circular dependencies]' +
+                            currentTextContent.slice(matches.index + matches[0].length);
                         break;
                     }
 
@@ -18628,7 +18999,8 @@ You can test various expressions:
                     if (window._includedFiles.has(fullIncludeUrl)) {
                         console.log(`✓ File already included, skipping (requireOnce/includeOnce): ${filePath}`);
                         // Replace with empty string - this is expected behavior for requireOnce/includeOnce
-                        currentTextContent = currentTextContent.replace(fullMatch, '');
+                        currentTextContent = currentTextContent.slice(0, matches.index) +
+                            currentTextContent.slice(matches.index + fullMatch.length);
                         regex.lastIndex = 0;
                         continue;
                     }
@@ -18693,7 +19065,9 @@ You can test various expressions:
                         
                         Logger.verbose(`Included file validated: ${filePath}`);
                         
-                        currentTextContent = currentTextContent.replace(fullMatch, () => markPublicationSource(fileContent, filePath));
+                        currentTextContent = currentTextContent.slice(0, matches.index) +
+                            markPublicationSource(fileContent, filePath) +
+                            currentTextContent.slice(matches.index + fullMatch.length);
                         includesProcessed = true;
                         regex.lastIndex = 0; // Reset regex index after modification
 

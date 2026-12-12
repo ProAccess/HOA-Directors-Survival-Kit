@@ -8,6 +8,10 @@ It is written for people doing real work in the app: profile setup, document cre
 
 This guide is intended to be complete enough that a motivated volunteer leader, author, or attorney can use the application confidently without reading source code.
 
+Choose **Documentation** in the top navigation to open the Users Guide in a new tab. Your browser's PDF viewer normally provides a download option.
+The Authors Guide is also available to registered authors whose publishing
+privileges have been approved.
+
 ## Audience
 
 This guide serves users who operate the app directly, including:
@@ -217,6 +221,9 @@ a normal, top-level paragraph, with no second wrapped image in that paragraph:
 ![Board members at a meeting](images-md/meeting.jpg){width=45% position=float-left}
 The board reviews the agenda before discussing each item.
 ```
+
+Fenced code blocks show examples literally; image paths inside them are not
+checked as images during template validation.
 
 Text may follow the image in the same paragraph or in the next paragraph. The
 image options must immediately follow the closing parenthesis, on the same

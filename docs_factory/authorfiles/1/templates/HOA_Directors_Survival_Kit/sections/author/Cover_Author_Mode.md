@@ -59,6 +59,14 @@ first. After the field change is applied, it undoes the design operation.
 Shift-Command-Z or Shift-Control-Z redoes it. These shortcuts stay inside
 Cover Builder even when there is nothing left to undo.
 
+To reuse a text element on another cover, select its row or click it in the
+preview and copy with Command-C (Mac) or Control-C. Open the other cover, click
+in its Cover Builder, and paste with Command-V or Control-V. Its formatting and
+position come along. A linked field such as Byline uses the destination
+publication's value rather than the original publication's wording. Adjust the
+placement and save the destination cover. Copy and paste work while the app page
+remains open; they do not transfer images or shapes.
+
 ## Text Fitting and Author Defaults
 
 Select editable text in the Cover Builder and use **Text Fitting** below Weight,

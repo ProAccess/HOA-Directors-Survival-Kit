@@ -25,6 +25,7 @@ context.COVER_COMPOSE_API = '/compose_cover.php';
 context.sanitizeMergedSvgString = svg => svg;
 context.parseCoverTemplateLocation = () => ({ source: 'shared', name: 'front.svg' });
 context.getCoverRuntimeContext = () => ({ isAuthorMode: true, fileUserId: '1' });
+context.runPublicationSaveCheck = (_message, operation) => operation(new AbortController().signal);
 const statuses = [];
 context.setPublicationSaveStatus = text => statuses.push(text);
 vm.runInContext(publish.slice(start, end), context);

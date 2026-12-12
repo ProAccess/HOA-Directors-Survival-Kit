@@ -278,6 +278,24 @@ try {
     file_put_contents($userDoc . '/cover/other.svg', $svg);
     checkVector(resolve_cover_svg(['output_svg' => $authorUrl, 'template' => 'other.svg'], $userDoc) === null,
         'missing saved document SVG cannot silently switch to a different template');
+    $authorTemplate = $dir . '/docs_factory/authorfiles/1/templates/Guide';
+    mkdir($authorTemplate . '/cover', 0700, true);
+    mkdir($authorTemplate . '/images-md');
+    copy($dir . '/photo.png', $authorTemplate . '/images-md/kit case.png');
+    $modeRootUrl = 'https://host/docs_factory/utilities/file_functions.php?action=getFile&amp;assn_ID=1&amp;path=Guide%2Fimages-md%2Fkit+case.png&amp;hoa_mode=author';
+    file_put_contents($authorTemplate . '/cover/front.svg', str_replace('../photo.png', $modeRootUrl, $svg));
+    $preparedModeRoot = prepare_cover_svg($authorTemplate . '/cover/front.svg', $authorTemplate);
+    checkVector(is_string($preparedModeRoot) && str_contains($preparedModeRoot, base64_encode(file_get_contents($authorTemplate . '/images-md/kit case.png'))),
+        'file_functions image paths relative to the author templates root are embedded');
+    file_put_contents($authorTemplate . '/cover/front.svg', str_replace('../photo.png',
+        str_replace('Guide%2Fimages-md%2Fkit+case.png', '..%2F..%2F..%2F..%2Fphoto.png', $modeRootUrl), $svg));
+    checkVector(prepare_cover_svg($authorTemplate . '/cover/front.svg', $authorTemplate) === null,
+        'file_functions image paths cannot escape the author templates root');
+    unlink($authorTemplate . '/cover/front.svg');
+    unlink($authorTemplate . '/images-md/kit case.png');
+    foreach (['1/templates/Guide/cover', '1/templates/Guide/images-md', '1/templates/Guide', '1/templates', '1', ''] as $folder) {
+        rmdir(rtrim($dir . '/docs_factory/authorfiles/' . $folder, '/'));
+    }
     $coverOnlyPath = $dir . '/Cover only.pdf';
     file_put_contents($coverOnlyPath, 'stale output');
     write_cover_only_pdf($meta, $dir, $coverOnlyPath);

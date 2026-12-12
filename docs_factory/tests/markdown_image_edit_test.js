@@ -76,6 +76,7 @@ const controls = Object.fromEntries([
 const formContext = vm.createContext({
     console: {log() {}, warn() {}, error() {}},
     document: {
+        body: {classList: {contains: () => false}},
         getElementById: id => controls[id],
         querySelectorAll: () => Object.values(controls),
         createElement: () => ({})

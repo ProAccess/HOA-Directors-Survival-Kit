@@ -1,3 +1,15 @@
+<?php
+require_once __DIR__ . '/../vendor/autoload.php';
+require_once __DIR__ . '/../docs_factory/utilities/documentation_guides.php';
+$documentationPermissionsError = false;
+try {
+    $documentationPermissions = documentationGuidePermissions($_SESSION);
+} catch (Throwable $error) {
+    error_log('Documentation menu authorization failed: ' . $error->getMessage());
+    $documentationPermissions = ['public' => true, 'author' => false, 'admin' => false];
+    $documentationPermissionsError = true;
+}
+?>
 <!DOCTYPE html>
 <!-- This comment line needed for bootstrap to work on mobile devices -->
 <html lang="en">
@@ -75,6 +87,19 @@
                 <!-- <li class="nav-item"> <a class="nav-link" href="/pages/pdfexamples.php">Example Documents</a> </li> -->
                 <li class="nav-item"> <a class="nav-link" href="/pages/profiler_form.php">Create Documents</a> </li>
                 <li class="nav-item"> <a id="contact-nav-link" class="nav-link" href="/pages/contact.php?return_url=<?php echo htmlspecialchars(rawurlencode($_SERVER['REQUEST_URI'] ?? '/index.php'), ENT_QUOTES, 'UTF-8'); ?>">Contact</a> </li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="documentation-nav" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Documentation</a>
+                    <div class="dropdown-menu" aria-labelledby="documentation-nav">
+                        <?php foreach (documentationGuides() as $guideKey => $guide): ?>
+                            <?php if (!empty($documentationPermissions[$guide['access']])): ?>
+                                <a class="dropdown-item" href="/pages/documentation_download.php?guide=<?php echo rawurlencode($guideKey); ?>" target="_blank" rel="noopener noreferrer"><?php echo htmlspecialchars($guide['label'], ENT_QUOTES, 'UTF-8'); ?></a>
+                            <?php endif; ?>
+                        <?php endforeach; ?>
+                        <?php if ($documentationPermissionsError): ?>
+                            <span class="dropdown-item text-muted">Other guides temporarily unavailable</span>
+                        <?php endif; ?>
+                    </div>
+                </li>
                 <script>
                     (function () {
                         const link = document.getElementById('contact-nav-link');

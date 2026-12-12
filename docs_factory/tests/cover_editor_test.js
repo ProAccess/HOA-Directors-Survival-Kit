@@ -584,6 +584,47 @@ for (const [raw, weight] of [['Thin', '100'], ['Extra Light', '200'], ['Light', 
     assert.equal(fontContext.normalizeFontWeightValue(raw), weight, `${raw} weight is ${weight}`);
 }
 const dockerfile = fs.readFileSync(path.join(root, 'Dockerfile.web'), 'utf8');
+{
+    const requests = [];
+    const existing = new Set(['HOA_Directors_Survival_Kit/cover/Authors guide.jpg']);
+    const assetContext = vm.createContext({
+        URL, FormData, console,
+        window: { location: { origin: 'https://proaccess:8890' } },
+        FILE_UTILS_URL: '/docs_factory/utilities/file_functions.php',
+        publicationCoverEditor: { assetExistenceCache: new Map() },
+        canonicalCoverAssetKey: url => url,
+        toCoverDownloadUrl: url => url,
+        rememberCoverAssetExistence(url, exists) { assetContext.publicationCoverEditor.assetExistenceCache.set(url, exists); },
+        updateCoverDownloadButtons() {},
+        logCoverDebug() {},
+        expectedMimeForUrl: () => '',
+        getCoverRuntimeContext: () => ({ isAuthorMode: true, fileUserId: '1' }),
+        appendExplicitModeFlags: (fd, isAuthor) => fd.append('isAuthorMode', String(isAuthor)),
+        hoaFetch: async (url, options = {}) => {
+            requests.push({ url, method: options.method, path: options.body?.get?.('filePathRelative') });
+            if (options.body?.get?.('action') === 'checkFileExists') {
+                const rel = options.body.get('filePathRelative');
+                return { ok: true, json: async () => ({ success: true, exists: existing.has(rel) }) };
+            }
+            return { ok: false, status: 404, headers: { get: () => '' } };
+        }
+    });
+    vm.runInContext(publishFunction('coverAssetModeRelativePath'), assetContext);
+    vm.runInContext(`async ${publishFunction('verifyCoverAsset')}`, assetContext);
+    const coverBase = 'https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/Authors%20guide';
+    (async () => {
+        assert.equal(await assetContext.verifyCoverAsset(`${coverBase}.png`), false, 'missing PNG sibling is reported missing');
+        assert.equal(await assetContext.verifyCoverAsset(`${coverBase}.jpg`), true, 'exported JPEG is found');
+        assert.ok(requests.every(r => r.method === 'POST'), 'cover siblings are checked on the server without a browser 404');
+        assert.deepEqual(requests.map(r => r.path), ['HOA_Directors_Survival_Kit/cover/Authors guide.png',
+            'HOA_Directors_Survival_Kit/cover/Authors guide.jpg']);
+        assert.equal(assetContext.coverAssetModeRelativePath('https://proaccess:8890/docs_factory/authorfiles/2/templates/X/cover/a.png'), '',
+            'another author root is not mapped');
+        assert.equal(assetContext.coverAssetModeRelativePath('https://proaccess:8890/docs_factory/authorfiles/1/templates/X/../../a.png'), '',
+            'traversal is not mapped');
+        console.log('PASS cover download sources are verified without probing missing files');
+    })().catch(error => { console.error(error); process.exitCode = 1; });
+}
 assert.ok(/fonts-open-sans/.test(dockerfile) && /COPY docker\/fonts\/ \/usr\/local\/share\/fonts\/hoakit\//.test(dockerfile),
     'the Docker image installs every cover font');
 for (const dir of ['CormorantSC', 'EncodeSansSemiCondensed', 'MeaCulpa', 'Oswald', 'Poppins']) {
@@ -1692,6 +1733,17 @@ console.log('PASS independent action closures, DOM ownership, zoom, history, asp
     await assert.rejects(front.actions.applyCoverTextFromDialog({
         values: snapshotValues, evaluateText: async () => { throw new Error('Invalid expression'); }, allowEmpty: true
     }), /Invalid expression/);
+    let finishAbortedEvaluation;
+    const abortedEvaluation = new Promise(resolve => { finishAbortedEvaluation = resolve; });
+    const abortController = new AbortController();
+    front.state.elements = [{ id: 'title', field: 'title', type: 'text', text: 'Before timeout' }];
+    const abortedUpdate = front.actions.applyCoverTextFromDialog({
+        values: snapshotValues, evaluateText: () => abortedEvaluation, signal: abortController.signal
+    });
+    abortController.abort();
+    finishAbortedEvaluation('Late response');
+    await abortedUpdate;
+    assert.equal(front.state.elements[0].text, 'Before timeout', 'timed-out evaluation cannot change the cover later');
     context.getElementValue = id => id === 'modal_yamlTitle' ? '{assn_name}' : '';
     context.evalExpressions = () => new Promise(resolve => pending.push(resolve));
     front.state.elements = [linkedTitle];

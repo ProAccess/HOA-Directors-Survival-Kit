@@ -7531,6 +7531,51 @@ if ($localHousekeepingEnabled) {
         // 🔔 NOTE: showUnclosedExpressionNotification() is now defined in edit.php
         // (profiler_form.php loads edit.php, so the function is globally available)
 
+        function maskFencedCodeForScanning(content) {
+            const lines = content.split(/(\r\n|\n|\r)/);
+            let fence = null;
+            for (let i = 0; i < lines.length; i += 2) {
+                let body = lines[i];
+                if (fence) {
+                    for (let q = 0; q < fence.quotes; q++) {
+                        const quote = body.match(/^ {0,3}>[ \t]?/);
+                        if (!quote) {
+                            fence = null;
+                            break;
+                        }
+                        body = body.slice(quote[0].length);
+                    }
+                    if (fence && body.trim() && body.match(/^ */)[0].length < fence.indent) {
+                        fence = null;
+                    }
+                    if (fence) {
+                        const closing = body.match(/^( *)(`{3,}|~{3,})(.*)$/);
+                        if (closing && closing[1].length >= fence.indent &&
+                            closing[1].length <= fence.indent + 3 &&
+                            closing[2][0] === fence.marker[0] &&
+                            closing[2].length >= fence.marker.length && !closing[3].trim()) {
+                            for (let j = fence.start; j <= i; j += 2) {
+                                lines[j] = lines[j].replace(/./g, ' ');
+                            }
+                            fence = null;
+                        }
+                        continue;
+                    }
+                }
+                const opening = lines[i].match(/^((?: {0,3}>[ \t]?)*)( *)(?:([-+*]|\d{1,9}[.)])([ \t]+))?(`{3,}|~{3,})(.*)$/);
+                if (opening && !(opening[5][0] === '`' && opening[6].includes('`'))) {
+                    const indent = opening[2].length;
+                    fence = {
+                        start: i,
+                        marker: opening[5],
+                        quotes: (opening[1].match(/>/g) || []).length,
+                        indent: opening[3] ? indent + opening[3].length + opening[4].length : (indent >= 4 ? indent : 0)
+                    };
+                }
+            }
+            return lines.join('');
+        }
+
         // 🎯 MAIN EVALUATION FUNCTION (Unified Option A+ Hybrid)
         // Uses unified evaluation that prioritizes Symfony for superior error messages
         //

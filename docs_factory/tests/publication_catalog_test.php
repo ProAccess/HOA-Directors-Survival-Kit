@@ -74,6 +74,19 @@ $typed = validatePublicationsManifest(['template_id' => 't', 'template_label' =>
     'publications' => [['id' => 'a', 'label' => 'A', 'entry_file' => 'A.md', 'type' => 'variant']]]);
 $check(!$typed['ok'] && str_contains(implode(' ', $typed['errors']), 'publication, companion, internal'), 'unknown manifest type rejected');
 $check(publicationType(['id' => 'a']) === 'publication', 'omitted type means publication');
+$variantManifest = addPublicationVariant([
+    'primary_publication' => 'authors-guide',
+    'publications' => [['id' => 'authors-guide', 'entry_file' => 'Authors Guide.md']],
+], 'users-guide', 'Users Guide', 'Users Guide.md', '', 'internal');
+$check(publicationType($variantManifest['publications'][1]) === 'internal'
+    && $variantManifest['primary_publication'] === 'authors-guide',
+    'new internal variant preserves the existing primary publication');
+try {
+    addPublicationVariant(['publications' => []], 'bad-type', 'Bad Type', 'Bad Type.md', '', 'unknown');
+    $check(false, 'new variant rejects an unknown publication type');
+} catch (InvalidArgumentException $e) {
+    $check(true, 'new variant rejects an unknown publication type');
+}
 $catalogOnly = catalogPublicationsInManifest(['publications' => [['id' => 'a', 'type' => 'internal'], ['id' => 'b', 'type' => 'companion'], ['id' => 'c']]]);
 $check(array_column($catalogOnly, 'id') === ['b', 'c'], 'internal publications are left out of the catalog');
 try {

@@ -216,6 +216,54 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($action === 'saveAs') {
         header('Content-Type: application/json');
+        if (($_POST['createOnly'] ?? '') === 'true') {
+            if (!hoaIsAuthorMode() || rtrim($area_segment, '/') !== 'templates') {
+                http_response_code(403);
+                echo json_encode(['success' => false, 'error' => 'Create-only saves are available only in Author Mode.']);
+                exit;
+            }
+
+            $createPath = validatePath($pathFile);
+            $createFileName = basename($createPath);
+            if (!preg_match('/\.md$/i', $createFileName) || str_contains($createFileName, '#')
+                || str_starts_with($createFileName, '.')) {
+                http_response_code(400);
+                echo json_encode(['success' => false, 'error' => 'Create-only saves require a visible Markdown filename without # characters.']);
+                exit;
+            }
+            $createFullPath = $rel_pages_base_dir . $createPath;
+            $realBase = realpath($rel_pages_base_dir);
+            $realParent = realpath(dirname($createFullPath));
+            if ($realBase === false || $realParent === false || strpos($realParent, $realBase) !== 0) {
+                http_response_code(403);
+                echo json_encode(['success' => false, 'error' => 'Access denied: invalid file path.']);
+                exit;
+            }
+
+            $fileHandle = @fopen($createFullPath, 'x');
+            if ($fileHandle === false) {
+                http_response_code(file_exists($createFullPath) ? 409 : 500);
+                echo json_encode([
+                    'success' => false,
+                    'error' => file_exists($createFullPath)
+                        ? 'A file already exists at that path. Choose a different filename.'
+                        : 'Could not create the Markdown master.'
+                ]);
+                exit;
+            }
+
+            $bytesWritten = fwrite($fileHandle, $content);
+            $closed = fclose($fileHandle);
+            if ($bytesWritten !== strlen($content) || !$closed) {
+                @unlink($createFullPath);
+                http_response_code(500);
+                echo json_encode(['success' => false, 'error' => 'The Markdown master could not be written completely.']);
+                exit;
+            }
+
+            echo json_encode(['success' => true]);
+            exit;
+        }
         if (($_POST['testPublishTemporary'] ?? '') === 'true') {
             try {
                 if (!hoaIsAuthorMode()) {
@@ -645,6 +693,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $inputPath = $_POST['pathFile'] ?? '';
         $registerFlag = filter_var($_POST['registered'] ?? false, FILTER_VALIDATE_BOOLEAN);
         $labelInput = trim((string)($_POST['label'] ?? ''));
+        $typeInput = trim((string)($_POST['type'] ?? ''));
+
+        if ($registerFlag && $typeInput !== '' && !in_array($typeInput, PUBLICATION_TYPES, true)) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'Publication type must be publication, companion, or internal.']);
+            exit;
+        }
 
         if (empty($inputPath)) {
             echo json_encode(['success' => false, 'error' => 'Missing pathFile parameter.']);
@@ -654,6 +709,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $relativePath = validatePath(str_replace($area_segment, '', $inputPath));
         $entryFile = basename($relativePath);
         $templateDirRel = trim(dirname($relativePath), '/');
+        if (str_contains($entryFile, '#')) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'Publication filenames cannot contain # because the editor treats it as a URL fragment.']);
+            exit;
+        }
         if (!preg_match('/\.md$/i', $entryFile) || preg_match('/\.rmd$/i', $entryFile) || $entryFile === $untitledName || $templateDirRel === '' || $templateDirRel === '.') {
             echo json_encode(['success' => false, 'error' => 'Only saved markdown files inside a publication/template folder are eligible.']);
             exit;
@@ -670,6 +730,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $manifestPath = $templatePath . '/_publications.json';
         $manifest = loadPublicationsManifest($templatePath);
         if ($manifest === null) {
+            if (is_file($manifestPath)) {
+                http_response_code(409);
+                echo json_encode(['success' => false, 'error' => '_publications.json exists but is invalid. Repair it before registering another variant.']);
+                exit;
+            }
             $folderName = basename($templatePath);
             $manifest = [
                 'template_id' => deriveTemplateId((string)$folderName),
@@ -694,6 +759,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($registerFlag) {
             $label = $labelInput !== '' ? $labelInput : pathinfo($entryFile, PATHINFO_FILENAME);
             if ($existingIdx >= 0 && is_array($existingPub)) {
+                if ($typeInput !== '' && publicationType($existingPub) !== $typeInput) {
+                    http_response_code(409);
+                    echo json_encode(['success' => false, 'error' => 'This entry is already registered with a different publication type.']);
+                    exit;
+                }
                 if ($labelInput !== '') {
                     $manifest['publications'][$existingIdx]['label'] = $label;
                 }
@@ -715,10 +785,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $n++;
                 }
 
-                $manifest = addPublicationVariant($manifest, $candidateId, $label, $entryFile);
+                $manifest = addPublicationVariant($manifest, $candidateId, $label, $entryFile, '', $typeInput !== '' ? $typeInput : 'publication');
                 if (empty($manifest['primary_publication'])) {
                     $manifest['primary_publication'] = $candidateId;
                 }
+            }
+
+            $manifestValidation = validatePublicationsManifest($manifest);
+            if (!$manifestValidation['ok']) {
+                http_response_code(409);
+                echo json_encode([
+                    'success' => false,
+                    'error' => 'Cannot register this publication variant: ' . implode(' ', $manifestValidation['errors']),
+                ]);
+                exit;
             }
 
             if (!savePublicationsManifest($templatePath, $manifest)) {
@@ -784,7 +864,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         "output:\n  html_document:\n    toc: true\n  pdf_document:\n    toc: true\n" .
                         "---\n";
                 }
-                @file_put_contents($yamlFullPath, $yamlContent);
+                if (!createPublicationYamlFile($yamlFullPath, $yamlContent)) {
+                    http_response_code(500);
+                    echo json_encode([
+                        'success' => false,
+                        'registered' => true,
+                        'error' => 'The manifest entry was saved, but its YAML properties could not be created. No partial target YAML was published; retry the registration action after fixing the write problem.',
+                        'entry_file' => $entryFile,
+                        'yaml_file' => $yamlFile,
+                        'manifest_file' => basename($manifestPath),
+                    ]);
+                    exit;
+                }
             }
 
             echo json_encode([
@@ -8268,6 +8359,7 @@ function getFileList($fullPathToList)
                     $fileInfo = [
                         'name' => $entry,
                         'type' => $itemType,
+                        'is_symlink' => is_link($itemFullPath),
                         'size' => $isDir ? null : filesize($itemFullPath),
                         'modified' => $modTime
                     ];

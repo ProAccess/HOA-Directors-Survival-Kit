@@ -279,8 +279,15 @@ check the catalog before preparing another release.
 
 Live publishing sends the finished package, not the editable author folder. Your
 originals stay on the development computer, and member documents are not changed.
-The Authors and Administrators Guides are internal and do not belong in the
-member-facing catalog.
+The Users, Authors, and Administrators Guides are internal and do not belong in
+the member-facing catalog. Users download them from **Documentation** in the
+top navigation. The Users Guide is available to everyone; the Authors Guide is
+available to approved authors, and the Administrators Guide to administrators.
+
+The Documentation menu opens the guide PDF in the template's main folder.
+Publishing a guide there replaces the version available from the menu, so review
+the result before relying on it. Transfer the internal template with
+`--source-only` to update the server's copy, then check the guide on the server.
 
 #### Command-line alternative for technical support
 

@@ -47,7 +47,11 @@ the image.
 
 Choosing **This template** instead inserts one of the template's own files. Its
 path is written from the template's main folder, which is where the app looks for
-it, so it works from any subfolder.
+it, so it works from any subfolder. The file browser opens in `images-md`.
+Use the directory links and double-click folders to find other image folders;
+the browser offers images in folders whose names contain `images` and their
+subfolders. Double-click an image or choose **Select**. **Upload Image to
+images-md** places a new image in the template's main `images-md` folder.
 
 ## Managing Shared Content
 

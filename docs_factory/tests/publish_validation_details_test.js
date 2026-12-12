@@ -67,6 +67,10 @@ const validationContext = vm.createContext({
     saveValidationTracking() {},
     analyzeValidationResult: async (result, selectedTemplate) => ({isValid: result.success, result, selectedTemplate}),
 });
+const fenceStart = profiler.indexOf('        function maskFencedCodeForScanning(');
+const fenceEnd = profiler.indexOf('        // 🎯 MAIN EVALUATION FUNCTION', fenceStart);
+assert.ok(fenceStart >= 0 && fenceEnd > fenceStart);
+vm.runInContext(profiler.slice(fenceStart, fenceEnd), validationContext);
 function loadPublishFunction(start, end) {
     const from = publish.indexOf(start);
     const to = publish.indexOf(end, from);
@@ -77,6 +81,7 @@ loadPublishFunction('    function showValidationErrorsInTemplateRow(', '    /**\
 loadPublishFunction('    function showValidationErrorsInTestPublish(', '    /**\n     * Show dialog for handling file switch');
 loadPublishFunction('    function normalizeValidationPath(', '    // Mark a template as validated');
 loadPublishFunction('    async function validateSelectedTemplate(', '    async function validateTemplateWithDifferentiatedApproach(');
+loadPublishFunction('    async function validateTemplateWithDifferentiatedApproach(', '    // PHASE 3 helper: scan processed content');
 
 const failure = {
     isValid: false,
@@ -113,6 +118,50 @@ async function testValidationContext() {
     const result = await validationContext.validateSelectedTemplate(selected);
     assert.equal(result.isValid, true);
     assert.deepEqual(events, [{folder: 'Handbook', entry: 'Handbook/main.md'}, 'evaluated']);
+
+    const guideRoot = path.join(root, 'docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit');
+    const guideRequests = [];
+    validationContext.loadTemplateContent = async file => {
+        guideRequests.push(file);
+        const relative = file.replace(/^HOA_Directors_Survival_Kit\//, '');
+        return fs.readFileSync(path.join(guideRoot, relative), 'utf8');
+    };
+    validationContext.loadPublicationMetadata = async () => true;
+    validationContext.evalExpressions = async () => {};
+    const guide = await validationContext.validateSelectedTemplate({
+        publicationName: 'HOA_Directors_Survival_Kit',
+        selectedMdFile: 'HOA_Directors_Survival_Kit/Authors Guide.md',
+        bypassCache: true
+    });
+    assert.equal(guide.isValid, true, JSON.stringify(guide));
+    assert.ok(guideRequests.includes('HOA_Directors_Survival_Kit/sections/author/Shared_Content.md'));
+    assert.ok(!guideRequests.some(file => file.includes('Firm disclaimer.md')),
+        'fenced include examples are not discovered as guide dependencies');
+
+    validationContext.window.Logger = validationContext.Logger;
+    validationContext.setupProfileDataForValidation = async () => {};
+    validationContext.markPublicationSource = text => text;
+    validationContext.validateImageReferences = async () => [];
+    validationContext.evalExpressions = async (_type, _phase, text) => text;
+    const includes = [];
+    validationContext.getFile = async url => {
+        includes.push(url);
+        if (url.endsWith('part.md')) return 'Included text';
+        throw new Error('File not found');
+    };
+    const fencedExample = '```text\n{requireOnce("part.md")}\n```\n';
+    const expanded = await validationContext.validateTemplateWithDifferentiatedApproach(
+        fencedExample + '\n{requireOnce("part.md")}', '/templates/Guide/', {}, 'Guide/main.md');
+    assert.equal(expanded.success, true, JSON.stringify(expanded));
+    assert.deepEqual(includes, ['/templates/Guide/part.md']);
+    assert.ok(expanded.processedContent.includes(fencedExample), 'fenced example is not replaced');
+    assert.ok(expanded.processedContent.includes('Included text'), 'actual include is expanded');
+    const missing = await validationContext.validateTemplateWithDifferentiatedApproach(
+        '```\n{requireOnce("missing.md")}\n```\n{requireOnce("missing.md")}', '/templates/Guide/', {});
+    assert.equal(missing.success, false, 'a real missing include still fails validation');
+    assert.equal(missing.includeErrors[0].file, 'missing.md');
+
+    validationContext.loadTemplateContent = async () => '{requireOnce("calculated.md")}';
     validationContext.loadPublicationMetadata = async () => false;
     const failed = await validationContext.validateSelectedTemplate(selected);
     assert.equal(failed.isValid, false);

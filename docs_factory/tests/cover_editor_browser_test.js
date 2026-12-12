@@ -1,4 +1,55 @@
 // Run in a signed-in application page; only independent scratch editors are used.
+async function runCoverAddedImageTests() {
+    const editor = new HOACoverEditor();
+    editor.runtimeCoverPalette = {};
+    editor.actions = HOACreateCoverEditorActions(editor);
+    const parse = xml => new DOMParser().parseFromString(xml, 'image/svg+xml');
+    const check = (condition, message) => { if (!condition) throw new Error(message); };
+    try {
+        let background = {
+            width: 100, height: 100,
+            svgDoc: parse('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><image id="photo_1" href="background.png" width="100" height="100"/></svg>')
+        };
+        let elements = [
+            { id: 'photo_user', type: 'image', isBackgroundProxy: true, imagePath: 'background.png',
+                x: 0, y: 0, width: 100, height: 100, z: 0, visible: true },
+            { id: 'image_1', type: 'image', imagePath: '',
+                x: 10, y: 15, width: 30, height: 40, z: 1, visible: true }
+        ];
+        editor.state.background = background;
+        editor.originalSvgText = new XMLSerializer().serializeToString(background.svgDoc);
+        editor.state.elements = elements;
+        editor.state.photoTargetId = 'image_1';
+        editor.state.photoHref = 'background.png';
+        editor.state.photoLocalPath = 'background.png';
+        await editor.actions.selectInlineCoverPhoto('overlay.png', 'overlay.png', 'overlay.png');
+        check(editor.state.photoHref === 'background.png' && editor.state.photoLocalPath === 'background.png',
+            'Choosing an added image must not change background photo state');
+        check(parse(editor.originalSvgText).querySelector('image').getAttribute('href') === 'background.png',
+            'Choosing an added image must not rewrite the background SVG');
+        for (let i = 0; i < 3; i++) {
+            const svg = await editor.actions.buildMergedSvg(background, elements);
+            check(!!svg, 'Cover SVG must be created');
+            const saved = parse(svg);
+            const images = saved.querySelectorAll('#hoakit-overlays image');
+            check(images.length === 1 && images[0].id === 'image_1',
+                'Added image must survive alongside the background without duplicating its proxy');
+            check(images[0].getAttribute('href') === 'overlay.png' &&
+                ['x', 'y', 'width', 'height'].map(name => images[0].getAttribute(name)).join(',') === '10,15,30,40',
+                'Added image retains its source and geometry');
+            check(saved.querySelector(':root > image').getAttribute('href') === 'background.png',
+                'Background photo remains unchanged');
+            elements = editor.actions.extractOverlayElements(saved);
+            check(elements.length === 1 && elements[0].id === 'image_1',
+                'Added image remains editable after reopening');
+            background = { ...background, svgDoc: saved };
+        }
+        return 'PASS added image survives repeated save and reopen with a background photo';
+    } finally {
+        editor.dispose();
+    }
+}
+
 async function runCoverSandwichTests() {
     const editor = new HOACoverEditor();
     editor.actions = HOACreateCoverEditorActions(editor);

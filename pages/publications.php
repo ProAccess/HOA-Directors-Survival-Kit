@@ -8,6 +8,7 @@ require_once(__DIR__ . '/../vendor/autoload.php');
 require_once(__DIR__ . '/../docs_factory/src/TemplateExpressionHandler.php');
 require_once(__DIR__ . '/../docs_factory/utilities/publication_catalog.php');
 require_once(__DIR__ . '/../docs_factory/utilities/publication_thumbnails.php');
+require_once(__DIR__ . '/../docs_factory/utilities/documentation_guides.php');
 
 use HOAKit\Db;
 
@@ -69,6 +70,7 @@ $publications = Db::fetchAll(
 $entries = [];
 $specialManifests = [];
 foreach ($publications as $row) {
+    if (isDocumentationGuideCatalogEntry($row)) continue;
     $pub_id = clean_input($row['pub_id']);
     $pub_title = clean_input($row['pub_title']);
     $pub_subtitle = clean_input($row['pub_subtitle']);

@@ -417,14 +417,26 @@ This:
    enabled/disabled setting; a new entry starts enabled only if its metadata is valid.
 
 Use `--author <id>` for another author's template. For internal templates that must stay
-out of the catalog — author 1's `HOA_Directors_Survival_Kit`, the source of the Authors
-and Administrators Guides — add `--source-only` to sync the files without packaging or
+out of the catalog — author 1's `HOA_Directors_Survival_Kit`, the source of the Users,
+Authors and Administrators Guides — add `--source-only` to sync the files without packaging or
 submitting. A template whose manifest marks every publication `internal` is refused
 without `--source-only` before anything is backed up or synced.
 `--source-only` still syncs the required shared masters. Each transfer is locked
 separately; if a concurrent edit or a transfer failure prevents packaging, review the
 reported error and retry after resolving it. The pre-deployment backup is available
 if a partial transfer needs recovery.
+
+The Documentation menu serves each guide PDF from the template's main folder.
+Publishing there changes the version served by the menu; inspect the result
+before the source-only transfer. Keep the template's `.htaccess` rules in place
+and verify that direct requests for the guide PDFs are denied on the target
+Apache server. The legacy `documentation-downloads` folder must also remain
+protected while it exists. Rebuild the web image to install the updated Apache
+access-denial configuration; for other Apache installations, ensure the
+`.htaccess` rules are enforced.
+The download endpoint checks the current database account on each restricted
+request: authors need Author Mode and publishing permission; administrators need
+the administrator role. Suspended accounts receive neither restricted guide.
 
 What users then see — whether an entry is shown, and which are featured — is set in Site
 Administration's Template Catalog panel (Administrators Guide, "Managing the Template

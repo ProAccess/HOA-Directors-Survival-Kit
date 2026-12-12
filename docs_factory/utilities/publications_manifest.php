@@ -245,6 +245,67 @@ function savePublicationsManifest(string $templatePath, array $manifest): bool
 }
 
 /**
+ * Create a YAML file without exposing a partial target if the write fails.
+ *
+ * The temporary file is staged in the target directory, then linked into place
+ * atomically so an existing YAML file is never replaced.
+ */
+function createPublicationYamlFile(string $yamlPath, string $content, ?callable $writeChunk = null): bool
+{
+    $directory = dirname($yamlPath);
+    $temporaryPath = @tempnam($directory, '.publication-yaml-');
+    if ($temporaryPath === false) {
+        return false;
+    }
+
+    try {
+        $handle = @fopen($temporaryPath, 'wb');
+        if ($handle === false) {
+            return false;
+        }
+
+        $offset = 0;
+        $contentLength = strlen($content);
+        $writeSucceeded = true;
+        $flushed = false;
+        $closed = false;
+        try {
+            while ($offset < $contentLength) {
+                $chunk = substr($content, $offset);
+                $bytesWritten = $writeChunk !== null
+                    ? $writeChunk($handle, $chunk)
+                    : @fwrite($handle, $chunk);
+                if (!is_int($bytesWritten) || $bytesWritten <= 0 || $bytesWritten > strlen($chunk)) {
+                    $writeSucceeded = false;
+                    break;
+                }
+                $offset += $bytesWritten;
+            }
+            $flushed = $writeSucceeded && @fflush($handle);
+        } finally {
+            $closed = @fclose($handle);
+        }
+
+        if (!$writeSucceeded || !$flushed || !$closed || $offset !== $contentLength) {
+            return false;
+        }
+
+        $targetMode = is_file($yamlPath)
+            ? (fileperms($yamlPath) & 0777)
+            : (0666 & ~umask());
+        if (!@chmod($temporaryPath, $targetMode) || !@link($temporaryPath, $yamlPath)) {
+            return false;
+        }
+
+        return true;
+    } finally {
+        if (is_file($temporaryPath) && !@unlink($temporaryPath)) {
+            error_log('Unable to remove staged publication YAML: ' . $temporaryPath);
+        }
+    }
+}
+
+/**
  * Save author properties and Special catalog presentation for one manifest entry.
  * Stage YAML first and restore the old manifest if committing YAML fails.
  */
@@ -597,8 +658,13 @@ function addPublicationVariant(
     string $id,
     string $label,
     string $entryFile,
-    string $yamlFile = ''
+    string $yamlFile = '',
+    string $type = 'publication'
 ): array {
+    if (!in_array($type, PUBLICATION_TYPES, true)) {
+        throw new InvalidArgumentException('Publication type must be publication, companion, or internal.');
+    }
+
     // Derive YAML file if not provided
     if (!$yamlFile) {
         $yamlFile = derivePublicationYamlFilename($entryFile);
@@ -610,7 +676,7 @@ function addPublicationVariant(
         'label' => $label,
         'entry_file' => $entryFile,
         'yaml_file' => $yamlFile,
-        'type' => 'publication', // publication, companion, or internal (see PUBLICATION_TYPES)
+        'type' => $type,
         'intended_for' => [],
         'version' => '1.0.0',
         'last_published' => null,

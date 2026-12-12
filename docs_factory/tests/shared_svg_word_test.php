@@ -35,9 +35,13 @@ try {
     }
     if (!$rsvgBinary) throw new RuntimeException('Cannot find rsvg-convert.');
     $palette = ['accent-dark' => '#448026'];
+    $fencedExample = "```markdown\n![Example](common/divider.svg){width=100px}\n"
+        . "<img src=\"common/divider.svg\" width=\"50px\">\n```\n\n"
+        . "> ~~~markdown\n> ![Quote](common/divider.svg)\n> ~~~\n\n"
+        . "- Example:\n\n    ```markdown\n    ![List](common/divider.svg)\n    ```\n";
     $contentForDocx = "![Choice](common/divider.svg){width=100px}\n\n"
         . "<img src=\"common/divider.svg\" width=\"50px\">\n\n"
-        . "![Other](common/other.svg){width=30px}\n";
+        . "![Other](common/other.svg){width=30px}\n\n" . $fencedExample;
     eval(substr($converter, $start, $end - $start));
 
     if (!$convertedAny || file_get_contents($png) !== 'Existing user image'
@@ -47,6 +51,9 @@ try {
     $staged = glob($docxImageStage . '/*.png');
     if (count($staged) !== 3 || !str_contains($contentForDocx, $docxImageStage)) {
         throw new RuntimeException('Word SVG conversion did not stage all PNGs.');
+    }
+    if (!str_contains($contentForDocx, $fencedExample)) {
+        throw new RuntimeException('Word SVG conversion changed a fenced image example.');
     }
     if (!preg_match('/<img[^>]+>/', $contentForDocx, $htmlImage)) {
         throw new RuntimeException('Word SVG prepass lost the HTML image.');
@@ -84,6 +91,11 @@ try {
     eval(substr($converter, $start, $end - $start));
     if ($docxImageStage !== null || $contentForDocx !== 'A document without images.') {
         throw new RuntimeException('An image-free document unexpectedly required temporary image storage.');
+    }
+    $contentForDocx = $fencedExample;
+    eval(substr($converter, $start, $end - $start));
+    if ($convertedAny || $docxImageStage !== null || $contentForDocx !== $fencedExample) {
+        throw new RuntimeException('A fenced SVG example triggered image conversion.');
     }
     echo "PASS Word stages SVG fallbacks and preserves existing shared-folder images\n";
 } finally {

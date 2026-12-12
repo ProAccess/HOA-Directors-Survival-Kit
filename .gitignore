@@ -63,6 +63,7 @@ Documentation/Construction_Notes/
 Documentation-Private/
 work-area/
 Debug log.txt
+*CPLAKE*.*
 
 # Additional patterns for test and copy files
 *copy*.php

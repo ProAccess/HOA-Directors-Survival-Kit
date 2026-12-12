@@ -553,6 +553,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             } elseif (strpos($rawPath, 'documents/') === 0 && preg_match('#/docs_factory/userfiles/([^/]+)/documents/[^/]+/cover/#', $svgPathNorm, $mUser)) {
                                 $candidate = $appRoot . '/docs_factory/userfiles/' . $mUser[1] . '/' . $rawPath;
                                 if (is_file($candidate)) $local = $candidate;
+                            } elseif (preg_match('#^(.*/docs_factory/(?:authorfiles/[0-9]+/templates|userfiles/[^/]+/documents))/[^/]+/cover/#', $svgPathNorm, $mModeRoot)) {
+                                // file_functions.php paths are relative to the SVG owner's mode root.
+                                $modeRoot = realpath($mModeRoot[1]);
+                                $candidate = $modeRoot ? realpath($modeRoot . '/' . ltrim($rawPath, '/')) : false;
+                                if ($candidate && str_starts_with($candidate, $modeRoot . DIRECTORY_SEPARATOR) && is_file($candidate)) {
+                                    $local = $candidate;
+                                }
                             }
                         }
                     }
@@ -1933,6 +1940,60 @@ LUA;
                         return [null, null];
                     };
 
+                    // Preserve closed fenced examples during both SVG rewrite passes.
+                    $fencedExamples = [];
+                    $fencePrefix = '__HOAKIT_FENCED_' . bin2hex(random_bytes(16)) . '_';
+                    $fenceLines = preg_split('/(\r\n|\n|\r)/', $contentForDocx, -1, PREG_SPLIT_DELIM_CAPTURE);
+                    if ($fenceLines === false) {
+                        throw new RuntimeException('Could not read fenced code examples during Word publishing.');
+                    }
+                    $fence = null;
+                    for ($i = 0, $count = count($fenceLines); $i < $count; $i += 2) {
+                        $body = $fenceLines[$i];
+                        if ($fence !== null) {
+                            for ($q = 0; $q < $fence['quotes']; $q++) {
+                                if (!preg_match('/^ {0,3}>[ \t]?/', $body, $quote)) {
+                                    $fence = null;
+                                    break;
+                                }
+                                $body = substr($body, strlen($quote[0]));
+                            }
+                            if ($fence !== null && trim($body) !== '' && strspn($body, ' ') < $fence['indent']) {
+                                $fence = null;
+                            }
+                            if ($fence !== null) {
+                                if (preg_match('/^( *)(`{3,}|~{3,})(.*)$/', $body, $closing)
+                                    && strlen($closing[1]) >= $fence['indent']
+                                    && strlen($closing[1]) <= $fence['indent'] + 3
+                                    && $closing[2][0] === $fence['marker'][0]
+                                    && strlen($closing[2]) >= strlen($fence['marker'])
+                                    && trim($closing[3]) === '') {
+                                    for ($j = $fence['start']; $j <= $i; $j += 2) {
+                                        $placeholder = $fencePrefix . count($fencedExamples) . '__';
+                                        $fencedExamples[$placeholder] = $fenceLines[$j];
+                                        $fenceLines[$j] = $placeholder;
+                                    }
+                                    $fence = null;
+                                }
+                                continue;
+                            }
+                        }
+                        if (preg_match('/^((?: {0,3}>[ \t]?)*)( *)(?:([-+*]|\d{1,9}[.)])([ \t]+))?(`{3,}|~{3,})(.*)$/',
+                            $fenceLines[$i], $opening)
+                            && !($opening[5][0] === '`' && str_contains($opening[6], '`'))) {
+                            $indent = strlen($opening[2]);
+                            $fence = [
+                                'start' => $i,
+                                'marker' => $opening[5],
+                                'quotes' => substr_count($opening[1], '>'),
+                                'indent' => $opening[3] !== ''
+                                    ? $indent + strlen($opening[3]) + strlen($opening[4])
+                                    : ($indent >= 4 ? $indent : 0)
+                            ];
+                        }
+                    }
+                    $contentForDocx = implode('', $fenceLines);
+
                     // Convert markdown image links ![alt](path.svg)
                     $contentForDocx = preg_replace_callback(
                         '/!\[[^\]]*\]\((?:<([^<>]+\.svg)(#[^<>]+)?>|([^)]+\.svg)(#[^)]+)?)\)\s*(\{[^}]*\})?/i',
@@ -2093,6 +2154,8 @@ LUA;
                         },
                         $contentForDocx
                     );
+
+                    $contentForDocx = strtr($contentForDocx, $fencedExamples);
 
                     if ($convertedAny) {
                         // Ensure we write to a temporary file so original remains untouched

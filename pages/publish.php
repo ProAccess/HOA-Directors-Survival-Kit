@@ -359,12 +359,75 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         return '';
     }
 
+    // Map a cover URL to a path relative to the current mode's file root, or '' when it is outside that root.
+    function coverAssetModeRelativePath(url) {
+        if (!url) return '';
+        try {
+            const ctx = getCoverRuntimeContext();
+            if (!ctx.fileUserId) return '';
+            const parsed = new URL(url, window.location.origin);
+            if (parsed.origin !== window.location.origin) return '';
+            const isFileUtils = /file_functions\.php$/i.test(parsed.pathname || '');
+            let path = isFileUtils ? (parsed.searchParams.get('path') || '') : (parsed.pathname || '');
+            for (let i = 0; i < 3; i++) {
+                const decoded = decodeURIComponent(path);
+                if (decoded === path) break;
+                path = decoded;
+            }
+            const rooted = path.match(/(?:^|\/)docs_factory\/(authorfiles|userfiles)\/([^/]+)\/(templates|documents)\/(.+)$/i);
+            let rel = '';
+            if (rooted) {
+                const expectedRoot = ctx.isAuthorMode ? 'authorfiles' : 'userfiles';
+                const expectedArea = ctx.isAuthorMode ? 'templates' : 'documents';
+                if (rooted[1].toLowerCase() !== expectedRoot || rooted[3].toLowerCase() !== expectedArea || rooted[2] !== ctx.fileUserId) return '';
+                rel = rooted[4];
+            } else if (isFileUtils && !/(?:^|\/)(?:docs_factory|authorfiles|userfiles)\//i.test(path)) {
+                rel = path.replace(/^\/+/, '');
+            }
+            if (!rel || rel.split('/').some(part => !part || part === '.' || part === '..' || part.includes('\\'))) return '';
+            return rel;
+        } catch (_e) {
+            return '';
+        }
+    }
+
     async function verifyCoverAsset(url) {
         if (!url) return false;
         const cacheKey = canonicalCoverAssetKey(url);
         if (publicationCoverEditor.assetExistenceCache.has(cacheKey)) return publicationCoverEditor.assetExistenceCache.get(cacheKey);
         const probeUrl = toCoverDownloadUrl(url);
         let ok = false;
+        // Ask the server first so a missing optional sibling (e.g. PNG when JPEG was exported) is not a browser 404.
+        const modeRelativePath = coverAssetModeRelativePath(probeUrl);
+        if (modeRelativePath) {
+            try {
+                const ctx = getCoverRuntimeContext();
+                const checkFormData = new FormData();
+                checkFormData.append('action', 'checkFileExists');
+                checkFormData.append('assn_ID', ctx.fileUserId);
+                checkFormData.append('filePathRelative', modeRelativePath);
+                appendExplicitModeFlags(checkFormData, ctx.isAuthorMode);
+                const checkResponse = await hoaFetch(FILE_UTILS_URL, {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    body: checkFormData
+                });
+                const checkResult = checkResponse.ok ? await checkResponse.json() : null;
+                if (checkResult && checkResult.success === true) {
+                    ok = !!checkResult.exists;
+                    logCoverDebug('verifyCoverAsset server check', {
+                        url,
+                        probeUrl,
+                        modeRelativePath,
+                        ok
+                    });
+                    rememberCoverAssetExistence(url, ok);
+                    if (probeUrl !== url) rememberCoverAssetExistence(probeUrl, ok);
+                    updateCoverDownloadButtons();
+                    return ok;
+                }
+            } catch (_e) {}
+        }
         const expect = expectedMimeForUrl(probeUrl);
         const isFileUtils = /file_functions\.php\?action=getFile/i.test(probeUrl);
         let status = null;
@@ -6131,8 +6194,9 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             const extractIncludeFileNames = (content) => {
                 const out = [];
                 const re = /\{(include|includeOnce|require|requireOnce)\(\s*["']([^"']+)["']\s*\)\}/g;
+                const searchable = maskFencedCodeForScanning(String(content || ''));
                 let m;
-                while ((m = re.exec(String(content || ''))) !== null) {
+                while ((m = re.exec(searchable)) !== null) {
                     out.push(String(m[2] || '').trim());
                 }
                 return out;
@@ -6431,14 +6495,18 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 let match;
                 let placeholderIndex = 0;
 
-                while ((match = includeRegex.exec(templateContent)) !== null) {
+                while ((match = includeRegex.exec(maskFencedCodeForScanning(templateContent))) !== null) {
                     const placeholder = `__INCLUDE_PLACEHOLDER_${placeholderIndex}__`;
                     includePatterns.push({
                         placeholder,
-                        original: match[0]
+                        original: match[0],
+                        index: match.index
                     });
-                    contentForValidation = contentForValidation.replace(match[0], placeholder);
                     placeholderIndex++;
+                }
+                for (const item of [...includePatterns].reverse()) {
+                    contentForValidation = contentForValidation.slice(0, item.index) +
+                        item.placeholder + contentForValidation.slice(item.index + item.original.length);
                 }
 
                 if (includePatterns.length > 0) {
@@ -6527,7 +6595,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                             let includeMatch;
                             const includedFilesList = [];
 
-                            while ((includeMatch = includeRegex.exec(templateContent)) !== null) {
+                            while ((includeMatch = includeRegex.exec(maskFencedCodeForScanning(templateContent))) !== null) {
                                 const includedFileName = includeMatch[2].trim();
                                 includedFilesList.push(includedFileName);
                                 console.log(`  📌 Found included file: ${includedFileName}`);
@@ -6652,7 +6720,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             let matches;
             let matchCount = 0;
 
-            while ((matches = regex.exec(currentTextContent)) !== null) {
+            while ((matches = regex.exec(maskFencedCodeForScanning(currentTextContent))) !== null) {
                 matchCount++;
                 const fullMatch = matches[0];
                 const includeFunction = matches[1]; // include, includeOnce, require, or requireOnce
@@ -6716,7 +6784,8 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                         }
                     }
 
-                    currentTextContent = currentTextContent.replace(fullMatch, () => markPublicationSource(fileContent, filePath));
+                    currentTextContent = currentTextContent.slice(0, matches.index) +
+                        markPublicationSource(fileContent, filePath) + currentTextContent.slice(matches.index + fullMatch.length);
                     Logger.debug(`🔄 AFTER REPLACE - currentTextContent length: ${currentTextContent.length} chars`);
                     includesProcessed = true;
                     includedFiles.push(filePath);
@@ -6741,7 +6810,9 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     validationResult.totalErrors++;
                     validationResult.success = false;
                     // Replace with error placeholder
-                    currentTextContent = currentTextContent.replace(fullMatch, `[INCLUDE_ERROR: ${filePath} - ${includeError.message}]`);
+                    currentTextContent = currentTextContent.slice(0, matches.index) +
+                        `[INCLUDE_ERROR: ${filePath} - ${includeError.message}]` +
+                        currentTextContent.slice(matches.index + fullMatch.length);
                     regex.lastIndex = 0;
                 }
             }
@@ -6895,9 +6966,52 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         // Capture the destination, allowing spaces in filenames and an optional quoted title.
         const imageRegex = /!\[[^\]]*\]\(((?:\\.|[^)])+)\)/g;
 
+        // Pandoc treats only closed fences as code blocks. Mask them for this scan
+        // without changing the content sent to the publisher.
+        const lines = content.split(/\r\n|\n|\r/);
+        let fence = null;
+        for (let i = 0; i < lines.length; i++) {
+            let body = lines[i];
+            if (fence) {
+                for (let q = 0; q < fence.quotes; q++) {
+                    const quote = body.match(/^ {0,3}>[ \t]?/);
+                    if (!quote) {
+                        fence = null;
+                        break;
+                    }
+                    body = body.slice(quote[0].length);
+                }
+                if (fence && body.trim() && (body.match(/^ */)[0].length < fence.indent)) {
+                    fence = null;
+                }
+                if (fence) {
+                    const closing = body.match(/^( *)(`{3,}|~{3,})(.*)$/);
+                    if (closing && closing[1].length >= fence.indent &&
+                        closing[1].length <= fence.indent + 3 &&
+                        closing[2][0] === fence.marker[0] &&
+                        closing[2].length >= fence.marker.length && !closing[3].trim()) {
+                        for (let j = fence.start; j <= i; j++) lines[j] = '';
+                        fence = null;
+                    }
+                    continue;
+                }
+            }
+            const opening = lines[i].match(/^((?: {0,3}>[ \t]?)*)( *)(?:([-+*]|\d{1,9}[.)])([ \t]+))?(`{3,}|~{3,})(.*)$/);
+            if (opening && !(opening[5][0] === '`' && opening[6].includes('`'))) {
+                const indent = opening[2].length;
+                fence = {
+                    start: i,
+                    marker: opening[5],
+                    quotes: (opening[1].match(/>/g) || []).length,
+                    indent: opening[3] ? indent + opening[3].length + opening[4].length : (indent >= 4 ? indent : 0)
+                };
+            }
+        }
+        const imageContent = lines.join('\n');
+
         const seen = new Map(); // dedupe identical paths; key = path, value = fullMatch
         let m;
-        while ((m = imageRegex.exec(content)) !== null) {
+        while ((m = imageRegex.exec(imageContent)) !== null) {
             const rawPath = m[1].trim()
                 .replace(/\s+(?:"(?:\\.|[^"])*"|'(?:\\.|[^'])*')$/, '')
                 .replace(/^<|>$/g, '')
@@ -10989,6 +11103,61 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         if (status) status.textContent = text;
     }
 
+    async function runPublicationSaveCheck(message, operation) {
+        const controller = new AbortController();
+        let timer;
+        try {
+            return await Promise.race([
+                operation(controller.signal),
+                new Promise((_, reject) => {
+                    timer = setTimeout(() => {
+                        reject(new Error(message + ' timed out. Please try again.'));
+                        controller.abort();
+                    }, 30000);
+                })
+            ]);
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+
+    function requestPublicationCoverSaveChoice(existingBase) {
+        return new Promise(resolve => {
+            window._coverSaveChoice = null;
+            showDialog({
+                title: '💾 Save Cover',
+                dialogMsg: `
+                    <div style="padding:10px 0;">
+                        <p style="margin-bottom:14px;">The cover has been modified. How would you like to save it?</p>
+                        <p style="font-size:0.85em; color:#555; margin-bottom:6px;">Current file: <strong>${escapeHtml(existingBase)}</strong></p>
+                    </div>`,
+                modal: true,
+                width: 'min(640px, 95vw)',
+                onClose: () => {
+                    const choice = window._coverSaveChoice || 'cancel';
+                    delete window._coverSaveChoice;
+                    resolve(choice);
+                },
+                buttons: [{
+                        text: 'Cancel — don\'t save cover',
+                        class: 'btn btn-light btn-sm',
+                        onclick: `window._coverSaveChoice='cancel'; closeDialog();`
+                    },
+                    {
+                        text: 'Save as new copy',
+                        class: 'dialog-button btn-sm',
+                        onclick: `window._coverSaveChoice='new'; closeDialog();`
+                    },
+                    {
+                        text: 'Overwrite existing',
+                        class: 'dialog-button button-default btn-sm',
+                        onclick: `window._coverSaveChoice='overwrite'; closeDialog();`
+                    }
+                ]
+            });
+        });
+    }
+
     // Saving can take a while (the back cover may be regenerated). Show progress, and accept no other click or Escape
     // until it finishes: overlapping saves would each export the back and could record a mix of them.
     async function savePublicationPropertiesModal() {
@@ -11069,7 +11238,9 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     throw new Error('Wait for the download files to finish copying before saving Publication Properties.');
                 }
                 if (downloads?.downloadRequest) {
-                    downloads.applyDownloadStatus(await downloads.downloadRequest('status'));
+                    const result = await runPublicationSaveCheck('Checking publication downloads',
+                        signal => downloads.downloadRequest('status', '', signal));
+                    downloads.applyDownloadStatus(result);
                 }
             }
             // Deep clone to avoid modifying the original
@@ -11175,51 +11346,8 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 // Cover was modified — ask user: overwrite existing or save as new copy?
                 const existingUrl = publicationCoverEditor.currentTemplate || publicationCoverEditor.savedTemplate || '';
                 const existingBase = coverFileNameFromUrl(existingUrl);
-                const choice = await new Promise((resolve) => {
-                    showDialog({
-                        title: '💾 Save Cover',
-                        dialogMsg: `
-                            <div style="padding:10px 0;">
-                                <p style="margin-bottom:14px;">The cover has been modified. How would you like to save it?</p>
-                                <p style="font-size:0.85em; color:#555; margin-bottom:6px;">Current file: <strong>${escapeHtml(existingBase)}</strong></p>
-                            </div>`,
-                        modal: true,
-                        // Wide enough for all three buttons on one row.
-                        width: 'min(640px, 95vw)',
-                        buttons: [{
-                                text: 'Cancel — don\'t save cover',
-                                class: 'btn btn-light btn-sm',
-                                onclick: `window._coverSaveChoice='cancel'; closeDialog();`
-                            },
-                            {
-                                text: 'Save as new copy',
-                                class: 'dialog-button btn-sm',
-                                onclick: `window._coverSaveChoice='new'; closeDialog();`
-                            },
-                            {
-                                text: 'Overwrite existing',
-                                class: 'dialog-button button-default btn-sm',
-                                onclick: `window._coverSaveChoice='overwrite'; closeDialog();`
-                            }
-                        ]
-                    });
-                    // Poll until the dialog is dismissed
-                    window._coverSaveChoice = null;
-                    const poll = setInterval(() => {
-                        // Resolve as soon as a choice is set OR the dialog is fully closed
-                        if (window._coverSaveChoice) {
-                            clearInterval(poll);
-                            resolve(window._coverSaveChoice || 'cancel');
-                            delete window._coverSaveChoice;
-                            return;
-                        }
-                        if (!document.getElementById('modal_dialog')) {
-                            clearInterval(poll);
-                            resolve(window._coverSaveChoice || 'cancel');
-                            delete window._coverSaveChoice;
-                        }
-                    }, 80);
-                });
+                setPublicationSaveStatus('Waiting for cover save choice…');
+                const choice = await requestPublicationCoverSaveChoice(existingBase);
 
                 if (choice === 'overwrite') {
                     // Keep the existing file's real name (file_functions.php URLs carry it in their path parameter).
@@ -12422,9 +12550,10 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         if (!page?.template || !editor.state.background?.dataUrl || editor.state.loadError) {
             throw new Error('Load a valid cover-back design before saving.');
         }
-        await editor.actions.applyCoverTextFromDialog();
-        if (!isCurrent()) throw new Error('The cover-back editor changed during saving. Please save again.');
         setPublicationSaveStatus('Checking the cover back…');
+        await runPublicationSaveCheck('Checking the cover back',
+            signal => editor.actions.applyCoverTextFromDialog({ signal }));
+        if (!isCurrent()) throw new Error('The cover-back editor changed during saving. Please save again.');
         HOACoverPages.saveBack(yamlData, editor, true);
         const elements = JSON.parse(JSON.stringify(editor.state.elements));
         const designSnapshot = JSON.stringify(HOACoverPages.snapshot(editor));
@@ -12642,7 +12771,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         fileInput.type = 'file';
         fileInput.accept = '.pdf,.docx';
         fileInput.multiple = true;
-        panel.downloadRequest = async (operation, source = '') => {
+        panel.downloadRequest = async (operation, source = '', signal = undefined) => {
             const data = new FormData();
             data.append('action', 'publicationDownloadFiles');
             data.append('assn_ID', assnId);
@@ -12655,7 +12784,8 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             }
             const response = await hoaFetch(window.HOA_CONFIG?.url_path_file_utils || '../docs_factory/utilities/file_functions.php', {
                 method: 'POST',
-                body: data
+                body: data,
+                signal
             });
             const result = await response.json();
             if (!response.ok || !result.success) throw new Error(result.message || 'Cannot read publication downloads.');

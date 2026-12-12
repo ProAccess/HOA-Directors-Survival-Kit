@@ -3,7 +3,7 @@ titlepage: 'no'
 titlepage-background: ../../../../publications/images-common/title-page.pdf
 titlepage-rule-color: 1b75bb
 titlepage-rule-height: '3'
-toc: true
+toc: false
 toc_depth: 3
 toc-own-page: 'no'
 book: 'no'
@@ -35,7 +35,7 @@ output:
       - '--lua-filter=../../../../gendocs/lua_filters/place-image.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/makeup.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua'
-    toc: true
+    toc: false
     toc_depth: 3
     toc_float: true
     css: css-md/mdstyles.css
@@ -48,7 +48,7 @@ output:
       - '--lua-filter=../../../../gendocs/lua_filters/place-image.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/makeup.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua'
-    toc: true
+    toc: false
     toc_depth: 3
     keep_tex: false
     template: ../../../../gendocs/templates/eisvogel.latex
@@ -60,14 +60,14 @@ output:
       - '--lua-filter=../../../../gendocs/lua_filters/makeup.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua'
     reference_docx: ../../../../gendocs/templates/reference_template.dotx
-    toc: true
+    toc: false
     toc_depth: 3
   latex_document:
     pandoc_args:
       - '--lua-filter=../../../../gendocs/lua_filters/place-image.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/makeup.lua'
       - '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua'
-    toc: true
+    toc: false
     toc_depth: 3
     template: ../../../../gendocs/templates/eisvogel.latex
     includes:
@@ -81,11 +81,11 @@ header-includes:
 editor_options:
   markdown:
     wrap: 90
-title: Parliamentary Procedure cheat-sheet
-subtitle: A quick reference to Rules of Parliamentary Procedure for Community Associations
+title: Users Guide
+subtitle: A practical guide to creating, editing, and publishing documents for your homeowners association
 author: George Markle
 author_id: '1'
-date: October 24, 2026
+date: January 1, 2027
 cover:
   byline: George Markle, Author, HOA Directors Survival Kit
   template: Binder%20cover%20inserts.svg
@@ -95,7 +95,7 @@ cover:
   output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Parliamentary_Procedure_Cheat-Sheet/cover/Binder%20cover%20inserts.png
   output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Parliamentary_Procedure_Cheat-Sheet/cover/Binder%20cover%20inserts.jpg
   output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Parliamentary_Procedure_Cheat-Sheet/cover/Binder%20cover%20inserts.pdf
-description: A quick reference to Rules of Parliamentary Procedure for Community Associations contains an overview summary of procedure on the front and a convenient table of specific motions on the back to help quickly locate and correctly make any of over thirty common motions.
+description: Step-by-step guidance for homeowners association directors and volunteers using Normal Mode to prepare an association profile, create a document from a template, edit the result, and publish a review-ready copy.
 author_prefix: ''
 author_suffix: ''
 author_position: Author
@@ -134,11 +134,11 @@ special_author_overrides:
     gas: 9
     telecom: 3
 index:
-  enabled: false
+  enabled: true
   columns: 2
   headings: true
   heading_style: ''
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Parliamentary_Procedure_Cheat-Sheet/cover/Binder%20cover%20inserts.svg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/Users%20guide.svg
 allow_ai_enhancement: false
 customize: true
 

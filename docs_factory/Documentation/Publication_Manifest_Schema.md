@@ -6,11 +6,19 @@ The `_publications.json` file in a template folder defines all publication varia
 ### Registering and selecting publications
 
 A variant is a separately publishable Markdown master, not necessarily a revision
-of another document. To add one in author mode, save its Markdown master in the
-same template folder, then check **Primary Publication** in the editor and confirm.
-This registers the entry and creates its separate YAML properties if needed.
-The checkbox distinguishes a publishable master from an included chapter; it
-does not make every checked file the manifest's default.
+of another document. In Author Mode, choose **File → New Publication Variant**
+while a file in the template is open to create and register a master in that
+template. Use a visible `.md` filename without a `#` character, which the editor
+interprets as a URL fragment. Choose its type; **Internal** keeps it out of Create Documents.
+The new variant receives separate YAML properties seeded from the current
+primary, and the existing primary selection is unchanged. Review those copied
+properties before publishing.
+
+To register an existing Markdown master instead, save it in the template folder,
+then check **Primary Publication** in the editor and confirm. This registers the
+entry and creates its separate YAML properties if needed. The checkbox
+distinguishes a publishable master from an included chapter; it does not make
+every checked file the manifest's default.
 
 Select the variant on the Publish page before editing its publication properties
 or using Test Publish, Preview, or Download. The manifest's `primary_publication`

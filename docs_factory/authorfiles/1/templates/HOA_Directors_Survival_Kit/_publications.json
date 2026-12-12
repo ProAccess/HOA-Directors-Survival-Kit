@@ -6,7 +6,7 @@
     "publications": [
         {
             "id": "hoa-directors-survival-kit-authors-guide",
-            "label": "HOA Directors Survival Kit - Authors Guide",
+            "label": "Authors Guide",
             "entry_file": "Authors Guide.md",
             "yaml_file": "HOA_Directors_Survival_Kit_Authors_Guide_YAML.yaml",
             "type": "internal",
@@ -20,7 +20,7 @@
         },
         {
             "id": "hoa-directors-survival-kit-administrators-guide",
-            "label": "HOA Directors Survival Kit - Administrators Guide",
+            "label": "Administrators Guide",
             "entry_file": "Administrators Guide.md",
             "yaml_file": "HOA_Directors_Survival_Kit_Administrators_Guide_YAML.yaml",
             "type": "internal",
@@ -28,6 +28,20 @@
             "version": "1.0.0",
             "last_published": null,
             "created": "2026-07-05T02:14:40+00:00",
+            "created_by": 1,
+            "special_label": "",
+            "special_description": ""
+        },
+        {
+            "id": "users-guide",
+            "label": "Users Guide",
+            "entry_file": "Users Guide.md",
+            "yaml_file": "Users_Guide_YAML.yaml",
+            "type": "internal",
+            "intended_for": [],
+            "version": "1.0.0",
+            "last_published": null,
+            "created": "2026-12-10T13:40:38-08:00",
             "created_by": 1,
             "special_label": "",
             "special_description": ""

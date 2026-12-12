@@ -2,6 +2,10 @@
 
 This folder orginally was intended to contain all architectural, operational, and user-facing documentation for the Directors' Survival Kit application. Documentation was moved into docs_factory/author_files/1/templates/HOA_Directors_Survival_Kit/ directory, enabling convenient publishing using the app's own, powerful publishing capability.
 
+[Third-party software attributions](attributions.md) is the maintainers'
+tabular inventory. The publication-ready prose notice is included in the
+[Users Guide](../authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/user/Third_Party_Software_Attributions.md).
+
 ## Local and live catalog publishing
 
 The Site Administration Dashboard names catalog publications by their matching

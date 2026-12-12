@@ -6,6 +6,7 @@ const vm = require('node:vm');
 const root = path.join(__dirname, '../..');
 const profiler = fs.readFileSync(path.join(root, 'pages/profiler_form.php'), 'utf8');
 const generate = fs.readFileSync(path.join(root, 'pages/generate.php'), 'utf8');
+const edit = fs.readFileSync(path.join(root, 'pages/edit.php'), 'utf8');
 const section = (source, startMarker, endMarker) => {
     const start = source.indexOf(startMarker);
     const end = source.indexOf(endMarker, start);
@@ -145,7 +146,10 @@ async function run() {
     progressScope.clearProcessingState();
 
     const generation = section(generate, '    async function genDoc2(', '    // Note: writeToEditor function');
+    const fenceScanner = section(profiler, '        function maskFencedCodeForScanning(',
+        '        // 🎯 MAIN EVALUATION FUNCTION');
     let evaluations = 0, includes = 0, saved = '', editorContent = '';
+    const evaluatedInputs = [];
     const literal = '\n# Codes\n\n{assn_name}\n\n{requireOnce("part.md")}\n\n{3 + 2}\n';
     const generationScope = {
         window: { HOA_CONFIG: {} },
@@ -157,7 +161,11 @@ async function run() {
         HOAWorkspaceStorage: { setItem() {} },
         Logger: { debug() {} },
         loadPublicationMetadata: async () => true,
-        resolveExpressions: async text => { evaluations++; return text.replace('{assn_name}', 'Example HOA'); },
+        resolveExpressions: async text => {
+            evaluations++;
+            evaluatedInputs.push(text);
+            return text.replace('{assn_name}', 'Example HOA');
+        },
         getFile: async () => { includes++; return 'Included text'; },
         markPublicationSource: text => text,
         showProcessingMessage() {}, lockProcessingStatusMessage() {}, clearProcessingState() {},
@@ -166,6 +174,7 @@ async function run() {
         handoffDocumentToEditor: async content => { editorContent = content; },
     };
     generationScope.window.fields = generationScope.fields;
+    vm.runInNewContext(fenceScanner, generationScope);
     vm.runInNewContext(generation.replace(/<\?php[\s\S]*?\?>/g, 'false'), generationScope);
     const authorResult = await generationScope.genDoc2('/templates/', literal, null, {
         isAuthorMode: true, validationMode: true, customize: false, aiEnhanceEnabled: true
@@ -188,6 +197,87 @@ async function run() {
     assert.ok(customizedResult.processedContent.includes('Example HOA'));
     assert.ok(customizedResult.processedContent.includes('Included text'));
     assert.ok(evaluations > 0 && includes > 0, 'legacy customized processing still runs');
+
+    const fencedExample = '```text\r\n{requireOnce("part.md")}\r\n```\r\n';
+    const includeExample = fencedExample + '\r\n{requireOnce("part.md")}\r\n';
+    const beforeIncludes = includes;
+    const fencedResult = await generationScope.genDoc2('/templates/', includeExample, null, {
+        isAuthorMode: true, validationMode: true, skipPreValidation: true
+    });
+    assert.equal(fencedResult.success, true, JSON.stringify(fencedResult));
+    assert.ok(fencedResult.processedContent.includes(fencedExample), 'literal include example is preserved');
+    assert.ok(fencedResult.processedContent.includes('Included text'), 'the real include is expanded');
+    assert.equal(includes, beforeIncludes + 1, 'the fenced include does not request a file');
+    assert.equal(generationScope.maskFencedCodeForScanning(includeExample).length, includeExample.length,
+        'masked text preserves match offsets and CRLF line endings');
+    const beforePreValidation = evaluatedInputs.length;
+    const prevalidated = await generationScope.genDoc2('/templates/', includeExample, null, {
+        isAuthorMode: true, validationMode: true
+    });
+    assert.equal(prevalidated.success, true, JSON.stringify(prevalidated));
+    assert.ok(evaluatedInputs[beforePreValidation].includes(fencedExample),
+        'pre-validation leaves fenced includes untouched');
+    assert.ok(evaluatedInputs[beforePreValidation].includes('__INCLUDE_PLACEHOLDER_0__'),
+        'pre-validation protects the actual include');
+
+    const debugLoop = section(edit, '                while ((matches = regex.exec(maskFencedCodeForScanning(currentTextContent)))',
+        '                if (includesProcessed) {');
+    const debugRequests = [];
+    const debugScope = {
+        window: { _includedFiles: new Set() },
+        console: { log() {}, warn() {}, error() {} },
+        Logger: { debug() {}, verbose() {}, error() {} },
+        templateFolderPath: '/templates/',
+        getFile: async url => { debugRequests.push(url); return 'Included text'; },
+        validateIncludedFile: async () => ({isValid: true}),
+        markPublicationSource: text => text,
+        input: includeExample
+    };
+    vm.runInNewContext(fenceScanner, debugScope);
+    const debugOutput = await vm.runInNewContext(`(async () => {
+        let currentTextContent = input, matches, iteration = 0, includesProcessed = false;
+        const maxIterations = 50, calcPrependLength = 0;
+        const regex = /\\{(?:include|includeOnce|require|requireOnce)\\(([^)]+)\\)\\s*\\}/g;
+        ${debugLoop}
+        return currentTextContent;
+    })()`, debugScope);
+    assert.ok(debugOutput.includes(fencedExample), 'Test & Debug retains the fenced example');
+    assert.ok(debugOutput.includes('Included text'), 'Test & Debug expands the real include');
+    assert.deepEqual(debugRequests, ['/templates/part.md'], 'Test & Debug loads only the real include');
+
+    const sharedGuide = fs.readFileSync(path.join(root,
+        'docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/author/Shared_Content.md'), 'utf8');
+    const guideRequests = [];
+    generationScope.getFile = async url => {
+        guideRequests.push(url);
+        if (url === '/templates/sections/author/Shared_Content.md') return sharedGuide;
+        throw new Error(`Unexpected include request: ${url}`);
+    };
+    const guideResult = await generationScope.genDoc2('/templates/',
+        '{requireOnce("sections/author/Shared_Content.md")}', null, {
+            isAuthorMode: true, validationMode: true, skipPreValidation: true
+        });
+    assert.equal(guideResult.success, true, JSON.stringify(guideResult));
+    assert.deepEqual(guideRequests, ['/templates/sections/author/Shared_Content.md'],
+        'the guide does not request the example Firm disclaimer');
+    assert.ok(guideResult.processedContent.includes('{requireOnce("common/Firm disclaimer.md")}'),
+        'the shared-content example remains literal in the generated guide');
+
+    const leftoverGuard = section(generate, '            const leftoverTokens =',
+        '        // Surface governing-document legal conflicts');
+    const coverGuide = fs.readFileSync(path.join(root,
+        'docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/author/Cover_Builder_Artwork.md'), 'utf8');
+    const runLeftoverGuard = textMarkup => {
+        const guardScope = { window: { fields: { assn_name: { value: 'Example HOA' } } },
+            console: { error() {} }, textMarkup, genErrors: [], genErrNum: 0 };
+        vm.runInNewContext(fenceScanner, guardScope);
+        vm.runInNewContext(`${leftoverGuard.replace(/\n        \}\s*$/, '')}`, guardScope);
+        return guardScope.genErrors;
+    };
+    assert.ok(coverGuide.includes('{assn_name} Directors Binder'), 'fixture still documents the variable');
+    assert.deepEqual(runLeftoverGuard(coverGuide), [], 'fenced variable examples are not unresolved tokens');
+    assert.equal(runLeftoverGuard(`${coverGuide}\n{assn_name} prose\n`).length, 1,
+        'unresolved variables outside fences are still reported');
     console.log('PASS creation status remains visible, evaluation context is restored and stopped progress cannot overwrite later phases');
 }
 

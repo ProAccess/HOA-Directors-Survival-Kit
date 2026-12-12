@@ -1888,14 +1888,18 @@
                 let match;
                 let placeholderIndex = 0;
 
-                while ((match = includeRegex.exec(currentTextContent)) !== null) {
+                while ((match = includeRegex.exec(maskFencedCodeForScanning(currentTextContent))) !== null) {
                     const placeholder = `__INCLUDE_PLACEHOLDER_${placeholderIndex}__`;
                     includePatterns.push({
                         placeholder,
-                        original: match[0]
+                        original: match[0],
+                        index: match.index
                     });
-                    contentForPreValidation = contentForPreValidation.replace(match[0], placeholder);
                     placeholderIndex++;
+                }
+                for (const item of [...includePatterns].reverse()) {
+                    contentForPreValidation = contentForPreValidation.slice(0, item.index) +
+                        item.placeholder + contentForPreValidation.slice(item.index + item.original.length);
                 }
 
                 console.log(`🔧 PRE-VALIDATION: Temporarily replaced ${includePatterns.length} include patterns with placeholders`);
@@ -2113,7 +2117,7 @@
                 console.log(`🔍 DEBUG: Content preview: ${processedContent.substring(0, 200)}`);
                 console.log(`🔍 DEBUG: Content includes "requireOnce": ${processedContent.includes('requireOnce')}`);
 
-                while ((matches = regex.exec(processedContent)) !== null) {
+                while ((matches = regex.exec(maskFencedCodeForScanning(processedContent))) !== null) {
                     if (requireDocWindow && !templateTestMode && !isAuthorModeTestPublish && (!docWindow_param || docWindow_param.closed)) {
                         throw new Error("Document window closed during include processing.");
                     }
@@ -2133,7 +2137,8 @@
 
                         // Properly await the getFile call
                         const result = await getFile(current_template_folder_path + filePath);
-                        processedContent = processedContent.replace(fullMatch, () => markPublicationSource(result, filePath));
+                        processedContent = processedContent.slice(0, matches.index) +
+                            markPublicationSource(result, filePath) + processedContent.slice(matches.index + fullMatch.length);
                         includesProcessed = true;
                         includeExpansionsCount++;
                         contentChanged = true;
@@ -2145,7 +2150,9 @@
                     } catch (includeError) {
                         let errorMsg = `Unable to find or load included file: ${filePath}. Error: ${includeError.message}`;
                         console.error(`Error processing ${includeFunction}:`, includeError);
-                        processedContent = processedContent.replace(fullMatch, `\n**[Error ${++genErrNum}: Failed to ${includeFunction} file: ${filePath}]**\n`);
+                        processedContent = processedContent.slice(0, matches.index) +
+                            `\n**[Error ${++genErrNum}: Failed to ${includeFunction} file: ${filePath}]**\n` +
+                            processedContent.slice(matches.index + fullMatch.length);
                         genErrors.push(`Failed to ${includeFunction} file: ${filePath} - ${includeError.message}`);
 
                         // Enhanced error tracking for author mode
@@ -2389,7 +2396,8 @@
 
             // Only flag tokens that name a real profile field, so literal braces
             // (R chunk markers, image options) are not mistaken for variables.
-            const leftoverTokens = (String(textMarkup || '').match(/\{([a-zA-Z_][a-zA-Z0-9_]*)\}/g) || [])
+            // Fenced examples are intentionally left unevaluated, so skip them.
+            const leftoverTokens = (maskFencedCodeForScanning(String(textMarkup || '')).match(/\{([a-zA-Z_][a-zA-Z0-9_]*)\}/g) || [])
                 .filter(token => {
                     const name = token.slice(1, -1);
                     return !!(window.fields && Object.prototype.hasOwnProperty.call(window.fields, name));
@@ -2763,7 +2771,7 @@
         // --- Prepare Final Display Content with Error Messages ---
 
         // Check for unprocessed include expressions (indicates files with errors)
-        const unprocessedIncludes = customizePublication && textMarkup.match(/\{(?:include|includeOnce|require|requireOnce)\s*\(\s*["']([^"']+)["']\s*\)\}/g);
+        const unprocessedIncludes = customizePublication && maskFencedCodeForScanning(textMarkup).match(/\{(?:include|includeOnce|require|requireOnce)\s*\(\s*["']([^"']+)["']\s*\)\}/g);
         if (unprocessedIncludes && unprocessedIncludes.length > 0) {
             unprocessedIncludes.forEach(match => {
                 const fileMatch = match.match(/["']([^"']+)["']/);

@@ -81,6 +81,8 @@ COPY docker/catalog-import.conf /etc/apache2/conf-available/hoakit-catalog-impor
 RUN a2enconf hoakit-catalog-import
 COPY docker/contact-upload.conf /etc/apache2/conf-available/hoakit-contact-upload.conf
 RUN a2enconf hoakit-contact-upload
+COPY docker/documentation-downloads.conf /etc/apache2/conf-available/hoakit-documentation-downloads.conf
+RUN a2enconf hoakit-documentation-downloads
 
 # Apache's default Timeout (60s) governs how long it waits for PHP to produce ANY output.
 # runAiSourceDiscovery (legal_maint.php) and the Verify/Generate legal-check actions run

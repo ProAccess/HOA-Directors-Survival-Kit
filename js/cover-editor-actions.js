@@ -3,6 +3,7 @@
 
     const coverFontLoads = new Map();
     const loadedCoverFonts = new Set();
+    let coverTextClipboard = null;
 
     global.HOACreateCoverEditorActions = function (publicationCoverEditor) {
         const fontCandidates = new Set();
@@ -458,6 +459,71 @@
             }
         }
 
+        function copyCoverText(evt) {
+            if (!publicationCoverEditor.root?.contains(evt.target) ||
+                HOACoverEditor.forElement(evt.target) !== publicationCoverEditor ||
+                isCoverTextEntry(evt.target) || !evt.clipboardData) return;
+            const ids = publicationCoverEditor.state.selectedIds || [];
+            const id = ids.length === 1 ? ids[0] : (!ids.length ? publicationCoverEditor.state.selectedId : null);
+            const element = publicationCoverEditor.state.elements.find(el => el.id === id);
+            if (!element || element.type !== 'text') return;
+            const token = `HOA Cover Builder text ${Date.now()}-${Math.random()}`;
+            evt.clipboardData.setData('text/plain', token);
+            coverTextClipboard = { token, element: JSON.parse(JSON.stringify(element)) };
+            evt.preventDefault();
+            evt.stopPropagation();
+        }
+
+        async function pasteCoverText(evt) {
+            if (!publicationCoverEditor.root?.contains(evt.target) ||
+                HOACoverEditor.forElement(evt.target) !== publicationCoverEditor ||
+                isCoverTextEntry(evt.target) || !evt.clipboardData || !coverTextClipboard ||
+                evt.clipboardData.getData('text/plain') !== coverTextClipboard.token ||
+                !publicationCoverEditor.state.background) return;
+            evt.preventDefault();
+            evt.stopPropagation();
+            const isCurrent = publicationCoverEditor.sessionGuard();
+            const element = JSON.parse(JSON.stringify(coverTextClipboard.element));
+            const field = element.field || coverFieldKey(element.displayId || element.id);
+            if (coverPublicationFields.includes(field)) {
+                element.field = field;
+                element.textOverride = false;
+                element.text = field[0].toUpperCase() + field.slice(1);
+                element.originalText = element.text;
+                element.templatePlaceholder = element.text;
+            }
+            try {
+                await applyCoverTextFromDialog({ elements: [element], allowEmpty: true });
+                if (!isCurrent()) return;
+                const originalName = element.displayId || element.id || 'text';
+                const base = parseCoverColorName(originalName).base;
+                const stem = coverPublicationFields.includes(field) ? base.replace(/[-_ ]?\d+$/, '') : base;
+                const suffix = originalName.slice(base.length);
+                const names = new Set((publicationCoverEditor.state.elements || [])
+                    .flatMap(el => [el.id, el.displayId, el.svgId].filter(Boolean).map(name => name.toLowerCase())));
+                publicationCoverEditor.state.background?.svgDoc?.querySelectorAll('[id], [data-name]').forEach(node => {
+                    for (const name of [node.getAttribute('id'), node.getAttribute('data-name')]) {
+                        if (name) names.add(name.toLowerCase());
+                    }
+                });
+                let name = originalName;
+                let number = 2;
+                while (names.has(name.toLowerCase())) name = `${stem}-${number++}${suffix}`;
+                element.id = name.toLowerCase();
+                element.displayId = name;
+                element.svgId = name;
+                delete element.parentId;
+                element.z = publicationCoverEditor.state.elements.length ?
+                    Math.max(...publicationCoverEditor.state.elements.map(el => el.z || 0)) + 1 : 0;
+                ensureCoverHistoryInitialized();
+                insertCoverElementAtTop(element, element.id);
+                pushCoverHistory();
+            } catch (error) {
+                console.error('Unable to paste cover text:', error);
+                alert(`Unable to paste cover text: ${error.message}`);
+            }
+        }
+
         function resetCoverHistory() {
             publicationCoverEditor.resetHistory();
         }
@@ -504,6 +570,8 @@
             const dlg = publicationCoverEditor.root;
             if (!dlg) return;
             publicationCoverEditor.listen(window, 'keydown', handleCoverEditorKeydown, true);
+            publicationCoverEditor.listen(window, 'copy', copyCoverText, true);
+            publicationCoverEditor.listen(window, 'paste', pasteCoverText, true);
             // Safari doesn't focus clicked buttons, rows, or SVG, so shortcuts would target the page body and
             // Safari would treat Cmd-Z as Undo Close Tab. Clicking in the Cover Builder keeps focus inside it.
             const builder = publicationCoverEditor.element('modal_coverBuilder');
@@ -1168,7 +1236,9 @@
         }
 
         async function applyCoverTextFromDialog(options = {}) {
-            const isCurrent = publicationCoverEditor.sessionGuard();
+            const sessionIsCurrent = publicationCoverEditor.sessionGuard();
+            const isCurrent = () => sessionIsCurrent() && !options.signal?.aborted;
+            const elements = options.elements || publicationCoverEditor.state.elements;
             const values = options.values;
             const evaluate = options.evaluateText || evaluateCoverExpression;
             const rawTitle = String(values?.title ?? (getElementValue('modal_yamlTitle') || fullYamlObjectForModal?.cover?.title || '')).trim();
@@ -1200,7 +1270,7 @@
                 author,
                 position
             };
-            const groupUpdates = await Promise.all(publicationCoverEditor.state.elements
+            const groupUpdates = await Promise.all(elements
                 .filter(el => el?.type === 'group' && el.groupSvg)
                 .map(async el => {
                     const doc = new DOMParser().parseFromString(el.groupSvg, 'image/svg+xml');
@@ -1226,7 +1296,7 @@
                     return { el, svg: new XMLSerializer().serializeToString(doc.documentElement) };
                 }));
             if (!isCurrent()) return;
-            const expressionUpdates = await Promise.all(publicationCoverEditor.state.elements
+            const expressionUpdates = await Promise.all(elements
                 .filter(el => el?.type === 'text' && !el.textOverride)
                 .map(async el => {
                     const field = el.field || coverFieldKey(el.displayId || el.id);
@@ -1239,7 +1309,7 @@
             const expressionText = new Map(expressionUpdates.filter(Boolean).map(({ el, text }) => [el, text]));
             groupUpdates.forEach(({ el, svg }) => { el.resolvedGroupSvg = svg; });
 
-            publicationCoverEditor.state.elements.forEach(el => {
+            elements.forEach(el => {
                 if (el?.type !== 'text') return;
                 if (el.templatePlaceholder == null) {
                     const placeholder = coverTemplatePlaceholder(el);
@@ -4943,9 +5013,11 @@
                 el.imagePath = href;
             }
 
-            publicationCoverEditor.state.photoHref = href;
-            publicationCoverEditor.state.photoLocalPath = absPath;
-            coverRebuildBackgroundSvg(href, el, 'change-photo-inline');
+            if (el.isBackgroundProxy) {
+                publicationCoverEditor.state.photoHref = href;
+                publicationCoverEditor.state.photoLocalPath = absPath;
+                coverRebuildBackgroundSvg(href, el, 'change-photo-inline');
+            }
             renderCoverOverlay(publicationCoverEditor.state.background);
             renderCoverElementList();
             pushCoverHistory();
@@ -6133,9 +6205,10 @@
                         if (el.isBackgroundProxy) {
                             return; // do not add proxy as overlay image
                         }
-                        const isExplicitOverlay = explicitOverlayIds.has(
-                            (el.svgId || el.displayId || el.id || '').toLowerCase());
-                        if (images.length && !isExplicitOverlay) return;
+                        const overlayId = (el.svgId || el.displayId || el.id || '').toLowerCase();
+                        const isBaseImage = images.some(image =>
+                            [el.svgId, el.displayId, el.id].some(id => id && id === image.id));
+                        if (isBaseImage && !explicitOverlayIds.has(overlayId)) return;
                         // Ensure clipPath defs are present if needed
                         let overlayDefs = overlayGroup.querySelector('defs');
                         if (!overlayDefs) {

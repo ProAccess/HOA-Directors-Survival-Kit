@@ -76,6 +76,12 @@ Editing **Text** overrides that cover element only. Clear it to restore the
 Publication Properties value on the next load, or the original artwork wording
 for unlinked text. Save the cleared override to keep that reset when reopening.
 
+To reuse one text element on another cover, select it and copy with Command-C
+(Mac) or Control-C. Open the other cover, click in its Cover Builder, and paste
+with Command-V or Control-V. A linked field such as Byline uses the destination
+publication's value. Adjust its placement and save the destination cover. This
+works while the app page remains open and does not copy images or shapes.
+
 Undo and Redo include fitting and baseline changes. Click **Save** under the
 changed design to update its cover PDF, then use **Download Cover PDF**.
 Saving Publication Properties or publishing the document alone does not

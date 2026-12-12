@@ -208,6 +208,63 @@ assert.match(profiler, /const includeFunction = \(functionSignature\.match\(\/\^
     missing = await context.validateImageReferences('![](common/missing.svg)', templateBase);
     assert.equal(missing[0].path, 'common/missing.svg');
     assert.equal(checkedUrls.pop(), templateBase + 'common/missing.svg');
+
+    const markdownWithFences = [
+        '![](images-md/missing.svg)',
+        '```markdown',
+        '![Board members at a meeting](images-md/meeting.jpg){width=45% position=float-left}',
+        '```',
+        '~~~~text',
+        '![](images-md/ignored.svg)',
+        '~~~',
+        '![](images-md/still-ignored.svg)',
+        '~~~~~',
+        '![](images-md/missing.svg)',
+        '```unclosed',
+        '![](images-md/unclosed.svg)'
+    ].join('\r\n');
+    const beforeFenceChecks = checkedUrls.length;
+    missing = await context.validateImageReferences(markdownWithFences, templateBase);
+    assert.deepEqual(Array.from(missing, entry => entry.path), ['images-md/missing.svg']);
+    assert.deepEqual(checkedUrls.slice(beforeFenceChecks), [
+        templateBase + 'images-md/missing.svg',
+        templateBase + 'images-md/unclosed.svg'
+    ], 'only real images, including those following an unclosed fence, are checked');
+    const fenceOnlyStart = checkedUrls.length;
+    await context.validateImageReferences('```markdown\n![](images-md/example.jpg)\n```', templateBase);
+    assert.equal(checkedUrls.length, fenceOnlyStart, 'fenced examples do not trigger image requests');
+    const guide = fs.readFileSync(path.join(root,
+        'docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/author/App_User_Guide.md'), 'utf8');
+    const guideExample = guide.match(/```markdown\n!\[Board members at a meeting\][\s\S]*?\n```/);
+    assert.ok(guideExample, 'the author guide contains the original fenced example');
+    await context.validateImageReferences(guideExample[0], templateBase);
+    assert.equal(checkedUrls.length, fenceOnlyStart, 'the author guide example does not request meeting.jpg');
+    const nestedFences = [
+        '> ```markdown',
+        '> ![](images-md/quoted.svg)',
+        '> ```',
+        '',
+        '- Example:',
+        '',
+        '    ~~~~markdown',
+        '    ![](images-md/list.svg)',
+        '    ~~~~',
+        '',
+        '- ```markdown',
+        '  ![](images-md/list-inline.svg)',
+        '  ```',
+        '',
+        '![](images-md/missing.svg)'
+    ].join('\n');
+    const nestedStart = checkedUrls.length;
+    missing = await context.validateImageReferences(nestedFences, templateBase);
+    assert.deepEqual(Array.from(missing, entry => entry.path), ['images-md/missing.svg']);
+    assert.deepEqual(checkedUrls.slice(nestedStart), [templateBase + 'images-md/missing.svg'],
+        'nested fenced examples do not hide real image references');
+    const brokenQuoteStart = checkedUrls.length;
+    await context.validateImageReferences('> ```markdown\n> ![](images-md/quoted.svg)\n\n![](images-md/real.svg)\n```', templateBase);
+    assert.ok(checkedUrls.slice(brokenQuoteStart).includes(templateBase + 'images-md/real.svg'),
+        'a fence cannot extend beyond its block quote');
     context.hoaFetch = originalFetch;
 
     // Saving reports the server-side update and any protected copies.
@@ -277,6 +334,7 @@ assert.match(profiler, /const includeFunction = \(functionSignature\.match\(\/\^
     let mode = 'author-mode';
     let editingShared = false;
     let sharedPickerCalls = 0;
+    let templatePickerCalls = 0;
     const imageDialogs = [];
     const pickerAlerts = [];
     let closed = 0;
@@ -292,6 +350,7 @@ assert.match(profiler, /const includeFunction = \(functionSignature\.match\(\/\^
         getAssnID: () => '1',
         hoaFetch: async () => ({ok: true, json: async () => ({success: true, images_path: 'Guide/images-md/'})}),
         getFileList: async () => ({files: []}),
+        showTemplateImagePicker: async () => { templatePickerCalls++; },
         showDialog: (options) => imageDialogs.push(options),
         closeDialog: () => { closed++; },
         setTimeout() {},
@@ -310,10 +369,7 @@ assert.match(profiler, /const includeFunction = \(functionSignature\.match\(\/\^
     assert.equal(closed, 1, 'choosing a source closes the choice dialog');
     assert.equal(sharedPickerCalls, 1, 'Shared Files opens the existing shared image picker');
     await picker.showImageSelectionDialog('template');
-    assert.match(imageDialogs.at(-1).dialogMsg, /No images found in images-md folder/);
-    assert.match(imageDialogs.at(-1).dialogMsg, /<button[^>]*handleImageUploadFromSelection\(event\)[^>]*>Upload Image<\/button>/,
-        'the upload action is visible beside its instruction, not only in the footer');
-    assert.doesNotMatch(imageDialogs.at(-1).dialogMsg, /common_content images/);
+    assert.equal(templatePickerCalls, 1, 'This template opens the bounded template image browser');
     editingShared = true;
     await picker.showImageSelectionDialog();
     assert.equal(sharedPickerCalls, 2, 'shared files can only choose shared images');
