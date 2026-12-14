@@ -22,6 +22,20 @@ async function runProfileHelpBrowserTests() {
         throw new Error('Tooltip did not refresh: ' + expected + '; current name: ' + fields.assn_name.value);
     };
     try {
+        const anonymous = await fetch('/docs_factory/utilities/profile_help.php', {
+            method: 'POST', credentials: 'omit', headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                expressions: ['ifThen(valueExists(formal_name), formal_name, "the organization")',
+                    'let("formal_name", "changed")'],
+                values: {formal_name: ''}, types: {formal_name: 'text'},
+            }),
+        });
+        const anonymousBody = await anonymous.json();
+        check(anonymous.ok && anonymousBody.success &&
+            anonymousBody.results[0].result === 'the organization',
+            'Signed-out visitors must receive the blank-name help fallback.');
+        check(!anonymousBody.results[1].success,
+            'Signed-out help must retain the pure-function restrictions.');
         fields.assn_name.value = 'Reactive Help Check';
         await waitForTooltip('This box should be checked if Reactive Help Check is incorporated.');
         checks++;

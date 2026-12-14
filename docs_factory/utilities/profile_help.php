@@ -12,10 +12,6 @@ try {
         http_response_code(405);
         throw new RuntimeException('POST required.');
     }
-    if (empty($_SESSION['login']) || (int)($_SESSION['uid'] ?? 0) <= 0) {
-        http_response_code(403);
-        throw new RuntimeException('Sign in to load profile help.');
-    }
     session_write_close();
     $body = file_get_contents('php://input', false, null, 0, 250001);
     if ($body === false || strlen($body) > 250000) {
