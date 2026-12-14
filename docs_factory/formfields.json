@@ -2669,7 +2669,7 @@
     "web": {
       "type": "url",
       "placeholder": "Web URL",
-      "hlpMsg": "If {ifThen(valueExists(assn_name), assn_name, \"your association\")} maintains a website for its members, this is its address, for example,\n\"www.RedwoodAcresHOA.org\".)",
+      "hlpMsg": "If {ifThen(valueExists(assn_name), assn_name, \"your association\")} maintains a website for its members, this is its address, for example,\n\"www.RedwoodAcresHOA.org\".",
       "width": "cf_size_medium"
     }
   },

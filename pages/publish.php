@@ -637,6 +637,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
     }
 
     async function refreshCoverAssetsFromFolder() {
+        publicationCoverEditor.state.coverAssetsChecked = false;
         try {
             const editorState = publicationCoverEditor.state;
             const editorRoot = publicationCoverEditor.root;
@@ -666,10 +667,13 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 credentials: 'same-origin',
                 body: fd
             });
-            if (!resp.ok) return;
+            if (!resp.ok) throw new Error(`Cannot check saved cover files (HTTP ${resp.status}).`);
             const data = await resp.json();
             if (publicationCoverEditor.state !== editorState || publicationCoverEditor.root !== editorRoot) return;
-            const files = Array.isArray(data.files) ? data.files : [];
+            if (!Array.isArray(data.files) && data.error !== 'Directory does not exist.') {
+                throw new Error(data.error || data.message || 'Cannot check saved cover files.');
+            }
+            const files = data.files || [];
             // Reset cached existence and known URLs before re-seeding from folder
             publicationCoverEditor.assetExistenceCache.clear();
             publicationCoverEditor.state.savedSvgUrl = '';
@@ -680,13 +684,16 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             publicationCoverEditor.state.outputRasterPngUrl = '';
             publicationCoverEditor.state.outputRasterJpgUrl = '';
 
-            const base = `${window.location.origin}/docs_factory/${ctx.isAuthorMode ? 'authorfiles' : 'userfiles'}/${assnId}/${relCoverPath}`;
+            const base = `${window.location.origin}/docs_factory/${ctx.isAuthorMode ? 'authorfiles' : 'userfiles'}/${encodeURIComponent(assnId)}/${ctx.isAuthorMode ? '' : 'documents/'}${relCoverPath.split('/').map(encodeURIComponent).join('/')}`;
+            const selectedStem = coverFileNameFromUrl(publicationCoverEditor.currentTemplate).replace(/\.[^.]+$/, '').toLowerCase();
             let pngUrlFound = '';
             let jpgUrlFound = '';
             files.forEach((f) => {
                 const name = f.name || '';
                 const lower = name.toLowerCase();
-                const url = base + name;
+                const url = base + encodeURIComponent(name);
+                rememberCoverAssetExistence(url, true);
+                if (lower.replace(/\.[^.]+$/, '') !== selectedStem) return;
                 if (lower.endsWith('.svg')) {
                     if (!publicationCoverEditor.state.savedSvgUrl) publicationCoverEditor.state.savedSvgUrl = url;
                     rememberCoverAssetExistence(url, true);
@@ -712,9 +719,14 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 publicationCoverEditor.state.outputRasterJpgUrl = jpgUrlFound;
                 if (!publicationCoverEditor.state.outputRasterUrl) publicationCoverEditor.state.outputRasterUrl = jpgUrlFound;
             }
+            publicationCoverEditor.state.coverAssetsChecked = true;
+            publicationCoverEditor.state.savedOutputsMissing =
+                !publicationCoverEditor.state.savedSvgUrl || !publicationCoverEditor.state.outputPdf;
             // If folder truly empty, ensure download buttons disable by leaving URLs empty
-            updateCoverDownloadButtons();
-        } catch (_e) {}
+            updateCoverDownloadButtons(false);
+        } catch (error) {
+            console.error('Cannot check saved cover files:', error);
+        }
     }
 
     function getCoverDownloadSources() {
@@ -4857,40 +4869,22 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 
                     // After success message displays for 3 seconds, scroll to preview
                     setTimeout(() => {
-                        console.log('🔍 Starting delayed scroll to preview...');
-
                         const formatType = format.toLowerCase();
                         let targetContainer = null;
 
-                        // Try format-specific preview containers first (author mode embedded previews)
                         if (formatType === 'html') {
                             targetContainer = document.getElementById('html-preview-container');
-                            console.log('🔍 HTML embedded preview container found:', !!targetContainer);
                         } else if (formatType === 'pdf') {
                             targetContainer = document.getElementById('pdf-preview-container');
-                            console.log('🔍 PDF embedded preview container found:', !!targetContainer);
                         }
-
-                        // If no format-specific container found, use the unified Preview/Download table
-                        // This works for both normal mode (always) and author mode (fallback)
                         if (!targetContainer) {
                             targetContainer = document.getElementById('unified-preview-download-table');
-                            console.log('🔍 Using unified Preview/Download table:', !!targetContainer);
                         }
-
-                        if (targetContainer) {
-                            console.log('🔍 Container display style:', targetContainer.style.display);
-                            if (targetContainer.style.display !== 'none') {
-                                console.log('✅ Scrolling to preview area...');
-                                targetContainer.scrollIntoView({
-                                    behavior: 'smooth',
-                                    block: 'start'
-                                });
-                            } else {
-                                console.log('ℹ️ Container is hidden, skipping scroll');
-                            }
-                        } else {
-                            console.log('⚠️ No preview container found - this should not happen');
+                        if (targetContainer && targetContainer.style.display !== 'none') {
+                            targetContainer.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
                         }
                     }, 3000); // 3 second delay to let user read success message
 
@@ -9348,36 +9342,9 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 });
             }, 100);
 
-            // For PDFs, construct proper HTTP URL since browsers need web-accessible paths
-            console.log('🔍 Loading PDF preview:', filePath);
-
-            // Convert internal file path to proper HTTP URL using current origin (avoids host mismatches)
-            const origin = window.location.origin || `${location.protocol}//${location.host}`;
-            let pdfUrl;
-            if (filePath.startsWith('/docs_factory/')) {
-                pdfUrl = origin + filePath;
-            } else {
-                // Fallback: assume it's already a proper URL
-                pdfUrl = filePath;
-            }
-
-            // Encode spaces/specials without disturbing slashes
-            pdfUrl = encodeURI(pdfUrl);
-
-            // Cache-bust the PDF URL so the browser's built-in PDF viewer always
-            // re-fetches the freshly regenerated file instead of reusing a cached
-            // response for the same URL (mirrors the HTML preview cache-buster).
-            const pdfCacheBuster = Date.now();
-            const pdfUrlBusted = pdfUrl + (pdfUrl.includes('?') ? '&' : '?') + 'cb=' + pdfCacheBuster;
-
-            console.log('🔍 Using PDF URL:', pdfUrlBusted);
-
             // Render inside the app rather than depending on a browser PDF plugin.
-            const viewerUrl = new URL('pdf_preview.html', window.location.href);
-            viewerUrl.searchParams.set('file', pdfUrlBusted);
-            viewerUrl.searchParams.set('name', fileName);
             iframe.title = `PDF Preview: ${fileName}`;
-            iframe.src = viewerUrl.href;
+            iframe.src = HOAPreviewWindow.publicationUrl(filePath, fileName, 'pdf');
 
             // Add error handling for PDF loading
             iframe.onload = function() {
@@ -10973,7 +10940,8 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     const body = dlgEl.querySelector('.modal-body');
                     const footerSave = dlgEl.querySelector('.modal-footer .button-default');
                     const loadingNotice = document.createElement('span');
-                    loadingNotice.textContent = 'Loading publication properties and cover designs...';
+                    loadingNotice.style.cssText = 'display:flex; align-items:center; gap:8px; flex-wrap:wrap;';
+                    loadingNotice.innerHTML = '<img src="<?php echo $url_path_kit_images; ?>processing.gif" alt="" width="24" height="24"><span>Loading publication properties and cover designs...</span>';
                     loadingNotice.setAttribute('role', 'status');
                     dlgEl.querySelector('.modal-header').appendChild(loadingNotice);
                     body.inert = true;
@@ -11049,6 +11017,8 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                         await initializePublicationPropertiesForm(yamlData);
                         if (publicationCoverEditor.root !== dlgEl || !dlgEl.isConnected) return;
                         await initializeCoverBackEditor();
+                        if (publicationCoverEditor.root !== dlgEl || !dlgEl.isConnected) return;
+                        await saveInitialPublicationCover();
                         if (publicationCoverEditor.root !== dlgEl || !dlgEl.isConnected) return;
                         attachCoverUndoListeners();
                         refreshCatalogSyncBadgeFromForm();
@@ -12493,6 +12463,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 </div>
                 </div>
             </div>
+            </div>
         `;
     }
 
@@ -13301,13 +13272,56 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         await updateCoverTemplatePreview();
         if (!isCurrent()) return;
         const savedSvg = fullYamlObjectForModal?.cover?.output_svg;
-        if (savedSvg && editor.currentTemplate === savedSvg && editor.state.background?.dataUrl && !editor.state.loadError) {
-            editor.state.savedOutputsMissing = !fullYamlObjectForModal.cover.output_pdf;
+        if (savedSvg && editor.currentTemplate === resolveDocumentCoverAssetUrl(savedSvg) &&
+            editor.state.savedSvgUrl && editor.state.background?.dataUrl && !editor.state.loadError) {
+            editor.state.savedOutputsMissing = !editor.state.outputPdf;
             editor.markDesignSaved('document');
         }
         updateCoverTemplateStatusLabel();
         updateCoverDownloadButtons();
         await validateCoverDownloadSources();
+    }
+
+    async function saveInitialPublicationCover() {
+        const editor = publicationCoverEditor;
+        if (getCurrentModeForStorage() === 'author' || fullYamlObjectForModal?.cover_enabled === false ||
+            !editor.currentTemplate ||
+            !editor.state.background?.dataUrl || editor.state.loadError) return;
+        const state = editor.state;
+        const root = editor.root;
+        const isCurrent = () => editor.state === state && editor.root === root && root?.isConnected;
+        try {
+            await refreshCoverAssetsFromFolder();
+            if (!isCurrent() || !state.coverAssetsChecked || state.outputPdf) return;
+            const saved = await composeCoverNow({ automatic: true });
+            if (!isCurrent()) return;
+            if (!saved) throw new Error('The initial cover could not be saved.');
+            const selection = getLastPublicationSelection();
+            const form = new FormData();
+            form.append('action', 'saveYamlString');
+            form.append('assn_ID', getCoverRuntimeContext().assnId);
+            form.append('yamlFileRelativePath', resolveYamlPathForMarkdown(selection.selectedMdFile));
+            form.append('yamlContentString', "---\n" + jsyaml.dump(fullYamlObjectForModal, {
+                indent: 2, lineWidth: -1, noRefs: true
+            }) + "\n---");
+            appendExplicitModeFlags(form, false);
+            const response = await hoaFetch(FILE_UTILS_URL, { method: 'POST', body: form });
+            const result = await response.json();
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || 'Could not save the initial cover references.');
+            }
+        } catch (error) {
+            console.error('Initial cover save failed:', error);
+            if (!isCurrent()) return;
+            editor.state.savedOutputsMissing = true;
+            showAlert({
+                title: 'Cover Builder',
+                message: `The initial cover was not saved automatically: ${error.message} Use Save under the front cover, then Save Publication Properties to try again.`,
+                type: 'danger'
+            });
+        } finally {
+            if (isCurrent()) updateCoverSaveButton(editor);
+        }
     }
 
     /**
@@ -15388,7 +15402,9 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         }
     }
 
-    async function composeCoverNow() {
+    async function composeCoverNow({ automatic = false } = {}) {
+        const initialState = publicationCoverEditor.state;
+        const initialRoot = publicationCoverEditor.root;
         if (window?.HOA_CONFIG?.debug) {
             console.debug('composeCoverNow entry');
         }
@@ -15449,10 +15465,12 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         // Preserve spaces; do not URL-encode for the save prompt
         const baseNameCompose = coverFileNameFromUrl(publicationCoverEditor.currentTemplate || tplSourceUrl || tpl.name || 'cover.svg');
         const defaultSaveName = ensureSvgExtension(decodeURIComponent(baseNameCompose));
-        const nameResult = await promptCoverSaveName(defaultSaveName, tpl.source, {
-            mode: 'doc',
-            publicationName
-        });
+        const nameResult = automatic ?
+            { name: nextCoverCopyName(defaultSaveName), overwriteApproved: false } :
+            await promptCoverSaveName(defaultSaveName, tpl.source, {
+                mode: 'doc',
+                publicationName
+            });
         if (!nameResult || !nameResult.name) {
             setCoverComposeSpinner(false);
             return;
@@ -15598,6 +15616,10 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         };
 
         const sendComposeRequest = async () => {
+            if (automatic && (publicationCoverEditor.state !== initialState ||
+                publicationCoverEditor.root !== initialRoot || !initialRoot?.isConnected)) {
+                throw new Error('Publication Properties was closed before the initial cover could be saved.');
+            }
             const yamlPhotoPath = (yamlData && yamlData.cover && (yamlData.cover.photo_path || yamlData.cover.photo_local_path)) || '';
             const yamlPhotoHref = (yamlData && yamlData.cover && yamlData.cover.photo_href) || '';
             const payload = {
@@ -15660,6 +15682,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             } = await sendComposeRequest();
 
             if ((resp && resp.status === 409) || data?.conflict) {
+                if (automatic) throw new Error('A cover already exists with the automatic save name. Save it manually to choose a different name.');
                 const ok = window.confirm('A cover with that name already exists. Overwrite it?');
                 if (!ok) {
                     setCoverComposeSpinner(false);
@@ -15870,8 +15893,10 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             updateCoverTemplateStatusLabel();
             updateCoverDownloadButtons();
             validateCoverDownloadSources();
+            return true;
         } catch (err) {
             console.error('Compose cover failed:', err);
+            if (automatic) throw err;
             showAlert && showAlert({
                 title: 'Cover Builder',
                 message: /^Compose failed:/i.test(err.message) ? err.message : `Compose failed: ${err.message}`,
@@ -15900,22 +15925,21 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         let needsSave = false;
         const signature = editor.designSignature();
         if (hasDesign) {
-            if (editor.state.savedOutputsMissing) {
-                // The saved files were found missing or out of date (for example, by Download Cover PDF).
-                needsSave = true;
-            } else if (editor === publicationCoverBackEditor) {
+            let hasSavedOutput;
+            if (editor === publicationCoverBackEditor) {
                 const saved = (fullYamlObjectForModal?.cover_pages || []).find(page => page?.id === 'back');
-                const savedHere = !!saved?.output_svg && !!saved.template &&
+                hasSavedOutput = !!saved?.output_svg && !!saved.template &&
                     new URL(resolveCoverBackAssetUrl(saved.template), window.location.origin).href ===
                     new URL(editor.currentTemplate, window.location.origin).href;
-                needsSave = editor.state.dirty || !savedHere;
             } else {
-                needsSave = editor.state.dirty || !editor.state.savedSvgUrl;
+                hasSavedOutput = !!editor.state.savedSvgUrl && !!editor.state.outputPdf;
             }
+            needsSave = editor.state.savedOutputsMissing || !hasSavedOutput;
             if (editor.savedDesigns.document !== null) {
-                needsSave = editor.state.savedOutputsMissing || editor.savedDesigns.document !== signature;
-            } else if (!needsSave && !editor.initializingCover) {
-                editor.savedDesigns.document = signature;
+                needsSave = needsSave || editor.savedDesigns.document !== signature;
+            } else {
+                needsSave = needsSave || editor.state.dirty;
+                if (!needsSave && !editor.initializingCover) editor.savedDesigns.document = signature;
             }
         }
         const setEnabled = (control, enabled, disabledTitle) => {

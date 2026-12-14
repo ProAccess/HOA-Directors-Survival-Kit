@@ -284,10 +284,11 @@ the member-facing catalog. Users download them from **Documentation** in the
 top navigation. The Users Guide is available to everyone; the Authors Guide is
 available to approved authors, and the Administrators Guide to administrators.
 
-The Documentation menu opens the guide PDF in the template's main folder.
-Publishing a guide there replaces the version available from the menu, so review
-the result before relying on it. Transfer the internal template with
-`--source-only` to update the server's copy, then check the guide on the server.
+The Documentation menu opens the guide PDF in `docs_factory/Documentation/Downloads`.
+After publishing and reviewing a guide, copy the approved PDF there using its
+guide name. Deploy the application to update the server's copy, then open the
+guide from the server's menu and check it. Publishing the template alone does not
+update this copy.
 
 #### Command-line alternative for technical support
 

@@ -4478,6 +4478,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $filePathRelative = $_POST['pathFile'] ?? null;
         $author_ID = $_SESSION['author_id'] ?? '';
 
+        $previewAuthorId = $_POST['previewAuthorId'] ?? null;
+        if ($previewAuthorId !== null && (empty($_SESSION['login']) || !is_string($previewAuthorId)
+            || !$author_ID || !hash_equals((string)$author_ID, $previewAuthorId))) {
+            http_response_code(403);
+            exit('You do not have access to this author preview.');
+        }
+
         if (!$author_ID || !$filePathRelative) {
             http_response_code(400);
             echo "Missing parameters for author file download. Author ID: " . ($author_ID ? 'present' : 'missing') . ", File path: " . ($filePathRelative ? 'present' : 'missing');

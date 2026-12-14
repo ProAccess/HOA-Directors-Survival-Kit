@@ -837,7 +837,7 @@ setImmediate(() => assert.deepEqual(routing.calls.filter(call => call.startsWith
             designSignature: () => JSON.stringify([state.elements || [], currentTemplate, state.dirty]),
             element: name => name === 'coverSaveDesignButton' ? button : name === 'coverSaveTemplateButton' ? templateButton : null };
     };
-    const front = makeEditor('front', { background: {}, dirty: false, savedSvgUrl: 'cover/front.svg' }, 'cover/front.svg');
+    const front = makeEditor('front', { background: {}, dirty: false, savedSvgUrl: 'cover/front.svg', outputPdf: 'cover/front.pdf' }, 'cover/front.svg');
     const back = makeEditor('back', { background: {}, dirty: false }, 'https://x/cover_templates/Binder%20spine%20back.svg');
     buttons.publicationCoverEditor = front;
     buttons.publicationCoverBackEditor = back;
@@ -847,6 +847,9 @@ setImmediate(() => assert.deepEqual(routing.calls.filter(call => call.startsWith
     assert.equal(state(front), 'disabled', 'an unchanged saved front cannot be saved again');
     assert.match(front.button.title, /No changes/, 'a disabled Save explains why');
     assert.equal(front.templateButton.disabled, false, 'an unchanged design can still be saved as a template');
+    front.state.outputPdf = '';
+    assert.equal(state(front), 'enabled', 'a copied SVG without its document PDF needs its first save despite an unchanged signature');
+    front.state.outputPdf = 'cover/front.pdf';
     front.state.dirty = true;
     assert.equal(state(front), 'enabled', 'an edited front can be saved');
     assert.equal(front.button.title, 'Save this design', 'the original tooltip returns when Save is enabled');
@@ -899,9 +902,14 @@ setImmediate(() => assert.deepEqual(routing.calls.filter(call => call.startsWith
     editor.markDesignSaved('template');
     refresh();
     assert.ok(!save.disabled && template.disabled, 'Save as Template disables only its own button');
+    editor.state.savedSvgUrl = 'cover/saved.svg';
+    editor.state.outputPdf = 'cover/saved.pdf';
     editor.markDesignSaved('document');
     refresh();
     assert.ok(save.disabled && template.disabled, 'both buttons disable after saving to both destinations');
+    editor.state.dirty = true;
+    refresh();
+    assert.ok(save.disabled, 'a dirty flag alone does not defeat an unchanged saved signature');
     editor.state.elements[0].text = 'Changed';
     editor.state.dirty = true;
     refresh();
@@ -952,6 +960,7 @@ async function testFrontInitializationBaseline() {
         editor.currentTemplate = scenario === 'new-template' ? 'new.svg' : 'saved.svg';
         editor.state.background = { dataUrl: 'initial-artwork' };
         editor.state.savedSvgUrl = 'saved.svg';
+        editor.state.outputPdf = scenario === 'missing-pdf' ? '' : 'saved.pdf';
         editor.initializingCover = true;
         const yaml = { cover: { output_svg: 'saved.svg', output_pdf: scenario === 'missing-pdf' ? '' : 'saved.pdf' } };
         let resumePreview;
@@ -959,6 +968,7 @@ async function testFrontInitializationBaseline() {
         const scope = vm.createContext({
             publicationCoverEditor: editor, publicationCoverBackEditor: {},
             fullYamlObjectForModal: yaml,
+            resolveDocumentCoverAssetUrl: value => value,
             refreshCoverAssetsFromFolder: async () => {},
             updateCoverTemplatePreview: async () => {
                 editor.state.dirty = false;
@@ -992,6 +1002,75 @@ async function testFrontInitializationBaseline() {
     console.log('PASS asynchronous front initialization, missing output, real edits, and closed or new designs');
 }
 testFrontInitializationBaseline().catch(error => {
+    console.error(error);
+    process.exitCode = 1;
+});
+
+async function testInitialCoverSave() {
+    for (const scenario of ['new', 'existing', 'author', 'unchecked', 'unknown', 'compose-failed', 'yaml-failed', 'closed']) {
+        const editor = new Editor();
+        editor.root = { isConnected: true };
+        editor.currentTemplate = 'cover/source.svg';
+        editor.state.background = { dataUrl: 'loaded' };
+        editor.state.coverAssetsChecked = scenario !== 'unknown';
+        editor.state.outputPdf = scenario === 'existing' ? 'cover/saved.pdf' : '';
+        const yaml = { title: '{assn_name} Binder', cover_enabled: scenario !== 'unchecked',
+            cover: { output_svg: 'cover/source.svg' } };
+        const calls = [];
+        const alerts = [];
+        const scope = vm.createContext({
+            FormData,
+            publicationCoverEditor: editor,
+            fullYamlObjectForModal: yaml,
+            getCurrentModeForStorage: () => scenario === 'author' ? 'author' : 'normal',
+            refreshCoverAssetsFromFolder: async () => {},
+            composeCoverNow: async options => {
+                assert.equal(options.automatic, true);
+                calls.push('compose');
+                if (scenario === 'compose-failed') throw new Error('Cannot render cover');
+                if (scenario === 'closed') editor.root.isConnected = false;
+                yaml.cover.output_svg = 'cover/customized.svg';
+                yaml.cover.output_pdf = 'cover/customized.pdf';
+                return true;
+            },
+            getLastPublicationSelection: () => ({ selectedMdFile: 'Binder/Entry.md' }),
+            getCoverRuntimeContext: () => ({ assnId: 'association' }),
+            resolveYamlPathForMarkdown: () => 'Binder/Entry_YAML.yaml',
+            jsyaml: { dump: value => JSON.stringify(value) },
+            appendExplicitModeFlags: (form, author) => assert.equal(author, false),
+            FILE_UTILS_URL: '/files',
+            hoaFetch: async (_url, options) => {
+                calls.push('yaml');
+                assert.equal(options.body.get('action'), 'saveYamlString');
+                assert.equal(options.body.get('assn_ID'), 'association');
+                assert.equal(options.body.get('yamlFileRelativePath'), 'Binder/Entry_YAML.yaml');
+                assert.match(options.body.get('yamlContentString'), /cover\/customized\.svg/);
+                assert.match(options.body.get('yamlContentString'), /\{assn_name\}/, 'automatic saving preserves template expressions in metadata');
+                return { ok: scenario !== 'yaml-failed', json: async () => ({
+                    success: scenario !== 'yaml-failed', message: 'Cannot write references'
+                }) };
+            },
+            console: { error() {} },
+            showAlert: alert => alerts.push(alert),
+            updateCoverSaveButton() {}
+        });
+        vm.runInContext(`async ${publishFunction('saveInitialPublicationCover')}`, scope);
+        await scope.saveInitialPublicationCover();
+        if (['existing', 'author', 'unchecked', 'unknown'].includes(scenario)) {
+            assert.deepEqual(calls, [], `${scenario}: no cover is overwritten or saved without a verified missing output`);
+        } else if (scenario === 'closed') {
+            assert.deepEqual(calls, ['compose'], 'closing the dialog prevents a stale YAML save');
+        } else if (scenario === 'compose-failed' || scenario === 'yaml-failed') {
+            assert.equal(alerts.length, 1, `${scenario}: the user sees the automatic save failure`);
+            assert.equal(editor.state.savedOutputsMissing, true, 'Save remains available for recovery');
+        } else {
+            assert.deepEqual(calls, ['compose', 'yaml'], 'first save writes both artwork and durable publication references');
+            assert.equal(alerts.length, 0);
+        }
+    }
+    console.log('PASS automatic initial cover persistence, existing-cover preservation, author mode, closed dialogs, and explicit failures');
+}
+testInitialCoverSave().catch(error => {
     console.error(error);
     process.exitCode = 1;
 });

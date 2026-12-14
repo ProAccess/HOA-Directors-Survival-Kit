@@ -8,7 +8,7 @@ const functionEnd = source.indexOf('\n    }', functionStart);
 assert.ok(functionStart > 0 && functionEnd > functionStart);
 const compose = source.slice(functionStart, functionEnd + 6);
 
-async function checkComposePhoto(background, proxy = false) {
+async function checkComposePhoto(background, proxy = false, automatic = false, conflict = false) {
     let request;
     let merged;
     let rebuilds = 0;
@@ -20,6 +20,7 @@ async function checkComposePhoto(background, proxy = false) {
         URL, console: { error: (...args) => failures.push(args), log() {}, debug() {} },
         window: { location: { origin: 'https://test.local' } },
         publicationCoverEditor: {
+            root: { isConnected: true },
             savedDesigns: { document: null, template: null },
             designSignature: () => 'fixture',
             currentTemplate: 'global.svg',
@@ -38,7 +39,11 @@ async function checkComposePhoto(background, proxy = false) {
         maybeApplyAccentPaletteToElements: async () => {},
         coverFileNameFromUrl: () => 'Binder.svg',
         ensureSvgExtension: name => name,
-        promptCoverSaveName: async () => ({ name: 'Binder.svg', overwriteApproved: true }),
+        nextCoverCopyName: () => 'Binder copy 2.svg',
+        promptCoverSaveName: async () => {
+            assert.equal(automatic, false, 'initial cover saving does not require a name prompt');
+            return { name: 'Binder.svg', overwriteApproved: true };
+        },
         stripDocsFactoryPrefix: path => path,
         buildServedPhotoUrl: path => path,
         getExportQualityForFormat: () => 90,
@@ -51,12 +56,20 @@ async function checkComposePhoto(background, proxy = false) {
         COVER_COMPOSE_API: '/compose_cover.php',
         hoaFetch: async (_url, options) => {
             request = JSON.parse(options.body);
-            return { ok: false, status: 500, text: async () => '{"success":false,"error":"test stop"}' };
+            return { ok: false, status: conflict ? 409 : 500, text: async () => '{"success":false,"error":"test stop"}' };
         },
         showAlert() {}
     });
     vm.runInContext(compose, context);
-    await context.composeCoverNow();
+    if (automatic) {
+        await assert.rejects(context.composeCoverNow({ automatic }),
+            conflict ? /already exists/ : /test stop/);
+        assert.equal(request.output_name, 'Binder copy 2.jpg', 'automatic saving writes a separate document cover');
+        assert.equal(request.force_overwrite, false, 'automatic saving never approves an overwrite');
+        assert.equal(request.portable_svg, undefined, 'automatic saving retains linked images in the saved SVG');
+    } else {
+        await context.composeCoverNow();
+    }
     assert.ok(request, 'The actual Save path submits a compose request');
     assert.equal(merged.find(el => el.svgId === 'Photo').imagePath, image.imagePath,
         'Compose retains the editable gazebo photo');
@@ -65,7 +78,7 @@ async function checkComposePhoto(background, proxy = false) {
     assert.equal(request.photo_path, background || proxy ? 'old-canopy.jpg' : '');
     assert.equal(rebuilds, background || proxy ? 1 : 0);
     assert.equal(failures.length, 1, 'The intentionally failed compose request is reported');
-    assert.match(String(failures[0][1]), /test stop/);
+    assert.match(String(failures[0][1]), conflict ? /already exists/ : /test stop/);
 }
 
 (async () => {
@@ -97,6 +110,8 @@ async function checkComposePhoto(background, proxy = false) {
     await checkComposePhoto(false);
     await checkComposePhoto(true);
     await checkComposePhoto(false, true);
+    await checkComposePhoto(false, false, true);
+    await checkComposePhoto(false, false, true, true);
     const cleanupStart = compose.indexOf('if (!hasBackgroundPhoto) {');
     const cleanupEnd = compose.indexOf('\n            if (data.photo_href)', cleanupStart);
     assert.ok(cleanupStart > 0 && cleanupEnd > cleanupStart);

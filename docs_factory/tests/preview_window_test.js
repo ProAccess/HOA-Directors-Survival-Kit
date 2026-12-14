@@ -29,6 +29,8 @@ async function run() {
     const window = { screen: { availLeft: 100, availTop: 25, availWidth: 1920, availHeight: 1000 },
         HOA_CONFIG: { url_path_kit_images: 'https://example.test/docs_factory/images/' },
         location: { origin: 'https://example.test', href: 'https://example.test/pages/profiler_form.php' },
+        hoaRequestUrl: input => new URL(input + '?hoa_mode=author&hoa_context=1&hoa_account=17',
+            'https://example.test').href,
         focus: () => calls.push('parent-focus'),
         open: (...args) => { calls.push(args); return child; } };
     vm.runInNewContext(script, { window, URL });
@@ -36,9 +38,18 @@ async function run() {
     assert.equal(pdfUrl.pathname, '/pages/pdf_preview.html');
     assert.equal(pdfUrl.searchParams.get('name'), 'file name.pdf');
     assert.match(pdfUrl.searchParams.get('file'), /file%20name\.pdf\?cb=/);
+    const authorPdfUrl = new URL(window.HOAPreviewWindow.publicationUrl(
+        '/docs_factory/authorfiles/1/templates/Guide/Users Guide.pdf', 'Users Guide.pdf', 'pdf'));
+    const authorRequest = new URL(authorPdfUrl.searchParams.get('authorRequest'));
+    assert.equal(authorRequest.pathname, '/docs_factory/utilities/file_functions.php');
+    assert.equal(authorRequest.searchParams.get('hoa_mode'), 'author');
+    assert.equal(authorRequest.searchParams.get('hoa_context'), '1');
+    assert.equal(authorRequest.searchParams.get('hoa_account'), '17');
     const htmlUrl = new URL(window.HOAPreviewWindow.publicationUrl('/folder/file name.html', 'file name.html', 'html'));
     assert.equal(htmlUrl.pathname, '/folder/file%20name.html');
     assert.ok(htmlUrl.searchParams.has('cb'));
+    assert.match(source('previewPdfEmbedded'), /HOAPreviewWindow\.publicationUrl\(filePath, fileName, 'pdf'\)/,
+        'embedded PDF previews use the same workspace-aware URL builder');
     const reservation = window.HOAPreviewWindow.reserve();
     assert.match(calls[0][2], /width=1100,height=800/);
     assert.match(calls[0][2], /left=920,top=25/, 'position uses the available screen upper-right');

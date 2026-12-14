@@ -49,6 +49,7 @@
             let linkService;
             let ready = false;
             let closed = false;
+            let objectUrl;
 
             function updateControls() {
                 previous.disabled = !ready || viewer.currentPageNumber <= 1;
@@ -67,7 +68,7 @@
                 status.className = 'error';
                 status.hidden = false;
                 status.textContent = 'Unable to display this PDF. ' + error.message
-                    + ' Use Download PDF or Open PDF to view it externally.';
+                    + (document.getElementById('download').hidden ? '' : ' Use Download PDF or Open PDF to view it externally.');
             }
 
             previous.onclick = () => { viewer.currentPageNumber--; };
@@ -81,6 +82,7 @@
                 if (viewer) viewer.setDocument(null);
                 if (linkService) linkService.setDocument(null);
                 if (loadingTask) loadingTask.destroy();
+                if (objectUrl) URL.revokeObjectURL(objectUrl);
             });
 
             async function load() {
@@ -90,9 +92,39 @@
                     if (!source) throw new Error('No PDF was selected.');
                     const url = new URL(source, location.href);
                     if (url.origin !== location.origin) throw new Error('PDF must be on this site.');
+                    let pdfUrl = url.href;
+                    const authorFile = url.pathname.match(/^\/docs_factory\/authorfiles\/([^/]+)\/templates\/(.+)$/);
+                    if (authorFile) {
+                        const request = params.get('authorRequest');
+                        if (!request) throw new Error('The preview workspace context is missing. Open the preview again.');
+                        const endpoint = new URL(request, location.href);
+                        if (endpoint.origin !== location.origin ||
+                            endpoint.pathname !== '/docs_factory/utilities/file_functions.php') {
+                            throw new Error('Invalid author preview request.');
+                        }
+                        const formData = new FormData();
+                        formData.append('action', 'downloadAuthorFile');
+                        formData.append('previewAuthorId', decodeURIComponent(authorFile[1]));
+                        formData.append('pathFile', decodeURIComponent(authorFile[2]));
+                        const response = await fetch(endpoint.href, {
+                            method: 'POST', credentials: 'same-origin', body: formData
+                        });
+                        if (!response.ok) {
+                            const type = (response.headers.get('content-type') || '').toLowerCase();
+                            const detail = type.includes('application/json') ? await response.json() : null;
+                            throw new Error(`${detail?.error || detail?.message || 'Could not retrieve the author PDF.'} (HTTP ${response.status})`);
+                        }
+                        if (!(response.headers.get('content-type') || '').toLowerCase().startsWith('application/pdf')) {
+                            throw new Error('The server did not return a PDF.');
+                        }
+                        const blob = await response.blob();
+                        if (closed) return;
+                        objectUrl = URL.createObjectURL(blob);
+                        pdfUrl = objectUrl;
+                    }
                     for (const id of ['download', 'open']) {
                         const link = document.getElementById(id);
-                        link.href = url.href;
+                        link.href = pdfUrl;
                         link.hidden = false;
                     }
                     document.getElementById('download').download = params.get('name') || 'document.pdf';
@@ -120,7 +152,7 @@
                     eventBus.on('pagerendered', event => {
                         if (!closed && event.error) reportError(event.error);
                     });
-                    loadingTask = pdfjsLib.getDocument(url.href);
+                    loadingTask = pdfjsLib.getDocument(pdfUrl);
                     pdf = await loadingTask.promise;
                     if (closed) return;
                     linkService.setDocument(pdf);

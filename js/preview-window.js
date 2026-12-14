@@ -27,6 +27,9 @@
             const viewerUrl = new URL('pdf_preview.html', global.location.href);
             viewerUrl.searchParams.set('file', outputUrl.href);
             viewerUrl.searchParams.set('name', fileName);
+            if (/^\/docs_factory\/authorfiles\/[^/]+\/templates\//.test(outputUrl.pathname)) {
+                viewerUrl.searchParams.set('authorRequest', global.hoaRequestUrl('/docs_factory/utilities/file_functions.php'));
+            }
             return viewerUrl.href;
         },
         reserve({ compact = false, progressElement = null } = {}) {

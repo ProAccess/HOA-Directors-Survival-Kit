@@ -172,13 +172,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         textarea {
             width: 100%;
             height: 100px;
-            margin-top: 10px;
+            margin-top: 3px;
             padding: 5px;
             border-radius: 3px;
         }
 
         input {
-            margin-left: 4px;
+            margin-left: 0;
             margin-right: 8px;
             margin-top: 3px;
             margin-bottom: 3px;
@@ -209,7 +209,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             border-radius: 20px;
             width: 100%;
             font-family: sans-serif;
-            margin: 10px auto;
+            margin: 3px auto 10px;
             padding: 20px;
         }
 
@@ -234,6 +234,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         #contact_file_list { padding-left: 1.5em; }
         #contact_file_list li { margin: 0.4em 0; overflow-wrap: anywhere; }
+        #contact_file_total { display: inline; }
     </style>
 
     <script type="text/javascript">

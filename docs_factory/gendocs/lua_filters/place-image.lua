@@ -9,6 +9,16 @@ local stringify =
     (require "pandoc.utils").stringify
 local path = require "pandoc.path"
 
+local function latex_plain_text(text)
+    local escapes = {
+        ["\\"] = "\\textbackslash{}", ["&"] = "\\&", ["%"] = "\\%",
+        ["$"] = "\\$", ["#"] = "\\#", ["_"] = "\\_",
+        ["{"] = "\\{", ["}"] = "\\}", ["~"] = "\\textasciitilde{}",
+        ["^"] = "\\textasciicircum{}"
+    }
+    return (text:gsub("[\\&%%$#_{}~^]", escapes))
+end
+
 local DEFAULT_ACCENT = "#1e3a5f"
 local debug_enabled = false
 
@@ -2588,18 +2598,11 @@ function Image(img)
             end
         end
         if #cap_text > 0 then -- If caption
-            cap_txt =
-                caption_ltx_style ..
-                    string.gsub(
-                        cap_text_ltx_style,
-                        "X",
-                        string.gsub(
-                            cap_label_ltx_style,
-                            "X",
-                            cap_lbl ..
-                                label_sep1) ..
-                            label_sep2 ..
-                            cap_text) -- Include any style attributes
+            local label = latex_plain_text(cap_lbl .. label_sep1)
+            local text = latex_plain_text(label_sep2 .. cap_text)
+            local styled_label = string.gsub(cap_label_ltx_style, "X", function() return label end)
+            cap_txt = caption_ltx_style ..
+                string.gsub(cap_text_ltx_style, "X", function() return styled_label .. text end)
 
             cap_txt = "{" ..
                           cap_txt ..

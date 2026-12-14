@@ -426,14 +426,15 @@ separately; if a concurrent edit or a transfer failure prevents packaging, revie
 reported error and retry after resolving it. The pre-deployment backup is available
 if a partial transfer needs recovery.
 
-The Documentation menu serves each guide PDF from the template's main folder.
-Publishing there changes the version served by the menu; inspect the result
-before the source-only transfer. Keep the template's `.htaccess` rules in place
-and verify that direct requests for the guide PDFs are denied on the target
-Apache server. The legacy `documentation-downloads` folder must also remain
-protected while it exists. Rebuild the web image to install the updated Apache
+The Documentation menu serves the PDFs in `docs_factory/Documentation/Downloads`,
+independently of the author template folder. Publish and inspect a guide, then
+copy the approved PDF there using its guide name before deploying the application.
+Template publishing and source-only transfers do not update this copy. Keep the
+Downloads `.htaccess` rules in place and verify that direct requests are denied
+on the target Apache server. Legacy guide copies must also remain protected
+while they exist. Rebuild the web image to install the updated Apache
 access-denial configuration; for other Apache installations, ensure the
-`.htaccess` rules are enforced.
+`.htaccess` rules are enforced. Check the menu's guide on the server after deployment.
 The download endpoint checks the current database account on each restricted
 request: authors need Author Mode and publishing permission; administrators need
 the administrator role. Suspended accounts receive neither restricted guide.

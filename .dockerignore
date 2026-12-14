@@ -9,7 +9,8 @@ Debug log.txt
 vendor/
 node_modules/
 composer.phar
-docs_factory/Documentation/
+docs_factory/Documentation/*
+!docs_factory/Documentation/Downloads/
 docs_factory/userfiles/
 docs_factory/authorfiles/*
 !docs_factory/authorfiles/1/

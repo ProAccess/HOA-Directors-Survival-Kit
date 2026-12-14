@@ -371,11 +371,15 @@ async function run() {
     const conversions = [];
     const removed = [];
     const finalized = [];
+    const scrollCallbacks = [];
+    const messages = [];
+    let previewContainer = null;
+    let scrollCount = 0;
     const normalContext = vm.createContext({
-        console: {log() {}, error() {}, warn() {}},
+        console: {log: (...args) => messages.push(args.join(' ')), error() {}, warn() {}},
         FormData,
-        document: {getElementById: () => null},
-        setTimeout() {},
+        document: {getElementById: id => id === 'pdf-preview-container' ? previewContainer : null},
+        setTimeout: (callback, delay) => { if (delay === 3000) scrollCallbacks.push(callback); },
         escapeHtml: text => String(text),
         getCurrentModeForStorage: () => currentMode,
         getFileDetails: name => {
@@ -420,6 +424,17 @@ async function run() {
     assert.notEqual(conversions[0].path, conversions[1].path);
     conversions[1].resolve({success: true, output_file: conversions[1].path.replace(/\.Rmd$/, '.pdf')});
     assert.equal((await normalTwo).outputFile, 'Test/Spine.pdf');
+    assert.equal(scrollCallbacks.length, 1);
+    scrollCallbacks[0]();
+    assert.ok(!messages.some(message => message.includes('No preview container found')),
+        'a separate preview window does not produce a missing-container warning');
+    previewContainer = {style: {display: 'block'}, scrollIntoView: () => { scrollCount++; }};
+    scrollCallbacks[0]();
+    assert.equal(scrollCount, 1, 'visible embedded previews still scroll into view');
+    previewContainer.style.display = 'none';
+    scrollCallbacks[0]();
+    assert.equal(scrollCount, 1, 'hidden embedded previews do not scroll');
+    previewContainer = null;
     assert.deepEqual(removed, [conversions[1].path]);
     conversions[0].resolve({success: true, output_file: conversions[0].path.replace(/\.Rmd$/, '.pdf')});
     assert.equal((await normalOne).outputFile, 'Test/Spine.pdf');

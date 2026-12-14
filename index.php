@@ -47,7 +47,7 @@ include_once("./docs_factory/config.php"); // Inlude globals;
         }
 
         .product-photo-caption {
-            margin: 0.5rem 0 1rem;
+            margin: 0.5rem 0 2rem;
             padding: 0 1rem;
             color: #888;
             font-size: 0.75rem;
@@ -58,7 +58,7 @@ include_once("./docs_factory/config.php"); // Inlude globals;
         .box-photo-notice {
             position: relative;
             z-index: 1;
-            margin-top: -7%;
+            margin-top: 0%;
         }
     </style>
 </head>
@@ -74,7 +74,7 @@ include_once("./docs_factory/config.php"); // Inlude globals;
             <p style="color:#777; font-size: smaller;">For members of</p>
             <div class="d-flex align-items-center flex-wrap my-3">
                 <!-- <span class="mr-3">Welcome, members of </span> -->
-                <img id="edu-org-welcome-logo" width="250" style="max-width: 100%; height: auto;" alt="">
+                <img id="edu-org-welcome-logo" width="200" style="max-width: 100%; height: auto;" alt="">
             </div>
         </div>
         <script id="edu-org-welcome-script">
@@ -91,8 +91,8 @@ include_once("./docs_factory/config.php"); // Inlude globals;
             <div class="row">
                 <div id="topOfPage" class="col-md-7 col-lg-8" style="margin-top: 15px">
                     <div class="box-photo-container">
-                        <img src="images/Box-photo-1000.jpg" class="img-fluid" alt="Product box">
-                        <p class="product-photo-caption box-photo-notice">No longer shipped in this box, everything you need for creating your customized HOA document Word files is online here. You provide your own binders, tabs and materials.</p>
+                        <img src="images/kit case and binders.png" class="img-fluid" alt="Photo of kit case and binders">
+                        <p class="product-photo-caption box-photo-notice">Everything you need for creating your customized HOA document Word files is online here. You provide your own binders, tabs and materials. And... uh, no, the case is not included.</p>
                     </div>
                 </div>
                 <div class="col-md-5 col-lg-4" style="align-self: center">
@@ -116,7 +116,7 @@ include_once("./docs_factory/config.php"); // Inlude globals;
                 <h5>You are about to create a $30,000-to-$50,000 set of essential tools <em>customized for your Homeowners Association</em> — completely editable Word documents you can update any time.</h5>
                 <p>A for-profit corporation could easily spend tens of thousands of dollars for operations manuals and management tools of this caliber—and then only after committing hundreds of thousands accumulating the experience and knowledge embodied within them.</p>
                 <p>See for yourself.&nbsp;&nbsp;Enter your association's profile on the convenient profiler form on this web site to create documents customized for your association.</p>
-                <p style="color:#53A551; font-style: italic; font-weight: bold;">For a limited time for members, AI fees are being covered by a donor, allowing you to create your customized documents at no cost.</p>
+                <p style="color:#53A551; font-style: italic; font-weight: bold;">For a limited time for members, AI fees are waived, allowing you to create your customized documents at no cost.</p>
                 <!--            <p align="center"><a class="btn btn-success btn-med" href="pages/profiler_form.php" role="button">Create Profile</a><br><br></p>
 -->
                 <p align="center"> <a class="btn btn-success btn-md" role="button" style="color:white" href="/pages/profiler_form.php">Create Profile</a><br>
@@ -207,7 +207,9 @@ include_once("./docs_factory/config.php"); // Inlude globals;
             </div>
         </div>
     </div>
-    <hr>
+    <br>
+    <p align="center"> <a class="btn btn-success btn-md" role="button" style="color:white" href="/pages/profiler_form.php">Create Profile</a><br><br>
+    </p>
     <!--     <hr>
     <div align="center"> <a class="btn btn-success btn-lg" href="/pages/demo-youtube.htm" target="_blank" role="button" style="margin: 15px">See Demo</a><br>
         <br>

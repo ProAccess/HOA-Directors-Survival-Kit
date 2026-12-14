@@ -81,8 +81,8 @@ header-includes:
 editor_options:
   markdown:
     wrap: 90
-title: Users Guide
-subtitle: A practical guide to creating, editing, and publishing documents for your homeowners association
+title: Parliamentary Procedure Cheat-Sheet
+subtitle: A quick reference to rules of parliamentary procedure, optimized for community associations
 author: George Markle
 author_id: '1'
 date: January 1, 2027
@@ -95,7 +95,7 @@ cover:
   output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Parliamentary_Procedure_Cheat-Sheet/cover/Binder%20cover%20inserts.png
   output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Parliamentary_Procedure_Cheat-Sheet/cover/Binder%20cover%20inserts.jpg
   output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Parliamentary_Procedure_Cheat-Sheet/cover/Binder%20cover%20inserts.pdf
-description: Step-by-step guidance for homeowners association directors and volunteers using Normal Mode to prepare an association profile, create a document from a template, edit the result, and publish a review-ready copy.
+description: A quick reference to rules of parliamentary procedure, optimized for community associations. Contains an overview of guidance as well as a table of most commonly used motions.
 author_prefix: ''
 author_suffix: ''
 author_position: Author
@@ -138,7 +138,7 @@ index:
   columns: 2
   headings: true
   heading_style: ''
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/Users%20guide.svg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Parliamentary_Procedure_Cheat-Sheet/cover/Binder%20cover%20inserts.svg
 allow_ai_enhancement: false
 customize: true
 

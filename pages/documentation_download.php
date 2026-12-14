@@ -31,7 +31,7 @@ if (empty($permissions[$guide['access']])) {
     exit('You do not have access to this guide.');
 }
 
-$file = $path_authorfiles . OUR_AUTHOR_ID . '/templates/HOA_Directors_Survival_Kit/' . $guide['file'];
+$file = APP_ROOT . '/docs_factory/Documentation/Downloads/' . $guide['file'];
 if (!is_file($file) || !is_readable($file) || is_link($file)) {
     error_log('Documentation guide PDF is unavailable: ' . $guide['file']);
     http_response_code(404);

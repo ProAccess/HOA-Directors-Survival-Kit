@@ -87,10 +87,10 @@ namespace {
     $root = dirname(__DIR__, 2);
     $guides = documentationGuides();
     foreach ($guides as $guide) {
-        $file = $root . '/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/' . $guide['file'];
-        $check(is_file($file) && file_get_contents($file, false, null, 0, 5) === '%PDF-', $guide['label'] . ' has a published PDF');
+        $file = $root . '/docs_factory/Documentation/Downloads/' . $guide['file'];
+        $check(is_file($file) && file_get_contents($file, false, null, 0, 5) === '%PDF-', $guide['label'] . ' has a downloadable PDF');
     }
-    $check(is_file($root . '/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/documentation-downloads/.htaccess'), 'snapshot folder includes direct-access protection');
+    $check(is_file($root . '/docs_factory/Documentation/Downloads/.htaccess'), 'downloads folder includes direct-access protection');
     $legacy = ['pub_author_ID' => 1, 'pub_template_folder' => 'HOA_Directors_Survival_Kit',
         'pub_publication_key' => 'old-key', 'pub_filename' => 'Authors Guide.md'];
     $check(isDocumentationGuideCatalogEntry($legacy), 'old guide catalog entries are excluded by filename');
@@ -109,6 +109,9 @@ namespace {
     $check($links->length === 1 && $link->getAttribute('target') === '_blank'
         && in_array('noopener', explode(' ', $link->getAttribute('rel')), true),
         'visible guide link opens safely in a new tab');
+    $check((new \DOMXPath($document))->query(
+        '//a[@id="documentation-nav"]/../following-sibling::li[1]/a[@id="contact-nav-link"]'
+    )->length === 1, 'Documentation appears immediately before Contact');
 
     $endpoint = static function (string $role, string $guide): array {
         $process = proc_open([PHP_BINARY, __FILE__, '--endpoint', $role, $guide],
@@ -136,9 +139,9 @@ namespace {
         $check($status === 'HTTP ' . $expected && ($expected !== 200 || str_starts_with($body, '%PDF-')),
             "$role requesting $guide receives HTTP $expected");
         if ($expected === 200) {
-            $publishedFile = $root . '/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/' . $guides[$guide]['file'];
-            $check(hash('sha256', $body) === hash_file('sha256', $publishedFile),
-                "$role receives the current published $guide PDF");
+            $downloadFile = $root . '/docs_factory/Documentation/Downloads/' . $guides[$guide]['file'];
+            $check(hash('sha256', $body) === hash_file('sha256', $downloadFile),
+                "$role receives the $guide PDF from Downloads");
         }
     }
 }

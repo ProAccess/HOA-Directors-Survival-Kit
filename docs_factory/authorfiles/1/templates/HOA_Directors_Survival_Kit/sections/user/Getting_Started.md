@@ -16,6 +16,8 @@ If you are working with a board, agree on who will check the facts and who will 
 
 ### 1. Prepare your association profile
 
+
+![You can either select your CC&Rs file, or simply drag and drop it into the CC&Rs field of the 'Governing Documents' screen. Do the same with your Bylaws file.](images-md/Govdocs screen labeled.png){width=70% position=float-right cap_width=95% cap_position=above cap_text_align=center}
 In **Create Profile**, complete all five profile sections. Use each section's **Check Entries** button to validate its entries, then save the profile. The app requires a current, validated profile before it lets you proceed to document creation.
 
 Treat the profile as shared source information for your customized documents. Correcting a profile value can prevent the same error from appearing in more than one document.

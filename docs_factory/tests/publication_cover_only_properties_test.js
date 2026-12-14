@@ -21,6 +21,31 @@ vm.runInContext(generate.slice(helperStart, helperEnd), context);
 const detect = () => vm.runInContext(`(async () => { ${source.slice(start, end)} })()`, context);
 
 {
+    const formStart = source.indexOf('    function createPublicationPropertiesModalContent(');
+    const formEnd = source.indexOf('    function handleCoverBackEnabledToggle(', formStart);
+    assert.ok(formStart >= 0 && formEnd > formStart);
+    const formContext = vm.createContext({
+        getCatalogMetadataForSelection: () => ({}),
+        computeCatalogSyncStatus: () => ({ inSync: true, mismatches: [] }),
+        getCurrentModeForStorage: () => mode,
+    });
+    vm.runInContext(source.slice(formStart, formEnd), formContext);
+    for (mode of ['normal', 'author']) {
+        for (const coverOnly of [false, true]) {
+            const html = formContext.createPublicationPropertiesModalContent('Example', 'pdf', { coverOnly }, 'Example/test.md')
+                .replace(/<!--[\s\S]*?-->/g, '');
+            let depth = 0;
+            for (const tag of html.matchAll(/<\/?div\b[^>]*>/gi)) {
+                depth += /^<\/div/i.test(tag[0]) ? -1 : 1;
+                assert.ok(depth >= 0, 'Properties markup must not close a dialog container');
+            }
+            assert.equal(depth, 0, `${mode} properties markup must close its containers before the dialog footer`);
+        }
+    }
+    mode = 'normal';
+}
+
+{
     const setupStart = source.indexOf("const body = dlgEl.querySelector('.modal-body');");
     const setupEnd = source.indexOf('publicationCoverEditor.bind(dlgEl);', setupStart);
     assert.ok(setupStart >= 0 && setupEnd > setupStart);
@@ -32,15 +57,26 @@ const detect = () => vm.runInContext(`(async () => { ${source.slice(start, end)}
     };
     const makeElement = () => ({
         style: {},
+        setAttribute() {},
         addEventListener(_type, callback) { this.click = callback; },
     });
+    const header = { children: [], appendChild(node) { this.children.push(node); } };
     let closed = false;
     const setup = vm.createContext({
-        dlgEl: { querySelector: () => body },
+        dlgEl: { querySelector: selector => selector === '.modal-header' ? header : selector === '.modal-body' ? body : null },
         document: { createElement: makeElement },
+        publicationCoverEditor: {},
         closeDialog: () => { closed = true; },
     });
     vm.runInContext(source.slice(setupStart, setupEnd), setup);
+    assert.match(header.children[0].innerHTML, /processing\.gif" alt="" width="24" height="24"/,
+        'Initialization status displays the existing processing animation');
+    assert.match(header.children[0].innerHTML, /Loading publication properties and cover designs/,
+        'Initialization animation accompanies the status message');
+    assert.ok(source.includes("dlgEl.querySelector('.modal-header [role=\"status\"]')?.remove()"),
+        'The initialization indicator is removed when properties are ready');
+    assert.ok(source.includes("dlgEl.querySelector('.modal-header [role=\"status\"]').textContent = 'Loading failed."),
+        'Initialization failure replaces the animation with an explicit error');
     const [button, form] = body.children;
     assert.equal(button.textContent, '← Return');
     assert.equal(button.id, 'publicationPropertiesReturn');

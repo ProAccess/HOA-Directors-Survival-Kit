@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Exercise coordinated PDF image layout with the production Pandoc filters."""
 
+import json
 import os
 import re
 import struct
 import subprocess
+import sys
 import tempfile
 import xml.etree.ElementTree as ET
 import zipfile
@@ -411,9 +413,57 @@ def check_implicit_figures(directory):
     print("PASS captioned floats preserve identifiers; other figures retain their handling")
 
 
+def check_caption_special_characters(directory):
+    source = directory / "caption.md"
+    write_png(directory / "caption.png", 640, 420, (210, 80, 60))
+    source.write_text(
+        "---\nbook: 'no'\npapersize: letter\ngeometry: margin=1in\n---\n\n"
+        "![Select CC&Rs and review 50% of costs: $5, #1, file_name.]"
+        "(caption.png){width=60% cap_position=above cap_text_style=italic}\n\n"
+        "![You can either select your CC&Rs file, or simply drag and drop it into the CC&Rs "
+        "field of the 'Governing Documents' screen. Do the same with your Bylaws file.]"
+        "(caption.png){width=60% cap_position=above}\n\n"
+        "![Other](caption.png){width=30% cap_label=\"Q&A\" cap_label_sep=\"%\" cap_label_style=italic}\n",
+        encoding="utf-8",
+    )
+    tex = directory / "caption.tex"
+    render_tex(source, tex, directory)
+    latex = tex.read_text(encoding="utf-8")
+    for escaped in (r"CC\&Rs", r"50\%", r"\$5", r"\#1", r"file\_name", r"Q\&A", r"1\%"):
+        assert escaped in latex, f"caption did not escape {escaped}"
+    for engine in ("pdflatex", "xelatex"):
+        run([engine, "-interaction=nonstopmode", "-halt-on-error",
+             "-jobname=caption-" + engine, str(tex)], directory)
+        text = run(["pdftotext", str(directory / ("caption-" + engine + ".pdf")), "-"], directory)
+        assert "CC&Rs" in text and "50%" in text and "$5" in text and "#1" in text and "file_name" in text, (
+            f"{engine}: special characters were not preserved in the caption"
+        )
+        assert text.count("CC&Rs") == 3 and "Bylaws file." in text and "Q&A" in text, (
+            f"{engine}: the Users Guide caption was not preserved"
+        )
+    rmd = directory / "caption.Rmd"
+    rmd.write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
+    args = ",".join(json.dumps("--lua-filter=" + str(path)) for path in FILTERS)
+    expression = (
+        f"rmarkdown::render({json.dumps(str(rmd))}, "
+        f"output_format=rmarkdown::pdf_document(template={json.dumps(str(GENDOCS / 'templates/eisvogel.latex'))}, "
+        f"includes=rmarkdown::includes(in_header={json.dumps(str(GENDOCS / 'css-md/pdf.tex'))}), "
+        f"pandoc_args=c({args})), output_file='caption-rmarkdown.pdf', quiet=TRUE)"
+    )
+    run(["Rscript", "--vanilla", "-e", expression], directory)
+    rmd_text = run(["pdftotext", str(directory / "caption-rmarkdown.pdf"), "-"], directory)
+    assert rmd_text.count("CC&Rs") == 3 and "Bylaws file." in rmd_text, (
+        "R Markdown did not preserve the Users Guide caption"
+    )
+    print("PASS PDF image captions preserve LaTeX special characters")
+
+
 def main():
     with tempfile.TemporaryDirectory(prefix="hoa-pdf-image-layout-") as tmp:
         directory = Path(tmp)
+        check_caption_special_characters(directory)
+        if sys.argv[1:] == ["--captions"]:
+            return
         check_implicit_figures(directory)
         check_wrap_alignment(directory)
         for paper in ("letter", "a4"):
