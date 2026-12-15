@@ -235,6 +235,34 @@ try {
         'actual Word output uses the standard reference and keeps its revision date unbolded');
     checkWordPalette($floatZip, '773311', 'AA5533');
     $floatZip->close();
+    $previousFront = file_get_contents("$dir/cover/front.svg");
+    $runtimeFront = '<svg xmlns="http://www.w3.org/2000/svg" width="612pt" height="792pt" viewBox="0 0 612 792">'
+        . '<g id="hoakit-overlays"><text x="30" y="80">Saved cover</text></g></svg>';
+    file_put_contents("$dir/cover/front.svg", $runtimeFront);
+    file_put_contents("$dir/body.svg", '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">'
+        . '<rect width="100" height="100" fill="blue"/></svg>');
+    $runtimeInput = 'temp_hoakit_' . bin2hex(random_bytes(16)) . '_Users Guide.Rmd';
+    $runtimeOutput = substr($runtimeInput, 0, -4) . '.docx';
+    file_put_contents("$dir/$runtimeInput", fixtureYaml(false) . "\n# Body\n\n"
+        . "![Select your CC&Rs file](body.svg){width=70% position=float-right cap_position=above}\n");
+    $wordPatches = ['front' => ['sha256' => hash('sha256', $runtimeFront), 'patches' => [[
+        'path' => [0, 0],
+        'text_svg' => '<text xmlns="http://www.w3.org/2000/svg" x="30" y="80">Current cover</text>'
+    ]]]];
+    $runtimeWord = convertFixture('docx', null, true, $runtimeInput, false, false, $wordPatches);
+    checkConversion($runtimeWord['success'], 'Word publishes a current cover with SVG body images and a spaced filename: '
+        . $runtimeWord['message']);
+    $runtimeZip = new ZipArchive();
+    checkConversion($runtimeZip->open("$dir/$runtimeOutput") === true, 'runtime cover Word output is a valid package');
+    $runtimeSvg = $runtimeZip->getFromName('word/media/cover_prepend.svg');
+    checkConversion(is_string($runtimeSvg) && str_contains($runtimeSvg, 'Current cover'),
+        'Word output embeds the current cover, not the saved artwork');
+    $runtimeDoc = new DOMDocument();
+    checkConversion($runtimeDoc->loadXML($runtimeZip->getFromName('word/document.xml'), LIBXML_NONET)
+        && str_contains($runtimeDoc->textContent, 'Select your CC&Rs file'),
+        'Word output retains the image caption and has valid sanitized XML');
+    $runtimeZip->close();
+    file_put_contents("$dir/cover/front.svg", $previousFront);
     $blueYaml = str_replace(['#994422', '#773311', '#aa5533'], ['#335599', '#223377', '#4466aa'], $floatYaml);
     file_put_contents("$dir/Color.Rmd", $blueYaml . "\n# Palette fixture\n\nBody text.\n");
     $colorWord = convertFixture('docx', null, true, 'Color.Rmd');

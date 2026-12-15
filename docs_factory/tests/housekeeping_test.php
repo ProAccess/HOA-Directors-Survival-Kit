@@ -7,6 +7,7 @@
  */
 
 chdir(__DIR__ . '/../..');
+require_once 'vendor/autoload.php';
 require_once 'docs_factory/utilities/housekeeping.php';
 
 $pass = 0;
@@ -63,6 +64,12 @@ try {
         '_publications.json', 'examples', 'images-md', 'linked.pdf'], 'recent output, source, examples, packages, and links kept');
     $check(is_file("$template/Other_files/old.css"), 'asset folder with a recent file kept whole');
     $check(is_file("$sandbox/outside.pdf"), 'link target untouched');
+    $make("$template/Kept_html_support/script.js", $age(90));
+    touch("$template/Kept_html_support", $age(90));
+    file_put_contents("$template/Directors Handbook.html", '<script src="Kept_html_support/script.js"></script>');
+    $check(housekeepingTestOutputs("$sandbox/authorfiles", 60, ['html', 'pdf', 'docx', 'tex'], $now)['items'] === 0
+        && is_file("$template/Kept_html_support/script.js"),
+        'stable support assets survive while retained HTML references them');
 
     // HTML download packages
     $temp = "$sandbox/userfiles/940437614505CPLAKE/documents/temp";
@@ -75,6 +82,19 @@ try {
     $make("$temp/html_pkg_new/Handbook.zip", $now - 600);
     $check(housekeepingDownloadPackages("$sandbox/userfiles", 86400, $now)['items'] === 0 && is_dir("$temp/html_pkg_new"),
         'download package within its age kept');
+    foreach (['temp', 'temp_package'] as $folder) {
+        $authorTemp = "$sandbox/authorfiles/1/templates/$folder";
+        $make("$authorTemp/html_pkg_old/Guide.zip", $age(2));
+        touch("$authorTemp/html_pkg_old", $age(2));
+        $make("$authorTemp/html_pkg_new/Guide.zip", $now - 600);
+    }
+    $newTemp = "$sandbox/userfiles/940437614505CPLAKE/documents/temp_package";
+    $make("$newTemp/html_pkg_old/Guide.zip", $age(2));
+    touch("$newTemp/html_pkg_old", $age(2));
+    $packages = housekeepingDownloadPackages("$sandbox/userfiles", 86400, $now, "$sandbox/authorfiles");
+    $check($packages['items'] === 3 && !is_dir($newTemp)
+        && is_file("$sandbox/authorfiles/1/templates/temp_package/html_pkg_new/Guide.zip"),
+        'new and legacy download staging folders are cleaned in both workspaces, preserving recent packages');
 
     // Debug snapshots
     $make("$sandbox/userfiles/940437614505CPLAKE/documents/Directors_Handbook/Handbook_pre-optimized.md", $now - 3600);

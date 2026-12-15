@@ -1,4 +1,5 @@
 <?php
+require_once dirname(__DIR__, 2) . '/vendor/autoload.php';
 
 $source = file_get_contents(dirname(__DIR__) . '/utilities/convert_md.php');
 $start = strpos($source, '// If this is an HTML document, add CSS link');

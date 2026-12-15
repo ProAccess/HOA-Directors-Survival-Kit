@@ -153,6 +153,9 @@ function replacePreparedPublishOutput(string $templatePath, string $temporary, s
         throw new RuntimeException('The prepared publication output is missing or invalid.');
     }
     if ($entryFile === null) {
+        if (strtolower($match[2]) === 'html') {
+            \HOAKit\HtmlSupportAssets::normalize($source, $stem);
+        }
         if (!rename($source, $target)) {
             throw new RuntimeException('Cannot replace the published output. The previous output was retained.');
         }

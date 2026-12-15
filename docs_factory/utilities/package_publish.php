@@ -183,7 +183,7 @@ function packagePublishSourceFingerprint(string $templatePath, string $packageNa
     foreach ($items as $name) {
         if ($name === '.' || $name === '..' || $name === $packageName || stripos($name, ' copy') !== false) continue;
         $path = $templatePath . '/' . $name;
-        if (is_dir($path) && (in_array($name, $folders, true) || str_ends_with($name, '_files'))) {
+        if (is_dir($path) && (in_array($name, $folders, true) || \HOAKit\HtmlSupportAssets::isSupportFolder($name))) {
             $paths[$name] = $path;
         } elseif (is_file($path)) {
             $temporary = (str_starts_with($name, 'temp_') && !str_starts_with($name, 'html_dependencies_')) ||
@@ -841,7 +841,7 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
                 if ($existing_item === '.' || $existing_item === '..') continue;
 
                 $existing_item_path = $examples_path . '/' . $existing_item;
-                if (is_dir($existing_item_path) && str_ends_with($existing_item, '_files')) {
+                if (is_dir($existing_item_path) && \HOAKit\HtmlSupportAssets::isSupportFolder($existing_item)) {
                     error_log("Packaging: Cleaning up existing resource folder in examples: $existing_item");
                     deleteDirectoryRecursive($existing_item_path);
                 }
@@ -857,7 +857,7 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
             $item_path = $template_path . '/' . $item;
             // Skip backup/duplicate folders containing " copy"
             if (stripos($item, ' copy') !== false) continue;
-            if (is_dir($item_path) && str_ends_with($item, '_files')) {
+            if (is_dir($item_path) && \HOAKit\HtmlSupportAssets::isSupportFolder($item)) {
                 if (preg_match('/^temp_hoakit_[a-f0-9]{32}_.+_files$/i', $item)) {
                     if ($exampleHtml === null) {
                         $exampleHtml = [];

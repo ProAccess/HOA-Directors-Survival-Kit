@@ -4650,7 +4650,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $hasImagesFolder = is_dir($imagesFolderPath);
 
         // Create a temporary directory for the zip package
-        $tempDir = $rel_pages_base_dir . '/temp/' . uniqid('html_pkg_');
+        $tempDir = $rel_pages_base_dir . '/temp_package/' . uniqid('html_pkg_');
         if (!is_dir($tempDir)) {
             mkdir($tempDir, 0777, true);
         }
@@ -4673,15 +4673,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             copyDirectory($cssFolderPath, $packageDir . '/css-md');
         }
 
-        // Find and copy ALL RMarkdown dependency folders (any folder ending with "_files")
-        // This includes folders like "My-Document_files", "html_dependencies_*_files", etc.
+        // Include only support folders referenced by this HTML document.
+        $packageHtml = file_get_contents($fullHtmlPath);
+        if ($packageHtml === false) throw new RuntimeException('Cannot read HTML package dependencies.');
+        $packageHtml = rawurldecode(html_entity_decode($packageHtml, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
         $dirContents = scandir($htmlDirPath);
         foreach ($dirContents as $item) {
             if ($item === '.' || $item === '..') continue;
 
             $itemPath = $htmlDirPath . '/' . $item;
-            // Check if it's a directory ending with "_files"
-            if (is_dir($itemPath) && str_ends_with($item, '_files')) {
+            if (is_dir($itemPath) && \HOAKit\HtmlSupportAssets::isSupportFolder($item)
+                && str_contains($packageHtml, $item . '/')) {
                 copyDirectory($itemPath, $packageDir . '/' . $item);
                 error_log("HTML ZIP: Included dependency folder: " . $item);
             }

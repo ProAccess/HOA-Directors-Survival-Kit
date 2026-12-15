@@ -1250,8 +1250,8 @@ unless noted.
 | ------------------------------------------------------------------------------------------ | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | Composition working files (`documents/<folder>/.composition/`)                           | 30 days                                           | `$composition_retention['working_files_days']` (env `COMPOSITION_WORKING_FILES_DAYS`)                    |
 | Composition reports (`documents/<folder>/reports/Report_Composition*.md`)                | 90 days                                           | `$composition_retention['reports_days']` (env `COMPOSITION_REPORTS_DAYS`)                                |
-| Test-publish output at the top of each template folder (HTML/PDF/Word/LaTeX, `*_files/`) | 60 days on the server; kept on developer machines | `$publish_config['cleanup_config']['test_output_days']` (0 when `.env` `APP_ENV` isn't `production`) |
-| HTML download packages (`documents/temp/html_pkg_*`)                                     | 1 day                                             | `cleanup_config['temp_file_max_age']`                                                                      |
+| Test-publish output at the top of each template folder (HTML/PDF/Word/LaTeX, `*_html_support/`; legacy `*_files/`) | 60 days on the server; kept on developer machines | `$publish_config['cleanup_config']['test_output_days']` (0 when `.env` `APP_ENV` isn't `production`) |
+| HTML download packages (`temp_package/html_pkg_*` under user documents or author templates; legacy `temp/` is also checked) | 1 day | `cleanup_config['temp_file_max_age']` |
 | `*_pre-optimized.md` debug snapshots                                                     | 30 minutes                                        | `cleanup_config['test_debug_file_max_age']`                                                                |
 | Uploaded governing documents                                                               | 12 months                                         | `$governing_suggestions_config['retention_months']`                                                        |
 | Governing-document run history                                                             | newest 100                                        | `$govdoc_run_history_limit`                                                                                |
@@ -1275,6 +1275,12 @@ timestamps, so output older than the limit is removed the next night. Files
 deleted by a limit remain in the off-site backups for up to a year. Kept on purpose, with
 no limit: the legal-maintenance work product in `gendocs/legal_packages/cache/`
 (`ai_checks`, `audit`, `source_evidence`, and the like), which records review decisions.
+
+HTML publishing reuses a readable support folder beside each HTML file, such as
+`Users Guide_html_support/`, and updates the HTML links accordingly. Keep this folder
+with its HTML file when copying or downloading it. Housekeeping removes old,
+generated `temp_hoakit_..._files/` folders only when no HTML file in the template
+tree references them; folders less than one day old are retained to protect active work.
 
 ## PDF Toolchain (TeX)
 

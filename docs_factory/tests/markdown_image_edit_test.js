@@ -116,6 +116,11 @@ config = formContext.collectImageConfigData(original.config.imagePath, original.
 config.markdownAttributeTokens = original.config.markdownAttributeTokens;
 assert.equal(context.buildImageMarkdown(config), '![Caption](common/divider.svg){.custom cap_text_style=plain}',
     'editing preserves an explicit default-valued override and unrelated attributes');
+formContext.initializeImageConfigForm(original.config);
+config = formContext.collectImageConfigData('images-md/replacement.png', 'replacement.png');
+config.markdownAttributeTokens = original.config.markdownAttributeTokens;
+assert.equal(context.buildImageMarkdown(config), '![Caption](images-md/replacement.png){.custom cap_text_style=plain}',
+    'replacement uses the new path while retaining the caption and existing settings');
 const tinted = detect('![](common/divider.svg){width=100px fill=accent-dark .custom}', 5);
 formContext.initializeImageConfigForm(tinted.config);
 assert.equal(controls.img_fill.value, 'accent-dark');
@@ -202,7 +207,86 @@ async function checkWorkflow(action) {
     else assert.equal(text, before);
     assert.equal(errors.length, action === 'conflict' ? 1 : 0);
 }
-Promise.all(['update', 'cancel', 'conflict'].map(checkWorkflow)).then(() => {
+
+async function checkReplacementChoice(action) {
+    let text = markdown;
+    let activeDialog;
+    let resolveConfig;
+    let received;
+    const doc = {
+        getLine: () => text,
+        markText: () => ({find: () => ({from: 0, to: text.length}), clear() {}}),
+        getRange: () => text,
+        replaceRange: replacement => { text = replacement; }
+    };
+    const sandbox = vm.createContext({
+        console, imageDialogInProgress: true,
+        document: {querySelectorAll: () => []},
+        isEditingMarkdownFile: () => true,
+        isInProjectFolder: () => true,
+        showDialog: options => { activeDialog = options; },
+        closeDialog: () => { const dialog = activeDialog; activeDialog = null; dialog?.onClose?.(); },
+        closeImageDialog: () => { sandbox.closeDialog(); },
+        showImageSelectionDialog: () => {
+            activeDialog = {title: 'Select Image', onClose: () => { sandbox.imageDialogInProgress = false; }};
+        },
+        showImageConfigDialog: (imagePath, imageName, initialConfig) => {
+            received = {imagePath, imageName, initialConfig};
+            return new Promise(resolve => { resolveConfig = resolve; });
+        },
+        buildImageMarkdown: context.buildImageMarkdown,
+        insertImageWithProperPlacement: () => { throw new Error('must replace, not insert'); },
+        alert: message => { throw new Error(message); },
+        setTimeout() {},
+        event: {}
+    });
+    sandbox.window = sandbox;
+    vm.runInContext(section('        function handleCustomImageDialog(', '        // Show the image selection dialog'), sandbox);
+    vm.runInContext(section('        async function selectImageFile(', '        function insertImageWithProperPlacement('), sandbox);
+    sandbox.handleCustomImageDialog({getDoc: () => doc}, {line: 0, ch: 5}, '');
+    assert.deepEqual(Array.from(activeDialog.buttons, button => button.text),
+        ['Cancel', 'Choose Another Image', 'Edit Settings']);
+    if (action === 'choice-cancel') {
+        vm.runInContext(activeDialog.buttons[0].onclick, sandbox);
+        assert.equal(text, markdown);
+        return;
+    }
+    if (action === 'edit') {
+        vm.runInContext(activeDialog.buttons[2].onclick, sandbox);
+        assert.equal(received.imagePath, 'images-md/photo(1).png');
+        resolveConfig(null);
+        await new Promise(resolve => setImmediate(resolve));
+        assert.equal(text, markdown);
+        return;
+    }
+    vm.runInContext(activeDialog.buttons[1].onclick, sandbox);
+    assert.equal(activeDialog.title, 'Select Image');
+    assert.equal(sandbox.imageDialogInProgress, true);
+    if (action === 'picker-cancel') {
+        sandbox.closeDialog();
+        assert.equal(text, markdown);
+        return;
+    }
+    await sandbox.selectImageFile('images-md/replacement.png', 'replacement.png', null);
+    assert.equal(received.imagePath, 'images-md/replacement.png');
+    assert.equal(received.initialConfig.caption, 'A caption');
+    assert.equal(received.initialConfig.width, '50%');
+    resolveConfig(action === 'settings-cancel' ? null : {
+        ...received.initialConfig, imagePath: received.imagePath, imageName: received.imageName
+    });
+    await new Promise(resolve => setImmediate(resolve));
+    if (action === 'replace') {
+        assert.match(text, /^!\[A caption\]\(images-md\/replacement\.png\)/);
+        assert.match(text, /width=50%/);
+        assert.match(text, /\.custom #photo height=20%/);
+    } else {
+        assert.equal(text, markdown);
+    }
+}
+Promise.all([
+    ...['update', 'cancel', 'conflict'].map(checkWorkflow),
+    ...['choice-cancel', 'picker-cancel', 'settings-cancel', 'replace', 'edit'].map(checkReplacementChoice)
+]).then(() => {
     console.log('PASS actual image update workflow, cancellation, conflict rejection and bookmark cleanup');
 }).catch(error => {
     console.error(error);

@@ -5984,7 +5984,17 @@ setTimeout(() => {
             if (image) {
                 window.selectedImagePath = image.config.imagePath;
                 window.selectedImageName = image.config.imageName;
-                insertSelectedImage();
+                showDialog({
+                    modal: true,
+                    title: 'Edit Image',
+                    dialogMsg: 'Edit this image’s settings or choose another image while keeping its caption and settings.',
+                    buttons: [
+                        {text: 'Cancel', class: 'btn btn-secondary', onclick: 'closeImageDialog(event)'},
+                        {text: 'Choose Another Image', class: 'dialog-button', onclick: 'closeDialog(event); imageDialogInProgress = true; showImageSelectionDialog()'},
+                        {text: 'Edit Settings', class: 'dialog-button button-default', onclick: 'insertSelectedImage()'}
+                    ],
+                    onClose: () => { imageDialogInProgress = false; }
+                });
                 return;
             }
 
@@ -6474,6 +6484,7 @@ setTimeout(() => {
 
                 // Close the image selection dialog before opening the configuration dialog
                 closeDialog();
+                imageDialogInProgress = true;
 
                 // Show image configuration dialog
                 const existingImage = window.imageDialogExistingImage;

@@ -104,12 +104,12 @@ if ($localHousekeepingEnabled) {
     <script src="../js/jquery-3.5.1.min.js"></script> <!-- Still required -->
     <script src="/js/session-monitor.js"></script> <!-- Session timeout monitoring -->
     <?php if ($localHousekeepingEnabled): ?>
-    <script>
-        window.HOA_LOCAL_HOUSEKEEPING = <?php echo json_encode([
-            'csrf' => $_SESSION['local_housekeeping_csrf'],
-        ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
-    </script>
-    <script src="/js/local-housekeeping.js?v=<?php echo filemtime(__DIR__ . '/../js/local-housekeeping.js'); ?>"></script>
+        <script>
+            window.HOA_LOCAL_HOUSEKEEPING = <?php echo json_encode([
+                                                'csrf' => $_SESSION['local_housekeeping_csrf'],
+                                            ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
+        </script>
+        <script src="/js/local-housekeeping.js?v=<?php echo filemtime(__DIR__ . '/../js/local-housekeeping.js'); ?>"></script>
     <?php endif; ?>
     <script src="../js/popper.min.js"></script> <!-- Must be loaded before bootstrap.min.js -->
     <script src="../js/bootstrap-4.4.1.js"></script> <!-- Bootstrap-Vue requires bootstrap -->
@@ -4800,10 +4800,10 @@ if ($localHousekeepingEnabled) {
             footer.replaceChildren();
             footer.hidden = true;
             for (const [name, tab, content] of [
-                ['variables', variablesTab, variablesContent],
-                ['functions', functionsTab, functionsContent],
-                ['styles', stylesTab, stylesContent]
-            ]) {
+                    ['variables', variablesTab, variablesContent],
+                    ['functions', functionsTab, functionsContent],
+                    ['styles', stylesTab, stylesContent]
+                ]) {
                 const active = name === tabName;
                 tab.style.background = active ? '<?php echo $color_dev; ?>' : '#f0f0f0';
                 tab.style.color = active ? 'white' : '#666';
@@ -13460,9 +13460,9 @@ if ($localHousekeepingEnabled) {
                 </head>
                 <body>
                     <repTitle>Profile for ${formal_name}, ${reportFields.city.value}, ${reportFields.state.value}</repTitle>
-                    <contact>https://www.proaccess.com</contact><br>
+                    <contact>https://www.hoakit.org</contact><br>
                     <repSubtitle>Association ID: ${assn_ID}</repSubtitle>
-                    <explanation>Information entered onto these forms will be used solely to customize documents you create and your experience on this site. It will never be shared without your express consent.&nbsp;&nbsp;<span style="font-size: 6pt">proaccess.com</span></span></explanation>
+                    <explanation>Information entered onto these forms will be used solely to customize documents you create and your experience on this site. It will never be shared without your express consent.&nbsp;&nbsp;<span style="font-size: 6pt">hoakit.org</span></span></explanation>
                     <br><br><hr>
                     <table>
                         <thead>

@@ -4,9 +4,9 @@
  * $publish_config['cleanup_config'] (docs_factory/config.php).
  *
  *   - Test-publish output at the top of each template folder (HTML/PDF/Word/LaTeX and
- *     the *_files/ web assets) older than test_output_days. 0 keeps it, which is the
+ *     the *_html_support/ and legacy *_files/ assets) older than test_output_days. 0 keeps it, which is the
  *     default on developer machines (APP_ENV other than 'production').
- *   - HTML download packages (documents/temp/html_pkg_*) older than temp_file_max_age.
+ *   - HTML download packages in temp_package (and legacy temp) older than temp_file_max_age.
  *   - *_pre-optimized.md debug snapshots older than test_debug_file_max_age.
  *   - Abandoned project-root catalog/packaging test fixtures older than 24 hours;
  *     active test locks and symbolic links are preserved.
@@ -126,10 +126,26 @@ function housekeepingTestOutputs(string $authorfilesRoot, int $days, array $exte
             continue;
         }
         if (housekeepingRetirementFrozen($template)) continue;
-        foreach (scandir($template) ?: [] as $name) {
+        $names = scandir($template) ?: [];
+        $expiredHtml = [];
+        $assetNames = [];
+        foreach ($names as $name) {
+            $path = "$template/$name";
+            if (is_dir($path) && !is_link($path) && \HOAKit\HtmlSupportAssets::isSupportFolder($name)) {
+                $assetNames[] = $name;
+            }
+            if (is_file($path) && !is_link($path) && strtolower(pathinfo($name, PATHINFO_EXTENSION)) === 'html'
+                && in_array('html', $extensions, true) && housekeepingNewest($path) < $cutoff) {
+                $expiredHtml[] = $path;
+            }
+        }
+        $referencedAssets = \HOAKit\HtmlSupportAssets::referencedFolders($template, $assetNames, $expiredHtml);
+        foreach ($names as $name) {
             $path = "$template/$name";
             $isOutputFile = is_file($path) && !is_link($path) && in_array(strtolower(pathinfo($name, PATHINFO_EXTENSION)), $extensions, true);
-            $isAssetFolder = is_dir($path) && !is_link($path) && str_ends_with($name, '_files');
+            $isAssetFolder = is_dir($path) && !is_link($path)
+                && \HOAKit\HtmlSupportAssets::isSupportFolder($name)
+                && !in_array($name, $referencedAssets, true);
             if (($isOutputFile || $isAssetFolder) && housekeepingNewest($path) < $cutoff) {
                 $result['bytes'] += housekeepingRemove($path);
                 $result['items']++;
@@ -140,10 +156,17 @@ function housekeepingTestOutputs(string $authorfilesRoot, int $days, array $exte
 }
 
 /** Removes expired HTML download packages and empty temp folders in each association's documents. */
-function housekeepingDownloadPackages(string $userfilesRoot, int $maxAgeSeconds, int $now): array
+function housekeepingDownloadPackages(string $userfilesRoot, int $maxAgeSeconds, int $now, ?string $authorfilesRoot = null): array
 {
     $result = ['items' => 0, 'bytes' => 0];
-    foreach (glob(rtrim($userfilesRoot, '/') . '/*/documents/temp', GLOB_ONLYDIR) ?: [] as $tempDir) {
+    $tempDirs = [];
+    foreach (['temp', 'temp_package'] as $name) {
+        array_push($tempDirs, ...(glob(rtrim($userfilesRoot, '/') . '/*/documents/' . $name, GLOB_ONLYDIR) ?: []));
+        if ($authorfilesRoot !== null) {
+            array_push($tempDirs, ...(glob(rtrim($authorfilesRoot, '/') . '/*/templates/' . $name, GLOB_ONLYDIR) ?: []));
+        }
+    }
+    foreach ($tempDirs as $tempDir) {
         if (is_link($tempDir)) {
             continue;
         }
@@ -158,6 +181,17 @@ function housekeepingDownloadPackages(string $userfilesRoot, int $maxAgeSeconds,
         }
     }
     return $result;
+}
+
+/** Retain referenced HTML dependencies, pruning only old, generated orphan folders. */
+function housekeepingLegacyHtmlSupport(string $authorfilesRoot, int $now): int
+{
+    $removed = 0;
+    foreach (glob(rtrim($authorfilesRoot, '/') . '/*/templates/*', GLOB_ONLYDIR) ?: [] as $template) {
+        if (is_link($template) || housekeepingRetirementFrozen($template)) continue;
+        $removed += \HOAKit\HtmlSupportAssets::pruneLegacy($template, $now - 86400);
+    }
+    return $removed;
 }
 
 /** Removes expired *_pre-optimized.md debug snapshots anywhere under the given roots. */
@@ -264,7 +298,10 @@ if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
 
     $outputs = housekeepingTestOutputs((string)$path_authorfiles, $days,
         (array)($settings['test_output_extensions'] ?? ['html', 'pdf', 'docx', 'tex']), $now);
-    $packages = housekeepingDownloadPackages((string)$path_userfiles, (int)($settings['temp_file_max_age'] ?? 86400), $now);
+    $packages = housekeepingDownloadPackages((string)$path_userfiles, (int)($settings['temp_file_max_age'] ?? 86400), $now,
+        (string)$path_authorfiles);
+    $legacySupport = housekeepingLegacyHtmlSupport((string)$path_authorfiles, $now);
+    echo "Unreferenced legacy HTML support folders: removed $legacySupport.\n";
     $snapshots = housekeepingDebugSnapshots([(string)$path_userfiles, (string)$path_authorfiles],
         (int)($settings['test_debug_file_max_age'] ?? 1800), $now);
 

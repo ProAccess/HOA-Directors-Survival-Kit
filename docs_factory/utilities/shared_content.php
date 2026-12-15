@@ -37,7 +37,7 @@ const SHARED_CONTENT_IMAGE_EXTENSIONS = ['png', 'jpg', 'jpeg', 'gif', 'svg', 'we
 function sharedContentIsGeneratedArtifact(string $name, bool $isDirectory): bool
 {
     if ($isDirectory) {
-        return (bool)preg_match('/(?:_files|_cache)$/i', $name);
+        return (bool)preg_match('/(?:_files|_html_support|_cache)$/i', $name);
     }
     return (bool)preg_match('/^(?:Customized_|palette_|html_dependencies_|docx_(?:cover|svg)_|cover_pages_|temp_)/i', $name)
         || in_array(strtolower(pathinfo($name, PATHINFO_EXTENSION)), ['rmd', 'log', 'tex', 'aux', 'out', 'toc'], true);

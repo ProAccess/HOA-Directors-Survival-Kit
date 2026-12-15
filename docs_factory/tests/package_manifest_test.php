@@ -286,6 +286,21 @@ try {
     checkPackage(is_file($packageDir . '/examples/' . $currentResources . '/script.js')
         && !file_exists($packageDir . '/examples/' . $staleResources),
         'only the current HTML example retains its temporary-named resource folder');
+    $htmlTemporary = substr($temporaryOne, 0, -3) . '.html';
+    copy($root . '/Binder/Spine.html', $root . '/Binder/' . $htmlTemporary);
+    replacePreparedPublishOutput($root . '/Binder', $htmlTemporary, 'Spine.html');
+    $readablePackage = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
+    $readablePath = $readablePackage['package_info']['package_path'];
+    checkPackage($readablePackage['success']
+        && str_contains(file_get_contents($readablePath . '/examples/Spine.html'), 'Spine_html_support/script.js')
+        && file_get_contents($readablePath . '/examples/Spine_html_support/script.js') === 'current dependency',
+        'promoted HTML and its readable support folder are packaged together');
+    checkPackage($zip->open($readablePackage['zip_path']) === true
+        && $zip->getFromName('examples/Spine_html_support/script.js') === 'current dependency',
+        'downloadable template ZIP retains readable HTML support assets');
+    $zip->close();
+    unlink($root . '/Binder/Spine_html_support/script.js');
+    rmdir($root . '/Binder/Spine_html_support');
     unlink($root . '/Binder/' . $currentResources . '/script.js');
     unlink($root . '/Binder/' . $staleResources . '/script.js');
     rmdir($root . '/Binder/' . $currentResources);

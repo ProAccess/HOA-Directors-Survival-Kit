@@ -2376,12 +2376,16 @@ LUA;
                     );
                 }
             } elseif ($format === 'html_document') {
+                $htmlSupportStem = preg_replace('/^(?:temp_hoakit_[a-f0-9]{32}_|Customized_)/i', '',
+                    pathinfo($originalInputPath ?? $markdown_path_file, PATHINFO_FILENAME));
+                $htmlSupportDir = json_encode($htmlSupportStem . '_html_support', JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
                 // For HTML with special YAML configuration (like toc_float), use YAML front matter
                 if ($isProof) {
                     $rExpression = sprintf(
                         "tryCatch({
                     rmarkdown::render('%s', output_format = 'html_document', output_options = list(
                         self_contained = FALSE,
+                        lib_dir = %s,
                         pandoc_args = chapter_link_args,
                         toc = TRUE,
                         toc_float = list(collapsed = FALSE, smooth_scroll = TRUE)
@@ -2397,13 +2401,14 @@ LUA;
                     })
                     quit(status = 1)
                 })",
-                        $rInputPath
+                        $rInputPath,
+                        $htmlSupportDir
                     );
                 } else {
                     $rExpression = sprintf(
                         "tryCatch({
                     rmarkdown::render('%s', output_format = 'html_document', output_options = c(
-                        list(self_contained = FALSE, pandoc_args = chapter_link_args, toc = hoa_toc),
+                        list(self_contained = FALSE, lib_dir = %s, pandoc_args = chapter_link_args, toc = hoa_toc),
                         if (!hoa_toc) list(toc_float = FALSE) else list()
                     ))
                 }, error = function(e) {
@@ -2417,7 +2422,8 @@ LUA;
                     })
                     quit(status = 1)
                 })",
-                        $rInputPath
+                        $rInputPath,
+                        $htmlSupportDir
                     );
                 }
             } else {
@@ -2817,26 +2823,6 @@ LUA;
                 } elseif (rename($tempOutputPath, $actualOutputPath)) {
                     log_verbose_msg("Moved temporary output '$tempOutputPath' to '$actualOutputPath'");
 
-                    // Also rename the companion _files directory if it exists (applies to author mode too)
-                    $tempOutputBasename = pathinfo($tempOutputPath, PATHINFO_FILENAME);
-                    $actualOutputBasename = pathinfo($actualOutputPath, PATHINFO_FILENAME);
-                    $tempFilesDir = dirname($tempOutputPath) . '/' . $tempOutputBasename . '_files';
-                    $actualFilesDir = dirname($actualOutputPath) . '/' . $actualOutputBasename . '_files';
-
-                    if (is_dir($tempFilesDir)) {
-                        // Check if the source and destination directories are the same
-                        if (realpath($tempFilesDir) === realpath($actualFilesDir)) {
-                            log_verbose_msg("Companion directory already has correct name, skipping rename: '$actualFilesDir'");
-                        } elseif (!is_dir($actualFilesDir)) {
-                            if (rename($tempFilesDir, $actualFilesDir)) {
-                                log_verbose_msg("Moved companion directory '$tempFilesDir' to '$actualFilesDir'");
-                            } else {
-                                log_debug_msg("Failed to move companion directory from '$tempFilesDir' to '$actualFilesDir'");
-                            }
-                        } else {
-                            log_debug_msg("Target companion directory already exists, skipping rename: '$actualFilesDir'");
-                        }
-                    }
                 } else {
                     log_debug_msg("Failed to move temporary output from '$tempOutputPath' to '$actualOutputPath'");
                 }
@@ -2871,6 +2857,12 @@ LUA;
                     $actualOutputFileName = basename($hyphenHtmlPath);
                 }
                 // Path to the CSS file using config variable
+                if (is_file($htmlFilePath)) {
+                    $supportStem = preg_replace('/^temp_hoakit_[a-f0-9]{32}_/i', '',
+                        pathinfo($originalInputPath ?? $markdown_path_file, PATHINFO_FILENAME));
+                    $supportStem = preg_replace('/^Customized_/', '', $supportStem);
+                    \HOAKit\HtmlSupportAssets::normalize($htmlFilePath, $supportStem);
+                }
                 global $path_css_folder_abs;
                 $cssFilePath = $path_css_folder_abs . "mdstyles.css";
 
@@ -3297,10 +3289,13 @@ $(document).ready(function() {
                     $zip = new ZipArchive();
                     if ($zip->open($docxPath) === true) {
                         $xmlParts = ['word/document.xml', 'word/footnotes.xml', 'word/endnotes.xml', 'word/comments.xml'];
+                        // ZipArchive may not read an entry again after replacing it before close.
+                        $documentXml = false;
                         foreach ($xmlParts as $part) {
                             $xml = $zip->getFromName($part);
                             if ($xml !== false) {
                                 $sanitized = preg_replace('/&(?![a-zA-Z0-9#]+;)/', '&amp;', $xml);
+                                if ($part === 'word/document.xml') $documentXml = $sanitized;
                                 if ($sanitized !== $xml) {
                                     $zip->addFromString($part, $sanitized);
                                 }
@@ -3348,7 +3343,6 @@ $(document).ready(function() {
                         }
 
                         // Main DOCX structure updates: optional cover prepend and page numbering sections.
-                        $documentXml = $zip->getFromName('word/document.xml');
                         $relsXml = $zip->getFromName('word/_rels/document.xml.rels');
                         if ($documentXml !== false && $relsXml !== false) {
                             $docDom = new DOMDocument();

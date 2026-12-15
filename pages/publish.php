@@ -7030,7 +7030,10 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         const results = await Promise.all(Array.from(seen.entries()).map(async ([path, fullMatch]) => {
             // Build URL:  base + path  (URL-encode path segments but keep slashes)
             const encodedPath = path.split('/').map(encodeURIComponent).join('/');
-            const url = window.HOASharedContent?.libraryImageValidationUrl(baseUrl, path) ?? (baseUrl + encodedPath);
+            // Sections share the publication's root images-md folder, as in publishing.
+            const publicationRoot = baseUrl.match(/^(.*\/(?:templates|documents)\/[^/]+\/)/)?.[1];
+            const imageBase = /^images-md\//.test(path) && publicationRoot ? publicationRoot : baseUrl;
+            const url = window.HOASharedContent?.libraryImageValidationUrl(baseUrl, path) ?? (imageBase + encodedPath);
             try {
                 const resp = await hoaFetch(url, {
                     method: 'HEAD',
@@ -9428,7 +9431,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 }
 
                 // Construct the download URL from the zipFilePath
-                // Backend returns relative path like "/temp/html_pkg_xxx/file.zip"
+                // Backend returns a relative path under temp_package/html_pkg_xxx/.
                 // We need to make it web-accessible by prepending the base URL
                 let zipUrl;
                 if (currentMode === 'author' && authorId) {
