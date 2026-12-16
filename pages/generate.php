@@ -21,18 +21,10 @@
     //var numGenErrors = 0; // Number of document evaluation error messages
     var genErrNum = 0; // Error number for document evaluation error messages
 
-    function syncCreateAiEnhanceState(checked) {
-        const top = document.getElementById('aiEnhanceCreateTop');
-        const bottom = document.getElementById('aiEnhanceCreateBottom');
-
-        if (top) top.checked = !!checked;
-        if (bottom) bottom.checked = !!checked;
-    }
-
     function isCreateAiEnhanceEnabled() {
-        const top = document.getElementById('aiEnhanceCreateTop');
-        const bottom = document.getElementById('aiEnhanceCreateBottom');
-        return !!((top && top.checked) || (bottom && bottom.checked));
+        if (sel_pub_div?.dataset?.customize === 'false' || sel_pub_div?.dataset?.allowAiEnhancement === 'false' ||
+            (sel_pub_div?.dataset?.allowAiEnhancement === undefined && sel_pub_div?.dataset?.coverOnly === 'true')) return false;
+        return !!sel_pub_div?.querySelector?.('.ai-enhance-checkbox')?.checked;
     }
 
     // Expose for later create-document flow decisions.
@@ -41,7 +33,6 @@
     // Load publications when DOM is ready
     document.addEventListener('DOMContentLoaded', function() {
         loadPublications();
-        syncCreateAiEnhanceState(true);
     });
 
     // Set up authorModeChanged event listener - use a single setup approach
@@ -64,6 +55,24 @@
 
     let processingStatusLocked = false;
     let lockedProcessingHtml = '';
+    let createDocProgressStartedAt = null;
+    let createDocProgressTimer = null;
+    let createDocProgressHtml = '';
+
+    function startCreateDocProgressTimer() {
+        stopCreateDocProgressTimer();
+        createDocProgressStartedAt = performance.now();
+        createDocProgressTimer = setInterval(() => {
+            if (createDocProgressHtml) updateErrorMessage(createDocProgressHtml, true);
+        }, 1000);
+    }
+
+    function stopCreateDocProgressTimer() {
+        if (createDocProgressTimer !== null) clearInterval(createDocProgressTimer);
+        createDocProgressTimer = null;
+        createDocProgressStartedAt = null;
+        createDocProgressHtml = '';
+    }
 
     // Helper function to update both error message elements
     function updateErrorMessage(message, force = false) {
@@ -72,6 +81,13 @@
         }
 
         const hasMessage = String(message || '').trim() !== '';
+        if (createDocProgressStartedAt !== null) {
+            createDocProgressHtml = hasMessage ? message : '';
+            if (hasMessage) {
+                const elapsedSecs = Math.max(0, Math.floor((performance.now() - createDocProgressStartedAt) / 1000));
+                message += `<br><span style="color: var(--icon-color); font-size: 0.95em; margin-left: 32px; display: inline-block;">Elapsed: ${elapsedSecs}s</span>`;
+            }
+        }
 
         const bottomError = document.getElementById('pubGenErrMsg');
         const topError = document.getElementById('pubGenErrMsgTop');
@@ -117,10 +133,10 @@
             const sel = document.getElementById('topicTestSelect');
             const forceChk = document.getElementById('topicTestForceRefresh');
             if (sel) {
-                sessionStorage.setItem(topicTestStorageKeys.topicKey, String(sel.value || ''));
+                HOAWorkspaceStorage.setItem(topicTestStorageKeys.topicKey, String(sel.value || ''));
             }
             if (forceChk) {
-                sessionStorage.setItem(topicTestStorageKeys.forceRefresh, forceChk.checked ? '1' : '0');
+                HOAWorkspaceStorage.setItem(topicTestStorageKeys.forceRefresh, forceChk.checked ? '1' : '0');
             }
         } catch (_) {
             // Non-fatal: sessionStorage may be unavailable.
@@ -131,8 +147,8 @@
         let topicKey = '';
         let forceRefresh = true;
         try {
-            topicKey = String(sessionStorage.getItem(topicTestStorageKeys.topicKey) || '');
-            const storedForce = sessionStorage.getItem(topicTestStorageKeys.forceRefresh);
+            topicKey = String(HOAWorkspaceStorage.getItem(topicTestStorageKeys.topicKey) || '');
+            const storedForce = HOAWorkspaceStorage.getItem(topicTestStorageKeys.forceRefresh);
             forceRefresh = storedForce === null ? true : storedForce === '1';
         } catch (_) {
             // Keep defaults.
@@ -261,7 +277,7 @@
             data.append('action', 'listGovdocTopicsForTest');
             data.append('assn_ID', assnId);
 
-            const resp = await fetch("<?php echo $url_path_file_utils ?>", {
+            const resp = await hoaFetch("<?php echo $url_path_file_utils ?>", {
                 method: 'POST',
                 body: data
             });
@@ -338,7 +354,7 @@
             data.append('topic_key', topicKey);
             data.append('force_refresh', (forceChk && forceChk.checked) ? '1' : '0');
 
-            const resp = await fetch("<?php echo $url_path_file_utils ?>", {
+            const resp = await hoaFetch("<?php echo $url_path_file_utils ?>", {
                 method: 'POST',
                 body: data
             });
@@ -397,7 +413,7 @@
             data.append('assn_ID', assnId);
             data.append('topic_key', key);
 
-            const resp = await fetch("<?php echo $url_path_file_utils ?>", {
+            const resp = await hoaFetch("<?php echo $url_path_file_utils ?>", {
                 method: 'POST',
                 body: data
             });
@@ -424,11 +440,19 @@
 
     // --- Define the action to take when "Agree" is clicked ---
     const agreeAction = () => {
+        if (!canCreateDocument || !profileValidationIsCurrent()) {
+            closeDialog();
+            disableGenDocsButton();
+            checkSectionsVerified(false);
+            updateErrorMessage('Please verify your current association profile before creating a document.');
+            return;
+        }
         // Use closeDialog() so body scroll, key handlers, and backdrops are all cleaned up.
         // Manual dialog.remove() was previously used here but left the background dimmed.
         closeDialog();
         registerAgree(true); // Register agreement
 
+        startCreateDocProgressTimer();
         // Show processing message immediately (using theme color instead of red)
         const processingMsg = '<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> Processing...</span>';
         updateErrorMessage(processingMsg);
@@ -442,7 +466,7 @@
 
         // Debug-only generation status window. In normal mode we keep all
         // processing in-page and skip this popup entirely.
-        const showGenerationWindow = (window?.HOA_CONFIG?.debug === true);
+        const showGenerationWindow = (window?.HOA_CONFIG?.debug === true) && sel_pub_div?.dataset?.coverOnly !== 'true';
         let newDocWindow = null;
 
         if (showGenerationWindow) {
@@ -451,6 +475,7 @@
             newDocWindow = window.open("", "DocumentGeneration", `width=1,height=1,left=-3000,top=-3000,menubar=no,toolbar=no,resizable=yes,scrollbars=yes,location=no,status=no`);
             if (!newDocWindow) { // Check if window opening was blocked
                 showAlert("Pop-up blocked! Please allow pop-ups for this site to generate documents.", "Pop-up Blocked", "error");
+                stopCreateDocProgressTimer();
                 updateErrorMessage("Pop-up blocked. Please allow pop-ups.");
                 // Re-enable buttons on error
                 createButtons.forEach(btn => {
@@ -471,7 +496,19 @@
             window.focus(); // Return focus to main window so dialog can receive it
         }
 
-        genDoc1(sel_pub_folder, sel_pub_filename, newDocWindow); // 5. Proceed to the next step, passing window handle
+        const previewState = sel_pub_div?.dataset?.coverOnly === 'true' ? null : {
+            window: HOAPreviewWindow.reserve({ compact: true })
+        };
+        genDoc1(sel_pub_folder, sel_pub_filename, newDocWindow, previewState)
+            .catch(error => {
+                console.error('Document creation failed:', error);
+                clearProcessingState();
+                updateErrorMessage(`Error creating document: ${error.message}`);
+            })
+            .finally(() => {
+                stopCreateDocProgressTimer();
+                previewState?.window?.closePending();
+            });
     };
 
     function registerAgree(agreed) {
@@ -486,13 +523,14 @@
 
     function showProcessingMessage(message, detailLine = '', elapsedLine = '') {
         const detailHtml = detailLine ? `<br><span style="color: var(--icon-color); font-size: 0.95em; margin-left: 32px; display: inline-block;">${detailLine}</span>` : '';
-        const elapsedHtml = elapsedLine ? `<br><span style="color: var(--icon-color); font-size: 0.95em; margin-left: 32px; display: inline-block;">${elapsedLine}</span>` : '';
+        const elapsedHtml = elapsedLine && createDocProgressStartedAt === null ? `<br><span style="color: var(--icon-color); font-size: 0.95em; margin-left: 32px; display: inline-block;">${elapsedLine}</span>` : '';
         const html = `<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> ${message}</span>${detailHtml}${elapsedHtml}`;
         updateErrorMessage(html);
     }
 
     // Helper function to clear processing message and re-enable buttons
     function clearProcessingState() {
+        stopCreateDocProgressTimer();
         unlockProcessingStatusMessage();
         // Clear processing messages
         updateErrorMessage("", true);
@@ -562,34 +600,29 @@
         });
     }
 
-    function getCompositionSentinelCount(markup) {
-        return (String(markup || '').match(/<!--ctx:[^>]*-->/g) || []).length;
-    }
-
     function buildCompositionFinalizeStatus(markup, progress = null) {
-        const sentinelCount = getCompositionSentinelCount(markup);
-        const topic = String(progress?.current_topic_key || '').trim();
-        const attentionTopic = topic !== '' ? topic : 'pending topic identification';
-
-        const completed = Number(progress?.completed_windows || 0);
-        const total = Number(progress?.total_windows || 0);
-        const windowPart = total > 0 ? ` [window ${Math.min(completed + 1, total)}/${total}]` : '';
-
-        if (sentinelCount > 0) {
+        if (window._createDocGenerationContext?.composition_deferred_ai_optimization ||
+            !window._createDocGenerationContext?.create_ai_enhance_enabled) {
             return {
-                headline: `AI optimization in progress... ([${sentinelCount}] context topic entries)${windowPart}`,
-                detail: `Requiring special attention: ${attentionTopic}`,
+                headline: 'Assembling components and evaluating expressions...',
+                detail: '',
             };
         }
 
         return {
-            headline: `AI optimization in progress...${windowPart}`,
-            detail: `Requiring special attention: ${attentionTopic}`,
+            headline: 'AI analysis/optimization in progress...',
+            detail: '',
         };
     }
 
     function buildCompositionFinalizeElapsed(elapsedSecs) {
         return `Elapsed: ${elapsedSecs}s`;
+    }
+
+    // Publish-row variant: the row is a single line. Topic/subtopic and window detail
+    // are available in the composition report instead (viewable via the admin-only button).
+    function buildPublishRowAiStatus(progress) {
+        return 'AI analysis/optimization in progress...';
     }
 
     async function fetchCompositionProgress(assnId, docFolder, runId) {
@@ -604,7 +637,7 @@
             data.append('generated_doc_folder', String(docFolder));
             data.append('generation_run_id', String(runId || ''));
 
-            const resp = await fetch('<?php echo $url_symfony_processor; ?>', {
+            const resp = await hoaFetch('<?php echo $url_symfony_processor; ?>', {
                 method: 'POST',
                 body: data
             });
@@ -622,8 +655,15 @@
         let elapsedSecs = 0;
         let inFlight = false;
         let lastProgress = null;
+        let active = true;
 
         let status = buildCompositionFinalizeStatus(markup, lastProgress);
+        const publishRowActive = typeof window._publishStartTimedStatus === 'function' &&
+            !window._createDocGenerationContext?.composition_deferred_ai_optimization &&
+            window._createDocGenerationContext?.create_ai_enhance_enabled;
+        if (publishRowActive) {
+            window._publishStartTimedStatus(buildPublishRowAiStatus(lastProgress));
+        }
         showProcessingMessage(
             status.headline,
             status.detail,
@@ -637,12 +677,16 @@
                     const progress = await fetchCompositionProgress(assnId, docFolder, runId);
                     if (progress) {
                         lastProgress = progress;
+                        if (active && publishRowActive) {
+                            window._publishStartTimedStatus(buildPublishRowAiStatus(lastProgress));
+                        }
                     }
                 } finally {
                     inFlight = false;
                 }
             }
 
+            if (!active) return;
             status = buildCompositionFinalizeStatus(markup, lastProgress);
             showProcessingMessage(
                 status.headline,
@@ -652,7 +696,11 @@
         }, 1000);
 
         return () => {
+            active = false;
             clearInterval(timerId);
+            if (publishRowActive) {
+                window._publishStartTimedStatus('Assembling components and evaluating expressions...');
+            }
         };
     }
 
@@ -673,7 +721,7 @@
         if (wasActive && typeof theEditor.toggleSideBySide === 'function') {
             theEditor.toggleSideBySide();
         }
-        localStorage.setItem('editorSideBySide', 'false');
+        HOAWorkspaceStorage.setItem('editorSideBySide', 'false');
 
         if (wasActive && typeof showAlert === 'function') {
             showAlert({
@@ -731,10 +779,12 @@
     }
 
     function loadPublications() {
+        const requestVersion = (loadPublications.requestVersion || 0) + 1;
+        loadPublications.requestVersion = requestVersion;
         // Check actual theme state from body class as well as localStorage
         const bodyIsAuthorMode = document.body.classList.contains('author-mode');
         const bodyIsNormalMode = document.body.classList.contains('normal-mode');
-        const localStorageAuthorMode = localStorage.getItem('isAuthorMode') === 'true';
+        const localStorageAuthorMode = HOAWorkspaceStorage.getItem('isAuthorMode') === 'true';
 
         // Use body class as the source of truth (it's controlled by the main toggle)
         // If neither class is present, default to normal mode
@@ -767,23 +817,32 @@
 
             fieldNames.forEach(key => {
                 if (fields[key] && typeof fields[key] === 'object' && 'value' in fields[key]) {
-                    profileData[key] = fields[key].value;
+                    profileData[key] = expressionFieldValue(fields[key]);
                 }
             });
 
             formData.append('profileData', JSON.stringify(profileData));
         }
 
-        fetch('<?php echo $url_base; ?>pages/publications.php?primaryColor=' + encodeURIComponent(primaryColor) + '&isAuthorMode=' + isAuthorMode + '&t=' + Date.now(), {
+        return hoaFetch('<?php echo $url_base; ?>pages/publications.php?primaryColor=' + encodeURIComponent(primaryColor) + '&isAuthorMode=' + isAuthorMode + '&t=' + Date.now(), {
                 method: 'POST',
                 body: formData,
                 cache: 'no-cache'
             })
             .then(response => {
+                if (!response.ok) throw new Error(`Cannot load publications (HTTP ${response.status}).`);
                 return response.text();
             })
             .then(data => {
+                if (requestVersion !== loadPublications.requestVersion) return;
+                const aiChoices = new Map(Array.from(document.querySelectorAll('.pub-container'))
+                    .map(card => [card.dataset.pubId, card.querySelector('.ai-enhance-checkbox')?.checked]));
                 document.getElementById('publications').innerHTML = data;
+                document.querySelectorAll('.pub-container').forEach(card => {
+                    const choice = aiChoices.get(card.dataset.pubId);
+                    const checkbox = card.querySelector('.ai-enhance-checkbox');
+                    if (checkbox && typeof choice === 'boolean') checkbox.checked = choice;
+                });
 
                 // Fix Legacy Structure warning text color after content is loaded
                 setTimeout(() => {
@@ -796,75 +855,19 @@
                     });
                 }, 100);
 
-                const checkboxes = document.querySelectorAll('.pub-checkbox');
-                checkboxes.forEach(checkbox => {
-                    checkbox.addEventListener('change', function() {
-                        if (this.checked) {
-                            checkboxes.forEach(cb => { // Uncheck all other checkboxes
-                                if (cb !== this) {
-                                    cb.checked = false;
-                                }
-                            });
-
-                            const pubContainer = this.closest('.pub-container');
-                            if (pubContainer) {
-                                sel_pub_div = pubContainer; // The main container div itself
-                                sel_pub_ID = pubContainer.dataset.pubId;
-                                sel_pub_name = pubContainer.dataset.pubTitle; // This is the display name/title
-
-                                // Smart path resolution: Use author-based structure if available, otherwise legacy
-                                const pathType = pubContainer.dataset.pathType || 'legacy';
-                                const templatePath = pubContainer.dataset.templatePath || '';
-                                const authorId = pubContainer.dataset.authorId || '';
-
-                                // Use template folder path directly (no library subfolder)
-                                sel_pub_folder = pubContainer.dataset.templateFolderPath;
-
-                                sel_pub_filename = pubContainer.dataset.templateFilename; // e.g., Title.md
-
-                                // Base name for the USER'S generated document folder (from pub_filename)
-                                sel_pub_generated_folder = pubContainer.dataset.generatedDocFolderBase || sel_pub_name.replace(/[^a-zA-Z0-9]/g, '_');
-                                // Construct the folder path where the user's generated document will be saved
-                                // Assuming 'documents_area' is defined in PHP and available to JS, or construct as needed.
-                                // For now, let's assume gen_doc_folder is set later in genDoc2 using sel_pub_ID and sel_pub_name
-                                // This specific construction is better done in genDoc2 where assn_ID is confirmed.
-
-                                updateErrorMessage("");
-
-                                // Show and populate the Publication Properties form (author-mode only)
-                                if (typeof showPublicationPropertiesForm === 'function') {
-                                    showPublicationPropertiesForm(pubContainer);
-                                }
-                            } else {
-                                console.error("Could not find parent .pub-container for selected checkbox.");
-                                // Reset global vars if container not found
-                                sel_pub_div = "";
-                                sel_pub_ID = "";
-                                sel_pub_name = "";
-                                sel_pub_folder = "";
-                                sel_pub_filename = "";
-                                sel_pub_generated_folder = "";
-                            }
-                        } else {
-                            sel_pub_div = "";
-                            sel_pub_ID = "";
-                            sel_pub_name = "";
-                            sel_pub_folder = "";
-                            sel_pub_filename = "";
-                            sel_pub_generated_folder = "";
-
-                            // Hide the Publication Properties form (author-mode only)
-                            if (typeof hidePublicationPropertiesForm === 'function') {
-                                hidePublicationPropertiesForm();
-                            }
-                        }
-                    });
+                $('#publications [data-toggle="tooltip"]').tooltip({
+                    container: 'body',
+                    trigger: 'hover focus'
                 });
 
                 // Check profile status after publications are loaded
                 updateTemplateAvailability();
             })
-            .catch(error => console.error('Error loading publications:', error));
+            .catch(error => {
+                if (requestVersion !== loadPublications.requestVersion) return;
+                console.error('Error loading publications:', error);
+                updateErrorMessage(error.message);
+            });
     }
 
     // Use existing isProfileComplete variable to check if profile is complete
@@ -874,43 +877,48 @@
 
         const warningIcon = document.getElementById('profileWarningIcon');
         const warningMessage = document.getElementById('profileWarningMessage');
-        const checkboxes = document.querySelectorAll('.pub-checkbox');
+        document.querySelectorAll('.publication-create-button').forEach(button => {
+            button.disabled = !profileComplete || !canCreateDocument;
+        });
 
         if (!profileComplete) {
             // Show warning
             if (warningIcon) warningIcon.style.display = 'inline';
             if (warningMessage) warningMessage.style.display = 'inline';
 
-            // Disable all checkboxes
-            checkboxes.forEach(checkbox => {
-                checkbox.disabled = true;
-                checkbox.checked = false;
-                // Add visual styling to show disabled state
-                const container = checkbox.closest('.pub-container');
-                if (container) {
-                    container.style.opacity = '0.6';
-                    container.style.pointerEvents = 'none';
-                }
-            });
         } else {
             // Hide warning
             if (warningIcon) warningIcon.style.display = 'none';
             if (warningMessage) warningMessage.style.display = 'none';
 
-            // Enable all checkboxes
-            checkboxes.forEach(checkbox => {
-                checkbox.disabled = false;
-                // Remove visual styling
-                const container = checkbox.closest('.pub-container');
-                if (container) {
-                    container.style.opacity = '1';
-                    container.style.pointerEvents = 'auto';
-                }
-            });
         }
     }
 
-    async function genDoc() { // Prepare to generate document
+    async function genDoc(publication = null) { // Prepare to generate document
+        if (publication) {
+            const profileComplete = profileValidationIsCurrent();
+            if (!profileComplete) {
+                disableGenDocsButton();
+                checkSectionsVerified(false);
+            }
+            if (!canCreateDocument || !profileComplete || publication.dataset.customized === 'false') {
+                updateErrorMessage('Sign in and complete your association profile before creating a customized document.');
+                return;
+            }
+            if (publication.dataset.customize === 'false' && !window.confirm(
+                'Customize is unchecked. The document may contain literal customization codes and may not be suitable for normal use. Continue?'
+            )) return;
+            sel_pub_div = publication;
+            sel_pub_ID = publication.dataset.pubId;
+            sel_pub_name = publication.dataset.pubTitle;
+            sel_pub_folder = publication.dataset.templateFolderPath;
+            sel_pub_filename = publication.dataset.templateFilename;
+            sel_pub_generated_folder = publication.dataset.generatedDocFolderBase || sel_pub_name.replace(/[^a-zA-Z0-9]/g, '_');
+            updateErrorMessage('');
+            if (typeof showPublicationPropertiesForm === 'function') {
+                showPublicationPropertiesForm(publication);
+            }
+        }
         genErrNum = 0; // Reset # error messages
 
         if (sel_pub_folder.length === 0 || sel_pub_filename.length === 0) {
@@ -942,8 +950,34 @@
         });
     }
 
+    function markdownBodyIsEmpty(content) {
+        return content.replace(/^(?:\uFEFF)?---[ \t]*\r?\n[\s\S]*?\r?\n(?:---|\.\.\.)[ \t]*(?:\r?\n|$)/, '').trim() === '';
+    }
+
+    async function handoffCoverOnlyPublication(folderName, entryFile) {
+        showEditorHandoffOverlay('Opening Publication Properties to customize your cover...');
+        try {
+            invalidateTemplateCache();
+            await activateCollapsible('publish');
+            const opened = await openPublicationInfoModal(folderName, entryFile);
+            if (!opened) {
+                throw new Error('The cover was copied, but Publication Properties could not be opened. Open Publish and choose Enter Publication Info for this document.');
+            }
+            await afterNextPaint();
+        } finally {
+            hideEditorHandoffOverlay();
+        }
+    }
+
     // Generate document
-    async function genDoc1(sel_pub_folder_param, sel_pub_filename_param, newDocWindow_param) { // Use distinct parameter names
+    async function genDoc1(sel_pub_folder_param, sel_pub_filename_param, newDocWindow_param, previewState = null) { // Use distinct parameter names
+        if (!canCreateDocument || !profileValidationIsCurrent()) {
+            if (newDocWindow_param && !newDocWindow_param.closed) newDocWindow_param.close();
+            disableGenDocsButton();
+            checkSectionsVerified(false);
+            updateErrorMessage('Please verify your current association profile before creating a document.');
+            return;
+        }
         if (newDocWindow_param && newDocWindow_param.closed) {
             console.warn("genDoc1: Document window is closed or invalid.");
             return;
@@ -954,28 +988,35 @@
             // STEP 1: Copy entire template directory BEFORE processing
             // This ensures include() statements can find all necessary files
             const assn_ID = fields.assn_ID.value;
-            // Use the pre-calculated folder name from pub_filename
+            // User's document folder, named for the publication's entry file
             const templateFolderName = sel_pub_generated_folder;
 
-            // Get author ID from the publication container with checked checkbox
-            const checkedCheckbox = document.querySelector('.pub-checkbox:checked');
-            const pubContainer = checkedCheckbox?.closest('.pub-container');
+            const pubContainer = sel_pub_div;
             const authorId = pubContainer?.dataset.authorId || '1';
+            // Catalog template folder the document is copied from
+            const sourceTemplateFolder = pubContainer?.dataset.templateFolderName || '';
 
-            console.log(`Step 1: Copying template directory: ${templateFolderName} from author: ${authorId}`);
+            console.log(`Step 1: Copying template directory ${sourceTemplateFolder} to ${templateFolderName} from author: ${authorId}`);
 
             const copyTemplateDirectory = async (overwrite = false) => {
+                if (!canCreateDocument || !profileValidationIsCurrent()) {
+                    throw new Error('Your association profile changed. Please verify it before creating a document.');
+                }
+                if (!sourceTemplateFolder) {
+                    throw new Error('The selected publication does not identify its template folder.');
+                }
                 const copyFormData = new FormData();
                 copyFormData.append('action', 'copyTemplateDirectory');
                 copyFormData.append('assn_ID', assn_ID);
-                copyFormData.append('templateFolderName', templateFolderName);
+                copyFormData.append('templateFolderName', sourceTemplateFolder);
+                copyFormData.append('destinationFolderName', templateFolderName);
                 copyFormData.append('authorId', authorId);
                 if (overwrite) {
                     copyFormData.append('overwrite', 'true');
                 }
 
                 const endpoint = '/docs_factory/utilities/file_functions.php';
-                const copyResponse = await fetch(endpoint, {
+                const copyResponse = await hoaFetch(endpoint, {
                     method: 'POST',
                     body: copyFormData
                 });
@@ -1002,7 +1043,12 @@
 
                 // If directory already exists, ask user what to do
                 if (!copyResult.success && copyResult.message.includes('already exists')) {
-                    // DON'T open the document window yet - just show dialog
+                    // Closing the focused popup lets the overwrite dialog receive the first click.
+                    if (previewState) {
+                        previewState.window?.closePending();
+                        previewState.window = null;
+                        window.focus();
+                    }
 
                     // Show dialog to user
                     await new Promise((resolve, reject) => {
@@ -1010,6 +1056,10 @@
                         window.tempReplaceExisting = async function(event) {
                             // Close dialog immediately to provide feedback
                             closeDialog(event);
+
+                            if (previewState) {
+                                previewState.window = HOAPreviewWindow.reserve({ compact: true });
+                            }
 
                             // Show processing message
                             const processingMsg = '<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> Processing...</span>';
@@ -1145,14 +1195,14 @@
             const tryFetchTemplate = async (primaryUrl, fallbackUrl = null) => {
                 try {
                     console.log(`Attempting to fetch template from: ${primaryUrl}`);
-                    const response = await fetch(primaryUrl);
+                    const response = await hoaFetch(primaryUrl);
                     if (newDocWindow_param && newDocWindow_param.closed) throw new Error("Document window closed");
 
                     if (response.ok) {
                         return response;
                     } else if (fallbackUrl && response.status === 404) {
                         console.warn(`⚠ Primary URL failed (404), trying fallback: ${fallbackUrl}`);
-                        const fallbackResponse = await fetch(fallbackUrl);
+                        const fallbackResponse = await hoaFetch(fallbackUrl);
                         if (newDocWindow_param && newDocWindow_param.closed) throw new Error("Document window closed");
 
                         if (fallbackResponse.ok) {
@@ -1167,7 +1217,7 @@
                     if (fallbackUrl && !fetchError.message.includes('fallback')) {
                         console.warn(`⚠ Primary fetch failed, trying fallback: ${fallbackUrl}`);
                         try {
-                            const fallbackResponse = await fetch(fallbackUrl);
+                            const fallbackResponse = await hoaFetch(fallbackUrl);
                             if (newDocWindow_param && newDocWindow_param.closed) throw new Error("Document window closed");
 
                             if (fallbackResponse.ok) {
@@ -1191,19 +1241,28 @@
             // Fetch template file from USER'S copied directory
             const templateUrl = encodeURI(userTemplatePath + sel_pub_filename_param);
 
-            tryFetchTemplate(templateUrl, null)
+            await tryFetchTemplate(templateUrl, null)
                 .then(response => {
                     if (newDocWindow_param && newDocWindow_param.closed) throw new Error("Document window closed");
                     if (!response.ok) throw new Error(`HTTP error! status: ${response.status} for ${templateUrl}`);
                     return response.text();
                 })
-                .then(data => {
+                .then(async data => {
                     if (newDocWindow_param && newDocWindow_param.closed) throw new Error("Document window closed");
 
-                    if (data.length > 0) {
+                    if (pubContainer?.dataset.coverOnly === 'true' && markdownBodyIsEmpty(data)) {
+                        await handoffCoverOnlyPublication(templateFolderName, sel_pub_filename_param);
+                        clearProcessingState();
+                    } else if (data.length > 0) {
                         // Pass the USER'S template folder path (where files were copied)
                         // This ensures include() statements resolve from the user's directory
-                        genDoc2(userTemplatePath, data, newDocWindow_param);
+                        const generationResult = await genDoc2(userTemplatePath, data, newDocWindow_param, {
+                            publicationEntryPath: `${templateFolderName}/${sel_pub_filename_param}`,
+                            previewWindow: previewState?.window || null
+                        });
+                        if (generationResult?.success === false) {
+                            throw new Error(generationResult.message || 'Document generation failed.');
+                        }
                     } else {
                         throw new Error("Template file is empty: " + sel_pub_filename_param);
                     }
@@ -1253,18 +1312,35 @@
         const selectedProfile = authorModeOptions?.selectedProfile || null;
         const validationMode = authorModeOptions?.validationMode || false;
         const skipPreValidation = authorModeOptions?.skipPreValidation || false;
+        const customizePublication = authorModeOptions?.customize !== false &&
+            (isAuthorModeTestPublish || sel_pub_div?.dataset?.customize !== 'false');
         const requireDocWindow = (window?.HOA_CONFIG?.debug === true);
 
         // Provide generation context to expression evaluation/Symfony processing.
-        // This is consumed by contextTopic() overlay logic when enabled.
-        const assnIdForGeneration = (typeof fields !== 'undefined' && fields?.assn_ID?.value) ? fields.assn_ID.value : '';
-        const aiEnhanceEnabled = (typeof window.isCreateAiEnhanceEnabled === 'function') ? !!window.isCreateAiEnhanceEnabled() : false;
+        // This is consumed by adaptiveTopic() overlay logic when enabled.
+        const testProfileAssnId = (() => {
+            if (!isAuthorModeTestPublish || !selectedProfile?.filename) return '';
+            const match = String(selectedProfile.filename).match(/Profile_([^.\/]+)\.json$/i);
+            return match && match[1] ? match[1] : '';
+        })();
+        const assnIdForGeneration = testProfileAssnId || ((typeof fields !== 'undefined' && fields?.assn_ID?.value) ? fields.assn_ID.value : '');
+        const aiEnhanceEnabled = customizePublication && ((typeof authorModeOptions?.aiEnhanceEnabled === 'boolean') ?
+            authorModeOptions.aiEnhanceEnabled :
+            ((typeof window.isCreateAiEnhanceEnabled === 'function') ? !!window.isCreateAiEnhanceEnabled() : false));
         const generationRunId = `${buildLocalRunStamp()}-${Math.random().toString(36).slice(2, 8)}`;
         const derivedFolderFromPath = (() => {
             const m = String(current_template_folder_path || '').match(/\/documents\/([^/]+)\/?$/);
             return m && m[1] ? m[1] : '';
         })();
-        const generatedFolderForRun = sel_pub_generated_folder || derivedFolderFromPath || '';
+        const authorTemplateFolderForRun = (() => {
+            if (!isAuthorModeTestPublish) return '';
+            return String(current_template_folder_path || '')
+                .replace(/^\/+|\/+$/g, '')
+                .split('/')
+                .filter(Boolean)
+                .pop() || '';
+        })();
+        const generatedFolderForRun = sel_pub_generated_folder || derivedFolderFromPath || authorTemplateFolderForRun || '';
         let governingHealthSummary = null;
         window._createDocGenerationContext = {
             assn_id: assnIdForGeneration,
@@ -1282,8 +1358,10 @@
             overlay_refresh_budget: Number(window?.HOA_CONFIG?.overlayRefreshBudget ?? <?php echo (int)$overlay_refresh_budget_default; ?>),
             // Centralized switch for detailed report traces.
             report_trace: <?php echo $generation_report_detailed_trace_enabled ? 'true' : 'false'; ?>,
-            // Sentinel mode: contextTopic() defers content until the document settles.
-            composition_prescan_enabled: <?php echo !empty($composition_tuning['prescan_enabled']) ? 'true' : 'false'; ?> && !isAuthorModeTestPublish && !!assnIdForGeneration && !!generatedFolderForRun,
+            // Sentinel mode: adaptiveTopic() defers content until the document settles.
+            composition_prescan_enabled: customizePublication && <?php echo !empty($composition_tuning['prescan_enabled']) ? 'true' : 'false'; ?> && !!assnIdForGeneration && !!generatedFolderForRun,
+            composition_deferred_ai_optimization: false,
+            composition_save_preoptimized_debug: <?php echo !empty($composition_save_preoptimized_debug) ? 'true' : 'false'; ?>,
             composition_rewrite_enabled: <?php echo !empty($composition_tuning['rewrite_enabled']) ? 'true' : 'false'; ?>,
             composition_dry_run: <?php echo !empty($composition_tuning['dry_run']) ? 'true' : 'false'; ?>
         };
@@ -1292,20 +1370,29 @@
         // Ensure publication metadata variables are available during expression evaluation.
         // Some include files rely on {pub_title}; if metadata is not loaded yet,
         // that expression can collapse to an empty string.
-        if (typeof fields !== 'undefined' && fields && !isAuthorModeTestPublish) {
+        if (customizePublication && typeof fields !== 'undefined' && fields) {
             const fallbackPubTitle = String(sel_pub_name || generatedFolderForRun || '')
                 .replace(/_/g, ' ')
                 .trim();
 
             try {
                 if (typeof loadPublicationMetadata === 'function') {
-                    const metadataKey = String(generatedFolderForRun || '').trim();
+                    const metadataKey = String(
+                        isAuthorModeTestPublish ? authorTemplateFolderForRun : generatedFolderForRun
+                    ).trim();
                     if (metadataKey !== '') {
-                        await loadPublicationMetadata(metadataKey);
+                        if (!await loadPublicationMetadata(metadataKey, authorModeOptions?.publicationEntryPath || '')) {
+                            throw new Error('Unable to resolve publication metadata for the active profile.');
+                        }
                     }
                 }
             } catch (pubMetaErr) {
-                console.warn('⚠️ Publication metadata load failed during generation:', pubMetaErr);
+                console.error('Publication metadata load failed during generation:', pubMetaErr);
+                return {
+                    success: false,
+                    errorType: 'PUBLICATION_METADATA_FAILED',
+                    message: pubMetaErr.message
+                };
             }
 
             if (!fields.pub_title || typeof fields.pub_title !== 'object') {
@@ -1324,8 +1411,8 @@
             total: 0,
             methodCounts: {},
             failed: 0,
-            insertTotal: 0,
-            insertMethodCounts: {},
+            adaptiveTopicTotal: 0,
+            adaptiveTopicMethodCounts: {},
             legalExistsTotal: 0,
             legalExistsMethodCounts: {},
             legalVersionTotal: 0,
@@ -1333,11 +1420,11 @@
         };
 
         // Accumulator for attorney-readable end-of-report summary.
-        window._insertAttorneySummary = [];
+        window._adaptiveTopicAttorneySummary = [];
 
         // Pre-extract ALL governing-document-customized entries.
-        // We extract all available topics rather than scanning for {contextTopic(...)} calls,
-        // because contextTopic() calls may be inside included files which haven't been resolved yet.
+        // We extract all available topics rather than scanning for {adaptiveTopic(...)} calls,
+        // because adaptiveTopic() calls may be inside included files which haven't been resolved yet.
         if (governingOverlayActive && assnIdForGeneration) {
             const renderExtractionStatus = (message) => {
                 const btn = `<button type="button" class="btn btn-sm btn-outline-secondary" style="margin-left: 10px; padding: 2px 8px; font-size: 12px;" onclick="window.cancelGovdocExtraction && window.cancelGovdocExtraction()">Skip AI extraction</button>`;
@@ -1360,7 +1447,7 @@
                     cancelData.append('action', 'cancelGovdocExtraction');
                     cancelData.append('assn_ID', assnIdForGeneration);
                     // Fire-and-forget cancellation request.
-                    fetch("<?php echo $url_path_file_utils ?>", {
+                    hoaFetch("<?php echo $url_path_file_utils ?>", {
                         method: 'POST',
                         body: cancelData
                     }).catch(() => {});
@@ -1376,7 +1463,7 @@
                 preflightData.append('action', 'checkAiProviderHealth');
                 preflightData.append('assn_ID', assnIdForGeneration);
 
-                const preflightResp = await fetch("<?php echo $url_path_file_utils ?>", {
+                const preflightResp = await hoaFetch("<?php echo $url_path_file_utils ?>", {
                     method: 'POST',
                     body: preflightData
                 });
@@ -1410,7 +1497,7 @@
                                 progressData.append('action', 'getGovdocExtractionProgress');
                                 progressData.append('assn_ID', assnIdForGeneration);
 
-                                const progressResp = await fetch("<?php echo $url_path_file_utils ?>", {
+                                const progressResp = await hoaFetch("<?php echo $url_path_file_utils ?>", {
                                     method: 'POST',
                                     body: progressData
                                 });
@@ -1449,7 +1536,8 @@
                                         ` [${failedTopics.slice(0, 3).join(', ')}${failedTopics.length > 3 ? ` +${failedTopics.length - 3} more` : ''}]` :
                                         '';
                                     const shortErr = lastError ? `; last failure: ${lastError.slice(0, 140)}${lastError.length > 140 ? '...' : ''}` : '';
-                                    renderExtractionStatus(`Analyzing governing-documents... Topic ${n}/${total}${topicLabel} (${changed} changed, ${unchanged} unchanged, ${cached} cached, ${conflicts} conflict(s), ${errors} failed topic(s)${failedTopicsLabel}, ${malformedJson} malformed JSON${waitLabel}, ${elapsedSecs}s total${shortErr})`);
+                                    const totalLabel = createDocProgressStartedAt === null ? `, ${elapsedSecs}s total` : '';
+                                    renderExtractionStatus(`Analyzing governing-documents... Topic ${n}/${total}${topicLabel} (${changed} changed, ${unchanged} unchanged, ${cached} cached, ${conflicts} conflict(s), ${errors} failed topic(s)${failedTopicsLabel}, ${malformedJson} malformed JSON${waitLabel}${totalLabel}${shortErr})`);
                                 } else if (p.phase === 'starting') {
                                     renderExtractionStatus('Analyzing governing-documents... Initializing extraction context');
                                 }
@@ -1478,7 +1566,7 @@
                     prepData.append('generation_run_id', generationRunId);
                     // Backend will derive jurisdiction from assn profile
 
-                    const prepResponse = await fetch("<?php echo $url_path_file_utils ?>", {
+                    const prepResponse = await hoaFetch("<?php echo $url_path_file_utils ?>", {
                         method: 'POST',
                         body: prepData,
                         signal: prepAbortController.signal
@@ -1545,7 +1633,7 @@
         }
 
         // Guarantee report artifact visibility for this run, even when no
-        // contextTopic() overlays execute.
+        // adaptiveTopic() overlays execute.
         if (governingOverlayActive && assnIdForGeneration && generatedFolderForRun) {
             try {
                 const stubData = new FormData();
@@ -1555,7 +1643,7 @@
                 stubData.append('generation_run_id', generationRunId);
                 stubData.append('mode', 'normal_create_document');
 
-                const stubResponse = await fetch("<?php echo $url_path_file_utils ?>", {
+                const stubResponse = await hoaFetch("<?php echo $url_path_file_utils ?>", {
                     method: 'POST',
                     body: stubData
                 });
@@ -1585,7 +1673,7 @@
                         healthData.append('action', 'runGoverningDocumentHealthCheck');
                         healthData.append('assn_ID', assnIdForGeneration);
                         try {
-                            const healthResp = await fetch("<?php echo $url_path_file_utils ?>", {
+                            const healthResp = await hoaFetch("<?php echo $url_path_file_utils ?>", {
                                 method: 'POST',
                                 body: healthData
                             });
@@ -1599,7 +1687,7 @@
                                 summaryData.append('assn_ID', assnIdForGeneration);
 
                                 try {
-                                    const summaryResp = await fetch("<?php echo $url_path_file_utils ?>", {
+                                    const summaryResp = await hoaFetch("<?php echo $url_path_file_utils ?>", {
                                         method: 'POST',
                                         body: summaryData
                                     });
@@ -1656,7 +1744,7 @@
                         is_author_mode_test_publish: !!isAuthorModeTestPublish
                     }));
 
-                    const traceResp = await fetch("<?php echo $url_path_file_utils ?>", {
+                    const traceResp = await hoaFetch("<?php echo $url_path_file_utils ?>", {
                         method: 'POST',
                         body: traceData
                     });
@@ -1692,15 +1780,15 @@
                 docWindow_param.document.getElementById('genStatus').innerHTML = templateTestMode ? "Testing template..." : "Template loaded...";
                 if (!templateTestMode) {
                     const overlayMsg = governingOverlayActive ?
-                        'AI Enhance is ON: checking your governing documents for conflicts and tailoring context entries.' :
-                        'AI Enhance is OFF for this run: using standard context entry output.';
+                        'AI Enhance is ON: checking your governing documents for conflicts and tailoring adaptive topics.' :
+                        'AI Enhance is OFF for this run: using standard adaptive topic output.';
                     docWindow_param.document.getElementById('genStatus').innerHTML += `<br><span style="color:#555; font-size:0.95em;">${overlayMsg}</span>`;
 
                     if (governingOverlayActive) {
                         const harmonizationEnabled = !!window?._createDocGenerationContext?.composition_rewrite_enabled && !window?._createDocGenerationContext?.composition_dry_run;
                         const harmonizationMsg = harmonizationEnabled ?
-                            'Harmonization is enabled: nearby duplicate lead-in wording may be reduced.' :
-                            'Harmonization is not enabled for this run.';
+                            'AI composition optimization is enabled: nearby duplicate lead-in wording may be reduced.' :
+                            'AI composition optimization is not enabled for this run.';
                         docWindow_param.document.getElementById('genStatus').innerHTML += `<br><span style="color:#555; font-size:0.9em;">${harmonizationMsg}</span>`;
                     }
 
@@ -1786,7 +1874,7 @@
 
         // 🚨 PRE-VALIDATION: Validate base template before include processing
         // This catches errors in the main template file (like {assn_namex}) before includes
-        if (isAuthorModeTestPublish && validationMode && !skipPreValidation) {
+        if (customizePublication && isAuthorModeTestPublish && validationMode && !skipPreValidation) {
             console.log('🔍 PRE-VALIDATION: Checking base template for errors before include processing...');
 
             try {
@@ -1800,14 +1888,18 @@
                 let match;
                 let placeholderIndex = 0;
 
-                while ((match = includeRegex.exec(currentTextContent)) !== null) {
+                while ((match = includeRegex.exec(maskFencedCodeForScanning(currentTextContent))) !== null) {
                     const placeholder = `__INCLUDE_PLACEHOLDER_${placeholderIndex}__`;
                     includePatterns.push({
                         placeholder,
-                        original: match[0]
+                        original: match[0],
+                        index: match.index
                     });
-                    contentForPreValidation = contentForPreValidation.replace(match[0], placeholder);
                     placeholderIndex++;
+                }
+                for (const item of [...includePatterns].reverse()) {
+                    contentForPreValidation = contentForPreValidation.slice(0, item.index) +
+                        item.placeholder + contentForPreValidation.slice(item.index + item.original.length);
                 }
 
                 console.log(`🔧 PRE-VALIDATION: Temporarily replaced ${includePatterns.length} include patterns with placeholders`);
@@ -1886,46 +1978,96 @@
         // document with its {variables} never evaluated.
         let compositionFinalizeDone = false;
         let duplicateTopicCheckDone = false;
+        const postCompositionFinalize = async (enableAiRewrite) => {
+            const finalizeData = new FormData();
+            finalizeData.append('action', 'compositionFinalize');
+            finalizeData.append('markdown', String(textMarkup || ''));
+            finalizeData.append('assn_id', assnIdForGeneration);
+            finalizeData.append('generated_doc_folder', generatedFolderForRun);
+            finalizeData.append('generation_run_id', generationRunId);
+            finalizeData.append('template_id', [sel_pub_folder, sel_pub_filename].filter(Boolean).join('/'));
+            finalizeData.append('jurisdiction_key', String(window?.fields?.state_abbr?.value ? ('us/' + String(window.fields.state_abbr.value).toLowerCase()) : ''));
+            finalizeData.append('create_ai_enhance_enabled', enableAiRewrite ? '1' : '0');
+            finalizeData.append('defer_ai_optimization', '0');
+            finalizeData.append('is_author_mode_test_publish', window._createDocGenerationContext?.is_author_mode_test_publish ? '1' : '0');
+            if (window._createDocGenerationContext?.composition_save_preoptimized_debug) {
+                const debugBaseName = String(sel_pub_generated_folder || generatedFolderForRun || 'document')
+                    .replace(/[^a-zA-Z0-9_-]/g, '_')
+                    .replace(/^_+|_+$/g, '') || 'document';
+                finalizeData.append('pre_optimized_filename', `${debugBaseName}_pre-optimized.md`);
+            }
+
+            const finalizeResp = await hoaFetch('<?php echo $url_symfony_processor; ?>', {
+                method: 'POST',
+                body: finalizeData
+            });
+            return await finalizeResp.json();
+        };
+        const applyCompositionFinalizeResult = (finalizeResult) => {
+            textMarkup = finalizeResult.markdown;
+            textDisplay = textMarkup;
+            window._compositionResult = {
+                substituted: finalizeResult.substituted,
+                unresolved: finalizeResult.unresolved || [],
+                window_count: finalizeResult.window_count,
+                flagged_count: finalizeResult.flagged_count,
+                report_path: finalizeResult.report_path,
+                // Relative to userfiles/<assn>/documents/ so openFile can fetch it via file_functions.php.
+                report_relpath: finalizeResult.report_path ?
+                    `${generatedFolderForRun}/reports/${String(finalizeResult.report_path).split('/').pop()}` : '',
+                // Test Publish may resolve to a test-profile assn_id different from fields.assn_ID.value.
+                report_assn_id: assnIdForGeneration,
+                harmonization_fallback: !!finalizeResult.harmonization_fallback
+            };
+            console.log(`🧩 Composition: ${finalizeResult.substituted} entries placed, ${finalizeResult.flagged_count}/${finalizeResult.window_count} windows flagged`);
+            if (finalizeResult.harmonization_fallback) {
+                const fallbackReason = finalizeResult.harmonization_fallback_reason || 'the optimization request failed or timed out';
+                console.warn('⚠️ Composition: published with context-topic substitution but without AI composition optimization because rewrite failed or timed out.', fallbackReason);
+                genErrors.push(`AI composition optimization did not run, so this document was published without it: ${fallbackReason}`);
+                genErrNum++;
+            }
+
+            if ((finalizeResult.unresolved || []).length > 0) {
+                console.warn('⚠️ Composition: unresolved sentinels', finalizeResult.unresolved);
+                genErrors.push(`Composition could not restore ${finalizeResult.unresolved.length} Adaptive Topic placeholder(s).`);
+                genErrNum++;
+            }
+        };
         const finalizeCompositionEntries = async () => {
             try {
-                const finalizeData = new FormData();
-                finalizeData.append('action', 'compositionFinalize');
-                finalizeData.append('markdown', String(textMarkup || ''));
-                finalizeData.append('assn_id', assnIdForGeneration);
-                finalizeData.append('generated_doc_folder', generatedFolderForRun);
-                finalizeData.append('generation_run_id', generationRunId);
-                finalizeData.append('template_id', [sel_pub_folder, sel_pub_filename].filter(Boolean).join('/'));
-                finalizeData.append('jurisdiction_key', String(window?.fields?.state_abbr?.value ? ('us/' + String(window.fields.state_abbr.value).toLowerCase()) : ''));
-                finalizeData.append('create_ai_enhance_enabled', aiEnhanceEnabled ? '1' : '0');
+                let finalizeResult = await postCompositionFinalize(aiEnhanceEnabled);
 
-                const finalizeResp = await fetch('<?php echo $url_symfony_processor; ?>', {
-                    method: 'POST',
-                    body: finalizeData
-                });
-                const finalizeResult = await finalizeResp.json();
+                if ((!finalizeResult?.success || typeof finalizeResult.markdown !== 'string') && aiEnhanceEnabled) {
+                    const aiFailureReason = String(finalizeResult?.error || 'the optimization request returned no usable result');
+                    console.warn('⚠️ AI composition optimization failed; retrying substitution without AI rewrite.', finalizeResult);
+                    finalizeResult = await postCompositionFinalize(false);
+                    if (finalizeResult && typeof finalizeResult.markdown === 'string') {
+                        finalizeResult.harmonization_fallback = true;
+                        finalizeResult.harmonization_fallback_reason = aiFailureReason;
+                    }
+                }
 
                 if (!finalizeResult?.success || typeof finalizeResult.markdown !== 'string') {
                     throw new Error(finalizeResult?.error || 'compositionFinalize returned no markdown');
                 }
 
-                textMarkup = finalizeResult.markdown;
-                textDisplay = textMarkup;
-                window._compositionResult = {
-                    substituted: finalizeResult.substituted,
-                    unresolved: finalizeResult.unresolved || [],
-                    window_count: finalizeResult.window_count,
-                    flagged_count: finalizeResult.flagged_count,
-                    report_path: finalizeResult.report_path
-                };
-                console.log(`🧩 Composition: ${finalizeResult.substituted} entries placed, ${finalizeResult.flagged_count}/${finalizeResult.window_count} windows flagged`);
-
-                if ((finalizeResult.unresolved || []).length > 0) {
-                    console.warn('⚠️ Composition: unresolved sentinels', finalizeResult.unresolved);
-                    genErrors.push(`Composition could not restore ${finalizeResult.unresolved.length} Context Entry placeholder(s).`);
-                    genErrNum++;
-                }
+                applyCompositionFinalizeResult(finalizeResult);
                 return true;
             } catch (compositionError) {
+                if (aiEnhanceEnabled) {
+                    try {
+                        console.warn('⚠️ AI composition optimization request failed; retrying substitution without AI rewrite.', compositionError);
+                        const fallbackResult = await postCompositionFinalize(false);
+                        if (fallbackResult?.success && typeof fallbackResult.markdown === 'string') {
+                            fallbackResult.harmonization_fallback = true;
+                            fallbackResult.harmonization_fallback_reason = String(compositionError?.message || compositionError);
+                            applyCompositionFinalizeResult(fallbackResult);
+                            return true;
+                        }
+                    } catch (fallbackError) {
+                        console.error('❌ Composition fallback substitution failed:', fallbackError);
+                    }
+                }
                 console.error('❌ Composition finalize failed:', compositionError);
                 genErrors.push(`Composition finalize failed: ${compositionError.message}`);
                 genErrNum++;
@@ -1939,9 +2081,14 @@
         let passNumber = 1;
         const maxPasses = 10; // Prevent infinite loops
 
-        while (passNumber <= maxPasses) {
+        if (!customizePublication) {
+            textMarkup = currentTextContent;
+            textDisplay = currentTextContent.replace(/[&<>"']/g, char =>
+                ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
+        }
+        while (customizePublication && passNumber <= maxPasses) {
             console.log(`🔄 Processing pass ${passNumber}: checking for includes and expressions`);
-            showProcessingMessage(`Building document content (pass ${passNumber})...`);
+            showProcessingMessage('Assembling components and evaluating expressions...');
             let contentChanged = false;
             let includesFoundThisPass = false;
 
@@ -1970,7 +2117,7 @@
                 console.log(`🔍 DEBUG: Content preview: ${processedContent.substring(0, 200)}`);
                 console.log(`🔍 DEBUG: Content includes "requireOnce": ${processedContent.includes('requireOnce')}`);
 
-                while ((matches = regex.exec(processedContent)) !== null) {
+                while ((matches = regex.exec(maskFencedCodeForScanning(processedContent))) !== null) {
                     if (requireDocWindow && !templateTestMode && !isAuthorModeTestPublish && (!docWindow_param || docWindow_param.closed)) {
                         throw new Error("Document window closed during include processing.");
                     }
@@ -1990,7 +2137,8 @@
 
                         // Properly await the getFile call
                         const result = await getFile(current_template_folder_path + filePath);
-                        processedContent = processedContent.replace(fullMatch, result);
+                        processedContent = processedContent.slice(0, matches.index) +
+                            markPublicationSource(result, filePath) + processedContent.slice(matches.index + fullMatch.length);
                         includesProcessed = true;
                         includeExpansionsCount++;
                         contentChanged = true;
@@ -2002,7 +2150,9 @@
                     } catch (includeError) {
                         let errorMsg = `Unable to find or load included file: ${filePath}. Error: ${includeError.message}`;
                         console.error(`Error processing ${includeFunction}:`, includeError);
-                        processedContent = processedContent.replace(fullMatch, `\n**[Error ${++genErrNum}: Failed to ${includeFunction} file: ${filePath}]**\n`);
+                        processedContent = processedContent.slice(0, matches.index) +
+                            `\n**[Error ${++genErrNum}: Failed to ${includeFunction} file: ${filePath}]**\n` +
+                            processedContent.slice(matches.index + fullMatch.length);
                         genErrors.push(`Failed to ${includeFunction} file: ${filePath} - ${includeError.message}`);
 
                         // Enhanced error tracking for author mode
@@ -2055,20 +2205,20 @@
                     throw new Error("Document window closed before resolving expressions.");
                 }
 
-                // Snapshot expression-state before resolution so contextTopic() activity
+                // Snapshot expression-state before resolution so adaptiveTopic() activity
                 // is visible even when expressions are fully consumed.
                 const preResolveContent = String(processedContent || '');
-                const preInsertMatches = preResolveContent.match(/\{\s*contextTopic\s*\(/gi) || [];
+                const preAdaptiveTopicMatches = preResolveContent.match(/\{\s*adaptiveTopic\s*\(/gi) || [];
                 const preLegalExistsMatches = preResolveContent.match(/\{\s*legalExists\s*\(/gi) || [];
                 const preLegalVersionMatches = preResolveContent.match(/\{\s*legalVersion\s*\(/gi) || [];
-                const preInsertTopics = [];
-                const insertTopicRegex = /\{\s*contextTopic\s*\(\s*"([^"]+)"/gi;
-                let insertTopicMatch;
-                while ((insertTopicMatch = insertTopicRegex.exec(preResolveContent)) !== null) {
-                    if (insertTopicMatch[1]) {
-                        preInsertTopics.push(insertTopicMatch[1]);
+                const preAdaptiveTopicKeys = [];
+                const adaptiveTopicKeyRegex = /\{\s*adaptiveTopic\s*\(\s*"([^"]+)"/gi;
+                let adaptiveTopicKeyMatch;
+                while ((adaptiveTopicKeyMatch = adaptiveTopicKeyRegex.exec(preResolveContent)) !== null) {
+                    if (adaptiveTopicKeyMatch[1]) {
+                        preAdaptiveTopicKeys.push(adaptiveTopicKeyMatch[1]);
                     }
-                    if (preInsertTopics.length >= 40) {
+                    if (preAdaptiveTopicKeys.length >= 40) {
                         break;
                     }
                 }
@@ -2076,19 +2226,19 @@
                 passExpressionSummaries.push({
                     pass_number: passNumber,
                     content_length_pre_resolution: preResolveContent.length,
-                    insert_occurrences_pre_resolution: preInsertMatches.length,
+                    context_topic_occurrences_pre_resolution: preAdaptiveTopicMatches.length,
                     legal_exists_occurrences_pre_resolution: preLegalExistsMatches.length,
                     legal_version_occurrences_pre_resolution: preLegalVersionMatches.length,
-                    insert_topics_detected_pre_resolution: preInsertTopics,
+                    context_topics_detected_pre_resolution: preAdaptiveTopicKeys,
                 });
 
                 // Same topic inserted twice reads as redundancy no rewriting can fix;
                 // it is nearly always a template authoring slip. Checked once, on the
                 // first fully-expanded snapshot.
-                if (!duplicateTopicCheckDone && preInsertMatches.length > 0) {
+                if (!duplicateTopicCheckDone && preAdaptiveTopicMatches.length > 0) {
                     duplicateTopicCheckDone = true;
                     const topicCounts = {};
-                    const allTopicsRegex = /\{\s*contextTopic\s*\(\s*"([^"]+)"/gi;
+                    const allTopicsRegex = /\{\s*adaptiveTopic\s*\(\s*"([^"]+)"/gi;
                     let topicCountMatch;
                     while ((topicCountMatch = allTopicsRegex.exec(preResolveContent)) !== null) {
                         const key = topicCountMatch[1];
@@ -2102,14 +2252,14 @@
                             count: topicCounts[key]
                         }));
 
-                    window._duplicateContextTopics = duplicatedTopics;
+                    window._duplicateAdaptiveTopics = duplicatedTopics;
 
                     if (duplicatedTopics.length > 0) {
                         const detail = duplicatedTopics.map(d => `${d.topic_key} (x${d.count})`).join(', ');
-                        console.warn(`⚠️ Template inserts the same Context Entry topic more than once: ${detail}`);
+                        console.warn(`⚠️ Template inserts the same Adaptive Topic topic more than once: ${detail}`);
                         if (!isAuthorModeTestPublish && docWindow_param && !docWindow_param.closed) {
                             docWindow_param.document.getElementById('genStatus').innerHTML +=
-                                `<br><span style="color:#8a6d3b; font-size:0.9em;">Duplicate Context Entry topic(s): ${detail}</span>`;
+                                `<br><span style="color:#8a6d3b; font-size:0.9em;">Duplicate Adaptive Topic topic(s): ${detail}</span>`;
                         }
                     }
                 }
@@ -2123,7 +2273,8 @@
                 }
 
                 // Provide eval loop with live status context so it can report
-                // per-insert progress (e.g., jurisdiction insert [n/total]).
+                // per-topic progress (e.g., legal content topic [n/total]).
+                const previousGenStatusContext = window._genStatusContext;
                 window._genStatusContext = {
                     docWindow: docWindow_param,
                     passNumber,
@@ -2132,7 +2283,11 @@
                 };
 
                 const preExpressionContent = processedContent;
-                textMarkup = await resolveExpressions(processedContent); // textMarkup is global
+                try {
+                    textMarkup = await resolveExpressions(processedContent); // textMarkup is global
+                } finally {
+                    window._genStatusContext = previousGenStatusContext;
+                }
 
                 // Collapse excessive blank runs globally after expression evaluation.
                 // Markdown treats multiple blank lines as one paragraph break, and this prevents
@@ -2191,7 +2346,7 @@
                         if (await finalizeCompositionEntries()) {
                             processedContent = textMarkup;
                             console.log(`🧩 Composition: entries substituted; running one more pass to resolve their expressions`);
-                            showProcessingMessage('Resolving expressions after harmonization...');
+                            showProcessingMessage('Assembling components and evaluating expressions...');
                             passNumber++;
                             continue;
                         }
@@ -2222,16 +2377,27 @@
                 }
             }
 
-            const leftoverSentinels = (String(textMarkup || '').match(/<!--ctx:[^>]*-->/g) || []).length;
+            const generatedMarkdown = String(textMarkup || '');
+            const leftoverSentinelMatches = [...generatedMarkdown.matchAll(/<!--ctx:[^>]*-->/g)];
+            const leftoverSentinels = leftoverSentinelMatches.length;
             if (leftoverSentinels > 0) {
-                console.error(`❌ Composition: ${leftoverSentinels} sentinel(s) remain in the document`);
-                genErrors.push(`${leftoverSentinels} Context Entry placeholder(s) remain unresolved in the generated document.`);
+                const sentinelLocations = leftoverSentinelMatches.slice(0, 5).map(match => {
+                    const line = generatedMarkdown.slice(0, match.index || 0).split('\n').length;
+                    return `line ${line}: ${match[0]}`;
+                });
+                const remainingDetails = sentinelLocations.join('; ');
+                console.error(`❌ Composition: ${leftoverSentinels} sentinel(s) remain in the document`, sentinelLocations);
+                genErrors.push(
+                    `${leftoverSentinels} Adaptive Topic placeholder(s) remain unresolved in the generated document (${remainingDetails}). ` +
+                    'For a documentation example, escape the opening < as &lt;. For a real Adaptive Topic, use {adaptiveTopic("topic/subtopic")} and verify that the topic resolves.'
+                );
                 genErrNum++;
             }
 
             // Only flag tokens that name a real profile field, so literal braces
             // (R chunk markers, image options) are not mistaken for variables.
-            const leftoverTokens = (String(textMarkup || '').match(/\{([a-zA-Z_][a-zA-Z0-9_]*)\}/g) || [])
+            // Fenced examples are intentionally left unevaluated, so skip them.
+            const leftoverTokens = (maskFencedCodeForScanning(String(textMarkup || '')).match(/\{([a-zA-Z_][a-zA-Z0-9_]*)\}/g) || [])
                 .filter(token => {
                     const name = token.slice(1, -1);
                     return !!(window.fields && Object.prototype.hasOwnProperty.call(window.fields, name));
@@ -2361,29 +2527,29 @@
             try {
                 showProcessingMessage('Finalizing document and transferring to Editor for your examination and editing.');
 
-                const initialInsertCount = (String(template_file_content || '').match(/\{\s*contextTopic\s*\(/gi) || []).length;
+                const initialAdaptiveTopicCount = (String(template_file_content || '').match(/\{\s*adaptiveTopic\s*\(/gi) || []).length;
                 const initialLegalExistsCount = (String(template_file_content || '').match(/\{\s*legalExists\s*\(/gi) || []).length;
                 const initialLegalVersionCount = (String(template_file_content || '').match(/\{\s*legalVersion\s*\(/gi) || []).length;
-                const maxInsertPreResolution = passExpressionSummaries.length > 0 ? Math.max(...passExpressionSummaries.map(p => Number(p.insert_occurrences_pre_resolution || 0))) : 0;
+                const maxAdaptiveTopicPreResolution = passExpressionSummaries.length > 0 ? Math.max(...passExpressionSummaries.map(p => Number(p.context_topic_occurrences_pre_resolution || 0))) : 0;
                 const maxLegalExistsPreResolution = passExpressionSummaries.length > 0 ? Math.max(...passExpressionSummaries.map(p => Number(p.legal_exists_occurrences_pre_resolution || 0))) : 0;
                 const maxLegalVersionPreResolution = passExpressionSummaries.length > 0 ? Math.max(...passExpressionSummaries.map(p => Number(p.legal_version_occurrences_pre_resolution || 0))) : 0;
-                const unresolvedInsertCount = (String(textMarkup || '').match(/\{\s*contextTopic\s*\(/gi) || []).length;
+                const unresolvedAdaptiveTopicCount = (String(textMarkup || '').match(/\{\s*adaptiveTopic\s*\(/gi) || []).length;
                 const unresolvedLegalExistsCount = (String(textMarkup || '').match(/\{\s*legalExists\s*\(/gi) || []).length;
                 const unresolvedLegalVersionCount = (String(textMarkup || '').match(/\{\s*legalVersion\s*\(/gi) || []).length;
 
                 const methodCounts = {};
-                const insertMethodCounts = {};
+                const adaptiveTopicMethodCounts = {};
                 const evalArray = Array.isArray(window.evalExpressionsArray) ? window.evalExpressionsArray : [];
-                let insertExpressionsEvaluated = 0;
+                let adaptiveTopicExpressionsEvaluated = 0;
 
                 evalArray.forEach(expr => {
                     const method = String(expr?.evaluationMethod || 'unknown');
                     methodCounts[method] = (methodCounts[method] || 0) + 1;
 
                     const inner = String(expr?.innerExpression || '');
-                    if (/^\s*contextTopic\s*\(/i.test(inner)) {
-                        insertExpressionsEvaluated++;
-                        insertMethodCounts[method] = (insertMethodCounts[method] || 0) + 1;
+                    if (/^\s*adaptiveTopic\s*\(/i.test(inner)) {
+                        adaptiveTopicExpressionsEvaluated++;
+                        adaptiveTopicMethodCounts[method] = (adaptiveTopicMethodCounts[method] || 0) + 1;
                     }
                 });
 
@@ -2400,24 +2566,24 @@
                     pass_count_executed: Math.max(1, passNumber - 1),
                     include_expansions_count: includeExpansionsCount,
                     includes_processed: includesProcessed,
-                    initial_insert_occurrences: initialInsertCount,
+                    initial_context_topic_occurrences: initialAdaptiveTopicCount,
                     initial_legal_exists_occurrences: initialLegalExistsCount,
                     initial_legal_version_occurrences: initialLegalVersionCount,
-                    max_insert_occurrences_pre_resolution_by_pass: maxInsertPreResolution,
+                    max_context_topic_occurrences_pre_resolution_by_pass: maxAdaptiveTopicPreResolution,
                     max_legal_exists_occurrences_pre_resolution_by_pass: maxLegalExistsPreResolution,
                     max_legal_version_occurrences_pre_resolution_by_pass: maxLegalVersionPreResolution,
-                    unresolved_insert_occurrences_after_resolution: unresolvedInsertCount,
+                    unresolved_context_topic_occurrences_after_resolution: unresolvedAdaptiveTopicCount,
                     unresolved_legal_exists_occurrences_after_resolution: unresolvedLegalExistsCount,
                     unresolved_legal_version_occurrences_after_resolution: unresolvedLegalVersionCount,
                     eval_method_counts: methodCounts,
-                    insert_expressions_evaluated: insertExpressionsEvaluated,
-                    insert_eval_method_counts: insertMethodCounts,
+                    context_topic_expressions_evaluated: adaptiveTopicExpressionsEvaluated,
+                    context_topic_eval_method_counts: adaptiveTopicMethodCounts,
                     persistent_eval_stats: {
                         total: Number(persistentStats.total || 0),
                         failed: Number(persistentStats.failed || 0),
                         method_counts: persistentStats.methodCounts || {},
-                        insert_total: Number(persistentStats.insertTotal || 0),
-                        insert_method_counts: persistentStats.insertMethodCounts || {},
+                        context_topic_total: Number(persistentStats.adaptiveTopicTotal || 0),
+                        context_topic_method_counts: persistentStats.adaptiveTopicMethodCounts || {},
                         legal_exists_total: Number(persistentStats.legalExistsTotal || 0),
                         legal_exists_method_counts: persistentStats.legalExistsMethodCounts || {},
                         legal_version_total: Number(persistentStats.legalVersionTotal || 0),
@@ -2431,7 +2597,7 @@
                     final_markup_length: String(textMarkup || '').length
                 }));
 
-                fetch("<?php echo $url_path_file_utils ?>", {
+                hoaFetch("<?php echo $url_path_file_utils ?>", {
                     method: 'POST',
                     body: traceData
                 }).then(traceResp => {
@@ -2443,7 +2609,7 @@
                 });
 
                 // Attorney-readable summary of governing-doc overlay outcomes
-                const summary = Array.isArray(window._insertAttorneySummary) ? window._insertAttorneySummary : [];
+                const summary = Array.isArray(window._adaptiveTopicAttorneySummary) ? window._adaptiveTopicAttorneySummary : [];
                 if (summary.length > 0) {
                     const summaryData = new FormData();
                     summaryData.append('action', 'appendGenerationReportTrace');
@@ -2455,7 +2621,7 @@
                     summaryData.append('trace_payload', JSON.stringify({
                         insert_outcomes: summary
                     }));
-                    fetch("<?php echo $url_path_file_utils ?>", {
+                    hoaFetch("<?php echo $url_path_file_utils ?>", {
                         method: 'POST',
                         body: summaryData
                     }).catch(summaryErr => {
@@ -2465,6 +2631,36 @@
             } catch (traceError) {
                 console.warn('Could not append post-expression trace event:', traceError);
             }
+        }
+
+        // Keep source boundaries only where the publishing link resolver needs them.
+        if (customizePublication && String(textMarkup || '').includes('<!--hoa-source:')) {
+            try {
+                const sourceData = new FormData();
+                sourceData.append('markdown', textMarkup);
+                const sourceResponse = await hoaFetch(<?php echo json_encode($url_base . $url_utilities_relative . 'cleanup_publication_sources.php'); ?>, {
+                    method: 'POST',
+                    body: sourceData
+                });
+                const sourceResult = await sourceResponse.json();
+                if (!sourceResponse.ok || !sourceResult.success || typeof sourceResult.markdown !== 'string') {
+                    throw new Error(sourceResult.error || 'Source analysis failed.');
+                }
+                if (textDisplay === textMarkup) {
+                    textDisplay = sourceResult.markdown;
+                }
+                textMarkup = sourceResult.markdown;
+            } catch (sourceError) {
+                console.error('Publication source cleanup failed:', sourceError);
+                genErrors.push('Could not analyze included chapter links. Source markers were retained; check the server log.');
+                genErrNum++;
+            }
+        } else if (customizePublication) {
+            const withoutLeadingBlankLines = String(textMarkup || '').replace(/^(?:[ \t]*\r?\n)+/, '');
+            if (textDisplay === textMarkup) {
+                textDisplay = withoutLeadingBlankLines;
+            }
+            textMarkup = withoutLeadingBlankLines;
         }
 
         // Author Mode Validation: Check for errors and decide whether to continue
@@ -2575,7 +2771,7 @@
         // --- Prepare Final Display Content with Error Messages ---
 
         // Check for unprocessed include expressions (indicates files with errors)
-        const unprocessedIncludes = textMarkup.match(/\{(?:include|includeOnce|require|requireOnce)\s*\(\s*["']([^"']+)["']\s*\)\}/g);
+        const unprocessedIncludes = customizePublication && maskFencedCodeForScanning(textMarkup).match(/\{(?:include|includeOnce|require|requireOnce)\s*\(\s*["']([^"']+)["']\s*\)\}/g);
         if (unprocessedIncludes && unprocessedIncludes.length > 0) {
             unprocessedIncludes.forEach(match => {
                 const fileMatch = match.match(/["']([^"']+)["']/);
@@ -2671,8 +2867,8 @@
             }
 
             const assn_ID = fields.assn_ID.value;
-            // Canonical output file name rule: folder name with underscores replaced by spaces, plus .md
-            const output_filename = `${(sel_pub_generated_folder || '').replace(/_/g, ' ')}.md`;
+            // The user's document keeps the catalog entry file's name
+            const output_filename = sel_pub_filename;
             // Use the pre-calculated folder name from pub_filename (no pub_id prefix)
             gen_doc_folder = `${sel_pub_generated_folder}/`;
             console.log("Generated doc folder set to: " + gen_doc_folder);
@@ -2690,7 +2886,7 @@
 
             // Remove temporary/auxiliary markdown files copied only for include/require processing.
             // Keep only the canonical primary markdown file in the generated folder.
-            await cleanupGeneratedMarkdownFiles(assn_ID, gen_doc_folder, output_filename);
+            if (customizePublication) await cleanupGeneratedMarkdownFiles(assn_ID, gen_doc_folder, output_filename);
 
             // Update file state variables and persist path for edit preview/image resolution.
             // IMPORTANT: updateFileState writes localStorage used by getProjectFolderPath() in edit.php.
@@ -2701,16 +2897,16 @@
                 currentPath = gen_doc_folder;
                 currentFile = output_filename;
                 currentPathFile = fullGeneratedPath;
-                localStorage.setItem("currentPath", currentPath);
-                localStorage.setItem("currentFile", currentFile);
-                localStorage.setItem("currentPathFile", currentPathFile);
+                HOAWorkspaceStorage.setItem("currentPath", currentPath);
+                HOAWorkspaceStorage.setItem("currentFile", currentFile);
+                HOAWorkspaceStorage.setItem("currentPathFile", currentPathFile);
             }
             document.getElementById("showCurrentFile").innerHTML = output_filename;
 
             // Keep sessionStorage in sync for legacy consumers that still read it
-            sessionStorage.setItem("currentPath", gen_doc_folder);
-            sessionStorage.setItem("currentFile", output_filename);
-            sessionStorage.setItem("currentPathFile", fullGeneratedPath);
+            HOAWorkspaceStorage.setItem("currentPath", gen_doc_folder);
+            HOAWorkspaceStorage.setItem("currentFile", output_filename);
+            HOAWorkspaceStorage.setItem("currentPathFile", fullGeneratedPath);
 
             // Final status update
             if (genErrors.length === 0 && filesWithErrors.length === 0) {
@@ -2723,11 +2919,30 @@
                     docWindow_param.focus();
                 }
 
-                // Hand off to the editor before clearing status, so the spinner never
-                // disappears into a blank pause.
+                let previewUrl = '';
+                let previewError = null;
+                if (authorModeOptions?.previewWindow) {
+                    lockProcessingStatusMessage('Preparing your document preview...');
+                    try {
+                        previewUrl = await previewDocument({ prepareOnly: true });
+                    } catch (error) {
+                        console.error('Document created, but preview preparation failed:', error);
+                        previewError = error;
+                    }
+                }
+
                 await handoffDocumentToEditor(textMarkup, gen_doc_folder);
 
                 clearProcessingState();
+                if (previewError) {
+                    showAlert({
+                        title: 'Preview unavailable',
+                        message: `Your document was created, but its preview could not be prepared: ${previewError.message}. Use Preview in the editor to try again.`,
+                        type: 'warning'
+                    });
+                } else if (previewUrl && !authorModeOptions.previewWindow.show(previewUrl)) {
+                    showPopupBlockedDialog(previewUrl);
+                }
             } else if (filesWithErrors.length > 0 && genErrors.length === 0) {
                 // Files with errors but main document processed
                 const filesWithErrorsList = filesWithErrors.map(f => `<code>${f}</code>`).join(', ');
@@ -2808,7 +3023,7 @@
         formData.append('content', content);
 
         try {
-            const response = await fetch("<?php echo $url_path_file_utils ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils ?>", {
                 method: 'POST',
                 body: formData
             });
@@ -2843,7 +3058,7 @@
             listFormData.append('assn_ID', assn_ID);
             listFormData.append('pathFile', folderPath);
 
-            const listResponse = await fetch("<?php echo $url_path_file_utils ?>", {
+            const listResponse = await hoaFetch("<?php echo $url_path_file_utils ?>", {
                 method: 'POST',
                 body: listFormData
             });
@@ -2870,7 +3085,7 @@
                 deleteFormData.append('assn_ID', assn_ID);
                 deleteFormData.append('pathFile', `${folderPath}${file.name}`);
 
-                const deleteResponse = await fetch("<?php echo $url_path_file_utils ?>", {
+                const deleteResponse = await hoaFetch("<?php echo $url_path_file_utils ?>", {
                     method: 'POST',
                     body: deleteFormData
                 });
@@ -2894,49 +3109,63 @@
     }
 </script>
 
-<div id="app" class="b-container">
+<div id="app" class="b-container create-documents-layout">
     <style>
+        body.normal-mode #pubGenErrMsgTop > img:first-child[src$="processing.gif"],
+        body.normal-mode #pubGenErrMsg > img:first-child[src$="processing.gif"] {
+            float: right;
+            margin: 0 0 0 8px !important;
+        }
+
+        body.normal-mode #pubGenErrMsgTop,
+        body.normal-mode #pubGenErrMsg {
+            display: flow-root;
+        }
+
         .ai-enhance-checkbox {
             transform: scale(1.28);
             transform-origin: center;
             cursor: pointer;
         }
+
+        .create-documents-layout .pub-actions .dialog-button.publication-create-button,
+        .create-documents-layout .pub-actions .dialog-button.publication-download-button {
+            background: #fff !important;
+            border-color: var(--btn-text, #183F71) !important;
+            font-size: calc(.8rem + 2pt);
+        }
+
+        .create-documents-layout .pub-actions .dialog-button.publication-create-button:hover:not(:disabled),
+        .create-documents-layout .pub-actions .dialog-button.publication-create-button:focus-visible,
+        .create-documents-layout .pub-actions .dialog-button.publication-download-button:hover,
+        .create-documents-layout .pub-actions .dialog-button.publication-download-button:focus-visible {
+            background: var(--btn-hover-bg, #7fbbff) !important;
+            border-color: var(--btn-text, #183F71) !important;
+        }
     </style>
 
-    <h6 style="padding-top:15px; position: relative;">
-        <span id="generateModeDescription">
-            <span class="normal-mode-text">Select a template</span>
-            <!-- <span class="author-mode-text" style="display: none;">Select a publication template to customize and export</span> -->
-        </span>
-        <span id="profileWarningIcon" style="display: none;">⚠️</span>
-        <span id="profileWarningMessage" style="display: none; font-size: inherit; font-weight: normal;">You must have created a valid profile in order to select a template</span>
+    <div style="padding-top:15px; display:flex; flex-wrap:wrap; align-items:center; gap:12px 20px;">
+        <h6 style="flex:1 1 320px; margin:0;">
+            <span id="profileWarningIcon" style="display: none;">⚠️</span>
+            <span id="profileWarningMessage" style="display: none; font-size: inherit; font-weight: normal;">You must have created a valid profile and clicked the'Check Entries' button in each section in order to select a template.</span>
+        </h6>
 
         <!-- Top-right Create Document button with error messaging -->
-        <div style="position: absolute; right: 0; top: 0; text-align: right; display: flex; align-items: center; gap: 10px;">
+        <div style="margin-left:auto; max-width:100%; text-align:right; display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:10px;">
             <?php if (!(isset($_SESSION['login']) && $_SESSION['login'] == true)) { ?>
-                <div style="font-size: 0.85em; color: var(--icon-color); white-space: nowrap;">You must be logged-in to create a document.</div>
+                <div style="flex-basis:100%; font-size:0.85em; color:var(--icon-color);">Please sign in to create a document.</div>
             <?php } ?>
-            <div id="aiEnhanceCreateTopWrap" style="display:flex; align-items:center; gap:4px; white-space:nowrap;">
-                <input type="checkbox" class="ai-enhance-checkbox" id="aiEnhanceCreateTop" onchange="syncCreateAiEnhanceState(this.checked)"
-                    data-toggle="tooltip" data-placement="top"
-                    title="When checked, the system compares context topics with your CC&Rs and Bylaws, flags likely conflicts, integrates citations into your document, and rewrites portions to optimize customization.">
-                <label for="aiEnhanceCreateTop" style="margin:0;" data-toggle="tooltip" data-placement="top"
-                    title="When checked, the system compares context topics with your CC&Rs and Bylaws, flags likely conflicts, integrates citations into your document, and rewrites portions to optimize customization.">AI Enhance</label>
-            </div>
             <?php if (isset($_SESSION['user_type']) && (int)$_SESSION['user_type'] === USER_TYPE_ADMIN) { ?>
-                <button class="dialog-button topic-test-trigger" type="button" onclick="showTopicTestDialog()"
-                    data-toggle="tooltip"
-                    data-placement="bottom"
-                    title="Run a fast single-topic extraction test without full document generation.">Test Topic/Subtopic</button>
-                <span id="topicTestSpinnerTop" style="display:none; color:#2c5ea4;" title="Loading topic test..."><i class="fa fa-spinner fa-spin" aria-hidden="true"></i></span>
+                <span class="author-mode-text">
+                    <button class="dialog-button topic-test-trigger" type="button" onclick="showTopicTestDialog()"
+                        data-toggle="tooltip"
+                        data-placement="bottom"
+                        title="Run a fast single-topic extraction test without full document generation.">Test Topic/Subtopic</button>
+                    <span id="topicTestSpinnerTop" style="display:none; color:#2c5ea4;" title="Loading topic test..."><i class="fa fa-spinner fa-spin" aria-hidden="true"></i></span>
+                </span>
             <?php } ?>
-            <button class="dialog-button button-default" onclick="genDoc()"
-                data-toggle="tooltip"
-                data-placement="bottom"
-                title="<?php echo (isset($_SESSION['login']) && $_SESSION['login'] == true) ? 'Click to generate document.' : 'You must be logged in to create a document.'; ?>"
-                <?php echo (isset($_SESSION['login']) && $_SESSION['login'] == true) ? '' : 'disabled style="opacity: 0.6; cursor: not-allowed;"'; ?>>Create Document...</button>
         </div>
-    </h6>
+    </div>
     <p id="pubGenErrMsgTop" class="error" style="text-align:right; margin-top: 10px;"></p>
     <div id="publications" style="padding: 0px 0px;"></div>
 
@@ -2969,29 +3198,19 @@
         </div>
     </div>
 
-    <div style="float:right; position:relative; width:520px; display:flex; align-items:center; justify-content:flex-end; gap:10px;">
+    <div style="width:100%; display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:10px;">
         <?php if (!(isset($_SESSION['login']) && $_SESSION['login'] == true)) { ?>
-            <div style="font-size: 0.85em; color: var(--icon-color); white-space: nowrap;">You must be logged-in to create a document.</div>
+            <div style="flex-basis:100%; text-align:right; font-size:0.85em; color:var(--icon-color);">Please sign in to create a document.</div>
         <?php } ?>
-        <div id="aiEnhanceCreateBottomWrap" style="display:flex; align-items:center; gap:4px; white-space:nowrap;">
-            <input type="checkbox" class="ai-enhance-checkbox" id="aiEnhanceCreateBottom" onchange="syncCreateAiEnhanceState(this.checked)"
-                data-toggle="tooltip" data-placement="top"
-                title="When checked, the system compares context topics with your CC&Rs and Bylaws, flags likely conflicts, integrates citations into your document, and rewrites portions to optimize customization.">
-            <label for="aiEnhanceCreateBottom" style="margin:0;" data-toggle="tooltip" data-placement="top"
-                title="When checked, the system compares context topics with your CC&Rs and Bylaws, flags likely conflicts, integrates citations into your document, and rewrites portions to optimize customization.">AI Enhance</label>
-        </div>
         <?php if (isset($_SESSION['user_type']) && (int)$_SESSION['user_type'] === USER_TYPE_ADMIN) { ?>
-            <button class="dialog-button topic-test-trigger" type="button" onclick="showTopicTestDialog()"
-                data-toggle="tooltip"
-                data-placement="bottom"
-                title="Run a fast single-topic extraction test without full document generation.">Test Topic/Subtopic</button>
-            <span id="topicTestSpinnerBottom" style="display:none; color:#2c5ea4;" title="Loading topic test..."><i class="fa fa-spinner fa-spin" aria-hidden="true"></i></span>
+            <span class="author-mode-text">
+                <button class="dialog-button topic-test-trigger" type="button" onclick="showTopicTestDialog()"
+                    data-toggle="tooltip"
+                    data-placement="bottom"
+                    title="Run a fast single-topic extraction test without full document generation.">Test Topic/Subtopic</button>
+                <span id="topicTestSpinnerBottom" style="display:none; color:#2c5ea4;" title="Loading topic test..."><i class="fa fa-spinner fa-spin" aria-hidden="true"></i></span>
+            </span>
         <?php } ?>
-        <button class="dialog-button button-default" onclick="genDoc()"
-            data-toggle="tooltip"
-            data-placement="bottom"
-            title="<?php echo (isset($_SESSION['login']) && $_SESSION['login'] == true) ? 'Click to generate document.' : 'You must be logged in to create a document.'; ?>"
-            <?php echo (isset($_SESSION['login']) && $_SESSION['login'] == true) ? '' : 'disabled style="opacity: 0.6; cursor: not-allowed;"'; ?>>Create Document...</button>
     </div>
     <div style="clear:both;"></div>
     <p id="pubGenErrMsg" class="error" style="text-align:right; margin-top: 10px;"></p>

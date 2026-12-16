@@ -1,0 +1,9 @@
+Before we impose a fine, suspend a privilege, or charge a member for damage, that member is entitled to fair process: notice of what is alleged and what is proposed, a real opportunity to respond, and a decision made under a consistent written procedure.
+
+{ifThenElse(hasText(assn_type, "ondo"), "Under the New Jersey Condominium Act, our powers are subject to our master deed, bylaws, and rules. N.J.S.A. 46:8B-15(b) lets us charge an owner for repairing common elements that the owner or a tenant damaged. Section 46:8B-15(e) requires proper notice before we collect amounts owed, and it allows interest, late fees, and reasonable attorneys' fees only if our master deed or bylaws authorize them.", "Although the New Jersey Condominium Act governs condominiums, its approach is a sound model for us. It ties every enforcement power to the governing documents and requires proper notice before an association collects any amount owed.")}
+
+The notice should state the specific conduct alleged, the provision it violates, the action under consideration, and the date, time, and place of the hearing. Deliver it far enough in advance for the member to prepare. At least ten days is a sensible practice.
+
+At the hearing, let the member attend, speak, and present evidence. Decide based on what is actually before the board, not on recollection or past complaints. Give the decision to the member in writing, and record it while protecting the member's privacy.
+
+Consistency matters as much as procedure. Comparable violations should produce comparable outcomes, and any departure should have a documented reason. Confirm current notice, hearing, and appeal requirements with counsel, and read them alongside our {docs_abbrev}, which may demand more.

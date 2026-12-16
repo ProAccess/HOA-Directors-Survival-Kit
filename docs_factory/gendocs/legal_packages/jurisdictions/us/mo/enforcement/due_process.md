@@ -1,0 +1,11 @@
+Before we impose a fine, suspend a privilege, or charge a member for damage, that member deserves fair process: notice of what is alleged and proposed, a real chance to respond, and a decision under a consistent written procedure.
+
+{ifThenElse(hasText(assn_type, "ondo"), "For our condominium, this is law: Mo. Rev. Stat. § 448.3-102(11) permits reasonable fines for violations of the declaration, bylaws, and rules only after notice and an opportunity to be heard.", "Mo. Rev. Stat. § 448.3-102(11) lets condominium associations levy reasonable fines only after notice and an opportunity to be heard. That is the right standard for any fine we impose.")}
+
+Our written notice should state the specific conduct alleged, the provision violated, the proposed action, and the hearing's date, time, and place. Mail it first-class or certified to the member's last address on our records. Allow at least 15 days unless our {docs_abbrev} require more.
+
+{ifThenElse(incorporated, "Because we are incorporated, Mo. Rev. Stat. § 355.211 requires a fair, reasonable, good-faith procedure before suspending or terminating a membership.", "Mo. Rev. Stat. § 355.211 requires nonprofit corporations to use a fair, reasonable, good-faith procedure before suspending or terminating a membership, and it is a sound model for us.")} Bylaws satisfy that standard by providing at least 15 days' written notice with reasons. They must also provide a chance to be heard, orally or in writing, at least 5 days before the action takes effect, by someone empowered to stop it. Suspending amenity use is not a membership suspension under that statute, but we give it the same fair process.
+
+At the hearing, let the member speak and present evidence, and decide only on what is before the board. Deliver the decision in writing and record it while protecting the member's privacy. Keep the file at least a year, since challenges under § 355.211 must be brought within one year of the effective date.
+
+Comparable violations should produce comparable outcomes, and any departure needs a documented reason.

@@ -1,0 +1,11 @@
+A fine holds up best when the groundwork comes first. {ifThenElse(hasText(assn_type, "ondo"), "Under the Nebraska Condominium Act, Neb. Rev. Stat. § 76-860(a)(11), and subject to our declaration, our association may levy reasonable fines for violations of the declaration, bylaws, and rules and regulations, but only after notice and an opportunity to be heard.", "Neb. Rev. Stat. § 76-860(a)(11) governs condominiums, but its standard is sound practice for us as well: levy only reasonable fines for violations of our declaration, bylaws, and rules, and only after notice and an opportunity to be heard.")} Before fining anyone, confirm that our governing documents authorize fines and check whether they add limits or procedures.
+
+*Notice and hearing come before the fine.* Give the owner written notice of the violation and the proposed fine. Then offer a real chance to respond to the board before any fine is levied. Document each step: the notice, the hearing date, and the board's decision.
+
+*Adopt a written schedule.* The statute does not require one, but a published schedule helps show that our fines are reasonable and applied consistently. Distribute it to all members before enforcing under it. Build it around violations we actually enforce, and state the amount or range for each. Say plainly whether penalties increase for continuing or repeated violations. Vague categories invite arguments about whether a particular fine was authorized, and specific ones prevent them.
+
+*Keep amounts reasonable.* The statute sets no dollar cap, so reasonableness is the test. Daily or escalating fines should stay proportionate to the harm. A fine that looks punitive rather than corrective invites challenge.
+
+*Keep fines separate from late charges.* Section 76-860(a)(11) treats late charges on unpaid assessments separately from violation fines, and our records should do the same. Before treating unpaid fines like assessments for lien or collection purposes, confirm with counsel that our documents and Nebraska law support doing so.
+
+*Revise deliberately.* Change the schedule by board action, with notice to members before changes take effect. Do not adjust amounts case by case.

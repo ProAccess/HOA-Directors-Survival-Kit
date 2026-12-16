@@ -1,0 +1,9 @@
+Minutes are our association's official record of what the board decided, and in a dispute they are often the only evidence of how a decision was made. Draft them with that audience in mind.
+
+Record the essentials: the date, time, and place; who attended; that a quorum was present; each motion, who moved and seconded it if our documents require that detail, and the vote; and that an executive session occurred, with the general nature of the matter. For consequential decisions, briefly note the information the board relied on, such as the bid, the study, or the legal opinion, because that is what later demonstrates diligence.
+
+Leave out the transcript. Minutes are not a record of who said what. Verbatim accounts of debate invite disputes over accuracy and expose candid discussion. Never record executive session content, attorney-client advice, or members' personal and financial details in open-meeting minutes.
+
+{ifThenElse(hasText(lowerCase(assn_type), "condo"), "Minutes are association records. Rhode Island's Condominium Act, R.I. Gen. Laws § 34-36.1-3.18, requires that all financial and other records be made reasonably available for examination within 30 days of a request by any unit owner and the owner's authorized agent. Keep the minute book organized so we can meet that deadline easily.", "Rhode Island's 30-day records-access rule in R.I. Gen. Laws § 34-36.1-3.18 applies to condominiums. Following the same standard is still sound practice for us: make minutes and other records reasonably available for a member's examination within 30 days of a request.")}
+
+The 30-day period runs from the owner's request, not from the meeting date. Many boards go further and share draft minutes, clearly marked as drafts, soon after each meeting. Confirm with counsel what may properly be withheld or redacted before releasing records. Adopt a consistent format, and approve minutes promptly at the next meeting so the record does not fall behind.

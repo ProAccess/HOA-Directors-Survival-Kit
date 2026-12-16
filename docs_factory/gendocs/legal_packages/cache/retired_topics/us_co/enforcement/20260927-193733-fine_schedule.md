@@ -1,0 +1,9 @@
+A fine is enforceable only if the groundwork exists first. Colorado's Common Interest Ownership Act requires our association to adopt written, responsible governance policies — including a policy governing enforcement of the covenants and rules and the imposition of fines, and a separate policy for collection of unpaid amounts (C.R.S. § 38-33.3-209.5). Adopt the schedule of monetary penalties as part of that enforcement policy, make it available to every owner before enforcing under it, and keep it current. A penalty imposed under a schedule members never received is vulnerable from the outset.
+
+Build the schedule around the violations we actually enforce. State the amount or range for each category and say plainly whether penalties escalate for continuing or repeated violations. Vague categories invite arguments about whether a particular fine was authorized; specific ones prevent them.
+
+Pair the schedule with process. Colorado conditions the imposition of a fine on notice to the owner and an opportunity to be heard before the board (C.R.S. § 38-33.3-302), so our enforcement policy should spell out the notice, cure period, and hearing steps that precede any charge on the schedule.
+
+Know the limits before setting numbers. Colorado law restricts fine amounts and how they may accumulate, and it limits the use of fines in lien and foreclosure collection (C.R.S. §§ 38-33.3-209.5, 38-33.3-316). That last point surprises boards regularly: a fine is not simply another assessment, and our collection policy and ledgers should track fines separately from assessments so they are never swept into a foreclosure balance.
+
+Revise the schedule deliberately, by board action with notice to members before changes take effect, rather than adjusting amounts case by case. Confirm current statutory requirements with counsel, and read our {docs_abbrev} alongside them before adopting or enforcing the schedule.

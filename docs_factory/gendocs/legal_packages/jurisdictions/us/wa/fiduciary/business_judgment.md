@@ -1,0 +1,7 @@
+The business judgment rule protects directors who decide carefully, not directors who decide casually. Washington addresses our board's standard of care in RCW 64.38.025 or RCW 64.90.410, depending on which act governs our community. Both generally measure us against the care and loyalty expected of corporate directors. Under that standard, a director who acts in good faith, in what they reasonably believe to be the association's best interests, and with the care an ordinarily prudent person would use in similar circumstances is generally shielded from personal liability for a decision that later proves wrong.
+
+Notice what the protection rewards: process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof still fails early. A board that decides the same question in a hallway conversation has no record to point to.
+
+The protection has boundaries. It does not cover acts outside our authority, decisions tainted by an undisclosed conflict of interest, disregard of our {docs_abbrev} or a statute, or failure to act on a known hazard. Nor does it protect a decision no informed board could have reached.
+
+Our working rule: before a consequential vote, ask what a careful board would want to know, obtain it, and record in the minutes what we relied on. When a decision carries significant financial or legal risk, we should confirm with our association attorney how Washington courts apply this standard to boards like ours.

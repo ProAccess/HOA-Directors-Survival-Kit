@@ -4,12 +4,17 @@
     "type": "project",
     "require": {
         "php": ">=8.0",
-        "symfony/expression-language": "^6.0"
+        "symfony/expression-language": "^6.0",
+        "symfony/yaml": "^6.0"
     },
     "autoload": {
         "psr-4": {
+            "HOAKit\\MakeupStyles\\": "docs_factory/gendocs/lua_filters/makeup_styles/",
             "HOAKit\\": "docs_factory/src/"
         }
+    },
+    "scripts": {
+        "test": "php docs_factory/tests/run_tests.php"
     },
     "minimum-stability": "stable",
     "prefer-stable": true

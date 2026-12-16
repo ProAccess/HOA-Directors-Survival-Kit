@@ -1,0 +1,112 @@
+# Production profile for a single-VPS deployment (see docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/admin/Server_Deployment_Technical_Reference.md).
+#
+# Differs from the dev docker-compose.yml on purpose:
+# - No `db` service: the VPS already runs native MySQL 8.0 on 127.0.0.1:3306;
+#   containerizing a second MySQL would duplicate/orphan data.
+# - network_mode: host: lets the container reach that native MySQL at 127.0.0.1
+#   without host.docker.internal/extra_hosts plumbing; Apache listens on loopback.
+# - Bind-mounts the live repo root (same path deploy.sh rsyncs into) instead of
+#   baking code into the image, so the existing rsync deploy workflow is unchanged;
+#   this image only replaces what runs PHP/Apache/R, not how code gets onto the box.
+# - Runtime data (userfiles, publications, authorfiles) is mounted from
+#   HOAKIT_DATA_ROOT (default /srv/hoakit-data), outside the deployed code tree.
+#
+# Usage on the VPS (from /var/www/html):
+#   docker compose -f docker-compose.prod.yml build
+#   docker compose -f docker-compose.prod.yml up -d
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    container_name: hoa_web
+    restart: unless-stopped
+    network_mode: host
+    # Bounded app log (Apache + PHP); Recent Errors reads the last 72 hours of it
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+    env_file:
+      # SMTP_HOST/PORT/USER/PASSWORD/FROM are consumed only at container startup.
+      # Keep this host file root-owned mode 600; never bake it into the image.
+      - .env
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      # Local time for the web server's logs (Recent Errors) and R; config.php reads the same setting
+      TZ: ${APP_TIMEZONE:-America/Los_Angeles}
+      # What the app learns about AI calls (calibration, spend ledgers); see the ai_state mount
+      AI_STATE_DIR: /var/hoakit-ai-state
+      CATALOG_RETIREMENT_PRIVATE_DIR: /var/hoakit-retirements
+      CATALOG_RETIREMENT_BASE_URL: ${APP_URL:-}
+      CATALOG_IMPORT_TOKEN: ${CATALOG_IMPORT_TOKEN:-}
+      CATALOG_IMPORT_TOKEN_FILE: ${CATALOG_IMPORT_TOKEN_FILE:-/var/hoakit-retirements/catalog-import-token}
+      CATALOG_IMPORT_AUTHOR_ID: ${CATALOG_IMPORT_AUTHOR_ID:-}
+      CATALOG_IMPORT_PRIVATE_DIR: /var/hoakit-retirements
+      DB_HOST: ${DB_HOST:-127.0.0.1}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      APP_URL: ${APP_URL:-}
+      AI_PROVIDER: ${AI_PROVIDER:-anthropic}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_MODEL: ${AI_MODEL:-claude-sonnet-4-6}
+      AI_PROMPT_VERSION: ${AI_PROMPT_VERSION:-1.0}
+      AI_SOFT_BUDGET_ALERT_USD: ${AI_SOFT_BUDGET_ALERT_USD:-10.0}
+      AI_API_BASE: ${AI_API_BASE:-https://api.anthropic.com/v1}
+      AI_TIMEOUT_SECS: ${AI_TIMEOUT_SECS:-45}
+    volumes:
+      - ./:/var/www/html
+      - type: bind
+        source: ./docker/apache-ports-prod.conf
+        target: /etc/apache2/ports.conf
+        read_only: true
+        bind:
+          create_host_path: false
+      # Runtime data lives outside the code tree, in HOAKIT_DATA_ROOT, so a code deploy
+      # can never reach it (moved there once by `./deploy.sh --relocate-data`). Mounted at
+      # the same container paths, so app paths and URLs are unchanged. create_host_path:
+      # false makes the container refuse to start if a data folder is missing, rather
+      # than start against an empty folder.
+      - type: bind
+        source: ${HOAKIT_DATA_ROOT:-/srv/hoakit-data}/userfiles
+        target: /var/www/html/docs_factory/userfiles
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${HOAKIT_DATA_ROOT:-/srv/hoakit-data}/publications
+        target: /var/www/html/docs_factory/publications
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${HOAKIT_DATA_ROOT:-/srv/hoakit-data}/authorfiles
+        target: /var/www/html/docs_factory/authorfiles
+        bind:
+          create_host_path: false
+      # AI state the server learns and owns (docs_factory/src/AI/AiStateDir.php). Kept with the
+      # runtime data so deploys never overwrite it and backups include it; outside the web root.
+      - type: bind
+        source: ${HOAKIT_DATA_ROOT:-/srv/hoakit-data}/ai_state
+        target: /var/hoakit-ai-state
+        bind:
+          create_host_path: false
+      # Verified retirement ZIPs are never web-served; provision mode 0700, web-user owned.
+      - type: bind
+        source: ${HOAKIT_DATA_ROOT:-/srv/hoakit-data}/retirements
+        target: /var/hoakit-retirements
+        bind:
+          create_host_path: false
+      # Dashboard job queue and results (./server-ops.sh setup), outside the web root.
+      # The app may only add requests; a root service on the host runs allowed jobs.
+      - type: bind
+        source: /var/lib/hoakit-ops
+        target: /var/hoakit-ops
+    healthcheck:
+      test: [ "CMD", "curl", "-fsS", "http://127.0.0.1/index.php" ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

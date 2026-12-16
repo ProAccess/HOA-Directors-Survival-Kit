@@ -1,0 +1,3 @@
+Our governing documents follow a hierarchy, in this order of precedence: applicable {state} law, our recorded {docs_name}, {ifThen(incorporated, "our articles of incorporation, ")}our bylaws, and our operating rules. A provision lower on that list cannot override one above it.{ifThen(hasText(assn_type, "ondo"), " Rhode Island law confirms this: if our declaration and bylaws conflict, the declaration prevails unless inconsistent with the Condominium Act (R.I. Gen. Laws § 34-36.1-2.03(c)).")}
+
+So we cannot fix a {docs_abbrev} problem by adopting a rule. If a restriction we want conflicts with our {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add detail; they do not rewrite recorded covenants.

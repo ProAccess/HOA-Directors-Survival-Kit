@@ -1,0 +1,12 @@
+{
+    "rules/amendment_procedures": {
+        "sources_signature": "210a7d52d3d920153ae98f5fbdf6adf1f2422a6c6d27c7e792c9111a62986f69",
+        "approved_at": "2026-10-08T19:17:08-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    }
+}

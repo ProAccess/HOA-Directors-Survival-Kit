@@ -1,0 +1,132 @@
+47-23-13. Board of directors--Qualifications of directors.Except as authorized by § 47-23-22, the affairs of a corporation shall be managed by a board of directors. Directors need not be members of the corporation unless the articles of incorporation or the bylaws so require. The articles of incorporation or the bylaws may prescribe other qualifications for directors. Source: SL 1965, ch 24, § 19; SL 1989, ch 394, § 1; SL 2016, ch 221, § 10.SDLRC - Codified Law 47-23 - NONPROFIT CORPORATIONS--MEMBERS, DIRECTORS, OFFICERS AND AGENTS span { white-space: pre-wrap; }
+p.s2069313Normal {
+margin-top: 0;
+margin-bottom: 0;
+text-align: justify;
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+line-height: 108%;
+margin-left: 0;
+margin-right: 0;
+}
+span.s2069313SENU {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: bold;
+margin: 0;
+padding: 0;
+}
+span.s2069313CL {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: bold;
+margin: 0;
+padding: 0;
+}
+p.s2069313Normal-000000 {
+margin-top: 0;
+margin-bottom: 0;
+text-indent: 0.50in;
+text-align: justify;
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+line-height: 108%;
+margin-left: 0;
+margin-right: 0;
+}
+span.s2069313DefaultParagraphFont {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: normal;
+margin: 0;
+padding: 0;
+}
+span.s2069313000001 {
+font-size: 12pt;
+font-style: normal;
+font-weight: normal;
+margin: 0;
+padding: 0;
+}
+span.s2069313SCL {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: bold;
+margin: 0;
+padding: 0;
+}
+span.s2069313SCL-000002 {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: normal;
+margin: 0;
+padding: 0;
+}
+47-23-14. Number of directors--Bylaws as governing--Increasing or decreasing number of directors--Decrease as not affecting term.The number of directors of a corporation shall not be less than three. Subject to such limitation, the number of directors shall be fixed by the bylaws, except as to the number of the first board of directors which number shall be fixed by the articles of incorporation. The number of directors may be increased or decreased from time to time by amendment to the bylaws, unless the articles of incorporation provide that a change in the number of directors shall be made only by amendment of the articles of incorporation. No decrease in number shall have the effect of shortening the term of any incumbent director. In the absence of a bylaw fixing the number of directors, the number shall be the same as that stated in the articles of incorporation. Source: SL 1965, ch 24, § 20.SDLRC - Codified Law 47-23 - NONPROFIT CORPORATIONS--MEMBERS, DIRECTORS, OFFICERS AND AGENTS span { white-space: pre-wrap; }
+p.s2069314Normal {
+margin-top: 0;
+margin-bottom: 0;
+text-align: justify;
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+line-height: 108%;
+margin-left: 0;
+margin-right: 0;
+}
+span.s2069314SENU {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: bold;
+margin: 0;
+padding: 0;
+}
+span.s2069314CL {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: bold;
+margin: 0;
+padding: 0;
+}
+p.s2069314Normal-000000 {
+margin-top: 0;
+margin-bottom: 0;
+text-indent: 0.50in;
+text-align: justify;
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+line-height: 108%;
+margin-left: 0;
+margin-right: 0;
+}
+span.s2069314DefaultParagraphFont {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: normal;
+margin: 0;
+padding: 0;
+}
+span.s2069314000001 {
+font-size: 12pt;
+font-style: normal;
+font-weight: normal;
+margin: 0;
+padding: 0;
+}
+span.s2069314SCL {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: bold;
+margin: 0;
+padding: 0;
+}
+span.s2069314SCL-000002 {
+font-family: 'Times New Roman', 'serif';

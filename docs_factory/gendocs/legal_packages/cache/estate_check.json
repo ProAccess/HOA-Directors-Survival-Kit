@@ -1,0 +1,18 @@
+{
+    "checked_at": "2026-10-14T10:02:58-07:00",
+    "states": 52,
+    "changes": [],
+    "needs_person": [
+        {
+            "jurisdiction": "au/act",
+            "text": "/condominium has no match rule (needs section_prefixes, section_ranges, chapters, citation_patterns or acts)"
+        },
+        {
+            "jurisdiction": "au/act",
+            "text": "/cooperative has no match rule (needs section_prefixes, section_ranges, chapters, citation_patterns or acts)"
+        }
+    ],
+    "reader_findings": 0,
+    "reader_opened": [],
+    "applied": true
+}

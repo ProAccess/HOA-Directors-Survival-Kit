@@ -1,0 +1,3 @@
+Our governing documents follow a hierarchy: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, "our articles of incorporation, then ")}our bylaws, and finally our rules. A lower-ranked provision cannot override a higher one.{ifThen(hasText(assn_type, "condo"), " Mass. Gen. Laws ch. 183A, § 12(d) allows condominium bylaw provisions only if they are not inconsistent with the statute and the master deed.")}
+
+So we cannot fix a {docs_abbrev} problem by adopting a rule. If a desired restriction conflicts with our {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules add detail. They never rewrite recorded covenants.

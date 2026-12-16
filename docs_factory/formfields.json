@@ -35,9 +35,8 @@
       }
     },
     "section_descrip": "Setup",
-    "section_hue": 210,
+    "section_hue": 200,
     "section_appearance": {
-      "section_hue": 200,
       "section_background_img": "linear-gradient(hsl({section_hue}, 80% , 94% ), hsl({section_hue}, 80%, 98% ), hsl({section_hue}, 80%, 94% ), hsl({section_hue}, 80% , 87% )",
       "section_border": "1.5pt solid hsl({section_hue}, 50%, 100%)",
       "section_border_bottom": "1.5pt solid hsl({section_hue}, 40%, 75%)",
@@ -159,276 +158,6 @@
       "function": "apply_appearance(theme_select, theme_target)",
       "type": "button",
       "hlpMsg": "Apply selected theme to selected target."
-    }
-  },
-  "ar_GovDocs_fields": {
-    "section_descrip": "Governing Documents",
-    "section_proof": "{formal_name} is governed by its {docs_name}, abbreviated as <em>\"{docs_abbrev}.\"</em> Within the Common Interest Development industry, this comprehensive governing document also may be referred to generally as the organization's <em>\"CC&Rs.\"</em><br><br>Exterior changes members wish to make are regulated by our {arc_name}, which we abbreviate as <em>\"{arc_abbrev}.\"</em> That organization, its purpose and powers are described in our {docs_abbrev} under {arc_article}.<br><br>{ifThen(has_seal, 'We have a corporate seal for embossing special documents.')}",
-    "section_hue": 35,
-    "section_appearance": {
-      "section_background_img": "linear-gradient(hsl({section_hue}, 80% , 94% ), hsl({section_hue}, 80%, 98% ), hsl({section_hue}, 80%, 94% ), hsl({section_hue}, 80% , 87% )",
-      "section_border": "1.5pt solid hsl({section_hue}, 50%, 100%)",
-      "section_border_bottom": "1.5pt solid hsl({section_hue}, 40%, 75%)",
-      "section_border_left": "1.5pt solid hsl({section_hue}, 65%, 80%)",
-      "section_border_right": "1.5pt solid hsl({section_hue}, 65%, 80%)",
-      "section_border_top": "1.5pt solid hsl({section_hue}, 50%, 100%)",
-      "section_default_label_align": "left",
-      "section_default_label_width": "150px"
-    },
-    "ccr_upload": {
-      "starts_new_group": true,
-      "placeholder": "Upload CC&Rs",
-      "label": "CC&Rs file",
-      "type": "file",
-      "accept": ".pdf,.docx,.rtf,.txt",
-      "upload_target": "governing_docs/",
-      "width": "cf_size_larger",
-      "hlpMsg": "Upload your CC&Rs (Covenants, Conditions and Restrictions) document. Accepted formats: PDF, DOCX, RTF, TXT. Files are retained for up to 12 months and then removed; re-upload if needed."
-    },
-    "bylaws_upload": {
-      "placeholder": "Upload Bylaws",
-      "label": "Bylaws file",
-      "type": "file",
-      "accept": ".pdf,.docx,.rtf,.txt",
-      "upload_target": "governing_docs/",
-      "width": "cf_size_larger",
-      "hlpMsg": "Upload your Bylaws document. Accepted formats: PDF, DOCX, RTF, TXT. Files are retained for up to 12 months and then removed; re-upload if needed."
-    },
-    "docs_name": {
-      "starts_new_group": true,
-      "placeholder": "Primary governing document",
-      "type": "select_smart",
-      "options": {
-        "_select_column": 0,
-        "_record_column": 0,
-        "option_labels": [
-          "Declaration",
-          "CC&Rs"
-        ],
-        "Declaration of Condominium": {
-          "auto_fills": [
-            {
-              "source_column": 1,
-              "dest_field": "docs_abbrev",
-              "overwrite": true
-            }
-          ]
-        },
-        "Covenants, Conditions and Restrictions": {
-          "auto_fills": [
-            {
-              "source_column": 2,
-              "dest_field": "docs_abbrev",
-              "overwrite": true
-            }
-          ]
-        }
-      },
-      "width": "cf_size_larger",
-      "hlpMsg": "Title of the Association's principal governing document, e.g., \"Covenants, Conditions and Restrictions,\" \"Declaration of Condominium,\" etc. For these purposes, your association's name should not be included. For example, you would omit \"of {ifThen(valueExists(formal_name), formal_name, \"Redwood Acres\")}\" from the end of \"Covenants, Conditions and Restrictions of {ifThen(valueExists(formal_name), formal_name, \"Redwood Acres\")}\".",
-      "errCheck": "{requireFieldLength(docs_name, 2, 'Please enter the title of the principal governing document for ' + ifThen(valueExists(formal_name), formal_name, 'your association') + ', e.g., \"Covenants, Conditions and Restrictions,\" \"Declaration of Condominium,\" etc. For these purposes, you need not include your association\\'s name. For example, you would omit \"of ' + ifThen(valueExists(assn_name), assn_name, 'Redwood Acres') + '\" from the end of \"Covenants, Conditions and Restrictions of ' + ifThen(valueExists(assn_name), assn_name, 'Redwood Acres') + '\".')}"
-    },
-    "docs_abbrev": {
-      "type": "text",
-      "placeholder": "Abbreviation",
-      "_default_value": "CC&Rs",
-      "width": "cf_size_small",
-      "hlpMsg": "Abbreviation or shortened term for the Association's principal governing document. For example, the abbreviation for \"Covenants, Conditions and Restrictions\" would be \"CC&R's.\" The abbreviation for \"Declaration of Condominium\" would be \"Declaration,\" etc.",
-      "errCheck": "{requireFieldLength(docs_abbrev, 2, \"Please enter the abbreviation or shortened term for the name of your principal governing document.\")}"
-    },
-    "num_directors": {
-      "starts_new_group": true,
-      "placeholder": "#Directors",
-      "type": "text",
-      "width": "cf_size_smaller",
-      "hlpMsg": "Normal number of directors as specified in the Bylaws.",
-      "errCheck": "{requireFieldMin(num_directors, 3, \"A minimum of 3 directors is required for a common interest development.\")}"
-    },
-    "yrs_dir_term": {
-      "placeholder": "Term yrs",
-      "type": "text",
-      "width": "cf_size_smaller",
-      "hlpMsg": "A director's term of service (in years) as specified in the Bylaws.",
-      "errCheck": "{requireFieldMin(yrs_dir_term, 1, \"A valid term of service in years is required.\")}"
-    },
-    "month_annual_meeting": {
-      "placeholder": "Annual mtg",
-      "type": "select_smart",
-      "options": {
-        "_select_column": 0,
-        "_record_column": 0,
-        "option_labels": [
-          "1",
-          "2",
-          "3",
-          "4",
-          "5",
-          "6",
-          "7",
-          "8",
-          "9",
-          "10",
-          "11",
-          "12"
-        ],
-        "January": [
-        ],
-        "February": [
-        ],
-        "March": [
-        ],
-        "April": [
-        ],
-        "May": [
-        ],
-        "June": [
-        ],
-        "July": [
-        ],
-        "August": [
-        ],
-        "September": [
-        ],
-        "October": [
-        ],
-        "November": [
-        ],
-        "December": [
-        ]
-      },
-      "width": "cf_size_small",
-      "hlpMsg": "Month of the Annual Meeting as specified in the Bylaws.",
-      "errCheck": "{requireFieldLength(month_annual_meeting, 3, \"The month of your Annual Meeting as indicated in the Bylaws.\")}"
-    },
-    "month_fiscal_start": {
-      "placeholder": "Fiscal yr starts",
-      "type": "select_smart",
-      "options": {
-        "_select_column": 0,
-        "_record_column": 0,
-        "option_labels": [
-          "1",
-          "2",
-          "3",
-          "4",
-          "5",
-          "6",
-          "7",
-          "8",
-          "9",
-          "10",
-          "11",
-          "12"
-        ],
-        "January": [
-        ],
-        "February": [
-        ],
-        "March": [
-        ],
-        "April": [
-        ],
-        "May": [
-        ],
-        "June": [
-        ],
-        "July": [
-        ],
-        "August": [
-        ],
-        "September": [
-        ],
-        "October": [
-        ],
-        "November": [
-        ],
-        "December": [
-        ]
-      },
-      "width": "cf_size_small",
-      "hlpMsg": "Starting month of the Association's fiscal year. If the same as the calendar year or if unknown, this should be \"January.\"",
-      "errCheck": "{requireFieldLength(month_fiscal_start, 3, \"The starting month of the fiscal year. If unknown, this should be January\")}"
-    },
-    "yr_built": {
-      "starts_new_group": true,
-      "placeholder": "Yr built",
-      "type": "text",
-      "width": "cf_size_smaller",
-      "hlpMsg": "Year in which the development was constructed. If constructed in multiple phases, indicate the year of the earliest phase.",
-      "errCheck": "{requireFieldMin(yr_built, 1600, \"Please enter a valid, 4-digit year of construction.\")}"
-    },
-    "yr_assn": {
-      "placeholder": "Yr formed",
-      "type": "text",
-      "width": "cf_size_smaller",
-      "hlpMsg": "Year in which the Association was formed.",
-      "errCheck": "{requireFieldMin(yr_assn, 1800, \"Please enter the year in which the association was formed.\")}"
-    },
-    "has_seal": {
-      "placeholder": "Has corporate seal",
-      "type": "checkbox",
-      "options": {
-        "has_seal": false
-      },
-      "hlpMsg": "This box should be checked if {ifThen(valueExists(assn_name), assn_name, \"your association\")} has a corporate seal for embossing important documents."
-    },
-    "arc_name": {
-      "starts_new_group": true,
-      "type": "select_smart",
-      "options": {
-        "_select_column": 0,
-        "_record_column": 0,
-        "option_labels": [
-          "ARC",
-          "ACC",
-          "AC"
-        ],
-        "Architectural Review Committee": {
-          "auto_fills": [
-            {
-              "source_column": 1,
-              "dest_field": "arc_abbrev",
-              "overwrite": true
-            }
-          ]
-        },
-        "Architectural Control Committee": {
-          "auto_fills": [
-            {
-              "source_column": 2,
-              "dest_field": "arc_abbrev",
-              "overwrite": true
-            }
-          ]
-        },
-        "Architectural Committee": {
-          "auto_fills": [
-            {
-              "source_column": 3,
-              "dest_field": "arc_abbrev",
-              "overwrite": true
-            }
-          ]
-        }
-      },
-      "placeholder": "Architectural Committee",
-      "width": "cf_size_larger",
-      "hlpMsg": "The name of the committee or organization described in the governing documents responsible for regulating exterior modifications. For example, \"Architectural Review Committee,\" \"Architectural Control Committee,\" Architectural Committee, etc.",
-      "errCheck": "{requireFieldLength(arc_name, 2, \"Please enter the name of the organization regulating exterior modifications.\")}"
-    },
-    "arc_abbrev": {
-      "type": "text",
-      "placeholder": "Abbreviation",
-      "width": "cf_size_small",
-      "hlpMsg": "The abbreviation or shortened term referring to the organization described in the governing documents that is responsible for regulating exterior modifications. For example, \"ARC,\" \"ACC,\" \"AC,\" etc.",
-      "errCheck": "{requireFieldLength(arc_abbrev, 2, 'Please enter the abbreviation of the organization regulating exterior modifications. For example, \"ARC,\" \"ACC,\" \"AC,\" etc.')}"
-    },
-    "arc_article": {
-      "type": "text",
-      "placeholder": "Article/Section",
-      "width": "cf_size_small",
-      "hlpMsg": "Number or name of the principal Section or Article within the governing documents that describes the architectural regulating organization, for example, \"Article 5,\" \"Section 6,\" etc.",
-      "errCheck": "{requireFieldLength(arc_article, 2, \"Please identify the principal Article that authorizes and describes the architectural regulating organization.\")}"
     }
   },
   "ar_ID_fields": {
@@ -2940,13 +2669,283 @@
     "web": {
       "type": "url",
       "placeholder": "Web URL",
-      "hlpMsg": "If {ifThen(valueExists(assn_name), assn_name, \"your association\")} maintains a website for its members, this is its address, for example,\n\"www.RedwoodAcresHOA.org\".)",
+      "hlpMsg": "If {ifThen(valueExists(assn_name), assn_name, \"your association\")} maintains a website for its members, this is its address, for example,\n\"www.RedwoodAcresHOA.org\".",
       "width": "cf_size_medium"
+    }
+  },
+  "ar_GovDocs_fields": {
+    "section_descrip": "Governing Documents",
+    "section_proof": "{formal_name} is governed by its {docs_name}, abbreviated as <em>\"{docs_abbrev}.\"</em> Within the Common Interest Development industry, this comprehensive governing document also may be referred to generally as the organization's <em>\"CC&Rs.\"</em><br><br>Exterior changes members wish to make are regulated by our {arc_name}, which we abbreviate as <em>\"{arc_abbrev}.\"</em> That organization, its purpose and powers are described in our {docs_abbrev} under {arc_article}.<br><br>{ifThen(has_seal, 'We have a corporate seal for embossing special documents.')}",
+    "section_hue": 35,
+    "section_appearance": {
+      "section_background_img": "linear-gradient(hsl({section_hue}, 80% , 94% ), hsl({section_hue}, 80%, 98% ), hsl({section_hue}, 80%, 94% ), hsl({section_hue}, 80% , 87% )",
+      "section_border": "1.5pt solid hsl({section_hue}, 50%, 100%)",
+      "section_border_bottom": "1.5pt solid hsl({section_hue}, 40%, 75%)",
+      "section_border_left": "1.5pt solid hsl({section_hue}, 65%, 80%)",
+      "section_border_right": "1.5pt solid hsl({section_hue}, 65%, 80%)",
+      "section_border_top": "1.5pt solid hsl({section_hue}, 50%, 100%)",
+      "section_default_label_align": "left",
+      "section_default_label_width": "150px"
+    },
+    "ccr_upload": {
+      "starts_new_group": true,
+      "placeholder": "Upload CC&Rs",
+      "label": "CC&Rs file",
+      "type": "file",
+      "accept": ".pdf,.docx,.rtf,.txt",
+      "upload_target": "governing_docs/",
+      "width": "cf_size_larger",
+      "hlpMsg": "Upload your CC&Rs (Covenants, Conditions and Restrictions) document. Accepted formats: PDF, DOCX, RTF, TXT. Files are retained for up to 12 months and then removed; re-upload if needed."
+    },
+    "bylaws_upload": {
+      "placeholder": "Upload Bylaws",
+      "label": "Bylaws file",
+      "type": "file",
+      "accept": ".pdf,.docx,.rtf,.txt",
+      "upload_target": "governing_docs/",
+      "width": "cf_size_larger",
+      "hlpMsg": "Upload your Bylaws document. Accepted formats: PDF, DOCX, RTF, TXT. Files are retained for up to 12 months and then removed; re-upload if needed."
+    },
+    "docs_name": {
+      "starts_new_group": true,
+      "placeholder": "Primary governing document",
+      "type": "select_smart",
+      "options": {
+        "_select_column": 0,
+        "_record_column": 0,
+        "option_labels": [
+          "Declaration",
+          "CC&Rs"
+        ],
+        "Declaration of Condominium": {
+          "auto_fills": [
+            {
+              "source_column": 1,
+              "dest_field": "docs_abbrev",
+              "overwrite": true
+            }
+          ]
+        },
+        "Covenants, Conditions and Restrictions": {
+          "auto_fills": [
+            {
+              "source_column": 2,
+              "dest_field": "docs_abbrev",
+              "overwrite": true
+            }
+          ]
+        }
+      },
+      "width": "cf_size_larger",
+      "hlpMsg": "Title of the Association's principal governing document, e.g., \"Covenants, Conditions and Restrictions,\" \"Declaration of Condominium,\" etc. For these purposes, your association's name should not be included. For example, you would omit \"of {ifThen(valueExists(formal_name), formal_name, \"Redwood Acres\")}\" from the end of \"Covenants, Conditions and Restrictions of {ifThen(valueExists(formal_name), formal_name, \"Redwood Acres\")}\".",
+      "errCheck": "{requireFieldLength(docs_name, 2, 'Please enter the title of the principal governing document for ' + ifThen(valueExists(formal_name), formal_name, 'your association') + ', e.g., \"Covenants, Conditions and Restrictions,\" \"Declaration of Condominium,\" etc. For these purposes, you need not include your association\\'s name. For example, you would omit \"of ' + ifThen(valueExists(assn_name), assn_name, 'Redwood Acres') + '\" from the end of \"Covenants, Conditions and Restrictions of ' + ifThen(valueExists(assn_name), assn_name, 'Redwood Acres') + '\".')}"
+    },
+    "docs_abbrev": {
+      "type": "text",
+      "placeholder": "Abbreviation",
+      "default_value": "CC&Rs",
+      "width": "cf_size_small",
+      "hlpMsg": "Abbreviation or shortened term for the Association's principal governing document. For example, the abbreviation for \"Covenants, Conditions and Restrictions\" would be \"CC&R's.\" The abbreviation for \"Declaration of Condominium\" would be \"Declaration,\" etc.",
+      "errCheck": "{requireFieldLength(docs_abbrev, 2, \"Please enter the abbreviation or shortened term for the name of your principal governing document.\")}"
+    },
+    "num_directors": {
+      "starts_new_group": true,
+      "placeholder": "#Directors",
+      "type": "text",
+      "width": "cf_size_smaller",
+      "hlpMsg": "Normal number of directors as specified in the Bylaws.",
+      "errCheck": "{requireFieldMin(num_directors, 3, \"A minimum of 3 directors is required for a common interest development.\")}"
+    },
+    "yrs_dir_term": {
+      "placeholder": "Term yrs",
+      "type": "text",
+      "width": "cf_size_smaller",
+      "hlpMsg": "A director's term of service (in years) as specified in the Bylaws.",
+      "errCheck": "{requireFieldMin(yrs_dir_term, 1, \"A valid term of service in years is required.\")}"
+    },
+    "month_annual_meeting": {
+      "placeholder": "Annual mtg",
+      "type": "select_smart",
+      "options": {
+        "_select_column": 0,
+        "_record_column": 0,
+        "option_labels": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12"
+        ],
+        "January": [
+        ],
+        "February": [
+        ],
+        "March": [
+        ],
+        "April": [
+        ],
+        "May": [
+        ],
+        "June": [
+        ],
+        "July": [
+        ],
+        "August": [
+        ],
+        "September": [
+        ],
+        "October": [
+        ],
+        "November": [
+        ],
+        "December": [
+        ]
+      },
+      "width": "cf_size_small",
+      "hlpMsg": "Month of the Annual Meeting as specified in the Bylaws.",
+      "errCheck": "{requireFieldLength(month_annual_meeting, 3, \"The month of your Annual Meeting as indicated in the Bylaws.\")}"
+    },
+    "month_fiscal_start": {
+      "placeholder": "Fiscal yr starts",
+      "type": "select_smart",
+      "options": {
+        "_select_column": 0,
+        "_record_column": 0,
+        "option_labels": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12"
+        ],
+        "January": [
+        ],
+        "February": [
+        ],
+        "March": [
+        ],
+        "April": [
+        ],
+        "May": [
+        ],
+        "June": [
+        ],
+        "July": [
+        ],
+        "August": [
+        ],
+        "September": [
+        ],
+        "October": [
+        ],
+        "November": [
+        ],
+        "December": [
+        ]
+      },
+      "width": "cf_size_small",
+      "hlpMsg": "Starting month of the Association's fiscal year. If the same as the calendar year or if unknown, this should be \"January.\"",
+      "errCheck": "{requireFieldLength(month_fiscal_start, 3, \"The starting month of the fiscal year. If unknown, this should be January\")}"
+    },
+    "yr_built": {
+      "starts_new_group": true,
+      "placeholder": "Yr built",
+      "type": "text",
+      "width": "cf_size_smaller",
+      "hlpMsg": "Year in which the development was constructed. If constructed in multiple phases, indicate the year of the earliest phase.",
+      "errCheck": "{requireFieldMin(yr_built, 1600, \"Please enter a valid, 4-digit year of construction.\")}"
+    },
+    "yr_assn": {
+      "placeholder": "Yr formed",
+      "type": "text",
+      "width": "cf_size_smaller",
+      "hlpMsg": "Year in which the Association was formed.",
+      "errCheck": "{requireFieldMin(yr_assn, 1800, \"Please enter the year in which the association was formed.\")}"
+    },
+    "has_seal": {
+      "placeholder": "Has corporate seal",
+      "type": "checkbox",
+      "options": {
+        "has_seal": false
+      },
+      "hlpMsg": "Check this if {ifThen(valueExists(assn_name), assn_name, \"your association\")} has a corporate seal for embossing important documents. If you don't know, leave unchecked."
+    },
+    "arc_name": {
+      "starts_new_group": true,
+      "type": "select_smart",
+      "options": {
+        "_select_column": 0,
+        "_record_column": 0,
+        "option_labels": [
+          "ARC",
+          "ACC",
+          "AC"
+        ],
+        "Architectural Review Committee": {
+          "auto_fills": [
+            {
+              "source_column": 1,
+              "dest_field": "arc_abbrev",
+              "overwrite": true
+            }
+          ]
+        },
+        "Architectural Control Committee": {
+          "auto_fills": [
+            {
+              "source_column": 2,
+              "dest_field": "arc_abbrev",
+              "overwrite": true
+            }
+          ]
+        },
+        "Architectural Committee": {
+          "auto_fills": [
+            {
+              "source_column": 3,
+              "dest_field": "arc_abbrev",
+              "overwrite": true
+            }
+          ]
+        }
+      },
+      "placeholder": "Architectural Committee",
+      "width": "cf_size_larger",
+      "hlpMsg": "The name of the committee or organization described in the governing documents responsible for regulating exterior modifications. For example, \"Architectural Review Committee,\" \"Architectural Control Committee,\" Architectural Committee, etc.",
+      "errCheck": "{requireFieldLength(arc_name, 2, \"Please enter the name of the organization regulating exterior modifications.\")}"
+    },
+    "arc_abbrev": {
+      "type": "text",
+      "placeholder": "Abbreviation",
+      "width": "cf_size_small",
+      "hlpMsg": "The abbreviation or shortened term referring to the organization described in the governing documents that is responsible for regulating exterior modifications. For example, \"ARC,\" \"ACC,\" \"AC,\" etc.",
+      "errCheck": "{requireFieldLength(arc_abbrev, 2, 'Please enter the abbreviation of the organization regulating exterior modifications. For example, \"ARC,\" \"ACC,\" \"AC,\" etc.')}"
+    },
+    "arc_article": {
+      "type": "text",
+      "placeholder": "Article/Section",
+      "width": "cf_size_small",
+      "hlpMsg": "Number or name of the principal Section or Article within the governing documents that describes the architectural regulating organization, for example, \"Article 5,\" \"Section 6,\" etc.",
+      "errCheck": "{requireFieldLength(arc_article, 2, \"Please identify the principal Article that authorizes and describes the architectural regulating organization.\")}"
     }
   },
   "ar_Ownership_fields": {
     "section_descrip": "Ownership",
-    "section_proof": "The legal form {assn_name} takes is that of a {assn_type} association{ifThen(incorporated, \" — a \" + state + \" corporation\")}. Our residents live in their {dwelling_type}s here and have exclusive use of their {objJoined(fields.restricted_commons.options, ', ')} and enjoy our beautiful common areas. Our residents park {parking_residents_permitted} while guests are requested to park {parking_visitors_permitted}.",
+    "section_proof": "The common interest development form {assn_name} takes is that of a {assn_type} association{ifThen(incorporated, \" — a \" + state + \" corporation\")}. Our residents live in their {dwelling_type}s here and have exclusive use of their {objJoined(restricted_commons, ', ')} and enjoy our beautiful common areas. Our residents park {parking_residents_permitted} while guests are requested to park {parking_visitors_permitted}.",
     "section_hue": 95,
     "section_appearance": {
       "section_background_img": "linear-gradient(hsl({section_hue}, 80% , 94% ), hsl({section_hue}, 80%, 98% ), hsl({section_hue}, 80%, 94% ), hsl({section_hue}, 80% , 87% )",
@@ -2959,12 +2958,20 @@
       "section_default_label_width": "150px"
     },
     "assn_type": {
-      "disable": {
-        "condition": "{String(this.fld.value).toLowerCase().includes(\"plan\")}",
-        "targets": [
-          "num_homes_bldg"
-        ]
-      },
+      "disable": [
+        {
+          "condition": "{String(this.fld.value).toLowerCase().includes(\"homeowners\")}",
+          "targets": [
+            "num_homes_bldg"
+          ]
+        },
+        {
+          "condition": "{!String(this.fld.value).toLowerCase().includes(\"homeowners\")}",
+          "targets": [
+            "maint_yard_assn"
+          ]
+        }
+      ],
       "starts_new_group": true,
       "type": "select_smart",
       "placeholder": "Association Type",
@@ -2986,7 +2993,7 @@
           "Covenants, Conditions & Restrictions",
           "CC&Rs"
         ],
-        "Condominium Development": {
+        "Condominium Association": {
           "auto_fills": [
             {
               "source_column": 1,
@@ -3015,7 +3022,7 @@
             }
           ]
         },
-        "Cooperative Development": {
+        "Cooperative Association": {
           "auto_fills": [
             {
               "source_column": 1,
@@ -3039,35 +3046,6 @@
             },
             {
               "source_column": 10,
-              "dest_field": "docs_abbrev",
-              "overwrite": false
-            }
-          ]
-        },
-        "Planned Development": {
-          "auto_fills": [
-            {
-              "source_column": 3,
-              "dest_field": "parking_residents_permitted",
-              "overwrite": true
-            },
-            {
-              "source_column": 4,
-              "dest_field": "parking_visitors_permitted",
-              "overwrite": true
-            },
-            {
-              "source_column": 5,
-              "dest_field": "dwelling_type",
-              "overwrite": false
-            },
-            {
-              "source_column": 11,
-              "dest_field": "docs_name",
-              "overwrite": false
-            },
-            {
-              "source_column": 12,
               "dest_field": "docs_abbrev",
               "overwrite": false
             }
@@ -3102,7 +3080,7 @@
             }
           ]
         },
-        "Mixed Use Development": {
+        "Mixed Use Association": {
           "auto_fills": [
             {
               "source_column": 3,
@@ -3132,8 +3110,8 @@
           ]
         }
       },
-      "hlpMsg": "The type of development as defined in your governing documents. It may be one of the following: 1) Condominium Development, 2) Cooperative Development, 3) Planned (Unit) Development (in some states known as Homeowners Association), 4) Homeowners Association, or 5) Mixed use Development.",
-      "errCheck": "{requireFieldLength(assn_type, 2, \"Please enter the legal form of \" + ifThen(valueExists(assn_name), assn_name, \"your association\") + \". It may be one of the following: 1) Condominium, 2) Cooperative, 3) Planned (Unit) Development, 4) Homeowners Association, or 5) Mixed use. (If your state has designated the Association as Planned Unit Development, select Planned Development.)\")}"
+      "hlpMsg": "The type of development as defined in your governing documents. It may be one of the following: 1) Condominium Association (building(s) have multiple dwelling units, association owns common area), 2) Cooperative (owners own shares rather than property or units), 3) Homeowners Association (including Planned Unit Developments or 'PUDs,' owners own individual homes and lots), or 4) Mixed use Development (similar to condominium but units are a mix of commercial and residential).",
+      "errCheck": "{requireFieldLength(assn_type, 2, \"Please enter the legal form of \" + ifThen(valueExists(assn_name), assn_name, \"your association\") + \". It may be one of the following: 1) Condominium Association, 2) Cooperative, 3) Homeowners Association, or 4) Mixed use. (If your state has designated the Association as Planned (Unit) Development, select Homeowners Association.)\")}"
     },
     "incorporated": {
       "placeholder": "Incorporated",
@@ -3141,7 +3119,7 @@
       "options": {
         "Incorporated": false
       },
-      "hlpMsg": "This box should be checked if {ifThen(valueExists(\"assn_name\"), assn_name, \"your association\")} is incorporated."
+      "hlpMsg": "This box should be checked if {ifThen(valueExists(assn_name), assn_name, \"your association\")} is incorporated."
     },
     "dwelling_type": {
       "type": "select_smart",
@@ -3162,8 +3140,7 @@
       "options": {
         "by_hoa": false
       },
-      "hlpMsg": "Normally, in a Planned Development, each homeowner is responsible for maintaining landscaping on their own property. This checkbox should be selected only if your association is a Planned Development but also is responsible for maintaining yards and landscaping of the homeowners' properties.",
-      "_enabled": "{!hasText(assn_type, 'planned')}"
+      "hlpMsg": "Normally, in a Homeowners Association (or Planned Development), each homeowner is responsible for maintaining landscaping on their own property. This checkbox should be selected only if your association is a Homeowners Association but also is responsible for maintaining yards and landscaping of the homeowners' properties."
     },
     "restricted_commons": {
       "starts_new_group": true,
@@ -3188,7 +3165,7 @@
       "label_width": "150px",
       "label_align": "right",
       "type": "textarea",
-      "hlpMsg": "A phrase that describes where residents are required to park, for example, {ifThen(hasText(assn_type, \"planned\"), \"only in their garages or driveways\", \"only in their carports or assigned parking spaces\")}. (You may omit the period at the end.) This phrase will be used in the parking rules.",
+      "hlpMsg": "A phrase that describes where residents are required to park, for example, {ifThen(hasText(assn_type, \"homeowners\"), \"only in their garages or driveways\", \"only in their carports or assigned parking spaces\")}. (You may omit the period at the end.) This phrase will be used in the parking rules.",
       "errCheck": "{requireFieldLength(parking_residents_permitted, 4, \"A description of where residents are required to park. This phrase will be used in the parking rules.\")}"
     },
     "parking_visitors_permitted": {
@@ -3197,14 +3174,13 @@
       "label": "Where visitors should park:",
       "label_width": "150px",
       "label_align": "right",
-      "_default_value": "{ifThen(hasText(fields.assn_type.value), 'planned'), 'only in driveways of their host or in parking spaces marked Guest', 'only in parking spaces marked Guest'}",
       "hlpMsg": "A phrase that describes where visitors are advised to park, for example, \"only in open, unreserved parking spaces\", or \"only in parking spaces marked 'Guest'\". (A period should not be included at the end.) This phrase will be used in the parking rules.",
       "errCheck": "{requireFieldLength(parking_visitors_permitted, 4, \"Please include a description of where guests and visitors are required to park. This phrase will be used in the parking rules.\")}"
     }
   },
   "ar_Assets_fields": {
     "section_descrip": "Assets & Financial",
-    "section_proof": "{assn_name} has {conditionalPlural('clubhouses', 2, clubhouse_ref, ', ')}{conditionalPlural('pools', 2, 'swimming pool', ', ')}{conditionalPlural('tennis_courts', 2, 'tennis court', ', ')}{conditionalPlural('pickle_ball_courts', 2, 'pickle-ball court', ', ')}{conditionalPlural('hot_tubs', 2, 'hot tub', ', ')}{conditionalPlural('laundry_rooms', 2, 'laundry room', ', ')}{conditionalPlural('streets', 2, 'streets', ', ')}{conditionalPlural('driveways', 2, 'driveway', ', ')}{conditionalPlural('parking_lots', 2, 'parking lot', ', ')}{conditionalPlural('elevators', 2, 'elevator', ', ')} and other amenities and assets.",
+    "section_proof": "{assn_name} has {conditionalPlural('clubhouses', 2, clubhouse_ref, ', ')}{conditionalPlural('pools', 2, 'swimming pool', ', ')}{conditionalPlural('tennis_courts', 2, 'tennis court', ', ')}{conditionalPlural('pickle_ball_courts', 2, 'pickle-ball court', ', ')}{conditionalPlural('hot_tubs', 2, 'hot tub', ', ')}{conditionalPlural('laundry_rooms', 2, 'laundry room', ', ')}{conditionalPlural('streets', 2, 'street', ', ')}{conditionalPlural('driveways', 2, 'driveway', ', ')}{conditionalPlural('parking_lots', 2, 'parking lot', ', ')}{conditionalPlural('elevators', 2, 'elevator', ', ')} and other amenities and assets.",
     "section_hue": 265,
     "section_appearance": {
       "section_background_img": "linear-gradient(hsl({section_hue}, 80% , 94% ), hsl({section_hue}, 80%, 98% ), hsl({section_hue}, 80%, 94% ), hsl({section_hue}, 80% , 87% )",
@@ -3219,7 +3195,7 @@
     "num_homes": {
       "starts_new_group": true,
       "placeholder": "#Homes",
-      "type": "text",
+      "type": "number",
       "width": "cf_size_smaller",
       "hlpMsg": "Number of homes/units in the association.",
       "errCheck": "{requireFieldRange(num_homes, 2, 10000, \"This is not within the required range to qualify as a common interest development.\")}"
@@ -3235,8 +3211,9 @@
       "placeholder": "#Homes/bldg",
       "type": "text",
       "width": "cf_size_small",
-      "hlpMsg": "Approximate number of homes per building. (For condos, coops and mixed-use HOAs, this figure is used in determining maintenance and reserves requirements for example reports. Otherwise, this figure is ignored.)",
-      "errCheck": "{requireFieldRange(num_homes, 1, 50000, \"This is not within the required range.\")}",
+      "hlpMsg": "Approximate number of homes per building. Required for condominiums, cooperatives, and mixed-use associations to prepare example maintenance and reserve reports. Otherwise, this figure is ignored.",
+      "optional": true,
+      "errCheck": "{ifThen(hasText(assn_type, 'condo') || hasText(assn_type, 'cooperativ') || hasText(assn_type, 'co-op') || hasText(assn_type, 'mixed'), requireFieldRange(num_homes_bldg, 1, 50000, 'Enter the approximate number of homes per building, from 1 to 50,000.'), '')}",
       "errMsg": ""
     },
     "dues_monthly": {
@@ -3244,14 +3221,14 @@
       "type": "number",
       "width": "cf_size_smaller",
       "hlpMsg": "The approximate monthly dues per household, rounded to the nearest dollar. If dues vary from home-to-home, use an average figure. Accuracy is not critical as this value will be used simply for generating example budget data. (Omit the dollar sign.)",
-      "errCheck": "{requireFieldLength(avg_home_value, 2, \"Please enter a rough approximation of the average monthly dues, for use in example budget data.\")}"
+      "errCheck": "{requireFieldMin(dues_monthly, 10, \"Please enter average monthly dues of at least $10 for the example budget data.\")}"
     },
     "budget_annual": {
       "placeholder": "Annual Budget",
       "type": "number",
       "width": "cf_size_small",
       "hlpMsg": "The approximate current annual budget, rounded to the nearest dollar. Accuracy is not critical as this value will be used simply for generating example budget data. (Omit the dollar sign.)",
-      "errCheck": "{requireFieldLength(avg_home_value, 2, \"Please enter a rough approximation of the current annual expenses, for use in example budget data.\")}"
+      "errCheck": "{requireFieldMin(budget_annual, 100, \"Please enter an annual budget of at least $100 for the example budget data.\")}"
     },
     "clubhouses": {
       "starts_new_group": true,
@@ -3368,7 +3345,7 @@
         "self-managed": "",
         "professionally-managed": ""
       },
-      "_default_value": "professionally-managed",
+      "default_value": "professionally-managed",
       "hlpMsg": "If {ifThen(valueExists(assn_name), assn_name, 'the association')} has or is likely to engage a management company and if it is to be the contact point for the Association, the checkbox \"professionally-managed\" should be selected and its information provided. Otherwise, \"self-managed\" should be selected and the remainder of the management section ignored."
     },
     "mg_onsite": {
@@ -3385,7 +3362,7 @@
       "type": "text",
       "width": "cf_size_large",
       "hlpMsg": "The name of the Association's management company, if one has or will be engaged, for example, Smith Community Management.",
-      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_reference) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}"
+      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_co) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}"
     },
     "mg_web": {
       "type": "url",
@@ -3444,22 +3421,22 @@
       "placeholder": "Manager's name",
       "type": "text",
       "width": "cf_size_medium",
-      "hlpMsg": "The name of the manager, for example, \"Mary Smith.\" If you do not know the name, you may leave this blank.",
-      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_name) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}"
+      "hlpMsg": "The name of the manager, for example, \"Mary Smith.\" Enter at least five characters if your association is professionally managed.",
+      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && textCharacterCount(mg_name) < 5, 'Enter the manager’s name using at least five characters.', '')}"
     },
     "mg_email": {
       "placeholder": "E-mail",
       "type": "email",
       "width": "cf_size_large",
       "hlpMsg": "The manager's e-mail address.",
-      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_name) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}"
+      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_email) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}"
     },
     "mg_phone": {
       "type": "tel",
       "width": "cf_size_medium",
       "placeholder": "Phone",
-      "hlpMsg": "The telephone number residents should use to contact the management company.",
-      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_reference) < 7, 'Please provide this information as you have indicated you are professionally managed.', '')}"
+      "hlpMsg": "The telephone number residents should use to contact the management company. Enter at least seven digits if your association is professionally managed.",
+      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && digitCount(mg_phone) < 7, 'Enter a management phone number containing at least seven digits.', '')}"
     },
     "mg_address1": {
       "starts_new_group": true,
@@ -3467,7 +3444,7 @@
       "type": "text",
       "width": "cf_size_large",
       "hlpMsg": "The management company's street address",
-      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_reference) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}"
+      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_address1) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}"
     },
     "mg_address2": {
       "placeholder": "Street address 2",
@@ -3481,7 +3458,7 @@
       "type": "text",
       "width": "cf_size_small",
       "hlpMsg": "The name of the City from the management company's mailing address.",
-      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_reference) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}"
+      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_city) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}"
     },
     "mg_state_abbr": {
       "type": "select_smart",
@@ -4910,7 +4887,7 @@
         }
       },
       "hlpMsg": "The State abbreviation from the management company's mailing address.",
-      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_reference) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}",
+      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_state_abbr) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}",
       "depends_on": "mg_country",
       "default_value": ""
     },
@@ -4919,14 +4896,14 @@
       "type": "text",
       "width": "cf_size_medium",
       "hlpMsg": "The name of the State from the management company's mailing address. (This should not be an abbreviation.)",
-      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_reference) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}"
+      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_state) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}"
     },
     "mg_zip": {
       "placeholder": "Zip/Postal code",
       "type": "text",
       "width": "cf_size_small",
       "hlpMsg": "The Zip or postal code from the management company's mailing address.",
-      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_reference) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}"
+      "errCheck": "{ifThen(hasText(mg_type, 'self') != true && lengthOf(mg_zip) < 2, 'Please provide this information as you have indicated you are professionally managed.', '')}"
     },
     "mg_country": {
       "placeholder": "Country",

@@ -1,0 +1,9 @@
+A meeting is valid only if the required notice went out correctly. For board meetings, the notice period, delivery method, and content usually come from our bylaws rather than from statute. Check the bylaws before scheduling and follow them exactly.
+
+{ifThenElse(hasText(lowerCase(assn_type), "condo"), "Meetings of the association, meaning the annual meeting and any special meeting of unit owners, follow Mo. Rev. Stat. § 448.3-108. The secretary, or another officer our bylaws name, must give notice not less than ten nor more than sixty days before the meeting. Notice must be hand-delivered or sent by prepaid U.S. mail to each unit's mailing address, or to another mailing address the owner has designated in writing. The notice must state the time, place, and agenda items, including the general nature of any proposed amendment to the declaration or bylaws, any budget changes, and any proposal to remove a director or officer.", "Missouri's condominium statute, Mo. Rev. Stat. § 448.3-108, requires owner-meeting notice ten to sixty days in advance, by hand delivery or prepaid U.S. mail, stating the time, place, and agenda. That statute does not govern our association directly, but it is a sound benchmark for our owner meetings.")}
+
+Two details cause most problems. The first is delivery method: email and website posting are convenient, but they do not replace a method our bylaws or the statute require. The second is the deadline, which is counted in days before the meeting and does not bend for scheduling pressure.
+
+If our bylaws allow a board meeting on short notice for an emergency, use that route narrowly. It is for a situation needing immediate action that we could not reasonably have foreseen, not for a decision we would simply like to make quickly. Record the nature of the emergency in the minutes.
+
+Keep proof. A dated copy of the notice and agenda, plus a record of how and when we delivered them, resolves most later challenges.

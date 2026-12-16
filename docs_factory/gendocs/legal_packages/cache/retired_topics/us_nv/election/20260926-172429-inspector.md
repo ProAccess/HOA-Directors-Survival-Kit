@@ -1,0 +1,9 @@
+Every election needs someone impartial to run it. Depending on our governing documents, that role may be called an inspector of elections, an election committee, or an administrator, but the function is the same: take custody of ballots, verify owner eligibility, resolve routine challenges, supervise the count, and report the result.
+
+Independence is the point. Whoever serves should not be a candidate, a director standing for election, or someone under the direct control of a candidate. Our community manager, our accountant, a committee of non-candidate volunteers, or a professional election service can each work, depending on the size of our community and the temperature of the election.
+
+Define the duties in writing before the appointment: who holds the ballots and where they are secured, how challenges are decided, who may observe the count, how a tie is broken, and how results are certified and retained. Appoint by board motion recorded in the minutes so the authority behind the role is documented.
+
+Nevada's procedures for electing members of the executive board are set out in NRS Chapter 116, principally NRS 116.31034, with related requirements on secret ballots, meetings, and association records in NRS 116.3108, 116.31083, 116.31085, and 116.4117. Before each election cycle, confirm the current requirements in {state_abbr} for who may handle and count ballots, what notices and deadlines apply, and how long ballots and related election records must be kept.
+
+Where our {docs_abbrev} or bylaws impose a stricter standard than the statute, follow our documents. When the two appear to conflict, ask association counsel rather than guessing — a defensible process protects both the outcome and the volunteers who ran it.

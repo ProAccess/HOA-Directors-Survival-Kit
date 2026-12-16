@@ -1,15 +1,5 @@
-California Corporations Code Section 7231 requires each director to perform their duties *in good faith, in a manner such director believes to be in the best interests of the corporation and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances.* This is {assn_name}'s legal standard of care.
+California Corporations Code section 7231 {ifThenElse(incorporated, "sets", "informs")} the standard of care for our directors: each director must act *in good faith, in a manner such director believes to be in the best interests of the corporation and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances.*
 
-In plain terms, this means each of our directors is expected to act honestly, to put the interests of our community first, and to be reasonably diligent, asking questions and looking into matters, before making decisions.
+The same statute protects a director who meets that standard. Acting in good faith and after reasonable inquiry, a director may rely on information, reports, and financial statements from officers or employees the director reasonably believes reliable and competent; from attorneys, accountants, or other professionals on matters within their competence; and from board committees on which the director does not serve — unless the director knows something that makes reliance unwarranted.
 
-Importantly, the same statute protects directors who meet this standard. A director who acts in good faith, in what they reasonably believe to be our best interests, and with reasonable inquiry is entitled to rely on information, opinions, reports, and financial statements prepared or presented by:
-
-- our officers or employees whom the director reasonably believes to be reliable and competent;
-
-- legal counsel, accountants, or other professionals as to matters the director reasonably believes are within that person's competence; and
-
-- board committees on which the director does not serve, so long as the director reasonably relies on them.
-
-A director who relies in good faith in this manner, and who has no knowledge that would make such reliance unwarranted, is not personally liable for the outcome. This is sometimes called the "business judgment rule," and it exists to encourage capable volunteers to serve without fear of personal liability for honest, well-informed decisions that simply do not turn out as hoped.
-
-The practical lesson for our board is straightforward: we protect both our community and ourselves by staying informed, seeking professional advice when appropriate, documenting the reasoning behind significant decisions, and acting in good faith with our members' best interests in mind.
+So before voting on significant matters, we must consider the issue caredfully, ask questions, obtain qualified advice when warranted, and document in the minutes the information we considered.

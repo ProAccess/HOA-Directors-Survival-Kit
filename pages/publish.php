@@ -1,145 +1,34 @@
 <!-- Publish.php included -->
+<?php
+if (empty($_SESSION['author_catalog_csrf'])) {
+    $_SESSION['author_catalog_csrf'] = bin2hex(random_bytes(32));
+}
+?>
 <script>
-    // ── Guide sync staleness check (Authors/Administrators Guide only) ──────────
-    // The one template whose sections are generated from docs_factory/Documentation/
-    // by docs_factory/utilities/sync_guides_to_templates.php. See that file's header
-    // and docs_factory/Documentation/README.md for the publishing model.
-    const GUIDE_SYNC_ENDPOINT = '/docs_factory/utilities/sync_guide_status.php';
-    const GUIDE_SYNC_PUBLICATION_NAME = 'HOA_Directors_Survival_Kit';
-
-    async function callGuideSync(action) {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 8000);
-        let resp;
-        try {
-            resp = await fetch(GUIDE_SYNC_ENDPOINT, {
-                method: 'POST',
-                credentials: 'same-origin',
-                signal: controller.signal,
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({
-                    action
-                })
-            });
-        } finally {
-            clearTimeout(timeoutId);
-        }
-        const text = await resp.text();
-        let data;
-        try {
-            data = JSON.parse(text);
-        } catch (e) {
-            throw new Error('Bad JSON from server: ' + text.substring(0, 200));
-        }
-        if (!resp.ok && !data.error) throw new Error('HTTP ' + resp.status);
-        return data;
-    }
-
-    // Every template banner asks for the same status; share one request.
-    let guideSyncStatusPromise = null;
-
-    function canQueryGuideSyncStatus() {
-        const loggedIn = !!window.HOA_CONFIG?.session?.isLoggedIn;
-        const authorModeActive = (typeof isAuthorMode === 'function') ? !!isAuthorMode() : !!window.HOA_CONFIG?.session?.isAuthorMode;
-        return loggedIn && authorModeActive;
-    }
-
-    function getGuideSyncStatusOnce() {
-        if (!canQueryGuideSyncStatus()) {
-            return Promise.resolve({
-                ok: false,
-                error: 'Guide sync status skipped outside Author Mode',
-                stale: false,
-                summary: {
-                    created: 0,
-                    updated: 0
-                }
-            });
-        }
-
-        if (!guideSyncStatusPromise) {
-            guideSyncStatusPromise = callGuideSync('status').catch((err) => ({
-                error: err?.message || String(err),
-                stale: false,
-                summary: {
-                    created: 0,
-                    updated: 0
-                }
-            }));
-
-            // Clear cached status promise after a short window regardless of result.
-            guideSyncStatusPromise.then(() => {
-                setTimeout(() => {
-                    guideSyncStatusPromise = null;
-                }, 30000);
-            }, () => {
-                setTimeout(() => {
-                    guideSyncStatusPromise = null;
-                }, 30000);
-            });
-        }
-        return guideSyncStatusPromise;
-    }
-
-    async function checkGuideSyncStatus(templateId) {
-        const banner = document.getElementById('guideSyncBanner_' + templateId);
-        if (!banner) return;
-
-        if (!canQueryGuideSyncStatus()) {
-            banner.style.display = 'none';
-            return;
-        }
-
-        const msg = banner.querySelector('.guide-sync-message');
-        try {
-            const result = await getGuideSyncStatusOnce();
-            if (result.error) {
-                banner.style.display = 'none';
-                return;
-            }
-            if (result.stale) {
-                const n = (result.summary.created || 0) + (result.summary.updated || 0);
-                if (msg) msg.textContent = `${n} guide file${n === 1 ? '' : 's'} out of date with docs_factory/Documentation/.`;
-                banner.style.display = 'flex';
-            } else {
-                banner.style.display = 'none';
-            }
-        } catch (e) {
-            console.error('Guide sync status check failed:', e);
-            banner.style.display = 'none';
-        }
-    }
-
-    async function runGuideSync(templateId) {
-        const banner = document.getElementById('guideSyncBanner_' + templateId);
-        const btn = document.getElementById('guideSyncButton_' + templateId);
-        const msg = banner ? banner.querySelector('.guide-sync-message') : null;
-        if (btn) {
-            btn.disabled = true;
-            btn.textContent = 'Syncing…';
-        }
-        try {
-            const result = await callGuideSync('sync');
-            if (!result.ok) {
-                if (msg) msg.textContent = 'Sync failed: ' + (result.error || 'see server log.');
-                return;
-            }
-            const n = (result.summary.created || 0) + (result.summary.updated || 0);
-            if (msg) msg.textContent = n > 0 ? `Synced ${n} file${n === 1 ? '' : 's'}.` : 'Already up to date.';
-            setTimeout(() => {
-                if (banner) banner.style.display = 'none';
-            }, 2500);
-        } catch (e) {
-            if (msg) msg.textContent = 'Sync failed: ' + e.message;
-        } finally {
-            if (btn) {
-                btn.disabled = false;
-                btn.textContent = '🔄 Sync guides now';
-            }
-        }
-    }
+    window.HOA_AUTHOR_CATALOG_CSRF = <?php echo json_encode($_SESSION['author_catalog_csrf']); ?>;
+    window.HOA_COVER_FONT_URL = <?php echo json_encode($url_base . 'docs_factory/utilities/cover_font.php'); ?>;
+    window.HOA_COVER_BUNDLED_FAMILIES = <?php echo json_encode(\HOAKit\CoverFonts::families()); ?>;
+    window.HOA_COVER_SANDWICH_STYLE = <?php
+        $coverStyleCatalog = json_decode(file_get_contents(__DIR__ . '/../docs_factory/gendocs/lua_filters/makeup_styles/markdown_styles.json'), true);
+        echo json_encode($coverStyleCatalog['sandwich'] ?? null);
+    ?>;
+</script>
+<script src="<?php echo $url_base; ?>js/author-publication.js?v=<?php echo (int)@filemtime(__DIR__ . '/../js/author-publication.js'); ?>"></script>
+<script src="<?php echo $url_base; ?>js/shared-content.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/shared-content.js'); ?>"></script>
+<script src="<?php echo $url_base; ?>js/form-definition-editor.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/form-definition-editor.js'); ?>"></script>
+<script src="<?php echo $url_base; ?>js/template-settings-preview.js?v=<?php echo (int)filemtime(__DIR__ . '/../js/template-settings-preview.js'); ?>"></script>
+<?php // The ?v= modification time makes browsers fetch these scripts again whenever they change. 
+?>
+<script src="<?php echo $url_base; ?>js/cover-editor.js?v=<?php echo (int)@filemtime(__DIR__ . '/../js/cover-editor.js'); ?>"></script>
+<script src="<?php echo $url_base; ?>js/cover-editor-actions.js?v=<?php echo (int)@filemtime(__DIR__ . '/../js/cover-editor-actions.js'); ?>"></script>
+<script src="<?php echo $url_base; ?>js/cover-pages.js?v=<?php echo (int)@filemtime(__DIR__ . '/../js/cover-pages.js'); ?>"></script>
+<script>
+    const publicationCoverEditor = new HOACoverEditor();
+    const publicationCoverBackEditor = new HOACoverEditor();
+    publicationCoverBackEditor.actions = HOACreateCoverEditorActions(publicationCoverBackEditor);
+    // Each design's Save button is enabled only when there is something to save.
+    publicationCoverEditor.onStateChanged = editor => updateCoverSaveButton(editor);
+    publicationCoverBackEditor.onStateChanged = editor => updateCoverSaveButton(editor);
 
     // Set up authorModeChanged event listener for autofill button and author fields - use a single setup approach
     function setupPublishAuthorModeListener() {
@@ -177,7 +66,6 @@
     }
 
     // Track which cover assets actually exist before enabling downloads
-    const coverAssetExistenceCache = new Map();
 
     // Toggle verbose debugging in the console for cover downloads
     window.COVER_DOWNLOAD_DEBUG = (typeof window.COVER_DOWNLOAD_DEBUG === 'boolean') ? window.COVER_DOWNLOAD_DEBUG : false;
@@ -198,11 +86,134 @@
         if (labelEl) labelEl.textContent = getFormatLabel(fmt);
     }
 
+    function getPublicationAvailableFormats(yamlData) {
+        const formats = yamlData.available_formats ?? ['docx', 'pdf'];
+        if (!Array.isArray(formats) || !formats.length ||
+            formats.some(format => !['docx', 'html', 'pdf'].includes(format))) {
+            throw new Error('Available downloads requires at least one supported download format: Word or PDF.');
+        }
+        const downloads = ['docx', 'pdf'].filter(format => formats.includes(format));
+        if (!downloads.length) throw new Error('Select at least one download format: Word or PDF.');
+        return downloads;
+    }
+
+    function getLegalOptimizationStorageKey(row) {
+        const templateName = row.dataset.pubName;
+        const entryPath = row.dataset.selectedMdFile;
+        if (!templateName || !entryPath) {
+            throw new Error('Cannot remember legal optimization without a selected publication.');
+        }
+        return `legalOptimization_${JSON.stringify([getCurrentModeForStorage(), templateName, normalizeValidationPath(entryPath)])}`;
+    }
+
+    function restoreLegalOptimizationPreference(row) {
+        const optimization = row.querySelector('.legal-optimization-checkbox');
+        if (!optimization) return;
+        const saved = HOAWorkspaceStorage.getItem(getLegalOptimizationStorageKey(row));
+        if (saved !== null && saved !== 'true' && saved !== 'false') {
+            throw new Error('The saved legal optimization setting is invalid.');
+        }
+        optimization.checked = !optimization.disabled && saved !== 'false';
+    }
+
+    function applyPublicationAvailableFormats(row, yamlData) {
+        if (yamlData.customize != null && typeof yamlData.customize !== 'boolean') {
+            throw new Error('Customize must be checked or unchecked.');
+        }
+        row.dataset.customized = String(yamlData.customized !== false);
+        row.dataset.customize = String(yamlData.customize !== false);
+        row.dataset.allowAiEnhancement = String(yamlData.allow_ai_enhancement !== false);
+        row.querySelector('.publication-render-controls')?.toggleAttribute('hidden', yamlData.customized === false);
+        row.querySelector('.publication-fixed-downloads')?.toggleAttribute('hidden', yamlData.customized !== false);
+        row.querySelector('.publication-fixed-readiness')?.toggleAttribute('hidden', yamlData.customized !== false);
+        const optimization = row.querySelector('.legal-optimization-checkbox');
+        if (optimization) {
+            optimization.disabled = yamlData.customized === false || yamlData.customize === false || yamlData.allow_ai_enhancement === false;
+            restoreLegalOptimizationPreference(row);
+            optimization.closest('.author-mode-text').classList.toggle('publication-fixed-optimization',
+                optimization.disabled);
+        }
+        const items = Array.from(row.querySelectorAll('.format-dropdown-menu [data-format]'));
+        const formats = items.map(item => item.getAttribute('data-format'));
+        items.forEach(item => {
+            item.hidden = false;
+            item.style.display = '';
+        });
+        const input = row.querySelector('.publish-format-select');
+        if (!input) return;
+        const preferred = input.dataset.userSelected === 'true' ? input.value :
+            (yamlData.preferred_format || input.value);
+        input.value = formats.includes(preferred) ? preferred : (formats[0] || input.value);
+        input.dataset.previousFormat = input.value;
+        setFormatLabel(row, input.value);
+    }
+
+    async function requestFixedPublicationReadiness(entryPath) {
+        const data = new FormData();
+        data.append('action', 'publicationDownloadFiles');
+        data.append('operation', 'readiness');
+        data.append('publicationEntryPath', entryPath);
+        data.append('assn_ID', fields.assn_ID.value);
+        data.append('forceAuthorMode', 'true');
+        const response = await hoaFetch('/docs_factory/utilities/file_functions.php', {
+            method: 'POST',
+            body: data
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message || 'Cannot verify fixed publication downloads.');
+        return result;
+    }
+
+    async function refreshFixedPublicationActions(row) {
+        const entry = row.dataset.selectedMdFile;
+        const target = row.querySelector('.publication-fixed-downloads');
+        if (!target) return;
+        target.replaceChildren();
+        const result = await requestFixedPublicationReadiness(entry);
+        if (row.dataset.selectedMdFile !== entry || row.dataset.customized !== 'false') return;
+        const message = row.querySelector('.publication-fixed-readiness');
+        if (message) message.textContent = result.reason;
+        const link = (label, format, download) => {
+            const anchor = document.createElement('a');
+            anchor.className = 'dialog-button';
+            anchor.style.cssText = 'padding:4px; font-size:12px; box-sizing:border-box; flex:1; margin:0; text-align:center; text-decoration:none;';
+            if (download) {
+                const icon = document.createElement('i');
+                icon.className = 'fas fa-file-arrow-down';
+                icon.style.fontSize = '14px';
+                anchor.append(icon, document.createTextNode(' ' + label));
+            } else {
+                anchor.textContent = '👁️ ' + label;
+            }
+            anchor.href = result.examples_url + encodeURIComponent(result.base_name + '.' + format);
+            if (download) anchor.download = result.base_name + '.' + format;
+            else {
+                anchor.target = '_blank';
+                anchor.rel = 'noopener';
+            }
+            target.append(anchor);
+        };
+        if (result.has_html) link('Preview HTML', 'html', false);
+        if (result.available_formats.includes('pdf')) link('Preview PDF', 'pdf', false);
+        result.available_formats.forEach(format => link('Download ' + (format === 'pdf' ? 'PDF' : 'Word'), format, true));
+        return result;
+    }
+
+    async function refreshPublicationAvailableFormats(row, assn_ID) {
+        const selectedPath = row.dataset.selectedMdFile;
+        const yamlData = await loadYamlData(assn_ID, row.dataset.pubName, selectedPath, true);
+        yamlData.allow_ai_enhancement = await resolvePublicationAiEnhancementAllowed(yamlData, selectedPath);
+        if (row.dataset.selectedMdFile !== selectedPath) return;
+        applyPublicationAvailableFormats(row, yamlData);
+        await updatePreviewDownloadButtonStates(row.dataset.templateId);
+        await updatePackagePublishButtonState(row.dataset.templateId);
+    }
+
     function initFormatDropdownForRow(row) {
         if (!row) return;
         const hidden = row.querySelector('.publish-format-select');
         const labelEl = row.querySelector('.format-dropdown-label');
-        const items = row.querySelectorAll('.format-dropdown-menu [data-format]');
+        const items = row.querySelectorAll('.format-dropdown-menu [data-format]:not([hidden])');
         if (!hidden || !labelEl || !items.length) return;
 
         // Dispose any existing tooltips then re-init for standard hover
@@ -319,13 +330,13 @@
 
     function rememberCoverAssetExistence(url, exists) {
         if (!url) return;
-        coverAssetExistenceCache.set(canonicalCoverAssetKey(url), !!exists);
+        publicationCoverEditor.assetExistenceCache.set(canonicalCoverAssetKey(url), !!exists);
     }
 
     function cachedCoverAssetExists(url) {
         if (!url) return false;
         const key = canonicalCoverAssetKey(url);
-        return coverAssetExistenceCache.has(key) ? coverAssetExistenceCache.get(key) : false;
+        return publicationCoverEditor.assetExistenceCache.has(key) ? publicationCoverEditor.assetExistenceCache.get(key) : false;
     }
 
     function expectedMimeForUrl(url) {
@@ -348,12 +359,75 @@
         return '';
     }
 
+    // Map a cover URL to a path relative to the current mode's file root, or '' when it is outside that root.
+    function coverAssetModeRelativePath(url) {
+        if (!url) return '';
+        try {
+            const ctx = getCoverRuntimeContext();
+            if (!ctx.fileUserId) return '';
+            const parsed = new URL(url, window.location.origin);
+            if (parsed.origin !== window.location.origin) return '';
+            const isFileUtils = /file_functions\.php$/i.test(parsed.pathname || '');
+            let path = isFileUtils ? (parsed.searchParams.get('path') || '') : (parsed.pathname || '');
+            for (let i = 0; i < 3; i++) {
+                const decoded = decodeURIComponent(path);
+                if (decoded === path) break;
+                path = decoded;
+            }
+            const rooted = path.match(/(?:^|\/)docs_factory\/(authorfiles|userfiles)\/([^/]+)\/(templates|documents)\/(.+)$/i);
+            let rel = '';
+            if (rooted) {
+                const expectedRoot = ctx.isAuthorMode ? 'authorfiles' : 'userfiles';
+                const expectedArea = ctx.isAuthorMode ? 'templates' : 'documents';
+                if (rooted[1].toLowerCase() !== expectedRoot || rooted[3].toLowerCase() !== expectedArea || rooted[2] !== ctx.fileUserId) return '';
+                rel = rooted[4];
+            } else if (isFileUtils && !/(?:^|\/)(?:docs_factory|authorfiles|userfiles)\//i.test(path)) {
+                rel = path.replace(/^\/+/, '');
+            }
+            if (!rel || rel.split('/').some(part => !part || part === '.' || part === '..' || part.includes('\\'))) return '';
+            return rel;
+        } catch (_e) {
+            return '';
+        }
+    }
+
     async function verifyCoverAsset(url) {
         if (!url) return false;
         const cacheKey = canonicalCoverAssetKey(url);
-        if (coverAssetExistenceCache.has(cacheKey)) return coverAssetExistenceCache.get(cacheKey);
+        if (publicationCoverEditor.assetExistenceCache.has(cacheKey)) return publicationCoverEditor.assetExistenceCache.get(cacheKey);
         const probeUrl = toCoverDownloadUrl(url);
         let ok = false;
+        // Ask the server first so a missing optional sibling (e.g. PNG when JPEG was exported) is not a browser 404.
+        const modeRelativePath = coverAssetModeRelativePath(probeUrl);
+        if (modeRelativePath) {
+            try {
+                const ctx = getCoverRuntimeContext();
+                const checkFormData = new FormData();
+                checkFormData.append('action', 'checkFileExists');
+                checkFormData.append('assn_ID', ctx.fileUserId);
+                checkFormData.append('filePathRelative', modeRelativePath);
+                appendExplicitModeFlags(checkFormData, ctx.isAuthorMode);
+                const checkResponse = await hoaFetch(FILE_UTILS_URL, {
+                    method: 'POST',
+                    credentials: 'same-origin',
+                    body: checkFormData
+                });
+                const checkResult = checkResponse.ok ? await checkResponse.json() : null;
+                if (checkResult && checkResult.success === true) {
+                    ok = !!checkResult.exists;
+                    logCoverDebug('verifyCoverAsset server check', {
+                        url,
+                        probeUrl,
+                        modeRelativePath,
+                        ok
+                    });
+                    rememberCoverAssetExistence(url, ok);
+                    if (probeUrl !== url) rememberCoverAssetExistence(probeUrl, ok);
+                    updateCoverDownloadButtons();
+                    return ok;
+                }
+            } catch (_e) {}
+        }
         const expect = expectedMimeForUrl(probeUrl);
         const isFileUtils = /file_functions\.php\?action=getFile/i.test(probeUrl);
         let status = null;
@@ -379,7 +453,7 @@
                 probeUrl
             });
             if (isFileUtils) {
-                const alt = await fetch(probeUrl, {
+                const alt = await hoaFetch(probeUrl, {
                     method: 'GET',
                     credentials: 'same-origin',
                     headers: {
@@ -394,7 +468,7 @@
                     ok = true;
                 }
                 if (!ok) {
-                    const resp = await fetch(probeUrl, {
+                    const resp = await hoaFetch(probeUrl, {
                         method: 'HEAD',
                         credentials: 'same-origin'
                     });
@@ -403,7 +477,7 @@
                     ok = !!resp?.ok && mimeMatches(resp);
                 }
             } else {
-                const resp = await fetch(probeUrl, {
+                const resp = await hoaFetch(probeUrl, {
                     method: 'HEAD',
                     credentials: 'same-origin'
                 });
@@ -411,7 +485,7 @@
                 contentType = resp?.headers?.get('content-type') || '';
                 ok = !!resp?.ok && mimeMatches(resp);
                 if (!ok && resp?.status === 405) {
-                    const alt = await fetch(probeUrl, {
+                    const alt = await hoaFetch(probeUrl, {
                         method: 'GET',
                         credentials: 'same-origin',
                         headers: {
@@ -484,8 +558,31 @@
         }
     }
 
+    function resolveDocumentCoverAssetUrl(rawUrl) {
+        if (!rawUrl || getCurrentModeForStorage() === 'author') return rawUrl;
+        const url = new URL(rawUrl, window.location.origin);
+        let path = url.searchParams.get('path') || url.pathname;
+        for (let i = 0; i < 3; i++) {
+            const decoded = decodeURIComponent(path);
+            if (decoded === path) break;
+            path = decoded;
+        }
+        const match = path.match(/(?:^|\/)(?:docs_factory\/)?(?:authorfiles|userfiles)\/[^/]+\/(?:templates|documents)\/.+?\/(cover|images-md)\/(.+)$/i);
+        if (!match) return rawUrl;
+        const selection = getLastPublicationSelection();
+        const selectedFile = selection?.selectedMdFile || '';
+        const folder = selectedFile.slice(0, selectedFile.lastIndexOf('/'));
+        const assnId = getCoverRuntimeContext().fileUserId;
+        const parts = [...folder.split('/'), match[1], ...match[2].split('/')];
+        if (!assnId || !folder || parts.some(part => !part || part === '.' || part === '..' || part.includes('\\'))) {
+            throw new Error('Cannot resolve the cover asset in the current document.');
+        }
+        return `${window.location.origin}/docs_factory/userfiles/${encodeURIComponent(assnId)}/documents/${parts.map(encodeURIComponent).join('/')}`;
+    }
+
     function normalizeCoverAssetUrl(u) {
         if (!u) return '';
+        u = resolveDocumentCoverAssetUrl(u);
         try {
             const parsed = new URL(u, window.location.origin);
             const path = parsed.pathname || '';
@@ -540,7 +637,10 @@
     }
 
     async function refreshCoverAssetsFromFolder() {
+        publicationCoverEditor.state.coverAssetsChecked = false;
         try {
+            const editorState = publicationCoverEditor.state;
+            const editorRoot = publicationCoverEditor.root;
             const sel = getLastPublicationSelection();
             if (!sel || !sel.publicationName) return;
             const ctx = getCoverRuntimeContext();
@@ -562,35 +662,40 @@
             fd.append('assn_ID', assnId);
             fd.append('pathFile', relCoverPath);
             appendExplicitModeFlags(fd, ctx.isAuthorMode);
-            const resp = await fetch(FILE_UTILS_URL, {
+            const resp = await hoaFetch(FILE_UTILS_URL, {
                 method: 'POST',
                 credentials: 'same-origin',
                 body: fd
             });
-            if (!resp.ok) return;
+            if (!resp.ok) throw new Error(`Cannot check saved cover files (HTTP ${resp.status}).`);
             const data = await resp.json();
-            const files = Array.isArray(data.files) ? data.files : [];
-            // Reset cached existence and known URLs before re-seeding from folder
-            if (window.coverAssetExistenceCache && typeof coverAssetExistenceCache.clear === 'function') {
-                coverAssetExistenceCache.clear();
+            if (publicationCoverEditor.state !== editorState || publicationCoverEditor.root !== editorRoot) return;
+            if (!Array.isArray(data.files) && data.error !== 'Directory does not exist.') {
+                throw new Error(data.error || data.message || 'Cannot check saved cover files.');
             }
-            coverBuilderState.savedSvgUrl = '';
-            coverBuilderState.savedSvgPath = '';
-            coverBuilderState.outputPdf = '';
-            coverBuilderState.outputPdfPath = '';
-            coverBuilderState.outputRasterUrl = '';
-            coverBuilderState.outputRasterPngUrl = '';
-            coverBuilderState.outputRasterJpgUrl = '';
+            const files = data.files || [];
+            // Reset cached existence and known URLs before re-seeding from folder
+            publicationCoverEditor.assetExistenceCache.clear();
+            publicationCoverEditor.state.savedSvgUrl = '';
+            publicationCoverEditor.state.savedSvgPath = '';
+            publicationCoverEditor.state.outputPdf = '';
+            publicationCoverEditor.state.outputPdfPath = '';
+            publicationCoverEditor.state.outputRasterUrl = '';
+            publicationCoverEditor.state.outputRasterPngUrl = '';
+            publicationCoverEditor.state.outputRasterJpgUrl = '';
 
-            const base = `${window.location.origin}/docs_factory/${ctx.isAuthorMode ? 'authorfiles' : 'userfiles'}/${assnId}/${relCoverPath}`;
+            const base = `${window.location.origin}/docs_factory/${ctx.isAuthorMode ? 'authorfiles' : 'userfiles'}/${encodeURIComponent(assnId)}/${ctx.isAuthorMode ? '' : 'documents/'}${relCoverPath.split('/').map(encodeURIComponent).join('/')}`;
+            const selectedStem = coverFileNameFromUrl(publicationCoverEditor.currentTemplate).replace(/\.[^.]+$/, '').toLowerCase();
             let pngUrlFound = '';
             let jpgUrlFound = '';
             files.forEach((f) => {
                 const name = f.name || '';
                 const lower = name.toLowerCase();
-                const url = base + name;
+                const url = base + encodeURIComponent(name);
+                rememberCoverAssetExistence(url, true);
+                if (lower.replace(/\.[^.]+$/, '') !== selectedStem) return;
                 if (lower.endsWith('.svg')) {
-                    if (!coverBuilderState.savedSvgUrl) coverBuilderState.savedSvgUrl = url;
+                    if (!publicationCoverEditor.state.savedSvgUrl) publicationCoverEditor.state.savedSvgUrl = url;
                     rememberCoverAssetExistence(url, true);
                 }
                 if (lower.endsWith('.png')) {
@@ -598,7 +703,7 @@
                     rememberCoverAssetExistence(url, true);
                 }
                 if (lower.endsWith('.pdf')) {
-                    if (!coverBuilderState.outputPdf) coverBuilderState.outputPdf = url;
+                    if (!publicationCoverEditor.state.outputPdf) publicationCoverEditor.state.outputPdf = url;
                     rememberCoverAssetExistence(url, true);
                 }
                 if (lower.endsWith('.jpg') || lower.endsWith('.jpeg')) {
@@ -607,28 +712,33 @@
                 }
             });
             if (pngUrlFound) {
-                coverBuilderState.outputRasterPngUrl = pngUrlFound;
-                if (!coverBuilderState.outputRasterUrl) coverBuilderState.outputRasterUrl = pngUrlFound;
+                publicationCoverEditor.state.outputRasterPngUrl = pngUrlFound;
+                if (!publicationCoverEditor.state.outputRasterUrl) publicationCoverEditor.state.outputRasterUrl = pngUrlFound;
             }
             if (jpgUrlFound) {
-                coverBuilderState.outputRasterJpgUrl = jpgUrlFound;
-                if (!coverBuilderState.outputRasterUrl) coverBuilderState.outputRasterUrl = jpgUrlFound;
+                publicationCoverEditor.state.outputRasterJpgUrl = jpgUrlFound;
+                if (!publicationCoverEditor.state.outputRasterUrl) publicationCoverEditor.state.outputRasterUrl = jpgUrlFound;
             }
+            publicationCoverEditor.state.coverAssetsChecked = true;
+            publicationCoverEditor.state.savedOutputsMissing =
+                !publicationCoverEditor.state.savedSvgUrl || !publicationCoverEditor.state.outputPdf;
             // If folder truly empty, ensure download buttons disable by leaving URLs empty
-            updateCoverDownloadButtons();
-        } catch (_e) {}
+            updateCoverDownloadButtons(false);
+        } catch (error) {
+            console.error('Cannot check saved cover files:', error);
+        }
     }
 
     function getCoverDownloadSources() {
         // Prefer served URLs; fall back to file system paths only if no URL exists
-        const rawSvg = coverBuilderState.savedSvgUrl || coverBuilderState.savedSvgPath || '';
-        const rawPdf = coverBuilderState.outputPdf || coverBuilderState.outputPdfPath || '';
+        const rawSvg = publicationCoverEditor.state.savedSvgUrl || publicationCoverEditor.state.savedSvgPath || '';
+        const rawPdf = publicationCoverEditor.state.outputPdf || publicationCoverEditor.state.outputPdfPath || '';
 
         // Collect raster candidates so PNG and JPG can coexist
         const rasterCandidates = [];
-        if (coverBuilderState.outputRasterUrl) rasterCandidates.push(coverBuilderState.outputRasterUrl);
-        if (coverBuilderState.outputRasterPngUrl) rasterCandidates.push(coverBuilderState.outputRasterPngUrl);
-        if (coverBuilderState.outputRasterJpgUrl) rasterCandidates.push(coverBuilderState.outputRasterJpgUrl);
+        if (publicationCoverEditor.state.outputRasterUrl) rasterCandidates.push(publicationCoverEditor.state.outputRasterUrl);
+        if (publicationCoverEditor.state.outputRasterPngUrl) rasterCandidates.push(publicationCoverEditor.state.outputRasterPngUrl);
+        if (publicationCoverEditor.state.outputRasterJpgUrl) rasterCandidates.push(publicationCoverEditor.state.outputRasterJpgUrl);
         if (fullYamlObjectForModal?.cover?.output_png) rasterCandidates.push(fullYamlObjectForModal.cover.output_png);
         if (fullYamlObjectForModal?.cover?.output_jpg) rasterCandidates.push(fullYamlObjectForModal.cover.output_jpg);
         if (fullYamlObjectForModal?.cover?.output_jpeg) rasterCandidates.push(fullYamlObjectForModal.cover.output_jpeg);
@@ -717,7 +827,7 @@
             const inScope = isDocCoverUrl(url) || /\/(authorfiles|userfiles)\/[^/]+\/(cover|images-md)\//i.test(url);
             if (!inScope) return false;
             const key = canonicalCoverAssetKey(url);
-            return coverAssetExistenceCache.has(key) ? !!coverAssetExistenceCache.get(key) : false;
+            return publicationCoverEditor.assetExistenceCache.has(key) ? !!publicationCoverEditor.assetExistenceCache.get(key) : false;
         };
 
         const pdfExists = hasLocal(pdf);
@@ -725,10 +835,10 @@
         const jpgExists = hasLocal(jpg);
         const pngExists = hasLocal(png);
 
-        setCoverDownloadButtonState(document.getElementById('coverDownloadPdfBtn'), pdfExists);
-        setCoverDownloadButtonState(document.getElementById('coverDownloadSvgBtn'), svgExists);
-        setCoverDownloadButtonState(document.getElementById('coverDownloadJpgBtn'), jpgExists);
-        setCoverDownloadButtonState(document.getElementById('coverDownloadPngBtn'), pngExists);
+        setCoverDownloadButtonState(publicationCoverEditor.element('coverDownloadPdfBtn'), pdfExists);
+        setCoverDownloadButtonState(publicationCoverEditor.element('coverDownloadSvgBtn'), svgExists);
+        setCoverDownloadButtonState(publicationCoverEditor.element('coverDownloadJpgBtn'), jpgExists);
+        setCoverDownloadButtonState(publicationCoverEditor.element('coverDownloadPngBtn'), pngExists);
 
         // If any expected formats are missing, trigger a single folder refresh to pick up files present on disk.
         // After one refresh attempt, stop retrying so missing assets (e.g., deleted test files) don't create an infinite loop.
@@ -776,13 +886,13 @@
             jpg: 'cover.jpg',
             png: 'cover.png'
         } [kind];
-        const name = (coverBuilderState.lastPreviewName || '').replace(/\.(png|jpg|jpeg|svg|pdf)$/i, '') || 'cover';
+        const name = (publicationCoverEditor.state.lastPreviewName || '').replace(/\.(png|jpg|jpeg|svg|pdf)$/i, '') || 'cover';
         const filename = name + '.' + kind;
 
         // Download a display-safe SVG copy with relative image hrefs resolved to absolute URLs.
         if (kind === 'svg') {
             try {
-                const resp = await fetch(downloadUrl, {
+                const resp = await hoaFetch(downloadUrl, {
                     method: 'GET',
                     credentials: 'same-origin'
                 });
@@ -837,6 +947,14 @@
     <title>Publish Documents</title>
     <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
     <style>
+        #publish_publications_table .publication-fixed-optimization {
+            display: none !important;
+        }
+
+        .tooltip.publication-properties-tooltip {
+            z-index: 3001;
+        }
+
         .format-dropdown-menu .dropdown-item {
             font-size: 15px;
         }
@@ -944,6 +1062,11 @@
         }
 
         /* Unified checkbox styling - applies to all YAML checkboxes */
+        .publication-render-controls[hidden],
+        .publication-fixed-downloads[hidden] {
+            display: none !important;
+        }
+
         .yaml-checkbox-enhanced {
             border: 2px solid #666 !important;
             outline: 1px solid #333;
@@ -1140,6 +1263,121 @@
     }
 
     // Load configuration from PHP
+    const {
+        scheduleAccentCoverReapply,
+        applyAccentToActiveCover,
+        updateCoverTemplatePreview,
+        handleCoverEditorKeydown,
+        resetCoverHistory,
+        ensureCoverHistoryInitialized,
+        captureCoverState,
+        pushCoverHistory,
+        restoreCoverState,
+        undoCoverChange,
+        redoCoverChange,
+        attachCoverUndoListeners,
+        extractOverlayElements,
+        ensureCoverDragListeners,
+        normalizeHexColor,
+        cssColorToHex,
+        colorBrightness,
+        isNeutralHex,
+        colorInPalette,
+        closestPaletteByBrightness,
+        maybeApplyAccentPaletteToElements,
+        evaluateCoverExpression,
+        applyCoverTextFromDialog,
+        coverElementsForTemplate,
+        prepareRuntimeCoverPatches,
+        prepareReusableCoverPatches,
+        renderCoverColorSwatches,
+        selectCoverColorSwatch,
+        handleCoverColorInputChange,
+        syncCoverHexField,
+        handleCoverHexInputChange,
+        setCoverColorMode,
+        updateCoverColorModeUI,
+        clearCoverSelection,
+        handleCoverBackgroundClick,
+        loadCoverTemplateBackground,
+        renderCoverTemplateCardPreview,
+        renderCoverHandles,
+        renderCoverHandlesAtOrigin,
+        renderCoverElementSvg,
+        handleCoverElementClick,
+        getCoverPointerCoords,
+        startCoverDrag,
+        handleCoverPointerMove,
+        endCoverDrag,
+        renderCoverOverlay,
+        applyCoverPreviewZoom,
+        adjustCoverPreviewZoom,
+        renderCoverElementList,
+        updateAddElementAvailability,
+        handleCoverExportFormatChange,
+        getExportQualityForFormat,
+        toggleCoverElementList,
+        expandCoverElementList,
+        applyProxyToBackgroundById,
+        syncPhotoFrameFromProxy,
+        hydratePhotoFrameFromSvg,
+        applyCoverElementListCollapseState,
+        toggleCoverAspectLock,
+        applyCoverListDropHighlight,
+        handleCoverListDragStart,
+        handleCoverListDragOver,
+        handleCoverListDrop,
+        handleCoverListDragLeave,
+        updateAspectLockUI,
+        updateCoverZFromOrder,
+        selectCoverElement,
+        selectCoverElementById,
+        toggleCoverElementVisibility,
+        handleCoverVisibilityClick,
+        handleCoverLockClick,
+        deleteCoverElementById,
+        flipCoverElement,
+        rotateCoverElement,
+        handleCoverDeleteClick,
+        syncCoverElementControls,
+        ensureCoverElementBases,
+        applyScaleToElement,
+        getPolygonBBox,
+        translatePolygon,
+        scalePolygon,
+        updateCoverElementField,
+        updateCoverElementFont,
+        alignCoverTextToContainer,
+        setCoverTextCase,
+        updateFontWeightOptionsForFamily,
+        maybeTintSvgImage,
+        seedElementsFromSvg,
+        addFontFamilyCandidate,
+        nudgeCoverZ,
+        nextElementId,
+        insertCoverElementAtTop,
+        addCoverImageElement,
+        ensureUserPhotoElement,
+        changeCoverPhoto,
+        toggleInlineCoverPhotoChooser,
+        renderInlineCoverPhotoChooserItems,
+        refreshInlineCoverPhotoChooser,
+        selectInlineCoverPhoto,
+        addCoverTextElement,
+        addCoverRectElement,
+        addCoverLineElement,
+        addCoverRightTriangleElement,
+        addCoverCircleElement,
+        addCoverOvalElement,
+        addSelectedCoverElement,
+        convertSvgImageToShape,
+        coverRebuildBackgroundSvg,
+        populateFontFamilyOptions,
+        createCoverTextSvgElement,
+        buildOverlaySvgString,
+        buildMergedSvg
+    } = publicationCoverEditor.actions = HOACreateCoverEditorActions(publicationCoverEditor);
+
     const PUBLISH_CONFIG = <?php echo json_encode($publish_config); ?>;
 
     // Theme colors from config.php
@@ -1157,13 +1395,15 @@
     const stripDocsFactoryPrefix = (p) => (p || '').replace(/^docs_factory\//i, '');
     const COVER_COMPOSE_API = '<?php echo $url_base . $utilities_segment; ?>compose_cover.php';
     const COVER_SAVE_SVG_API = '<?php echo $url_base . $utilities_segment; ?>save_cover_svg.php';
+    const COVER_PDF_DOWNLOAD_API = '<?php echo $url_base . $utilities_segment; ?>download_cover_pdf.php';
     const COVER_DELETE_API = '<?php echo $url_base . $utilities_segment; ?>delete_cover_template.php';
     const COVER_AUTHOR_SEGMENT = '<?php echo $authorfiles_segment; ?>';
     const COVER_USER_SEGMENT = '<?php echo $userfiles_segment; ?>';
     const COVER_SESSION_AUTHOR_ID = <?php echo json_encode($_SESSION['author_id'] ?? null); ?>;
     const COVER_SESSION_USER_ID = <?php echo json_encode($_SESSION['uid'] ?? null); ?>;
     const COVER_SESSION_ASSN_ID = <?php echo json_encode($_SESSION['assn_ID'] ?? null); ?>;
-    const COVER_IS_AUTHOR_MODE = <?php echo json_encode(isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode']); ?>;
+    const COVER_IS_AUTHOR_MODE = <?php echo json_encode(hoaIsAuthorMode()); ?>;
+    const CURRENT_USER_IS_ADMIN = <?php echo json_encode(isset($_SESSION['user_type']) && (int)$_SESSION['user_type'] === USER_TYPE_ADMIN); ?>;
     // Debug flag for cover merge logging; ties to PHP $debug (and HOA_CONFIG.debug) by default
     if (typeof window.COVER_MERGE_DEBUG === 'undefined') {
         window.COVER_MERGE_DEBUG = (window?.HOA_CONFIG?.debug === true) || <?php echo isset($debug) && $debug ? 'true' : 'false'; ?>;
@@ -1181,7 +1421,7 @@
                 const bodyNormal = document.body.classList.contains('normal-mode');
                 liveAuthor = bodyAuthor && !bodyNormal;
                 if (!liveAuthor) {
-                    liveAuthor = (localStorage.getItem('isAuthorMode') || '').toLowerCase() === 'true';
+                    liveAuthor = (HOAWorkspaceStorage.getItem('isAuthorMode') || '').toLowerCase() === 'true';
                 }
             }
         } catch (_e) {
@@ -1214,7 +1454,7 @@
                     coverContext: ctx
                 });
             }
-            return `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(ctx.fileUserId || '')}&path=${encodeURIComponent(cleanPath)}`;
+            return hoaRequestUrl(`${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(ctx.fileUserId || '')}&path=${encodeURIComponent(cleanPath)}`);
         };
     }
 
@@ -1251,7 +1491,7 @@
         if (typeof window.isAuthorModeActive !== 'function') {
             const fallbackBool = (typeof window.isAuthorModeActive === 'boolean') ? window.isAuthorModeActive : false;
             window.isAuthorModeActive = function() {
-                const stored = (localStorage.getItem('isAuthorMode') || '').toLowerCase() === 'true';
+                const stored = (HOAWorkspaceStorage.getItem('isAuthorMode') || '').toLowerCase() === 'true';
                 return stored || fallbackBool;
             };
         }
@@ -1421,6 +1661,15 @@
         return defaultValue;
     }
 
+    function savePublicationTocSetting(yamlObj, enabled) {
+        yamlObj.toc = enabled;
+        for (const formatKey of ['html_document', 'pdf_document', 'word_document', 'latex_document']) {
+            if (yamlObj.output?.[formatKey] && typeof yamlObj.output[formatKey] === 'object') {
+                yamlObj.output[formatKey].toc = enabled;
+            }
+        }
+    }
+
     async function loadYamlPropertiesToForm(assn_ID, publicationName, specificSelectedFileRelativePath) {
         const yamlFormContainer = document.getElementById('yamlEditorControlsContainer');
         const errMsgEl = document.getElementById('publish_pubGenErrMsg');
@@ -1462,7 +1711,7 @@
             yamlFormContainer.dataset.currentYamlFile = yamlPathToFetch;
             yamlDataSourceInfo = isRmd ? `RMD front matter for ${publicationName}` : `${yamlPathToFetch}`;
 
-            // Fetch YAML data from server (which creates it from template if it doesn't exist)
+            // Read existing YAML or unsaved template defaults.
             const formData = new FormData();
             formData.append('assn_ID', assn_ID);
             formData.append('action', 'getYamlData');
@@ -1476,7 +1725,7 @@
             // Cache-bust to ensure the latest template content is always fetched
             formData.append('cacheBust', Date.now());
 
-            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData,
                 cache: 'no-store',
@@ -1558,7 +1807,7 @@
             const titlepage = getYamlValue(parsedYaml, selectedFormatKey, 'titlepage', true);
             setCheckboxValue('yamlTitlePage', titlepage === true || String(titlepage).toLowerCase() === 'yes');
 
-            const toc = getYamlValue(parsedYaml, selectedFormatKey, 'toc', false);
+            const toc = getYamlValue(parsedYaml, selectedFormatKey, 'toc', true);
             setCheckboxValue('yamlToc', toc === true || String(toc).toLowerCase() === 'true');
 
             setElementValue('yamlTocLevels', getYamlValue(parsedYaml, selectedFormatKey, 'toc_depth', 3));
@@ -1833,6 +2082,10 @@
 
     // Note: Using getAuthorID() from profiler_form.php (shared scope) instead of local function
 
+    function getPublicationVariantStorageKey(assnId, templateName) {
+        return `publicationVariant_${JSON.stringify([assnId, templateName])}`;
+    }
+
     function savePublicationSelection(publicationName, selectedMdFile, formatKey) {
         const currentMode = getCurrentModeForStorage();
         const selectionData = {
@@ -1843,7 +2096,7 @@
             timestamp: Date.now()
         };
         const storageKey = `selectedPublication_${currentMode}`;
-        sessionStorage.setItem(storageKey, JSON.stringify(selectionData));
+        HOAWorkspaceStorage.setItem(storageKey, JSON.stringify(selectionData));
         console.log(`Publication selection saved for ${currentMode} mode:`, selectionData);
 
         // Update Package & Publish tab state when template selection changes
@@ -1859,7 +2112,7 @@
         try {
             const currentMode = getCurrentModeForStorage();
             const storageKey = `selectedPublication_${currentMode}`;
-            const stored = sessionStorage.getItem(storageKey);
+            const stored = HOAWorkspaceStorage.getItem(storageKey);
             if (stored) {
                 const selectionData = JSON.parse(stored);
                 console.log(`Retrieved publication selection for ${currentMode} mode:`, selectionData);
@@ -1873,8 +2126,8 @@
 
     function clearPublicationSelection() {
         // Clear selections for both modes
-        sessionStorage.removeItem('selectedPublication_normal');
-        sessionStorage.removeItem('selectedPublication_author');
+        HOAWorkspaceStorage.removeItem('selectedPublication_normal');
+        HOAWorkspaceStorage.removeItem('selectedPublication_author');
         console.log('Cleared publication selections for both modes');
     }
 
@@ -1883,7 +2136,7 @@
         // Use the same logic as generate.php for consistency
         const bodyIsAuthorMode = document.body.classList.contains('author-mode');
         const bodyIsNormalMode = document.body.classList.contains('normal-mode');
-        const localStorageAuthorMode = localStorage.getItem('isAuthorMode') === 'true';
+        const localStorageAuthorMode = HOAWorkspaceStorage.getItem('isAuthorMode') === 'true';
 
         // Use body class as the source of truth (controlled by the main toggle)
         // If neither class is present, default to normal mode
@@ -1993,7 +2246,7 @@
             if (typeof window.isAuthorMode === 'function') {
                 isAuthor = window.isAuthorMode();
             } else {
-                isAuthor = localStorage.getItem('isAuthorMode') === 'true';
+                isAuthor = HOAWorkspaceStorage.getItem('isAuthorMode') === 'true';
             }
 
             console.log(`🔄 Loading test profiles for ${context}...`);
@@ -2015,7 +2268,7 @@
                 if (!authorId || authorId === '') {
                     console.warn('⚠️ Author ID missing from session, attempting refresh...');
                     try {
-                        const refreshResponse = await fetch('<?php echo $url_base; ?>docs_factory/utilities/refresh_author_session.php');
+                        const refreshResponse = await hoaFetch('<?php echo $url_base; ?>docs_factory/utilities/refresh_author_session.php');
                         const refreshResult = await refreshResponse.json();
 
                         if (refreshResult.success) {
@@ -2053,7 +2306,7 @@
             // Cache-bust to ensure the latest template content is always fetched (prevent stale Test Publish inputs)
             formData.append('cacheBust', Date.now());
 
-            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData,
                 cache: 'no-store',
@@ -2174,72 +2427,6 @@
         }
     }
 
-    async function loadSelectedTestProfile() {
-        const testProfileSelect = document.getElementById('testProfileSelect');
-
-        if (!testProfileSelect || !testProfileSelect.value) {
-            return;
-        }
-
-        const selectedProfile = testProfileSelect.value;
-
-        try {
-            const assn_ID = fields.assn_ID.value;
-            const formData = new FormData();
-            formData.append('action', 'loadProfile');
-            formData.append('assn_ID', assn_ID);
-            formData.append('filename', selectedProfile);
-
-            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
-                method: 'POST',
-                body: formData
-            });
-
-            if (!response.ok) {
-                throw new Error(`Failed to load profile: ${response.status}`);
-            }
-
-            const result = await response.json();
-
-            if (result.success && result.profileData) {
-                // Update global fields object directly (same as main profile form)
-                const profileData = result.profileData;
-
-                Object.keys(profileData).forEach(key => {
-                    if (fields[key] && typeof fields[key] === 'object') {
-                        if (fields[key].type === 'checkbox') {
-                            if (fields[key].options) {
-                                for (const option in fields[key].options) {
-                                    fields[key].options[option] = profileData[key] && profileData[key][option] === true;
-                                }
-                            } else {
-                                fields[key].value = profileData[key] === true;
-                            }
-                        } else {
-                            fields[key].value = profileData[key] || '';
-                        }
-                    }
-                });
-
-                // Update the global test profile state using profiler_form.php function
-                if (typeof setCurrentTestProfile === 'function') {
-                    setCurrentTestProfile(selectedProfile, false);
-                    console.log(`Successfully loaded and set current test profile: ${selectedProfile}`);
-                } else {
-                    console.log(`Successfully loaded test profile: ${selectedProfile} (setCurrentTestProfile not available)`);
-                }
-            } else {
-                throw new Error(result.message || 'Failed to load profile data');
-            }
-        } catch (error) {
-            console.error('Error loading test profile:', error);
-            alert(`Failed to load profile "${selectedProfile}": ${error.message}`);
-
-            // Reset dropdown to empty selection on error
-            testProfileSelect.value = '';
-        }
-    }
-
     function updateTestProfileVisibility() {
         const testProfileSection = document.getElementById('testProfileSection');
         if (!testProfileSection) return;
@@ -2330,6 +2517,10 @@
         // Determine current author mode
         const bodyIsAuthorMode = document.body.classList.contains('author-mode');
         const isAuthorMode = bodyIsAuthorMode;
+        if (isAuthorMode) {
+            await verifyValidationTracking();
+            updatePackagePublishTabState();
+        }
 
         // Check if we can use cached data
         if (!forceReload && isTemplateCacheValid(assn_ID, isAuthorMode)) {
@@ -2343,6 +2534,7 @@
                         item.type === 'directory' &&
                         item.name !== "<?php echo rtrim($miscArea, '/'); ?>" &&
                         item.name !== "temp" &&
+                        !(isAuthorMode && item.name.toLowerCase() === 'common_content') &&
                         item.name.search("<?php echo $customYAMLfileEnding ?>") === -1 &&
                         !item.name.toLowerCase().startsWith('untitled')
                     );
@@ -2355,8 +2547,12 @@
                             publicationsDiv.innerHTML = templateCache.data;
                             console.log('📋 Restored cached template table');
 
+                            restoreCachedPublicationVariants(assn_ID);
+                            document.querySelectorAll('#publish_publications_table tr[data-pub-name]').forEach(restoreLegalOptimizationPreference);
                             // Restore saved format preferences for all templates
                             await restoreFormatPreferences(assn_ID);
+                            if (isAuthorMode) await refreshTemplateValidationIndicators();
+                            HOASharedContent.refresh();
 
                             return;
                         }
@@ -2386,7 +2582,7 @@
             fd.append('templateName', templateName);
             appendExplicitModeFlags(fd);
 
-            const resp = await fetch(FILE_UTILS_URL, {
+            const resp = await hoaFetch(FILE_UTILS_URL, {
                 method: 'POST',
                 credentials: 'same-origin',
                 body: fd
@@ -2554,7 +2750,7 @@
         appendExplicitModeFlags(fd);
 
         try {
-            const resp = await fetch(FILE_UTILS_URL, {
+            const resp = await hoaFetch(FILE_UTILS_URL, {
                 method: 'POST',
                 credentials: 'same-origin',
                 body: fd,
@@ -2600,9 +2796,60 @@
 
             toggleCatalogMetadataEditor(false);
             refreshCatalogSyncBadgeFromForm();
+            HOAAuthorPublication.selectionChanged();
         } catch (error) {
             console.error('Failed to update catalog metadata:', error);
             alert(`Failed to update catalog metadata: ${error.message}`);
+        }
+    }
+
+    function setPublicationVariantOnRow(radio) {
+        const templateName = radio.getAttribute('data-template-name') || '';
+        const entryFile = radio.getAttribute('data-entry-file') || '';
+        const fullEntryPath = radio.getAttribute('data-full-entry-path') || '';
+        const yamlFile = radio.getAttribute('data-yaml-file') || '';
+        const row = radio.closest('tr[data-pub-name]');
+        if (!templateName || !entryFile || !row) {
+            throw new Error('The publication variant is missing its template or entry file.');
+        }
+
+        radio.checked = true;
+        const selectedPath = fullEntryPath || `${templateName}/${entryFile}`;
+        row.setAttribute('data-selected-md-file', selectedPath);
+        row.setAttribute('data-selected-publication-id', radio.value || '');
+        row.setAttribute('data-pub-kind', radio.dataset.pubKind || 'publication');
+        row.setAttribute('data-selected-yaml-file', yamlFile ? `${templateName}/${yamlFile}` : '');
+        return { row, templateName, selectedPath };
+    }
+
+    function restoreCachedPublicationVariants(assnId) {
+        document.querySelectorAll('#publish_publications_table tr[data-pub-name]').forEach(row => {
+            const rememberedId = HOAWorkspaceStorage.getItem(getPublicationVariantStorageKey(assnId, row.dataset.pubName));
+            const radio = Array.from(row.querySelectorAll('.publish-variant-radio'))
+                .find(item => item.value === rememberedId);
+            if (radio) setPublicationVariantOnRow(radio);
+        });
+    }
+
+    async function selectPublicationVariant(radio) {
+        const { row, templateName, selectedPath } = setPublicationVariantOnRow(radio);
+        const assnId = fields.assn_ID.value;
+        await refreshPublicationAvailableFormats(row, assnId);
+        if (row.dataset.selectedMdFile !== selectedPath || fields.assn_ID.value !== assnId) {
+            throw new Error('The selected publication changed while loading its properties. Please try again.');
+        }
+
+        const fmt = row.querySelector('.publish-format-select')?.value || 'html';
+        savePublicationSelection(templateName, selectedPath, fmt);
+        HOAWorkspaceStorage.setItem(getPublicationVariantStorageKey(assnId, templateName), radio.value);
+
+        const yamlContainer = document.getElementById('yamlEditorControlsContainer');
+        const currentPub = yamlContainer ? yamlContainer.dataset.currentPubName : '';
+        if (yamlContainer && yamlContainer.classList.contains('yaml-form-visible') && currentPub === templateName) {
+            const assn_ID = fields?.assn_ID?.value || '';
+            if (assn_ID) {
+                await loadYamlPropertiesToForm(assn_ID, templateName, selectedPath);
+            }
         }
     }
 
@@ -2611,35 +2858,26 @@
         if (!table || table.dataset.variantHandlersBound === '1') return;
 
         table.addEventListener('change', async (e) => {
+            const optimization = e.target.closest('.legal-optimization-checkbox');
+            if (optimization) {
+                try {
+                    if (!optimization.disabled) {
+                        HOAWorkspaceStorage.setItem(getLegalOptimizationStorageKey(optimization.closest('tr[data-pub-name]')),
+                            String(optimization.checked));
+                    }
+                } catch (error) {
+                    console.error('Could not remember legal optimization:', error);
+                    showAlert('Legal optimization', error.message);
+                }
+                return;
+            }
             const radio = e.target.closest('.publish-variant-radio');
             if (!radio) return;
-
-            const templateName = radio.getAttribute('data-template-name') || '';
-            const entryFile = radio.getAttribute('data-entry-file') || '';
-            const fullEntryPath = radio.getAttribute('data-full-entry-path') || '';
-            const yamlFile = radio.getAttribute('data-yaml-file') || '';
-            const row = radio.closest('tr[data-pub-name]');
-            if (!templateName || !entryFile || !row) return;
-
-            const selectedPath = fullEntryPath || `${templateName}/${entryFile}`;
-            row.setAttribute('data-selected-md-file', selectedPath);
-            row.setAttribute('data-selected-publication-id', radio.value || '');
-            if (yamlFile) {
-                row.setAttribute('data-selected-yaml-file', `${templateName}/${yamlFile}`);
-            }
-
-            // Persist selection for this mode/template.
-            const fmt = row.querySelector('.publish-format-select')?.value || 'html';
-            savePublicationSelection(templateName, selectedPath, fmt);
-
-            // If YAML panel is visible for this template, reload YAML for the newly selected variant.
-            const yamlContainer = document.getElementById('yamlEditorControlsContainer');
-            const currentPub = yamlContainer ? yamlContainer.dataset.currentPubName : '';
-            if (yamlContainer && yamlContainer.classList.contains('yaml-form-visible') && currentPub === templateName) {
-                const assn_ID = fields?.assn_ID?.value || '';
-                if (assn_ID) {
-                    await loadYamlPropertiesToForm(assn_ID, templateName, selectedPath);
-                }
+            try {
+                await selectPublicationVariant(radio);
+            } catch (error) {
+                console.error('Could not select publication variant:', error);
+                showAlert('Publication formats', error.message);
             }
         });
 
@@ -2687,7 +2925,7 @@
         try {
             // Check actual theme state from body class as well as localStorage
             const bodyIsAuthorMode = document.body.classList.contains('author-mode');
-            const localStorageAuthorMode = localStorage.getItem('isAuthorMode') === 'true';
+            const localStorageAuthorMode = HOAWorkspaceStorage.getItem('isAuthorMode') === 'true';
 
             // Use body class as the source of truth (it's controlled by the main toggle)
             const isAuthorMode = bodyIsAuthorMode;
@@ -2696,7 +2934,10 @@
             const primaryColor = isAuthorMode ? '<?php echo $color_dark_dev; ?>' : '<?php echo $color_dark_norm; ?>';
 
             // Get publication metadata from the same source as generate.php
-            const publicationsResponse = await fetch('<?php echo $url_base; ?>pages/publications.php?primaryColor=' + encodeURIComponent(primaryColor) + '&isAuthorMode=' + isAuthorMode);
+            const publicationsResponse = await hoaFetch('<?php echo $url_base; ?>pages/publications.php?primaryColor=' + encodeURIComponent(primaryColor) + '&isAuthorMode=' + isAuthorMode);
+            if (!publicationsResponse.ok) {
+                throw new Error(`Could not load the publication catalog (HTTP ${publicationsResponse.status}).`);
+            }
             const publicationsHTML = await publicationsResponse.text();
 
             // Create a temporary DOM element to parse the publications HTML
@@ -2706,11 +2947,25 @@
             // Extract publication metadata from the .pub-container elements
             const publicationMetadata = {};
             const pubContainers = tempDiv.querySelectorAll('.pub-container');
+            const catalogFolderOrder = new Map();
+            const catalogEntryOrder = new Map();
+            const catalogDocumentOrder = new Map();
 
-            pubContainers.forEach(container => {
+            pubContainers.forEach((container, catalogIndex) => {
+                const folder = container.dataset.templateFolderName;
+                const entry = container.dataset.templateFilename;
+                if (folder && !catalogFolderOrder.has(folder)) {
+                    catalogFolderOrder.set(folder, catalogIndex);
+                }
+                if (folder && entry) {
+                    catalogEntryOrder.set(`${folder}/${entry}`, catalogIndex);
+                }
                 const pubId = container.dataset.pubId;
                 const pubTitle = container.dataset.pubTitle;
                 const generatedDocFolderBase = container.dataset.generatedDocFolderBase;
+                if (generatedDocFolderBase && !catalogDocumentOrder.has(generatedDocFolderBase)) {
+                    catalogDocumentOrder.set(generatedDocFolderBase, catalogIndex);
+                }
 
                 publicationMetadata[generatedDocFolderBase] = {
                     id: pubId,
@@ -2718,7 +2973,8 @@
                     subtitle: container.dataset.pubSubtitle || '',
                     author: container.dataset.pubAuthor || '',
                     position: container.dataset.position || '',
-                    organization: container.dataset.organization || ''
+                    organization: container.dataset.organization || '',
+                    kind: container.dataset.pubKind || 'publication'
                 };
             });
 
@@ -2737,10 +2993,17 @@
                 item.type === 'directory' &&
                 item.name !== "<?php echo rtrim($miscArea, '/'); ?>" &&
                 item.name !== "temp" &&
+                !(isAuthorMode && item.name.toLowerCase() === 'common_content') && // Shared content library, not a template
                 item.name.search("<?php echo $customYAMLfileEnding ?>") === -1 &&
                 !item.name.toLowerCase().startsWith('untitled')
             );
-            publications.sort((a, b) => a.name.localeCompare(b.name));
+            publications.sort((a, b) => {
+                const order = isAuthorMode ? catalogFolderOrder : catalogDocumentOrder;
+                const aOrder = order.get(a.name) ?? Infinity;
+                const bOrder = order.get(b.name) ?? Infinity;
+                if (aOrder !== bOrder) return aOrder - bOrder;
+                return a.name.localeCompare(b.name);
+            });
 
             if (publications.length === 0) {
                 publicationsDiv.innerHTML = '<p style="text-align:center; font-style:italic;">No publications available to publish.</p>';
@@ -2783,7 +3046,8 @@
                     publicationAuthor = authorParts.filter(part => part).join(', ');
                 }
 
-                let publicationCellHTML = `<b>${displayName}</b>`;
+                let publicationKind = metadata.kind || 'publication';
+                let publicationCellHTML = `<b class="template-list-title">${displayName}</b>`;
                 const templateId = pubName.replace(/[^a-zA-Z0-9]/g, '_');
                 let defaultMdFile = '';
                 const pubDirResult = await getFileList(assn_ID, pubName);
@@ -2856,20 +3120,28 @@
                         Array.isArray(manifestResult.publications) &&
                         manifestResult.publications.length > 0
                     );
-                    manifestVariants = manifestHasVariants
-                        ? manifestResult.publications.filter(v => {
+                    manifestVariants = manifestHasVariants ?
+                        manifestResult.publications.filter(v => {
                             if (!v || !v.entry_file) return false;
                             const entry = String(v.entry_file).toLowerCase();
                             if (entry.startsWith('reports/')) return false;
                             if (entry.includes('/reports/')) return false;
                             if (entry.startsWith('report_issues in document generation-')) return false;
                             return true;
-                        })
-                        : [];
-                    primaryPublicationId = manifestHasVariants
-                        ? (manifestResult.manifest?.primary_publication || '')
-                        : '';
-                    selectedPublicationId = primaryPublicationId;
+                        }) : [];
+                    if (isAuthorMode) {
+                        manifestVariants.sort((a, b) => {
+                            const aOrder = catalogEntryOrder.get(`${pubName}/${a.entry_file}`) ?? Infinity;
+                            const bOrder = catalogEntryOrder.get(`${pubName}/${b.entry_file}`) ?? Infinity;
+                            return aOrder === bOrder ? 0 : aOrder - bOrder;
+                        });
+                    }
+                    primaryPublicationId = manifestHasVariants ?
+                        (manifestResult.manifest?.primary_publication || '') :
+                        '';
+                    const rememberedId = HOAWorkspaceStorage.getItem(getPublicationVariantStorageKey(assn_ID, pubName));
+                    selectedPublicationId = manifestVariants.some(v => v.id === rememberedId) ?
+                        rememberedId : primaryPublicationId;
 
                     if (mdFiles.length > 0) {
                         let defaultEntryName = mdFiles[0].name;
@@ -2951,6 +3223,7 @@
                     }
 
                     const selectedPub = manifestVariants.find(v => v.id === selectedPublicationId) || manifestVariants[0];
+                    publicationKind = selectedPub.type || 'publication';
                     if (selectedPub && selectedPub.entry_file) {
                         defaultMdFile = `${pubName}/${selectedPub.entry_file}`;
                         if (selectedPub.yaml_file) {
@@ -2973,7 +3246,7 @@
                         const vmeta = variant.yaml_file ? `<span style="color:#777; font-size: 11px;">(${entryDisplay} · ${yamlDisplay})</span>` : `<span style="color:#777; font-size: 11px;">(${entryDisplay})</span>`;
                         publicationCellHTML += `
                             <label style="display:flex; align-items:center; gap:6px; margin:4px 0; cursor:pointer;">
-                                <input type="radio" style="margin:0; align-self:center;" class="publish-variant-radio" name="pubVariant_${templateId}" value="${vid}" data-template-name="${pubName}" data-entry-file="${variant.entry_file}" data-full-entry-path="${fullEntryPath}" data-yaml-file="${variant.yaml_file || ''}" data-variant-label="${vlabelAttr}" ${checked}>
+                                <input type="radio" style="margin:0; align-self:center;" class="publish-variant-radio" name="pubVariant_${templateId}" value="${vid}" data-template-name="${pubName}" data-entry-file="${variant.entry_file}" data-full-entry-path="${fullEntryPath}" data-yaml-file="${variant.yaml_file || ''}" data-variant-label="${vlabelAttr}" data-pub-kind="${variant.type === 'companion' ? 'companion' : 'publication'}" ${checked}>
                                 <span>
                                     <span style="font-weight:600;">${vlabelDisplay}</span> ${vmeta}<br>${vdesc}
                                 </span>
@@ -3114,20 +3387,14 @@
                     }
                 }
                 publicationCellHTML += `<div style="font-size: 90%; margin-top: 5px;">Publication folder contains ${imageCount > 0 ? imageCount : 'no'} image${imageCount > 1 ? "s" : ""}.</div>`;
+                if (isAuthorMode) {
+                    publicationCellHTML += `<div class="shared-content-status author-mode-text" style="font-size: 90%; margin-top: 3px;"></div>`;
+                }
 
                 // Create action buttons for this template
-                const rootMdFile = (defaultMdFile && defaultMdFile.includes('/'))
-                    ? defaultMdFile.split('/').pop()
-                    : (pubName.replace(/_/g, ' ') + '.md');
-
-                // Guide-sync banner: only relevant for the one template whose sections
-                // are generated from docs_factory/Documentation/ by sync_guides_to_templates.php.
-                const guideSyncBannerHTML = (pubName === GUIDE_SYNC_PUBLICATION_NAME) ? `
-                    <div id="guideSyncBanner_${templateId}" class="author-mode-text" style="display:none; align-items:center; gap:10px; padding:8px 10px; margin-top:6px; background:#fff3cd; border:1px solid #ffe69c; border-radius:6px; font-size:13px;">
-                        <span class="guide-sync-message" style="flex:1;">Checking guide sync status…</span>
-                        <button type="button" class="dialog-button" id="guideSyncButton_${templateId}" style="padding:4px 10px; font-size:12px; white-space:nowrap;" onclick="runGuideSync('${templateId}')">🔄 Sync guides now</button>
-                    </div>
-                ` : '';
+                const rootMdFile = (defaultMdFile && defaultMdFile.includes('/')) ?
+                    defaultMdFile.split('/').pop() :
+                    (pubName.replace(/_/g, ' ') + '.md');
 
                 const actionButtonsHTML = `
                     <div style="display: flex; flex-direction: column; gap: 8px;">
@@ -3136,29 +3403,45 @@
                                 id="pubInfo_${templateId}">
                             📝 Enter Publication Info
                         </button>
-                        <div style="border: 1px solid #ddd; border-radius: 6px; padding: 8px; background-color: #f8f9fa; width: 100%; box-sizing: border-box; margin: 0;">
+                        <div class="publication-fixed-downloads" hidden style="display:flex; flex-wrap:wrap; gap:8px; border:1px solid #ddd; border-radius:6px; padding:8px; background-color:#f8f9fa; width:100%; box-sizing:border-box;"></div>
+                        <div class="publication-render-controls" style="border: 1px solid #ddd; border-radius: 6px; padding: 8px; background-color: #f8f9fa; width: 100%; box-sizing: border-box; margin: 0;">
                             <div class="dropdown" style="width: 100%; margin: 0 0 8px 0;">
                                 <button class="btn btn-sm btn-outline-secondary dropdown-toggle format-dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" style="width:100%; text-align:left; display:flex; align-items:center; justify-content:space-between;">
                                     <span class="format-dropdown-label">Select format</span>
                                 </button>
                                 <div class="dropdown-menu format-dropdown-menu" style="width:100%;">
-                                    ${publishFormats.map(format => {
+                                    ${publishFormats.filter(format => ['docx', 'html', 'pdf'].includes(format.value)).map(format => {
                                         const tip = (format.tooltip || format.text || '').replace(/"/g, '&quot;');
                                         return `<a class="dropdown-item" href="javascript:void(0);" data-format="${format.value}" data-toggle="tooltip" data-placement="auto" data-boundary="window" data-original-title="${tip}" title="${tip}">${format.text}</a>`;
                                     }).join('')}
                                 </div>
                             </div>
                             <input type="hidden" class="publish-format-select" value="${publishFormats[0]?.value || 'html'}" />
+                            <div style="margin: 0 0 6px 0; display: flex; align-items: center; gap: 6px;">
+                                <input type="checkbox" class="publication-rebuild-checkbox" id="rebuildPreparation_${templateId}">
+                                <label for="rebuildPreparation_${templateId}" style="margin: 0; font-size: 12px; cursor: pointer;"
+                                       title="Rerun publication preparation instead of reusing unchanged content. Existing customization and AI tools keep their own cache rules. Each format is always rendered anew.">Rebuild prepared document</label>
+                            </div>
                             <div class="author-mode-text" style="margin: 0 0 6px 0; display: flex; align-items: center; gap: 6px;">
-                                <input type="checkbox" id="legalOpt_${templateId}" checked style="cursor: pointer; transform: scale(1.1);" data-toggle="tooltip" data-placement="top" title="When checked, optimizes language for a specific jurisdiction before publishing. Uncheck for faster test output without jurisdiction optimization.">
+                                <input type="checkbox" class="legal-optimization-checkbox" id="legalOpt_${templateId}" style="cursor: pointer; transform: scale(1.1);" data-toggle="tooltip" data-placement="top" title="When checked, optimizes language for a specific jurisdiction before publishing. Uncheck for faster test output without jurisdiction optimization. Your last choice is remembered for this publication.">
                                 <label for="legalOpt_${templateId}" style="margin: 0; font-size: 12px; cursor: pointer; color: #555;" data-toggle="tooltip" data-placement="top" title="When checked, optimizes language for a specific jurisdiction before publishing. Uncheck for faster test output without jurisdiction optimization.">Legal optimization</label>
                             </div>
                             <button class="dialog-button button-default" style="padding: 8px; font-size: 13px; width: 100%; box-sizing: border-box; margin: 0 0 8px 0; display: block;" 
-                                    onclick="testPublishTemplate('${pubName}', getSelectedRootMdFileForTemplate('${pubName}', '${rootMdFile}')).catch(e => console.error('Error in testPublishTemplate:', e));" 
+                                    onclick="testPublishTemplate('${pubName}', getSelectedRootMdFileForTemplate('${pubName}', '${rootMdFile}'), this.closest('td').querySelector('.legal-optimization-checkbox')?.checked).catch(e => console.error('Error in testPublishTemplate:', e));"
                                     id="testPublish_${templateId}">
                                 <span class="author-mode-text">🧪 Test Publish</span>
                                 <span class="normal-mode-text">📄 Publish</span>
                             </button>
+                            ${CURRENT_USER_IS_ADMIN ? `
+                            <button class="dialog-button author-mode-text" style="padding: 4px; font-size: 12px; width: 100%; box-sizing: border-box; margin: 0 0 8px 0; display: block;"
+                                    onclick="viewOptimizationReport('${pubName}')"
+                                    id="viewOptimizationReport_${templateId}"
+                                    data-toggle="tooltip"
+                                    data-placement="top"
+                                    data-original-title="Shows the composition/AI optimization report from the most recent Test Publish run.">
+                                📊 Optimization Report
+                            </button>
+                            ` : ''}
                             <div style="display: flex; gap: 8px; width: 100%;">
                                 <button class="dialog-button" style="padding: 4px; font-size: 12px; box-sizing: border-box; flex: 1; margin: 0;" 
                                         onclick="previewTemplate('${pubName}', getSelectedRootMdFileForTemplate('${pubName}', '${rootMdFile}'))" 
@@ -3172,18 +3455,25 @@
                                 </button>
                             </div>
                         </div>
-                        <button class="dialog-button button-default author-mode-text" style="padding: 8px; font-size: 13px; width: 100%; background: #28a745; color: white; box-sizing: border-box; margin: 0; border: 1px solid transparent;" 
+                        <div class="publication-fixed-readiness" hidden style="font-size:12px; color:#555;"></div>
+                        <div style="display: flex; gap: 6px;">
+                        <button class="dialog-button button-default author-mode-text" style="padding: 8px; font-size: 13px; flex: 1; min-width: 0; background: #28a745; color: white; box-sizing: border-box; margin: 0; border: 1px solid transparent;"
                             onclick="packageAndPublishTemplate('${pubName}', getSelectedRootMdFileForTemplate('${pubName}', '${rootMdFile}'))" 
                                 id="package_${templateId}" disabled
                                 data-toggle="tooltip"
                                 data-placement="bottom"
                                 data-original-title="Once you have successfully Test Published for both the HTML and PDF formats, this button will be enabled">
-                            📦 Package & Publish
+                            📦 Publish…
                         </button>
+                        <button class="dialog-button button-default author-mode-text author-unpublish" style="padding: 8px; font-size: 13px; flex: 1; min-width: 0; background: #28a745; color: white; box-sizing: border-box; margin: 0; border: 1px solid transparent;" type="button" disabled
+                            onclick="HOAAuthorPublication.openWithdrawal(this.closest('tr'))">Unpublish…</button>
+                        </div>
+                        <small class="author-catalog-status author-mode-text" role="status"></small>
                     </div>
                 `;
 
                 tableHTML += `<tr data-pub-name="${pubName}" 
+                    data-pub-kind="${publicationKind === 'companion' ? 'companion' : 'publication'}"
                     data-pub-title="${publicationTitle}"
                     data-pub-subtitle="${publicationSubtitle}" 
                     data-pub-author="${publicationAuthor}"
@@ -3203,7 +3493,6 @@
                             </div>
                         </div>
                         <div id="template-status-${templateId}" class="template-status-area">
-                            ${guideSyncBannerHTML}
                             <!-- Status messages will appear here -->
                         </div>
                     </div>
@@ -3219,12 +3508,7 @@
             // Initialize format dropdowns with tooltips and events
             initFormatDropdowns();
             bindPublicationVariantSelectionHandlers();
-
-            // Kick off a background staleness check for any row with a guide-sync banner.
-            document.querySelectorAll('[id^="guideSyncBanner_"]').forEach((el) => {
-                const templateId = el.id.replace('guideSyncBanner_', '');
-                checkGuideSyncStatus(templateId);
-            });
+            document.querySelectorAll('#publish_publications_table tr[data-pub-name]').forEach(restoreLegalOptimizationPreference);
 
             // Template row buttons don't require selection restoration - each button works independently
 
@@ -3383,6 +3667,10 @@
 
             // Check for format-specific files and enable Preview/Download buttons
             await updateAllPreviewDownloadButtonStates();
+            if (document.body.classList.contains('author-mode')) {
+                await HOAAuthorPublication.refreshStatuses();
+                HOASharedContent.refresh();
+            }
 
             updateConditionalFieldsVisibility(); // Call conditional field visibility
             updateTestProfileVisibility(); // Update test profile section visibility
@@ -3556,6 +3844,7 @@
             yamlOutputObject.author_byline = formValues.authorByline;
             yamlOutputObject.author_omit_byline_permission = !!formValues.authorOmitBylinePermission;
             yamlOutputObject.date = formValues.date;
+            yamlOutputObject.titlepage = formValues.titlePage;
 
             // Write index block at top level (like sectionator — not format-specific)
             yamlOutputObject.index = {
@@ -3638,6 +3927,7 @@
             // Only add titlepage for formats that support it (pdf, latex)
             // Always add these standard properties
             outputBlock.toc = formValues.toc;
+            savePublicationTocSetting(yamlOutputObject, formValues.toc);
             outputBlock.toc_depth = formValues.tocDepth;
 
             // Handle properties that are only valid for certain formats to avoid errors
@@ -3683,7 +3973,7 @@
             saveFormData.append('yamlContentString', yamlStringToSend);
             appendExplicitModeFlags(saveFormData);
 
-            const updateResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const updateResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: saveFormData
             });
@@ -3721,7 +4011,7 @@
         // Check if the YAML file exists and create it if it doesn't
         const formData = new FormData();
         formData.append('assn_ID', assn_ID);
-        formData.append('action', 'getYamlData');
+        formData.append('action', 'initializeYamlData');
         formData.append('yamlFileRelativePath', yamlPathToFetch);
         appendExplicitModeFlags(formData);
 
@@ -3732,28 +4022,289 @@
         formData.append('publicationAuthor', currentRow?.dataset.pubAuthor || '');
 
         try {
-            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData
             });
             const result = await response.json();
-            return result.success;
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || 'Failed to initialize publication YAML.');
+            }
+            return true;
         } catch (error) {
             console.error("Error ensuring YAML file exists:", error);
-            return false;
+            throw error;
         }
     }
 
     // getSelectedPublication() function removed - template row approach doesn't use radio button selection
 
     // Prepare file for conversion
-    async function prepareFileForConversion(pub, propsContainer, assn_ID) {
+    function isPublicationPreparationRebuildRequested(markdownFile) {
+        const templateId = markdownFile.split('/')[0].replace(/[^a-zA-Z0-9]/g, '_');
+        return document.getElementById(`rebuildPreparation_${templateId}`)?.checked === true ||
+            window.FORCE_BYPASS_CACHE === true || !!window.HOA_CONFIG?.validationForceFresh;
+    }
+
+    function capturePublicationPreparationState(aiEnabled) {
+        const authorMode = getCurrentModeForStorage() === 'author';
+        const profile = getSelectedTestProfile();
+        if (typeof formsdata !== 'object' || formsdata === null) {
+            throw new Error('The profile form is not loaded. Reload the page before publishing.');
+        }
+        const profileInputs = {};
+        for (const section of Object.values(formsdata)) {
+            if (!section || typeof section !== 'object') continue;
+            for (const [key, field] of Object.entries(section)) {
+                if (key.startsWith('section') || key.startsWith('setup') || key.startsWith('_') || key.startsWith('pub_')) continue;
+                if (field && typeof field === 'object' && 'value' in field) {
+                    profileInputs[key] = field;
+                }
+            }
+        }
+        const profileValues = {};
+        // formsdata owns profile inputs; fields also contains template-created let() variables.
+        for (const key of Object.keys(profileInputs).sort()) {
+            const field = profileInputs[key];
+            profileValues[key] = {
+                value: field.value,
+                ...(String(field.type).startsWith('checkbox') ? {
+                    options: field.options
+                } : {})
+            };
+        }
+        if (!Object.prototype.hasOwnProperty.call(profileValues, 'assn_ID')) {
+            throw new Error('The association profile is not loaded. Reload the page before publishing.');
+        }
+        return JSON.parse(JSON.stringify({
+            context: {
+                profileAssociationId: extractAssociationIdFromProfileFilename(profile?.filename) || fields.assn_ID.value,
+                profileFilename: profile?.filename || '',
+                fields: profileValues,
+                aiEnabled,
+                configuration: window.HOA_CONFIG || {}
+            },
+            fileOperationID: authorMode ? getAuthorID() : fields.assn_ID.value,
+            authorMode
+        }));
+    }
+
+    function assertPublicationPreparationState(previousState) {
+        const currentState = capturePublicationPreparationState(previousState.context.aiEnabled);
+        if (previousState.authorMode !== currentState.authorMode ||
+                previousState.fileOperationID !== currentState.fileOperationID ||
+                JSON.stringify(previousState.context) !== JSON.stringify(currentState.context)) {
+            throw new Error('The profile or preparation settings changed during publishing. Publish again with the current settings.');
+        }
+    }
+
+    function publicationProfileFingerprint() {
+        return JSON.stringify(Object.fromEntries(
+            Object.entries(fields).filter(([name]) => !name.startsWith('pub_'))
+                .map(([name, field]) => [name, expressionFieldValue(field)])
+        ));
+    }
+
+    async function requestPublicationAssemblyCache(markdownFile, aiEnabled, previousState = null, processedContent = null) {
+        if (previousState) {
+            assertPublicationPreparationState(previousState);
+            if (previousState.context.aiEnabled !== aiEnabled) {
+                throw new Error('The profile or preparation settings changed during publishing. Publish again with the current settings.');
+            }
+        }
+        const state = previousState || capturePublicationPreparationState(aiEnabled);
+        const fd = new FormData();
+        fd.append('action', 'publicationPreparationCache');
+        fd.append('assn_ID', state.fileOperationID);
+        fd.append('markdownFileRelativePath', markdownFile);
+        fd.append('preparationContext', JSON.stringify(state.context));
+        fd.append('operation', processedContent === null ? 'read' : 'store');
+        fd.append('forceRebuild', isPublicationPreparationRebuildRequested(markdownFile) ? 'true' : 'false');
+        if (processedContent !== null) {
+            fd.append('fingerprint', state.fingerprint);
+            fd.append('processedContent', processedContent);
+        }
+        appendExplicitModeFlags(fd, state.authorMode);
+        const response = await hoaFetch(FILE_UTILS_URL, {
+            method: 'POST',
+            body: fd
+        });
+        let result;
+        try {
+            result = await response.json();
+        } catch (error) {
+            console.error('Publication preparation returned an invalid response:', error);
+            throw new Error(`Could not verify prepared publication inputs (HTTP ${response.status}). Please retry and check the server log if the problem persists.`);
+        }
+        if (!response.ok || result.success !== true) {
+            throw new Error(result.message || `Could not verify prepared publication inputs (HTTP ${response.status}).`);
+        }
+        return {
+            ...state,
+            ...result
+        };
+    }
+
+    async function prepareFileForConversion(pub, propsContainer, assn_ID, options = {}) {
         const fileDetails = getFileDetails(pub.markdownFile);
         const publicationName = fileDetails.dirName;
         const authorModeActive = getCurrentModeForStorage() === 'author';
+        const startingProfile = publicationProfileFingerprint();
+        const stateAbbr = String(fields.state_abbr?.value || '');
 
-        const selectedYamlFileForMdSource = resolveYamlPathForMarkdown(pub.markdownFile) || `${publicationName}/${publicationName}_YAML.yaml`;
-        const generatedRmdOutputPath = `${fileDetails.dirName}/${fileDetails.baseName}${PUBLISH_CONFIG.temp_suffixes.generated}`;
+        const selectedYamlFileForMdSource = options.yamlPath || resolveYamlPathForMarkdown(pub.sourceMarkdownFile || pub.markdownFile) || `${publicationName}/${publicationName}_YAML.yaml`;
+        const sourceDetails = getFileDetails(pub.sourceMarkdownFile || pub.markdownFile);
+        const nonce = crypto.randomUUID().replace(/-/g, '');
+        const generatedRmdOutputPath = options.outputRmdPath || `${fileDetails.dirName}/temp_hoakit_${nonce}_${sourceDetails.baseName}${PUBLISH_CONFIG.temp_suffixes.generated}`;
+
+        // Read the selected publication afresh so profile switches and YAML edits cannot
+        // reuse another publication's resolved metadata. This copy is never saved.
+        const metadataFormData = new FormData();
+        metadataFormData.append('action', 'getYamlData');
+        metadataFormData.append('assn_ID', assn_ID);
+        metadataFormData.append('yamlFileRelativePath', selectedYamlFileForMdSource);
+        appendExplicitModeFlags(metadataFormData, authorModeActive);
+        const metadataResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
+            method: 'POST',
+            body: metadataFormData
+        });
+        const metadataResult = await metadataResponse.json();
+        if (!metadataResponse.ok || !metadataResult.success || typeof metadataResult.data !== 'string') {
+            throw new Error(metadataResult.message || 'Failed to load publication metadata.');
+        }
+        const yamlText = metadataResult.data.trim()
+            .replace(/^---[ \t]*\r?\n/, '')
+            .replace(/\r?\n---[ \t]*$/, '');
+        const runtimeYaml = jsyaml.load(yamlText, {
+            schema: jsyaml.CORE_SCHEMA
+        });
+        if (!runtimeYaml || typeof runtimeYaml !== 'object' || Array.isArray(runtimeYaml)) {
+            throw new Error('Publication YAML must contain a metadata object.');
+        }
+        let resolvedMetadata = null;
+        if (runtimeYaml.customized !== false && runtimeYaml.customize !== false) {
+            resolvedMetadata = await evaluatePublicationMetadataFields(runtimeYaml, selectedYamlFileForMdSource);
+            if (publicationProfileFingerprint() !== startingProfile) {
+                throw new Error('The profile changed while preparing the publication. Please publish again.');
+            }
+            for (const key of Object.keys(runtimeYaml)) {
+                if (Object.prototype.hasOwnProperty.call(resolvedMetadata, key)) {
+                    runtimeYaml[key] = resolvedMetadata[key];
+                }
+            }
+        }
+
+        let runtimeCoverPatches = null;
+        if (resolvedMetadata && runtimeYaml.cover_enabled !== false && ['pdf', 'html', 'docx'].includes(pub.format)) {
+            const cover = runtimeYaml.cover || {};
+            const back = runtimeYaml.cover_back_enabled === true && Array.isArray(runtimeYaml.cover_pages) ?
+                runtimeYaml.cover_pages.find(page => page?.id === 'back') : null;
+            const sources = {
+                front: cover.output_svg || (cover.template ? `cover/${String(cover.template).split('/').pop()}` : ''),
+                back: back?.output_svg || ''
+            };
+            const rawFields = () => Object.fromEntries(Object.entries(fields).map(([name, field]) =>
+                [name, expressionFieldValue(field)]));
+            const profileData = JSON.parse(JSON.stringify(rawFields()));
+            const coverFieldFingerprint = JSON.stringify(profileData);
+            const evaluateText = async input => {
+                const text = String(input ?? '');
+                let result = '';
+                let offset = 0;
+                for (const expression of findBalancedExpressions(text)) {
+                    if (expression.isIncomplete) throw new Error(`Cover text has an incomplete expression: ${expression.fullMatch}`);
+                    const evaluated = await evaluateExpression(expression.innerExpression, profileData);
+                    if (!evaluated.success) throw new Error(`Cover text: ${evaluated.error || 'Expression evaluation failed'}`);
+                    result += text.slice(offset, expression.startIndex) + String(evaluated.value ?? '');
+                    offset = expression.endIndex;
+                }
+                return result + text.slice(offset);
+            };
+            const values = {
+                title: Object.hasOwn(runtimeYaml, 'title') ? resolvedMetadata.title : (cover.title || ''),
+                subtitle: Object.hasOwn(runtimeYaml, 'subtitle') ? resolvedMetadata.subtitle : (cover.subtitle || ''),
+                date: Object.hasOwn(runtimeYaml, 'date') ? resolvedMetadata.date : (cover.date || ''),
+                author: resolvedMetadata.author || '',
+                position: resolvedMetadata.author_position || '',
+                byline: resolvedMetadata.author_complete ||
+                    buildAuthorDisplayString(resolvedMetadata.author_prefix || '', resolvedMetadata.author || '',
+                        resolvedMetadata.author_suffix || '', resolvedMetadata.author_position || '',
+                        resolvedMetadata.author_organization || '')
+            };
+            const fileUserId = authorModeActive ? getAuthorID() : assn_ID;
+            if (!fileUserId) throw new Error('The publication workspace is not available for cover rendering.');
+            if (!fileDetails.dirName || fileDetails.dirName.split('/').some(part => !part || part === '.' || part === '..')) {
+                throw new Error('The publication folder is invalid.');
+            }
+            const area = authorModeActive ? 'authorfiles' : 'userfiles';
+            const folder = authorModeActive ? 'templates' : 'documents';
+            const encodePath = path => path.split('/').map(segment => encodeURIComponent(segment)).join('/');
+            const docRoot = `${window.location.origin}/docs_factory/${area}/${encodeURIComponent(fileUserId)}/${folder}/${encodePath(fileDetails.dirName)}/`;
+            const fetchCover = async (source, optional) => {
+                let raw = String(source);
+                try {
+                    const parsed = new URL(raw, window.location.origin);
+                    raw = parsed.searchParams.get('path') || parsed.pathname;
+                    for (let i = 0; i < 3; i++) {
+                        const next = decodeURIComponent(raw);
+                        if (next === raw) break;
+                        raw = next;
+                    }
+                } catch (error) {
+                    throw new Error(`Invalid cover artwork path: ${error.message}`);
+                }
+                raw = raw.replace(/^\/+/, '');
+                const workspaceCover = raw.match(/^docs_factory\/(?:authorfiles|userfiles)\/[^/]+\/(?:(?:templates|documents)\/[^/]+\/cover|cover_templates)\/(.+)$/i);
+                const relative = workspaceCover ? `cover/${workspaceCover[1]}` :
+                    raw.startsWith('cover/') ? raw :
+                    raw.startsWith('docs_factory/') ? null : raw;
+                const validRelative = relative && !relative.split('/').some(part => !part || part === '.' || part === '..') &&
+                    !relative.includes('\\');
+                let url = validRelative ? docRoot + encodePath(relative) : null;
+                if (!url && /^docs_factory\/cover_templates\/[^/]+$/i.test(raw)) {
+                    url = `${window.location.origin}/${encodePath(raw)}`;
+                }
+                if (!url) throw new Error('The cover artwork must be in the current publication or the shared cover library.');
+                let response = await hoaFetch(url, { credentials: 'same-origin', cache: 'no-store' });
+                if (!response.ok && response.status === 404 && authorModeActive && workspaceCover &&
+                    raw.startsWith(`docs_factory/authorfiles/${fileUserId}/cover_templates/`)) {
+                    response = await hoaFetch(`${window.location.origin}/${encodePath(raw)}`, {
+                        credentials: 'same-origin', cache: 'no-store'
+                    });
+                }
+                if (!response.ok && response.status === 404 && optional) return null;
+                if (!response.ok) throw new Error(`The publication cover artwork could not be loaded (HTTP ${response.status}).`);
+                return response.arrayBuffer();
+            };
+            const updates = {};
+            for (const [side, source] of Object.entries(sources)) {
+                if (!source) continue;
+                const bytes = await fetchCover(source, side === 'front' && !cover.output_svg);
+                if (!bytes) continue;
+                const svg = new DOMParser().parseFromString(new TextDecoder('utf-8', { fatal: true }).decode(bytes), 'image/svg+xml');
+                if (svg.querySelector('parsererror') || svg.documentElement?.localName !== 'svg') {
+                    throw new Error(`The saved ${side} cover SVG is invalid.`);
+                }
+                const overlay = svg.querySelector('#hoakit-overlays');
+                if (!overlay || !overlay.querySelector('text')) continue;
+                const editor = new HOACoverEditor();
+                editor.actions = HOACreateCoverEditorActions(editor);
+                try {
+                    const patches = await editor.actions.prepareRuntimeCoverPatches(svg, values, evaluateText, runtimeYaml.accent_color);
+                    const digest = await crypto.subtle.digest('SHA-256', bytes);
+                    updates[side] = {
+                        sha256: Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, '0')).join(''),
+                        patches
+                    };
+                } finally {
+                    editor.dispose();
+                }
+            }
+            if (JSON.stringify(rawFields()) !== coverFieldFingerprint || publicationProfileFingerprint() !== startingProfile) {
+                throw new Error('The profile or publication changed while preparing the cover. Please publish again.');
+            }
+            if (Object.keys(updates).length) runtimeCoverPatches = updates;
+        }
 
         // Call the shared utility to prepare the file
         const prepareMdFormData = new FormData();
@@ -3762,19 +4313,34 @@
         prepareMdFormData.append('markdownFileRelativePath', pub.markdownFile);
         prepareMdFormData.append('yamlFileRelativePath', selectedYamlFileForMdSource);
         prepareMdFormData.append('outputRmdFileRelativePath', generatedRmdOutputPath);
+        if (!options.outputRmdPath) prepareMdFormData.append('isolatedPublish', 'true');
         prepareMdFormData.append('isAuthorMode', authorModeActive ? 'true' : 'false');
         prepareMdFormData.append('forceAuthorMode', authorModeActive ? 'true' : 'false');
+        prepareMdFormData.append('forceRebuild', isPublicationPreparationRebuildRequested(pub.markdownFile) ? 'true' : 'false');
+        prepareMdFormData.append('runtimeYamlContent', "---\n" + jsyaml.dump(runtimeYaml, {
+            indent: 2,
+            lineWidth: -1,
+            noRefs: true
+        }) + "\n---");
 
-        const prepareMdResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+        const prepareMdResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
             method: 'POST',
             body: prepareMdFormData
         });
         const prepareMdResult = await prepareMdResponse.json();
 
-        if (!prepareMdResult.success || !prepareMdResult.rmdPathForConversion) {
+        if (!prepareMdResponse.ok || !prepareMdResult.success || !prepareMdResult.rmdPathForConversion) {
             throw new Error(prepareMdResult.message || `Failed to prepare .Rmd file from ${pub.markdownFile}.`);
         }
-        return prepareMdResult.rmdPathForConversion;
+        console.info(prepareMdResult.cacheHit ? 'Reusing prepared Rmd with a fresh conversion copy.' : 'Prepared a new Rmd master.');
+        return {
+            path: prepareMdResult.rmdPathForConversion,
+            profileFingerprint: startingProfile,
+            stateAbbr,
+            runtimeCoverPatches,
+            allowAiEnhancement: runtimeYaml.customized !== false && runtimeYaml.customize !== false &&
+                runtimeYaml.allow_ai_enhancement !== false
+        };
     }
 
     // Race condition detection for file operations
@@ -3843,7 +4409,7 @@
                 createFolderFormData.append('folderName', 'css-md');
                 appendExplicitModeFlags(createFolderFormData);
 
-                const createResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const createResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: createFolderFormData
                 });
@@ -3864,7 +4430,7 @@
             copyFormData.append('targetFile', templateDirectory + '/css-md/mdstyles.css');
             appendExplicitModeFlags(copyFormData);
 
-            const copyResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const copyResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: copyFormData
             });
@@ -3928,7 +4494,7 @@
         }
     };
 
-    async function convertFile(rmdPath, format, assn_ID) {
+    async function convertFile(rmdPath, format, assn_ID, allowAiEnhancement = true, runtimeCoverPatches = null, stateAbbr = '', authorMode = false) {
         const conversionStartTime = performance.now();
         const operationId = `convert_${format}_${rmdPath}_${Date.now()}`;
 
@@ -3943,9 +4509,7 @@
         }
 
         // In Author Mode, use the author ID for file operations, not the test profile association ID
-        const bodyIsAuthorMode = document.body.classList.contains('author-mode');
-        const bodyIsNormalMode = document.body.classList.contains('normal-mode');
-        const isAuthorMode = bodyIsAuthorMode && !bodyIsNormalMode;
+        const isAuthorMode = authorMode;
         const fileOperationID = isAuthorMode ? getAuthorID() : assn_ID;
 
         // File operation mode determined: ${isAuthorMode ? 'Author' : 'Normal'}
@@ -3959,7 +4523,7 @@
             checkFormData.append('filePathRelative', rmdPath);
             appendExplicitModeFlags(checkFormData, isAuthorMode);
 
-            const checkResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const checkResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: checkFormData
             });
@@ -3981,16 +4545,22 @@
             convertFormData.append('assn_ID', fileOperationID);
             convertFormData.append('markdownFile', rmdPath);
             convertFormData.append('format', format);
+            if (runtimeCoverPatches) convertFormData.append('runtime_cover_patches', JSON.stringify(runtimeCoverPatches));
 
             // Add Author mode information for proper path resolution
             convertFormData.append('isAuthorMode', isAuthorMode ? 'true' : 'false');
+            convertFormData.append('state_abbr', stateAbbr);
 
             // Append legal optimization flag — read from per-template checkbox (author mode only).
             // Normal-mode users always get legal optimization; the checkbox only affects author Test Publish.
             const templateRowForLegal = document.querySelector(`tr[data-pub-name]`)?.closest('table')?.querySelector(`tr[data-pub-name] #legalOpt_${rmdPath.split('/')[0].replace(/[^a-zA-Z0-9]/g, '_')}`);
             const legalOptCheckbox = document.querySelector(`#legalOpt_${(rmdPath.split('/')[0] || '').replace(/[^a-zA-Z0-9]/g, '_')}`);
-            const legalOptEnabled = !isAuthorMode || !legalOptCheckbox || legalOptCheckbox.checked;
+            const deliveryRow = legalOptCheckbox?.closest('tr');
+            const fixedPublication = deliveryRow?.dataset.customized === 'false' || deliveryRow?.dataset.customize === 'false';
+            const legalOptEnabled = allowAiEnhancement && !fixedPublication && !legalOptCheckbox?.disabled &&
+                (!isAuthorMode || !legalOptCheckbox || legalOptCheckbox.checked);
             convertFormData.append('legal_optimization', legalOptEnabled ? 'true' : 'false');
+            convertFormData.append('forceRebuild', isPublicationPreparationRebuildRequested(rmdPath) ? 'true' : 'false');
 
             // Enhanced retry logic with intelligent delay scaling
             let attempts = 0;
@@ -4007,7 +4577,7 @@
                         await new Promise(resolve => setTimeout(resolve, 500));
                     }
 
-                    const convertResponse = await fetch("<?php echo $convert_util ?>", {
+                    const convertResponse = await hoaFetch("<?php echo $convert_util ?>", {
                         method: 'POST',
                         body: convertFormData
                     });
@@ -4138,7 +4708,7 @@
             deleteTempData.append('pathFile', filePath);
 
             try {
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: formData
                 });
@@ -4186,17 +4756,22 @@
         }
     }
 
-    async function convertSinglePublication(assn_ID, markdownFile, format, errMsgEl, templateName = null) {
+    async function convertSinglePublication(assn_ID, markdownFile, format, errMsgEl, templateName = null, sourceMarkdownFile = markdownFile, preparationState = null) {
         console.log(`🚀 convertSinglePublication ENTRY: ${markdownFile}, format: ${format}, templateName: ${templateName || 'undefined'}`);
         const fileDetails = getFileDetails(markdownFile);
         const publicationName = fileDetails.dirName;
+        const conversionAuthorMode = getCurrentModeForStorage() === 'author';
+        let rmdPathForConversion = null;
         try {
             console.log(`🔧 ensureYamlExists starting for ${publicationName}`);
             // Ensure YAML file exists and is fully written
-            await ensureYamlExists(assn_ID, publicationName, markdownFile);
+            await ensureYamlExists(assn_ID, publicationName, sourceMarkdownFile);
+            if ((getCurrentModeForStorage() === 'author') !== conversionAuthorMode) {
+                throw new Error('The publishing mode changed. Please publish again.');
+            }
+            if (preparationState) assertPublicationPreparationState(preparationState);
             console.log(`✅ ensureYamlExists completed for ${publicationName}`);
             const propsContainer = document.getElementById('yamlEditorControlsContainer');
-            let rmdPathForConversion = null;
 
             // Update working animation text (only for non-template-specific calls)
             if (!templateName) {
@@ -4211,11 +4786,23 @@
             // Prepare file with explicit promise handling
             const pub = {
                 markdownFile,
+                sourceMarkdownFile,
                 format
             };
             console.log(`🔧 prepareFileForConversion starting with:`, pub);
             try {
-                rmdPathForConversion = await prepareFileForConversion(pub, propsContainer, assn_ID);
+                const preparation = await prepareFileForConversion(pub, propsContainer, assn_ID);
+                rmdPathForConversion = preparation.path;
+                if ((getCurrentModeForStorage() === 'author') !== conversionAuthorMode) {
+                    throw new Error('The publishing mode changed. Please publish again.');
+                }
+                if (preparationState) assertPublicationPreparationState(preparationState);
+                if (publicationProfileFingerprint() !== preparation.profileFingerprint) {
+                    throw new Error('The profile changed while preparing the publication. Please publish again.');
+                }
+                pub.allowAiEnhancement = preparation.allowAiEnhancement;
+                pub.runtimeCoverPatches = preparation.runtimeCoverPatches;
+                pub.stateAbbr = preparation.stateAbbr;
                 console.log(`✅ prepareFileForConversion SUCCESS: ${rmdPathForConversion}`);
 
                 // For HTML format, ensure css-md folder exists with mdstyles.css
@@ -4244,8 +4831,24 @@
             // Convert with added reliability measures
             console.log(`🚀 convertFile starting: ${rmdPathForConversion}, format: ${format}`);
             try {
-                const convertResult = await convertFile(rmdPathForConversion, format, assn_ID);
+                const convertResult = await convertFile(rmdPathForConversion, format, assn_ID,
+                    pub.allowAiEnhancement, pub.runtimeCoverPatches, pub.stateAbbr, conversionAuthorMode);
                 console.log(`🎯 convertFile RESULT:`, convertResult);
+                if (convertResult.success) {
+                    const rmdDetails = getFileDetails(rmdPathForConversion);
+                    const outputDetails = getFileDetails(convertResult.output_file);
+                    const extension = PUBLISH_CONFIG.supported_formats[format]?.ext;
+                    if (!convertResult.output_file || !extension
+                        || outputDetails.dirName !== rmdDetails.dirName
+                        || ![rmdDetails.baseName, rmdDetails.baseName.replace(/ /g, '-')].includes(outputDetails.baseName)
+                        || outputDetails.extension.toLowerCase() !== `.${extension.toLowerCase()}`) {
+                        throw new Error('The converter returned an output that does not match this publication run.');
+                    }
+                    convertResult.output_file = await renameOutputFileToOriginalBaseName(
+                        assn_ID, convertResult.output_file, getFileDetails(sourceMarkdownFile).baseName,
+                        format, fileDetails.dirName, conversionAuthorMode, sourceMarkdownFile.split('/').pop()
+                    );
+                }
 
                 // Clear working text only for non-template-specific calls
                 if (!templateName) {
@@ -4261,45 +4864,27 @@
                     // For template-specific calls, don't show success message in main error area
                     // Template row will handle its own success status
                     if (!templateName) {
-                        errMsgEl.innerHTML = `<span class="success">&#9989; Successfully converted ${markdownFile.substring(markdownFile.indexOf("/")+1)} to ${formatDisplayName}. Your document is ready for download.</span>`;
+                        errMsgEl.innerHTML = `<span class="success">&#9989; Conversion to ${formatDisplayName} completed. Finalizing the document...</span>`;
                     }
 
                     // After success message displays for 3 seconds, scroll to preview
                     setTimeout(() => {
-                        console.log('🔍 Starting delayed scroll to preview...');
-
                         const formatType = format.toLowerCase();
                         let targetContainer = null;
 
-                        // Try format-specific preview containers first (author mode embedded previews)
                         if (formatType === 'html') {
                             targetContainer = document.getElementById('html-preview-container');
-                            console.log('🔍 HTML embedded preview container found:', !!targetContainer);
                         } else if (formatType === 'pdf') {
                             targetContainer = document.getElementById('pdf-preview-container');
-                            console.log('🔍 PDF embedded preview container found:', !!targetContainer);
                         }
-
-                        // If no format-specific container found, use the unified Preview/Download table
-                        // This works for both normal mode (always) and author mode (fallback)
                         if (!targetContainer) {
                             targetContainer = document.getElementById('unified-preview-download-table');
-                            console.log('🔍 Using unified Preview/Download table:', !!targetContainer);
                         }
-
-                        if (targetContainer) {
-                            console.log('🔍 Container display style:', targetContainer.style.display);
-                            if (targetContainer.style.display !== 'none') {
-                                console.log('✅ Scrolling to preview area...');
-                                targetContainer.scrollIntoView({
-                                    behavior: 'smooth',
-                                    block: 'start'
-                                });
-                            } else {
-                                console.log('ℹ️ Container is hidden, skipping scroll');
-                            }
-                        } else {
-                            console.log('⚠️ No preview container found - this should not happen');
+                        if (targetContainer && targetContainer.style.display !== 'none') {
+                            targetContainer.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
                         }
                     }, 3000); // 3 second delay to let user read success message
 
@@ -4321,10 +4906,10 @@
                             convertResult.debug_output.join('\n') :
                             (convertResult.debug_output || 'No debug output available');
 
-                        errMsgEl.innerHTML = `<details><summary>${errorMessage}</summary><pre>${debugOutput}</pre></details>`;
+                        errMsgEl.innerHTML = `<details><summary>${escapeHtml(errorMessage)}</summary><pre>${escapeHtml(debugOutput)}</pre></details>`;
                     } else {
                         // Normal mode: Show simplified error message
-                        errMsgEl.innerHTML = `<b>❌ ${errorMessage}</b><br>Please try again or contact support if the problem persists.<br>`;
+                        errMsgEl.innerHTML = `<b>❌ ${escapeHtml(errorMessage)}</b><br>Please try again or contact support if the problem persists.<br>`;
                     }
 
                     return {
@@ -4337,7 +4922,7 @@
             } catch (convertError) {
                 const displayName = templateName || (selectedPublication ? selectedPublication.name : markdownFile);
                 console.error(`Error converting ${displayName}:`, convertError);
-                errMsgEl.innerHTML += `<b>Error publishing ${displayName}:</b> ${convertError.message}<br>`;
+                errMsgEl.innerHTML += `<b>Error publishing ${escapeHtml(displayName)}:</b> ${escapeHtml(convertError.message)}<br>`;
                 return {
                     success: false,
                     outputFile: null,
@@ -4349,21 +4934,40 @@
             console.error(`Error converting ${markdownFile}:`, error);
             if (errMsgEl) {
                 const displayName = templateName || markdownFile;
-                errMsgEl.innerHTML += `<b>Error converting ${displayName}: ${error.message}</b><br>`;
+                errMsgEl.innerHTML += `<b>Error converting ${escapeHtml(displayName)}: ${escapeHtml(error.message)}</b><br>`;
             }
             return {
                 success: false,
                 message: error.message
             };
+        } finally {
+            if (rmdPathForConversion) {
+                try {
+                    const formData = new FormData();
+                    formData.append('action', 'deleteFile');
+                    formData.append('assn_ID', assn_ID);
+                    formData.append('pathFile', rmdPathForConversion);
+                    appendExplicitModeFlags(formData, conversionAuthorMode);
+                    const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", { method: 'POST', body: formData });
+                    const result = await response.json();
+                    if (!response.ok || !result.success) {
+                        console.warn('Could not remove the prepared publication:', result.message || 'Unknown error');
+                    }
+                } catch (error) {
+                    console.warn('Could not remove the prepared publication:', error.message);
+                }
+            }
         }
     }
 
     // Main publishing function
-    async function pubDoc(templateName = null, rootMdFile = null, selectedFormat = null, preProcessedContent = null, templateRowId = null) {
+    async function pubDoc(templateName = null, rootMdFile = null, selectedFormat = null, preProcessedContent = null, templateRowId = null, aiOptimizationEnabled = null, previewWindow = null, preparationState = null) {
         const errMsgEl = document.getElementById('publish_pubGenErrMsg');
         const assn_ID = fields.assn_ID.value;
         const propsContainer = document.getElementById('yamlEditorControlsContainer');
         let statusTimerHandle = null;
+        let statusStartedAt = null;
+        let statusBaseMessage = '';
         const updatePubDocStatus = (message) => {
             if (!templateRowId) return;
             showProcessingStatusInTemplateRow(
@@ -4377,16 +4981,27 @@
                 clearInterval(statusTimerHandle);
                 statusTimerHandle = null;
             }
+            statusStartedAt = null;
+            statusBaseMessage = '';
         };
         const startTimedStatus = (baseMessage) => {
-            stopTimedStatus();
-            const startedAt = Date.now();
-            updatePubDocStatus(`${baseMessage} (0s)`);
+            statusBaseMessage = baseMessage;
+            if (statusStartedAt === null) {
+                statusStartedAt = Date.now();
+            }
+            const updateElapsedStatus = () => {
+                const elapsedSecs = Math.max(0, Math.floor((Date.now() - statusStartedAt) / 1000));
+                updatePubDocStatus(`${statusBaseMessage} (${elapsedSecs}s)`);
+            };
+            updateElapsedStatus();
+            if (statusTimerHandle) {
+                return;
+            }
             statusTimerHandle = setInterval(() => {
-                const elapsedSecs = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
-                updatePubDocStatus(`${baseMessage} (${elapsedSecs}s)`);
+                updateElapsedStatus();
             }, 1000);
         };
+        window._publishStartTimedStatus = startTimedStatus;
 
         try {
             updatePubDocStatus('Saving settings...');
@@ -4417,8 +5032,11 @@
 
             // Step 2.5: Enhanced Author Mode Integration with genDoc2()
             const currentMode = getCurrentModeForStorage();
+            const publicationRow = document.querySelector(`tr[data-pub-name="${templateName}"]`);
+            const customizedPublication = publicationRow?.dataset.customized !== 'false' &&
+                publicationRow?.dataset.customize !== 'false';
             console.log(`🚀 PUBDOC: Current mode check: ${currentMode}, isTemplateSpecificCall: ${isTemplateSpecificCall}`);
-            if (currentMode === 'author') {
+            if (currentMode === 'author' && customizedPublication) {
                 console.log("🎭 Author Mode Test Publish: Using enhanced genDoc2() pipeline");
                 updatePubDocStatus('Preparing test profile...');
 
@@ -4441,11 +5059,30 @@
 
                 console.log(`📋 Using test profile for validation: ${selectedProfile.filename || 'Selected Profile'}`);
                 console.log(`🆔 Extracted association ID for template processing: ${testProfileAssociationID}`);
+                const templateIdForLegal = String(templateRowId || templateName || '').replace(/[^a-zA-Z0-9]/g, '_');
+                const legalOptCheckboxForGeneration = document.getElementById(`legalOpt_${templateIdForLegal}`);
+                const legalOptimizationEnabledForGeneration = !legalOptCheckboxForGeneration?.disabled && (typeof aiOptimizationEnabled === 'boolean' ?
+                    aiOptimizationEnabled :
+                    !!legalOptCheckboxForGeneration && legalOptCheckboxForGeneration.checked);
+                console.log('🔧 Legal optimization handoff:', {
+                    templateName,
+                    templateRowId,
+                    checkboxId: `legalOpt_${templateIdForLegal}`,
+                    checkboxFound: !!legalOptCheckboxForGeneration,
+                    checked: legalOptCheckboxForGeneration ? legalOptCheckboxForGeneration.checked : null,
+                    explicitOverride: aiOptimizationEnabled,
+                    enabled: legalOptimizationEnabledForGeneration
+                });
 
                 try {
+                    const assemblyCache = await requestPublicationAssemblyCache(
+                        selectedPublication.markdownFile, legalOptimizationEnabledForGeneration, preparationState
+                    );
                     // Load template content (or use pre-processed content from validation)
                     let templateContent;
-                    if (preProcessedContent) {
+                    if (assemblyCache.cacheHit) {
+                        updatePubDocStatus('Reusing unchanged prepared content...');
+                    } else if (preProcessedContent) {
                         console.log(`✅ Using pre-processed content from validation (${preProcessedContent.length} chars) - skipping reload`);
                         templateContent = preProcessedContent;
                         updatePubDocStatus('Using prepared content...');
@@ -4470,15 +5107,22 @@
                         console.log('🔄 Manually reset included files registry (fallback)');
                     }
 
-                    // Use enhanced genDoc2() with author mode options  
-                    startTimedStatus('Processing includes and expressions...');
-                    const genResult = await genDoc2(templateFolderPath, templateContent, null, {
-                        isAuthorMode: true,
-                        selectedProfile: selectedProfile,
-                        validationMode: true, // Always do validation first
-                        skipPreValidation: !!preProcessedContent // Avoid duplicate base-template validation when already validated above
-                    });
-                    stopTimedStatus();
+                    // Use enhanced genDoc2() with author mode options
+                    startTimedStatus(assemblyCache.cacheHit ?
+                        'Reusing unchanged prepared content...' :
+                        'Assembling components and evaluating expressions...');
+                    const genResult = assemblyCache.cacheHit ? {
+                            success: true,
+                            processedContent: assemblyCache.processedContent
+                        } :
+                        await genDoc2(templateFolderPath, templateContent, null, {
+                            isAuthorMode: true,
+                            publicationEntryPath: selectedPublication.markdownFile,
+                            selectedProfile: selectedProfile,
+                            aiEnhanceEnabled: legalOptimizationEnabledForGeneration,
+                            validationMode: true, // Always do validation first
+                            skipPreValidation: !!preProcessedContent // Avoid duplicate base-template validation when already validated above
+                        });
 
                     if (!genResult.success && genResult.errorType === 'TEMPLATE_VALIDATION_FAILED') {
                         // Template has errors - always show detailed error information
@@ -4499,10 +5143,36 @@
                                 </button>
                             </div>
                         `;
-                        throw new Error(genResult.message || 'Template validation failed.');
+                        const validationError = new Error(genResult.message || 'Template validation failed.');
+                        validationError.errorType = genResult.errorType;
+                        validationError.includeErrors = genResult.includeErrors || [];
+                        validationError.expressionErrors = genResult.expressionErrors || [];
+                        validationError.detailsRendered = true;
+                        throw validationError;
                     }
 
                     if (genResult.success) {
+                        assertPublicationPreparationState(assemblyCache);
+                        if (typeof genResult.processedContent !== 'string') {
+                            throw new Error('Template generation did not produce publishable content.');
+                        }
+                        const emptyBody = genResult.processedContent.trim() === '';
+                        if (emptyBody) {
+                            const coverSettings = ['pdf', 'html'].includes(selectedPublication.format) ?
+                                await loadYamlData(assn_ID, templateName, selectedPublication.markdownFile, true) :
+                                null;
+                            if (!coverSettings || coverSettings.cover_enabled === false ||
+                                !(coverSettings.cover_output_svg || coverSettings.cover_template)) {
+                                throw new Error('Template generation did not produce publishable content. For a cover-only publication, select PDF or HTML, enable the cover in Publication Properties, and save it in Cover Builder.');
+                            }
+                        }
+                        // Cover-only publications have no assembled body to cache; the converter validates the saved artwork.
+                        if (!assemblyCache.cacheHit && !emptyBody) {
+                            await requestPublicationAssemblyCache(
+                                selectedPublication.markdownFile, legalOptimizationEnabledForGeneration,
+                                assemblyCache, genResult.processedContent
+                            );
+                        }
                         // Template validation passed
                         console.log("✅ Template validation passed, proceeding with conversion");
                         startTimedStatus(`Converting to ${String(selectedPublication.format || '').toUpperCase()}...`);
@@ -4527,13 +5197,13 @@
 
                         // 🚀 UNIFIED PIPELINE: Both Test & Debug and Test Publish now use the same enhanced conversion
 
-                        const convertResult = await convertProcessedTemplate(genResult.processedContent, selectedPublication, testProfileAssociationID, errMsgEl);
-                        stopTimedStatus();
+                        const convertResult = await convertProcessedTemplate(genResult.processedContent, selectedPublication, testProfileAssociationID, errMsgEl, assemblyCache);
 
                         if (convertResult.success) {
                             console.log("🎉 Template conversion successful - proceeding with preview setup");
+                            stopTimedStatus();
                             updatePubDocStatus('Preparing preview...');
-                            await addDocumentPreviewForAuthorMode(convertResult, selectedPublication, errMsgEl, isTemplateSpecificCall);
+                            await addDocumentPreviewForAuthorMode(convertResult, selectedPublication, errMsgEl, isTemplateSpecificCall, previewWindow);
 
                             if (!isTemplateSpecificCall) {
                                 // Test & Debug: Package button available in template row
@@ -4547,7 +5217,7 @@
                             const failMsg = convertResult.message || 'Document conversion failed — no output file was produced.';
                             if (errMsgEl) {
                                 errMsgEl.innerHTML = `<div class="alert alert-danger" style="background-color:#f8d7da;border:1px solid #f5c6cb;padding:15px;border-radius:4px;margin:10px 0;">
-                                    <strong>❌ Conversion Failed</strong><br>${failMsg}
+                                    <strong>❌ Conversion Failed</strong><br>${escapeHtml(failMsg)}
                                 </div>`;
                             }
                             throw new Error(failMsg); // propagates to handleTestPublishTemplate catch → shows ❌ status
@@ -4566,10 +5236,10 @@
                     stopTimedStatus();
                     console.error("Error in author mode template processing:", templateError);
 
-                    errMsgEl.innerHTML = `
+                    if (!templateError.detailsRendered) errMsgEl.innerHTML = `
                         <div class="alert alert-danger" style="background-color: #f8d7da; border: 1px solid #f5c6cb; padding: 15px; border-radius: 4px; margin: 10px 0;">
                             <strong>❌ Template Processing Error</strong><br>
-                            ${templateError.message}
+                            ${escapeHtml(templateError.message)}
                         </div>
                     `;
 
@@ -4592,10 +5262,9 @@
                     errMsgEl,
                     templateName
                 );
-                stopTimedStatus();
 
                 if (!result.success) {
-                    errMsgEl.innerHTML += `<b>Error publishing ${selectedPublication.name}:</b> ${result.message}<br>`;
+                    errMsgEl.innerHTML += `<b>Error publishing ${escapeHtml(selectedPublication.name)}:</b> ${escapeHtml(result.message)}<br>`;
                     throw new Error(result.message || `Error publishing ${selectedPublication.name}.`);
                 } else {
                     // SUCCESS: Conversion passed
@@ -4615,15 +5284,15 @@
                         enablePackagePublishTab();
 
                         // Show success message with preview options but no packaging info
-                        await addDocumentPreviewForAuthorMode(result, selectedPublication, errMsgEl, isTemplateSpecificCall);
+                        stopTimedStatus();
+                        updatePubDocStatus('Preparing preview...');
+                        await addDocumentPreviewForAuthorMode(result, selectedPublication, errMsgEl, isTemplateSpecificCall, previewWindow);
 
                     } else {
-                        // Normal mode: Create embedded preview containers same as author mode
                         console.log("Publish successful - creating preview/download interface for normal mode");
-
-                        // 🎯 UX ENHANCEMENT: Normal mode now gets same embedded preview containers as author mode
-                        // This provides consistent preview experience for all users
-                        await addDocumentPreviewForAuthorMode(result, selectedPublication, errMsgEl, isTemplateSpecificCall);
+                        stopTimedStatus();
+                        updatePubDocStatus('Preparing preview...');
+                        await addDocumentPreviewForAuthorMode(result, selectedPublication, errMsgEl, isTemplateSpecificCall, previewWindow);
                     }
 
                     return {
@@ -4637,15 +5306,15 @@
             } catch (convError) {
                 stopTimedStatus();
                 console.error(`Error converting ${selectedPublication.name}:`, convError);
-                errMsgEl.innerHTML += `<b>Error publishing ${selectedPublication.name}:</b> ${convError.message}<br>`;
+                errMsgEl.innerHTML += `<b>Error publishing ${escapeHtml(selectedPublication.name)}:</b> ${escapeHtml(convError.message)}<br>`;
                 throw convError;
             }
 
         } catch (error) {
             stopTimedStatus();
             console.error("Error in pubDoc:", error);
-            if (errMsgEl) {
-                errMsgEl.innerHTML += `<b>Publishing failed: ${error.message}</b><br>`;
+            if (errMsgEl && !error.detailsRendered) {
+                errMsgEl.innerHTML += `<b>Publishing failed: ${escapeHtml(error.message)}</b><br>`;
             }
             throw error;
         }
@@ -4658,6 +5327,7 @@
 
     // Initialize validation tracking on page load
     window.validatedTemplates = new Map();
+    window.validationTrackingPending = false;
     window.currentTemplateBeingEdited = null;
 
     function getValidationStorageKeyForCurrentMode() {
@@ -4665,22 +5335,31 @@
         return `hoakit_validated_templates_${mode}`;
     }
 
-    // Load validation state from localStorage on page load
+    // Load mode-scoped validation state and verify its files before reuse.
     function initializeValidationTracking() {
         try {
             const modeKey = getValidationStorageKeyForCurrentMode();
-            const stored = localStorage.getItem(modeKey);
+            let stored = HOAWorkspaceStorage.getItem(modeKey);
+
+            // Existing author sessions stored this map in sessionStorage.
+            if (!stored && modeKey === 'hoakit_validated_templates_author') {
+                const account = String(window.HOA_WORKSPACE_BOOTSTRAP.account || 'guest');
+                const legacyKey = `hoa.workspace.v1:${account}:author:${modeKey}`;
+                stored = sessionStorage.getItem(legacyKey);
+                if (stored) HOAWorkspaceStorage.setItem(modeKey, stored);
+                sessionStorage.removeItem(legacyKey);
+            }
 
             // One-time backward compatibility: migrate legacy shared key into
             // the current mode-scoped key, then stop using the shared key.
             if (!stored) {
-                const legacy = localStorage.getItem('hoakit_validated_templates');
+                const legacy = HOAWorkspaceStorage.getItem('hoakit_validated_templates');
                 if (legacy) {
-                    localStorage.setItem(modeKey, legacy);
+                    HOAWorkspaceStorage.setItem(modeKey, legacy);
                 }
             }
 
-            const modeStored = localStorage.getItem(modeKey);
+            const modeStored = HOAWorkspaceStorage.getItem(modeKey);
 
             if (modeStored) {
                 const data = JSON.parse(modeStored);
@@ -4688,17 +5367,60 @@
             } else {
                 window.validatedTemplates = new Map();
             }
+            window.validationTrackingPending = window.validatedTemplates.size > 0;
         } catch (error) {
             console.warn('PERSISTENCE ERROR: Error loading validation tracking state:', error);
             window.validatedTemplates = new Map();
+            window.validationTrackingPending = false;
         }
     }
 
-    // Save validation state to localStorage
+    async function verifyValidationTracking() {
+        const tracked = window.validatedTemplates;
+        if (!(tracked instanceof Map) || tracked.size === 0) {
+            window.validationTrackingPending = false;
+            return;
+        }
+        window.validationTrackingPending = true;
+        const checks = new Map();
+        const modified = (path, timestamp) => {
+            const key = JSON.stringify([path, timestamp]);
+            if (!checks.has(key)) checks.set(key, checkFileModificationTime(path, timestamp));
+            return checks.get(key);
+        };
+        const entries = Array.from(tracked.entries());
+        const stale = await Promise.all(entries.map(async ([path, record]) => {
+            if (record?.validated !== true) return null;
+            if (!Number.isFinite(record.timestamp) || record.timestamp <= 0) return {stale: true};
+            if (!record.isIncludedFile && !Array.isArray(record.dependencies)) return {stale: true};
+            const folder = normalizeValidationPath(path).split('/')[0];
+            const dependencies = Array.isArray(record.dependencies) ?
+                record.dependencies.map(dependency => resolveValidationIncludePath(folder, dependency)) : [];
+            const paths = [path, ...dependencies];
+            const results = await Promise.all(paths.map(dependency => modified(dependency, record.timestamp)));
+            return {stale: results.some(Boolean), dependencies};
+        }));
+        if (window.validatedTemplates !== tracked) return;
+        let changed = false;
+        entries.forEach(([path, record], index) => {
+            if (stale[index]?.stale && tracked.get(path) === record) {
+                tracked.delete(path);
+                changed = true;
+            } else if (stale[index] && tracked.get(path) === record && Array.isArray(record.dependencies) &&
+                record.dependencies.some((dependency, i) => dependency !== stale[index].dependencies[i])) {
+                tracked.set(path, {...record, dependencies: stale[index].dependencies});
+                changed = true;
+            }
+        });
+        window.validationTrackingPending = false;
+        if (changed) saveValidationTracking();
+    }
+
+    // Save validation state to mode-scoped storage.
     function saveValidationTracking() {
         try {
             const data = Object.fromEntries(window.validatedTemplates);
-            localStorage.setItem(getValidationStorageKeyForCurrentMode(), JSON.stringify(data));
+            HOAWorkspaceStorage.setItem(getValidationStorageKeyForCurrentMode(), JSON.stringify(data));
             console.log('💾 Saved validation tracking state:', data);
         } catch (error) {
             console.warn('Error saving validation tracking state:', error);
@@ -4738,6 +5460,12 @@
         return p;
     }
 
+    function resolveValidationIncludePath(templateFolder, includePath) {
+        const folder = normalizeValidationPath(templateFolder);
+        const path = normalizeValidationPath(includePath).replace(/^\.\/+/, '');
+        return path.startsWith(folder + '/') ? path : `${folder}/${path}`;
+    }
+
     // Mark a template as validated
     async function markTemplateAsValidated(templatePath, includedFiles = []) {
         if (!templatePath) return;
@@ -4751,7 +5479,8 @@
             validated: true,
             errorCount: 0,
             timestamp: Date.now(),
-            validatedBy: 'test-publish'
+            validatedBy: 'test-publish',
+            dependencies: includedFiles.map(normalizeValidationPath)
         });
 
         // Also mark all included files as validated
@@ -4820,7 +5549,7 @@
         console.log(`🔍 CHECKING TEMPLATE VALIDATION: ${templatePath}`);
         if (!templatePath) return false;
 
-        if (!window.validatedTemplates) {
+        if (!window.validatedTemplates || window.validationTrackingPending) {
             return false;
         }
 
@@ -4845,7 +5574,7 @@
             const now = Date.now();
             const minIntervalMs = 3000;
             if (now - lastCheck < minIntervalMs) {
-                const isValid = validation && validation.validated === true;
+                const isValid = !!validation && validation.validated === true;
                 return isValid;
             }
             window._validationModCheckTimes.set(templatePath, now);
@@ -4853,6 +5582,9 @@
             // Check file modification time via server (async - fire and forget for cache cleanup)
             checkFileModificationTime(templatePath, validation.timestamp)
                 .then(isModified => {
+                    if (isModified && window.validatedTemplates.get(templatePath) !== validation &&
+                        window.validatedTemplates.get(normalizedPath) !== validation &&
+                        window.validatedTemplates.get(prefixedPath) !== validation) return;
                     if (isModified) {
                         console.log(`🚨 CACHE INVALIDATION: Template modified since validation, clearing cache entry`);
                         // Remove from cache - all possible path formats
@@ -4861,6 +5593,7 @@
                         window.validatedTemplates.delete(prefixedPath);
                         // Save updated cache
                         saveValidationTracking();
+                        refreshSpecificTemplateValidation(normalizedPath);
                         console.log(`🔄 CACHE CLEARED: Template will be re-validated on next check`);
                     } else {
                         console.log(`✅ CACHE VALID: Template has not been modified since validation`);
@@ -4869,17 +5602,22 @@
                 .catch(error => {
                     console.log(`⚠️ CACHE CHECK ERROR: Could not check file modification time, invalidating cache to be safe:`, error);
                     // On error, invalidate cache to be safe
-                    window.validatedTemplates.delete(templatePath);
-                    window.validatedTemplates.delete(normalizedPath);
-                    window.validatedTemplates.delete(prefixedPath);
-                    saveValidationTracking();
+                    if (window.validatedTemplates.get(templatePath) === validation ||
+                        window.validatedTemplates.get(normalizedPath) === validation ||
+                        window.validatedTemplates.get(prefixedPath) === validation) {
+                        window.validatedTemplates.delete(templatePath);
+                        window.validatedTemplates.delete(normalizedPath);
+                        window.validatedTemplates.delete(prefixedPath);
+                        saveValidationTracking();
+                        refreshSpecificTemplateValidation(normalizedPath);
+                    }
                 });
 
             // For immediate response, we'll trust the cache for this call
             // but the async check above will clean it up if the file was modified
         }
 
-        const isValid = validation && validation.validated === true;
+        const isValid = !!validation && validation.validated === true;
 
         console.log(`PATH NORMALIZATION: Template validation check for "${templatePath}"`, {
             originalPath: templatePath,
@@ -4902,7 +5640,7 @@
         console.log(`🔍 FILE MODIFICATION CHECK: Checking ${templatePath} against timestamp ${validationTimestamp}`);
 
         try {
-            const response = await fetch('/docs_factory/utilities/file_functions.php', {
+            const response = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
@@ -4972,6 +5710,14 @@
                 console.log(`✅ Found and deleted validation key: ${pathVar}`);
             }
         }
+        for (const [path, record] of window.validatedTemplates) {
+            if (Array.isArray(record?.dependencies) &&
+                record.dependencies.some(dependency => normalizeValidationPath(dependency) === normalizedPath)) {
+                window.validatedTemplates.delete(path);
+                removedKeys.push(path);
+                deletedCount++;
+            }
+        }
 
         if (window.HOA_CONFIG?.debug) {
             console.log('🧪 Validation invalidation trace:', {
@@ -4987,7 +5733,9 @@
             updatePackagePublishTabState();
 
             // Use targeted refresh for better performance
-            await refreshSpecificTemplateValidation(normalizedPath);
+            for (const path of new Set([normalizedPath, ...removedKeys])) {
+                await refreshSpecificTemplateValidation(normalizeValidationPath(path));
+            }
 
             console.log(`❌ Template validation invalidated: ${foundKey} (${deletedCount} entries removed)`);
         } else {
@@ -5142,18 +5890,9 @@
         const templateRow = document.querySelector(`tr[data-pub-name="${templateName}"]`);
         if (!templateRow) return null;
 
-        // In the new template row approach, get the selected file from row data
-        const selectedMdFile = templateRow.dataset.selectedMdFile;
-        const files = [];
-        if (selectedMdFile) {
-            // Extract just the filename from the path  
-            const fileName = selectedMdFile.split('/').pop();
-            files.push({
-                name: fileName
-            });
-        }
-
-        return files;
+        return Array.from(templateRow.querySelectorAll('.file-validation-badge[data-file-path]'), badge => ({
+            name: badge.getAttribute('data-file-path').slice(templateName.length + 1)
+        }));
     }
 
     /**
@@ -5327,7 +6066,7 @@
                 const templateFolder = selectedPath.split('/')[0] || '';
                 const includeSet = window.templateIncludedFiles?.get(templateFolder) || new Set();
                 const includePaths = Array.from(includeSet)
-                    .map(file => (String(file).includes('/') ? String(file) : `${templateFolder}/${file}`));
+                    .map(file => resolveValidationIncludePath(templateFolder, file));
                 const pathsToVerify = [selectedPath, ...includePaths];
 
                 // Validate staleness synchronously before trusting a cached pass.
@@ -5337,7 +6076,10 @@
 
                     for (const path of pathsToVerify) {
                         const entry = getValidationEntry(path);
-                        if (!entry || !entry.timestamp) continue;
+                        if (!entry || entry.validated !== true || !entry.timestamp) {
+                            staleDetected = true;
+                            break;
+                        }
                         const isModified = await checkFileModificationTime(path, entry.timestamp);
                         if (isModified) {
                             staleDetected = true;
@@ -5425,10 +6167,14 @@
             console.log('📄 Template loaded successfully');
             console.log('📁 Template folder path:', templateFolderPath);
 
+            const templateFolder = (selectedTemplate.selectedMdFile || '').split('/')[0] || '';
+            updateValidationProgress('loading publication settings');
+            if (!await loadPublicationMetadata(templateFolder, selectedTemplate.selectedMdFile)) {
+                throw new Error('Could not load publication metadata and settings for validation. See the console for details.');
+            }
+
             // LEGACY MODEL (restored): precheck included files individually,
             // and only recheck files that are invalid or modified.
-            const templateFolder = (selectedTemplate.selectedMdFile || '').split('/')[0] || '';
-
             const getValidationEntry = (path) => {
                 if (!window.validatedTemplates || !path) return null;
                 const normalizedPath = path.startsWith('templates/') ? path.substring('templates/'.length) : path;
@@ -5442,8 +6188,9 @@
             const extractIncludeFileNames = (content) => {
                 const out = [];
                 const re = /\{(include|includeOnce|require|requireOnce)\(\s*["']([^"']+)["']\s*\)\}/g;
+                const searchable = maskFencedCodeForScanning(String(content || ''));
                 let m;
-                while ((m = re.exec(String(content || ''))) !== null) {
+                while ((m = re.exec(searchable)) !== null) {
                     out.push(String(m[2] || '').trim());
                 }
                 return out;
@@ -5488,7 +6235,7 @@
             }
             window.templateIncludedFiles.set(templateFolder, discoveredIncludes);
 
-            const includePaths = Array.from(discoveredIncludes).map(fileName => `${templateFolder}/${fileName}`);
+            const includePaths = Array.from(discoveredIncludes).map(fileName => resolveValidationIncludePath(templateFolder, fileName));
             Logger.debug(`📌 Include-chain precheck: discovered ${includePaths.length} include file(s).`);
             updateValidationProgress(`include chain discovered (${includePaths.length} file${includePaths.length === 1 ? '' : 's'})`);
 
@@ -5742,14 +6489,18 @@
                 let match;
                 let placeholderIndex = 0;
 
-                while ((match = includeRegex.exec(templateContent)) !== null) {
+                while ((match = includeRegex.exec(maskFencedCodeForScanning(templateContent))) !== null) {
                     const placeholder = `__INCLUDE_PLACEHOLDER_${placeholderIndex}__`;
                     includePatterns.push({
                         placeholder,
-                        original: match[0]
+                        original: match[0],
+                        index: match.index
                     });
-                    contentForValidation = contentForValidation.replace(match[0], placeholder);
                     placeholderIndex++;
+                }
+                for (const item of [...includePatterns].reverse()) {
+                    contentForValidation = contentForValidation.slice(0, item.index) +
+                        item.placeholder + contentForValidation.slice(item.index + item.original.length);
                 }
 
                 if (includePatterns.length > 0) {
@@ -5812,9 +6563,9 @@
                         // only report errors that are genuine syntax/logic issues.
                         const filteredErrors = primaryErrorsArray.filter(err => {
                             const errMsg = (err.message || err.error || '').toLowerCase();
-                            const isUndefinedVar = errMsg.includes("can't find variable") || 
-                                                 errMsg.includes('undefined variable') ||
-                                                 errMsg.includes('not defined');
+                            const isUndefinedVar = errMsg.includes("can't find variable") ||
+                                errMsg.includes('undefined variable') ||
+                                errMsg.includes('not defined');
                             if (isUndefinedVar) {
                                 console.log(`  ℹ️ Filtered out expected undefined variable error (will be resolved by includes): ${err.message || err.error}`);
                                 return false; // Filter out
@@ -5838,7 +6589,7 @@
                             let includeMatch;
                             const includedFilesList = [];
 
-                            while ((includeMatch = includeRegex.exec(templateContent)) !== null) {
+                            while ((includeMatch = includeRegex.exec(maskFencedCodeForScanning(templateContent))) !== null) {
                                 const includedFileName = includeMatch[2].trim();
                                 includedFilesList.push(includedFileName);
                                 console.log(`  📌 Found included file: ${includedFileName}`);
@@ -5963,7 +6714,7 @@
             let matches;
             let matchCount = 0;
 
-            while ((matches = regex.exec(currentTextContent)) !== null) {
+            while ((matches = regex.exec(maskFencedCodeForScanning(currentTextContent))) !== null) {
                 matchCount++;
                 const fullMatch = matches[0];
                 const includeFunction = matches[1]; // include, includeOnce, require, or requireOnce
@@ -6027,7 +6778,8 @@
                         }
                     }
 
-                    currentTextContent = currentTextContent.replace(fullMatch, fileContent);
+                    currentTextContent = currentTextContent.slice(0, matches.index) +
+                        markPublicationSource(fileContent, filePath) + currentTextContent.slice(matches.index + fullMatch.length);
                     Logger.debug(`🔄 AFTER REPLACE - currentTextContent length: ${currentTextContent.length} chars`);
                     includesProcessed = true;
                     includedFiles.push(filePath);
@@ -6052,7 +6804,9 @@
                     validationResult.totalErrors++;
                     validationResult.success = false;
                     // Replace with error placeholder
-                    currentTextContent = currentTextContent.replace(fullMatch, `[INCLUDE_ERROR: ${filePath} - ${includeError.message}]`);
+                    currentTextContent = currentTextContent.slice(0, matches.index) +
+                        `[INCLUDE_ERROR: ${filePath} - ${includeError.message}]` +
+                        currentTextContent.slice(matches.index + fullMatch.length);
                     regex.lastIndex = 0;
                 }
             }
@@ -6203,19 +6957,64 @@
         // Normalize templateFolderPath to end with /
         const baseUrl = templateFolderPath.endsWith('/') ? templateFolderPath : templateFolderPath + '/';
 
-        // Match Markdown image syntax:  ![alt](path)  and  ![alt](path){attrs}
-        // Capture the path portion only (group 1).
-        const imageRegex = /!\[[^\]]*\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g;
+        // Capture the destination, allowing spaces in filenames and an optional quoted title.
+        const imageRegex = /!\[[^\]]*\]\(((?:\\.|[^)])+)\)/g;
 
-        const seen = new Map();   // dedupe identical paths; key = path, value = fullMatch
+        // Pandoc treats only closed fences as code blocks. Mask them for this scan
+        // without changing the content sent to the publisher.
+        const lines = content.split(/\r\n|\n|\r/);
+        let fence = null;
+        for (let i = 0; i < lines.length; i++) {
+            let body = lines[i];
+            if (fence) {
+                for (let q = 0; q < fence.quotes; q++) {
+                    const quote = body.match(/^ {0,3}>[ \t]?/);
+                    if (!quote) {
+                        fence = null;
+                        break;
+                    }
+                    body = body.slice(quote[0].length);
+                }
+                if (fence && body.trim() && (body.match(/^ */)[0].length < fence.indent)) {
+                    fence = null;
+                }
+                if (fence) {
+                    const closing = body.match(/^( *)(`{3,}|~{3,})(.*)$/);
+                    if (closing && closing[1].length >= fence.indent &&
+                        closing[1].length <= fence.indent + 3 &&
+                        closing[2][0] === fence.marker[0] &&
+                        closing[2].length >= fence.marker.length && !closing[3].trim()) {
+                        for (let j = fence.start; j <= i; j++) lines[j] = '';
+                        fence = null;
+                    }
+                    continue;
+                }
+            }
+            const opening = lines[i].match(/^((?: {0,3}>[ \t]?)*)( *)(?:([-+*]|\d{1,9}[.)])([ \t]+))?(`{3,}|~{3,})(.*)$/);
+            if (opening && !(opening[5][0] === '`' && opening[6].includes('`'))) {
+                const indent = opening[2].length;
+                fence = {
+                    start: i,
+                    marker: opening[5],
+                    quotes: (opening[1].match(/>/g) || []).length,
+                    indent: opening[3] ? indent + opening[3].length + opening[4].length : (indent >= 4 ? indent : 0)
+                };
+            }
+        }
+        const imageContent = lines.join('\n');
+
+        const seen = new Map(); // dedupe identical paths; key = path, value = fullMatch
         let m;
-        while ((m = imageRegex.exec(content)) !== null) {
-            const rawPath = m[1].trim();
+        while ((m = imageRegex.exec(imageContent)) !== null) {
+            const rawPath = m[1].trim()
+                .replace(/\s+(?:"(?:\\.|[^"])*"|'(?:\\.|[^'])*')$/, '')
+                .replace(/^<|>$/g, '')
+                .replace(/\\([\\() ])/g, '$1');
             // Skip absolute URLs, data URIs, fragment-only refs, and empty
             if (!rawPath ||
                 /^(?:https?:|data:|file:|mailto:)/i.test(rawPath) ||
                 rawPath.startsWith('#') ||
-                rawPath.startsWith('{')) {       // unresolved expression — Phase 2 will report
+                rawPath.startsWith('{')) { // unresolved expression — Phase 2 will report
                 continue;
             }
             if (!seen.has(rawPath)) {
@@ -6231,16 +7030,33 @@
         const results = await Promise.all(Array.from(seen.entries()).map(async ([path, fullMatch]) => {
             // Build URL:  base + path  (URL-encode path segments but keep slashes)
             const encodedPath = path.split('/').map(encodeURIComponent).join('/');
-            const url = baseUrl + encodedPath;
+            // Sections share the publication's root images-md folder, as in publishing.
+            const publicationRoot = baseUrl.match(/^(.*\/(?:templates|documents)\/[^/]+\/)/)?.[1];
+            const imageBase = /^images-md\//.test(path) && publicationRoot ? publicationRoot : baseUrl;
+            const url = window.HOASharedContent?.libraryImageValidationUrl(baseUrl, path) ?? (imageBase + encodedPath);
             try {
-                const resp = await fetch(url, { method: 'HEAD', cache: 'no-store' });
-                return { path, fullMatch, ok: resp.ok };
+                const resp = await hoaFetch(url, {
+                    method: 'HEAD',
+                    cache: 'no-store'
+                });
+                return {
+                    path,
+                    fullMatch,
+                    ok: resp.ok
+                };
             } catch (e) {
-                return { path, fullMatch, ok: false };
+                return {
+                    path,
+                    fullMatch,
+                    ok: false
+                };
             }
         }));
 
-        return results.filter(r => !r.ok).map(r => ({ path: r.path, fullMatch: r.fullMatch }));
+        return results.filter(r => !r.ok).map(r => ({
+            path: r.path,
+            fullMatch: r.fullMatch
+        }));
     }
 
     // Helper function to set up profile data for validation (similar to Test & Debug)
@@ -6451,7 +7267,7 @@
                     // Get included files from the existing tracking system
                     const templateFolder = validationFilePath.split('/')[0];
                     const includedFilesSet = window.templateIncludedFiles?.get(templateFolder);
-                    const includedFilesList = includedFilesSet ? Array.from(includedFilesSet).map(fileName => `${templateFolder}/${fileName}`) : [];
+                    const includedFilesList = includedFilesSet ? Array.from(includedFilesSet).map(fileName => resolveValidationIncludePath(templateFolder, fileName)) : [];
 
                     await markTemplateAsValidated(validationFilePath, includedFilesList);
                     console.log(`✅ Test Publish: Marked ${validationFilePath} as validated (no errors found)`);
@@ -6474,7 +7290,7 @@
 
                 // Invalidate only included files explicitly flagged with errors.
                 for (const fileName of errorFileNames) {
-                    const fullPath = String(fileName).includes('/') ? String(fileName) : `${templateFolder}/${fileName}`;
+                    const fullPath = resolveValidationIncludePath(templateFolder, fileName);
                     if (typeof invalidateTemplate === 'function') {
                         await invalidateTemplate(fullPath);
                         console.log(`  ❌ File invalidated: ${fullPath}`);
@@ -6538,7 +7354,6 @@
         // Extract templateId from selectedTemplate
         const templateName = selectedTemplate.publicationName || selectedTemplate.selectedMdFile?.split('/')[0] || 'unknown';
         const templateId = templateName.replace(/[^a-zA-Z0-9]/g, '_');
-
         console.log('🎯 Redirecting validation errors to template row:', templateId);
 
         // Hide the global validation error section since we're now using template rows
@@ -6788,7 +7603,7 @@
                 setTimeout(async () => {
                     try {
                         // Re-check current file after tab switch using correct method
-                        const currentFileAfterSwitch = sessionStorage.getItem("currentPathFile") || window.currentPathFile || null;
+                        const currentFileAfterSwitch = HOAWorkspaceStorage.getItem("currentPathFile") || window.currentPathFile || null;
 
                         if (currentFileAfterSwitch !== targetFile) {
                             console.log(`📄 Loading template file: ${targetFile}`);
@@ -7031,7 +7846,7 @@
             // Cache-bust to avoid stale template content during Test Publish
             formData.append('cacheBust', Date.now());
 
-            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData,
                 cache: 'no-store',
@@ -7125,17 +7940,22 @@
         return `${normalizedBase}docs_factory/authorfiles/${authorId}/templates/${folderName}`;
     }
 
-    async function convertProcessedTemplate(processedContent, selectedPublication, assn_ID, errMsgEl) {
+    async function convertProcessedTemplate(processedContent, selectedPublication, assn_ID, errMsgEl, preparationState = null) {
+        let tempFilePath = null;
+        let tempFileName = null;
+        let fileDetails = null;
+        let renamingSuccessful = false;
+        let temporarySaved = false;
         try {
             // For Test Publish in Author Mode, create temporary file WITHOUT overwriting original
             // This prevents the original template from being replaced with evaluated content
-            const fileDetails = getFileDetails(selectedPublication.markdownFile);
+            fileDetails = getFileDetails(selectedPublication.markdownFile);
             const originalBaseName = fileDetails.baseName; // e.g., "Directors Handbook"
             const originalExtension = fileDetails.extension; // e.g., ".md" (includes dot)
 
-            // Use customized filename that won't overwrite original template
-            const tempFileName = `Customized_${originalBaseName}${originalExtension}`;
-            const tempFilePath = `${fileDetails.dirName}/${tempFileName}`;
+            const nonce = crypto.randomUUID().replace(/-/g, '');
+            tempFileName = `temp_hoakit_${nonce}_${originalBaseName}${originalExtension}`;
+            tempFilePath = `${fileDetails.dirName}/${tempFileName}`;
 
             console.log(`📄 Test Publish: Using customized filename: ${tempFileName} (preserving original)`);
 
@@ -7145,8 +7965,10 @@
             formData.append('assn_ID', assn_ID);
             formData.append('pathFile', tempFilePath);
             formData.append('content', processedContent);
+            formData.append('testPublishTemporary', 'true');
+            appendExplicitModeFlags(formData, true);
 
-            const saveResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const saveResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData
             });
@@ -7155,6 +7977,7 @@
             if (!saveResult.success) {
                 throw new Error(`Failed to save processed template: ${saveResult.message}`);
             }
+            temporarySaved = true;
 
             console.log(`✅ Processed template saved to: ${tempFilePath}`);
 
@@ -7165,13 +7988,14 @@
                 tempFilePath,
                 selectedPublication.format,
                 errMsgEl,
-                selectedPublication.name // Pass template name to suppress global status messages
+                selectedPublication.name, // Pass template name to suppress global status messages
+                selectedPublication.markdownFile,
+                preparationState
             );
 
             Logger.debug(`convertProcessedTemplate result:`, convertResult);
 
             // If conversion successful, rename output file to use original base name
-            let renamingSuccessful = false;
             if (convertResult.success && convertResult.outputFile) {
                 try {
                     Logger.debug(`Attempting to rename output file: ${convertResult.outputFile}`);
@@ -7189,38 +8013,36 @@
                     Logger.verbose(`Output file renamed successfully to: ${renamedFile}`);
                 } catch (renameError) {
                     Logger.error('Failed to rename output file to original base name:', renameError.message);
-                    Logger.warn('Keeping temporary output file due to rename failure');
-                    // Don't fail the entire operation for rename issues, but log the error
+                    throw new Error(`The new document was generated, but its final output could not be saved: ${renameError.message}`);
                 }
             }
-
-            // Clean up temporary files and artifacts (original template is preserved)
-            setTimeout(async () => {
-                try {
-                    // Clean up the main temporary markdown file
-                    const deleteFormData = new FormData();
-                    deleteFormData.append('action', 'deleteFile');
-                    deleteFormData.append('assn_ID', assn_ID);
-                    deleteFormData.append('pathFile', tempFilePath);
-
-                    await fetch("<?php echo $url_path_file_utils; ?>", {
-                        method: 'POST',
-                        body: deleteFormData
-                    });
-                    Logger.debug(`Cleaned up temporary file: ${tempFilePath} (original template preserved)`);
-
-                    // Also clean up any RMarkdown companion files/directories with temporary names
-                    await cleanupRMarkdownArtifacts(assn_ID, fileDetails.dirName, tempFileName, selectedPublication.format, renamingSuccessful);
-
-                } catch (e) {
-                    Logger.warn('Failed to clean up temporary files:', e.message);
-                }
-            }, 5000); // Clean up after 5 seconds
 
             return convertResult;
 
         } catch (error) {
             throw new Error(`Error converting processed template: ${error.message}`);
+        } finally {
+            if (temporarySaved) {
+                try {
+                    const deleteFormData = new FormData();
+                    deleteFormData.append('action', 'deleteFile');
+                    deleteFormData.append('assn_ID', assn_ID);
+                    deleteFormData.append('pathFile', tempFilePath);
+                    appendExplicitModeFlags(deleteFormData, true);
+
+                    const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
+                        method: 'POST',
+                        body: deleteFormData
+                    });
+                    const result = await response.json();
+                    if (!response.ok || !result.success) {
+                        Logger.warn(`Failed to clean up temporary file ${tempFilePath}: ${result.message || 'Unknown error'}`);
+                    }
+                } catch (e) {
+                    Logger.warn('Failed to clean up temporary file:', e.message);
+                }
+                await cleanupRMarkdownArtifacts(assn_ID, fileDetails.dirName, tempFileName, selectedPublication.format, renamingSuccessful);
+            }
         }
     }
 
@@ -7228,12 +8050,12 @@
      * Rename the converted output file to use the original template's base name
      * This ensures that output files use the clean base name instead of temporary names
      */
-    async function renameOutputFileToOriginalBaseName(assn_ID, currentOutputFile, originalBaseName, format, dirName) {
+    async function renameOutputFileToOriginalBaseName(assn_ID, currentOutputFile, originalBaseName, format, dirName, authorModeOverride = null, publicationEntryFile = '') {
         try {
             // Check if we're in Author Mode
             const bodyIsAuthorMode = document.body.classList.contains('author-mode');
             const bodyIsNormalMode = document.body.classList.contains('normal-mode');
-            const isAuthorMode = bodyIsAuthorMode && !bodyIsNormalMode;
+            const isAuthorMode = authorModeOverride ?? (bodyIsAuthorMode && !bodyIsNormalMode);
 
             // In Author Mode, we need to use the author ID for file operations, not the test profile association ID
             const fileOperationID = isAuthorMode ? getAuthorID() : assn_ID;
@@ -7263,12 +8085,33 @@
             const currentFilePath = currentOutputFile; // Use the path as returned from convert_md.php
             const desiredFileName = `${originalBaseName}${outputExtension}`;
             const desiredFilePath = currentOutputFile.includes('/') ?
-                currentOutputFile.replace(currentFileName, desiredFileName) : desiredFileName;
+                currentOutputFile.slice(0, currentOutputFile.lastIndexOf('/') + 1) + desiredFileName : desiredFileName;
 
             // Check if the file already has the desired name (no rename needed)
             if (currentFilePath === desiredFilePath) {
                 Logger.verbose(`Output file already has correct name, skipping rename: ${desiredFilePath}`);
-                return desiredFileName;
+                return desiredFilePath;
+            }
+
+            if (/^temp_hoakit_[a-f0-9]{32}_/i.test(currentFileName)) {
+                const formData = new FormData();
+                formData.append('action', 'publishPreparedOutput');
+                formData.append('assn_ID', fileOperationID);
+                formData.append('pathFile', currentFilePath);
+                formData.append('targetPathFile', desiredFilePath);
+                if (isAuthorMode && ['pdf', 'docx'].includes(format)) {
+                    formData.append('publicationEntryFile', publicationEntryFile);
+                }
+                appendExplicitModeFlags(formData, isAuthorMode);
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || 'Cannot replace the published output.');
+                }
+                return desiredFilePath;
             }
 
             Logger.debug(`Renaming output file`, {
@@ -7294,7 +8137,8 @@
                 const checkFormData = new FormData();
                 checkFormData.append('action', 'getFileList');
                 checkFormData.append('assn_ID', fileOperationID);
-                checkFormData.append('pathDir', targetDirPath);
+                checkFormData.append('pathFile', targetDirPath + '/');
+                appendExplicitModeFlags(checkFormData, isAuthorMode);
 
                 Logger.debug(`Sending conflict check request`, {
                     action: 'getFileList',
@@ -7302,7 +8146,7 @@
                     pathDir: targetDirPath
                 });
 
-                const checkResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const checkResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: checkFormData
                 });
@@ -7325,8 +8169,9 @@
                         deleteFormData.append('action', 'deleteFile');
                         deleteFormData.append('assn_ID', fileOperationID);
                         deleteFormData.append('pathFile', desiredFilePath);
+                        appendExplicitModeFlags(deleteFormData, isAuthorMode);
 
-                        const deleteResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                        const deleteResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                             method: 'POST',
                             body: deleteFormData
                         });
@@ -7341,9 +8186,10 @@
                             const verifyFormData = new FormData();
                             verifyFormData.append('action', 'getFileList');
                             verifyFormData.append('assn_ID', fileOperationID);
-                            verifyFormData.append('pathDir', targetDirPath);
+                            verifyFormData.append('pathFile', targetDirPath + '/');
+                            appendExplicitModeFlags(verifyFormData, isAuthorMode);
 
-                            const verifyResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                            const verifyResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                                 method: 'POST',
                                 body: verifyFormData
                             });
@@ -7377,9 +8223,10 @@
                 proactiveDeleteFormData.append('action', 'deleteFile');
                 proactiveDeleteFormData.append('assn_ID', fileOperationID);
                 proactiveDeleteFormData.append('pathFile', desiredFilePath);
+                appendExplicitModeFlags(proactiveDeleteFormData, isAuthorMode);
 
                 try {
-                    const proactiveDeleteResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                    const proactiveDeleteResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                         method: 'POST',
                         body: proactiveDeleteFormData
                     });
@@ -7403,6 +8250,7 @@
             moveFormData.append('assn_ID', fileOperationID);
             moveFormData.append('pathFile', currentFilePath);
             moveFormData.append('targetPathFile', desiredFilePath);
+            appendExplicitModeFlags(moveFormData, isAuthorMode);
 
             Logger.debug(`Sending move request`, {
                 action: 'moveFile',
@@ -7411,7 +8259,7 @@
                 targetPathFile: desiredFilePath
             });
 
-            const moveResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const moveResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: moveFormData
             });
@@ -7425,7 +8273,7 @@
             }
 
             Logger.verbose(`Output file renamed to original base name: ${desiredFileName}`);
-            return desiredFileName;
+            return desiredFilePath;
 
         } catch (error) {
             Logger.error(`Failed to rename output file to original base name:`, error);
@@ -7443,13 +8291,13 @@
 
             // Common RMarkdown artifact patterns to clean up
             const artifactPatterns = [
-                `${tempBaseName}_files`, // HTML companion directory
                 `${tempBaseName}_cache`, // RMarkdown cache directory
                 `${tempBaseName}.Rmd`, // Generated RMarkdown file
                 `${tempBaseName}.tex`, // LaTeX intermediate file
                 `${tempBaseName}.log`, // LaTeX log file
                 `${tempBaseName}.aux`, // LaTeX auxiliary file
             ];
+            if (format !== 'html') artifactPatterns.push(`${tempBaseName}_files`);
 
             // Only clean up output files if renaming was successful
             if (renamingSuccessful) {
@@ -7478,8 +8326,9 @@
                     checkFormData.append('action', 'getFileList');
                     checkFormData.append('assn_ID', assn_ID);
                     checkFormData.append('pathDir', dirName);
+                    appendExplicitModeFlags(checkFormData, true);
 
-                    const checkResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                    const checkResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                         method: 'POST',
                         body: checkFormData
                     });
@@ -7496,8 +8345,9 @@
                         deleteFileData.append('action', 'deleteFile');
                         deleteFileData.append('assn_ID', assn_ID);
                         deleteFileData.append('pathFile', artifactPath);
+                        appendExplicitModeFlags(deleteFileData, true);
 
-                        const deleteResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+                        const deleteResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                             method: 'POST',
                             body: deleteFileData
                         });
@@ -7576,7 +8426,7 @@
             // Cache-bust preview fetch to avoid stale HTML reads
             formData.append('cacheBust', Date.now());
 
-            const response = await fetch('/docs_factory/utilities/file_functions.php', {
+            const response = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                 method: 'POST',
                 body: formData,
                 cache: 'no-store',
@@ -7594,6 +8444,9 @@
                 // Store package info for Package & Publish tab (don't show packaging message on Test Publish page)
                 // The packaging success message will appear on the Package & Publish tab instead
                 window.currentPackageInfo = result.package_info;
+                if (result.package_info.thumbnail_warnings?.length) {
+                    showAlert(result.package_info.thumbnail_warnings.map(escapeHtml).join('<br>'), 'Catalog thumbnail advisories', 'warning');
+                }
 
                 // Store the template that was successfully packaged for validation
                 window.lastSelectedPublication = {
@@ -7670,6 +8523,15 @@
      * Store generated file information in sessionStorage for Preview/Download buttons
      * Works for both author mode and normal mode
      */
+    function getTemplateOutputStorageKey(templateName, markdownFile, format) {
+        const entryPath = normalizeValidationPath(markdownFile);
+        if (!templateName || !entryPath || !format) {
+            throw new Error('Publication output requires a template, Markdown entry, and format.');
+        }
+        const fullEntryPath = entryPath.includes('/') ? entryPath : `${templateName}/${entryPath}`;
+        return `templateFile_${JSON.stringify([templateName, fullEntryPath, format.toLowerCase()])}`;
+    }
+
     function storeGeneratedFileInfo(convertResult, selectedPublication) {
         try {
             const format = selectedPublication.format;
@@ -7714,6 +8576,7 @@
             // Store file information in sessionStorage for Preview/Download button access
             const templateFileInfo = {
                 templateName: templateName,
+                markdownFile: selectedPublication.markdownFile,
                 format: format,
                 filePath: downloadFilePath, // Full HTTP path for preview
                 relativePath: downloadRelativePath, // Relative path for download
@@ -7721,8 +8584,8 @@
                 timestamp: Date.now()
             };
 
-            const storageKey = `templateFile_${templateName}_${format}`;
-            sessionStorage.setItem(storageKey, JSON.stringify(templateFileInfo));
+            const storageKey = getTemplateOutputStorageKey(templateName, selectedPublication.markdownFile, format);
+            HOAWorkspaceStorage.setItem(storageKey, JSON.stringify(templateFileInfo));
 
             console.log(`💾 Stored file info for ${templateName} (${format}):`, templateFileInfo);
             console.log(`🔍 Storage key: ${storageKey}`);
@@ -7736,7 +8599,7 @@
         }
     }
 
-    async function addDocumentPreviewForAuthorMode(convertResult, selectedPublication, errMsgEl, skipTableCreation = false) {
+    async function addDocumentPreviewForAuthorMode(convertResult, selectedPublication, errMsgEl, skipTableCreation = false, previewWindow = null) {
         try {
             const format = selectedPublication.format;
 
@@ -7884,7 +8747,23 @@
                 // Container will be created on-demand by ensureHtmlPreviewContainer()
             }
 
-            // Auto-trigger document preview based on format
+            if (previewWindow && ['html', 'pdf'].includes(format.toLowerCase())) {
+                if (format.toLowerCase() === 'html' && !await verifyHtmlFilesExist(filePath, fileName)) {
+                    showAlert({
+                        title: 'Preview delayed',
+                        message: 'The HTML preview is not ready. Use the Preview button when processing has finished.',
+                        type: 'warning'
+                    });
+                    return;
+                }
+                const previewUrl = HOAPreviewWindow.publicationUrl(filePath, fileName, format);
+                if (!previewWindow.show(previewUrl)) {
+                    showPopupBlockedDialog(previewUrl);
+                }
+                return;
+            }
+
+            // Retain the previous embedded-preview path for callers without a reserved window.
             setTimeout(async () => {
                 const format = selectedPublication.format.toLowerCase();
                 console.log(`🚀 Auto-triggering preview for format: ${format}`);
@@ -7939,21 +8818,20 @@
                 }
             }, 500); // Small delay to ensure DOM is ready
 
-            // Schedule file cleanup after 5 minutes (Author mode only)
-            setTimeout(() => {
-                scheduleFileCleanup(filePath, fileName);
-            }, 300000); // 5 minutes = 300,000 milliseconds
-
         } catch (error) {
             console.error("Error adding document preview:", error);
-            // Don't fail the entire process - just log the error
+            if (previewWindow) {
+                showAlert({
+                    title: 'Preview unavailable',
+                    message: `The document was published, but its preview could not be opened: ${error.message}`,
+                    type: 'warning'
+                });
+            }
         }
     }
 
-
-
     /**
-     * AUTHOR MODE ONLY: Verify HTML file and dependencies exist before preview
+     * Verify the generated HTML file is complete before preview.
      * Retries with exponential backoff to handle file system write delays
      */
     async function verifyHtmlFilesExist(filePath, fileName, maxRetries = 5) {
@@ -7982,8 +8860,9 @@
                 formData.append('action', 'openFile');
                 formData.append('assn_ID', assnID);
                 formData.append('pathFile', relativePath);
+                appendExplicitModeFlags(formData, currentMode === 'author');
 
-                const response = await fetch('/docs_factory/utilities/file_functions.php', {
+                const response = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                     method: 'POST',
                     body: formData
                 });
@@ -8278,7 +9157,7 @@
             // Cache-bust preview fetch to avoid stale HTML reads
             formData.append('cacheBust', Date.now());
 
-            const response = await fetch('/docs_factory/utilities/file_functions.php', {
+            const response = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                 method: 'POST',
                 body: formData,
                 cache: 'no-store',
@@ -8328,11 +9207,6 @@
             iframe.src = `${htmlFileUrl}?cb=${cacheBuster}`;
 
             console.log('🔍 Loaded iframe src (not srcdoc) with cache buster:', iframe.src);
-
-            // Schedule cleanup of the preview content after 5 minutes
-            setTimeout(() => {
-                schedulePreviewCleanup(filePath, fileName);
-            }, 5 * 60 * 1000); // 5 minutes
 
         } catch (error) {
             console.error('Error opening embedded HTML preview:', error);
@@ -8388,54 +9262,13 @@
 
         console.log('🔗 Opening HTML in new window:', htmlUrl);
 
-        // Open in a new window (not a tab) with specific dimensions
-        const windowFeatures = 'width=1200,height=900,menubar=yes,toolbar=yes,location=yes,status=yes,scrollbars=yes,resizable=yes';
-        const newWindow = window.open(htmlUrl, '_blank', windowFeatures);
+        const newWindow = HOAPreviewWindow.open(htmlUrl);
 
         if (!newWindow) {
             alert('Unable to open new window. Please check your popup blocker settings.');
         }
     }
 
-    /**
-     * Schedule cleanup of preview files (similar to other temporary file cleanup)
-     */
-    async function schedulePreviewCleanup(filePath, fileName) {
-        try {
-            const currentMode = getCurrentModeForStorage();
-            const authorId = getAuthorID();
-
-            if (currentMode === 'author' && authorId) {
-                const outputFile = filePath.replace(`/docs_factory/authorfiles/${authorId}/templates/`, '');
-
-                // Use the existing scheduleCleanup action if available
-                const formData = new FormData();
-                formData.append('action', 'scheduleCleanup');
-                formData.append('assn_ID', authorId);
-                // Send both parameters for compatibility. Backend normalizes to filesystem path.
-                formData.append('pathFile', outputFile);
-                formData.append('file_path', filePath);
-                formData.append('max_age', '300'); // 5 minutes
-
-                const response = await fetch('/docs_factory/utilities/file_functions.php', {
-                    method: 'POST',
-                    body: formData
-                });
-                const result = await response.json();
-
-                if (result && result.success) {
-                    console.log(`🧹 Scheduled cleanup for preview file: ${fileName}`);
-                } else {
-                    console.warn(`Warning: Could not schedule cleanup for ${fileName}`);
-                    if (result && result.error) {
-                        console.warn('Cleanup scheduling error details:', result.error);
-                    }
-                }
-            }
-        } catch (error) {
-            console.error('Error scheduling preview cleanup:', error);
-        }
-    }
 
     /**
      * Preview PDF embedded on the page using iframe
@@ -8467,8 +9300,9 @@
                 formData.append('action', 'checkFileExists');
                 formData.append('assn_ID', assnID);
                 formData.append('filePathRelative', relativePath);
+                appendExplicitModeFlags(formData, currentMode === 'author');
 
-                const response = await fetch('/docs_factory/utilities/file_functions.php', {
+                const response = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                     method: 'POST',
                     body: formData
                 });
@@ -8511,60 +9345,19 @@
                 });
             }, 100);
 
-            // For PDFs, construct proper HTTP URL since browsers need web-accessible paths
-            console.log('🔍 Loading PDF preview:', filePath);
-
-            // Convert internal file path to proper HTTP URL using current origin (avoids host mismatches)
-            const origin = window.location.origin || `${location.protocol}//${location.host}`;
-            let pdfUrl;
-            if (filePath.startsWith('/docs_factory/')) {
-                pdfUrl = origin + filePath;
-            } else {
-                // Fallback: assume it's already a proper URL
-                pdfUrl = filePath;
-            }
-
-            // Encode spaces/specials without disturbing slashes
-            pdfUrl = encodeURI(pdfUrl);
-
-            // Cache-bust the PDF URL so the browser's built-in PDF viewer always
-            // re-fetches the freshly regenerated file instead of reusing a cached
-            // response for the same URL (mirrors the HTML preview cache-buster).
-            const pdfCacheBuster = Date.now();
-            const pdfUrlBusted = pdfUrl + (pdfUrl.includes('?') ? '&' : '?') + 'cb=' + pdfCacheBuster;
-
-            console.log('🔍 Using PDF URL:', pdfUrlBusted);
-
-            // Set the PDF source with Safari-specific parameters to force controls
-            const isSafari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
-
-            if (isSafari) {
-                // Safari-specific: Add URL fragments to force PDF controls
-                iframe.src = `${pdfUrlBusted}#toolbar=1&navpanes=1&scrollbar=1&view=FitH`;
-                // Also set iframe attributes that may help Safari display controls
-                iframe.setAttribute('allowfullscreen', 'true');
-                iframe.setAttribute('webkitallowfullscreen', 'true');
-            } else {
-                // For Chrome and other browsers, use standard approach
-                iframe.src = pdfUrlBusted;
-            }
+            // Render inside the app rather than depending on a browser PDF plugin.
+            iframe.title = `PDF Preview: ${fileName}`;
+            iframe.src = HOAPreviewWindow.publicationUrl(filePath, fileName, 'pdf');
 
             // Add error handling for PDF loading
             iframe.onload = function() {
-                console.log('✅ PDF preview loaded successfully');
+                console.log('PDF preview viewer opened; rendering status is shown inside the viewer.');
             };
 
             iframe.onerror = function() {
                 console.error('❌ Error loading PDF preview');
                 iframe.src = 'data:text/html,<div style="padding: 20px; text-align: center; font-family: Arial, sans-serif; color: #dc3545;"><h3>❌ Error Loading PDF Preview</h3><p>Unable to display PDF content</p></div>';
             };
-
-            // Schedule cleanup of the preview content after 5 minutes
-            setTimeout(() => {
-                if (document.getElementById('pdf-preview-iframe')) {
-                    schedulePreviewCleanup(filePath, fileName);
-                }
-            }, 5 * 60 * 1000); // 5 minutes
 
         } catch (error) {
             console.error('Error opening embedded PDF preview:', error);
@@ -8621,7 +9414,7 @@
             formData.append('output_name', fileName.replace('.html', ''));
             formData.append('author_mode', currentMode === 'author' ? 'true' : 'false'); // Add author mode flag
 
-            const response = await fetch('/docs_factory/utilities/file_functions.php', {
+            const response = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                 method: 'POST',
                 body: formData
             });
@@ -8638,7 +9431,7 @@
                 }
 
                 // Construct the download URL from the zipFilePath
-                // Backend returns relative path like "/temp/html_pkg_xxx/file.zip"
+                // Backend returns a relative path under temp_package/html_pkg_xxx/.
                 // We need to make it web-accessible by prepending the base URL
                 let zipUrl;
                 if (currentMode === 'author' && authorId) {
@@ -8677,7 +9470,7 @@
 
         for (let attempt = 1; attempt <= maxAttempts; attempt++) {
             try {
-                const response = await fetch('/docs_factory/utilities/file_functions.php', {
+                const response = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                     method: 'POST',
                     body: new URLSearchParams({
                         action: 'checkFileSize',
@@ -8738,31 +9531,6 @@
         document.body.removeChild(link);
     }
 
-    /**
-     * AUTHOR MODE ONLY: Schedule file cleanup after specified delay
-     */
-    function scheduleFileCleanup(filePath, fileName) {
-        try {
-            const formData = new FormData();
-            formData.append('action', 'scheduleCleanup');
-            formData.append('file_path', filePath);
-            formData.append('max_age', '<?php echo $publish_config["cleanup_config"]["temp_file_max_age"]; ?>'); // 5 minutes
-
-            fetch('/docs_factory/utilities/file_functions.php', {
-                    method: 'POST',
-                    body: formData
-                }).then(response => response.json())
-                .then(result => {
-                    if (result.success) {
-                        console.log(`🗑️ File cleanup scheduled for: ${fileName} (5 minutes)`);
-                    } else {
-                        console.warn(`Warning: Could not schedule cleanup for ${fileName}`);
-                    }
-                });
-        } catch (error) {
-            console.warn('Warning: Could not schedule file cleanup:', error);
-        }
-    }
 
     /**
      * AUTHOR MODE ONLY: Move to Package & Publish tab after successful Test Publish
@@ -8785,6 +9553,13 @@
             format: selectedTemplate.formatKey || 'html'
         };
         console.log("📋 Template data stored for Package & Publish:", window.lastSelectedPublication);
+        const row = document.querySelector(`tr[data-pub-name="${selectedTemplate.publicationName}"]`);
+        if (row?.dataset.customized === 'false') {
+            const readiness = await requestFixedPublicationReadiness(selectedTemplate.selectedMdFile);
+            if (!readiness.ready || readiness.customized !== false) throw new Error(readiness.reason);
+            proceedToPackagePublish();
+            return;
+        }
 
         // Check for required HTML and PDF files
         // Extract template folder name from the markdown file path
@@ -8866,7 +9641,7 @@
         formData.append('assn_ID', assn_ID);
         formData.append('pathFile', pathFile); // Parameter must be 'pathFile' not 'path'
 
-        const response = await fetch('/docs_factory/utilities/file_functions.php', {
+        const response = await hoaFetch('/docs_factory/utilities/file_functions.php', {
             method: 'POST',
             body: formData
         });
@@ -9020,10 +9795,11 @@
      * Proceed to Package & Publish tab
      */
     function proceedToPackagePublish() {
+        HOAAuthorPublication.showPackaging();
         // Navigate to Package & Publish tab
         if (typeof activateCollapsible === 'function') {
             console.log("📦 Activating Package & Publish tab");
-            activateCollapsible('package-publish');
+            activateCollapsible('package-publish').then(() => window.scrollTo(0, 0));
         } else {
             console.error("activateCollapsible function not available");
             alert("Unable to switch to Package & Publish tab. Please click the Package & Publish tab manually.");
@@ -9084,6 +9860,18 @@
         }
 
         try {
+            const selection = getLastPublicationSelection();
+            const row = selection && document.querySelector(`tr[data-pub-name="${selection.publicationName}"]`);
+            if (row?.dataset.customized === 'false') {
+                const readiness = await requestFixedPublicationReadiness(selection.selectedMdFile);
+                if (!readiness.ready || readiness.customized !== false) throw new Error(readiness.reason);
+                return true;
+            }
+            if (row?.dataset.customize === 'false') {
+                enablePackagingButtons();
+                updateValidationStatus('ready', 'Customization is disabled; expression validation is not applicable');
+                return true;
+            }
             // Check if genDoc2 function exists
             if (typeof genDoc2 !== 'function') {
                 throw new Error('genDoc2 function not available. Make sure profiler_form.php has loaded properly.');
@@ -9127,6 +9915,7 @@
             console.log('🔄 Running template validation using genDoc2()...');
             const validationResult = await genDoc2(templateFolderPath, templateContent, null, {
                 isAuthorMode: true,
+                publicationEntryPath: selectedTemplate.markdownFile,
                 selectedProfile: selectedProfile,
                 validationMode: true,
                 skipProcessing: false // We want full validation including content processing
@@ -9336,8 +10125,6 @@
         resultsContainer.innerHTML = errorDisplay;
     }
 
-
-
     /**
      * Show instructions dialog after opening template editor
      */
@@ -9518,7 +10305,7 @@
             const formData = new FormData();
             formData.append('action', 'getUserInfo');
 
-            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData
             });
@@ -9700,11 +10487,23 @@
     // Update download button state
 
 
-    function onPublishTabActivated() {
+    async function onPublishTabActivated() {
+        try {
+            if (isCurrentlyInAuthorMode()) await ensureAuthorProfileReady();
+        } catch (error) {
+            console.error('Cannot initialize Publish profile:', error);
+            const errorArea = document.getElementById('publish_pubGenErrMsg');
+            if (errorArea) errorArea.textContent = 'Cannot load test profile: ' + error.message;
+            throw error;
+        }
+        if (HOAAuthorPublication.consumeReturn()) {
+            HOAAuthorPublication.refreshStatuses();
+            return;
+        }
         console.log("Publish tab activated. Loading publications.");
         const errMsgEl = document.getElementById('publish_pubGenErrMsg');
         if (typeof fields !== 'undefined' && fields.assn_ID && fields.assn_ID.value) {
-            loadPublicationsForPublishing().then(() => {
+            return loadPublicationsForPublishing().then(() => {
                 // Initialize tooltips after publications are loaded
                 initializeFormTooltips();
 
@@ -9715,20 +10514,9 @@
                 updatePackagePublishTemplateDisplay();
             });
         } else {
-            console.warn("onPublishTabActivated: fields.assn_ID.value not ready. Retrying in 1s.");
-            setTimeout(() => {
-                if (typeof fields !== 'undefined' && fields.assn_ID && fields.assn_ID.value) {
-                    loadPublicationsForPublishing().then(() => {
-                        initializeFormTooltips();
-                        updateConditionalFieldsVisibility();
-
-                        // Update Package & Publish template display
-                        updatePackagePublishTemplateDisplay();
-                    });
-                } else {
-                    console.error("fields.assn_ID.value still not available after retry.");
-                }
-            }, 1000);
+            const message = 'Select and load a profile before opening Publish.';
+            if (errMsgEl) errMsgEl.textContent = message;
+            throw new Error(message);
         }
     }
 
@@ -9757,7 +10545,7 @@
             }
 
             if (/file_functions\.php\?action=getFile/i.test(filePath || '')) {
-                const response = await fetch(filePath, {
+                const response = await hoaFetch(filePath, {
                     method: 'GET',
                     credentials: 'same-origin'
                 });
@@ -9826,7 +10614,7 @@
                     normalizedPath
                 });
 
-                const response = await fetch(fileUrl, {
+                const response = await hoaFetch(fileUrl, {
                     method: 'POST',
                     body: formData
                 });
@@ -9879,7 +10667,7 @@
                 // file_functions.php expects 'pathFile' for downloadFile action
                 formData.append('pathFile', relativePath);
 
-                const response = await fetch('/docs_factory/utilities/file_functions.php', {
+                const response = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                     method: 'POST',
                     body: formData
                 });
@@ -9911,7 +10699,7 @@
         }
     }
 
-    const ACCENT_DEFAULT = '#5cac34'; // matches R_header.yaml / facelift.lua / eisvogel.latex system default
+    const ACCENT_DEFAULT = '#5cac34'; // matches R_header.yaml / makeup.lua / eisvogel.latex system default
     const ACCENT_LEVEL_CONFIG = {
         darkest: {
             s: <?php echo $accent_darker_saturation ?? 0.7; ?>,
@@ -9967,7 +10755,7 @@
             formData.append('publicationSubtitle', currentRow?.dataset.pubSubtitle || '');
             formData.append('publicationAuthor', currentRow?.dataset.pubAuthor || '');
 
-            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData
             });
@@ -9985,9 +10773,9 @@
                 const obj = yamlObj || {};
                 // Track last saved cover (preferring output_svg, then cover_template)
                 if (obj.cover && obj.cover.output_svg) {
-                    lastSavedCoverTemplate = obj.cover.output_svg;
+                    publicationCoverEditor.savedTemplate = obj.cover.output_svg;
                 } else if (obj.cover_template) {
-                    lastSavedCoverTemplate = obj.cover_template;
+                    publicationCoverEditor.savedTemplate = obj.cover_template;
                 }
                 return obj;
             }
@@ -10001,6 +10789,53 @@
     /**
      * Open publication info modal for a specific template
      */
+    // Back saves write new cover-back-<uuid> files that the publication uses only once its YAML records them. When the
+    // Publication Properties dialog closes (Save, Cancel, or close button), the server removes the sets its YAML does
+    // not use, so abandoned and superseded back saves never accumulate.
+    function pruneCoverBacksWhenDialogCloses(dialog, assnId, selectedMdFile) {
+        const parent = dialog?.parentNode;
+        if (!parent || typeof MutationObserver !== 'function') return;
+        const yamlPath = resolveYamlPathForMarkdown(selectedMdFile);
+        const observer = new MutationObserver(() => {
+            if (dialog.isConnected) return;
+            observer.disconnect();
+            const form = new FormData();
+            form.append('action', 'pruneCoverBacks');
+            form.append('assn_ID', assnId);
+            form.append('yamlFileRelativePath', yamlPath);
+            appendExplicitModeFlags(form);
+            hoaFetch("<?php echo $url_path_file_utils; ?>", {
+                    method: 'POST',
+                    body: form,
+                    credentials: 'same-origin'
+                })
+                .catch(error => console.warn('Cover-back cleanup request failed:', error));
+        });
+        observer.observe(parent, {
+            childList: true
+        });
+    }
+
+    async function resolvePublicationAiEnhancementAllowed(yamlData, selectedMdFile) {
+        if (yamlData.allow_ai_enhancement !== undefined && yamlData.allow_ai_enhancement !== null) {
+            if (typeof yamlData.allow_ai_enhancement !== 'boolean') {
+                throw new Error('AI Enhancement must be checked or unchecked.');
+            }
+            return yamlData.allow_ai_enhancement;
+        }
+        if (yamlData.cover_enabled === false || !(yamlData.cover_output_svg || yamlData.cover_template)) return true;
+        const content = await loadTemplateContent(selectedMdFile);
+        if (typeof content !== 'string') throw new Error('Cannot read publication content to determine the AI enhancement default.');
+        return yamlData.customized === false || !markdownBodyIsEmpty(content);
+    }
+
+    function highlightPublicationRow(templateName) {
+        document.querySelectorAll('#publish_publications_table tr[data-pub-name]').forEach(row => {
+            const active = row.dataset.pubName === templateName;
+            row.classList.toggle('publication-properties-active', active);
+        });
+    }
+
     async function openPublicationInfoModal(templateName, rootMdFile) {
         console.log(`📝 Opening publication info modal for: ${templateName}/${rootMdFile}`);
 
@@ -10012,22 +10847,38 @@
         const templateRow = document.querySelector(`tr[data-pub-name="${templateName}"]`);
         if (!templateRow) {
             console.error('Template row not found:', templateName);
-            return;
+            alert('Publication not found in Publish. Refresh the publication list and try again.');
+            return false;
         }
 
-        const formatSelect = templateRow.querySelector('.publish-format-select');
-        const selectedFormat = formatSelect ? formatSelect.value : 'html';
         const selectedMdFile = `${templateName}/${rootMdFile}`;
-
-        // Save the current selection for reference
-        savePublicationSelection(templateName, selectedMdFile, selectedFormat);
-
         // Get association ID for form loading
         const assn_ID = fields.assn_ID.value;
 
         try {
+            const variant = Array.from(templateRow.querySelectorAll('.publish-variant-radio'))
+                .find(radio => radio.dataset.fullEntryPath === selectedMdFile);
+            if (variant) {
+                await selectPublicationVariant(variant);
+            } else {
+                templateRow.dataset.selectedMdFile = selectedMdFile;
+            }
+            const formatSelect = templateRow.querySelector('.publish-format-select');
+            const selectedFormat = formatSelect ? formatSelect.value : 'html';
+            savePublicationSelection(templateName, selectedMdFile, selectedFormat);
+
+            publicationCoverEditor.reset();
+            publicationCoverBackEditor.dispose();
+
             // Load existing YAML data for this template
             let yamlData = await loadYamlData(assn_ID, templateName, selectedMdFile);
+            yamlData.allow_ai_enhancement = await resolvePublicationAiEnhancementAllowed(yamlData, selectedMdFile);
+            if (getCurrentModeForStorage() !== 'author' && yamlData.cover_enabled !== false &&
+                (yamlData.cover_output_svg || yamlData.cover_template)) {
+                const content = await loadTemplateContent(selectedMdFile);
+                if (typeof content !== 'string') throw new Error('Cannot read publication content to determine whether it contains only covers.');
+                yamlData.coverOnly = markdownBodyIsEmpty(content);
+            }
             yamlData = await ensurePublicationPropertiesAuthorDefaults(yamlData);
 
             // Store extracted fields for form population
@@ -10035,8 +10886,26 @@
 
             // Also load and store the complete YAML object for saving
             fullYamlObjectForModal = await loadFullYamlObject(assn_ID, templateName, selectedMdFile);
+            HOACoverPages.readBack(fullYamlObjectForModal);
             if (fullYamlObjectForModal && fullYamlObjectForModal.cover_template) {
-                lastSavedCoverTemplate = fullYamlObjectForModal.cover_template;
+                publicationCoverEditor.savedTemplate = fullYamlObjectForModal.cover_template;
+            }
+
+            if (getCurrentModeForStorage() === 'author') {
+                const manifestResult = await getManifestVariantsForTemplate(assn_ID, templateName);
+                if (!manifestResult?.success) {
+                    throw new Error('Could not load template classification. Please reopen Publication Properties.');
+                }
+                const publication = manifestResult.publications?.find(pub => pub.entry_file === rootMdFile);
+                if (manifestResult.hasManifest && !publication) {
+                    throw new Error('Selected publication was not found in _publications.json.');
+                }
+                yamlData.specialPublication = {
+                    enabled: publication?.type === 'companion',
+                    internal: publication?.type === 'internal',
+                    label: publication?.special_label || '',
+                    description: publication?.special_description || ''
+                };
             }
 
             window._publicationModalContext = {
@@ -10071,68 +10940,258 @@
                 // Prevent Enter/Return from closing the modal; users must click Save explicitly
                 const dlgEl = document.getElementById('modal_dialog');
                 if (dlgEl) {
-                    dlgEl.addEventListener('keydown', (evt) => {
-                        if (evt.key === 'Enter') {
-                            evt.preventDefault();
-                            evt.stopPropagation();
+                    const body = dlgEl.querySelector('.modal-body');
+                    const footerSave = dlgEl.querySelector('.modal-footer .button-default');
+                    const loadingNotice = document.createElement('span');
+                    loadingNotice.style.cssText = 'display:flex; align-items:center; gap:8px; flex-wrap:wrap;';
+                    loadingNotice.innerHTML = '<img src="<?php echo $url_path_kit_images; ?>processing.gif" alt="" width="24" height="24"><span>Loading publication properties and cover designs...</span>';
+                    loadingNotice.setAttribute('role', 'status');
+                    dlgEl.querySelector('.modal-header').appendChild(loadingNotice);
+                    body.inert = true;
+                    if (footerSave) footerSave.disabled = true;
+                    publicationCoverEditor.initializingCover = true;
+                    const returnButton = document.createElement('button');
+                    returnButton.type = 'button';
+                    returnButton.id = 'publicationPropertiesReturn';
+                    returnButton.className = 'btn btn-link mb-3';
+                    returnButton.style.padding = '10px 0 0 5px';
+                    returnButton.textContent = '\u2190 Return';
+                    returnButton.title = 'Return without saving Publication Properties';
+                    returnButton.addEventListener('click', event => closeDialog(event));
+                    body.insertBefore(returnButton, body.firstChild);
+                    publicationCoverEditor.bind(dlgEl);
+                    pruneCoverBacksWhenDialogCloses(dlgEl, assn_ID, selectedMdFile);
+                    publicationCoverEditor.listen(dlgEl, 'keydown', (evt) => {
+                        if (evt.key !== 'Enter' || evt.target.id === 'modal_specialDescription') return;
+                        // Cover text boxes (front and back) accept Return as a manual line break.
+                        const isCoverText = evt.target.id === 'coverInputText' || evt.target.dataset?.coverControl === 'coverInputText';
+                        if (!isCoverText) evt.preventDefault();
+                        evt.stopPropagation();
+                        // Return applies a typed hex color; preventing the default would otherwise skip the change event.
+                        if (evt.target.id === 'coverInputColorHex' || evt.target.dataset?.coverControl === 'coverInputColorHex') {
+                            HOACoverEditor.forElement(evt.target).actions.handleCoverHexInputChange(evt.target);
                         }
+                        if (evt.target.id === 'modal_accentColorHex') applyAccentHexInput(evt.target);
                     }, true);
                 }
 
-                // Update cover text when dialog fields change
-                const textFields = ['modal_yamlTitle', 'modal_yamlSubtitle', 'modal_yamlDate', 'modal_yamlDescription'];
+                // Update cover text when dialog fields change; a changed cover needs saving again.
+                const textFields = ['modal_yamlTitle', 'modal_yamlSubtitle', 'modal_yamlDate', 'modal_yamlDescription',
+                    'modal_yamlAuthor', 'modal_yamlAuthorPosition', 'modal_yamlAuthorPrefix',
+                    'modal_yamlAuthorSuffix', 'modal_yamlAuthorOrganization'
+                ];
+                const coverTexts = editor => JSON.stringify((editor.state.elements || []).map(el => [el.text, el.resolvedGroupSvg]));
                 textFields.forEach(id => {
                     const el = document.getElementById(id);
                     if (el) {
                         el.addEventListener('input', async () => {
-                            await applyCoverTextFromDialog();
-                            renderCoverOverlay(coverBuilderState.background);
+                            if (id.startsWith('modal_yamlAuthor')) updateAuthorPreview();
+                            for (const editor of [publicationCoverEditor, publicationCoverBackEditor]) {
+                                if (!editor.state.background) continue;
+                                const before = coverTexts(editor);
+                                await editor.actions.applyCoverTextFromDialog();
+                                if (coverTexts(editor) !== before) editor.state.dirty = true;
+                                editor.actions.renderCoverOverlay(editor.state.background);
+                            }
                             refreshCatalogSyncBadgeFromForm();
                         });
                     }
                 });
 
-                // Refresh color swatches on accent change
+                // Explicit palette instructions remain adaptive at every template storage level.
                 const accentInput = document.getElementById('modal_accentColor');
                 if (accentInput) {
                     accentInput.addEventListener('input', () => {
                         renderCoverColorSwatches();
+                        publicationCoverBackEditor.actions.renderCoverColorSwatches();
+                        for (const editor of [publicationCoverEditor, publicationCoverBackEditor]) {
+                            if (editor.state.background) editor.state.dirty = true;
+                        }
                     });
                 }
 
                 renderCoverColorSwatches();
 
                 // Initialize form elements after modal is shown
-                setTimeout(() => {
-                    initializePublicationPropertiesForm(yamlData);
-                    attachCoverUndoListeners();
-                    refreshCatalogSyncBadgeFromForm();
-                    // Re-render swatches after async cover template load may have settled
-                    setTimeout(() => updateAccentSwatches(), 600);
+                setTimeout(async () => {
+                    if (publicationCoverEditor.root !== dlgEl || !dlgEl.isConnected) return;
+                    let loaded = false;
+                    try {
+                        await initializePublicationPropertiesForm(yamlData);
+                        if (publicationCoverEditor.root !== dlgEl || !dlgEl.isConnected) return;
+                        await initializeCoverBackEditor();
+                        if (publicationCoverEditor.root !== dlgEl || !dlgEl.isConnected) return;
+                        await saveInitialPublicationCover();
+                        if (publicationCoverEditor.root !== dlgEl || !dlgEl.isConnected) return;
+                        attachCoverUndoListeners();
+                        refreshCatalogSyncBadgeFromForm();
+                        setTimeout(() => updateAccentSwatches(false), 600);
+                        loaded = true;
+                    } catch (error) {
+                        console.error('Publication properties initialization failed:', error);
+                        if (dlgEl.isConnected) {
+                            showAlert({
+                                title: 'Publication Properties',
+                                message: 'Could not load the cover designs. Close and reopen Publication Properties to try again.',
+                                type: 'danger'
+                            });
+                        }
+                    } finally {
+                        if (dlgEl.isConnected && publicationCoverEditor.root === dlgEl) {
+                            publicationCoverEditor.initializingCover = false;
+                            if (loaded) {
+                                dlgEl.querySelector('.modal-body').inert = false;
+                                const footerSave = dlgEl.querySelector('.modal-footer .button-default');
+                                if (footerSave) footerSave.disabled = false;
+                                dlgEl.querySelector('.modal-header [role="status"]')?.remove();
+                                updateCoverSaveButton(publicationCoverEditor);
+                            } else {
+                                dlgEl.querySelector('.modal-header [role="status"]').textContent = 'Loading failed. Close and reopen Publication Properties to try again.';
+                            }
+                        }
+                    }
                 }, 100);
 
                 console.log(`✅ Publication properties modal opened for template: ${templateName}`);
+                highlightPublicationRow(templateName);
+                return true;
             } else {
                 console.error('showDialog function not available');
                 alert('Dialog system not available. Please try again.');
+                return false;
             }
         } catch (error) {
             console.error('Error opening publication properties modal:', error);
             alert(`Error opening publication form: ${error.message}`);
+            return false;
         }
     }
 
     /**
      * Save all changes from publication properties modal
      */
+    // The status line shown beside the spinner while Publication Properties are saved; ignored when no save is showing.
+    function setPublicationSaveStatus(text) {
+        const status = document.getElementById('publicationSaveStatus');
+        if (status) status.textContent = text;
+    }
+
+    async function runPublicationSaveCheck(message, operation) {
+        const controller = new AbortController();
+        let timer;
+        try {
+            return await Promise.race([
+                operation(controller.signal),
+                new Promise((_, reject) => {
+                    timer = setTimeout(() => {
+                        reject(new Error(message + ' timed out. Please try again.'));
+                        controller.abort();
+                    }, 30000);
+                })
+            ]);
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+
+    function requestPublicationCoverSaveChoice(existingBase) {
+        return new Promise(resolve => {
+            window._coverSaveChoice = null;
+            showDialog({
+                title: '💾 Save Cover',
+                dialogMsg: `
+                    <div style="padding:10px 0;">
+                        <p style="margin-bottom:14px;">The cover has been modified. How would you like to save it?</p>
+                        <p style="font-size:0.85em; color:#555; margin-bottom:6px;">Current file: <strong>${escapeHtml(existingBase)}</strong></p>
+                    </div>`,
+                modal: true,
+                width: 'min(640px, 95vw)',
+                onClose: () => {
+                    const choice = window._coverSaveChoice || 'cancel';
+                    delete window._coverSaveChoice;
+                    resolve(choice);
+                },
+                buttons: [{
+                        text: 'Cancel — don\'t save cover',
+                        class: 'btn btn-light btn-sm',
+                        onclick: `window._coverSaveChoice='cancel'; closeDialog();`
+                    },
+                    {
+                        text: 'Save as new copy',
+                        class: 'dialog-button btn-sm',
+                        onclick: `window._coverSaveChoice='new'; closeDialog();`
+                    },
+                    {
+                        text: 'Overwrite existing',
+                        class: 'dialog-button button-default btn-sm',
+                        onclick: `window._coverSaveChoice='overwrite'; closeDialog();`
+                    }
+                ]
+            });
+        });
+    }
+
+    // Saving can take a while (the back cover may be regenerated). Show progress, and accept no other click or Escape
+    // until it finishes: overlapping saves would each export the back and could record a mix of them.
     async function savePublicationPropertiesModal() {
+        if (savePublicationPropertiesModal.inFlight) return;
+        const dialog = document.getElementById('modal_dialog');
+        const saveButton = dialog?.querySelector('button[onclick*="savePublicationPropertiesModal"]');
+        const footer = saveButton?.parentElement || null;
+        const controls = dialog ? Array.from(dialog.querySelectorAll('.modal-footer button, .modal-header button, .modal-header .close, #publicationPropertiesReturn'))
+            .filter(control => !control.disabled) : [];
+        const spinner = document.createElement('img');
+        spinner.src = '<?php echo $url_path_kit_images; ?>processing.gif';
+        spinner.alt = 'Saving';
+        spinner.style.cssText = 'width:27px; height:27px; margin-right:8px; vertical-align:middle;';
+        const status = document.createElement('span');
+        status.id = 'publicationSaveStatus';
+        status.setAttribute('role', 'status');
+        status.setAttribute('aria-live', 'polite');
+        status.style.cssText = 'font-size:0.85em; color:#555; margin-right:8px; vertical-align:middle;';
+        status.textContent = 'Checking publication properties…';
+        const blockEscape = event => {
+            if (event.key !== 'Escape') return;
+            event.preventDefault();
+            event.stopImmediatePropagation();
+        };
+        savePublicationPropertiesModal.inFlight = true;
+        controls.forEach(control => {
+            control.disabled = true;
+        });
+        if (footer && saveButton) {
+            footer.insertBefore(status, saveButton);
+            footer.insertBefore(spinner, saveButton);
+        }
+        document.addEventListener('keydown', blockEscape, true);
+        try {
+            await savePublicationPropertiesNow();
+        } finally {
+            savePublicationPropertiesModal.inFlight = false;
+            document.removeEventListener('keydown', blockEscape, true);
+            status.remove();
+            spinner.remove();
+            // After a failed save the dialog stays open for corrections.
+            controls.forEach(control => {
+                control.disabled = false;
+            });
+            document.getElementById('modal_availableDownloads')?.onDeliveryChanged?.();
+        }
+    }
+
+    async function savePublicationPropertiesNow() {
         console.log('💾 Saving all publication properties...');
 
         // Get association ID (same as used in openPublicationInfoModal)
         const assn_ID = fields.assn_ID.value;
 
         // Get the current publication selection
-        const lastSelection = getLastPublicationSelection();
+        const modalContext = window._publicationModalContext;
+        const lastSelection = modalContext ? {
+            ...getLastPublicationSelection(),
+            publicationName: modalContext.templateName,
+            selectedMdFile: modalContext.selectedMdFile
+        } : getLastPublicationSelection();
         if (!lastSelection || !lastSelection.publicationName) {
             console.log('⚠️ No publication selected, closing without save');
             closeDialog();
@@ -10145,47 +11204,67 @@
                 throw new Error('No YAML data available - modal may not have loaded correctly');
             }
 
+            const authorProperties = getCurrentModeForStorage() === 'author';
+            if (authorProperties && getCheckboxValue('modal_prePublished')) {
+                const downloads = document.getElementById('modal_availableDownloads');
+                if (downloads?.downloadImportPending) {
+                    throw new Error('Wait for the download files to finish copying before saving Publication Properties.');
+                }
+                if (downloads?.downloadRequest) {
+                    const result = await runPublicationSaveCheck('Checking publication downloads',
+                        signal => downloads.downloadRequest('status', '', signal));
+                    downloads.applyDownloadStatus(result);
+                }
+            }
             // Deep clone to avoid modifying the original
             const yamlData = JSON.parse(JSON.stringify(fullYamlObjectForModal));
+            const templateSettingsSave = authorProperties ?
+                HOATemplateSettingsPreview.collect(document.getElementById('modal_templateSettingsPreview'), yamlData) :
+                null;
+            if (authorProperties) {
+                yamlData.customized = !getCheckboxValue('modal_prePublished');
+                yamlData.customize = getCheckboxValue('modal_customize');
+                yamlData.allow_ai_enhancement = getCheckboxValue('modal_allowAiEnhancement');
+            }
+            const formatControls = document.querySelectorAll('[data-publication-available-format]');
+            if (authorProperties && formatControls.length && yamlData.customized === false) {
+                yamlData.available_formats = getPublicationAvailableFormats({
+                    available_formats: Array.from(formatControls).filter(input => input.checked)
+                        .map(input => input.value)
+                });
+            }
+            HOACoverPages.saveBack(yamlData, publicationCoverBackEditor,
+                getCheckboxValue('modal_coverBackEnabled'));
+
+            const specialCheckbox = document.getElementById('modal_specialTemplate');
+            const specialSettings = authorProperties && specialCheckbox ? {
+                enabled: specialCheckbox.checked,
+                label: getElementValue('modal_specialLabel').trim(),
+                description: getElementValue('modal_specialDescription').trim()
+            } : null;
 
             const coverEnabled = getCheckboxValue('modal_coverEnabled');
 
             // Update all fields from the form
-            yamlData.title = getElementValue('modal_yamlTitle').trim();
-            yamlData.subtitle = getElementValue('modal_yamlSubtitle').trim();
-            yamlData.description = getElementValue('modal_yamlDescription').trim();
-            yamlData.author = getElementValue('modal_yamlAuthor').trim();
-            yamlData.author_prefix = getElementValue('modal_yamlAuthorPrefix').trim();
-            yamlData.author_suffix = getElementValue('modal_yamlAuthorSuffix').trim();
-            yamlData.author_position = getElementValue('modal_yamlAuthorPosition').trim();
-            yamlData.author_organization = getElementValue('modal_yamlAuthorOrganization').trim();
-            yamlData.author_byline = getElementValue('modal_yamlAuthorPreview').trim(); // Computed author display
-            yamlData.author_omit_byline_permission = getCheckboxValue('modal_authorOmitBylinePermission');
+            if (authorProperties) {
+                yamlData.title = getElementValue('modal_yamlTitle').trim();
+                yamlData.subtitle = getElementValue('modal_yamlSubtitle').trim();
+                yamlData.description = getElementValue('modal_yamlDescription').trim();
+                yamlData.author = getElementValue('modal_yamlAuthor').trim();
+                yamlData.author_prefix = getElementValue('modal_yamlAuthorPrefix').trim();
+                yamlData.author_suffix = getElementValue('modal_yamlAuthorSuffix').trim();
+                yamlData.author_position = getElementValue('modal_yamlAuthorPosition').trim();
+                yamlData.author_organization = getElementValue('modal_yamlAuthorOrganization').trim();
+                yamlData.author_byline = getElementValue('modal_yamlAuthorPreview').trim(); // Computed author display
+                yamlData.author_omit_byline_permission = getCheckboxValue('modal_authorOmitBylinePermission');
+                yamlData.byline = yamlData.author_byline;
+            }
             yamlData.cover_enabled = coverEnabled;
-            // Mirror byline so it can be written to YAML and reloaded into the cover builder
-            yamlData.byline = yamlData.author_byline;
             yamlData.date = getElementValue('modal_yamlDate').trim();
             yamlData.accent_color = getElementValue('modal_accentColor').trim();
             yamlData.accent_palette = buildAccentPalette(yamlData.accent_color || ACCENT_DEFAULT);
 
-            // Special author overrides (optional, template-level)
-            yamlData.special_author_overrides = {
-                enabled: getCheckboxValue('modal_specialAuthorOverridesEnabled'),
-                budget: {
-                    operating_pct: parseFloat(getElementValue('modal_overrideBudgetOperatingPct', '67')) || 67,
-                    reserves_pct: parseFloat(getElementValue('modal_overrideBudgetReservesPct', '33')) || 33
-                },
-                utilities_pct_of_utilities: {
-                    electricity: parseFloat(getElementValue('modal_overrideUtilElectricityPct', '18')) || 18,
-                    water: parseFloat(getElementValue('modal_overrideUtilWaterPct', '29')) || 29,
-                    sewer: parseFloat(getElementValue('modal_overrideUtilSewerPct', '24')) || 24,
-                    garbage: parseFloat(getElementValue('modal_overrideUtilGarbagePct', '18')) || 18,
-                    gas: parseFloat(getElementValue('modal_overrideUtilGasPct', '9')) || 9,
-                    telecom: parseFloat(getElementValue('modal_overrideUtilTelecomPct', '3')) || 3
-                }
-            };
-
-            yamlData.toc = getCheckboxValue('modal_yamlToc');
+            savePublicationTocSetting(yamlData, getCheckboxValue('modal_yamlToc'));
             yamlData.toc_separate = getCheckboxValue('modal_yamlTocSeparate');
             yamlData.toc_depth = parseInt(getElementValue('modal_yamlTocLevels', '3'), 10) || 3;
             yamlData.toc_float = getCheckboxValue('modal_yamlTocFloat');
@@ -10196,13 +11275,17 @@
                 heading_style: (yamlData.index && yamlData.index.heading_style) || ''
             };
             yamlData.number_sections = getCheckboxValue('modal_yamlSectionNumbering');
-            yamlData.cover_template = currentCoverTemplate || '';
+            yamlData.cover_template = publicationCoverEditor.currentTemplate || '';
 
             // Capture sectionator values NOW (before any cover dialog replaces this form)
             const _sectionHdgLabel = getElementValue('modal_sectionHdgLabel', 'Section');
             const _sectionHdgSep = getElementValue('modal_sectionHdgSep', '\\_--\\_');
             const _sectionHdgSize = getElementValue('modal_sectionHdgSize', 'normal');
             const _sectionHdgStyle = getElementValue('modal_sectionHdgStyle', 'normal');
+
+            if (yamlData.cover_back_enabled && coverEnabled) {
+                await persistCoverBackAssets(yamlData, lastSelection.publicationName, assn_ID);
+            }
 
             // Cover builder state persistence
             if (!yamlData.cover) yamlData.cover = {};
@@ -10212,85 +11295,44 @@
             let svgPersistResult = null;
 
             // If the user cleared the cover, remove all cover data so it cannot come back on reopen
-            if (coverPreviewCleared && !currentCoverTemplate) {
+            if (publicationCoverEditor.previewCleared && !publicationCoverEditor.currentTemplate) {
                 yamlData.cover_enabled = false;
                 delete yamlData.cover;
                 delete yamlData.cover_template;
-                lastSavedCoverTemplate = '';
-                coverBuilderState.savedSvgUrl = '';
-                coverBuilderState.savedSvgPath = '';
-                coverBuilderState.outputRasterUrl = '';
-                coverBuilderState.outputRasterPngUrl = '';
-                coverBuilderState.outputRasterJpgUrl = '';
-                coverBuilderState.outputPath = '';
-                coverBuilderState.outputPdf = '';
-                coverBuilderState.outputPdfPath = '';
+                publicationCoverEditor.savedTemplate = '';
+                publicationCoverEditor.state.savedSvgUrl = '';
+                publicationCoverEditor.state.savedSvgPath = '';
+                publicationCoverEditor.state.outputRasterUrl = '';
+                publicationCoverEditor.state.outputRasterPngUrl = '';
+                publicationCoverEditor.state.outputRasterJpgUrl = '';
+                publicationCoverEditor.state.outputPath = '';
+                publicationCoverEditor.state.outputPdf = '';
+                publicationCoverEditor.state.outputPdfPath = '';
             }
-            if (coverBuilderState.savedSvgUrl && coverBuilderState.savedSvgPath) {
-                // Already persisted this session — reuse
+            if (publicationCoverEditor.state.savedSvgUrl && publicationCoverEditor.state.savedSvgPath && !publicationCoverEditor.state.dirty) {
+                // Already persisted this session and not edited since — reuse
                 svgPersistResult = {
-                    url: coverBuilderState.savedSvgUrl,
-                    path: coverBuilderState.savedSvgPath
+                    url: publicationCoverEditor.state.savedSvgUrl,
+                    path: publicationCoverEditor.state.savedSvgPath
                 };
-            } else if (coverBuilderState.dirty) {
+            } else if (publicationCoverEditor.state.dirty) {
                 // Cover was modified — ask user: overwrite existing or save as new copy?
-                const existingUrl = currentCoverTemplate || lastSavedCoverTemplate || '';
-                const existingBase = existingUrl.split('?')[0].split('/').pop().replace(/_/g, ' ') || 'cover.svg';
-                const choice = await new Promise((resolve) => {
-                    showDialog({
-                        title: '💾 Save Cover',
-                        dialogMsg: `
-                            <div style="padding:10px 0;">
-                                <p style="margin-bottom:14px;">The cover has been modified. How would you like to save it?</p>
-                                <p style="font-size:0.85em; color:#555; margin-bottom:6px;">Current file: <strong>${existingBase}</strong></p>
-                            </div>`,
-                        modal: true,
-                        width: '420px',
-                        buttons: [{
-                                text: 'Cancel — don\'t save cover',
-                                class: 'btn btn-light btn-sm',
-                                onclick: `window._coverSaveChoice='cancel'; closeDialog();`
-                            },
-                            {
-                                text: 'Save as new copy',
-                                class: 'dialog-button btn-sm',
-                                onclick: `window._coverSaveChoice='new'; closeDialog();`
-                            },
-                            {
-                                text: 'Overwrite existing',
-                                class: 'dialog-button button-default btn-sm',
-                                onclick: `window._coverSaveChoice='overwrite'; closeDialog();`
-                            }
-                        ]
-                    });
-                    // Poll until the dialog is dismissed
-                    window._coverSaveChoice = null;
-                    const poll = setInterval(() => {
-                        // Resolve as soon as a choice is set OR the dialog is fully closed
-                        if (window._coverSaveChoice) {
-                            clearInterval(poll);
-                            resolve(window._coverSaveChoice || 'cancel');
-                            delete window._coverSaveChoice;
-                            return;
-                        }
-                        if (!document.getElementById('modal_dialog')) {
-                            clearInterval(poll);
-                            resolve(window._coverSaveChoice || 'cancel');
-                            delete window._coverSaveChoice;
-                        }
-                    }, 80);
-                });
+                const existingUrl = publicationCoverEditor.currentTemplate || publicationCoverEditor.savedTemplate || '';
+                const existingBase = coverFileNameFromUrl(existingUrl);
+                setPublicationSaveStatus('Waiting for cover save choice…');
+                const choice = await requestPublicationCoverSaveChoice(existingBase);
 
                 if (choice === 'overwrite') {
-                    // Derive base filename from the existing URL, strip any prior "-edited" suffix
-                    const rawBase = existingUrl.split('?')[0].split('/').pop() || 'cover.svg';
-                    const overwriteName = rawBase; // keep same name when overwriting
+                    // Keep the existing file's real name (file_functions.php URLs carry it in their path parameter).
+                    const overwriteName = existingBase;
+                    setPublicationSaveStatus(`Writing ${overwriteName}…`);
                     svgPersistResult = await persistCoverSvgIfNeeded(null, null, overwriteName, {
                         forceOverwrite: true,
                         saveMode: 'document'
                     });
                 } else if (choice === 'new') {
                     // Default naming adds a timestamp/edited suffix
+                    setPublicationSaveStatus('Writing a new copy of the front cover…');
                     svgPersistResult = await persistCoverSvgIfNeeded(null, null, null, {
                         saveMode: 'document'
                     });
@@ -10300,15 +11342,15 @@
             // If not dirty and no prior persist, svgPersistResult stays null and
             // currentCoverTemplate keeps pointing to the original local SVG as-is.
             if (svgPersistResult && svgPersistResult.url) {
-                currentCoverTemplate = svgPersistResult.url;
+                publicationCoverEditor.currentTemplate = svgPersistResult.url;
                 // Ensure the YAML and status bar reflect the newly saved cover (not the prior template)
-                yamlData.cover_template = currentCoverTemplate;
+                yamlData.cover_template = publicationCoverEditor.currentTemplate;
                 fullYamlObjectForModal.cover_template = svgPersistResult.url;
-                lastSavedCoverTemplate = svgPersistResult.url;
+                publicationCoverEditor.savedTemplate = svgPersistResult.url;
                 updateCoverTemplateStatusLabel();
             }
 
-            const hasElements = Array.isArray(coverBuilderState.elements) && coverBuilderState.elements.length > 0;
+            const hasElements = Array.isArray(publicationCoverEditor.state.elements) && publicationCoverEditor.state.elements.length > 0;
             const relativizePhotoPath = (href) => {
                 if (!href) return '';
                 try {
@@ -10359,7 +11401,7 @@
             // Always update cover.template / cover.template_source when any template is selected,
             // even if the cover hasn't been edited (dirty=false). Without this, re-opening the
             // dialog finds the stale cover.output_svg and displays the old cover.
-            const activeTpl = currentCoverTemplate || svgPersistResult?.url || '';
+            const activeTpl = publicationCoverEditor.currentTemplate || svgPersistResult?.url || '';
             if (activeTpl) {
                 if (!yamlData.cover) yamlData.cover = {};
                 const oldTpl = (yamlData.cover.output_svg || yamlData.cover_template || '').split('?')[0];
@@ -10370,13 +11412,13 @@
 
                 // Persist the actual template URL/path so re-open always loads this exact file
                 yamlData.cover.output_svg = activeTpl;
-                lastSavedCoverTemplate = activeTpl;
+                publicationCoverEditor.savedTemplate = activeTpl;
 
                 // Template changed without composing a new cover: scrub stale prior asset paths
                 // and derive sibling assets from the selected template base.
                 const activeTplBase = activeTpl.split('?')[0];
                 const templateChanged = !!activeTplBase && oldTpl !== activeTplBase;
-                if (templateChanged && !svgPersistResult && !coverBuilderState.outputRasterUrl && !coverBuilderState.outputPath) {
+                if (templateChanged && !svgPersistResult && !publicationCoverEditor.state.outputRasterUrl && !publicationCoverEditor.state.outputPath) {
                     delete yamlData.cover.output_path;
                     delete yamlData.cover.output_jpeg;
                     delete yamlData.cover.output_jpg;
@@ -10389,43 +11431,34 @@
                 }
             }
 
-            if (coverBuilderState.outputRasterUrl || svgPersistResult || hasElements || coverBuilderState.photoHref || coverBuilderState.photoLocalPath) {
+            if (publicationCoverEditor.state.outputRasterUrl || svgPersistResult || hasElements || publicationCoverEditor.state.photoHref || publicationCoverEditor.state.photoLocalPath) {
                 // Persist composed assets for this document
-                if (coverBuilderState.outputPath) {
-                    yamlData.cover.output_path = coverBuilderState.outputPath || yamlData.cover.output_path || '';
+                if (publicationCoverEditor.state.outputPath) {
+                    yamlData.cover.output_path = publicationCoverEditor.state.outputPath || yamlData.cover.output_path || '';
                 }
-                const cleanRasterUrl = stripDataImageUrl(coverBuilderState.outputRasterUrl);
+                const cleanRasterUrl = stripDataImageUrl(publicationCoverEditor.state.outputRasterUrl);
                 if (cleanRasterUrl) {
                     yamlData.cover.output_png = cleanRasterUrl;
                 }
                 if (svgPersistResult && svgPersistResult.url) {
                     yamlData.cover.output_svg = svgPersistResult.url;
                 }
-                const ensureDocLocalPhotoPath = (raw) => {
-                    if (!raw) return '';
-                    const base = raw.split('/').pop();
-                    const sel = typeof getLastPublicationSelection === 'function' ? getLastPublicationSelection() : null;
-                    const pub = sel?.publicationName || publicationName || '';
-                    if (!pub || !base) return raw;
-                    const isAuthor = (localStorage.getItem('isAuthorMode') || '').toLowerCase() === 'true';
-                    const rel = isAuthor ? `templates/${pub}/images-md/${base}` : `${pub}/images-md/${base}`;
-                    return rel;
-                };
-                const photoPathRaw = normalizePossiblyEncodedPath(coverBuilderState.photoLocalPath || coverBuilderState.photoHref || '');
-                const photoPathRel = stripDataImageUrl(normalizePossiblyEncodedPath(relativizePhotoPath(ensureDocLocalPhotoPath(photoPathRaw))));
+                // Embedded photos stay in the SVG; only actual asset paths belong in YAML.
+                const photoPathRaw = stripDataImageUrl(normalizePossiblyEncodedPath(publicationCoverEditor.state.photoLocalPath || publicationCoverEditor.state.photoHref || ''));
+                const photoPathRel = normalizePossiblyEncodedPath(relativizePhotoPath(photoPathRaw));
                 if (photoPathRel) {
                     yamlData.cover.photo_path = photoPathRel;
                 }
-                const cleanPhotoHref = stripDataImageUrl(normalizePossiblyEncodedPath(coverBuilderState.photoHref));
+                const cleanPhotoHref = stripDataImageUrl(normalizePossiblyEncodedPath(publicationCoverEditor.state.photoHref));
                 if (cleanPhotoHref) {
                     yamlData.cover.photo_href = cleanPhotoHref; // backward compat
                 }
-                const cleanPhotoLocalPath = stripDataImageUrl(normalizePossiblyEncodedPath(coverBuilderState.photoLocalPath));
+                const cleanPhotoLocalPath = stripDataImageUrl(normalizePossiblyEncodedPath(publicationCoverEditor.state.photoLocalPath));
                 if (cleanPhotoLocalPath) {
                     yamlData.cover.photo_local_path = cleanPhotoLocalPath; // backward compat
                 }
-                if (coverBuilderState.photoId) {
-                    yamlData.cover.photo_id = coverBuilderState.photoId;
+                if (publicationCoverEditor.state.photoId) {
+                    yamlData.cover.photo_id = publicationCoverEditor.state.photoId;
                 }
             }
 
@@ -10479,8 +11512,19 @@
             saveFormData.append('assn_ID', assn_ID);
             saveFormData.append('yamlFileRelativePath', yamlPathToSave);
             saveFormData.append('yamlContentString', yamlString);
+            if (templateSettingsSave) {
+                saveFormData.append('templateSettingsYamlRevision', templateSettingsSave.yamlRevision);
+                saveFormData.append('templateSettingsDefinitionRevision', templateSettingsSave.definitionRevision);
+                saveFormData.append('templateSettingsProfile', JSON.stringify(templateSettingsSave.profile));
+            }
+            appendExplicitModeFlags(saveFormData);
+            setPublicationSaveStatus(`Writing ${String(yamlPathToSave).split('/').pop()}…`);
+            if (specialSettings) {
+                saveFormData.append('specialPublicationSettings', JSON.stringify(specialSettings));
+                saveFormData.append('publicationEntryFile', lastSelection.selectedMdFile.split('/').pop());
+            }
 
-            const saveResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const saveResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: saveFormData
             });
@@ -10491,23 +11535,46 @@
                 throw new Error(saveResult.message || 'Failed to save YAML');
             }
 
+            if (authorProperties && window.currentTemplateData?.name === lastSelection.publicationName) {
+                setTemplatePackageReadiness(false);
+            }
+
+            if (saveResult.publication) {
+                const publication = saveResult.publication;
+                const row = document.querySelector(`#publish_publications_table tr[data-pub-name="${lastSelection.publicationName}"]`);
+                if (row) {
+                    row.dataset.pubKind = publication.type;
+                    const radio = [...row.querySelectorAll('.publish-variant-radio')]
+                        .find(input => input.getAttribute('data-entry-file') === publication.entry_file);
+                    if (radio) radio.dataset.pubKind = publication.type;
+                }
+                invalidateTemplateCache();
+            }
+
             // Keep in-memory YAML in sync so reopening the modal shows the saved cover/template
             fullYamlObjectForModal = yamlData;
+            highlightPublicationRow(lastSelection.publicationName);
+            const savedRow = document.querySelector(`#publish_publications_table tr[data-pub-name="${lastSelection.publicationName}"]`);
+            if (savedRow) {
+                applyPublicationAvailableFormats(savedRow, yamlData);
+                await updatePreviewDownloadButtonStates(savedRow.dataset.templateId);
+                await updatePackagePublishButtonState(savedRow.dataset.templateId);
+            }
             const savedTpl = (yamlData.cover && (yamlData.cover.output_svg || yamlData.cover.template || yamlData.cover.template_source)) ||
-                yamlData.cover_template || currentCoverTemplate || '';
+                yamlData.cover_template || publicationCoverEditor.currentTemplate || '';
             if (savedTpl) {
-                currentCoverTemplate = savedTpl;
-                lastSavedCoverTemplate = savedTpl;
+                publicationCoverEditor.currentTemplate = savedTpl;
+                publicationCoverEditor.savedTemplate = savedTpl;
             }
             if (yamlData.cover) {
                 // Do not reload embedded bitmap data; rely on saved path if present
-                coverBuilderState.outputRasterUrl = '';
-                coverBuilderState.outputPath = yamlData.cover.output_path || coverBuilderState.outputPath;
+                publicationCoverEditor.state.outputRasterUrl = '';
+                publicationCoverEditor.state.outputPath = yamlData.cover.output_path || publicationCoverEditor.state.outputPath;
             }
 
             // Keep global publication metadata fields in sync for expression evaluation contexts
             if (typeof window.syncPublicationMetadataFieldsFromYaml === 'function') {
-                window.syncPublicationMetadataFieldsFromYaml(yamlData);
+                await syncPublicationMetadataForDelivery(yamlData, yamlPathToSave);
             }
 
             // Refresh saved-cover label in the dialog to reflect the just-saved template
@@ -10527,98 +11594,9 @@
         closeDialog();
 
         // Show checkmark on Package & Publish page if opened from there
-        if (typeof document.getElementById('finalizeCheckmark') !== 'undefined' && document.getElementById('finalizeCheckmark')) {
+        if (window.currentTemplateData?.name === lastSelection.publicationName && document.getElementById('finalizeCheckmark')) {
             document.getElementById('finalizeCheckmark').style.visibility = 'visible';
         }
-    }
-
-    // Track selected cover template and builder state for the modal session
-    let currentCoverTemplate = '';
-    let lastSavedCoverTemplate = '';
-    let coverPreviewCleared = false;
-    let coverElementListCollapsed = false; // start expanded so elements are visible
-    let coverAspectLocked = true;
-    let coverHistory = [];
-    let coverHistoryIndex = -1;
-    let coverTemplateSource = null; // shared | author | user
-    let coverColorsAdjusted = false;
-    let coverHueAdjusted = false;
-    let coverSeededFromSvg = false;
-    let coverBuilderState = {
-        outputRasterUrl: '',
-        outputRasterPngUrl: '',
-        outputRasterJpgUrl: '',
-        outputPath: '',
-        outputPdf: '',
-        outputPdfPath: '',
-        elements: [],
-        selectedIds: [],
-        aspectLocked: true,
-        seededFromSvg: false,
-        colorMode: 'fill',
-        photoHref: '',
-        photoLocalPath: '',
-        photoId: '',
-        photoSwapCache: null,
-        exportFormat: 'jpeg-high',
-        exportQuality: null,
-        previewZoom: 1,
-        lastPreviewUrl: '',
-        lastPreviewName: '',
-        authorOmitBylinePermission: false,
-        dirty: false // true only when the cover has been modified in this session
-    };
-    let coverAccentApplyTimer = null;
-
-    // Global key handler (capture) to keep undo/redo/save from falling through when cover modal is open
-    if (!window._coverGlobalKeyHandler) {
-        window._coverGlobalKeyHandler = function(evt) {
-            const modalOpen = !!document.getElementById('modal_dialog');
-            if (!modalOpen) return;
-            const tag = (evt.target && evt.target.tagName || '').toLowerCase();
-            if (tag === 'input' || tag === 'textarea' || tag === 'select' || evt.target?.isContentEditable) return;
-            const keyRaw = (evt.key || evt.code || evt.keyCode || '').toString();
-            const key = keyRaw.toLowerCase();
-            const keyCode = evt.keyCode;
-
-            // Delete/backspace should always delete the selected element when modal is open (keep Backspace for Windows users)
-            if (key === 'delete' || key === 'backspace' || keyCode === 46 || keyCode === 8) {
-                const primaryId = Array.isArray(coverBuilderState.selectedIds) && coverBuilderState.selectedIds.length ? coverBuilderState.selectedIds[0] : coverBuilderState.selectedId;
-                if (primaryId) {
-                    evt.preventDefault();
-                    evt.stopPropagation();
-                    evt.stopImmediatePropagation();
-                    handleCoverDeleteClick(evt, primaryId);
-                }
-                return;
-            }
-
-            const isMac = navigator.platform && navigator.platform.toLowerCase().includes('mac');
-            const mod = isMac ? evt.metaKey : evt.ctrlKey;
-            if (!mod) return;
-            const isRedo = (key === 'z' && evt.shiftKey) || key === 'y';
-
-            if (key === 's') {
-                evt.preventDefault();
-                evt.stopPropagation();
-                evt.stopImmediatePropagation();
-                return;
-            }
-
-            if (key === 'z' || isRedo) {
-                evt.preventDefault();
-                evt.stopPropagation();
-                evt.stopImmediatePropagation();
-                ensureCoverHistoryInitialized();
-                if (isRedo) {
-                    redoCoverChange();
-                } else {
-                    undoCoverChange();
-                }
-            }
-        };
-        window.addEventListener('keydown', window._coverGlobalKeyHandler, true);
-        document.addEventListener('keydown', window._coverGlobalKeyHandler, true);
     }
 
     function normalizeCoverElements(elements) {
@@ -10634,6 +11612,8 @@
 
     function filterElementsAgainstBackground(elements, bgDoc) {
         if (!Array.isArray(elements)) return [];
+        // Explicit overlay children are editable artwork, not legacy background-photo duplicates.
+        if (bgDoc?.querySelector('#hoakit-overlays')) return elements;
         const COVER_MERGE_DEBUG = (window?.HOA_CONFIG?.debug || window?.COVER_MERGE_DEBUG) ? true : false;
         const protectedIds = (() => {
             try {
@@ -10746,163 +11726,6 @@
         return roots;
     }
 
-    function resetCoverHistory() {
-        coverHistory = [];
-        coverHistoryIndex = -1;
-    }
-
-    function ensureCoverHistoryInitialized() {
-        if (coverHistory.length === 0) {
-            pushCoverHistory();
-        }
-    }
-
-    function captureCoverState() {
-        return {
-            elements: JSON.parse(JSON.stringify(coverBuilderState.elements || [])),
-            selectedIds: Array.isArray(coverBuilderState.selectedIds) ? [...coverBuilderState.selectedIds] : [],
-            selectedId: coverBuilderState.selectedId || '',
-            background: coverBuilderState.background || null,
-            aspectLocked: coverAspectLocked,
-            currentCoverTemplate,
-            lastSavedCoverTemplate,
-            colorMode: coverBuilderState.colorMode || 'fill'
-        };
-    }
-
-    function coverStatesEqual(a, b) {
-        if (!a || !b) return false;
-        return JSON.stringify(a) === JSON.stringify(b);
-    }
-
-    function pushCoverHistory() {
-        coverBuilderState.dirty = true; // any history push means the user made a change
-        const snap = captureCoverState();
-        // Drop redo stack beyond current index
-        if (coverHistoryIndex < coverHistory.length - 1) {
-            coverHistory = coverHistory.slice(0, coverHistoryIndex + 1);
-        }
-        const last = coverHistory[coverHistory.length - 1];
-        if (last && coverStatesEqual(last, snap)) {
-            // Skip duplicate consecutive snapshots
-            coverHistoryIndex = coverHistory.length - 1;
-            return;
-        }
-        coverHistory.push(snap);
-        // Limit history to 50 entries
-        if (coverHistory.length > 50) {
-            coverHistory.shift();
-        }
-        coverHistoryIndex = coverHistory.length - 1;
-    }
-
-    function restoreCoverState(targetIndex) {
-        if (targetIndex < 0 || targetIndex >= coverHistory.length) return;
-        coverHistoryIndex = targetIndex;
-        const snap = coverHistory[coverHistoryIndex];
-        coverBuilderState.elements = normalizeCoverElements(JSON.parse(JSON.stringify(snap.elements || [])));
-        coverBuilderState.selectedIds = snap.selectedIds || [];
-        coverBuilderState.selectedId = snap.selectedId || (snap.selectedIds ? snap.selectedIds[0] : '');
-        coverBuilderState.background = snap.background || coverBuilderState.background || null;
-        coverBuilderState.colorMode = snap.colorMode || 'fill';
-        coverAspectLocked = !!snap.aspectLocked;
-        coverBuilderState.aspectLocked = coverAspectLocked;
-        currentCoverTemplate = snap.currentCoverTemplate || currentCoverTemplate;
-        lastSavedCoverTemplate = snap.lastSavedCoverTemplate || lastSavedCoverTemplate;
-        // dirty = true if not at the initial snapshot (index 0 = loaded state, no user edits)
-        coverBuilderState.dirty = (coverHistoryIndex > 0);
-        renderCoverElementList();
-        if (coverBuilderState.background) {
-            renderCoverOverlay(coverBuilderState.background);
-        }
-        updateCoverColorModeUI();
-        updateAspectLockUI();
-    }
-
-    function undoCoverChange() {
-        ensureCoverHistoryInitialized();
-        if (coverHistoryIndex > 0) {
-            restoreCoverState(coverHistoryIndex - 1);
-        }
-    }
-
-    function redoCoverChange() {
-        ensureCoverHistoryInitialized();
-        if (coverHistoryIndex < coverHistory.length - 1) {
-            restoreCoverState(coverHistoryIndex + 1);
-        }
-    }
-
-    function attachCoverUndoListeners() {
-        const dlg = document.getElementById('modal_dialog');
-        if (!dlg) return;
-        const coverKeyHandler = (evt) => {
-            if (!document.getElementById('modal_dialog')) return; // only when modal open
-            const tag = (evt.target && evt.target.tagName || '').toLowerCase();
-            if (tag === 'input' || tag === 'textarea' || tag === 'select' || evt.target?.isContentEditable) return;
-            const isMac = navigator.platform && navigator.platform.toLowerCase().includes('mac');
-            const mod = isMac ? evt.metaKey : evt.ctrlKey;
-            const keyRaw = (evt.key || evt.code || evt.keyCode || '').toString();
-            const key = keyRaw.toLowerCase();
-            const isRedo = (key === 'z' && evt.shiftKey) || key === 'y';
-            // Delete/backspace should work without modifier
-            if (key === 'delete' || key === 'backspace') {
-                const primaryId = Array.isArray(coverBuilderState.selectedIds) && coverBuilderState.selectedIds.length ? coverBuilderState.selectedIds[0] : coverBuilderState.selectedId;
-                if (primaryId) {
-                    if (window?.HOA_CONFIG?.debug) console.debug('cover delete key pressed', {
-                        primaryId
-                    });
-                    evt.preventDefault();
-                    evt.stopPropagation();
-                    evt.stopImmediatePropagation();
-                    handleCoverDeleteClick(evt, primaryId);
-                }
-                return;
-            }
-
-            if (!mod) return;
-            if (key === 'z' || isRedo) {
-                evt.preventDefault();
-                evt.stopPropagation();
-                evt.stopImmediatePropagation();
-                ensureCoverHistoryInitialized();
-                if (isRedo) {
-                    redoCoverChange();
-                } else {
-                    undoCoverChange();
-                }
-            }
-            if (key === 's') {
-                // Prevent browser save dialog when focused in cover builder
-                evt.preventDefault();
-                evt.stopPropagation();
-                evt.stopImmediatePropagation();
-            }
-        };
-
-        dlg.addEventListener('keydown', coverKeyHandler, true);
-        if (!window._coverKeyListener) {
-            window._coverKeyListener = (evt) => coverKeyHandler(evt);
-            window.addEventListener('keydown', window._coverKeyListener, true);
-        }
-        if (!window._coverKeyDocListener) {
-            window._coverKeyDocListener = (evt) => coverKeyHandler(evt);
-            document.addEventListener('keydown', window._coverKeyDocListener, true);
-        }
-
-        // Delete selected element with Delete key (avoid interfering with text inputs)
-        dlg.addEventListener('keydown', (evt) => {
-            const tag = (evt.target && evt.target.tagName || '').toLowerCase();
-            if (tag === 'input' || tag === 'textarea' || tag === 'select' || evt.target?.isContentEditable) return;
-            if (evt.key === 'Delete' || evt.key === 'Backspace') {
-                const primaryId = Array.isArray(coverBuilderState.selectedIds) && coverBuilderState.selectedIds.length ? coverBuilderState.selectedIds[0] : coverBuilderState.selectedId;
-                if (primaryId) {
-                    handleCoverDeleteClick(evt, primaryId);
-                }
-            }
-        }, true);
-    }
-
     /**
      * Create the HTML content for the Publication Properties modal
      */
@@ -10921,6 +11744,7 @@
 
         return `
             <div style="height: 100%; overflow-y: auto; padding: 10px;">
+                <div id="modal_authorPublicationSettings" ${getCurrentModeForStorage() === 'author' ? '' : 'hidden'}>
                 <div id="modal_catalogSyncPanel" style="font-size:0.78em; color:#444; background:#f6f7f9; border:1px solid #dfe3e8; border-radius:6px; padding:8px 10px; margin-bottom:10px;"
                      data-template-name="${templateName}" data-selected-md-file="${selectedMdFile}" data-pub-id="${catalogId}">
                     <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
@@ -10972,6 +11796,35 @@
                     </div>
                 </div>
                 
+                <div style="margin-bottom:15px;">
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:25px; margin-bottom:10px;">
+                    ${getCurrentModeForStorage() === 'author' ? `
+                    <label for="modal_specialTemplate" style="font-size:0.85em; font-weight:600;"
+                           data-toggle="tooltip" data-placement="top"
+                           title="A Special template serves a purpose other than a normal article, manual, or guide, such as a graphic, binder cover, chart, or cheat-sheet. Enter a 1-3 word label and a brief description to appear above it in the publications catalog.">
+                        <input type="checkbox" id="modal_specialTemplate" aria-controls="modal_specialPanel" aria-expanded="false"
+                               onchange="document.getElementById('modal_specialPanel').hidden = !this.checked; this.setAttribute('aria-expanded', String(this.checked));">
+                        Special type
+                    </label>
+                    ` : ''}
+                    </div>
+                    ${getCurrentModeForStorage() === 'author' ? `
+                    <small id="modal_specialInternalNotice" hidden style="font-size:0.78em;">Internal guides retain their internal classification.</small>
+                    <div id="modal_specialPanel" hidden style="padding:10px; border:1px solid #ddd; border-radius:4px;">
+                        <div style="display:grid; grid-template-columns:1fr 2fr; gap:15px;">
+                            <div>
+                                <label for="modal_specialLabel" style="display:block; font-size:0.8em; font-weight:600;">Label (optional)</label>
+                                <input type="text" id="modal_specialLabel" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:4px;">
+                            </div>
+                            <div>
+                                <label for="modal_specialDescription" style="display:block; font-size:0.8em; font-weight:600;">Brief description (optional)</label>
+                                <textarea id="modal_specialDescription" rows="2" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:4px; resize:vertical;"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    ` : ''}
+                </div>
+
                 <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
                     <div>
                         <label for="modal_yamlTitle" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Title:</label>
@@ -11065,6 +11918,47 @@
                            title="Preview of how the author information will appear in the published document">
                 </div>
                 
+                <hr style="margin: 20px 0;">
+                <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap; margin-bottom:8px;">
+                    <label for="modal_prePublished" style="font-size:0.85em; font-weight:600;"
+                           data-toggle="tooltip" data-placement="top"
+                           title="Document already is in final form, requires no customization or publication, and is ready for download in Word or PDF format.">
+                        <input type="checkbox" id="modal_prePublished" onchange="document.getElementById('modal_availableDownloads').onDeliveryChanged?.()">
+                        Pre-published
+                    </label>
+                    <label for="modal_customize" style="font-size:0.85em; font-weight:600;"
+                           data-toggle="tooltip" data-placement="top"
+                           title="(Normally checked)—This enables customization of documents designed for customization. If unsure, leave checked.">
+                        <input type="checkbox" id="modal_customize" checked onchange="document.getElementById('modal_availableDownloads').onDeliveryChanged?.()">
+                        Customize
+                    </label>
+                    <label for="modal_allowAiEnhancement" style="font-size:0.85em; font-weight:600;"
+                           data-toggle="tooltip" data-placement="top"
+                           title="(Normally checked)—Allow AI enhancement for legal topics. If unsure, leave checked.">
+                        <input type="checkbox" id="modal_allowAiEnhancement">
+                        AI Enhancement
+                    </label>
+                </div>
+                <fieldset id="modal_availableDownloads" hidden style="border:0; padding:7px 0 0; margin:0;">
+                    <legend tabindex="0" style="font-size:0.85em; font-weight:600; margin-bottom:4px;"
+                            data-toggle="tooltip" data-placement="top"
+                            title="Indicates ready-made files requiring no customization, present in the examples folder. Choose or replace files below.">Available downloads:</legend>
+                    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:15px; margin-bottom:8px;">
+                        ${[['docx', 'Word (.docx)'], ['pdf', 'PDF (.pdf)']].map(([value, label]) =>
+                            `<label for="modal_availableFormat_${value}" style="font-size:0.85em; margin:0;">
+                                <input type="checkbox" id="modal_availableFormat_${value}" data-publication-available-format value="${value}" aria-readonly="true" onclick="event.preventDefault()"> ${label}
+                            </label>`).join('')}
+                        <div style="display:flex; align-items:center; gap:8px; flex:1 1 300px; min-width:0;">
+                            <label for="modal_downloadBaseName" style="white-space:nowrap; margin:0; font-size:0.85em;">File base name:</label>
+                            <input type="text" id="modal_downloadBaseName" readonly style="flex:1; min-width:0;">
+                        </div>
+                    </div>
+                    <button type="button" id="modal_chooseDownloadFiles" class="dialog-button" ${getCurrentModeForStorage() === 'author' ? '' : 'hidden'}>Choose/replace download files…</button>
+                    <div style="font-size:0.85em; margin-top:8px;">Select both PDF (.pdf) and Word (.docx) versions of the document in the file chooser. If only one version is available, select that file.</div>
+                    <div id="modal_downloadStatus" role="status" style="font-size:0.85em; margin-top:8px;"></div>
+                </fieldset>
+                </div>
+                <div id="modal_customizationSettings" style="padding-top:7px;">
                 <div style="display: grid; grid-template-columns: 1fr; gap: 15px; margin-bottom: 15px; max-width: 320px;">
                     <div>
                         <label for="modal_yamlDate" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Date:</label>
@@ -11077,6 +11971,7 @@
                                >
                     </div>
                 </div>
+                <div id="modal_bodyDocumentSettings" ${getCurrentModeForStorage() !== 'author' && yamlData.coverOnly ? 'hidden' : ''}>
                 <hr style="margin: 20px 0;">
                 <p style="margin-top: 15px; margin-bottom: 10px;">
                     <strong>Note:</strong> Not all properties are available for certain formats. See tooltips.
@@ -11216,39 +12111,12 @@
                         </select>
                     </div>
                  </div>
+                </div>
                 <hr style="margin: 20px 0;">
                 <div style="display: flex; flex-direction: column; gap: 15px; margin-bottom: 15px;">
-                    <div style="border:1px solid #e3e3e3; border-radius:6px; padding:10px; background:#fafafa;">
-                        <label style="display:block; font-weight:bold; margin-bottom:6px; font-size:0.8em;">Special Author Overrides <span style="margin-left:10px; color:#888; font-weight:400;">(Advanced template-only financial tuning)</span></label>
-                        <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px;">
-                            <input type="checkbox" id="modal_specialAuthorOverridesEnabled" style="transform: scale(1.1);" title="Enable author-level financial overrides for example budget and reserves outputs" onchange="handleSpecialAuthorOverridesToggle(this.checked)">
-                            <label for="modal_specialAuthorOverridesEnabled" style="margin:0; font-weight:600; font-size:0.9em;">Enable Special Author Overrides</label>
-                        </div>
-                        <div id="modal_specialOverridesCollapse" style="display:none; overflow:hidden; max-height:0; opacity:0; transition:max-height 200ms ease, opacity 150ms ease;">
-                            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin:8px 0;">
-                                <div>
-                                    <label for="modal_overrideBudgetOperatingPct" style="display:block; font-weight:bold; margin-bottom:4px; font-size:0.8em;">Operating %</label>
-                                    <input type="number" id="modal_overrideBudgetOperatingPct" min="0" max="100" step="0.1" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:4px;" title="Operating percentage target for example budget output (default 67)">
-                                </div>
-                                <div>
-                                    <label for="modal_overrideBudgetReservesPct" style="display:block; font-weight:bold; margin-bottom:4px; font-size:0.8em;">Reserves %</label>
-                                    <input type="number" id="modal_overrideBudgetReservesPct" min="0" max="100" step="0.1" style="width:100%; padding:8px; border:1px solid #ccc; border-radius:4px;" title="Reserves percentage target for example budget output (default 33)">
-                                </div>
-                            </div>
-                            <div style="margin-top:6px;">
-                                <div style="font-weight:600; font-size:0.85em; margin-bottom:6px;">Utilities Mix % of Utilities Sub-Total</div>
-                                <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:8px;">
-                                    <div><label for="modal_overrideUtilElectricityPct" style="display:block; font-size:0.8em; margin-bottom:4px;">Electricity</label><input type="number" id="modal_overrideUtilElectricityPct" min="0" max="100" step="0.1" style="width:100%; padding:6px; border:1px solid #ccc; border-radius:4px;"></div>
-                                    <div><label for="modal_overrideUtilWaterPct" style="display:block; font-size:0.8em; margin-bottom:4px;">Water</label><input type="number" id="modal_overrideUtilWaterPct" min="0" max="100" step="0.1" style="width:100%; padding:6px; border:1px solid #ccc; border-radius:4px;"></div>
-                                    <div><label for="modal_overrideUtilSewerPct" style="display:block; font-size:0.8em; margin-bottom:4px;">Sewer</label><input type="number" id="modal_overrideUtilSewerPct" min="0" max="100" step="0.1" style="width:100%; padding:6px; border:1px solid #ccc; border-radius:4px;"></div>
-                                    <div><label for="modal_overrideUtilGarbagePct" style="display:block; font-size:0.8em; margin-bottom:4px;">Garbage</label><input type="number" id="modal_overrideUtilGarbagePct" min="0" max="100" step="0.1" style="width:100%; padding:6px; border:1px solid #ccc; border-radius:4px;"></div>
-                                    <div><label for="modal_overrideUtilGasPct" style="display:block; font-size:0.8em; margin-bottom:4px;">Gas</label><input type="number" id="modal_overrideUtilGasPct" min="0" max="100" step="0.1" style="width:100%; padding:6px; border:1px solid #ccc; border-radius:4px;"></div>
-                                    <div><label for="modal_overrideUtilTelecomPct" style="display:block; font-size:0.8em; margin-bottom:4px;">Telephone/Internet</label><input type="number" id="modal_overrideUtilTelecomPct" min="0" max="100" step="0.1" style="width:100%; padding:6px; border:1px solid #ccc; border-radius:4px;"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                    <div id="modal_templateSettingsPreview"></div>
                     <div>
+                        <hr style="margin: 0 0 15px;">
                         <label for="modal_accentColor" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Accent Color <span style="margin-left:10px; color:#888; font-weight:400;">(For title, headings and cover accents)</span></label>
                         <div style="display:flex; align-items:center; gap:12px; margin-bottom:6px;">
                             <input type="color" id="modal_accentColor"
@@ -11256,8 +12124,8 @@
                                data-toggle="tooltip"
                                data-placement="top"
                                title="Primary accent color for headings, SVG fills, and derived shades"
-                               oninput="updateAccentSwatches(); renderCoverColorSwatches();" onchange="updateAccentSwatches(); renderCoverColorSwatches();">
-                            <span id="modal_accentColorHex" style="font-family:monospace; font-size:0.85em; color:#333;"></span>
+                               oninput="updateAccentSwatches(); HOACoverEditor.forElement(this).actions.renderCoverColorSwatches();" onchange="updateAccentSwatches(); HOACoverEditor.forElement(this).actions.renderCoverColorSwatches();">
+                            <input type="text" id="modal_accentColorHex" class="form-control form-control-sm" style="width:90px; font-family:monospace;" maxlength="7" spellcheck="false" autocomplete="off" placeholder="#RRGGBB" title="Hex accent color, such as #5CAC34" aria-label="Accent hex color" onchange="applyAccentHexInput(this)">
                         </div>
                         <div id="modal_accentSwatches" style="display:flex; flex-wrap:nowrap; gap:12px; align-items:flex-start; justify-content:flex-start; margin-top:4px; font-size:0.8em; color:#444; overflow-x:auto; padding-bottom:4px;">
                             <div class="accent-swatch" data-key="accent-darkest" data-label="accent-darkest" style="text-align:center; min-width:72px;"></div>
@@ -11319,13 +12187,13 @@
                                                 <option value="circle">circle</option>
                                                 <option value="oval">oval</option>
                                             </select>
-                                            <button id="coverAddElementBtn" class="btn btn-primary btn-sm" style="padding:4px 10px;" onclick="addSelectedCoverElement()" disabled>Add</button>
+                                            <button id="coverAddElementBtn" class="btn btn-primary btn-sm" style="padding:4px 10px;" onclick="HOACoverEditor.forElement(this).actions.addSelectedCoverElement()" disabled>Add</button>
                                         </div>
                                         <div id="coverElementListRow" style="display:block; position:relative;">
                                             <div id="coverElementTreeShell" style="border:1px solid #ced4da; border-radius:4px; overflow:hidden; position:relative; transition:max-height 0.15s ease;">
                                                 <div id="coverElementTree" style="max-height:200px; overflow:auto; padding:4px 40px 4px 4px; font-size:0.9em;">
                                                 </div>
-                                                <div id="coverElementSelectOverlay" onclick="toggleCoverElementList()" style="position:absolute; top:0; right:0; bottom:0; width:28px; display:flex; align-items:center; justify-content:center; pointer-events:auto; cursor:pointer; background:#d9d9d9; z-index:2;">
+                                                <div id="coverElementSelectOverlay" onclick="HOACoverEditor.forElement(this).actions.toggleCoverElementList()" style="position:absolute; top:0; right:0; bottom:0; width:28px; display:flex; align-items:center; justify-content:center; pointer-events:auto; cursor:pointer; background:#d9d9d9; z-index:2;">
                                                     <span aria-hidden="true" id="coverElementInlineChevron" style="font-size:24px; line-height:1; color:#666;">▾</span>
                                                 </div>
                                             </div>
@@ -11333,43 +12201,43 @@
                                         <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:6px;">
                                             <div>
                                                 <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">X</label>
-                                                <input id="coverInputX" type="number" class="form-control form-control-sm" onchange="updateCoverElementField('x', this.value)">
+                                                <input id="coverInputX" type="number" class="form-control form-control-sm" onchange="HOACoverEditor.forElement(this).actions.updateCoverElementField('x', this.value)">
                                             </div>
                                             <div>
                                                 <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Y</label>
-                                                <input id="coverInputY" type="number" class="form-control form-control-sm" onchange="updateCoverElementField('y', this.value)">
+                                                <input id="coverInputY" type="number" class="form-control form-control-sm" onchange="HOACoverEditor.forElement(this).actions.updateCoverElementField('y', this.value)">
                                             </div>
                                             <div>
                                                 <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Z-layer</label>
-                                                <input id="coverInputZ" type="number" class="form-control form-control-sm" onchange="updateCoverElementField('z', this.value)">
+                                                <input id="coverInputZ" type="number" class="form-control form-control-sm" onchange="HOACoverEditor.forElement(this).actions.updateCoverElementField('z', this.value)">
                                             </div>
                                         </div>
                                         <div style="display:grid; grid-template-columns:1.25fr auto 1.25fr 1.15fr; gap:2px; align-items:end;">
                                             <div>
                                                 <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Width</label>
-                                                <input id="coverInputW" type="number" class="form-control form-control-sm" onchange="updateCoverElementField('width', this.value)">
+                                                <input id="coverInputW" type="number" class="form-control form-control-sm" onchange="HOACoverEditor.forElement(this).actions.updateCoverElementField('width', this.value)">
                                             </div>
                                             <div style="display:flex; align-items:center; justify-content:center; margin-top:20px;">
-                                                <button id="coverAspectToggle" class="btn btn-light btn-sm" type="button" onclick="toggleCoverAspectLock()" title="Toggle aspect ratio lock" style="padding:4px 2px; min-width:32px;">
+                                                <button id="coverAspectToggle" class="btn btn-light btn-sm" type="button" onclick="HOACoverEditor.forElement(this).actions.toggleCoverAspectLock()" title="Toggle aspect ratio lock" style="padding:4px 2px; min-width:32px;">
                                                     <span id="coverAspectIcon">🔗</span>
                                                 </button>
                                             </div>
                                             <div>
                                                 <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Height</label>
-                                                <input id="coverInputH" type="number" class="form-control form-control-sm" onchange="updateCoverElementField('height', this.value)">
+                                                <input id="coverInputH" type="number" class="form-control form-control-sm" onchange="HOACoverEditor.forElement(this).actions.updateCoverElementField('height', this.value)">
                                             </div>
                                             <div>
                                                 <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Scale</label>
-                                                <input id="coverInputScale" type="number" step="0.05" min="0.01" class="form-control form-control-sm" onchange="updateCoverElementField('scale', this.value)">
+                                                <input id="coverInputScale" type="number" step="0.05" min="0.01" class="form-control form-control-sm" onchange="HOACoverEditor.forElement(this).actions.updateCoverElementField('scale', this.value)">
                                             </div>
                                         </div>
                                         <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
                                             <span style="font-weight:600;">Transform</span>
-                                            <button class="btn btn-light btn-sm" style="width:28px; height:28px; padding:0; display:flex; align-items:center; justify-content:center;" title="Flip horizontally" onclick="flipCoverElement('x')"><span class="material-icons" aria-hidden="true" style="font-size:18px; line-height:1;">flip</span></button>
-                                            <button class="btn btn-light btn-sm" style="width:28px; height:28px; padding:0; display:flex; align-items:center; justify-content:center;" title="Flip vertically" onclick="flipCoverElement('y')"><span class="material-icons" aria-hidden="true" style="font-size:18px; line-height:1; display:inline-block; transform: rotate(90deg);">flip</span></button>
-                                            <button class="btn btn-light btn-sm" style="width:28px; height:28px; padding:0; display:flex; align-items:center; justify-content:center;" title="Rotate 90° clockwise" onclick="rotateCoverElement()"><span class="material-icons" aria-hidden="true" style="font-size:18px; line-height:1;">rotate_right</span></button>
+                                            <button class="btn btn-light btn-sm" style="width:28px; height:28px; padding:0; display:flex; align-items:center; justify-content:center;" title="Flip horizontally" onclick="HOACoverEditor.forElement(this).actions.flipCoverElement('x')"><span class="material-icons" aria-hidden="true" style="font-size:18px; line-height:1;">flip</span></button>
+                                            <button class="btn btn-light btn-sm" style="width:28px; height:28px; padding:0; display:flex; align-items:center; justify-content:center;" title="Flip vertically" onclick="HOACoverEditor.forElement(this).actions.flipCoverElement('y')"><span class="material-icons" aria-hidden="true" style="font-size:18px; line-height:1; display:inline-block; transform: rotate(90deg);">flip</span></button>
+                                            <button class="btn btn-light btn-sm" style="width:28px; height:28px; padding:0; display:flex; align-items:center; justify-content:center;" title="Rotate 90° clockwise" onclick="HOACoverEditor.forElement(this).actions.rotateCoverElement()"><span class="material-icons" aria-hidden="true" style="font-size:18px; line-height:1;">rotate_right</span></button>
                                             <span style="display:inline-block; width:1px; height:22px; background:#ccc; margin:0 6px;"></span>
-                                            <button class="btn btn-outline-primary btn-sm" style="height:28px; padding:0 8px; display:flex; align-items:center; gap:4px;" title="Replace cover photo" onclick="changeCoverPhoto()">
+                                            <button class="btn btn-outline-primary btn-sm" style="height:28px; padding:0 8px; display:flex; align-items:center; gap:4px;" title="Replace cover photo" onclick="HOACoverEditor.forElement(this).actions.changeCoverPhoto()">
                                                 <i class="far fa-image" aria-hidden="true"></i>
                                                 <span style="font-size:12px;">Change Photo</span>
                                             </button>
@@ -11378,8 +12246,8 @@
                                             <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 10px; border-bottom:1px solid #eee; background:#fff;">
                                                 <div style="font-weight:600; font-size:0.85em;">Choose Photo</div>
                                                 <div style="display:flex; gap:6px; align-items:center;">
-                                                    <button class="btn btn-light btn-sm" type="button" style="padding:2px 8px; font-size:11px;" onclick="refreshInlineCoverPhotoChooser()">Refresh</button>
-                                                    <button class="btn btn-light btn-sm" type="button" style="padding:2px 8px; font-size:11px;" onclick="toggleInlineCoverPhotoChooser(false)">Close</button>
+                                                    <button class="btn btn-light btn-sm" type="button" style="padding:2px 8px; font-size:11px;" onclick="HOACoverEditor.forElement(this).actions.refreshInlineCoverPhotoChooser()">Refresh</button>
+                                                    <button class="btn btn-light btn-sm" type="button" style="padding:2px 8px; font-size:11px;" onclick="HOACoverEditor.forElement(this).actions.toggleInlineCoverPhotoChooser(false)">Close</button>
                                                 </div>
                                             </div>
                                             <div id="coverInlinePhotoChooserGrid" style="max-height:260px; overflow:auto; padding:8px; background:#fff;"></div>
@@ -11390,45 +12258,51 @@
                                                 <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Color</label>
                                                 <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                                                     <div style="display:flex; gap:4px; align-items:center;">
-                                                        <button id="coverColorModeFill" type="button" class="btn btn-light btn-sm" style="width:32px; height:32px; padding:0; display:flex; align-items:center; justify-content:center; background:#f8f9fa;" title="Fill color" onclick="setCoverColorMode('fill')"><i class="fas fa-fill-drip" style="color:#222; font-size:16px;"></i></button>
-                                                        <button id="coverColorModeStroke" type="button" class="btn btn-light btn-sm" style="width:32px; height:32px; padding:0; display:flex; align-items:center; justify-content:center; background:#f8f9fa;" title="Stroke color" onclick="setCoverColorMode('stroke')"><i class="far fa-square" style="color:#222; font-size:19px;"></i></button>
+                                                        <button id="coverColorModeFill" type="button" class="btn btn-light btn-sm" style="width:32px; height:32px; padding:0; display:flex; align-items:center; justify-content:center; background:#f8f9fa;" title="Fill color" onclick="HOACoverEditor.forElement(this).actions.setCoverColorMode('fill')"><i class="fas fa-fill-drip" style="color:#222; font-size:16px;"></i></button>
+                                                        <button id="coverColorModeStroke" type="button" class="btn btn-light btn-sm" style="width:32px; height:32px; padding:0; display:flex; align-items:center; justify-content:center; background:#f8f9fa;" title="Stroke color" onclick="HOACoverEditor.forElement(this).actions.setCoverColorMode('stroke')"><i class="far fa-square" style="color:#222; font-size:19px;"></i></button>
                                                     </div>
                                                     <span style="display:inline-block; width:1px; height:24px; background:#ccc; margin:0 6px;"></span>
-                                                    <input id="coverInputColor" type="color" class="form-control form-control-sm" style="width:60px; padding:0;" title="Select any color" onchange="handleCoverColorInputChange(this.value)">
+                                                    <input id="coverInputColor" type="color" class="form-control form-control-sm" style="width:60px; padding:0;" title="Select any color" oninput="HOACoverEditor.forElement(this).actions.syncCoverHexField(this.value)" onchange="HOACoverEditor.forElement(this).actions.handleCoverColorInputChange(this.value)">
+                                                    <input id="coverInputColorHex" type="text" class="form-control form-control-sm" style="width:84px; font-family:monospace;" maxlength="7" spellcheck="false" autocomplete="off" placeholder="#RRGGBB" title="Hex color, such as #5FB336" aria-label="Hex color" onchange="HOACoverEditor.forElement(this).actions.handleCoverHexInputChange(this)">
                                                     <div style="display:flex; align-items:center; gap:6px; flex:1 1 auto; flex-wrap:wrap;">
                                                         <div id="coverColorSwatches" style="display:flex; gap:4px; flex-wrap:wrap; flex:1 1 auto;"></div>
                                                         <div style="display:flex; align-items:center; gap:4px; min-width:140px;">
                                                             <label style="margin:0; font-weight:bold; font-size:0.8em;">Stroke Width</label>
-                                                            <input id="coverInputStrokeWidth" type="number" min="0" step="0.5" class="form-control form-control-sm" style="width:70px;" onchange="updateCoverElementField('strokeWidth', this.value)">
+                                                            <input id="coverInputStrokeWidth" type="number" min="0" step="0.5" class="form-control form-control-sm" style="width:70px;" onchange="HOACoverEditor.forElement(this).actions.updateCoverElementField('strokeWidth', this.value)">
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div style="display:grid; grid-template-columns:auto 1fr auto; gap:6px; align-items:center;">
                                                 <span style="font-weight:bold; font-size:0.8em;">Opacity</span>
-                                                <input id="coverInputOpacity" type="range" min="0" max="100" step="1" class="form-control-range" onchange="updateCoverElementField('opacity', this.value)">
+                                                <input id="coverInputOpacity" type="range" min="0" max="100" step="1" class="form-control-range" onchange="HOACoverEditor.forElement(this).actions.updateCoverElementField('opacity', this.value)">
                                                 <div style="display:flex; align-items:center; gap:4px;">
-                                                    <input id="coverInputOpacityNumber" type="number" min="0" max="100" step="1" class="form-control form-control-sm" style="width:70px;" onchange="updateCoverElementField('opacity', this.value)">
+                                                    <input id="coverInputOpacityNumber" type="number" min="0" max="100" step="1" class="form-control form-control-sm" style="width:70px;" onchange="HOACoverEditor.forElement(this).actions.updateCoverElementField('opacity', this.value)">
                                                     <span style="font-weight:bold; font-size:0.8em;">%</span>
                                                 </div>
                                             </div>
                                         </div>
+                                        <div id="coverTextControls" style="display:contents;">
                                         <hr style="margin:8px 0 6px;">
-                                        <div style="display:grid; grid-template-columns:2fr 1fr; gap:6px;">
+                                        <div style="display:grid; grid-template-columns:1.85fr 0.7fr 1.45fr; gap:6px;">
                                             <div>
                                                 <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Font Family</label>
-                                                <select id="coverInputFontFamily" class="form-control form-control-sm" onchange="updateCoverElementFont('family', this.value)"></select>
+                                                <select id="coverInputFontFamily" class="form-control form-control-sm" onchange="HOACoverEditor.forElement(this).actions.updateCoverElementFont('family', this.value)"></select>
                                             </div>
                         
                                             <div>
                                                 <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Font Size</label>
-                                                <input id="coverInputFontSize" type="number" class="form-control form-control-sm" onchange="updateCoverElementFont('size', this.value)">
+                                                <input id="coverInputFontSize" type="number" class="form-control form-control-sm" onchange="HOACoverEditor.forElement(this).actions.updateCoverElementFont('size', this.value)">
+                                            </div>
+                                            <div>
+                                                <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;" title="Distance between baselines of wrapped lines. Leave empty for automatic leading (1.2 &times; font size).">Leading</label>
+                                                <input id="coverInputLeading" type="number" min="0" step="0.1" class="form-control form-control-sm" placeholder="Auto" title="Distance between baselines of wrapped lines. Leave empty for automatic leading (1.2 &times; font size)." onchange="HOACoverEditor.forElement(this).actions.updateCoverElementField('leading', this.value)">
                                             </div>
                                         </div>
-                                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+                                        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;">
                                             <div>
                                                 <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Font Weight</label>
-                                                <select id="coverInputFontWeight" class="form-control form-control-sm" onchange="updateCoverElementFont('weight', this.value)">
+                                                <select id="coverInputFontWeight" class="form-control form-control-sm" onchange="HOACoverEditor.forElement(this).actions.updateCoverElementFont('weight', this.value)">
                                                     <option value="normal">normal</option>
                                                     <option value="bold">bold</option>
                                                     <option value="600">600</option>
@@ -11437,17 +12311,56 @@
                                             </div>
                                             <div>
                                                 <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Font Style</label>
-                                                <select id="coverInputFontStyle" class="form-control form-control-sm" onchange="updateCoverElementFont('style', this.value)">
+                                                <select id="coverInputFontStyle" class="form-control form-control-sm" onchange="HOACoverEditor.forElement(this).actions.updateCoverElementFont('style', this.value)">
                                                     <option value="normal">normal</option>
                                                     <option value="italic">italic</option>
                                                     <option value="oblique">oblique</option>
                                                 </select>
                                             </div>
+                                            <div>
+                                                <label style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Align</label>
+                                                <select id="coverInputAlign" class="form-control form-control-sm" onchange="HOACoverEditor.forElement(this).actions.updateCoverElementField('align', this.value)">
+                                                    <option value="left">left</option>
+                                                    <option value="center">center</option>
+                                                    <option value="right">right</option>
+                                                </select>
+                                            </div>
                                         </div>
-                                        <div style="display:flex; gap:6px; flex-wrap:wrap;"></div>
                                         <div>
-                                            <label style="font-weight:600;">Text (read-only for defaults)</label>
-                                            <textarea id="coverInputText" rows="2" class="form-control form-control-sm" onchange="updateCoverElementField('text', this.value)"></textarea>
+                                            <label for="coverInputFitMode" style="display:block; font-weight:bold; margin-bottom:5px; font-size:0.8em;">Text Fitting</label>
+                                            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                                            <select id="coverInputFitMode" class="form-control form-control-sm" style="flex:1; min-width:150px;" aria-describedby="coverFitHelp coverFitStatus" onchange="HOACoverEditor.forElement(this).actions.updateCoverElementField('fitMode', this.value)">
+                                                <option value="">Default (legacy)</option>
+                                                <option value="wrap">Wrap only</option>
+                                                <option value="shrink">Wrap &amp; shrink</option>
+                                                <option value="line">Single line &amp; shrink</option>
+                                                <option value="grow">Single line &amp; grow/shrink</option>
+                                                <option value="sandwich">Single Line Sandwich</option>
+                                            </select>
+                                            <label style="margin:0; font-size:0.8em; white-space:nowrap;" title="Keep the baseline at its position when checked. Text may grow above the box; width and space below the baseline still limit fitting. Moving the text box moves the baseline with it.">
+                                                <input id="coverInputBaselineFixed" type="checkbox" disabled onchange="HOACoverEditor.forElement(this).actions.updateCoverElementField('baselineFixed', this.checked)"> Keep baseline fixed
+                                            </label>
+                                            </div>
+                                            <small id="coverFitHelp" class="text-muted">Font Size is the design size. Fitting uses the text box width and height.</small>
+                                            <small id="coverFitStatus" role="status" aria-live="polite" style="display:block;"></small>
+                                        </div>
+                                        <div>
+                                            <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+                                                <label for="coverInputText" style="font-weight:600; margin:0;" title="Clear the override to restore the publication value or original artwork text the next time the template loads.">Text (clear to restore on next load)</label>
+                                                <div style="display:flex; align-items:center; gap:8px;">
+                                                    <div id="coverTextCase" role="group" aria-label="Text case" style="display:flex; gap:2px;">
+                                                        <button type="button" class="btn btn-light btn-sm" data-text-case="capital" aria-pressed="false" style="padding:0 6px; font-weight:600; font-size:0.8em; line-height:1.6;" title="Capital Case: capitalize the first letter of each word (click again to turn off)" aria-label="Capital Case: capitalize the first letter of each word (click again to turn off)" onclick="HOACoverEditor.forElement(this).actions.setCoverTextCase('capital')">Aa</button>
+                                                        <button type="button" class="btn btn-light btn-sm" data-text-case="upper" aria-pressed="false" style="padding:0 6px; font-weight:600; font-size:0.8em; line-height:1.6;" title="Upper Case: show all letters as capitals (click again to turn off)" aria-label="Upper Case: show all letters as capitals (click again to turn off)" onclick="HOACoverEditor.forElement(this).actions.setCoverTextCase('upper')">AA</button>
+                                                    </div>
+                                                    <div id="coverContainerAlign" role="group" aria-label="Align text box with its container" style="display:none; gap:2px;">
+                                                        <button type="button" class="btn btn-light btn-sm" style="padding:0 6px;" title="Align text box with its container's left edge" aria-label="Align text box with its container's left edge" onclick="HOACoverEditor.forElement(this).actions.alignCoverTextToContainer('left')"><i class="fas fa-caret-left" aria-hidden="true"></i></button>
+                                                        <button type="button" class="btn btn-light btn-sm" style="padding:0 6px;" title="Center text box on its container" aria-label="Center text box on its container" onclick="HOACoverEditor.forElement(this).actions.alignCoverTextToContainer('center')"><i class="fas fa-caret-down" aria-hidden="true"></i></button>
+                                                        <button type="button" class="btn btn-light btn-sm" style="padding:0 6px;" title="Align text box with its container's right edge" aria-label="Align text box with its container's right edge" onclick="HOACoverEditor.forElement(this).actions.alignCoverTextToContainer('right')"><i class="fas fa-caret-right" aria-hidden="true"></i></button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <textarea id="coverInputText" rows="2" class="form-control form-control-sm" onchange="HOACoverEditor.forElement(this).actions.updateCoverElementField('text', this.value)"></textarea>
+                                        </div>
                                         </div>
                                     </div>
                                 </div>
@@ -11457,14 +12370,14 @@
                                             <span>Edit Cover</span>
                                             <div style="display:flex; align-items:center; gap:8px;">
                                                 <span id="coverPreviewZoomLabel" style="font-size:0.85em; color:#555; min-width:44px; text-align:right;">100%</span>
-                                                <button type="button" aria-label="Zoom out" title="Zoom out" onclick="adjustCoverPreviewZoom(-0.1)" style="border:1px solid #d0d0d0; background:#f8f9fa; border-radius:4px; width:30px; height:30px; display:flex; align-items:center; justify-content:center; padding:0;">
+                                                <button type="button" aria-label="Zoom out" title="Zoom out" onclick="HOACoverEditor.forElement(this).actions.adjustCoverPreviewZoom(-0.1)" style="border:1px solid #d0d0d0; background:#f8f9fa; border-radius:4px; width:30px; height:30px; display:flex; align-items:center; justify-content:center; padding:0;">
                                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                         <circle cx="11" cy="11" r="7" stroke="#444" stroke-width="2" />
                                                         <line x1="20" y1="20" x2="15.65" y2="15.65" stroke="#444" stroke-width="2" stroke-linecap="round" />
                                                         <line x1="8" y1="11" x2="14" y2="11" stroke="#444" stroke-width="2" stroke-linecap="round" />
                                                     </svg>
                                                 </button>
-                                                <button type="button" aria-label="Zoom in" title="Zoom in" onclick="adjustCoverPreviewZoom(0.1)" style="border:1px solid #d0d0d0; background:#f8f9fa; border-radius:4px; width:30px; height:30px; display:flex; align-items:center; justify-content:center; padding:0;">
+                                                <button type="button" aria-label="Zoom in" title="Zoom in" onclick="HOACoverEditor.forElement(this).actions.adjustCoverPreviewZoom(0.1)" style="border:1px solid #d0d0d0; background:#f8f9fa; border-radius:4px; width:30px; height:30px; display:flex; align-items:center; justify-content:center; padding:0;">
                                                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                                         <circle cx="11" cy="11" r="7" stroke="#444" stroke-width="2" />
                                                         <line x1="20" y1="20" x2="15.65" y2="15.65" stroke="#444" stroke-width="2" stroke-linecap="round" />
@@ -11478,21 +12391,27 @@
                                         <span style="color:#888; font-size:0.9em;">Preview will render after a cover template is selected.</span>
                                         </div>
                                     </div>
-                                        <div style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
+                                        <!-- Raster export-format choice retired from the UI: covers save as SVG and PDF, and the raster
+                                             image Word/HTML publishing needs is still produced at the default quality (jpeg-high).
                                         <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                                            <label for="coverExportFormatSelect" style="margin:0; font-size:0.85em; color:#555;">Export as</label>
-                                            <select id="coverExportFormatSelect" class="form-control form-control-sm" style="width:150px; min-width:140px;" onchange="handleCoverExportFormatChange(this.value)">
+                                            <label for="coverExportFormatSelect" style="margin:0; font-size:0.85em; color:#555;">Raster format</label>
+                                            <select id="coverExportFormatSelect" class="form-control form-control-sm" style="width:150px; min-width:140px;" onchange="HOACoverEditor.forElement(this).actions.handleCoverExportFormatChange(this.value)">
                                                 <option value="png-24">PNG-24 (lossless)</option>
                                                 <option value="jpeg-medium">JPEG – Medium</option>
                                                 <option value="jpeg-medium-high">JPEG – Medium-High</option>
                                                 <option value="jpeg-high">JPEG – High</option>
                                             </select>
+                                            <span style="font-size:0.8em; color:#555;">PDF and SVG saved automatically</span>
                                         </div>
-                                        <img id="coverComposeSpinner" src="<?php echo $url_path_kit_images; ?>processing.gif" alt="Processing" style="display:none; width:27px; height:27px;" />
-                                        <button class="dialog-button" title="Save as template that can be used to create similar covers for your other documents." onclick="saveCoverAsTemplate()">Save as Template</button>
-                                        <button class="dialog-button" title="Save your changes for this document cover." onclick="composeCoverNow()">Save Cover</button>
-                                    </div>
-                                        <div style="display:flex; gap:3px; justify-content:flex-end; flex-wrap:wrap; align-items:center; margin-bottom:0;">
+                                        -->
+                                        <!-- Shared by the front and back builders (the back clones this row); buttons act on their own design. -->
+                                        <div data-cover-save-controls style="display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; align-items:center; margin-bottom:8px;">
+                                            <img id="coverComposeSpinner" src="<?php echo $url_path_kit_images; ?>processing.gif" alt="Processing" style="display:none; width:27px; height:27px;" />
+                                            <button type="button" id="coverSaveTemplateButton" class="dialog-button" title="Save this design as a template you can reuse for covers of your other documents." onclick="saveCoverDesignAsTemplate(HOACoverEditor.forElement(this))">Save as Template</button>
+                                            <button type="button" id="coverSaveDesignButton" class="dialog-button" title="Save this design for this document and update its cover PDF." onclick="saveCoverDesign(HOACoverEditor.forElement(this))">Save</button>
+                                        </div>
+                                        <!-- Per-format downloads retired from the UI in favor of Download Cover PDF (front and back).
+                                        <div data-cover-output-controls style="display:flex; gap:3px; justify-content:flex-end; flex-wrap:wrap; align-items:center; margin-bottom:0;">
                                             <label style="margin:0; font-size:0.85em; color:#555;">Download cover</label>
                                             <button id="coverDownloadPdfBtn" class="dialog-button" style="padding:2px 4px; display:flex; align-items:center; gap:3px; min-width:60px; font-size:0.75em;" title="For printed version of document. Excellent quality." onclick="downloadCoverAsset('pdf')">
                                                 <i class="fas fa-download" aria-hidden="true"></i><span style="padding-left:3px;">PDF</span>
@@ -11507,22 +12426,447 @@
                                                 <i class="fas fa-download" aria-hidden="true"></i><span style="padding-left:3px;">PNG</span>
                                             </button>
                                         </div>
+                                        -->
                                 </div>
                             </div>
                         </div>
-                    </div>
+                            <div style="margin-top:12px;">
+                                <label style="display:flex; align-items:center; gap:6px; font-size:0.9em; font-weight:600;">
+                                    <input type="checkbox" id="modal_coverBackEnabled" aria-controls="publicationCoverBackPanel" aria-expanded="false" onchange="handleCoverBackEnabledToggle(this.checked)">
+                                    Include cover back
+                                </label>
+                                <div style="font-size:0.8em; color:#555; margin-bottom:8px;">
+                                    Design the back below and save it with its Save button or with Save Publication Properties. Unchecking keeps the design.
+                                    PDF and HTML publishing include Front, Back, then document content. For PDF, both graphics must have the same page size.
+                                    Other publication formats and duplex alignment controls do not yet support the back.
+                                </div>
+                                <div id="publicationCoverBackPanel" hidden>
+                                    <div style="font-weight:600; margin-bottom:8px;">Cover Back</div>
+                                    <div style="display:flex; gap:8px; margin-bottom:8px;">
+                                        <button type="button" class="dialog-button" onclick="openCoverTemplateBrowser(publicationCoverBackEditor)">Select Back Template</button>
+                                        <button type="button" class="dialog-button" onclick="clearCoverBackSelection()">Clear Back</button>
+                                    </div>
+                                    <div id="coverBackStatusBar" style="display:none; margin-bottom:8px; padding:6px 10px; border-radius:4px; font-size:0.82em; background:#eef6ee; border:1px solid #b2d9b2; color:#2a6a2a;">
+                                        <span id="coverBackStatusLabel" style="font-weight:600;">✔ Saved back:</span>
+                                        <span id="coverBackStatusName" style="font-family:monospace; margin-left:4px;"></span>
+                                    </div>
+                                    <div id="coverBackLoadStatus" role="status" style="font-size:0.85em; margin-bottom:8px;"></div>
+                                    <div id="back_modal_coverPickerContainer" data-cover-control="modal_coverPickerContainer" style="display:none; margin-bottom:10px; max-height:420px; overflow:auto;"></div>
+                                    <div id="coverBackEditorMount"></div>
+                                </div>
+                            </div>
+                            <div style="display:flex; justify-content:flex-end; align-items:center; gap:8px; flex-wrap:wrap; margin-top:12px;">
+                                <span style="font-size:0.8em; color:#555;">The front cover, followed by the back when included.</span>
+                                <img id="coverPdfDownloadSpinner" src="<?php echo $url_path_kit_images; ?>processing.gif" alt="Processing" style="display:none; width:27px; height:27px;" />
+                                <button type="button" id="coverPdfDownloadBtn" class="dialog-button" title="Download the saved cover as one PDF: the front, followed by the back when included. Save each design first." onclick="downloadCoverPdf()">
+                                    <i class="fas fa-download" aria-hidden="true"></i> Download Cover PDF
+                                </button>
+                            </div>
+                        </div>
+                </div>
                 </div>
             </div>
+            </div>
         `;
+    }
+
+    function handleCoverBackEnabledToggle(checked) {
+        const panel = document.getElementById('publicationCoverBackPanel');
+        const checkbox = document.getElementById('modal_coverBackEnabled');
+        if (panel) panel.hidden = !checked;
+        if (checkbox) checkbox.setAttribute('aria-expanded', String(checked));
+    }
+
+    function clearCoverBackSelection() {
+        publicationCoverBackEditor.reset();
+        publicationCoverBackEditor.actions.renderCoverElementList();
+        publicationCoverBackEditor.actions.renderCoverOverlay(null);
+        document.getElementById('coverBackLoadStatus').textContent = 'No back template selected.';
+        updateCoverBackStatusLabel('');
+    }
+
+    // Names the back's template above the back editor, as the front's bar names its saved cover. The back's own
+    // files have generated names, so the template it was made from is the meaningful name.
+    function updateCoverBackStatusLabel(templateUrl) {
+        const bar = document.getElementById('coverBackStatusBar');
+        const label = document.getElementById('coverBackStatusLabel');
+        const nameEl = document.getElementById('coverBackStatusName');
+        if (!bar || !label || !nameEl) return;
+        if (!templateUrl) {
+            bar.style.display = 'none';
+            nameEl.textContent = '';
+            return;
+        }
+        const name = coverFileNameFromUrl(templateUrl);
+        const saved = (fullYamlObjectForModal?.cover_pages || []).find(page => page?.id === 'back');
+        const isSaved = !!saved?.output_svg && !!saved.template && coverFileNameFromUrl(saved.template) === name;
+        label.textContent = isSaved ? '✔ Saved back:' : 'Selected back:';
+        bar.style.background = isSaved ? '#eef6ee' : '#f5f5f5';
+        bar.style.borderColor = isSaved ? '#b2d9b2' : '#ccc';
+        bar.style.color = isSaved ? '#2a6a2a' : '#333';
+        nameEl.textContent = name;
+        bar.style.display = '';
+    }
+
+    function resolveCoverBackAssetUrl(asset, publicationName = getLastPublicationSelection()?.publicationName) {
+        if (!asset?.startsWith('cover/')) return asset;
+        if (!publicationName) throw new Error('Select a publication before loading its cover-back artwork.');
+        const context = getCoverRuntimeContext();
+        const area = context.isAuthorMode ? 'authorfiles' : 'userfiles';
+        const folder = context.isAuthorMode ? 'templates' : 'documents';
+        return `${window.location.origin}/docs_factory/${area}/${encodeURIComponent(context.fileUserId)}/${folder}/${encodeURIComponent(publicationName)}/${asset}`;
+    }
+
+    async function persistCoverBackAssets(yamlData, publicationName, assnId) {
+        const editor = publicationCoverBackEditor;
+        const isCurrent = editor.sessionGuard();
+        const page = HOACoverPages.readBack(yamlData);
+        if (!page?.template || !editor.state.background?.dataUrl || editor.state.loadError) {
+            throw new Error('Load a valid cover-back design before saving.');
+        }
+        setPublicationSaveStatus('Checking the cover back…');
+        await runPublicationSaveCheck('Checking the cover back',
+            signal => editor.actions.applyCoverTextFromDialog({ signal }));
+        if (!isCurrent()) throw new Error('The cover-back editor changed during saving. Please save again.');
+        HOACoverPages.saveBack(yamlData, editor, true);
+        const elements = JSON.parse(JSON.stringify(editor.state.elements));
+        const designSnapshot = JSON.stringify(HOACoverPages.snapshot(editor));
+        const designIsCurrent = () => isCurrent() &&
+            JSON.stringify(HOACoverPages.snapshot(editor)) === designSnapshot;
+        const mergedSvg = sanitizeMergedSvgString(
+            await editor.actions.buildMergedSvg(editor.state.background, elements, true));
+        if (!isCurrent()) throw new Error('The cover-back editor changed during saving. Please save again.');
+        if (!mergedSvg) throw new Error('The cover-back artwork could not be prepared. Reload its template and try again.');
+        const digest = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',
+            new TextEncoder().encode(mergedSvg))), byte => byte.toString(16).padStart(2, '0')).join('');
+        if (!designIsCurrent()) throw new Error('The cover-back design changed during export. Please save again.');
+        // The back's files are named after its template, like the front's, and replaced in place when it changes.
+        const outputName = coverBackOutputName(page.template, yamlData);
+        const savedName = String(page.output_svg || '').split('/').pop().replace(/\.svg$/i, '');
+        if (page.output_digest === digest && savedName === outputName && page.output_modified &&
+            page.output_svg && page.output_pdf && page.output_png) {
+            const assets = await Promise.all([page.output_svg, page.output_pdf, page.output_png].map(url =>
+                hoaFetch(resolveCoverBackAssetUrl(url, publicationName), {
+                    method: 'HEAD',
+                    credentials: 'same-origin',
+                    cache: 'no-store'
+                })));
+            if (!designIsCurrent()) throw new Error('The cover-back design changed during export. Please save again.');
+            // A back saved and then abandoned with Cancel overwrites these files, so the files must still be the ones
+            // this record describes; the server's modification time is compared, not the browser's clock.
+            const unchanged = assets[0].headers.get('last-modified') === page.output_modified;
+            if (unchanged && assets.every(asset => asset.ok && !/json|html/i.test(asset.headers.get('content-type') || ''))) return;
+            console.warn('Saved back files are missing or were replaced; regenerating the cover back.');
+        }
+        const template = parseCoverTemplateLocation(page.template);
+        setPublicationSaveStatus(`Writing ${outputName}.svg, .pdf, .png, and .jpg…`);
+        const response = await hoaFetch(COVER_COMPOSE_API, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            credentials: 'same-origin',
+            body: JSON.stringify({
+                template_source: template.source,
+                template_name: template.name,
+                publication: publicationName,
+                assn_id: assnId,
+                output_name: `${outputName}.png`,
+                export_format: 'png',
+                force_overwrite: true,
+                portable_svg: true,
+                merged_svg: mergedSvg,
+                elements,
+                photo_path: page.photo_path,
+                photo_href: page.photo_href
+            })
+        });
+        const responseText = await response.text();
+        let result;
+        try {
+            result = JSON.parse(responseText);
+        } catch (error) {
+            console.error('Cover-back export returned invalid JSON', response.status, responseText.slice(0, 200));
+            throw new Error(`The cover-back export returned an invalid response (HTTP ${response.status}). Please try saving again; check the server log if the problem persists.`);
+        }
+        if (!response.ok || !result?.success || !result.svg || !result.pdf || !result.png) {
+            throw new Error(result?.error || 'The cover back could not be exported completely. Publication Properties were not saved.');
+        }
+        if (!designIsCurrent()) {
+            throw new Error('The cover-back design changed during export. Please save again.');
+        }
+        const savedPage = yamlData.cover_pages.find(item => item.id === 'back');
+        const relativeAsset = url => {
+            const name = new URL(url, window.location.origin).pathname.split('/').pop();
+            try {
+                return 'cover/' + decodeURIComponent(name);
+            } catch (_e) {
+                return 'cover/' + name;
+            }
+        };
+        savedPage.output_svg = relativeAsset(result.svg);
+        savedPage.output_pdf = relativeAsset(result.pdf);
+        savedPage.output_png = relativeAsset(result.png);
+        savedPage.output_path = savedPage.output_png;
+        savedPage.output_digest = digest;
+        // The server's time for the file just written, so a later reuse check can tell whether it was replaced.
+        const written = await hoaFetch(resolveCoverBackAssetUrl(savedPage.output_svg, publicationName), {
+            method: 'HEAD',
+            credentials: 'same-origin',
+            cache: 'no-store'
+        }).catch(() => null);
+        savedPage.output_modified = written?.ok ? (written.headers.get('last-modified') || '') : '';
+    }
+
+    // The back's output name: its template's name, with " back" added if that is also the front's name, so the
+    // two designs never overwrite each other.
+    function coverBackOutputName(templateUrl, yamlData) {
+        const stemOf = url => {
+            let name = String(url || '').split('#')[0].split('?')[0].split('/').pop();
+            try {
+                name = decodeURIComponent(name);
+            } catch (_e) {}
+            return name.replace(/\.(svg|pdf|png|jpe?g)$/i, '').trim();
+        };
+        let stem = stemOf(templateUrl);
+        if (!stem || /^cover-back-[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(stem)) stem = 'Cover back';
+        const frontEditor = typeof publicationCoverEditor !== 'undefined' ? publicationCoverEditor : null;
+        const frontStems = [yamlData?.cover?.output_svg, yamlData?.cover?.output_pdf,
+            frontEditor?.state?.savedSvgUrl
+        ].map(stemOf).filter(Boolean).map(name => name.toLowerCase());
+        return frontStems.includes(stem.toLowerCase()) ? `${stem} back` : stem;
+    }
+
+    async function initializeCoverBackEditor() {
+        const editor = publicationCoverBackEditor;
+        const panel = document.getElementById('publicationCoverBackPanel');
+        const source = publicationCoverEditor.element('modal_coverBuilder');
+        if (!panel || !source) throw new Error('The cover-back editor could not be initialized.');
+        const builder = source.cloneNode(true);
+        builder.querySelectorAll('[data-cover-output-controls]').forEach(node => node.remove());
+        const nodes = [builder, ...builder.querySelectorAll('[id]')];
+        nodes.forEach(node => {
+            if (!node.id) return;
+            node.setAttribute('data-cover-control', node.id);
+            node.id = 'back_' + node.id;
+        });
+        builder.querySelectorAll('[for]').forEach(label => label.htmlFor = 'back_' + label.htmlFor);
+        panel.querySelector('#coverBackEditorMount').replaceChildren(builder);
+        editor.bind(panel);
+        editor.actions.attachCoverUndoListeners();
+        const page = HOACoverPages.readBack(fullYamlObjectForModal);
+        const checkbox = document.getElementById('modal_coverBackEnabled');
+        checkbox.checked = fullYamlObjectForModal.cover_back_enabled === true;
+        handleCoverBackEnabledToggle(checkbox.checked);
+        editor.actions.renderCoverElementList();
+        editor.actions.renderCoverOverlay(null);
+        if (page) await loadCoverBackDesign(page);
+        else document.getElementById('coverBackLoadStatus').textContent = 'Select a template for the back design.';
+    }
+
+    async function loadCoverBackDesign(page) {
+        const editor = publicationCoverBackEditor;
+        editor.reset();
+        editor.currentTemplate = resolveCoverBackAssetUrl(page.template);
+        editor.savedTemplate = editor.currentTemplate;
+        const loadingState = editor.state;
+        editor.state.photoHref = page.photo_href || '';
+        editor.state.photoLocalPath = page.photo_path || '';
+        editor.state.photoId = page.photo_id || '';
+        editor.state.authorOmitBylinePermission = !!page.author_omit_byline_permission;
+        editor.state.aspectLocked = page.aspect_locked !== false;
+        editor.state.exportFormat = page.export_format || 'jpeg-high';
+        const status = document.getElementById('coverBackLoadStatus');
+        if (!page.template) {
+            status.textContent = 'No back template selected.';
+            editor.actions.renderCoverElementList();
+            editor.actions.renderCoverOverlay(null);
+            return;
+        }
+        status.textContent = 'Loading cover back...';
+        await editor.actions.updateCoverTemplatePreview();
+        if (!editor.root || editor.state !== loadingState) return;
+        if (!editor.state.background?.dataUrl && page.output_svg) {
+            editor.currentTemplate = resolveCoverBackAssetUrl(page.output_svg);
+            editor.savedTemplate = editor.currentTemplate;
+            await editor.actions.updateCoverTemplatePreview();
+            if (!editor.root || editor.state !== loadingState) return;
+        }
+        if (!editor.state.background?.dataUrl) {
+            editor.state.loadError = true;
+            status.textContent = 'The cover back could not be loaded. Select its template again before saving.';
+            updateCoverBackStatusLabel('');
+            return;
+        }
+        if (Array.isArray(page.elements) && page.elements.length) {
+            editor.state.elements = normalizeCoverElements(JSON.parse(JSON.stringify(page.elements)));
+            editor.state.selectedIds = [];
+            editor.state.selectedId = '';
+        }
+        await editor.actions.applyCoverTextFromDialog();
+        if (!editor.root || editor.state !== loadingState) return;
+        editor.actions.renderCoverElementList();
+        editor.actions.renderCoverOverlay(editor.state.background);
+        editor.actions.resetCoverHistory();
+        editor.actions.pushCoverHistory();
+        editor.state.dirty = false;
+        if (page.output_svg && page.output_pdf) editor.markDesignSaved('document');
+        status.textContent = 'Back design loaded. Use Save Publication Properties to keep your changes.';
+        updateCoverBackStatusLabel(page.template);
+    }
+
+    function initializePublicationDownloadPicker() {
+        const panel = document.getElementById('modal_availableDownloads');
+        const selection = getLastPublicationSelection();
+        if (!panel || !selection?.selectedMdFile) return;
+        document.getElementById('modal_downloadBaseName').value = selection.selectedMdFile.split('/').pop().replace(/\.md$/i, '');
+        if (getCurrentModeForStorage() !== 'author') return;
+        const entryPath = selection.selectedMdFile;
+        const assnId = fields.assn_ID.value;
+        const status = document.getElementById('modal_downloadStatus');
+        const choose = document.getElementById('modal_chooseDownloadFiles');
+        const prePublished = document.getElementById('modal_prePublished');
+        const customize = document.getElementById('modal_customize');
+        const allowAi = document.getElementById('modal_allowAiEnhancement');
+        panel.onDeliveryChanged = () => {
+            customize.disabled = prePublished.checked;
+            allowAi.disabled = prePublished.checked || !customize.checked;
+            document.getElementById('modal_customizationSettings').hidden = prePublished.checked;
+            panel.hidden = !prePublished.checked;
+            if (prePublished.checked) panel.onCustomizationChanged?.();
+        };
+        panel.onDeliveryChanged();
+        panel.querySelectorAll('[data-publication-available-format]').forEach(input => {
+            input.checked = false;
+        });
+        let formats = [];
+        let busy = false;
+        const fileInput = document.createElement('input');
+        fileInput.type = 'file';
+        fileInput.accept = '.pdf,.docx';
+        fileInput.multiple = true;
+        panel.downloadRequest = async (operation, source = '', signal = undefined) => {
+            const data = new FormData();
+            data.append('action', 'publicationDownloadFiles');
+            data.append('assn_ID', assnId);
+            data.append('forceAuthorMode', 'true');
+            data.append('publicationEntryPath', entryPath);
+            data.append('operation', operation);
+            if (source) {
+                if (Array.isArray(source)) source.forEach(file => data.append('downloadFiles[]', file, file.name));
+                else data.append('sourceFilePath', source);
+            }
+            const response = await hoaFetch(window.HOA_CONFIG?.url_path_file_utils || '../docs_factory/utilities/file_functions.php', {
+                method: 'POST',
+                body: data,
+                signal
+            });
+            const result = await response.json();
+            if (!response.ok || !result.success) throw new Error(result.message || 'Cannot read publication downloads.');
+            return result;
+        };
+        panel.applyDownloadStatus = result => {
+            if (!panel.isConnected) return;
+            formats = result.available_formats;
+            panel.querySelector('#modal_downloadBaseName').value = result.base_name;
+            panel.querySelectorAll('[data-publication-available-format]').forEach(input => {
+                input.checked = formats.includes(input.value);
+                input.disabled = false;
+            });
+        };
+        const reportError = error => {
+            console.error('Publication downloads:', error);
+            status.textContent = error.message;
+        };
+        const browse = () => {
+            if (busy) return;
+            fileInput.value = '';
+            fileInput.click();
+        };
+        fileInput.addEventListener('change', () => {
+            const files = Array.from(fileInput.files || []);
+            if (files.length && panel.isConnected) importFile(files);
+        });
+        const importFile = async source => {
+            if (busy) return;
+            busy = true;
+            panel.downloadImportPending = true;
+            choose.disabled = true;
+            status.textContent = 'Copying download files…';
+            try {
+                const result = await panel.downloadRequest('upload', source);
+                if (!panel.isConnected) return;
+                panel.applyDownloadStatus(result);
+                status.textContent = 'Available: ' + formats.map(format => format === 'pdf' ? 'PDF' : 'Word').join(', ') +
+                    '. Original files were not changed. Save Publication Properties, then repackage/resubmit to update the catalog.';
+            } catch (error) {
+                reportError(error);
+                try {
+                    panel.applyDownloadStatus(await panel.downloadRequest('status'));
+                } catch (refreshError) {
+                    reportError(new Error(error.message + ' ' + refreshError.message));
+                }
+            } finally {
+                panel.downloadImportPending = false;
+                busy = false;
+                choose.disabled = false;
+            }
+        };
+        panel.onCustomizationChanged = async () => {
+            if (!prePublished.checked) return;
+            try {
+                panel.applyDownloadStatus(await panel.downloadRequest('status'));
+                if (panel.isConnected && prePublished.checked && !formats.length) {
+                    status.textContent = 'Select at least one PDF (.pdf) or Word (.docx) file using Choose/replace download files.';
+                }
+            } catch (error) {
+                reportError(error);
+            }
+        };
+        choose.addEventListener('click', browse);
+        panel.downloadRequest('status').then(result => {
+            if (!panel.isConnected) return;
+            panel.applyDownloadStatus(result);
+            if (prePublished.checked && !formats.length) {
+                status.textContent = 'Select at least one PDF (.pdf) or Word (.docx) file using Choose/replace download files.';
+            }
+        }).catch(reportError);
     }
 
     /**
      * Initialize the publication properties form with existing data
      */
-    function initializePublicationPropertiesForm(yamlData) {
+    async function initializePublicationPropertiesForm(yamlData) {
         console.log('🔧 Initializing publication properties form with data:', yamlData);
 
         if (!yamlData) return;
+
+        const allowAiEnhancement = document.getElementById('modal_allowAiEnhancement');
+        if (allowAiEnhancement) allowAiEnhancement.checked = yamlData.allow_ai_enhancement !== false;
+
+        const prePublished = document.getElementById('modal_prePublished');
+        if (prePublished) {
+            prePublished.checked = yamlData.customized === false;
+            document.getElementById('modal_customize').checked = yamlData.customize !== false;
+        }
+
+        const availableFormats = getPublicationAvailableFormats(yamlData);
+        document.querySelectorAll('[data-publication-available-format]').forEach(input => {
+            input.checked = availableFormats.includes(input.value);
+        });
+        initializePublicationDownloadPicker();
+
+        const specialCheckbox = document.getElementById('modal_specialTemplate');
+        if (specialCheckbox) {
+            const special = yamlData.specialPublication || {};
+            specialCheckbox.checked = !!special.enabled;
+            specialCheckbox.disabled = !!special.internal;
+            specialCheckbox.setAttribute('aria-expanded', String(specialCheckbox.checked));
+            document.getElementById('modal_specialPanel').hidden = !specialCheckbox.checked;
+            document.getElementById('modal_specialInternalNotice').hidden = !special.internal;
+            document.getElementById('modal_specialLabel').value = special.label || '';
+            document.getElementById('modal_specialDescription').value = special.description || '';
+        }
 
         // Populate text input fields with existing data
         const textFields = [{
@@ -11615,44 +12959,33 @@
                 ACCENT_DEFAULT;
             accentEl.value = /^#[0-9a-fA-F]{6}$/.test(savedAccent) ? savedAccent : ('#' + savedAccent.replace('#', '').slice(0, 6).padEnd(6, '0'));
             // Render swatches immediately now that the value is set
-            updateAccentSwatches();
+            updateAccentSwatches(false);
         }
 
-        // Special author overrides (template-level advanced controls)
-        const sao = (yamlData.special_author_overrides || (fullYamlObjectForModal && fullYamlObjectForModal.special_author_overrides) || {});
-        const saoEnabled = !!sao.enabled;
-        setCheckboxValue('modal_specialAuthorOverridesEnabled', saoEnabled);
-        setSpecialAuthorOverridesCollapse(saoEnabled);
-
-        const budgetOverrides = sao.budget || {};
-        const utilitiesOverrides = (sao.utilities_pct_of_utilities || {});
-
-        setElementValue('modal_overrideBudgetOperatingPct', budgetOverrides.operating_pct ?? 67);
-        setElementValue('modal_overrideBudgetReservesPct', budgetOverrides.reserves_pct ?? 33);
-        setElementValue('modal_overrideUtilElectricityPct', utilitiesOverrides.electricity ?? 18);
-        setElementValue('modal_overrideUtilWaterPct', utilitiesOverrides.water ?? 29);
-        setElementValue('modal_overrideUtilSewerPct', utilitiesOverrides.sewer ?? 24);
-        setElementValue('modal_overrideUtilGarbagePct', utilitiesOverrides.garbage ?? 18);
-        setElementValue('modal_overrideUtilGasPct', utilitiesOverrides.gas ?? 9);
-        setElementValue('modal_overrideUtilTelecomPct', utilitiesOverrides.telecom ?? 3);
-
+        HOATemplateSettingsPreview.initialize(
+            document.getElementById('modal_templateSettingsPreview'),
+            window._publicationModalContext?.templateName,
+            resolveYamlPathForMarkdown(window._publicationModalContext?.selectedMdFile || '')
+        );
         // Cover template (stored separately, not a simple text field). Use last saved as fallback.
         // Prefer edited SVG if present, then template path. Never prefer output PNG (proof only).
         const reconstructedTpl = coverUrlFromMeta(yamlData.cover || {});
-        currentCoverTemplate = (
+        publicationCoverEditor.currentTemplate = (
             (yamlData.cover && yamlData.cover.output_svg) ||
             yamlData.cover_output_svg ||
             yamlData.cover_template ||
             reconstructedTpl ||
             (fullYamlObjectForModal && fullYamlObjectForModal.cover && fullYamlObjectForModal.cover.output_svg) ||
             (fullYamlObjectForModal && fullYamlObjectForModal.cover_template) ||
-            lastSavedCoverTemplate ||
-            (coverBuilderState.savedSvgUrl || '')
+            publicationCoverEditor.savedTemplate ||
+            (publicationCoverEditor.state.savedSvgUrl || '')
         ).trim();
-        if (!lastSavedCoverTemplate && currentCoverTemplate) {
-            lastSavedCoverTemplate = currentCoverTemplate;
+        publicationCoverEditor.currentTemplate = resolveDocumentCoverAssetUrl(publicationCoverEditor.currentTemplate);
+        publicationCoverEditor.savedTemplate = resolveDocumentCoverAssetUrl(publicationCoverEditor.savedTemplate);
+        if (!publicationCoverEditor.savedTemplate && publicationCoverEditor.currentTemplate) {
+            publicationCoverEditor.savedTemplate = publicationCoverEditor.currentTemplate;
         }
-        coverPreviewCleared = false;
+        publicationCoverEditor.previewCleared = false;
 
         // Cover builder state (if present in YAML)
         const fileUtilsUrl = window.fileUtilsUrl || "<?php echo $url_path_file_utils; ?>";
@@ -11670,7 +13003,7 @@
             if (/^https?:/i.test(path) || path.startsWith('data:')) return path;
             const cleanPath = stripDocsFactoryPrefix(path);
             const ctx = getCoverRuntimeContext();
-            return `${fileUtilsUrl}?action=getFile&assn_ID=${encodeURIComponent(ctx.fileUserId || '')}&path=${encodeURIComponent(cleanPath)}`;
+            return hoaRequestUrl(`${fileUtilsUrl}?action=getFile&assn_ID=${encodeURIComponent(ctx.fileUserId || '')}&path=${encodeURIComponent(cleanPath)}`);
         };
 
         const coverEnabled = (typeof yamlData.cover_enabled === 'boolean') ? yamlData.cover_enabled : (typeof yamlData.cover === 'boolean' ? yamlData.cover : true);
@@ -11695,43 +13028,43 @@
             return val;
         };
 
-        coverAssetExistenceCache.clear();
+        publicationCoverEditor.assetExistenceCache.clear();
 
         if (fullYamlObjectForModal && fullYamlObjectForModal.cover) {
-            coverBuilderState.outputRasterUrl = fullYamlObjectForModal.cover.output_png || fullYamlObjectForModal.cover.output_jpg || '';
-            coverBuilderState.outputRasterPngUrl = fullYamlObjectForModal.cover.output_png || '';
-            coverBuilderState.outputRasterJpgUrl = fullYamlObjectForModal.cover.output_jpg || fullYamlObjectForModal.cover.output_jpeg || '';
-            coverBuilderState.outputPath = fullYamlObjectForModal.cover.output_path || '';
-            coverBuilderState.outputPdf = fullYamlObjectForModal.cover.output_pdf || '';
-            coverBuilderState.outputPdfPath = fullYamlObjectForModal.cover.output_pdf_path || '';
+            publicationCoverEditor.state.outputRasterUrl = fullYamlObjectForModal.cover.output_png || fullYamlObjectForModal.cover.output_jpg || '';
+            publicationCoverEditor.state.outputRasterPngUrl = fullYamlObjectForModal.cover.output_png || '';
+            publicationCoverEditor.state.outputRasterJpgUrl = fullYamlObjectForModal.cover.output_jpg || fullYamlObjectForModal.cover.output_jpeg || '';
+            publicationCoverEditor.state.outputPath = fullYamlObjectForModal.cover.output_path || '';
+            publicationCoverEditor.state.outputPdf = fullYamlObjectForModal.cover.output_pdf || '';
+            publicationCoverEditor.state.outputPdfPath = fullYamlObjectForModal.cover.output_pdf_path || '';
             const storedPath = normalizePossiblyEncodedPath(fullYamlObjectForModal.cover.photo_path || fullYamlObjectForModal.cover.photo_local_path || '');
             const storedHref = normalizePossiblyEncodedPath(fullYamlObjectForModal.cover.photo_href || '');
-            coverBuilderState.photoLocalPath = storedPath || '';
+            publicationCoverEditor.state.photoLocalPath = storedPath || '';
             // Prefer doc-local served URL when a path exists; otherwise fall back to stored href
             const docLocalHref = storedPath ? buildServedPhotoUrl(storedPath) : '';
-            coverBuilderState.photoHref = docLocalHref || storedHref;
-            coverBuilderState.photoId = fullYamlObjectForModal.cover.photo_id || '';
-            coverBuilderState.exportFormat = fullYamlObjectForModal.cover.export_format || coverBuilderState.exportFormat || 'jpeg-high';
-            coverBuilderState.exportQuality = fullYamlObjectForModal.cover.export_quality || getExportQualityForFormat(coverBuilderState.exportFormat);
-            coverBuilderState.authorOmitBylinePermission = !!(fullYamlObjectForModal.cover.author_omit_byline_permission || fullYamlObjectForModal.author_omit_byline_permission);
-            coverBuilderState.savedSvgUrl = fullYamlObjectForModal.cover.output_svg || coverBuilderState.savedSvgUrl;
-            coverBuilderState.savedSvgPath = fullYamlObjectForModal.cover.output_svg_path || coverBuilderState.savedSvgPath;
+            publicationCoverEditor.state.photoHref = resolveDocumentCoverAssetUrl(storedHref || docLocalHref);
+            publicationCoverEditor.state.photoId = fullYamlObjectForModal.cover.photo_id || '';
+            publicationCoverEditor.state.exportFormat = fullYamlObjectForModal.cover.export_format || publicationCoverEditor.state.exportFormat || 'jpeg-high';
+            publicationCoverEditor.state.exportQuality = fullYamlObjectForModal.cover.export_quality || getExportQualityForFormat(publicationCoverEditor.state.exportFormat);
+            publicationCoverEditor.state.authorOmitBylinePermission = !!(fullYamlObjectForModal.cover.author_omit_byline_permission || fullYamlObjectForModal.author_omit_byline_permission);
+            publicationCoverEditor.state.savedSvgUrl = resolveDocumentCoverAssetUrl(fullYamlObjectForModal.cover.output_svg || publicationCoverEditor.state.savedSvgUrl);
+            publicationCoverEditor.state.savedSvgPath = fullYamlObjectForModal.cover.output_svg_path || publicationCoverEditor.state.savedSvgPath;
 
             // If a raster/PDF output family doesn't match the currently saved SVG family,
             // treat it as stale and ignore it. This prevents old cover-example-1.png
             // values from resurfacing when the selected template is cover-example-2.svg.
-            const currentSvgStem = coverAssetStem(coverBuilderState.savedSvgUrl || coverBuilderState.savedSvgPath);
+            const currentSvgStem = coverAssetStem(publicationCoverEditor.state.savedSvgUrl || publicationCoverEditor.state.savedSvgPath);
             if (currentSvgStem) {
-                if (coverBuilderState.outputRasterUrl && coverAssetStem(coverBuilderState.outputRasterUrl) !== currentSvgStem) {
-                    coverBuilderState.outputRasterUrl = '';
-                    coverBuilderState.outputRasterPngUrl = '';
-                    coverBuilderState.outputRasterJpgUrl = '';
+                if (publicationCoverEditor.state.outputRasterUrl && coverAssetStem(publicationCoverEditor.state.outputRasterUrl) !== currentSvgStem) {
+                    publicationCoverEditor.state.outputRasterUrl = '';
+                    publicationCoverEditor.state.outputRasterPngUrl = '';
+                    publicationCoverEditor.state.outputRasterJpgUrl = '';
                 }
-                if (coverBuilderState.outputPath && coverAssetStem(coverBuilderState.outputPath) !== currentSvgStem) {
-                    coverBuilderState.outputPath = '';
+                if (publicationCoverEditor.state.outputPath && coverAssetStem(publicationCoverEditor.state.outputPath) !== currentSvgStem) {
+                    publicationCoverEditor.state.outputPath = '';
                 }
-                if (coverBuilderState.outputPdf && coverAssetStem(coverBuilderState.outputPdf) !== currentSvgStem) {
-                    coverBuilderState.outputPdf = '';
+                if (publicationCoverEditor.state.outputPdf && coverAssetStem(publicationCoverEditor.state.outputPdf) !== currentSvgStem) {
+                    publicationCoverEditor.state.outputPdf = '';
                 }
             }
             // If sibling PDF/JPG exist but weren't stored in YAML, derive them from the SVG URL/path
@@ -11772,39 +13105,39 @@
                     return served;
                 }
             };
-            if (!coverBuilderState.outputPdf && (coverBuilderState.savedSvgUrl || coverBuilderState.savedSvgPath)) {
-                coverBuilderState.outputPdf = deriveSiblingAsset(coverBuilderState.savedSvgUrl || coverBuilderState.savedSvgPath, 'pdf');
+            if (!publicationCoverEditor.state.outputPdf && (publicationCoverEditor.state.savedSvgUrl || publicationCoverEditor.state.savedSvgPath)) {
+                publicationCoverEditor.state.outputPdf = deriveSiblingAsset(publicationCoverEditor.state.savedSvgUrl || publicationCoverEditor.state.savedSvgPath, 'pdf');
             }
-            if (!coverBuilderState.outputRasterUrl && (coverBuilderState.savedSvgUrl || coverBuilderState.savedSvgPath)) {
-                const derivedJpg = deriveSiblingAsset(coverBuilderState.savedSvgUrl || coverBuilderState.savedSvgPath, 'jpg');
-                coverBuilderState.outputRasterUrl = derivedJpg;
-                coverBuilderState.outputRasterJpgUrl = derivedJpg;
+            if (!publicationCoverEditor.state.outputRasterUrl && (publicationCoverEditor.state.savedSvgUrl || publicationCoverEditor.state.savedSvgPath)) {
+                const derivedJpg = deriveSiblingAsset(publicationCoverEditor.state.savedSvgUrl || publicationCoverEditor.state.savedSvgPath, 'jpg');
+                publicationCoverEditor.state.outputRasterUrl = derivedJpg;
+                publicationCoverEditor.state.outputRasterJpgUrl = derivedJpg;
             }
         } else {
-            coverBuilderState.outputRasterUrl = '';
-            coverBuilderState.outputRasterPngUrl = '';
-            coverBuilderState.outputRasterJpgUrl = '';
-            coverBuilderState.outputPath = '';
-            coverBuilderState.outputPdf = '';
-            coverBuilderState.outputPdfPath = '';
-            coverBuilderState.photoHref = '';
-            coverBuilderState.photoLocalPath = '';
-            coverBuilderState.photoId = '';
-            coverBuilderState.exportFormat = coverBuilderState.exportFormat || 'jpeg-high';
-            coverBuilderState.exportQuality = getExportQualityForFormat(coverBuilderState.exportFormat);
-            coverBuilderState.authorOmitBylinePermission = false;
-            coverBuilderState.savedSvgUrl = '';
-            coverBuilderState.savedSvgPath = '';
+            publicationCoverEditor.state.outputRasterUrl = '';
+            publicationCoverEditor.state.outputRasterPngUrl = '';
+            publicationCoverEditor.state.outputRasterJpgUrl = '';
+            publicationCoverEditor.state.outputPath = '';
+            publicationCoverEditor.state.outputPdf = '';
+            publicationCoverEditor.state.outputPdfPath = '';
+            publicationCoverEditor.state.photoHref = '';
+            publicationCoverEditor.state.photoLocalPath = '';
+            publicationCoverEditor.state.photoId = '';
+            publicationCoverEditor.state.exportFormat = publicationCoverEditor.state.exportFormat || 'jpeg-high';
+            publicationCoverEditor.state.exportQuality = getExportQualityForFormat(publicationCoverEditor.state.exportFormat);
+            publicationCoverEditor.state.authorOmitBylinePermission = false;
+            publicationCoverEditor.state.savedSvgUrl = '';
+            publicationCoverEditor.state.savedSvgPath = '';
         }
 
         // Pre-cache normalized cover asset URLs so buttons enable immediately on open
-        [coverBuilderState.savedSvgUrl, coverBuilderState.outputRasterUrl, coverBuilderState.outputRasterPngUrl, coverBuilderState.outputRasterJpgUrl, coverBuilderState.outputPdf]
+        [publicationCoverEditor.state.savedSvgUrl, publicationCoverEditor.state.outputRasterUrl, publicationCoverEditor.state.outputRasterPngUrl, publicationCoverEditor.state.outputRasterJpgUrl, publicationCoverEditor.state.outputPdf]
         .map(normalizeCoverAssetUrl)
             .forEach((u) => rememberCoverAssetExistence(u, !!u));
 
         // If we have a doc-local photo, rebind background to it to avoid fallback to cover_templates
-        const docLocalPhotoHref = coverBuilderState.photoHref || (coverBuilderState.photoLocalPath ? buildServedPhotoUrl(coverBuilderState.photoLocalPath) : '');
-        if (docLocalPhotoHref && coverBuilderState.background && coverBuilderState.background.dataUrl) {
+        const docLocalPhotoHref = publicationCoverEditor.state.photoHref || (publicationCoverEditor.state.photoLocalPath ? buildServedPhotoUrl(publicationCoverEditor.state.photoLocalPath) : '');
+        if (docLocalPhotoHref && publicationCoverEditor.state.background && publicationCoverEditor.state.background.dataUrl) {
             coverRebuildBackgroundSvg(docLocalPhotoHref, null, 'reload-doc-local-photo');
         }
 
@@ -11812,45 +13145,31 @@
         validateCoverDownloadSources();
 
         // Sync export format dropdown with state
-        const exportSel = document.getElementById('coverExportFormatSelect');
+        const exportSel = publicationCoverEditor.element('coverExportFormatSelect');
         if (exportSel) {
-            exportSel.value = coverBuilderState.exportFormat || 'jpeg-high';
+            exportSel.value = publicationCoverEditor.state.exportFormat || 'jpeg-high';
         }
         const omitChk = document.getElementById('modal_authorOmitBylinePermission');
-        if (omitChk) omitChk.checked = !!coverBuilderState.authorOmitBylinePermission;
+        if (omitChk) omitChk.checked = !!publicationCoverEditor.state.authorOmitBylinePermission;
         updateBylinePermissionVisibility();
         // If permission is granted, default-hide the byline element in the list view
-        if (coverBuilderState.authorOmitBylinePermission && Array.isArray(coverBuilderState.elements)) {
-            const bylineEl = coverBuilderState.elements.find(e => (e.id || '').toLowerCase() === 'byline');
+        if (publicationCoverEditor.state.authorOmitBylinePermission && Array.isArray(publicationCoverEditor.state.elements)) {
+            const bylineEl = publicationCoverEditor.state.elements.find(e => (e.id || '').toLowerCase() === 'byline');
             if (bylineEl) {
                 bylineEl.visible = false;
             }
         }
 
-        updateCoverTemplatePreview();
         updateCoverTemplateStatusLabel();
-
-        // Seed undo/redo history for cover builder after template load
-        ensureCoverHistoryInitialized();
-        coverBuilderState.dirty = false; // initial history seed is not a user edit
 
         // Refresh accent swatches after fields are set (accent input is already
         // assigned above, so this will render the correct palette immediately)
-        updateAccentSwatches();
+        updateAccentSwatches(false);
         renderCoverColorSwatches();
 
         // Show saved palette from YAML if present
         if (fullYamlObjectForModal && fullYamlObjectForModal.accent_palette) {
             renderPaletteInspector('modal_accentPaletteInspector', fullYamlObjectForModal.accent_palette, 'Palette saved in YAML');
-        }
-
-        // Reapply saved cover text (including Byline) to overlays after fields are populated
-        try {
-            applyCoverTextFromDialog().then(() => {
-                renderCoverOverlay(coverBuilderState.background);
-            });
-        } catch (e) {
-            console.warn('cover text reapply failed', e);
         }
 
         // Handle checkboxes
@@ -11915,22 +13234,6 @@
             }
         });
 
-        // Final refresh after all state is seeded: preview and download buttons
-        (async () => {
-            try {
-                coverAssetExistenceCache.clear();
-                await refreshCoverAssetsFromFolder();
-                await updateCoverTemplatePreview();
-                updateCoverTemplateStatusLabel();
-                updateCoverDownloadButtons();
-                await validateCoverDownloadSources();
-            } catch (e) {
-                if (window?.HOA_CONFIG?.debug) {
-                    console.debug('cover refresh after init failed', e);
-                }
-            }
-        })();
-
         // Update dependent controls after populating
         updateTocControls();
         updateIndexControls();
@@ -11941,9 +13244,10 @@
         setTimeout(() => {
             $('#modal_dialog [data-toggle="tooltip"]').each(function() {
                 $(this).tooltip({
-                    trigger: 'hover',
+                    trigger: 'hover focus',
                     html: true,
                     container: 'body',
+                    template: '<div class="tooltip publication-properties-tooltip" role="tooltip"><div class="arrow"></div><div class="tooltip-inner"></div></div>',
                     delay: {
                         "show": 500,
                         "hide": 100
@@ -11957,7 +13261,70 @@
             });
         }, 50);
 
+        await finalizePublicationCoverInitialization(publicationCoverEditor);
         console.log('✅ Publication properties form initialized with existing data');
+    }
+
+    async function finalizePublicationCoverInitialization(editor) {
+        const state = editor.state;
+        const root = editor.root;
+        const isCurrent = () => editor.state === state && editor.root === root && root?.isConnected;
+        editor.assetExistenceCache.clear();
+        await refreshCoverAssetsFromFolder();
+        if (!isCurrent()) return;
+        await updateCoverTemplatePreview();
+        if (!isCurrent()) return;
+        const savedSvg = fullYamlObjectForModal?.cover?.output_svg;
+        if (savedSvg && editor.currentTemplate === resolveDocumentCoverAssetUrl(savedSvg) &&
+            editor.state.savedSvgUrl && editor.state.background?.dataUrl && !editor.state.loadError) {
+            editor.state.savedOutputsMissing = !editor.state.outputPdf;
+            editor.markDesignSaved('document');
+        }
+        updateCoverTemplateStatusLabel();
+        updateCoverDownloadButtons();
+        await validateCoverDownloadSources();
+    }
+
+    async function saveInitialPublicationCover() {
+        const editor = publicationCoverEditor;
+        if (getCurrentModeForStorage() === 'author' || fullYamlObjectForModal?.cover_enabled === false ||
+            !editor.currentTemplate ||
+            !editor.state.background?.dataUrl || editor.state.loadError) return;
+        const state = editor.state;
+        const root = editor.root;
+        const isCurrent = () => editor.state === state && editor.root === root && root?.isConnected;
+        try {
+            await refreshCoverAssetsFromFolder();
+            if (!isCurrent() || !state.coverAssetsChecked || state.outputPdf) return;
+            const saved = await composeCoverNow({ automatic: true });
+            if (!isCurrent()) return;
+            if (!saved) throw new Error('The initial cover could not be saved.');
+            const selection = getLastPublicationSelection();
+            const form = new FormData();
+            form.append('action', 'saveYamlString');
+            form.append('assn_ID', getCoverRuntimeContext().assnId);
+            form.append('yamlFileRelativePath', resolveYamlPathForMarkdown(selection.selectedMdFile));
+            form.append('yamlContentString', "---\n" + jsyaml.dump(fullYamlObjectForModal, {
+                indent: 2, lineWidth: -1, noRefs: true
+            }) + "\n---");
+            appendExplicitModeFlags(form, false);
+            const response = await hoaFetch(FILE_UTILS_URL, { method: 'POST', body: form });
+            const result = await response.json();
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || 'Could not save the initial cover references.');
+            }
+        } catch (error) {
+            console.error('Initial cover save failed:', error);
+            if (!isCurrent()) return;
+            editor.state.savedOutputsMissing = true;
+            showAlert({
+                title: 'Cover Builder',
+                message: `The initial cover was not saved automatically: ${error.message} Use Save under the front cover, then Save Publication Properties to try again.`,
+                type: 'danger'
+            });
+        } finally {
+            if (isCurrent()) updateCoverSaveButton(editor);
+        }
     }
 
     /**
@@ -12171,37 +13538,7 @@
     }
 
     // Re-hue only style-driven colors on non-text elements to the accent hue, preserving shade relationships
-    function applyAccentHueRemapToStyledElements(accentHex, opts = {}) {
-        const baseNorm = normalizeHexColor(accentHex) || cssColorToHex(accentHex) || ACCENT_DEFAULT;
-        if (!baseNorm || !Array.isArray(coverBuilderState?.elements)) return false;
-        let changed = false;
-        const remapColor = (val) => {
-            const norm = normalizeHexColor(val) || cssColorToHex(val);
-            if (!norm) return val;
-            if (isNeutralHex(norm)) return val;
-            return remapToAccentHue(norm, baseNorm, opts);
-        };
-        coverBuilderState.elements.forEach(el => {
-            if (!el) return;
-            const isShape = el.type === 'shape' || el.type === 'clip';
-            if (!isShape) return; // leave text unchanged
-            if (el.color && el.colorFromStyle) {
-                const next = remapColor(el.color);
-                if (next && next !== el.color) {
-                    el.color = next;
-                    changed = true;
-                }
-            }
-            if (el.stroke && el.strokeFromStyle && el.stroke !== 'none' && el.stroke !== 'transparent') {
-                const nextStroke = remapColor(el.stroke);
-                if (nextStroke && nextStroke !== el.stroke) {
-                    el.stroke = nextStroke;
-                    changed = true;
-                }
-            }
-        });
-        return changed;
-    }
+
 
     function buildAccentPalette(baseHex) {
         const hsv = rgbToHsv(...Object.values(hexToRgb(baseHex) || {}));
@@ -12253,15 +13590,42 @@
         updateAccentSwatches();
     }
 
-    function updateAccentSwatches() {
+    // Typed accent color: applied through the picker's own events so swatches, covers, and dirty state follow.
+    function applyAccentHexInput(field) {
+        const input = document.getElementById('modal_accentColor');
+        if (!field || !input) return;
+        const typed = field.value.trim().replace(/^#/, '');
+        if (!/^([0-9a-f]{3}|[0-9a-f]{6})$/i.test(typed)) {
+            field.classList.add('is-invalid');
+            return;
+        }
+        const hex = '#' + (typed.length === 3 ? typed.replace(/./g, c => c + c) : typed).toLowerCase();
+        field.classList.remove('is-invalid');
+        if (input.value.toLowerCase() === hex) {
+            field.value = hex.toUpperCase();
+            return;
+        }
+        input.value = hex;
+        input.dispatchEvent(new Event('input', {
+            bubbles: true
+        }));
+        input.dispatchEvent(new Event('change', {
+            bubbles: true
+        }));
+    }
+
+    function updateAccentSwatches(reapplyCover = true) {
         const input = document.getElementById('modal_accentColor');
         if (!input) return;
         const base = input.value || ACCENT_DEFAULT;
         const palette = buildAccentPalette(base);
 
-        // Update hex label beside the picker
-        const hexSpan = document.getElementById('modal_accentColorHex');
-        if (hexSpan) hexSpan.textContent = base;
+        // Update hex field beside the picker
+        const hexField = document.getElementById('modal_accentColorHex');
+        if (hexField) {
+            hexField.value = base.toUpperCase();
+            hexField.classList.remove('is-invalid');
+        }
 
         document.querySelectorAll('#modal_accentSwatches .accent-swatch').forEach(el => {
             const key = el.getAttribute('data-key');
@@ -12278,631 +13642,22 @@
 
         // Keep Cover Builder color swatches in sync with the accent palette
         if (typeof renderCoverColorSwatches === 'function') renderCoverColorSwatches();
+        publicationCoverBackEditor.actions.renderCoverColorSwatches();
 
-        // Recolor the active cover after the accent changes
-        scheduleAccentCoverReapply();
-    }
-
-    function scheduleAccentCoverReapply() {
-        if (!currentCoverTemplate && !coverBuilderState.background) return;
-        if (coverAccentApplyTimer) clearTimeout(coverAccentApplyTimer);
-        coverAccentApplyTimer = setTimeout(() => {
-            applyAccentToActiveCover(true);
-        }, 120);
-    }
-
-    async function applyAccentToActiveCover(forceBgReload = true) {
-        const accentHex = getElementValue('modal_accentColor') || ACCENT_DEFAULT;
-        if (!accentHex) return;
-        if (!currentCoverTemplate && !coverBuilderState.background) return;
-
-        // Determine template source; default to shared when unknown so shared/global recoloring applies
-        const tplInfo = parseCoverTemplateLocation(currentCoverTemplate || '');
-        if (!coverTemplateSource && tplInfo?.source) coverTemplateSource = tplInfo.source;
-        const isUserTemplate = coverTemplateSource === 'user';
-
-        coverColorsAdjusted = false;
-        coverHueAdjusted = false;
-
-        if (forceBgReload && currentCoverTemplate) {
-            try {
-                const bg = await loadCoverTemplateBackground(currentCoverTemplate, accentHex);
-                if (bg) coverBuilderState.background = bg;
-            } catch (err) {
-                console.warn('cover accent background reload failed', err);
-            }
+        // Recolor the active front and back covers after the accent changes
+        if (reapplyCover) {
+            scheduleAccentCoverReapply();
+            publicationCoverBackEditor.actions.scheduleAccentCoverReapply();
         }
-
-        if (!isUserTemplate) {
-            try {
-                await maybeApplyAccentPaletteToElements();
-            } catch (err) {
-                console.warn('cover accent palette apply failed', err);
-            }
-            const hueChanged = applyAccentHueRemapToStyledElements(accentHex);
-            if (hueChanged) coverHueAdjusted = true;
-        }
-
-        renderCoverOverlay(coverBuilderState.background);
-        renderCoverElementList();
-    }
-
-    function extractOverlayElements(svgDoc, context = 'default') {
-        console.log('cover overlay extract start', {
-            hasDoc: !!svgDoc,
-            context
-        });
-        if (!svgDoc) return [];
-        // getElementById is unreliable on DOMParser SVG docs; use querySelector
-        const overlay = svgDoc.querySelector('#hoakit-overlays') || svgDoc.getElementById('hoakit-overlays');
-        if (!overlay) {
-            console.warn('extractOverlayElements: hoakit-overlays group not found in SVG doc', {
-                context
-            });
-            return [];
-        }
-        if (!overlay.childNodes || overlay.childNodes.length === 0) {
-            console.warn('extractOverlayElements: hoakit-overlays group is empty', {
-                context
-            });
-            return [];
-        }
-        // Debug: summarize overlay nodes
-        const overlayTags = Array.from(overlay.querySelectorAll('*')).map(n => (n.tagName || '').toLowerCase());
-        console.debug('cover overlay debug', {
-            context,
-            totalNodes: overlayTags.length,
-            tagCounts: overlayTags.reduce((acc, t) => {
-                acc[t] = (acc[t] || 0) + 1;
-                return acc;
-            }, {})
-        });
-        const elems = [];
-        let z = 0;
-        const toNum = (v, d = 0) => {
-            const n = parseFloat(v);
-            return Number.isFinite(n) ? n : d;
-        };
-        // Build class style map from <style> blocks so stroke widths/colors on lines survive round-trip
-        const classStyles = (() => {
-            const map = {};
-            const styles = Array.from(svgDoc.querySelectorAll('style'));
-            const parseBlock = (txt) => {
-                // capture .class { ... } blocks and also stroke/width/linecap defaults
-                const re = /\.([a-zA-Z0-9_-]+)\s*\{([^}]+)\}/g;
-                let m;
-                while ((m = re.exec(txt)) !== null) {
-                    const cls = m[1];
-                    const body = m[2];
-                    const props = {};
-                    body.split(';').forEach(p => {
-                        const [k, v] = p.split(':').map(x => x && x.trim());
-                        if (!k || !v) return;
-                        props[k.toLowerCase()] = v;
-                    });
-                    map[cls] = props;
-                }
-            };
-            styles.forEach(s => parseBlock(s.textContent || ''));
-            return map;
-        })();
-
-        const styleMap = (node) => {
-            const out = {};
-            // inline styles
-            const inline = (node.getAttribute && node.getAttribute('style')) || '';
-            if (inline) {
-                inline.split(';').map(p => p.trim()).filter(Boolean).forEach(kv => {
-                    const [k, v] = kv.split(':').map(x => x && x.trim());
-                    if (k && v) out[k.toLowerCase()] = v;
-                });
-            }
-            // class styles
-            const clsList = ((node.getAttribute && node.getAttribute('class')) || '').split(/\s+/).filter(Boolean);
-            clsList.forEach(c => {
-                const props = classStyles[c];
-                if (props) Object.assign(out, props);
-            });
-            return out;
-        };
-        const pickOpacity = (node) => {
-            const styles = styleMap(node);
-            const fo = toNum(node.getAttribute('fill-opacity'), NaN);
-            const so = toNum(node.getAttribute('stroke-opacity'), NaN);
-            const o = toNum(node.getAttribute('opacity'), NaN);
-            const fos = toNum(styles['fill-opacity'], NaN);
-            const sos = toNum(styles['stroke-opacity'], NaN);
-            const os = toNum(styles['opacity'], NaN);
-            const val = [fo, fos, o, os, so, sos].find(v => Number.isFinite(v));
-            return Number.isFinite(val) ? val : 1;
-        };
-        const measureWithContext = (node) => {
-            try {
-                const root = svgDoc.documentElement;
-                if (!root) return null;
-                const tempSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-                // Preserve sizing to make transforms accurate
-                const vb = root.getAttribute('viewBox');
-                if (vb) tempSvg.setAttribute('viewBox', vb);
-                const w = root.getAttribute('width');
-                const h = root.getAttribute('height');
-                if (w) tempSvg.setAttribute('width', w);
-                if (h) tempSvg.setAttribute('height', h);
-                tempSvg.style.position = 'absolute';
-                tempSvg.style.visibility = 'hidden';
-                tempSvg.style.pointerEvents = 'none';
-                const clone = node.cloneNode(true);
-                tempSvg.appendChild(clone);
-                document.body.appendChild(tempSvg);
-                const bb = clone.getBBox();
-                document.body.removeChild(tempSvg);
-                return bb;
-            } catch (_e) {
-                return null;
-            }
-        };
-        const nodeList = overlay.querySelectorAll('text,image,rect,polygon,path,line,ellipse,g');
-        nodeList.forEach(node => {
-            if (!node || node.nodeType !== 1) return;
-            const tag = (node.tagName || '').toLowerCase();
-            const idRaw = node.getAttribute('id') || `${tag}_${z}`;
-            const id = idRaw.toLowerCase();
-            const opacity = pickOpacity(node);
-            const styles = styleMap(node);
-            const hiddenAttr = node.getAttribute('data-hidden');
-            const displayAttr = node.getAttribute('display') || styles['display'] || '';
-            const visible = !(hiddenAttr === '1' || displayAttr === 'none');
-            // Read saved z-index; fall back to document order
-            const savedZ = node.getAttribute('data-z');
-            const zVal = savedZ != null && savedZ !== '' ? Number(savedZ) : z;
-            // Try to use bbox within a measured SVG context to include transforms
-            let bbox = measureWithContext(node);
-            if (!bbox || (!bbox.width && !bbox.height && !bbox.x && !bbox.y)) {
-                try {
-                    bbox = node.getBBox();
-                } catch (_e) {}
-            }
-            const x = bbox ? bbox.x : toNum(node.getAttribute('x'), 0);
-            let y = bbox ? bbox.y : toNum(node.getAttribute('y'), 0);
-            const w = bbox ? bbox.width : toNum(node.getAttribute('width'), 0);
-            const h = bbox ? bbox.height : toNum(node.getAttribute('height'), 0);
-
-            if (tag === 'text') {
-                // Read tspan children individually and join with newlines so
-                // word-wrapped lines round-trip correctly (node.textContent would
-                // concatenate them without any separator).
-                const tspans = Array.from(node.querySelectorAll('tspan'));
-                const textContent = tspans.length ?
-                    tspans.map(ts => ts.textContent || '').join('\n').trim() :
-                    (node.textContent || '').trim();
-                const fs = toNum(node.getAttribute('font-size'), h || 18);
-                const fam = canonicalizeFontFamilyForSvg(node.getAttribute('font-family') || 'OpenSans') || 'OpenSans';
-                const color = node.getAttribute('fill') || '#000000';
-                // Prefer data-width/data-height saved at write time; otherwise use bbox size
-                const savedW = toNum(node.getAttribute('data-width'), 0);
-                const savedH = toNum(node.getAttribute('data-height'), 0);
-                const finalW = savedW || (w || Math.max(fs * 2, (textContent.length ? fs * 0.6 * textContent.length : 0), 20));
-                const finalH = savedH || (h || fs * 1.2);
-                // Nudge upward only for shared/global templates (AI exports baseline vs bbox top)
-                const shouldNudge = (typeof coverTemplateSource === 'string' && coverTemplateSource.toLowerCase() === 'shared');
-                if (shouldNudge) {
-                    y = y - (fs * 0.9);
-                }
-                const lockedAttr = node.getAttribute('data-locked');
-                const locked = lockedAttr === '1' || lockedAttr === 'true';
-                elems.push({
-                    id,
-                    displayId: idRaw,
-                    type: 'text',
-                    x,
-                    y,
-                    width: finalW,
-                    height: finalH,
-                    color,
-                    opacity,
-                    font: {
-                        size: fs,
-                        weight: node.getAttribute('font-weight') || 'normal',
-                        style: node.getAttribute('font-style') || 'normal',
-                        family: fam
-                    },
-                    text: textContent,
-                    z: zVal,
-                    locked,
-                    visible
-                });
-                z++;
-                return;
-            }
-
-            if (tag === 'image') {
-                const href = node.getAttribute('href') || node.getAttribute('xlink:href') || '';
-                const lockedAttr = node.getAttribute('data-locked');
-                const locked = lockedAttr === '1' || lockedAttr === 'true';
-                elems.push({
-                    id,
-                    displayId: idRaw,
-                    type: 'image',
-                    x,
-                    y,
-                    width: w,
-                    height: h,
-                    imagePath: href,
-                    opacity,
-                    z: zVal,
-                    locked,
-                    visible
-                });
-                z++;
-                return;
-            }
-
-            if (['rect', 'polygon', 'path', 'line', 'ellipse', 'g'].includes(tag)) {
-                const fill = node.getAttribute('fill') || styles['fill'] || node.getAttribute('stroke') || styles['stroke'] || '#000000';
-                const strokeAttr = node.getAttribute('stroke');
-                const strokeStyle = styles['stroke'];
-                const strokeRaw = (strokeAttr !== null && strokeAttr !== undefined && strokeAttr !== '') ?
-                    strokeAttr :
-                    ((strokeStyle !== null && strokeStyle !== undefined && strokeStyle !== '') ? strokeStyle : null);
-                const strokeWidthAttr = toNum(node.getAttribute('stroke-width'), NaN);
-                const strokeWidthStyle = toNum(styles['stroke-width'], NaN);
-                let stroke = (strokeRaw === null || strokeRaw === undefined) ? 'none' : strokeRaw;
-                if (stroke === 'transparent') stroke = 'none';
-                let strokeWidth = Number.isFinite(strokeWidthAttr) ? strokeWidthAttr :
-                    (Number.isFinite(strokeWidthStyle) ? strokeWidthStyle : (tag === 'line' ? 1 : 0));
-                // If stroke is explicitly none/transparent, force strokeWidth to 0 even if an attr/style carried a default
-                if (stroke === 'none' || stroke === 'transparent') {
-                    strokeWidth = 0;
-                }
-                let shapeKind = 'rect';
-                if (tag === 'polygon') shapeKind = 'polygon';
-                else if (tag === 'path') shapeKind = 'path';
-                else if (tag === 'line') shapeKind = 'line';
-                else if (tag === 'ellipse') shapeKind = 'ellipse';
-                else if (tag === 'g') shapeKind = 'group';
-                const common = {
-                    id,
-                    displayId: idRaw,
-                    type: tag === 'g' ? 'group' : 'shape',
-                    x,
-                    y,
-                    width: w,
-                    height: h,
-                    color: fill,
-                    fill,
-                    stroke,
-                    strokeWidth,
-                    opacity,
-                    z: zVal,
-                    visible
-                };
-                z++;
-                if (shapeKind === 'polygon' && node.getAttribute('points')) {
-                    const ptsStr = node.getAttribute('points');
-                    const pts = ptsStr.trim().split(/\s+/).map(p => p.split(/[\s,]/).filter(Boolean).map(Number)).filter(a => a.length === 2 && a.every(Number.isFinite)).map(p => ({
-                        x: p[0],
-                        y: p[1]
-                    }));
-                    common.shape = 'polygon';
-                    common.points = pts;
-                } else if (shapeKind === 'path' && node.getAttribute('d')) {
-                    common.shape = 'path';
-                    common.pathData = node.getAttribute('d');
-                    common.pathViewW = w || 1;
-                    common.pathViewH = h || 1;
-                    common.pathOffsetX = 0;
-                    common.pathOffsetY = 0;
-                    common.baseWidth = w || 1;
-                    common.baseHeight = h || 1;
-                } else if (shapeKind === 'line') {
-                    common.shape = 'line';
-                    common.x1 = toNum(node.getAttribute('x1'), x);
-                    common.y1 = toNum(node.getAttribute('y1'), y);
-                    common.x2 = toNum(node.getAttribute('x2'), x + w);
-                    common.y2 = toNum(node.getAttribute('y2'), y + h);
-                    // Prefer stroke-width from styles for lines; fallback to explicit attr then default 1
-                    common.strokeWidth = toNum(node.getAttribute('stroke-width'), toNum(styles['stroke-width'], 1));
-                    // Recompute width/height from endpoints to avoid slope when scaling
-                    common.width = Math.abs(common.x2 - common.x1) || 1;
-                    common.height = Math.abs(common.y2 - common.y1) || 1;
-                    console.debug('cover line extract', {
-                        id: common.id,
-                        rawId: idRaw,
-                        cls: (node.getAttribute('class') || ''),
-                        stroke: common.stroke,
-                        strokeWidth: common.strokeWidth,
-                        styles,
-                        x1: common.x1,
-                        y1: common.y1,
-                        x2: common.x2,
-                        y2: common.y2,
-                        width: common.width,
-                        height: common.height
-                    });
-                } else if (shapeKind === 'ellipse') {
-                    common.shape = 'ellipse';
-                } else if (shapeKind === 'rect') {
-                    common.shape = 'rect';
-                }
-                elems.push(common);
-                return;
-            }
-        });
-        const isSharedTemplate = (typeof coverTemplateSource === 'string' && coverTemplateSource.toLowerCase() === 'shared');
-        // Only resort z-order for non-shared templates; for shared (global) templates keep traversal order
-        if (!isSharedTemplate) {
-            elems.sort((a, b) => (b.z || 0) - (a.z || 0));
-        }
-        return elems;
     }
 
     // Cover template helpers
-    async function updateCoverTemplatePreview() {
-        if (!currentCoverTemplate && !coverPreviewCleared && lastSavedCoverTemplate) {
-            currentCoverTemplate = lastSavedCoverTemplate;
-        }
 
-        if (coverPreviewCleared && !currentCoverTemplate) {
-            coverBuilderState.background = null;
-            renderCoverOverlay(null);
-            renderCoverElementList();
-            updateAddElementAvailability();
-            return;
-        }
 
-        if (!currentCoverTemplate) {
-            coverBuilderState.background = null;
-            renderCoverOverlay(null);
-            updateAddElementAvailability();
-            return;
-        }
-
-        // Proof should prefer the SVG template; only fall back to composed PNG when template is non-SVG
-        // Load background raster for live overlay preview from the template (not the proof PNG)
-        const accentHex = getElementValue('modal_accentColor') || ACCENT_DEFAULT;
-        const bg = await loadCoverTemplateBackground(currentCoverTemplate, accentHex);
-        coverBuilderState.background = bg;
-        const tplInfo = parseCoverTemplateLocation(currentCoverTemplate || bg?.sourceUrl || '');
-        coverTemplateSource = tplInfo.source;
-        const skipTransformsForLocal = coverTemplateSource === 'author' || coverTemplateSource === 'user';
-        coverColorsAdjusted = false;
-        coverHueAdjusted = false;
-        coverBuilderState.photoSwapCache = null;
-        if (bg && Array.isArray(bg.fontFamilies)) {
-            coverBuilderState.fontFamilies = bg.fontFamilies;
-            populateFontFamilyOptions(bg.fontFamilies);
-        }
-        const hasSavedElements = Array.isArray(coverBuilderState.elements) && coverBuilderState.elements.length > 0;
-
-        if (skipTransformsForLocal) {
-            // Local templates: rely solely on SVG overlays; no YAML rehydration, no heuristics
-            let loaded = false;
-            if (bg && bg.svgDoc) {
-                console.log('cover overlay call: parsed svgDoc (local)', {
-                    hasDoc: !!bg?.svgDoc,
-                    rootTag: bg?.svgDoc?.documentElement?.tagName,
-                    viewBox: bg?.svgDoc?.documentElement?.getAttribute?.('viewBox'),
-                    width: bg?.svgDoc?.documentElement?.getAttribute?.('width'),
-                    height: bg?.svgDoc?.documentElement?.getAttribute?.('height')
-                });
-                console.log('cover overlay call: loadCoverFromSavedSvg', {
-                    hasDoc: !!bg?.svgDoc,
-                    viewW: bg?.width,
-                    viewH: bg?.height
-                });
-                const overlayElems = extractOverlayElements(bg.svgDoc, 'loadCoverFromSavedSvg');
-                const protectedIds = (() => {
-                    try {
-                        const ids = new Set();
-                        const imgNodes = Array.from(bg.svgDoc.querySelectorAll('image'));
-                        for (const imgNode of imgNodes) {
-                            const clipAttr = imgNode.getAttribute('clip-path');
-                            if (clipAttr && clipAttr.match(/url\(#.+\)/i)) {
-                                const clipId = clipAttr.replace(/.*url\(#([^\)]+)\).*/, '$1');
-                                if (clipId) ids.add(clipId.toLowerCase());
-                                if (imgNode.id) ids.add(imgNode.id.toLowerCase());
-                                break; // take the first clipped image as the background photo
-                            }
-                        }
-                        return ids;
-                    } catch (_e) {
-                        return new Set();
-                    }
-                })();
-
-                const filteredOverlay = overlayElems.filter(el => {
-                    const idLower = (el.id || el.displayId || '').toLowerCase();
-                    if (protectedIds.has(idLower)) return false;
-                    // fallback legacy block list only if we did not detect any protected ids
-                    if (!protectedIds.size) {
-                        return !['photo-1', 'photo_1', 'photo', 'clip_1', 'clip-x5f-1', 'clip_x5f_1', 'clip-1'].includes(idLower);
-                    }
-                    return true;
-                });
-                if (filteredOverlay.length) {
-                    coverBuilderState.elements = normalizeCoverElements(filteredOverlay);
-                    loaded = true;
-                } else {
-                    coverBuilderState.elements = [];
-                }
-                // Detect photo frame from saved SVG (mirrors what seedElementsFromSvg does for shared templates)
-                if (!coverBuilderState.photoFrame) {
-                    const photoNode = bg.svgDoc.querySelector('#photo_1, #photo_x5F_1, #photo-1') ||
-                        bg.svgDoc.getElementById('photo_1') ||
-                        bg.svgDoc.getElementById('photo_x5F_1') ||
-                        bg.svgDoc.getElementById('photo-1');
-                    if (photoNode) {
-                        try {
-                            const pbb = photoNode.getBBox();
-                            coverBuilderState.photoFrame = {
-                                x: pbb.x,
-                                y: pbb.y,
-                                width: pbb.width,
-                                height: pbb.height,
-                                intrinsicWidth: parseFloat(photoNode.getAttribute('width')) || pbb.width || null,
-                                intrinsicHeight: parseFloat(photoNode.getAttribute('height')) || pbb.height || null,
-                                originalTransform: photoNode.getAttribute('transform') || ''
-                            };
-                            // Record the actual node id so swaps target the right element.
-                            if (photoNode.id && !coverBuilderState.photoId) {
-                                coverBuilderState.photoId = photoNode.id;
-                            }
-                            if (!coverBuilderState.photoHref) {
-                                const href = photoNode.getAttribute('href') || photoNode.getAttribute('xlink:href') || '';
-                                if (href) coverBuilderState.photoHref = href;
-                            }
-                        } catch (_pbe) {}
-                    }
-                }
-            }
-            if (!loaded) {
-                console.warn('Local template missing hoakit-overlays; no elements loaded');
-                coverBuilderState.elements = [];
-                renderCoverElementList();
-                updateAddElementAvailability();
-                return;
-            }
-            // Seed a background proxy element if a photo frame was detected and no proxy exists yet,
-            // so the eye icon is available to show/hide the background photo without clicking "Change Photo"
-            const hasProxy = coverBuilderState.elements.some(e => e.isBackgroundProxy || e.id === 'photo_user');
-            if (!hasProxy && coverBuilderState.photoFrame) {
-                const f = coverBuilderState.photoFrame;
-                const zMin = coverBuilderState.elements.length ?
-                    Math.min(...coverBuilderState.elements.map(e => e.z || 0)) - 1 :
-                    -9999;
-                const proxy = {
-                    id: 'photo_user',
-                    displayId: 'photo_1 (background)',
-                    type: 'image',
-                    x: f.x || 0,
-                    y: f.y || 0,
-                    width: f.width || f.intrinsicWidth || bg?.width || 800,
-                    height: f.height || f.intrinsicHeight || bg?.height || 1100,
-                    baseWidth: f.width || f.intrinsicWidth || bg?.width || 800,
-                    baseHeight: f.height || f.intrinsicHeight || bg?.height || 1100,
-                    opacity: 1,
-                    z: zMin,
-                    imagePath: coverBuilderState.photoHref || coverBuilderState.photoLocalPath || '',
-                    scale: 1,
-                    visible: true,
-                    isBackgroundProxy: true,
-                    locked: false,
-                    // Use the detected photo element id so swaps hit the right node.
-                    targetPhotoId: coverBuilderState.photoId || 'photo_x5F_1'
-                };
-                coverBuilderState.elements.push(proxy);
-                coverBuilderState.elements = normalizeCoverElements(coverBuilderState.elements);
-            }
-        } else {
-            if (bg && bg.svgDoc && !hasSavedElements) {
-                await seedElementsFromSvg(bg.svgDoc, bg.width, bg.height);
-            }
-            await applyCoverTextFromDialog();
-            await maybeApplyAccentPaletteToElements();
-        }
-
-        // Ensure photo frame is hydrated immediately after load so later clicks don't trigger a rebuild that can nudge the background
-        if (!coverBuilderState.photoFrame && bg && bg.svgDoc) {
-            const hydratedFrame = hydratePhotoFrameFromSvg();
-            if (hydratedFrame) {
-                coverBuilderState.photoFrame = hydratedFrame;
-                const proxyInit = coverBuilderState.elements.find(e => e.isBackgroundProxy);
-                if (proxyInit) {
-                    proxyInit.x = hydratedFrame.x;
-                    proxyInit.y = hydratedFrame.y;
-                    proxyInit.width = hydratedFrame.width;
-                    proxyInit.height = hydratedFrame.height;
-                    proxyInit.baseWidth = hydratedFrame.intrinsicWidth || hydratedFrame.width;
-                    proxyInit.baseHeight = hydratedFrame.intrinsicHeight || hydratedFrame.height;
-                    // If the template image has an href and we haven't captured it yet, keep it
-                    if (!coverBuilderState.photoHref) {
-                        coverBuilderState.photoHref = proxyInit.imagePath || coverBuilderState.photoLocalPath || '';
-                    }
-                }
-            }
-        }
-        // Reapply persisted photo swap if available and file exists
-        if ((coverBuilderState.photoHref || coverBuilderState.photoLocalPath) && coverBuilderState.background) {
-            const persistedHref = coverBuilderState.photoHref || coverBuilderState.photoLocalPath;
-            try {
-                const resp = await fetch(persistedHref, {
-                    method: 'HEAD',
-                    credentials: 'same-origin'
-                });
-                if (resp.ok) {
-                    coverRebuildBackgroundSvg(persistedHref, null, 'persisted-photo-swap');
-                } else if (window?.HOA_CONFIG?.debug) {
-                    console.debug('persisted photo missing, skipping swap', {
-                        href: persistedHref,
-                        status: resp.status
-                    });
-                }
-            } catch (_e) {
-                if (window?.HOA_CONFIG?.debug) {
-                    console.debug('persisted photo check failed, skipping swap', {
-                        href: persistedHref
-                    });
-                }
-            }
-        }
-        // Ensure a selectable background photo proxy exists when a photo frame is present
-        (function ensurePhotoProxy() {
-            const hasProxy = coverBuilderState.elements.some(e => e.isBackgroundProxy || e.id === 'photo_user');
-            if (!hasProxy && coverBuilderState.photoFrame) {
-                const f = coverBuilderState.photoFrame;
-                const zMin = coverBuilderState.elements.length ?
-                    Math.min(...coverBuilderState.elements.map(e => e.z || 0)) - 1 :
-                    -9999;
-                const proxy = {
-                    id: 'photo_user',
-                    displayId: 'photo_1 (background)',
-                    type: 'image',
-                    x: f.x || 0,
-                    y: f.y || 0,
-                    width: f.width || f.intrinsicWidth || bg?.width || 800,
-                    height: f.height || f.intrinsicHeight || bg?.height || 1100,
-                    baseWidth: f.width || f.intrinsicWidth || bg?.width || 800,
-                    baseHeight: f.height || f.intrinsicHeight || bg?.height || 1100,
-                    opacity: 1,
-                    z: zMin,
-                    imagePath: coverBuilderState.photoHref || coverBuilderState.photoLocalPath || '',
-                    scale: 1,
-                    visible: true,
-                    isBackgroundProxy: true,
-                    locked: false,
-                    targetPhotoId: 'photo_x5F_1'
-                };
-                coverBuilderState.elements.push(proxy);
-                coverBuilderState.elements = normalizeCoverElements(coverBuilderState.elements);
-            }
-        })();
-
-        // Final filter: drop overlay items that match background clipped photo/clip IDs
-        coverBuilderState.elements = normalizeCoverElements(
-            filterElementsAgainstBackground(coverBuilderState.elements, coverBuilderState.background?.svgDoc)
-        );
-
-        // Apply accent palette to all elements for shared/global templates before rendering
-        if (coverTemplateSource !== 'user' && !coverColorsAdjusted) {
-            await maybeApplyAccentPaletteToElements();
-        }
-
-        // Re-hue only style-sourced fills/strokes to the accent hue after palette mapping (shared/global only)
-        if (coverTemplateSource !== 'user' && !coverHueAdjusted) {
-            const accentHex = getElementValue('modal_accentColor') || ACCENT_DEFAULT;
-            const hueChanged = applyAccentHueRemapToStyledElements(accentHex);
-            if (hueChanged) coverHueAdjusted = true;
-        }
-
-        renderCoverOverlay(bg);
-        renderCoverElementList();
-        ensureCoverHistoryInitialized();
-        coverBuilderState.dirty = false; // loading a template is not a user edit
-        updateAddElementAvailability();
-    }
-
-    async function openCoverTemplateBrowser() {
-        const container = document.getElementById('modal_coverPickerContainer');
+    async function openCoverTemplateBrowser(editor = publicationCoverEditor, options = {}) {
+        const owner = editor;
+        const publicationCoverEditor = owner;
+        const container = publicationCoverEditor.element('modal_coverPickerContainer');
         if (!container) return;
         container.style.display = 'block';
         const profileFilename = typeof getCurrentTestProfileFilename === 'function' ? getCurrentTestProfileFilename() : null;
@@ -12911,11 +13666,18 @@
             alert('Please select a profile first (top bar) before choosing a cover template.');
             return;
         }
-        container.innerHTML = '<div style="padding:8px;">Loading cover templates...</div>';
+        // A refresh (e.g., after a delete) keeps the current cards until the new list arrives, so nothing jumps.
+        if (!options.refresh) container.innerHTML = '';
+        const loading = document.createElement('div');
+        loading.setAttribute('role', 'status');
+        loading.style.cssText = 'display:flex; align-items:center; gap:8px; padding:8px;';
+        loading.innerHTML = '<img src="<?php echo $url_path_kit_images; ?>processing.gif" alt="" width="27" height="27">Loading cover templates...';
+        container.prepend(loading);
+        container.setAttribute('aria-busy', 'true');
 
         try {
             const ctx = getCoverRuntimeContext();
-            const resp = await fetch(`${COVER_TEMPLATES_API}?assn_id=${encodeURIComponent(ctx.assnId || '')}`, {
+            const resp = await hoaFetch(`${COVER_TEMPLATES_API}?assn_id=${encodeURIComponent(ctx.assnId || '')}`, {
                 credentials: 'same-origin'
             });
             if (window?.HOA_CONFIG?.debug) {
@@ -12969,7 +13731,7 @@
             // Also enumerate the cover folder (author/user) to include any saved assets for this doc
             const deriveCoverFolderPath = () => {
                 // Prefer explicit saved path unless it points to cover_templates (keep doc covers separate)
-                const pathFromSaved = (coverBuilderState?.savedSvgPath || '').toString();
+                const pathFromSaved = (publicationCoverEditor.state?.savedSvgPath || '').toString();
                 if (pathFromSaved.includes('/') && !/cover_templates\//i.test(pathFromSaved)) {
                     return normalizeDocCoverFolderPath(pathFromSaved.replace(/[^/]+$/, ''));
                 }
@@ -12982,7 +13744,7 @@
                 }
 
                 // Fallback: infer from URL only if it is a doc cover (not cover_templates)
-                const url = coverBuilderState?.savedSvgUrl || fullYamlObjectForModal?.cover?.template || '';
+                const url = publicationCoverEditor.state?.savedSvgUrl || fullYamlObjectForModal?.cover?.template || '';
                 if (!url) return null;
                 try {
                     const u = new URL(url, window.location.origin);
@@ -13004,7 +13766,7 @@
                     fd.append('action', 'getFileList');
                     fd.append('assn_ID', assn);
                     fd.append('pathFile', normalizeDocCoverFolderPath(coverFolderPath));
-                    const listResp = await fetch('/docs_factory/utilities/file_functions.php', {
+                    const listResp = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                         method: 'POST',
                         credentials: 'same-origin',
                         body: fd
@@ -13022,7 +13784,7 @@
                             const nm = (f.name || '').toLowerCase();
                             if (!nm || !nm.endsWith('.svg')) return; // only allow SVG as editable covers
                             const relPath = `${normalizeDocCoverFolderPath(coverFolderPath)}${f.name}`;
-                            const served = `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(assn)}&path=${encodeURIComponent(relPath)}`;
+                            const served = hoaRequestUrl(`${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(assn)}&path=${encodeURIComponent(relPath)}`);
                             pushDocCover(served);
                         });
                     }
@@ -13090,7 +13852,7 @@
                     const isSvg = safeName.toLowerCase().endsWith('.svg');
                     const objType = isSvg ? 'image/svg+xml' : 'image/png';
                     try {
-                        const resp = await fetch(served, {
+                        const resp = await hoaFetch(served, {
                             method: 'GET',
                             cache: 'no-store'
                         });
@@ -13159,10 +13921,10 @@
                     <div style="position:relative; border:1px solid #ddd; border-radius:6px; padding:10px; background:#fafafa; display:flex; flex-direction:column; gap:8px; cursor:pointer;" data-url="${served}" data-preview="${preview || served}" data-name="${safeName}" data-source="${source}" data-path="${relPath}" onclick="selectCoverTemplateFromCard(this)">
                         <div style="font-weight:600; font-size:0.8em; color:#333;">${safeName}</div>
                         <div style="width:100%; height:320px; border:1px solid #ccc; border-radius:4px; overflow:hidden; background:#fff; display:flex; align-items:center; justify-content:center;">
-                            <object data="${preview || served}" type="${objType}" style="width:100%; height:100%; border:0; pointer-events:none;" aria-label="${safeName} preview"><div style="color:#888; text-align:center; padding:20px;">Preview not available</div></object>
+                            <div data-cover-card-preview style="width:100%; height:100%; pointer-events:none;" aria-label="${safeName} preview">Loading preview...</div>
                         </div>
-                        <button class="btn btn-sm btn-danger" title="Delete this cover" style="position:absolute; right:8px; bottom:8px; padding:2px 8px; font-size:12px; line-height:1;"
-                                onclick="event.stopPropagation(); confirmDeleteCoverTemplate('${safeName.replace(/'/g, "\'")}', '${source}', '${relPath.replace(/'/g, "\'")}')">
+                        <button type="button" class="btn btn-sm btn-danger" title="Delete this cover" style="position:absolute; right:8px; bottom:8px; padding:2px 8px; font-size:12px; line-height:1;"
+                                onclick="event.stopPropagation(); confirmDeleteCoverTemplate('${safeName.replace(/'/g, "\'")}', '${source}', '${relPath.replace(/'/g, "\'")}', HOACoverEditor.forElement(this), this)">
                             X
                         </button>
                     </div>
@@ -13197,8 +13959,8 @@
                     const pagesLabel = t.pages && t.pages > 1 ? '<div style="color:#b00; font-size:0.8em;">Multi-page PDF not allowed</div>' : '';
                     const canDelete = group.source === 'author' || group.source === 'user';
                     const deleteBtn = canDelete ? `
-                        <button class="btn btn-sm btn-danger" title="Delete this template" style="position:absolute; right:8px; bottom:8px; padding:2px 8px; font-size:12px; line-height:1;"
-                                onclick="event.stopPropagation(); confirmDeleteCoverTemplate('${safeLabel}', '${group.source}')">
+                        <button type="button" class="btn btn-sm btn-danger" title="Delete this template" style="position:absolute; right:8px; bottom:8px; padding:2px 8px; font-size:12px; line-height:1;"
+                                onclick="event.stopPropagation(); confirmDeleteCoverTemplate('${safeLabel}', '${group.source}', '', HOACoverEditor.forElement(this), this)">
                             X
                         </button>
                     ` : '';
@@ -13208,7 +13970,7 @@
                             ${pagesLabel}
                             <div style="width:100%; height:320px; border:1px solid #ccc; border-radius:4px; overflow:hidden; background:#fff; display:flex; align-items:center; justify-content:center;">
                                 ${isSvg ?
-                                    `<object data="${previewObjectUrl}" type="image/svg+xml" style="width:100%; height:100%; border:0; pointer-events:none;" aria-label="${safeName} preview"><div style="color:#888; text-align:center; padding:20px;">Preview not available</div></object>` :
+                                    `<div data-cover-card-preview style="width:100%; height:100%; pointer-events:none;" aria-label="${safeName} preview">Loading preview...</div>` :
                                     `<object data="${previewObjectUrl}" type="application/pdf" style="width:100%; height:100%; border:0; pointer-events:none;" aria-label="${safeName} preview"><div style="color:#888; text-align:center; padding:20px;">Preview not available</div></object>`
                                 }
                             </div>
@@ -13236,24 +13998,40 @@
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; gap:8px; flex-wrap:wrap;">
                     <div style="font-weight:600;">Select Cover</div>
                     <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                        <button class="btn btn-primary btn-sm" onclick="uploadCoverTemplate()">Upload new template (SVG)</button>
-                        ${canWriteGlobal ? '<button class="btn btn-outline-primary btn-sm" onclick="uploadCoverTemplate(true)">Save to Global Covers</button>' : ''}
-                        <button class="btn btn-light btn-sm" onclick="hideCoverTemplateBrowser()">Close</button>
+                        ${owner === publicationCoverBackEditor ? '' : '<button class="btn btn-primary btn-sm" onclick="uploadCoverTemplate()">Upload new template (SVG)</button>'}
+                        ${canWriteGlobal && owner !== publicationCoverBackEditor ? '<button class="btn btn-outline-primary btn-sm" onclick="uploadCoverTemplate(true)">Save to Global Covers</button>' : ''}
+                        <button class="btn btn-light btn-sm" onclick="hideCoverTemplateBrowser(HOACoverEditor.forElement(this))">Close</button>
                     </div>
                 </div>
                 <div>${sections || fallbackEmpty}</div>
             `;
 
+            container.querySelectorAll('[data-url]').forEach(card => {
+                owner.actions.renderCoverTemplateCardPreview(card);
+            });
 
             window.selectCoverTemplateFromCard = function(card) {
                 if (card.getAttribute('aria-disabled') === 'true') return;
+                const publicationCoverEditor = HOACoverEditor.forElement(card);
                 const url = card.getAttribute('data-url') || card.getAttribute('data-preview');
-                currentCoverTemplate = url || '';
-                lastSavedCoverTemplate = currentCoverTemplate;
+                if (publicationCoverEditor === publicationCoverBackEditor) {
+                    hideCoverTemplateBrowser(publicationCoverEditor);
+                    loadCoverBackDesign({
+                        template: url || '',
+                        elements: []
+                    }).catch(error => {
+                        publicationCoverBackEditor.state.loadError = true;
+                        console.error('Cover back selection failed:', error);
+                        document.getElementById('coverBackLoadStatus').textContent = error.message;
+                    });
+                    return;
+                }
+                publicationCoverEditor.currentTemplate = url || '';
+                publicationCoverEditor.savedTemplate = publicationCoverEditor.currentTemplate;
                 // Keep in-memory YAML mirror in sync so the status bar shows the new selection immediately
                 if (!fullYamlObjectForModal) fullYamlObjectForModal = {};
                 if (!fullYamlObjectForModal.cover) fullYamlObjectForModal.cover = {};
-                fullYamlObjectForModal.cover.output_svg = currentCoverTemplate;
+                fullYamlObjectForModal.cover.output_svg = publicationCoverEditor.currentTemplate;
                 fullYamlObjectForModal.cover.template = (url || '').split('?')[0].split('/').pop();
                 fullYamlObjectForModal.cover.template_source = (card.getAttribute('data-source') || '').trim();
                 // Clear stale prior cover output fields so converter cannot keep using old assets.
@@ -13262,43 +14040,74 @@
                 delete fullYamlObjectForModal.cover.output_jpeg;
                 delete fullYamlObjectForModal.cover.output_png;
                 delete fullYamlObjectForModal.cover.output_pdf;
-                fullYamlObjectForModal.cover_template = currentCoverTemplate;
-                coverPreviewCleared = false;
+                fullYamlObjectForModal.cover_template = publicationCoverEditor.currentTemplate;
+                publicationCoverEditor.previewCleared = false;
 
                 // Reset cover builder state so previous template’s overlays/positions don’t leak into the new template
-                coverBuilderState.elements = [];
+                publicationCoverEditor.state.elements = [];
                 // Preserve photo metadata across template switches; users expect subtitle/line edits
                 // to keep the chosen background photo unless they explicitly change/remove it.
                 const existingPhotoPath = fullYamlObjectForModal?.cover?.photo_path || fullYamlObjectForModal?.cover?.photo_local_path || '';
                 const existingPhotoHref = fullYamlObjectForModal?.cover?.photo_href || '';
-                coverBuilderState.photoHref = existingPhotoHref || coverBuilderState.photoHref || '';
-                coverBuilderState.photoLocalPath = existingPhotoPath || coverBuilderState.photoLocalPath || '';
-                coverBuilderState.photoId = fullYamlObjectForModal?.cover?.photo_id || coverBuilderState.photoId || '';
-                coverBuilderState.outputRasterUrl = '';
-                coverBuilderState.outputPath = '';
-                coverBuilderState.savedSvgUrl = '';
-                coverBuilderState.savedSvgPath = '';
-                coverBuilderState.background = null;
-                coverBuilderState.photoSwapCache = null;
-                coverBuilderState.dirty = false; // fresh template selection — not dirty until user edits
+                publicationCoverEditor.state.photoHref = existingPhotoHref || publicationCoverEditor.state.photoHref || '';
+                publicationCoverEditor.state.photoLocalPath = existingPhotoPath || publicationCoverEditor.state.photoLocalPath || '';
+                publicationCoverEditor.state.photoId = fullYamlObjectForModal?.cover?.photo_id || publicationCoverEditor.state.photoId || '';
+                publicationCoverEditor.state.outputRasterUrl = '';
+                publicationCoverEditor.state.outputPath = '';
+                publicationCoverEditor.state.savedSvgUrl = '';
+                publicationCoverEditor.state.savedSvgPath = '';
+                publicationCoverEditor.state.background = null;
+                publicationCoverEditor.state.photoSwapCache = null;
+                publicationCoverEditor.state.dirty = false; // fresh template selection — not dirty until user edits
 
                 updateCoverTemplatePreview();
                 updateCoverTemplateStatusLabel();
                 hideCoverTemplateBrowser();
-                delete window.selectCoverTemplateFromCard;
             };
 
-            window.confirmDeleteCoverTemplate = async function(name, source, relPath) {
+            window.confirmDeleteCoverTemplate = async function(name, source, relPath, editor = owner, button = null) {
                 if (!name || !source) return;
                 const confirmed = window.confirm(`Are you sure you want to delete "${name}"?`);
                 if (!confirmed) return;
+                // The clicked X becomes processing.gif until the deletion and list refresh finish.
+                let spinner = null;
+                if (button) {
+                    spinner = document.createElement('img');
+                    spinner.src = '<?php echo $url_path_kit_images; ?>processing.gif';
+                    spinner.alt = 'Deleting';
+                    spinner.title = `Deleting ${name}`;
+                    spinner.style.cssText = 'position:absolute; right:8px; bottom:8px; width:27px; height:27px;';
+                    button.style.display = 'none';
+                    button.after(spinner);
+                }
                 try {
                     await deleteCoverTemplate(name, source, relPath);
-                    // Reload list after delete
-                    openCoverTemplateBrowser();
+                    // Reload the list in place: rebuilding it would otherwise scroll the picker and the dialog back to the top.
+                    const container = editor.element('modal_coverPickerContainer');
+                    const scrolled = [];
+                    for (let node = container; node; node = node.parentElement) {
+                        if (node.scrollTop) scrolled.push([node, node.scrollTop]);
+                    }
+                    const pageScroll = window.scrollY;
+                    if (container) container.style.minHeight = container.offsetHeight + 'px';
+                    try {
+                        await openCoverTemplateBrowser(editor, {
+                            refresh: true
+                        });
+                    } finally {
+                        if (container) container.style.minHeight = '';
+                        scrolled.forEach(([node, top]) => {
+                            node.scrollTop = top;
+                        });
+                        window.scrollTo(window.scrollX, pageScroll);
+                    }
                 } catch (err) {
                     console.error('Delete cover template failed:', err);
                     alert(err.message || 'Delete failed');
+                } finally {
+                    // Normally the refreshed list replaces the card; after a failure the X returns.
+                    if (spinner) spinner.remove();
+                    if (button) button.style.display = '';
                 }
             };
 
@@ -13314,10 +14123,12 @@
                     Unable to load cover templates: ${err.message}
                 </div>
                 <div style="padding:12px; color:#666;">
-                    Try uploading a cover PDF now:
-                    <div style="margin-top:8px;"><button class="btn btn-primary btn-sm" onclick="uploadCoverTemplate()">Upload new template (SVG)</button></div>
+                    ${owner === publicationCoverBackEditor ? 'Try selecting the back template again.' : 'Try uploading a cover SVG from the front-cover template browser.'}
                 </div>
             `;
+        } finally {
+            loading.remove();
+            container.removeAttribute('aria-busy');
         }
     }
 
@@ -13329,7 +14140,7 @@
             assn_id: ctx.assnId || undefined,
             template_path: relPath || undefined
         };
-        const resp = await fetch(COVER_DELETE_API, {
+        const resp = await hoaFetch(COVER_DELETE_API, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -13344,15 +14155,15 @@
         return data;
     }
 
-    function hideCoverTemplateBrowser() {
-        const container = document.getElementById('modal_coverPickerContainer');
+    function hideCoverTemplateBrowser(editor = publicationCoverEditor) {
+        const container = editor.element('modal_coverPickerContainer');
         if (container) {
             container.style.display = 'none';
         }
     }
 
     function setCoverCollapse(open) {
-        const wrap = document.getElementById('modal_coverCollapse');
+        const wrap = publicationCoverEditor.element('modal_coverCollapse');
         if (!wrap) return;
         if (wrap._coverCollapseTimer) {
             clearTimeout(wrap._coverCollapseTimer);
@@ -13412,42 +14223,17 @@
         setCoverCollapse(checked);
     }
 
-    function setSpecialAuthorOverridesCollapse(open) {
-        const wrap = document.getElementById('modal_specialOverridesCollapse');
-        if (!wrap) return;
-        if (open) {
-            wrap.style.display = 'block';
-            wrap.style.opacity = '1';
-            wrap.style.maxHeight = wrap.scrollHeight + 'px';
-            wrap.style.pointerEvents = 'auto';
-            setTimeout(() => {
-                wrap.style.maxHeight = 'none';
-            }, 220);
-        } else {
-            wrap.style.maxHeight = '0px';
-            wrap.style.opacity = '0';
-            wrap.style.pointerEvents = 'none';
-            setTimeout(() => {
-                wrap.style.display = 'none';
-            }, 180);
-        }
-    }
-
-    function handleSpecialAuthorOverridesToggle(checked) {
-        setSpecialAuthorOverridesCollapse(checked);
-    }
-
     function updateCoverTemplateStatusLabel() {
-        const bar = document.getElementById('modal_coverStatusBar');
-        const nameEl = document.getElementById('modal_coverStatusName');
+        const bar = publicationCoverEditor.element('modal_coverStatusBar');
+        const nameEl = publicationCoverEditor.element('modal_coverStatusName');
         if (!bar || !nameEl) return;
 
         // If the user explicitly cleared the cover, show empty state immediately
-        if (coverPreviewCleared && !currentCoverTemplate) {
+        if (publicationCoverEditor.previewCleared && !publicationCoverEditor.currentTemplate) {
             bar.style.display = 'none';
             nameEl.textContent = '';
-            coverBuilderState.lastPreviewUrl = '';
-            coverBuilderState.lastPreviewName = '';
+            publicationCoverEditor.state.lastPreviewUrl = '';
+            publicationCoverEditor.state.lastPreviewName = '';
             setCoverCollapse(getCheckboxValue('modal_coverEnabled'));
             updateCoverDownloadButtons();
             return;
@@ -13477,10 +14263,10 @@
             if (isDocCover(url)) docCandidates.push(url);
             else templateCandidates.push(url);
         };
-        [coverBuilderState.outputRasterUrl, coverBuilderState.savedSvgUrl, yamlCover?.output_png, yamlCover?.output_svg].forEach(pushCandidate);
+        [publicationCoverEditor.state.outputRasterUrl, publicationCoverEditor.state.savedSvgUrl, yamlCover?.output_png, yamlCover?.output_svg].forEach(pushCandidate);
 
         // Fall back to the selected template if no document-specific cover exists yet
-        const templateUrl = coverUrlFromMeta(yamlCover) || currentCoverTemplate || lastSavedCoverTemplate || (fullYamlObjectForModal?.cover_template || '');
+        const templateUrl = coverUrlFromMeta(yamlCover) || publicationCoverEditor.currentTemplate || publicationCoverEditor.savedTemplate || (fullYamlObjectForModal?.cover_template || '');
         if (templateUrl) templateCandidates.push(templateUrl);
 
         const previewSrc = docCandidates.find(Boolean) || templateCandidates.find(Boolean) || '';
@@ -13490,9 +14276,9 @@
             console.debug('cover status preview', {
                 previewSrc,
                 previewUrl,
-                coverPreviewCleared,
-                currentCoverTemplate,
-                lastSavedCoverTemplate
+                coverPreviewCleared: publicationCoverEditor.previewCleared,
+                currentCoverTemplate: publicationCoverEditor.currentTemplate,
+                lastSavedCoverTemplate: publicationCoverEditor.savedTemplate
             });
         }
 
@@ -13508,10 +14294,10 @@
             } catch (_e) {}
             const decoded = decodeURIComponent(filename || '');
             const clean = decoded.replace(/_/g, ' ');
-            coverBuilderState.lastPreviewUrl = previewUrl;
-            coverBuilderState.lastPreviewName = clean || filename || 'cover';
+            publicationCoverEditor.state.lastPreviewUrl = previewUrl;
+            publicationCoverEditor.state.lastPreviewName = clean || filename || 'cover';
             bar.style.display = 'block';
-            nameEl.textContent = coverBuilderState.lastPreviewName;
+            nameEl.textContent = publicationCoverEditor.state.lastPreviewName;
         } else {
             bar.style.display = 'none';
             nameEl.textContent = '';
@@ -13521,38 +14307,13 @@
     }
 
     function clearCoverTemplateSelection() {
-        currentCoverTemplate = '';
-        coverPreviewCleared = true;
-        coverAspectLocked = true;
-        lastSavedCoverTemplate = '';
-        coverAssetExistenceCache.clear();
-        if (coverBuilderState) {
-            coverBuilderState.savedSvgUrl = '';
-            coverBuilderState.savedSvgPath = '';
-        }
+        publicationCoverEditor.reset();
+        publicationCoverEditor.previewCleared = true;
         if (fullYamlObjectForModal) {
             // Remove any previously loaded cover so a save cannot repopulate it
             delete fullYamlObjectForModal.cover;
             delete fullYamlObjectForModal.cover_template;
         }
-        coverBuilderState = {
-            outputRasterUrl: '',
-            outputPath: '',
-            outputPdf: '',
-            outputPdfPath: '',
-            elements: [],
-            background: null,
-            selectedIds: [],
-            aspectLocked: true,
-            seededFromSvg: false,
-            exportFormat: 'jpeg-high',
-            exportQuality: null,
-            previewZoom: 1,
-            lastPreviewUrl: '',
-            lastPreviewName: '',
-            authorOmitBylinePermission: false,
-            dirty: false
-        };
         resetCoverHistory();
         renderCoverElementList();
         renderCoverOverlay(null);
@@ -13563,24 +14324,6 @@
     }
 
     // Cached backgrounds for templates (data URL + dimensions)
-    const coverTemplateCache = new Map();
-    const coverSvgCache = new Map();
-    const coverDragState = {
-        active: false,
-        id: null,
-        mode: 'move',
-        startX: 0,
-        startY: 0,
-        origX: 0,
-        origY: 0,
-        origW: 0,
-        origH: 0,
-        moved: false
-    };
-    const coverListDragState = {
-        id: null,
-        targetId: null
-    };
     let injectedFontFaces = new Set();
     const injectedWebFontLinks = new Set();
 
@@ -13787,17 +14530,31 @@
         injectedFontFaces.add(key);
     }
 
+    // Cover fonts installed on the publishing server (Debian fonts-open-sans plus docker/fonts).
+    const COVER_FONT_FAMILIES = ['Open Sans', 'Cormorant SC', 'Encode Sans Semi Condensed', 'Mea Culpa', 'Oswald', 'Poppins'];
+
     function normalizeFontFamilyName(fam) {
         if (!fam) return '';
         const f = fam.replace(/['"]/g, '').trim();
         if (!f) return '';
-        const lower = f.toLowerCase();
-        if (lower.includes('opensans') || lower === 'open sans') return 'Open Sans';
+        // Illustrator lists the PostScript name first, e.g. "Oswald-Bold, Oswald".
+        for (const token of f.split(',')) {
+            const key = token.trim().toLowerCase().replace(/-.*$/, '').replace(/\s+/g, '');
+            const known = COVER_FONT_FAMILIES.find(name => name.toLowerCase().replace(/\s+/g, '') === key);
+            if (known) return known;
+        }
+        if (f.toLowerCase().includes('opensans')) return 'Open Sans';
         return f;
     }
 
+    // Preview and line-break measurement must use the same weights the server renders.
     const GOOGLE_FONT_MAP = {
-        'open sans': 'https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap'
+        'open sans': 'https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap',
+        'cormorant sc': 'https://fonts.googleapis.com/css2?family=Cormorant+SC:wght@300;400;500;600;700&display=swap',
+        'encode sans semi condensed': 'https://fonts.googleapis.com/css2?family=Encode+Sans+Semi+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap',
+        'mea culpa': 'https://fonts.googleapis.com/css2?family=Mea+Culpa&display=swap',
+        'oswald': 'https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap',
+        'poppins': 'https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap'
     };
 
     function ensureFallbackFontsFromFamilies(families) {
@@ -13810,6 +14567,8 @@
             const link = document.createElement('link');
             link.rel = 'stylesheet';
             link.href = href;
+            // Cover editors re-measure line breaks once the font faces are declared.
+            link.addEventListener('load', () => window.dispatchEvent(new Event('hoakit-webfonts-loaded')));
             document.head.appendChild(link);
             injectedWebFontLinks.add(href);
         });
@@ -13819,12 +14578,14 @@
         if (!val && val !== 0) return '400';
         const raw = String(val).trim();
         if (/^\d+$/.test(raw)) return raw;
-        const lower = raw.toLowerCase();
-        if (lower.includes('extra') && lower.includes('light')) return '200';
+        const lower = raw.toLowerCase().replace(/[\s-]+/g, '');
+        if (lower.includes('thin') || lower.includes('hairline')) return '100';
+        if (lower.includes('extralight') || lower.includes('ultralight')) return '200';
         if (lower.includes('light')) return '300';
         if (lower.includes('medium')) return '500';
-        if (lower.includes('semi') || lower.includes('demi')) return '600';
-        if (lower.includes('black') || lower.includes('heavy') || lower.includes('extra bold')) return '800';
+        if (lower.includes('semibold') || lower.includes('demibold')) return '600';
+        if (lower.includes('extrabold') || lower.includes('ultrabold')) return '800';
+        if (lower.includes('black') || lower.includes('heavy')) return '900';
         if (lower.includes('bold')) return '700';
         return '400';
     }
@@ -13832,6 +14593,8 @@
     function fontWeightLabel(weightStr) {
         const w = String(weightStr);
         switch (w) {
+            case '100':
+                return 'Thin (100)';
             case '200':
                 return 'Extra Light (200)';
             case '300':
@@ -13845,1433 +14608,19 @@
             case '700':
                 return 'Bold (700)';
             case '800':
-                return 'Black (800)';
+                return 'Extra Bold (800)';
+            case '900':
+                return 'Black (900)';
             default:
                 return `Weight ${w}`;
         }
     }
 
-    function ensureCoverDragListeners() {
-        if (coverDragState.bound) return;
-        coverDragState.bound = true;
-        window.addEventListener('pointermove', handleCoverPointerMove);
-        window.addEventListener('pointerup', endCoverDrag);
-        window.addEventListener('pointercancel', endCoverDrag);
-    }
-
-    function normalizeHexColor(hex) {
-        if (!hex) return null;
-        let h = hex.trim();
-        if (!h.startsWith('#')) h = '#' + h;
-        if (h.length === 4) {
-            h = '#' + h[1] + h[1] + h[2] + h[2] + h[3] + h[3];
-        }
-        if (!/^#[0-9a-fA-F]{6}$/.test(h)) return null;
-        return h.toLowerCase();
-    }
-
-    function cssColorToHex(val) {
-        if (!val) return null;
-        const v = val.trim().toLowerCase();
-        if (!v) return null;
-        if (v === 'black') return '#000000';
-        if (v === 'white') return '#ffffff';
-        if (v === 'gray' || v === 'grey') return '#808080';
-        const rgbMatch = v.match(/^rgba?\(([^)]+)\)/);
-        if (rgbMatch) {
-            const parts = rgbMatch[1].split(',').map(p => parseFloat(p.trim()));
-            if (parts.length >= 3 && parts.every(n => Number.isFinite(n))) {
-                return rgbToHex(parts[0], parts[1], parts[2]);
-            }
-        }
-        const hex = normalizeHexColor(v);
-        if (hex) return hex;
-        return null;
-    }
-
-    function colorBrightness(hex) {
-        const rgb = hexToRgb(hex);
-        if (!rgb) return null;
-        return (rgb.r + rgb.g + rgb.b) / (255 * 3); // 0..1 simple average
-    }
-
-    function isNeutralHex(hex) {
-        const rgb = hexToRgb(hex);
-        if (!rgb) return false;
-        const max = Math.max(rgb.r, rgb.g, rgb.b);
-        const min = Math.min(rgb.r, rgb.g, rgb.b);
-        return (max - min) <= 2; // treat near-equal channels as gray
-    }
-
-    function colorInPalette(hex, palette) {
-        if (!palette) return false;
-        const norm = normalizeHexColor(hex);
-        return Object.values(palette).some(c => normalizeHexColor(c) === norm);
-    }
-
-    function closestPaletteByBrightness(hex, palette) {
-        const norm = normalizeHexColor(hex);
-        if (!norm || !palette) return null;
-        const targetB = colorBrightness(norm);
-        if (targetB === null) return null;
-        let best = null;
-        let bestDiff = Infinity;
-        Object.values(palette).forEach(val => {
-            const b = colorBrightness(val);
-            if (b === null) return;
-            const diff = Math.abs(b - targetB);
-            if (diff < bestDiff) {
-                bestDiff = diff;
-                best = val;
-            }
-        });
-        return best;
-    }
-
-    async function maybeApplyAccentPaletteToElements() {
-        if (coverColorsAdjusted) return;
-        if (coverTemplateSource === 'user') return;
-        const base = getElementValue('modal_accentColor') || ACCENT_DEFAULT;
-        const palette = buildAccentPalette(base);
-        if (!palette || !palette.accent) return;
-        const accentDark = palette['accent-dark'] || palette.accent;
-        const paletteVals = palette ? Object.values(palette).map(normalizeHexColor) : [];
-        const applyPalette = (el) => {
-            if (!el) return;
-            // Skip neutral or palette colors
-            const applyColor = (hex, isFont = false) => {
-                const norm = normalizeHexColor(hex);
-                if (!norm) return hex;
-                if (isNeutralHex(norm)) return hex;
-                if (paletteVals.includes(norm)) return hex;
-                if (isFont) return accentDark;
-                const mapped = closestPaletteByBrightness(norm, palette);
-                return mapped || hex;
-            };
-
-            if (el.type === 'text') {
-                // Map text color to accent palette (prefers accentDark for fonts)
-                el.color = applyColor(el.color || '#000000', true);
-                return;
-            }
-            if (el.type === 'shape') {
-                // Apply to fill (color) and stroke; lines only have stroke
-                const newFill = applyColor(el.color || '#000000', false);
-                const newStroke = applyColor(el.stroke || newFill, false);
-                el.color = newFill;
-                el.stroke = newStroke;
-            }
-        };
-
-        coverBuilderState.elements = (coverBuilderState.elements || []).map(el => {
-            applyPalette(el);
-            return el;
-        });
-        coverColorsAdjusted = true;
-    }
-
-    async function evaluateCoverExpression(rawText) {
-        const text = (rawText || '').toString();
-        if (!text.includes('{')) return text;
-        try {
-            if (typeof evalExpressions === 'function') {
-                const result = await evalExpressions(null, 'cover dialog text', text, true);
-                return result ?? text;
-            }
-            if (typeof evalExpressionsSync === 'function') {
-                return evalExpressionsSync(null, 'cover dialog text', text) ?? text;
-            }
-        } catch (err) {
-            console.warn('cover text evaluation failed', err);
-        }
-        return text;
-    }
-
-    async function applyCoverTextFromDialog() {
-        const rawTitle = (getElementValue('modal_yamlTitle') || fullYamlObjectForModal?.cover?.title || '').trim();
-        const rawSubtitle = (getElementValue('modal_yamlSubtitle') || fullYamlObjectForModal?.cover?.subtitle || '').trim();
-        const rawDate = (getElementValue('modal_yamlDate') || fullYamlObjectForModal?.cover?.date || '').trim();
-        const rawByline = (
-            getElementValue('modal_yamlAuthorPreview') ||
-            fullYamlObjectForModal?.author_byline ||
-            fullYamlObjectForModal?.byline ||
-            fullYamlObjectForModal?.cover?.byline ||
-            ''
-        ).trim();
-        const [title, subtitle, date, byline] = await Promise.all([
-            evaluateCoverExpression(rawTitle),
-            evaluateCoverExpression(rawSubtitle),
-            evaluateCoverExpression(rawDate),
-            evaluateCoverExpression(rawByline)
-        ]);
-        const map = {
-            title,
-            subtitle,
-            date,
-            byline
-        };
-        const placeholderMatch = (txt, key) => {
-            const t = (txt || '').trim().toLowerCase();
-            return t === key || t === `${key}:` || t === `{${key}}` || t === `{${key}_complete}`;
-        };
-
-        coverBuilderState.elements.forEach(el => {
-            if (el?.type !== 'text') return;
-            const key = (el.id || el.displayId || '').toLowerCase();
-            const mapped = map[key];
-            if (mapped) {
-                el.text = mapped;
-                return;
-            }
-            if (map.byline && placeholderMatch(el.text, 'byline')) {
-                el.text = map.byline;
-            }
-        });
-    }
-
-    function renderCoverColorSwatches() {
-        const wrap = document.getElementById('coverColorSwatches');
-        if (!wrap) return;
-        const palette = buildAccentPalette(getElementValue('modal_accentColor') || ACCENT_DEFAULT);
-        const primaryId = Array.isArray(coverBuilderState.selectedIds) ? coverBuilderState.selectedIds[0] : coverBuilderState.selectedId;
-        const selEl = coverBuilderState.elements?.find(e => e.id === primaryId);
-        const mode = (coverBuilderState.colorMode === 'stroke') ? 'stroke' : 'fill';
-        const currentRaw = mode === 'stroke' ? (selEl?.stroke ?? '') : (selEl?.color ?? '');
-        const currentColor = normalizeHexColor(currentRaw) || cssColorToHex(currentRaw);
-        const currentIsNone = !currentRaw || ['transparent', 'none'].includes((currentRaw || '').toLowerCase());
-        const keys = ['accent-darkest', 'accent-darker', 'accent-dark', 'accent-medium', 'accent', 'accent-light', 'accent-lighter', 'accent-lightest'];
-        const swatchHtml = keys.map(k => {
-            const val = palette?.[k] || '';
-            const title = k.replace('accent-', '').replace('-', ' ');
-            const norm = normalizeHexColor(val);
-            const isSelected = norm && currentColor && norm === currentColor;
-            const border = isSelected ? '2px solid #222' : '1px solid #ccc';
-            const shadow = isSelected ? '0 0 0 2px #ddd' : 'none';
-            return `<button type="button" class="btn btn-light btn-sm" style="width:22px; height:22px; padding:0; border:${border}; box-shadow:${shadow}; background:${val};" title="${title}" onclick="selectCoverColorSwatch('${val}')"></button>`;
-        });
-        const noneBorder = currentIsNone ? '2px solid #222' : '1px solid #ccc';
-        const noneShadow = currentIsNone ? '0 0 0 2px #ddd' : 'none';
-        const noFill = `<button type="button" class="btn btn-light btn-sm" style="width:22px; height:22px; padding:0; border:${noneBorder}; box-shadow:${noneShadow}; background:#fff; background-image:linear-gradient(135deg, transparent 45%, #d00 45%, #d00 55%, transparent 55%);" title="No fill" onclick="selectCoverColorSwatch('transparent', true)"></button>`;
-        const blackNorm = normalizeHexColor('#000000');
-        const whiteNorm = normalizeHexColor('#ffffff');
-        const blackSelected = blackNorm && currentColor && blackNorm === currentColor;
-        const whiteSelected = whiteNorm && currentColor && whiteNorm === currentColor;
-        const blackBtn = `<button type="button" class="btn btn-light btn-sm" style="width:22px; height:22px; padding:0; border:${blackSelected ? '2px solid #222' : '1px solid #ccc'}; box-shadow:${blackSelected ? '0 0 0 2px #ddd' : 'none'}; background:#000;" title="black" onclick="selectCoverColorSwatch('#000000')"></button>`;
-        const whiteBtn = `<button type="button" class="btn btn-light btn-sm" style="width:22px; height:22px; padding:0; border:${whiteSelected ? '2px solid #222' : '1px solid #ccc'}; box-shadow:${whiteSelected ? '0 0 0 2px #ddd' : 'none'}; background:#fff;" title="white" onclick="selectCoverColorSwatch('#ffffff')"></button>`;
-        const divider = `<div style="width:1px; height:22px; background:#ccc; margin:0 4px;"></div>`;
-        wrap.innerHTML = [blackBtn, whiteBtn, noFill, divider, ...swatchHtml].join('');
-    }
-
-    function selectCoverColorSwatch(val, isNone = false) {
-        const mode = (coverBuilderState.colorMode === 'stroke') ? 'stroke' : 'fill';
-        const targetVal = isNone ? 'transparent' : val;
-        const inp = document.getElementById('coverInputColor');
-        if (inp) {
-            if (isNone) {
-                inp.value = '#ffffff';
-            } else if (val) {
-                inp.value = val;
-            }
-        }
-        updateCoverElementField(mode === 'stroke' ? 'stroke' : 'color', targetVal);
-        renderCoverColorSwatches();
-    }
-
-    function handleCoverColorInputChange(val) {
-        const mode = (coverBuilderState.colorMode === 'stroke') ? 'stroke' : 'fill';
-        updateCoverElementField(mode === 'stroke' ? 'stroke' : 'color', val);
-        renderCoverColorSwatches();
-    }
-
-    function setCoverColorMode(mode) {
-        const next = mode === 'stroke' ? 'stroke' : 'fill';
-        coverBuilderState.colorMode = next;
-        updateCoverColorModeUI();
-        syncCoverElementControls();
-    }
-
-    function updateCoverColorModeUI() {
-        const mode = (coverBuilderState.colorMode === 'stroke') ? 'stroke' : 'fill';
-        const fillBtn = document.getElementById('coverColorModeFill');
-        const strokeBtn = document.getElementById('coverColorModeStroke');
-        if (fillBtn) {
-            fillBtn.classList.toggle('btn-primary', mode === 'fill');
-            fillBtn.classList.toggle('btn-light', mode !== 'fill');
-        }
-        if (strokeBtn) {
-            strokeBtn.classList.toggle('btn-primary', mode === 'stroke');
-            strokeBtn.classList.toggle('btn-light', mode !== 'stroke');
-        }
-    }
-
-    function clearCoverSelection() {
-        coverBuilderState.selectedIds = [];
-        coverBuilderState.selectedId = '';
-        syncCoverElementControls();
-        renderCoverOverlay(coverBuilderState.background);
-    }
-
-    function handleCoverBackgroundClick(evt) {
-        // If we have a background photo proxy, select it when clicking the open background
-        if (!evt || evt.target?.id === 'coverBuilderOverlaySvg') {
-            const proxy = (coverBuilderState.elements || []).find(e => e.isBackgroundProxy);
-            if (proxy) {
-                if (window?.HOA_CONFIG?.debug) {
-                    console.debug('cover background click -> select proxy', {
-                        proxyId: proxy.id,
-                        x: proxy.x,
-                        y: proxy.y,
-                        w: proxy.width,
-                        h: proxy.height,
-                        photoHref: coverBuilderState.photoHref || proxy.imagePath || ''
-                    });
-                }
-                coverBuilderState.selectedIds = [proxy.id];
-                coverBuilderState.selectedId = proxy.id;
-                renderCoverElementList();
-                if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
-                return;
-            }
-            clearCoverSelection();
-        }
-    }
-
-    async function loadCoverTemplateBackground(url, accentHex = null) {
-        if (!url) return null;
-        const isSvg = url.toLowerCase().endsWith('.svg');
-        if (!isSvg && coverTemplateCache.has(url)) return coverTemplateCache.get(url);
-        // For SVG, skip cache to avoid stale rendering issues
-
-        if (isSvg) {
-            try {
-                const resp = await fetch(url, {
-                    credentials: 'same-origin'
-                });
-                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-                const text = await resp.text();
-                const parser = new DOMParser();
-                const doc = parser.parseFromString(text, 'image/svg+xml');
-                const svgEl = doc.documentElement;
-                const vb = svgEl.getAttribute('viewBox');
-                let width = parseFloat(svgEl.getAttribute('width')) || 1000;
-                let height = parseFloat(svgEl.getAttribute('height')) || 1300;
-                if (vb) {
-                    const parts = vb.split(/\s+/).map(parseFloat);
-                    if (parts.length === 4) {
-                        width = parts[2];
-                        height = parts[3];
-                    }
-                }
-                // Normalize linked image hrefs to absolute URLs so previews render reliably
-                const baseForSvg = url;
-                const imageNodes = Array.from(doc.querySelectorAll('image, image[xlink\\:href], image[*|href]'));
-                let firstImageDataUrl = null;
-                let firstImageAbsHref = null;
-                if (window?.HOA_CONFIG?.debug) {
-                    console.debug('cover template images found', {
-                        count: imageNodes.length,
-                        hrefs: imageNodes.slice(0, 3).map(img => ({
-                            href: img.getAttribute('href'),
-                            xlink: img.getAttribute('xlink:href'),
-                            ns: img.getAttributeNS('http://www.w3.org/1999/xlink', 'href')
-                        }))
-                    });
-                }
-
-                for (const img of imageNodes) {
-                    const href = img.getAttribute('href') || img.getAttribute('xlink:href') || img.getAttributeNS('http://www.w3.org/1999/xlink', 'href');
-                    if (href && !href.startsWith('data:')) {
-                        try {
-                            const absBase = new URL(href, baseForSvg).toString();
-                            const candidates = [absBase];
-                            // Some assets are stored with literal "%20" in filename; browser decodes %20 to spaces.
-                            // Try an escaped-percent variant to address files literally named with "%20".
-                            if (absBase.includes('%20')) {
-                                candidates.push(absBase.replace(/%20/g, '%2520'));
-                            }
-                            // Try a normalized URI encoding variant as a final fallback.
-                            candidates.push(encodeURI(decodeURI(absBase)));
-
-                            let resolved = absBase;
-                            for (const candidate of candidates) {
-                                try {
-                                    const testResp = await fetch(candidate, {
-                                        credentials: 'same-origin'
-                                    });
-                                    if (testResp.ok) {
-                                        resolved = candidate;
-                                        break;
-                                    }
-                                } catch (_testErr) {}
-                            }
-
-                            img.setAttribute('href', resolved);
-                            img.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', resolved);
-                            if (!firstImageAbsHref) firstImageAbsHref = resolved;
-                            if (!firstImageDataUrl && typeof toDataUrl === 'function') {
-                                try {
-                                    firstImageDataUrl = await toDataUrl(resolved);
-                                } catch (_e2) {
-                                    firstImageDataUrl = null;
-                                }
-                            }
-                        } catch (_e) {
-                            // leave as-is
-                        }
-                    } else if (href && href.startsWith('data:') && !firstImageDataUrl) {
-                        firstImageDataUrl = href;
-                        firstImageAbsHref = href;
-                    }
-                }
-
-                // If we still didn't inline the first image, try once more using the resolved absolute href
-                if (!firstImageDataUrl && firstImageAbsHref) {
-                    try {
-                        firstImageDataUrl = await toDataUrl(firstImageAbsHref);
-                    } catch (_e3) {
-                        firstImageDataUrl = null;
-                    }
-                }
-                // Preserve base for relative refs and ensure xlink namespace is present
-                if (!svgEl.getAttribute('xml:base')) {
-                    svgEl.setAttribute('xml:base', baseForSvg.substring(0, baseForSvg.lastIndexOf('/') + 1));
-                }
-                if (!svgEl.getAttribute('xmlns:xlink')) {
-                    svgEl.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
-                }
-                const fontFaces = extractFontFaces(doc);
-                if (fontFaces && fontFaces.length) {
-                    ensureFontFacesInjected(url, fontFaces);
-                }
-                const fontFamilies = collectFontFamilies(doc);
-                ensureFallbackFontsFromFamilies(fontFamilies);
-
-                // Re-hue style-based fills to the accent hue for shared/global templates only (leave user/author untouched)
-                (function remapStyleFillsToAccent() {
-                    const tplInfo = parseCoverTemplateLocation(url || '');
-                    const isSharedGlobal = tplInfo.source !== 'user' && tplInfo.source !== 'author';
-                    const baseNorm = normalizeHexColor(accentHex) || cssColorToHex(accentHex) || null;
-                    if (!isSharedGlobal || !baseNorm) return;
-                    const styles = Array.from(doc.querySelectorAll('style'));
-                    if (!styles.length) return;
-                    const remapFill = (txt) => txt.replace(/fill\s*:\s*#([0-9a-fA-F]{3,8})/g, (m, hex) => {
-                        const orig = '#' + hex;
-                        const norm = normalizeHexColor(orig);
-                        if (norm === '#ffffff') return m; // keep explicit white fills (text, highlights)
-                        const mapped = remapToAccentHue(orig, baseNorm);
-                        return `fill:${mapped}`;
-                    });
-                    styles.forEach(s => {
-                        const orig = s.textContent || '';
-                        const next = remapFill(orig);
-                        if (next !== orig) s.textContent = next;
-                    });
-                })();
-
-                // Re-hue gradient stop colors to the accent hue (shared/global only); preserve offsets/opacity
-                (function remapGradientStopsToAccent() {
-                    const tplInfo = parseCoverTemplateLocation(url || '');
-                    const isSharedGlobal = tplInfo.source !== 'user' && tplInfo.source !== 'author';
-                    const baseNorm = normalizeHexColor(accentHex) || cssColorToHex(accentHex) || null;
-                    if (!isSharedGlobal || !baseNorm) return;
-                    const grads = Array.from(doc.querySelectorAll('linearGradient, radialGradient'));
-                    grads.forEach(g => {
-                        const stops = Array.from(g.querySelectorAll('stop'));
-                        stops.forEach(st => {
-                            const style = st.getAttribute('style') || '';
-                            const stopColorAttr = st.getAttribute('stop-color');
-                            const stopOpacityAttr = st.getAttribute('stop-opacity');
-                            const styleColorMatch = style.match(/stop-color\s*:\s*([^;]+)/i);
-                            const styleOpacityMatch = style.match(/stop-opacity\s*:\s*([^;]+)/i);
-                            const origColor = (styleColorMatch && styleColorMatch[1]) || stopColorAttr || '';
-                            const norm = normalizeHexColor(origColor) || cssColorToHex(origColor);
-                            if (!norm) return;
-                            if (norm === '#ffffff') return; // keep explicit white stops
-                            const mapped = remapToAccentHue(norm, baseNorm);
-                            // Rebuild style if it contained stop-color/stop-opacity
-                            if (styleColorMatch) {
-                                let nextStyle = style.replace(/stop-color\s*:[^;]+/i, `stop-color:${mapped}`);
-                                if (styleOpacityMatch) {
-                                    // keep original opacity
-                                } else if (stopOpacityAttr) {
-                                    nextStyle += `;stop-opacity:${stopOpacityAttr}`;
-                                }
-                                st.setAttribute('style', nextStyle);
-                            } else if (stopColorAttr) {
-                                st.setAttribute('stop-color', mapped);
-                            }
-                        });
-                    });
-                })();
-
-                // Render from a clone with hidden template text and removed baked overlays so UI overlay toggles work
-                const renderDoc = doc.cloneNode(true);
-                hideOriginalTemplateText(renderDoc);
-                hideOriginalTemplateShapes(renderDoc);
-                Array.from(renderDoc.querySelectorAll('#hoakit-overlays')).forEach(n => n.parentNode && n.parentNode.removeChild(n));
-
-                const serializer = new XMLSerializer();
-                const normalizedSvg = serializer.serializeToString(renderDoc);
-                window._coverOriginalSvgText = normalizedSvg; // cache raw template SVG for photo swapping
-                if (window?.HOA_CONFIG?.debug) {
-                    console.debug('cover template cached svg', {
-                        hasText: !!window._coverOriginalSvgText,
-                        length: window._coverOriginalSvgText?.length || 0,
-                        sourceUrl: url
-                    });
-                }
-                const svgBlob = new Blob([normalizedSvg], {
-                    type: 'image/svg+xml'
-                });
-                const dataUrl = URL.createObjectURL(svgBlob);
-                const bg = {
-                    dataUrl,
-                    sourceUrl: url,
-                    width,
-                    height,
-                    svgText: normalizedSvg,
-                    svgDoc: doc,
-                    imageDataUrl: firstImageDataUrl || null,
-                    imageAbsHref: firstImageAbsHref || null,
-                    fontFamilies: fontFamilies
-                };
-                return bg;
-            } catch (err) {
-                console.error('Failed to load SVG cover template', err);
-                return null;
-            }
-        }
-
-        if (typeof pdfjsLib === 'undefined') {
-            console.warn('pdf.js not available; cannot rasterize cover template');
-            return null;
-        }
-        try {
-            const loadingTask = pdfjsLib.getDocument(url);
-            const pdf = await loadingTask.promise;
-            const page = await pdf.getPage(1);
-            const viewport = page.getViewport({
-                scale: 1.5
-            });
-            const canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d');
-            canvas.width = viewport.width;
-            canvas.height = viewport.height;
-            await page.render({
-                canvasContext: ctx,
-                viewport
-            }).promise;
-            const dataUrl = canvas.toDataURL('image/png');
-            const bg = {
-                dataUrl,
-                width: viewport.width,
-                height: viewport.height
-            };
-            coverTemplateCache.set(url, bg);
-            return bg;
-        } catch (err) {
-            console.error('Failed to rasterize cover template', err);
-            return null;
-        }
-    }
-
-    function renderCoverHandles(el) {
-        if (!el) return '';
-        const size = 12;
-        const x = Number(el.x) || 0;
-        const y = Number(el.y) || 0;
-        const w = Number(el.width) || 0;
-        const h = Number(el.height) || 0;
-        const handles = [{
-                k: 'nw',
-                cx: x,
-                cy: y
-            },
-            {
-                k: 'ne',
-                cx: x + w,
-                cy: y
-            },
-            {
-                k: 'sw',
-                cx: x,
-                cy: y + h
-            },
-            {
-                k: 'se',
-                cx: x + w,
-                cy: y + h
-            }
-        ];
-        return handles.map(hd => `<rect x="${hd.cx - size/2}" y="${hd.cy - size/2}" width="${size}" height="${size}" fill="#fff" stroke="#007bff" stroke-width="2" rx="2" ry="2" cursor="nwse-resize" onpointerdown="startCoverDrag(event,'${el.id}','${hd.k}')"></rect>`).join('');
-    }
-
-    function renderCoverHandlesAtOrigin(w, h, id = '') {
-        const size = 12;
-        const handles = [{
-                k: 'nw',
-                cx: 0,
-                cy: 0
-            },
-            {
-                k: 'ne',
-                cx: w,
-                cy: 0
-            },
-            {
-                k: 'sw',
-                cx: 0,
-                cy: h
-            },
-            {
-                k: 'se',
-                cx: w,
-                cy: h
-            }
-        ];
-        return handles.map(hd => `<rect x="${hd.cx - size/2}" y="${hd.cy - size/2}" width="${size}" height="${size}" fill="#fff" stroke="#007bff" stroke-width="2" rx="2" ry="2" cursor="nwse-resize" onpointerdown="startCoverDrag(event,'${id}','${hd.k}')"></rect>`).join('');
-    }
-
-    function renderCoverElementSvg(el) {
-        if (!el) return '';
-        const x = Number(el.x) || 0;
-        const y = Number(el.y) || 0;
-        const w = Number(el.width) || 0;
-        const h = Number(el.height) || 0;
-        // Background proxy: don't render the actual image to avoid double-visuals; show selection/handles only
-        if (el.isBackgroundProxy) {
-            const isSelected = Array.isArray(coverBuilderState.selectedIds) ? coverBuilderState.selectedIds.includes(el.id) : coverBuilderState.selectedId === el.id;
-            const outline = `<rect x="${x}" y="${y}" width="${Math.max(w,1)}" height="${Math.max(h,1)}" fill="none" stroke="#007bff" stroke-width="2" stroke-dasharray="4 3" pointer-events="none"></rect>`;
-            const handles = isSelected ? renderCoverHandles(el) : '';
-            const hitbox = `<rect x="${x}" y="${y}" width="${Math.max(w,1)}" height="${Math.max(h,1)}" fill="transparent" opacity="0" onpointerdown="startCoverDrag(event,'${el.id}','move')" onclick="handleCoverElementClick(event,'${el.id}')" style="pointer-events:auto;"></rect>`;
-            return `<g>${hitbox}${outline}${handles}</g>`;
-        }
-        const color = el.color || '#000000';
-        const fill = el.fill || color;
-        let stroke = (el.stroke !== undefined && el.stroke !== null && el.stroke !== '') ? el.stroke : 'none';
-        if (stroke === 'transparent') stroke = 'none';
-        const strokeWidthRaw = Number(el.strokeWidth);
-        let strokeWidth = Number.isFinite(strokeWidthRaw) ? Math.max(0, strokeWidthRaw) : (stroke === 'none' ? 0 : 1);
-        // If stroke is explicitly none/transparent, force width to 0 even if a default width was carried through
-        if (stroke === 'none' || stroke === 'transparent') {
-            strokeWidth = 0;
-        }
-        const rotation = Number(el.rotation) || 0;
-        const opacity = el.opacity !== undefined ? el.opacity : 1;
-        const isSelected = Array.isArray(coverBuilderState.selectedIds) ? coverBuilderState.selectedIds.includes(el.id) : coverBuilderState.selectedId === el.id;
-        const selStroke = isSelected ? 'stroke="#007bff" stroke-width="2"' : '';
-        const click = el.id ? `onclick="handleCoverElementClick(event,'${el.id}')"` : '';
-        const drag = el.id ? `onpointerdown="startCoverDrag(event,'${el.id}','move')"` : '';
-        const outline = isSelected ? `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#007bff" stroke-width="2" stroke-dasharray="4 3" pointer-events="none"></rect>` : '';
-        const handles = isSelected ? renderCoverHandles(el) : '';
-        const selOutline = `<rect x="0" y="0" width="${w}" height="${h}" fill="none" stroke="#007bff" stroke-width="2" stroke-dasharray="4 3" pointer-events="none"></rect>`;
-        const selHandles = renderCoverHandlesAtOrigin(w, h, el.id || '');
-        if (el.type === 'text') {
-            const fs = el.font?.size || 16;
-            const ff = el.font?.family || '';
-            const fw = el.font?.weight === 'bold' ? 'bold' : (el.font?.weight || 'normal');
-            const fst = el.font?.style === 'italic' ? 'italic' : (el.font?.style || 'normal');
-            const baselineY = y; // SVG text y is on the baseline
-            const ascent = fs * 0.8; // approximate ascent portion of font size
-            const renderY = baselineY - ascent;
-            const lineH = h || fs * 1.3;
-            const normFam = normalizeFontFamilyName(ff);
-            const familyCSS = normFam ? `font-family:${normFam};` : '';
-            const style = `font-size:${fs}px;font-weight:${fw};font-style:${fst};${familyCSS}color:${color};line-height:1.2;white-space:pre-wrap;word-break:break-word;overflow:hidden;width:100%;height:100%;`;
-            const safeText = (el.text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;');
-            const selOutline = isSelected ? `<rect x="${x}" y="${renderY}" width="${w}" height="${lineH}" fill="none" stroke="#007bff" stroke-width="2" stroke-dasharray="4 3" pointer-events="none"></rect>` : '';
-            const hitbox = `<rect x="${x}" y="${renderY}" width="${w}" height="${lineH}" fill="transparent" opacity="0" ${drag} ${click} style="pointer-events:auto;"></rect>`;
-            const handlesText = isSelected ? renderCoverHandles({
-                id: el.id,
-                x,
-                y: renderY,
-                width: w,
-                height: lineH
-            }) : '';
-            return `<g cursor="move">${selOutline}${hitbox}<foreignObject x="${x}" y="${renderY}" width="${w}" height="${lineH}" style="pointer-events:none;">
-                <div xmlns="http://www.w3.org/1999/xhtml" style="${style} pointer-events:none;">${safeText}</div>
-            </foreignObject>${handlesText}</g>`;
-        }
-        if (el.type === 'image' && el.imagePath) {
-            const href = el.tintedImagePath || el.imagePath;
-            maybeTintSvgImage(el, color, opacity);
-            return `<g ${drag} ${click} cursor="move">${outline}<image href="${href}" x="${x}" y="${y}" width="${w}" height="${h}" opacity="${opacity}" ${selStroke}></image>${handles}</g>`;
-        }
-        if (el.type === 'shape') {
-            const kind = el.shape || 'rect';
-            const opacityVal = opacity;
-            const flipX = el.flipX ? -1 : 1;
-            const flipY = el.flipY ? -1 : 1;
-            const cx = x + w / 2;
-            const cy = y + h / 2;
-            const needTransform = (flipX !== 1 || flipY !== 1 || rotation !== 0);
-            const transform = needTransform ? `transform="translate(${cx},${cy}) rotate(${rotation}) scale(${flipX},${flipY}) translate(-${cx},-${cy})"` : '';
-            const selectionGroup = isSelected ? `<g transform="translate(${x},${y}) ${needTransform ? `translate(${w/2},${h/2}) rotate(${rotation}) scale(${flipX},${flipY}) translate(${-w/2},${-h/2})` : ''}">${selOutline}${selHandles}</g>` : '';
-            // Consistent hitbox so shapes can be grabbed even if fills are transparent
-            const hitbox = `<rect x="${x}" y="${y}" width="${Math.max(w,1)}" height="${Math.max(h,1)}" fill="transparent" opacity="0.01" ${drag} ${click} style="pointer-events:auto;"></rect>`;
-            const groupAttrs = `${drag} ${click} cursor="move"`;
-            if (kind === 'ellipse') {
-                return `<g ${groupAttrs}>${selectionGroup}<ellipse cx="${x + w/2}" cy="${y + h/2}" rx="${w/2}" ry="${h/2}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" stroke-width="${strokeWidth}" style="fill:${fill};fill-opacity:${opacity};stroke:${stroke};" ${selStroke} ${transform}></ellipse>${hitbox}</g>`;
-            }
-            if (kind === 'polygon' && Array.isArray(el.points)) {
-                const pts = el.points.map(p => `${p.x},${p.y}`).join(' ');
-                return `<g ${groupAttrs}>${selectionGroup}<polygon points="${pts}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" stroke-width="${strokeWidth}" style="fill:${fill};fill-opacity:${opacity};stroke:${stroke};" ${selStroke} ${transform}></polygon>${hitbox}</g>`;
-            }
-            if (kind === 'path' && el.pathData) {
-                const viewW = Math.max(1, Number(el.pathViewW) || Number(el.baseWidth) || w || 1);
-                const viewH = Math.max(1, Number(el.pathViewH) || Number(el.baseHeight) || h || 1);
-                const targetW = Math.max(1, w || Number(el.baseWidth) || viewW);
-                const targetH = Math.max(1, h || Number(el.baseHeight) || viewH);
-                const scaleX = targetW / viewW;
-                const scaleY = targetH / viewH;
-                const fx = el.flipX ? -1 : 1;
-                const fy = el.flipY ? -1 : 1;
-                const rot = Number(el.rotation) || 0;
-                const centerX = targetW / 2;
-                const centerY = targetH / 2;
-                const offX = Number(el.pathOffsetX) || 0;
-                const offY = Number(el.pathOffsetY) || 0;
-                if (window?.HOA_CONFIG?.debug) {
-                    console.debug('cover path render', {
-                        id: el.id,
-                        viewW,
-                        viewH,
-                        targetW,
-                        targetH,
-                        scaleX,
-                        scaleY,
-                        flipX: !!el.flipX,
-                        flipY: !!el.flipY,
-                        rotation: rot,
-                        offX,
-                        offY,
-                        x,
-                        y
-                    });
-                }
-                const pathTransform = `translate(${x},${y}) translate(${centerX},${centerY}) rotate(${rot}) translate(${-centerX},${-centerY}) scale(${scaleX * fx},${scaleY * fy}) translate(${-offX},${-offY})`;
-                // Keep selection aligned to final size without re-scaling: translate+rotate only
-                const selTransform = rot !== 0 ? `translate(${x},${y}) translate(${targetW/2},${targetH/2}) rotate(${rot}) translate(-${targetW/2},-${targetH/2})` : `translate(${x},${y})`;
-                const selectionGroup = isSelected ? `<g transform="${selTransform}">${selOutline}${selHandles}</g>` : '';
-                // Render anchored to element top-left: translate to (x,y), rotate around element center, then scale path from its bbox origin
-                return `<g ${groupAttrs}>${selectionGroup}<g transform="${pathTransform}"><path d="${el.pathData}" fill="${fill}" fill-opacity="${opacityVal}" stroke="${stroke}" stroke-width="${strokeWidth}" style="fill:${fill};fill-opacity:${opacityVal};stroke:${stroke};" ${selStroke}></path></g>${hitbox}</g>`;
-            }
-            if (kind === 'line') {
-                const lx1 = Number.isFinite(el.x1) ? el.x1 : x;
-                const ly1 = Number.isFinite(el.y1) ? el.y1 : y;
-                let lx2 = Number.isFinite(el.x2) ? el.x2 : (x + w);
-                let ly2 = Number.isFinite(el.y2) ? el.y2 : (y + h);
-                if (Math.abs(ly2 - ly1) < 0.5) ly2 = ly1; // keep horizontal when nearly horizontal
-                // Derive bbox from endpoints to keep selection/hitbox aligned
-                const minX = Math.min(lx1, lx2);
-                const minY = Math.min(ly1, ly2);
-                const lineW = Math.max(1, Math.abs(lx2 - lx1));
-                const lineH = Math.max(1, Math.abs(ly2 - ly1));
-                // If a transform matrix exists on the original SVG node, bake it in (lines should have no rotation in cover elements)
-                el.x = minX;
-                el.y = minY;
-                el.width = lineW;
-                el.height = lineH;
-                const selOutlineLine = `<rect x="0" y="0" width="${lineW}" height="${lineH}" fill="none" stroke="#007bff" stroke-width="2" stroke-dasharray="4 3" pointer-events="none"></rect>`;
-                const selHandlesLine = renderCoverHandlesAtOrigin(lineW, lineH, el.id || '');
-                const selectionGroupLine = isSelected ? `<g transform="translate(${minX},${minY})">${selOutlineLine}${selHandlesLine}</g>` : '';
-                return `<g ${groupAttrs}>${selectionGroupLine}<line x1="${lx1}" y1="${ly1}" x2="${lx2}" y2="${ly2}" stroke="${stroke}" stroke-width="${strokeWidth}" ${selStroke} ${transform} stroke-linecap="round" fill="none"></line>${hitbox}</g>`;
-            }
-            return `<g ${groupAttrs}>${selectionGroup}<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" stroke-width="${strokeWidth}" style="fill:${fill};fill-opacity:${opacity};stroke:${stroke};" ${selStroke} ${transform}></rect>${hitbox}</g>`;
-        }
-        return '';
-    }
-
-    function handleCoverElementClick(evt, id) {
-        if (!id) return;
-        const multi = evt && (evt.metaKey || evt.ctrlKey || evt.shiftKey);
-
-        async function toDataUrl(href) {
-            const resp = await fetch(href, {
-                credentials: 'same-origin'
-            });
-            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-            const blob = await resp.blob();
-            return await new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onerror = () => reject(new Error('FileReader error'));
-                reader.onload = () => resolve(reader.result);
-                reader.readAsDataURL(blob);
-            });
-        }
-        const selTarget = coverBuilderState.elements.find(e => e.id === id);
-        if (selTarget && selTarget.locked) return; // locked elements are not selectable
-
-        const ids = Array.isArray(coverBuilderState.selectedIds) ? [...coverBuilderState.selectedIds] : [];
-        if (multi) {
-            if (ids.includes(id)) {
-                // toggle off
-                const next = ids.filter(x => x !== id);
-                coverBuilderState.selectedIds = next.length ? next : [id];
-            } else {
-                ids.push(id);
-                coverBuilderState.selectedIds = ids;
-            }
-        } else {
-            coverBuilderState.selectedIds = [id];
-        }
-        coverBuilderState.selectedId = coverBuilderState.selectedIds[0];
-        // Keep photoFrame synced to background proxy when it is selected so its coords are preserved
-        const selEl = coverBuilderState.elements.find(e => e.id === coverBuilderState.selectedId);
-        if (selEl && selEl.isBackgroundProxy) {
-            const beforeProxy = {
-                x: selEl.x,
-                y: selEl.y,
-                w: selEl.width,
-                h: selEl.height
-            };
-            const beforeFrame = coverBuilderState.photoFrame ? {
-                x: coverBuilderState.photoFrame.x,
-                y: coverBuilderState.photoFrame.y,
-                w: coverBuilderState.photoFrame.width,
-                h: coverBuilderState.photoFrame.height
-            } : null;
-            // If the frame is missing or zeroed, re-hydrate from the SVG before syncing
-            const frame = coverBuilderState.photoFrame;
-            const needsHydrate = !frame || !Number.isFinite(frame.x) || !Number.isFinite(frame.y) || !Number.isFinite(frame.width) || frame.width === 0 || !Number.isFinite(frame.height) || frame.height === 0;
-            let updatedFrame = false;
-            if (needsHydrate) {
-                const hydrated = hydratePhotoFrameFromSvg();
-                if (hydrated) {
-                    selEl.x = hydrated.x;
-                    selEl.y = hydrated.y;
-                    selEl.width = hydrated.width;
-                    selEl.height = hydrated.height;
-                    selEl.baseWidth = hydrated.intrinsicWidth || hydrated.width;
-                    selEl.baseHeight = hydrated.intrinsicHeight || hydrated.height;
-                    updatedFrame = true;
-                }
-            }
-            syncPhotoFrameFromProxy(selEl);
-            // Do NOT rebuild background on simple selection; rebuild happens on drag/change-photo.
-            const afterProxy = {
-                x: selEl.x,
-                y: selEl.y,
-                w: selEl.width,
-                h: selEl.height
-            };
-            const afterFrame = coverBuilderState.photoFrame ? {
-                x: coverBuilderState.photoFrame.x,
-                y: coverBuilderState.photoFrame.y,
-                w: coverBuilderState.photoFrame.width,
-                h: coverBuilderState.photoFrame.height
-            } : null;
-            if (window?.HOA_CONFIG?.debug) {
-                console.debug('cover background click position', {
-                    updatedFrame,
-                    beforeProxy,
-                    afterProxy,
-                    beforeFrame,
-                    afterFrame,
-                    photoHref: coverBuilderState.photoHref || '',
-                    bgVersion: coverBuilderState.background?.version || 0
-                });
-            }
-        }
-        renderCoverElementList();
-        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
-    }
-
-    function getCoverPointerCoords(evt) {
-        const svg = document.getElementById('coverBuilderOverlaySvg');
-        if (!svg || !svg.viewBox) return null;
-        const rect = svg.getBoundingClientRect();
-        const vb = svg.viewBox.baseVal;
-        const x = ((evt.clientX - rect.left) / rect.width) * vb.width;
-        const y = ((evt.clientY - rect.top) / rect.height) * vb.height;
-        return {
-            x,
-            y
-        };
-    }
-
-    function startCoverDrag(evt, id, mode = 'move') {
-        const el = coverBuilderState.elements.find(e => e.id === id);
-        if (!el) return;
-        if (el.locked) {
-            return;
-        }
-        // If background proxy lacks size, hydrate from frame/SVG or fallback to bg dimensions to enable drag
-        if (el.isBackgroundProxy && (!Number.isFinite(el.width) || el.width === 0 || !Number.isFinite(el.height) || el.height === 0)) {
-            const hydrated = hydratePhotoFrameFromSvg();
-            const frame = hydrated || coverBuilderState.photoFrame;
-            const bg = coverBuilderState.background;
-            const w = frame && Number.isFinite(frame.width) && frame.width > 0 ? frame.width : (bg?.width || 800);
-            const h = frame && Number.isFinite(frame.height) && frame.height > 0 ? frame.height : (bg?.height || 1100);
-            el.x = frame && Number.isFinite(frame.x) ? frame.x : 0;
-            el.y = frame && Number.isFinite(frame.y) ? frame.y : 0;
-            el.width = w;
-            el.height = h;
-            el.baseWidth = el.baseWidth || w;
-            el.baseHeight = el.baseHeight || h;
-        }
-
-        const pos = getCoverPointerCoords(evt);
-        if (!pos) return;
-        // Capture pre-drag state to allow multiple undo steps
-        pushCoverHistory();
-        coverBuilderState.selectedIds = [id];
-        coverBuilderState.selectedId = id;
-        coverDragState.active = true;
-        coverDragState.id = id;
-        coverDragState.mode = mode;
-        coverDragState.startX = pos.x;
-        coverDragState.startY = pos.y;
-        coverDragState.origX = Number(el.x) || 0;
-        coverDragState.origY = Number(el.y) || 0;
-        coverDragState.origW = Number(el.width) || Number(el.baseWidth) || Number(el.pathViewW) || 0;
-        coverDragState.origH = Number(el.height) || Number(el.baseHeight) || Number(el.pathViewH) || 0;
-        coverDragState.origX1 = Number.isFinite(el.x1) ? el.x1 : null;
-        coverDragState.origY1 = Number.isFinite(el.y1) ? el.y1 : null;
-        coverDragState.origX2 = Number.isFinite(el.x2) ? el.x2 : null;
-        coverDragState.origY2 = Number.isFinite(el.y2) ? el.y2 : null;
-        coverDragState.origPoints = Array.isArray(el.points) ? el.points.map(p => ({
-            x: Number(p.x) || 0,
-            y: Number(p.y) || 0
-        })) : null;
-        coverDragState.axisLock = null; // 'x' or 'y' when modifier-constrained
-        coverDragState.moved = false;
-        evt.stopPropagation();
-        evt.preventDefault();
-    }
-
-    function handleCoverPointerMove(evt) {
-        if (!coverDragState.active) return;
-        const el = coverBuilderState.elements.find(e => e.id === coverDragState.id);
-        if (!el || el.locked) return;
-        ensureCoverElementBases(el);
-        const pos = getCoverPointerCoords(evt);
-        if (!pos) return;
-        let dx = pos.x - coverDragState.startX;
-        let dy = pos.y - coverDragState.startY;
-        // If Cmd/Meta is held while moving, lock movement to the dominant axis (horizontal or vertical)
-        if (coverDragState.mode === 'move') {
-            if (evt?.metaKey) {
-                if (!coverDragState.axisLock) {
-                    coverDragState.axisLock = Math.abs(dx) >= Math.abs(dy) ? 'x' : 'y';
-                }
-                if (coverDragState.axisLock === 'x') dy = 0;
-                if (coverDragState.axisLock === 'y') dx = 0;
-            } else {
-                coverDragState.axisLock = null;
-            }
-        }
-        // For text elements, allow free resize regardless of aspect lock
-        const lockAspect = (el.type === 'text') ? false : (coverAspectLocked || (evt && evt.shiftKey));
-        const baseW = el.baseWidth || coverDragState.origW || 1;
-        const baseH = el.baseHeight || coverDragState.origH || 1;
-        const markMoved = () => {
-            if (!coverDragState.moved) {
-                if (Math.abs(dx) > 0.25 || Math.abs(dy) > 0.25) coverDragState.moved = true;
-            }
-        };
-        if (coverDragState.mode === 'move') {
-            el.x = coverDragState.origX + dx;
-            el.y = coverDragState.origY + dy;
-            markMoved();
-            if (el.shape === 'line') {
-                const ox1 = Number.isFinite(coverDragState.origX1) ? coverDragState.origX1 : el.x1;
-                const oy1 = Number.isFinite(coverDragState.origY1) ? coverDragState.origY1 : el.y1;
-                const ox2 = Number.isFinite(coverDragState.origX2) ? coverDragState.origX2 : el.x2;
-                const oy2 = Number.isFinite(coverDragState.origY2) ? coverDragState.origY2 : el.y2;
-                el.x1 = (Number.isFinite(ox1) ? ox1 : 0) + dx;
-                el.y1 = (Number.isFinite(oy1) ? oy1 : 0) + dy;
-                el.x2 = (Number.isFinite(ox2) ? ox2 : 0) + dx;
-                el.y2 = (Number.isFinite(oy2) ? oy2 : 0) + dy;
-                // Update bbox so hitboxes/selection stay aligned
-                const minX = Math.min(el.x1, el.x2);
-                const minY = Math.min(el.y1, el.y2);
-                const maxX = Math.max(el.x1, el.x2);
-                const maxY = Math.max(el.y1, el.y2);
-                el.x = minX;
-                el.y = minY;
-                el.width = Math.max(1, maxX - minX);
-                el.height = Math.max(1, maxY - minY);
-            }
-            if (el.shape === 'polygon' && Array.isArray(coverDragState.origPoints)) {
-                el.points = translatePolygon(coverDragState.origPoints, dx, dy);
-                const bb = getPolygonBBox(el.points);
-                if (bb) {
-                    el.x = bb.x;
-                    el.y = bb.y;
-                    el.width = bb.width;
-                    el.height = bb.height;
-                }
-            }
-        } else {
-            // resize with optional aspect lock (shift enforces lock)
-            const mode = coverDragState.mode;
-            let newX = coverDragState.origX;
-            let newY = coverDragState.origY;
-            let newW = coverDragState.origW;
-            let newH = coverDragState.origH;
-
-            if (lockAspect) {
-                const sx = mode.includes('e') ? (coverDragState.origW + dx) / baseW : (mode.includes('w') ? (coverDragState.origW - dx) / baseW : null);
-                const sy = mode.includes('s') ? (coverDragState.origH + dy) / baseH : (mode.includes('n') ? (coverDragState.origH - dy) / baseH : null);
-                let targetScale = 1;
-                if (sx !== null && sy !== null) {
-                    targetScale = Math.max(sx, sy);
-                } else {
-                    targetScale = (sx !== null ? sx : (sy !== null ? sy : 1));
-                }
-                targetScale = Math.max(0.05, targetScale);
-
-                // Preserve aspect using best-known ratios
-                const ratio = (() => {
-                    if (Number.isFinite(el.aspectRatio) && el.aspectRatio > 0) return el.aspectRatio;
-                    const bw = Number(el.baseWidth) || Number(el.pathViewW) || baseW;
-                    const bh = Number(el.baseHeight) || Number(el.pathViewH) || baseH;
-                    if (bw && bh) return bh / bw;
-                    return baseH && baseW ? baseH / baseW : 1;
-                })();
-
-                newW = Math.max(10, baseW * targetScale);
-                newH = Math.max(10, baseH * targetScale);
-                if (Number.isFinite(ratio) && ratio > 0) {
-                    newH = newW * ratio;
-                }
-                if (mode.includes('w')) {
-                    newX = coverDragState.origX + (coverDragState.origW - newW);
-                }
-                if (mode.includes('n')) {
-                    newY = coverDragState.origY + (coverDragState.origH - newH);
-                }
-                el.scale = targetScale;
-            } else {
-                if (mode.includes('e')) {
-                    newW = Math.max(10, coverDragState.origW + dx);
-                }
-                if (mode.includes('s')) {
-                    newH = Math.max(10, coverDragState.origH + dy);
-                }
-                if (mode.includes('w')) {
-                    newW = Math.max(10, coverDragState.origW - dx);
-                    newX = coverDragState.origX + dx;
-                }
-                if (mode.includes('n')) {
-                    newH = Math.max(10, coverDragState.origH - dy);
-                    newY = coverDragState.origY + dy;
-                }
-                const scaleW = newW / (baseW || 1);
-                const scaleH = newH / (baseH || 1);
-                el.scale = Math.max(scaleW, scaleH);
-            }
-            if (el.shape === 'polygon' && Array.isArray(coverDragState.origPoints)) {
-                const origBB = getPolygonBBox(coverDragState.origPoints) || {
-                    x: coverDragState.origX,
-                    y: coverDragState.origY,
-                    width: coverDragState.origW,
-                    height: coverDragState.origH
-                };
-                const originX = mode.includes('w') ? (origBB.x + origBB.width) : origBB.x;
-                const originY = mode.includes('n') ? (origBB.y + origBB.height) : origBB.y;
-                const sx = lockAspect ? (newW / (origBB.width || 1)) : (newW / (origBB.width || 1));
-                const sy = lockAspect ? (newH / (origBB.height || 1)) : (newH / (origBB.height || 1));
-                const pts = scalePolygon(coverDragState.origPoints, sx, sy, originX, originY);
-                el.points = pts;
-                const bb = getPolygonBBox(pts);
-                if (bb) {
-                    el.x = bb.x;
-                    el.y = bb.y;
-                    el.width = bb.width;
-                    el.height = bb.height;
-                } else {
-                    el.x = newX;
-                    el.y = newY;
-                    el.width = newW;
-                    el.height = newH;
-                }
-            } else {
-                el.x = newX;
-                el.y = newY;
-                el.width = newW;
-                el.height = newH;
-            }
-            if (!coverDragState.moved) {
-                if (Math.abs(newW - coverDragState.origW) > 0.25 || Math.abs(newH - coverDragState.origH) > 0.25 || Math.abs(newX - coverDragState.origX) > 0.25 || Math.abs(newY - coverDragState.origY) > 0.25) {
-                    coverDragState.moved = true;
-                }
-            }
-        }
-        syncCoverElementControls();
-        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
-        evt.preventDefault();
-    }
-
-    function endCoverDrag() {
-        if (!coverDragState.active) return;
-        coverDragState.active = false;
-        const finishedId = coverDragState.id;
-        coverDragState.id = null;
-        // Only commit and rebuild if there was real movement
-        if (coverDragState.moved) {
-            pushCoverHistory();
-            if (finishedId) {
-                applyProxyToBackgroundById(finishedId);
-            }
-        }
-    }
-
-    function renderCoverOverlay(bg) {
-        const container = document.getElementById('coverBuilderPreview');
-        if (!container) return;
-        if (!bg || !bg.dataUrl) {
-            container.innerHTML = '<span style="color:#888; font-size:0.9em;">Select a cover template first.</span>';
-            updateAddElementAvailability();
-            return;
-        }
-        container.setAttribute('tabindex', '0');
-        container.addEventListener('mousedown', () => {
-            try {
-                container.focus();
-            } catch (_e) {}
-        }, {
-            once: true,
-            capture: true
-        });
-        const aspect = bg.width && bg.height ? `${bg.width}/${bg.height}` : '8.5/11';
-        container.style.aspectRatio = aspect;
-        const bgUrl = bg.dataUrl + (bg.version ? `#v=${bg.version}` : '');
-        const elements = Array.isArray(coverBuilderState.elements) ? coverBuilderState.elements : [];
-        // Ensure background proxy has valid box; hydrate from frame/SVG if zero
-        const frame = coverBuilderState.photoFrame;
-        const bgProxyHyd = elements.find(e => e.isBackgroundProxy);
-        const needsHydrateFrame = !frame || !Number.isFinite(frame.x) || !Number.isFinite(frame.y) || !Number.isFinite(frame.width) || frame.width === 0 || !Number.isFinite(frame.height) || frame.height === 0;
-        const needsHydrateProxy = bgProxyHyd && (!Number.isFinite(bgProxyHyd.width) || bgProxyHyd.width === 0 || !Number.isFinite(bgProxyHyd.height) || bgProxyHyd.height === 0);
-        if (needsHydrateFrame || needsHydrateProxy) {
-            const hydrated = hydratePhotoFrameFromSvg();
-            if (hydrated) {
-                coverBuilderState.photoFrame = hydrated;
-                if (bgProxyHyd) {
-                    bgProxyHyd.x = hydrated.x;
-                    bgProxyHyd.y = hydrated.y;
-                    bgProxyHyd.width = hydrated.width;
-                    bgProxyHyd.height = hydrated.height;
-                    bgProxyHyd.baseWidth = hydrated.intrinsicWidth || hydrated.width;
-                    bgProxyHyd.baseHeight = hydrated.intrinsicHeight || hydrated.height;
-                }
-            } else if (bgProxyHyd) {
-                const w = (frame && Number.isFinite(frame.width) && frame.width > 0) ? frame.width : (bg.width || 800);
-                const h = (frame && Number.isFinite(frame.height) && frame.height > 0) ? frame.height : (bg.height || 1100);
-                bgProxyHyd.x = (frame && Number.isFinite(frame.x)) ? frame.x : 0;
-                bgProxyHyd.y = (frame && Number.isFinite(frame.y)) ? frame.y : 0;
-                bgProxyHyd.width = w;
-                bgProxyHyd.height = h;
-                bgProxyHyd.baseWidth = bgProxyHyd.baseWidth || w;
-                bgProxyHyd.baseHeight = bgProxyHyd.baseHeight || h;
-            }
-        }
-        // Final safety: if proxy still zero, force to background size
-        if (bgProxyHyd && (!Number.isFinite(bgProxyHyd.width) || bgProxyHyd.width === 0 || !Number.isFinite(bgProxyHyd.height) || bgProxyHyd.height === 0)) {
-            const w = bg.width || frame?.width || 800;
-            const h = bg.height || frame?.height || 1100;
-            bgProxyHyd.width = w;
-            bgProxyHyd.height = h;
-            bgProxyHyd.baseWidth = bgProxyHyd.baseWidth || w;
-            bgProxyHyd.baseHeight = bgProxyHyd.baseHeight || h;
-        }
-        const selectedSet = new Set(Array.isArray(coverBuilderState.selectedIds) ? coverBuilderState.selectedIds : []);
-        if (coverBuilderState.authorOmitBylinePermission) {
-            const bylineEl = elements.find(e => (e.id || '').toLowerCase() === 'byline');
-            if (bylineEl && !bylineEl._omitPermissionApplied) {
-                if (bylineEl.visible !== false) bylineEl.visible = false;
-                bylineEl._omitPermissionApplied = true;
-            }
-        }
-        const hideBgImage = elements.some(el => (el?.isBackgroundProxy || (el?.id || '').toLowerCase().startsWith('photo_')) && el.visible === false);
-        const renderOrdered = [...elements].filter(el => el.visible !== false).sort((a, b) => (a.z || 0) - (b.z || 0));
-        const selectedEls = renderOrdered.filter(el => selectedSet.has(el.id));
-        const topSelectedZ = selectedEls.length ? Math.max(...selectedEls.map(el => el.z || 0)) : null;
-        const svgShapes = renderOrdered.map(renderCoverElementSvg).join('');
-
-        // If the background photo proxy is hidden, paint an opaque mask over its area so the
-        // embedded photo in the background <object> is visually suppressed.
-        const photoProxy = elements.find(e => e.isBackgroundProxy);
-        const photoMask = (photoProxy && photoProxy.visible === false && coverBuilderState.photoFrame) ?
-            (() => {
-                const f = coverBuilderState.photoFrame;
-                const fx = Number(f.x) || 0;
-                const fy = Number(f.y) || 0;
-                const fw = Number(f.width || f.intrinsicWidth) || (bg.width || 1000);
-                const fh = Number(f.height || f.intrinsicHeight) || (bg.height || 1300);
-                return `<rect x="${fx}" y="${fy}" width="${fw}" height="${fh}" fill="#ffffff" opacity="1" pointer-events="none"></rect>`;
-            })() :
-            '';
-        // Hitboxes for selection: locked elements should not block picking lower z elements behind them
-        // Skip hitboxes for currently selected elements so their resize handles remain clickable
-        const buildHitbox = (el) => {
-            const x = Number(el.x) || 0;
-            const y = Number(el.y) || 0;
-            const w = Math.max(1, Number(el.width) || 1);
-            const h = Math.max(1, Number(el.height) || 1);
-            let hx = x,
-                hy = y,
-                hw = w,
-                hh = h;
-            if (el.shape === 'line' && Number.isFinite(el.x1) && Number.isFinite(el.y1) && Number.isFinite(el.x2) && Number.isFinite(el.y2)) {
-                const minX = Math.min(el.x1, el.x2);
-                const minY = Math.min(el.y1, el.y2);
-                const maxX = Math.max(el.x1, el.x2);
-                const maxY = Math.max(el.y1, el.y2);
-                hx = minX;
-                hy = minY;
-                hw = Math.max(1, maxX - minX || 1);
-                hh = Math.max(1, maxY - minY || 1);
-            }
-            return {
-                hx,
-                hy,
-                hw,
-                hh
-            };
-        };
-
-        // Hitboxes for unselected, draggable elements (avoid blocking selected handles)
-        const selectedHitboxes = renderOrdered
-            .filter(el => !selectedSet.has(el.id))
-            .filter(el => !el.locked)
-            .filter(el => topSelectedZ === null || (el.z || 0) >= topSelectedZ)
-            .map(el => {
-                const {
-                    hx,
-                    hy,
-                    hw,
-                    hh
-                } = buildHitbox(el);
-                const dragAttr = `onpointerdown="startCoverDrag(event,'${el.id}','move')"`;
-                const clickAttr = `onclick="handleCoverElementClick(event,'${el.id}')"`;
-                return `<rect x="${hx}" y="${hy}" width="${hw}" height="${hh}" fill="transparent" opacity="0" ${dragAttr} ${clickAttr} style="pointer-events:auto;"></rect>`;
-            }).join('');
-
-        // Dedicated hitboxes for currently selected elements so newly added text boxes can always be dragged
-        const selectedDragHitboxes = renderOrdered
-            .filter(el => selectedSet.has(el.id))
-            .filter(el => !el.locked)
-            // Do not overlay resize handles for images/shapes/clip or background proxy; rely on handles
-            .filter(el => !el.isBackgroundProxy && (el.type === 'text'))
-            .map(el => {
-                const {
-                    hx,
-                    hy,
-                    hw,
-                    hh
-                } = buildHitbox(el);
-                return `<rect x="${hx}" y="${hy}" width="${hw}" height="${hh}" fill="transparent" opacity="0.01" onpointerdown="startCoverDrag(event,'${el.id}','move')" onclick="handleCoverElementClick(event,'${el.id}')" style="pointer-events:auto; cursor: move;"></rect>`;
-            }).join('');
-
-        // Dedicated hitbox for background proxy to guarantee selection/drag, even if ordering or locking of other elements interferes
-        const bgProxyHitbox = (() => {
-            const p = photoProxy;
-            const isSelected = p && selectedSet.has(p.id);
-            if (!p || p.locked || p.visible === false || !isSelected) return '';
-            const hx = Number(p.x) || 0;
-            const hy = Number(p.y) || 0;
-            const hw = Number(p.width) || 1;
-            const hh = Number(p.height) || 1;
-            // Transparent hitbox for the selected background proxy only
-            return `<rect x="${hx}" y="${hy}" width="${hw}" height="${hh}" fill="transparent" opacity="0.01" onpointerdown="startCoverDrag(event,'${p.id}','move')" onclick="handleCoverElementClick(event,'${p.id}')" style="pointer-events:all; cursor: move;"></rect>`;
-        })();
-        const renderBgUrl = (() => {
-            if (!hideBgImage || !bg?.svgDoc) return bgUrl;
-            try {
-                const cloned = bg.svgDoc.cloneNode(true);
-                cloned.querySelectorAll('image').forEach(img => {
-                    img.setAttribute('opacity', '0');
-                    img.style.opacity = '0';
-                });
-                const serialized = new XMLSerializer().serializeToString(cloned.documentElement);
-                return 'data:image/svg+xml;utf8,' + encodeURIComponent(serialized);
-            } catch (_e) {
-                return bgUrl;
-            }
-        })();
-
-        const zoomVal = Number(coverBuilderState.previewZoom) || 1;
-        container.innerHTML = `
-            <div data-cover-zoom-outer style="position:relative; width:100%; height:100%; display:flex; align-items:flex-start; justify-content:center; overflow:hidden;">
-                <div data-cover-zoom-wrap style="position:relative; width:100%; height:100%; transform:scale(${zoomVal}); transform-origin:center top;">
-                    <object data="${renderBgUrl}" type="image/svg+xml" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;" onload="this.style.background='transparent'; this.style.transform='translate(0,0)';"></object>
-                    <svg id="coverBuilderOverlaySvg" viewBox="0 0 ${bg.width || 1000} ${bg.height || 1300}" preserveAspectRatio="xMidYMid meet" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:auto;" onclick="handleCoverBackgroundClick(event)">
-                        ${photoMask}
-                        ${selectedDragHitboxes}
-                        ${svgShapes}
-                        ${selectedHitboxes}
-                        ${bgProxyHitbox}
-                    </svg>
-                </div>
-            </div>
-        `;
-        ensureCoverDragListeners();
-        updateAddElementAvailability();
-        applyCoverPreviewZoom();
-    }
-
-    function applyCoverPreviewZoom() {
-        const wrap = document.querySelector('#coverBuilderPreview [data-cover-zoom-wrap]');
-        const z = Math.max(0.5, Math.min(3, Number(coverBuilderState.previewZoom) || 1));
-        coverBuilderState.previewZoom = z;
-        if (wrap) {
-            wrap.style.transform = `scale(${z})`;
-            wrap.style.transformOrigin = 'center top';
-        }
-        const label = document.getElementById('coverPreviewZoomLabel');
-        if (label) {
-            label.textContent = Math.round(z * 100) + '%';
-        }
-    }
-
-    function adjustCoverPreviewZoom(delta) {
-        const current = Number(coverBuilderState.previewZoom) || 1;
-        coverBuilderState.previewZoom = current + delta;
-        applyCoverPreviewZoom();
-    }
-
-    function renderCoverElementList() {
-        const treeContainer = document.getElementById('coverElementTree');
-        if (!treeContainer) return;
-        coverBuilderState.elements = normalizeCoverElements(coverBuilderState.elements || []);
-        const elements = Array.isArray(coverBuilderState.elements) ? coverBuilderState.elements : [];
-        const isSharedTemplate = (typeof coverTemplateSource === 'string' && coverTemplateSource.toLowerCase() === 'shared');
-        const needsZ = elements.some(el => typeof el.z !== 'number');
-        let orderedElements;
-        if (isSharedTemplate) {
-            // Preserve traversal order, but normalize common text ordering to match template authoring
-            const textPriority = ['title', 'subtitle', 'byline', 'date'];
-            const lowerId = (el) => (el.id || el.displayId || '').toLowerCase();
-            const byId = new Map();
-            elements.forEach(el => byId.set(lowerId(el), el));
-            const taken = new Set();
-            const prioritized = [];
-            textPriority.forEach(id => {
-                const found = byId.get(id);
-                if (found) {
-                    prioritized.push(found);
-                    taken.add(found);
-                }
-            });
-            const rest = elements.filter(el => !taken.has(el));
-            orderedElements = [...prioritized, ...rest];
-            // Keep background proxy last
-            const bgProxy = orderedElements.filter(el => el.isBackgroundProxy);
-            const nonBg = orderedElements.filter(el => !el.isBackgroundProxy);
-            orderedElements = [...nonBg, ...bgProxy];
-            // Apply z-index: top of list highest; background proxy at -1
-            const total = orderedElements.length;
-            orderedElements.forEach((el, idx) => {
-                el.z = (total - idx);
-                if (el.isBackgroundProxy) {
-                    el.z = -1; // keep behind other overlays
-                }
-            });
-        } else {
-            if (needsZ) {
-                updateCoverZFromOrder(elements);
-            }
-            orderedElements = [...elements].sort((a, b) => (b.z || 0) - (a.z || 0));
-        }
-        if (!Array.isArray(coverBuilderState.selectedIds)) {
-            coverBuilderState.selectedIds = [];
-            if (window?.HOA_CONFIG?.debug) {
-                console.debug('cover path render', {
-                    id: el.id,
-                    viewW,
-                    viewH,
-                    targetW,
-                    targetH,
-                    scaleX,
-                    scaleY,
-                    flipX: !!el.flipX,
-                    flipY: !!el.flipY,
-                    rotation: rot,
-                    offX,
-                    offY,
-                    x,
-                    y
-                });
-            }
-        }
-        if (!coverBuilderState.selectedIds.length && orderedElements.length) {
-            coverBuilderState.selectedIds = [orderedElements[0].id];
-        }
-        coverBuilderState.selectedId = coverBuilderState.selectedIds[0] || '';
-        const selectedSet = new Set(coverBuilderState.selectedIds);
-        const tree = buildCoverElementTree(orderedElements);
-
-        const renderNode = (node, depth = 0) => {
-            const isSelected = selectedSet.has(node.id);
-            const eye = node.visible === false ? '👁' : '👁';
-            const eyeOpacity = node.visible === false ? 0.45 : 1;
-            const effectiveLocked = !!node.locked;
-            const lockIcon = effectiveLocked ? '🔒' : '🔓';
-            // Emoji color doesn't respond to CSS color reliably; use button opacity for clear dimming
-            const lockOpacity = effectiveLocked ? 1 : 0.35;
-            const indent = depth * 14;
-            const rowBg = isSelected ? '#eef2ff' : 'transparent';
-            const rowBorder = isSelected ? '1px solid #cdd7ff' : '1px solid transparent';
-            const dragAttrs = `draggable="true" ondragstart="handleCoverListDragStart(event,'${node.id}')" ondragover="handleCoverListDragOver(event,'${node.id}')" ondragleave="handleCoverListDragLeave(event,'${node.id}')" ondrop="handleCoverListDrop(event,'${node.id}')"`;
-            const isDropTarget = coverListDragState.targetId === node.id;
-            const dropStyle = isDropTarget ? 'box-shadow: inset 0 2px 0 0 #0d6efd;' : '';
-            const label = node.displayId || node.id || node.type || 'element';
-            const typeBadge = node.type ? `<span style="font-size:0.75em; color:#666;">${node.type}</span>` : '';
-            const extraBadge = node.isBackgroundProxy ? `<span style="font-size:0.75em; color:#0a58ca;">(background)</span>` : '';
-            const childHtml = (node.children || []).map(child => renderNode(child, depth + 1)).join('');
-            return `
-                <div class="cover-tree-row" data-id="${node.id}" onclick="selectCoverElementById('${node.id}', event)" ${dragAttrs} style="display:flex; align-items:center; gap:6px; padding:4px 6px; margin:1px 0; cursor:grab; background:${rowBg}; border-radius:4px; border:${rowBorder}; ${dropStyle}">
-                    <button type="button" aria-label="Toggle visibility" title="${node.visible === false ? 'Hidden (click to show)' : 'Visible (click to hide)'}" onclick="return handleCoverVisibilityClick(event, '${node.id}')" class="btn btn-light btn-sm" style="width:22px; height:22px; padding:0; min-width:0; line-height:1;">
-                        <span style="opacity:${eyeOpacity * 0.8}; display:inline-block; transform: translateY(-1px); font-size:13px; color:#666;">${eye}</span>
-                    </button>
-                    <button type="button" aria-label="Toggle lock" title="${effectiveLocked ? 'Locked (click to unlock)' : 'Unlocked (click to lock)'}" onclick="return handleCoverLockClick(event, '${node.id}')" class="btn btn-light btn-sm" style="width:22px; height:22px; padding:0; min-width:0; line-height:1; opacity:${lockOpacity * 0.9};">
-                        <span style="display:inline-block; transform: translateY(-1px); font-size:13px; color:#666;">${lockIcon}</span>
-                    </button>
-                    <div style="flex:1; display:flex; align-items:center; gap:6px; margin-left:${indent}px;">
-                        <span style="font-weight:${isSelected ? '600' : '500'}; color:#333;">${label}</span>
-                        ${typeBadge}${extraBadge}
-                    </div>
-                    <button type="button" aria-label="Delete element" title="Delete element" onclick="return handleCoverDeleteClick(event, '${node.id}')" class="btn btn-light btn-sm" style="width:18px; height:18px; padding:0; min-width:0; line-height:1; margin-left:auto; font-size:12px; display:flex; align-items:center; justify-content:center;">
-                        🗑
-                    </button>
-                </div>
-                ${childHtml}
-            `;
-        };
-
-        if (!tree.length) {
-            treeContainer.innerHTML = '<div style="color:#777; padding:4px 0;">No elements loaded.</div>';
-        } else {
-            treeContainer.innerHTML = tree.map(n => renderNode(n, 0)).join('');
-        }
-
-        syncCoverElementControls();
-        updateAspectLockUI();
-        applyCoverElementListCollapseState();
-        updateAddElementAvailability();
-    }
-
-    function updateAddElementAvailability() {
-        const btn = document.getElementById('coverAddElementBtn');
-        const sel = document.getElementById('coverAddElementSelect');
-        const enabled = !!(coverBuilderState && coverBuilderState.background && coverBuilderState.background.dataUrl);
-        if (btn) btn.disabled = !enabled;
-        if (sel) sel.disabled = !enabled;
-    }
-
-    function handleCoverExportFormatChange(val) {
-        coverBuilderState.exportFormat = val || 'jpeg-high';
-        coverBuilderState.exportQuality = getExportQualityForFormat(coverBuilderState.exportFormat);
-        coverBuilderState.dirty = true;
-    }
-
     function handleAuthorOmitBylinePermissionChange(checked) {
-        coverBuilderState.authorOmitBylinePermission = !!checked;
-        coverBuilderState.dirty = true;
+        publicationCoverEditor.state.authorOmitBylinePermission = !!checked;
+        publicationCoverEditor.state.dirty = true;
         // If permission is granted, default-hide the byline element; user may re-show via eye icon
-        const bylineEl = (coverBuilderState.elements || []).find(e => (e.id || '').toLowerCase() === 'byline');
+        const bylineEl = (publicationCoverEditor.state.elements || []).find(e => (e.id || '').toLowerCase() === 'byline');
         if (bylineEl) {
             if (checked && bylineEl.visible !== false) {
                 bylineEl.visible = false;
@@ -15281,295 +14630,11 @@
                 // do not auto-show; user controls visibility; leave as-is
             }
             renderCoverElementList();
-            if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
-        }
-    }
-
-    function getExportQualityForFormat(format) {
-        const fmt = (format || '').toLowerCase();
-        if (fmt === 'jpeg-high') return 0.9;
-        if (fmt === 'jpeg-medium-high') return 0.8;
-        if (fmt === 'jpeg-medium') return 0.6;
-        return null; // PNG or default
-    }
-
-    function toggleCoverElementList() {
-        const block = document.getElementById('coverElementListRow');
-        if (!block) return;
-        coverElementListCollapsed = !coverElementListCollapsed;
-        applyCoverElementListCollapseState();
-    }
-
-    function expandCoverElementList() {
-        if (coverElementListCollapsed) {
-            coverElementListCollapsed = false;
-            applyCoverElementListCollapseState();
+            if (publicationCoverEditor.state.background) renderCoverOverlay(publicationCoverEditor.state.background);
         }
     }
 
     // Keep background photo proxies in sync when their overlay element moves or changes
-    function applyProxyToBackgroundById(id) {
-        const proxy = coverBuilderState.elements.find(e => e.id === id && e.isBackgroundProxy);
-        if (!proxy) return;
-        syncPhotoFrameFromProxy(proxy);
-        coverRebuildBackgroundSvg(coverBuilderState.photoHref || proxy.imagePath || '', proxy, 'applyProxyToBackgroundById');
-        if (coverBuilderState.background) {
-            renderCoverOverlay(coverBuilderState.background);
-        }
-    }
-
-    function syncPhotoFrameFromProxy(proxy) {
-        if (!proxy) return;
-        coverBuilderState.photoFrame = {
-            x: proxy.x,
-            y: proxy.y,
-            width: proxy.width,
-            height: proxy.height,
-            intrinsicWidth: proxy.baseWidth || proxy.width,
-            intrinsicHeight: proxy.baseHeight || proxy.height,
-            parentId: proxy.parentId || null
-        };
-    }
-
-    function hydratePhotoFrameFromSvg() {
-        const bg = coverBuilderState.background;
-        if (!bg || !bg.svgDoc) return null;
-        const photoId = coverBuilderState.photoId || 'photo_x5F_1';
-        let node = bg.svgDoc.querySelector(`#${CSS.escape(photoId)}`) || bg.svgDoc.getElementById(photoId);
-        if (!node) {
-            node = bg.svgDoc.querySelector('#photo_1, #photo_x5F_1, #photo-1') ||
-                bg.svgDoc.getElementById('photo_1') ||
-                bg.svgDoc.getElementById('photo_x5F_1') ||
-                bg.svgDoc.getElementById('photo-1');
-        }
-        if (!node) {
-            node = bg.svgDoc.querySelector('image');
-        }
-        if (!node) return null;
-        try {
-            const bb = node.getBBox();
-            return {
-                x: bb.x,
-                y: bb.y,
-                width: bb.width,
-                height: bb.height,
-                intrinsicWidth: parseFloat(node.getAttribute('width')) || bb.width || null,
-                intrinsicHeight: parseFloat(node.getAttribute('height')) || bb.height || null,
-                parentId: null
-            };
-        } catch (_e) {
-            return null;
-        }
-    }
-
-    function applyCoverElementListCollapseState() {
-        const block = document.getElementById('coverElementListRow');
-        const treeShell = document.getElementById('coverElementTreeShell');
-        const tree = document.getElementById('coverElementTree');
-        const inlineChevron = document.getElementById('coverElementInlineChevron');
-        if (!block || !treeShell || !tree) return;
-        if (coverElementListCollapsed) {
-            treeShell.style.maxHeight = '46px';
-            tree.style.maxHeight = '44px';
-            block.style.display = 'block';
-            if (inlineChevron) inlineChevron.textContent = '▾';
-        } else {
-            treeShell.style.maxHeight = 'calc(100vh - 280px)';
-            tree.style.maxHeight = 'calc(100vh - 300px)';
-            block.style.display = 'block';
-            if (inlineChevron) inlineChevron.textContent = '▴';
-        }
-    }
-
-    function toggleCoverAspectLock() {
-        coverAspectLocked = !coverAspectLocked;
-        coverBuilderState.aspectLocked = coverAspectLocked;
-        updateAspectLockUI();
-    }
-
-    function applyCoverListDropHighlight(el, active) {
-        if (!el || !el.style) return;
-        el.style.boxShadow = active ? 'inset 0 2px 0 0 #0d6efd' : '';
-        el.style.background = '';
-    }
-
-    function handleCoverListDragStart(evt, id) {
-        const el = (coverBuilderState.elements || []).find(e => e.id === id);
-        if (!el || el.locked) {
-            if (evt && evt.preventDefault) evt.preventDefault();
-            return;
-        }
-        coverListDragState.id = id;
-        coverListDragState.targetId = null;
-        if (evt?.dataTransfer) {
-            evt.dataTransfer.effectAllowed = 'move';
-            evt.dataTransfer.setData('text/plain', id);
-        }
-    }
-
-    function handleCoverListDragOver(evt, targetId) {
-        if (!coverListDragState.id || coverListDragState.id === targetId) return;
-        if (evt && evt.preventDefault) evt.preventDefault();
-        if (evt?.dataTransfer) evt.dataTransfer.dropEffect = 'move';
-        coverListDragState.targetId = targetId;
-        applyCoverListDropHighlight(evt?.currentTarget, true);
-    }
-
-    function handleCoverListDrop(evt, targetId) {
-        if (evt && evt.preventDefault) evt.preventDefault();
-        const srcId = coverListDragState.id;
-        applyCoverListDropHighlight(evt?.currentTarget, false);
-        coverListDragState.targetId = null;
-        coverListDragState.id = null;
-        if (!srcId || !targetId || srcId === targetId) return;
-        const arr = coverBuilderState.elements ? [...coverBuilderState.elements] : [];
-        const fromIdx = arr.findIndex(e => e.id === srcId);
-        const toIdx = arr.findIndex(e => e.id === targetId);
-        if (fromIdx === -1 || toIdx === -1) return;
-        const [moved] = arr.splice(fromIdx, 1);
-        const insertIdx = fromIdx < toIdx ? Math.max(0, toIdx - 1) : toIdx;
-        arr.splice(insertIdx, 0, moved);
-        coverBuilderState.elements = normalizeCoverElements(arr);
-        // Recompute z-order to match the new list ordering so visual stacking follows the drag result
-        updateCoverZFromOrder(coverBuilderState.elements);
-        coverBuilderState.selectedIds = [moved.id];
-        coverBuilderState.selectedId = moved.id;
-        renderCoverElementList();
-        if (coverBuilderState.background) {
-            renderCoverOverlay(coverBuilderState.background);
-        }
-        pushCoverHistory();
-    }
-
-    function handleCoverListDragLeave(evt, targetId) {
-        if (!coverListDragState.id) return;
-        // Only clear highlight if leaving the current target
-        if (coverListDragState.targetId === targetId) {
-            coverListDragState.targetId = null;
-            applyCoverListDropHighlight(evt?.currentTarget, false);
-        }
-    }
-
-    function updateAspectLockUI() {
-        const icon = document.getElementById('coverAspectIcon');
-        const btn = document.getElementById('coverAspectToggle');
-        if (icon) {
-            icon.textContent = coverAspectLocked ? '🔗' : '⇆';
-            icon.style.color = '';
-        }
-        if (btn) {
-            btn.classList.remove('btn-primary');
-            btn.classList.add('btn-light');
-            btn.title = coverAspectLocked ? 'Aspect ratio locked (click to unlock)' : 'Aspect ratio free (click to lock)';
-            btn.style.backgroundColor = '';
-            btn.style.borderColor = '';
-        }
-    }
-
-    function updateCoverZFromOrder(elements) {
-        if (!Array.isArray(elements)) return;
-        const total = elements.length;
-        elements.forEach((el, idx) => {
-            // Reverse z so first in list is on top (AI-style stacking order)
-            el.z = total - idx;
-            if (el.isBackgroundProxy) {
-                el.z = -1; // keep behind overlays; selection via list/hitbox
-            }
-        });
-    }
-
-    function selectCoverElement(selectEl) {
-        // Backward compatibility: allow string id or event target
-        if (!selectEl) return;
-        if (typeof selectEl === 'string') {
-            selectCoverElementById(selectEl);
-            return;
-        }
-        const ids = Array.from(selectEl.selectedOptions || []).map(o => o.value).filter(Boolean);
-        if (!ids.length && selectEl.value) ids.push(selectEl.value);
-        selectCoverElementById(ids[0] || '', null, ids);
-    }
-
-    function selectCoverElementById(id, evt = null, multiIds = null) {
-        if (!id) return;
-        if (evt) evt.stopPropagation();
-        const ids = Array.isArray(multiIds) && multiIds.length ? multiIds : [id];
-        coverBuilderState.selectedIds = ids;
-        coverBuilderState.selectedId = ids[0] || '';
-        syncCoverElementControls();
-        if (coverBuilderState.background) {
-            renderCoverOverlay(coverBuilderState.background);
-        }
-        renderCoverElementList();
-        renderCoverColorSwatches();
-    }
-
-    function toggleCoverElementVisibility(id, evt) {
-        if (evt) {
-            evt.stopPropagation();
-            evt.preventDefault();
-        }
-        if (!id) return;
-        const el = coverBuilderState.elements.find(e => e.id === id);
-        if (!el) return;
-        const idLower = (id || '').toLowerCase();
-        const currentVisible = !((el.visible === false) || (el.visible === 'false') || (el.visible === 0) || (el.visible === '0'));
-        const nextVisible = !currentVisible;
-
-        // Prevent hiding byline unless permission granted
-        if (idLower === 'byline' && nextVisible === false && !coverBuilderState.authorOmitBylinePermission) {
-            // Double-check modal checkbox state in case state desynced
-            const chk = document.getElementById('modal_authorOmitBylinePermission');
-            if (chk && chk.checked) {
-                coverBuilderState.authorOmitBylinePermission = true;
-            }
-        }
-        if (idLower === 'byline' && nextVisible === false && !coverBuilderState.authorOmitBylinePermission) {
-            showInlineBylineWarning('Disabling a byline may be a copyright violation. Permission has not been granted to remove it.');
-            return false;
-        }
-        pushCoverHistory();
-        const childrenByParent = new Map();
-        (coverBuilderState.elements || []).forEach(e => {
-            const p = (e.parentId || '').toLowerCase();
-            if (!childrenByParent.has(p)) childrenByParent.set(p, []);
-            childrenByParent.get(p).push(e);
-        });
-
-        const cascadeIds = new Set();
-        const stack = [idLower];
-        while (stack.length) {
-            const cur = stack.pop();
-            cascadeIds.add(cur);
-            const kids = childrenByParent.get(cur) || [];
-            kids.forEach(k => stack.push((k.id || '').toLowerCase()));
-        }
-
-        coverBuilderState.elements = coverBuilderState.elements.map(e => {
-            const key = (e.id || '').toLowerCase();
-            if (cascadeIds.has(key)) {
-                return Object.assign({}, e, {
-                    visible: nextVisible
-                });
-            }
-            return e;
-        });
-        renderCoverElementList();
-        if (coverBuilderState.background) {
-            renderCoverOverlay(coverBuilderState.background);
-        }
-        renderCoverColorSwatches();
-        pushCoverHistory();
-        return false;
-    }
-
-    function handleCoverVisibilityClick(evt, id) {
-        console.log('cover visibility click', {
-            id,
-            target: evt?.target?.className
-        });
-        return toggleCoverElementVisibility(id, evt);
-    }
 
     function showInlineBylineWarning(message) {
         const existing = document.getElementById('bylinePermissionWarning');
@@ -15621,7 +14686,7 @@
     }
 
     function isAuthorModeActive() {
-        return !!(window?.HOA_CONFIG?.session?.authorMode || window?.HOA_CONFIG?.session?.isAuthor || window?.HOA_CONFIG?.isAuthorMode || (typeof COVER_IS_AUTHOR_MODE !== 'undefined' && COVER_IS_AUTHOR_MODE));
+        return HOAWorkspace.mode === 'author';
     }
 
     function updateBylinePermissionVisibility() {
@@ -15633,2230 +14698,10 @@
         if (inlineWrap) inlineWrap.style.display = show ? 'flex' : 'none';
     }
 
-    function handleCoverLockClick(evt, id) {
-        if (evt) {
-            evt.stopPropagation();
-            evt.preventDefault();
-        }
-        if (!id) return false;
-        const el = coverBuilderState.elements.find(e => e.id === id);
-        if (!el) return false;
-        pushCoverHistory();
-        el.locked = !el.locked;
-        coverBuilderState.dirty = true;
-        // If locked, drop from selection so it cannot stay active
-        if (el.locked) {
-            coverBuilderState.selectedIds = (coverBuilderState.selectedIds || []).filter(selId => selId !== el.id);
-            if (coverBuilderState.selectedId === el.id) {
-                coverBuilderState.selectedId = coverBuilderState.selectedIds[0] || '';
-            }
-        }
-        if (window?.HOA_CONFIG?.debug) {
-            console.debug('cover lock toggle', {
-                id,
-                locked: el.locked
-            });
-        }
-        renderCoverElementList();
-        if (coverBuilderState.background) {
-            renderCoverOverlay(coverBuilderState.background);
-        }
-        return false;
-    }
-
-    function deleteCoverElementById(id) {
-        if (!id) return;
-        const toRemove = new Set();
-        const walk = (targetId) => {
-            toRemove.add(targetId.toLowerCase());
-            (coverBuilderState.elements || []).forEach(el => {
-                if ((el.parentId || '').toLowerCase() === targetId.toLowerCase()) {
-                    walk(el.id);
-                }
-            });
-        };
-        walk(id);
-        coverBuilderState.elements = (coverBuilderState.elements || []).filter(el => !toRemove.has((el.id || '').toLowerCase()));
-        // Clean selection
-        coverBuilderState.selectedIds = (coverBuilderState.selectedIds || []).filter(sel => !toRemove.has((sel || '').toLowerCase()));
-        if (coverBuilderState.selectedIds.length === 0 && coverBuilderState.elements.length) {
-            coverBuilderState.selectedIds = [coverBuilderState.elements[0].id];
-        }
-        coverBuilderState.selectedId = coverBuilderState.selectedIds[0] || '';
-    }
-
-    function flipCoverElement(axis) {
-        const ids = Array.isArray(coverBuilderState.selectedIds) && coverBuilderState.selectedIds.length ? coverBuilderState.selectedIds : (coverBuilderState.selectedId ? [coverBuilderState.selectedId] : []);
-        if (!ids.length) return;
-        pushCoverHistory();
-        coverBuilderState.elements = coverBuilderState.elements.map(el => {
-            if (ids.includes(el.id)) {
-                const next = Object.assign({}, el);
-                if (axis === 'x') next.flipX = !next.flipX;
-                if (axis === 'y') next.flipY = !next.flipY;
-                return next;
-            }
-            return el;
-        });
-        renderCoverElementList();
-        if (coverBuilderState.background) {
-            renderCoverOverlay(coverBuilderState.background);
-        }
-        pushCoverHistory();
-    }
-
-    function rotateCoverElement() {
-        const ids = Array.isArray(coverBuilderState.selectedIds) && coverBuilderState.selectedIds.length ? coverBuilderState.selectedIds : (coverBuilderState.selectedId ? [coverBuilderState.selectedId] : []);
-        if (!ids.length) return;
-        pushCoverHistory();
-        coverBuilderState.elements = coverBuilderState.elements.map(el => {
-            if (ids.includes(el.id)) {
-                const next = Object.assign({}, el);
-                const rot = Number(next.rotation) || 0;
-                next.rotation = (rot + 90) % 360;
-                return next;
-            }
-            return el;
-        });
-        renderCoverElementList();
-        if (coverBuilderState.background) {
-            renderCoverOverlay(coverBuilderState.background);
-        }
-        pushCoverHistory();
-    }
-
-    function handleCoverDeleteClick(evt, id) {
-        if (evt) {
-            evt.stopPropagation();
-            evt.preventDefault();
-        }
-        if (!id) return false;
-        const el = coverBuilderState.elements.find(e => e.id === id);
-        if (el && el.isBackgroundProxy) {
-            alert('The background photo control cannot be deleted.');
-            return false;
-        }
-        if (el && el.locked) {
-            alert('This element is locked. Unlock it to make changes.');
-            return false;
-        }
-        pushCoverHistory();
-        deleteCoverElementById(id);
-        renderCoverElementList();
-        if (coverBuilderState.background) {
-            renderCoverOverlay(coverBuilderState.background);
-        }
-        renderCoverColorSwatches();
-        pushCoverHistory();
-        return false;
-    }
-
-    function syncCoverElementControls() {
-        const primaryId = Array.isArray(coverBuilderState.selectedIds) ? coverBuilderState.selectedIds[0] : coverBuilderState.selectedId;
-        coverBuilderState.selectedId = primaryId || coverBuilderState.selectedId;
-        const el = coverBuilderState.elements.find(e => e.id === primaryId);
-        const setVal = (id, val) => {
-            const node = document.getElementById(id);
-            if (node) node.value = val !== undefined && val !== null ? val : '';
-        };
-        if (!el) {
-            setVal('coverInputX', '');
-            setVal('coverInputY', '');
-            setVal('coverInputW', '');
-            setVal('coverInputH', '');
-            setVal('coverInputScale', '');
-            setVal('coverInputFontSize', '');
-            setVal('coverInputColor', '#000000');
-            setVal('coverInputStrokeWidth', 0);
-            setVal('coverInputOpacity', 100);
-            setVal('coverInputOpacityNumber', 100);
-            setVal('coverInputText', '');
-            setVal('coverInputZ', '');
-            setVal('coverInputFontFamily', '');
-            setVal('coverInputFontWeight', 'normal');
-            setVal('coverInputFontStyle', 'normal');
-            updateAspectLockUI();
-            updateCoverColorModeUI();
-            renderCoverColorSwatches();
-            return;
-        }
-        ensureCoverElementBases(el);
-        setVal('coverInputX', el.x || 0);
-        setVal('coverInputY', el.y || 0);
-        setVal('coverInputW', el.width || 0);
-        setVal('coverInputH', el.height || 0);
-        setVal('coverInputScale', (el.scale || 1).toFixed(2));
-        setVal('coverInputFontSize', el.font?.size || 16);
-        const mode = (coverBuilderState.colorMode === 'stroke') ? 'stroke' : 'fill';
-        const currentColorVal = mode === 'stroke' ? (el.stroke || '#333333') : (el.color || '#000000');
-        setVal('coverInputColor', currentColorVal);
-        const inferredStrokeWidth = (() => {
-            if (el.stroke === 'none' || el.stroke === 'transparent') return 0;
-            if (el.strokeWidth !== undefined && el.strokeWidth !== null) return el.strokeWidth;
-            return 1;
-        })();
-        setVal('coverInputStrokeWidth', inferredStrokeWidth);
-        const opVal = el.opacity !== undefined ? el.opacity : 1;
-        setVal('coverInputOpacity', Math.round(opVal * 100));
-        setVal('coverInputOpacityNumber', Math.round(opVal * 100));
-        setVal('coverInputText', el.text || '');
-        setVal('coverInputZ', el.z || 0);
-        setVal('coverInputFontFamily', el.font?.family || '');
-        updateFontWeightOptionsForFamily(el.font?.family || '', el.font?.weight || '400');
-        setVal('coverInputFontWeight', el.font?.weight || 'normal');
-        setVal('coverInputFontStyle', el.font?.style || 'normal');
-        updateAspectLockUI();
-        if (Array.isArray(coverBuilderState.fontFamilies) && coverBuilderState.fontFamilies.length) {
-            populateFontFamilyOptions(coverBuilderState.fontFamilies);
-        } else {
-            populateFontFamilyOptions([]); // default common list
-        }
-        updateCoverColorModeUI();
-        renderCoverColorSwatches();
-    }
-
-    function ensureCoverElementBases(el) {
-        if (!el) return;
-        if (!Number.isFinite(el.baseWidth) || el.baseWidth <= 0) el.baseWidth = Number(el.width) || 1;
-        if (!Number.isFinite(el.baseHeight) || el.baseHeight <= 0) el.baseHeight = Number(el.height) || 1;
-        if (el.shape === 'polygon' && Array.isArray(el.points)) {
-            if (!el.basePoints) {
-                el.basePoints = el.points.map(p => ({
-                    x: Number(p.x) || 0,
-                    y: Number(p.y) || 0
-                }));
-            }
-            const bb = getPolygonBBox(el.points);
-            if (bb) {
-                el.baseWidth = el.baseWidth || bb.width || 1;
-                el.baseHeight = el.baseHeight || bb.height || 1;
-            }
-        }
-        if (el.shape === 'path') {
-            // Always anchor base dims to the path's own viewBox/bbox so scaling matches intrinsic size
-            const pvw = Number(el.pathViewW) || Number(el.width) || 1;
-            const pvh = Number(el.pathViewH) || Number(el.height) || 1;
-            el.baseWidth = Math.max(1, pvw);
-            el.baseHeight = Math.max(1, pvh);
-            // Guard against tiny or zero dimensions from malformed SVGs
-            el.baseWidth = Math.max(1, el.baseWidth);
-            el.baseHeight = Math.max(1, el.baseHeight);
-            // Keep viewBox dimensions aligned with base dimensions to avoid runaway scale factors
-            if (!Number.isFinite(el.pathViewW) || el.pathViewW <= 0) {
-                el.pathViewW = el.baseWidth;
-            }
-            if (!Number.isFinite(el.pathViewH) || el.pathViewH <= 0) {
-                el.pathViewH = el.baseHeight;
-                // Prefer stroke-width from styles/attr; if stroke is explicitly none and width is missing, keep width at 0
-                const lineStrokeWidthAttr = toNum(node.getAttribute('stroke-width'), NaN);
-                const lineStrokeWidthStyle = toNum(styles['stroke-width'], NaN);
-                if (Number.isFinite(lineStrokeWidthAttr)) {
-                    common.strokeWidth = lineStrokeWidthAttr;
-                } else if (Number.isFinite(lineStrokeWidthStyle)) {
-                    common.strokeWidth = lineStrokeWidthStyle;
-                } else {
-                    common.strokeWidth = (common.stroke === 'none' || common.stroke === 'transparent') ? 0 : 1;
-                }
-                if (common.stroke === 'none' || common.stroke === 'transparent') {
-                    common.strokeWidth = 0;
-                }
-                el.width = el.baseWidth;
-            }
-            if (!Number.isFinite(el.height) || el.height <= 0) {
-                el.height = el.baseHeight;
-            }
-            el.width = Math.max(1, el.width);
-            el.height = Math.max(1, el.height);
-            if (!Number.isFinite(el.aspectRatio) || el.aspectRatio <= 0) {
-                el.aspectRatio = el.baseWidth ? (el.baseHeight / el.baseWidth) : null;
-            }
-            // Keep captured offsets; rendering will normalize by translating -offset to anchor scaling
-            if (!Number.isFinite(el.pathOffsetX)) el.pathOffsetX = 0;
-            if (!Number.isFinite(el.pathOffsetY)) el.pathOffsetY = 0;
-        }
-        if (!Number.isFinite(el.rotation)) el.rotation = 0;
-        if (!Number.isFinite(el.scale) || el.scale <= 0) {
-            const bw = el.baseWidth || 1;
-            el.scale = (Number(el.width) || bw) / bw;
-            if (!Number.isFinite(el.scale) || el.scale <= 0) el.scale = 1;
-        }
-    }
-
-    function applyScaleToElement(el, scale) {
-        if (el.locked) return;
-        ensureCoverElementBases(el);
-        const safeScale = Math.max(0.01, scale);
-        const bw = Math.max(1, el.baseWidth || 1);
-        const bh = Math.max(1, el.baseHeight || 1);
-        const cx = (Number(el.x) || 0) + (Number(el.width) || 0) / 2;
-        const cy = (Number(el.y) || 0) + (Number(el.height) || 0) / 2;
-        if (el.shape === 'polygon' && Array.isArray(el.points) && Array.isArray(el.basePoints)) {
-            const bbBase = getPolygonBBox(el.basePoints) || {
-                cx,
-                cy
-            };
-            const newPts = scalePolygon(el.basePoints, safeScale, safeScale, bbBase.cx ?? cx, bbBase.cy ?? cy);
-            const bb = getPolygonBBox(newPts);
-            if (bb) {
-                el.points = newPts;
-                el.x = bb.x;
-                el.y = bb.y;
-                el.width = bb.width;
-                el.height = bb.height;
-            }
-        } else {
-            const newW = Math.max(1, bw * safeScale);
-            const newH = Math.max(1, bh * safeScale);
-            el.width = newW;
-            el.height = newH;
-            el.x = cx - newW / 2;
-            el.y = cy - newH / 2;
-        }
-        el.scale = safeScale;
-        if (window?.HOA_CONFIG?.debug) {
-            console.debug('cover scale apply', {
-                id: el.id,
-                type: el.type,
-                safeScale,
-                baseWidth: bw,
-                baseHeight: bh,
-                width: el.width,
-                height: el.height,
-                x: el.x,
-                y: el.y
-            });
-        }
-    }
-
-    function getPolygonBBox(points) {
-        if (!Array.isArray(points) || !points.length) return null;
-        const xs = points.map(p => Number(p.x) || 0);
-        const ys = points.map(p => Number(p.y) || 0);
-        const minX = Math.min(...xs);
-        const maxX = Math.max(...xs);
-        const minY = Math.min(...ys);
-        const maxY = Math.max(...ys);
-        return {
-            x: minX,
-            y: minY,
-            width: maxX - minX,
-            height: maxY - minY,
-            cx: (minX + maxX) / 2,
-            cy: (minY + maxY) / 2
-        };
-    }
-
-    function translatePolygon(points, dx, dy) {
-        return (points || []).map(p => ({
-            x: (Number(p.x) || 0) + dx,
-            y: (Number(p.y) || 0) + dy
-        }));
-    }
-
-    function scalePolygon(points, sx, sy, ox, oy) {
-        const originX = Number(ox) || 0;
-        const originY = Number(oy) || 0;
-        return (points || []).map(p => {
-            const px = Number(p.x) || 0;
-            const py = Number(p.y) || 0;
-            return {
-                x: originX + (px - originX) * sx,
-                y: originY + (py - originY) * sy
-            };
-        });
-    }
-
-    function updateCoverElementField(field, value) {
-        const ids = Array.isArray(coverBuilderState.selectedIds) && coverBuilderState.selectedIds.length ? coverBuilderState.selectedIds : (coverBuilderState.selectedId ? [coverBuilderState.selectedId] : []);
-        if (!ids.length) return;
-        pushCoverHistory();
-        const applyTo = coverBuilderState.elements.filter(e => ids.includes(e.id) && !e.locked);
-        if (!applyTo.length) {
-            alert('This element is locked. Unlock it to make changes.');
-            return;
-        }
-        applyTo.forEach(el => {
-            ensureCoverElementBases(el);
-            if (field === 'opacity') {
-                const raw = parseFloat(value);
-                const op = Math.max(0, Math.min(100, isNaN(raw) ? 0 : raw));
-                const frac = op / 100;
-                el.opacity = frac;
-                const num = document.getElementById('coverInputOpacityNumber');
-                const rng = document.getElementById('coverInputOpacity');
-                if (num) num.value = op;
-                if (rng && rng.value != op) rng.value = op;
-            } else if (field === 'text') {
-                el.text = value;
-            } else if (field === 'imagePath') {
-                el.imagePath = value;
-            } else if (field === 'color') {
-                const next = value || '#000000';
-                el.color = next;
-                el.fill = next;
-                el.stroke = el.stroke === undefined ? 'none' : el.stroke;
-                console.log('cover element color set', {
-                    id: el.id,
-                    type: el.type,
-                    shape: el.shape,
-                    fill: el.fill,
-                    stroke: el.stroke,
-                    pathDataLen: (el.pathData || '').length
-                });
-            } else if (field === 'stroke') {
-                el.stroke = value || '#333333';
-                // If any background proxy was edited, push changes to background photo
-                const proxy = applyTo.find(e => e.isBackgroundProxy);
-                if (proxy) {
-                    coverRebuildBackgroundSvg(coverBuilderState.photoHref || proxy.imagePath || '', proxy, 'updateField:stroke');
-                }
-            } else if (field === 'strokeWidth') {
-                const w = parseFloat(value);
-                el.strokeWidth = Number.isFinite(w) ? Math.max(0, w) : el.strokeWidth;
-            } else if (field === 'width') {
-                if (el.isBackgroundProxy) {
-                    coverRebuildBackgroundSvg(coverBuilderState.photoHref || el.imagePath || '', el, 'updateField:width-pre');
-                }
-                const newW = Math.max(1, parseFloat(value) || 0);
-                const forceFree = el.type === 'text';
-                if (coverAspectLocked && !forceFree) {
-                    const scale = newW / (el.baseWidth || newW || 1);
-                    applyScaleToElement(el, scale);
-                } else {
-                    el.width = newW;
-                    el.scale = newW / (el.baseWidth || newW || 1);
-                }
-                if (el.isBackgroundProxy) {
-                    coverRebuildBackgroundSvg(coverBuilderState.photoHref || el.imagePath || '', el, 'updateField:width-post');
-                }
-            } else if (field === 'height') {
-                const newH = Math.max(1, parseFloat(value) || 0);
-                const forceFree = el.type === 'text';
-                if (coverAspectLocked && !forceFree) {
-                    const scale = newH / (el.baseHeight || newH || 1);
-                    applyScaleToElement(el, scale);
-                } else {
-                    el.height = newH;
-                    el.scale = newH / (el.baseHeight || newH || 1);
-                }
-            } else if (field === 'scale') {
-                const s = Math.max(0.01, parseFloat(value) || 1);
-                applyScaleToElement(el, s);
-            } else {
-                el[field] = parseFloat(value) || 0;
-            }
-        });
-        // If any background proxy was edited, push changes to background photo and ensure base dims are sane
-        const proxy = applyTo.find(e => e.isBackgroundProxy);
-        if (proxy) {
-            if (!Number.isFinite(proxy.baseWidth) || proxy.baseWidth <= 0) proxy.baseWidth = proxy.width || coverBuilderState.photoFrame?.width || 400;
-            if (!Number.isFinite(proxy.baseHeight) || proxy.baseHeight <= 0) proxy.baseHeight = proxy.height || coverBuilderState.photoFrame?.height || 300;
-            coverRebuildBackgroundSvg(coverBuilderState.photoHref || proxy.imagePath || '', proxy, 'updateField:proxy-edit');
-        }
-        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
-        pushCoverHistory();
-    }
-
-    function updateCoverElementFont(subField, value) {
-        const ids = Array.isArray(coverBuilderState.selectedIds) && coverBuilderState.selectedIds.length ? coverBuilderState.selectedIds : (coverBuilderState.selectedId ? [coverBuilderState.selectedId] : []);
-        if (!ids.length) return;
-        let normalizedVal = value;
-        if (subField === 'family' && value) {
-            ensureFallbackFontsFromFamilies([value]);
-            updateFontWeightOptionsForFamily(value, document.getElementById('coverInputFontWeight')?.value || '400');
-        }
-        if (subField === 'weight') {
-            normalizedVal = normalizeFontWeightValue(value);
-        }
-        pushCoverHistory();
-        const applyTo = coverBuilderState.elements.filter(e => ids.includes(e.id) && !e.locked);
-        if (!applyTo.length) {
-            alert('This element is locked. Unlock it to make changes.');
-            return;
-        }
-        applyTo.forEach(el => {
-            el.font = el.font || {};
-            if (subField === 'size') {
-                el.font[subField] = parseFloat(normalizedVal) || 0;
-            } else {
-                el.font[subField] = normalizedVal || '';
-            }
-        });
-        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
-        pushCoverHistory();
-    }
-
-    function updateFontWeightOptionsForFamily(family, currentWeight) {
-        const weightSel = document.getElementById('coverInputFontWeight');
-        if (!weightSel) return;
-        const fam = normalizeFontFamilyName(family || '').toLowerCase();
-        const normalizedCurrent = normalizeFontWeightValue(currentWeight || '400');
-
-        // Catalog of supported weights per allowed family; keep values numeric for CSS
-        const catalog = {
-            'open sans': ['300', '400', '500', '600', '700', '800'],
-            'arial': ['400', '700'],
-            'helvetica': ['400', '700'],
-            'times new roman': ['400', '700'],
-            'georgia': ['400', '700'],
-            'garamond': ['400', '700'],
-            'courier new': ['400', '700'],
-            'verdana': ['400', '700']
-        };
-
-        const weights = catalog[fam] || ['400', '600', '700'];
-        const unique = Array.from(new Set(weights));
-        weightSel.innerHTML = unique.map(w => `<option value="${w}">${fontWeightLabel(w)}</option>`).join('');
-
-        // Pick the closest available weight; default to 400
-        const desired = unique.includes(normalizedCurrent) ? normalizedCurrent : (unique.includes('400') ? '400' : unique[0]);
-        weightSel.value = desired;
-    }
-
-    const tintedSvgCache = new Map();
-
-    function maybeTintSvgImage(el, color, opacity) {
-        if (!el || !el.imagePath || !el.imagePath.toLowerCase().endsWith('.svg')) return;
-        const key = `${el.imagePath}__${color}__${opacity}`;
-        if (tintedSvgCache.has(key)) {
-            const cached = tintedSvgCache.get(key);
-            if (cached && cached !== el.tintedImagePath) {
-                el.tintedImagePath = cached;
-                if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
-            }
-            return;
-        }
-        // async fetch and tint
-        fetch(el.imagePath, {
-            credentials: 'same-origin'
-        }).then(resp => resp.text()).then(txt => {
-            // Replace fills and class fills with chosen color
-            let patched = txt;
-            const hex = (color || '').trim();
-            if (hex) {
-                patched = patched.replace(/fill\s*:\s*#[0-9a-fA-F]{3,8}/g, `fill:${hex}`);
-                patched = patched.replace(/fill\s*=\s*"#[0-9a-fA-F]{3,8}"/g, `fill="${hex}"`);
-                patched = patched.replace(/fill\s*=\s*'#[0-9a-fA-F]{3,8}'/g, `fill='${hex}'`);
-                // For paths lacking fill, inject via style on path elements
-                patched = patched.replace(/<path([^>]*?)(?=>)/g, (m, attrs) => {
-                    if (/fill\s*=/.test(attrs)) return `<path${attrs}`;
-                    const styleMatch = attrs.match(/style\s*=\s*"([^"]*)"/);
-                    if (styleMatch) {
-                        const newStyle = `${styleMatch[1]};fill:${hex};`;
-                        return `<path${attrs.replace(styleMatch[0], `style="${newStyle}"`)}>`;
-                    }
-                    return `<path${attrs} style="fill:${hex};">`;
-                });
-            }
-            // Apply opacity if provided
-            if (opacity !== undefined) {
-                const op = Number(opacity);
-                if (Number.isFinite(op)) {
-                    patched = patched.replace(/fill-opacity\s*:\s*[0-9.]+/g, `fill-opacity:${op}`);
-                    patched = patched.replace(/fill-opacity\s*=\s*"[0-9.]+"/g, `fill-opacity="${op}"`);
-                    patched = patched.replace(/fill-opacity\s*=\s*'[0-9.]+'/g, `fill-opacity='${op}'`);
-                }
-            }
-            const blob = new Blob([patched], {
-                type: 'image/svg+xml'
-            });
-            const url = URL.createObjectURL(blob);
-            tintedSvgCache.set(key, url);
-            el.tintedImagePath = url;
-            if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
-        }).catch(() => {
-            tintedSvgCache.set(key, el.imagePath);
-        });
-    }
-
-    async function seedElementsFromSvg(svgDoc, viewW, viewH) {
-        if (!svgDoc) return;
-        console.log('cover seed start', {
-            viewW,
-            viewH,
-            lineCount: svgDoc.querySelectorAll('line').length,
-            path: coverTemplateSource || 'unknown'
-        });
-        const existingIds = new Set();
-        const autoCounters = {
-            group: 1,
-            text: 1,
-            image: 1,
-            shape: 1,
-            clip: 1
-        };
-        const ensureId = (typeHint, rawId) => {
-            let base = (rawId || '').trim();
-            if (!base) {
-                base = `${typeHint || 'element'}_${autoCounters[typeHint] || 1}`;
-                autoCounters[typeHint] = (autoCounters[typeHint] || 1) + 1;
-            }
-            let finalId = base;
-            let bump = 1;
-            while (existingIds.has(finalId.toLowerCase())) {
-                finalId = `${base}_${bump++}`;
-            }
-            return finalId;
-        };
-        const nodeVisible = (node) => {
-            const disp = (node.getAttribute('display') || '').toLowerCase();
-            const vis = (node.getAttribute('visibility') || '').toLowerCase();
-            const hidden = node.getAttribute('data-hidden');
-            const op = parseFloat(node.getAttribute('opacity'));
-            if (hidden === '1') return false;
-            if (disp === 'none' || vis === 'hidden') return false;
-            if (Number.isFinite(op) && op === 0) return false;
-            return true;
-        };
-        const findParentId = (node) => {
-            let p = node ? node.parentNode : null;
-            while (p && p.nodeType === 1) {
-                const pid = p.getAttribute && p.getAttribute('id');
-                if (pid) return pid.toLowerCase();
-                p = p.parentNode;
-            }
-            return null;
-        };
-        const normalizeIdForPrefix = (id) => {
-            if (!id) return '';
-            // Illustrator often encodes hyphen as _x002d_; normalize so type detection works for element-*, photo-*, etc.
-            return id.toLowerCase().replace(/_x002d_/g, '-');
-        };
-        const idPrefixType = (id) => {
-            if (!id) return null;
-            const low = normalizeIdForPrefix(id);
-            if (low.startsWith('group_') || low.startsWith('group-')) return 'group';
-            if (low.startsWith('text_') || low.startsWith('text-')) return 'text';
-            if (low.startsWith('photo_') || low.startsWith('photo-') || low.startsWith('image_') || low.startsWith('image-')) return 'image';
-            if (low.startsWith('clip_') || low.startsWith('clip-')) return 'clip';
-            if (low.startsWith('element_') || low.startsWith('element-')) return 'shape';
-            return null;
-        };
-        const tagType = (tag) => {
-            const t = (tag || '').toLowerCase();
-            if (t === 'g') return 'group';
-            if (t === 'text') return 'text';
-            if (t === 'image') return 'image';
-            if (t === 'clippath') return 'clip';
-            if (['rect', 'ellipse', 'polygon', 'path', 'line'].includes(t)) return 'shape';
-            return null;
-        };
-        // Minimal CSS parser for class styles in <style> blocks
-        const styleMap = (() => {
-            const map = {};
-            const styles = Array.from(svgDoc.querySelectorAll('style'));
-            const parseBlock = (txt) => {
-                const re = /\.([a-zA-Z0-9_-]+)\s*\{([^}]+)\}/g;
-                let m;
-                while ((m = re.exec(txt)) !== null) {
-                    const cls = m[1];
-                    const body = m[2];
-                    const props = {};
-                    body.split(';').forEach(p => {
-                        const [k, v] = p.split(':').map(s => s && s.trim());
-                        if (!k || !v) return;
-                        const key = k.toLowerCase();
-                        if (key === 'fill') props.fill = v;
-                        if (key === 'opacity') props.opacity = parseFloat(v);
-                        if (key === 'fill-opacity') props.fillOpacity = parseFloat(v);
-                        if (key === 'stroke') props.stroke = v;
-                        if (key === 'stroke-width') props.strokeWidth = parseFloat(v);
-                        if (key === 'stroke-miterlimit') props.strokeMiterlimit = parseFloat(v);
-                        if (key === 'font-size') props.fontSize = parseFloat(v);
-                        if (key === 'font-family') props.fontFamily = v.replace(/['"]/g, '');
-                        if (key === 'font-style') props.fontStyle = v;
-                        if (key === 'font-weight') props.fontWeight = v;
-                    });
-                    map[cls] = props;
-                }
-            };
-            styles.forEach(s => parseBlock(s.textContent || ''));
-            return map;
-        })();
-        const classStyle = (node) => {
-            const cls = (node.getAttribute('class') || '').split(/\s+/).filter(Boolean);
-            return cls.reduce((acc, c) => Object.assign(acc, styleMap[c] || {}), {});
-        };
-        const inlineStyle = (node) => {
-            const styleTxt = (node && node.getAttribute('style')) || '';
-            if (!styleTxt) return {};
-            const out = {};
-            styleTxt.split(';').forEach(p => {
-                const [k, v] = p.split(':').map(s => s && s.trim());
-                if (!k || !v) return;
-                const key = k.toLowerCase();
-                if (key === 'fill') out.fill = v;
-                if (key === 'fill-opacity') out.fillOpacity = parseFloat(v);
-                if (key === 'opacity') out.opacity = parseFloat(v);
-                if (key === 'stroke') out.stroke = v;
-                if (key === 'stroke-width') out.strokeWidth = parseFloat(v);
-                if (key === 'font-size') out.fontSize = parseFloat(v);
-                if (key === 'font-family') out.fontFamily = v.replace(/['"]/g, '');
-                if (key === 'font-style') out.fontStyle = v;
-                if (key === 'font-weight') out.fontWeight = v;
-            });
-            return out;
-        };
-        const mergedStyle = (node) => Object.assign({}, classStyle(node), inlineStyle(node));
-        const pickText = (id, fallbackId) => svgDoc.getElementById(id) || (fallbackId ? svgDoc.getElementById(fallbackId) : null);
-        const allTexts = Array.from(svgDoc.querySelectorAll('text'));
-        const toNum = (v, def = 0) => {
-            const n = parseFloat(v);
-            return Number.isFinite(n) ? n : def;
-        };
-        const getOpacity = (node, cls, fallback = 1) => {
-            const opAttr = toNum(node.getAttribute('opacity'), NaN);
-            const fillOpAttr = toNum(node.getAttribute('fill-opacity'), NaN);
-            const clsOp = Number.isFinite(cls.opacity) ? cls.opacity : NaN;
-            const clsFillOp = Number.isFinite(cls.fillOpacity) ? cls.fillOpacity : NaN;
-            const val = [opAttr, fillOpAttr, clsOp, clsFillOp].find(v => Number.isFinite(v));
-            return Number.isFinite(val) ? val : fallback;
-        };
-        const parseTransformOffset = (node) => {
-            const t = (node.getAttribute('transform') || '').trim();
-            if (!t) return {
-                tx: 0,
-                ty: 0,
-                a: 1,
-                b: 0,
-                c: 0,
-                d: 1,
-                e: 0,
-                f: 0
-            };
-            // matrix(a b c d e f)
-            const m = t.match(/matrix\s*\(\s*([\d.+-eE]+)\s+([\d.+-eE]+)\s+([\d.+-eE]+)\s+([\d.+-eE]+)\s+([\d.+-eE]+)\s+([\d.+-eE]+)\s*\)/);
-            if (m) {
-                const a = parseFloat(m[1]) || 1;
-                const b = parseFloat(m[2]) || 0;
-                const c = parseFloat(m[3]) || 0;
-                const d = parseFloat(m[4]) || 1;
-                const e = parseFloat(m[5]) || 0;
-                const f = parseFloat(m[6]) || 0;
-                const tx = e;
-                const ty = f;
-                return {
-                    tx,
-                    ty,
-                    a,
-                    b,
-                    c,
-                    d,
-                    e,
-                    f
-                };
-            }
-            const tr = t.match(/translate\s*\(\s*([\d.+-eE]+)(?:[\s,]+([\d.+-eE]+))?\s*\)/);
-            if (tr) {
-                const tx = parseFloat(tr[1]) || 0;
-                const ty = parseFloat(tr[2]) || 0;
-                return {
-                    tx,
-                    ty,
-                    a: 1,
-                    b: 0,
-                    c: 0,
-                    d: 1,
-                    e: tx,
-                    f: ty
-                };
-            }
-            return {
-                tx: 0,
-                ty: 0,
-                a: 1,
-                b: 0,
-                c: 0,
-                d: 1,
-                e: 0,
-                f: 0
-            };
-        };
-        const applyMatrix = (mat, x, y) => {
-            const a = Number(mat?.a) || 1;
-            const b = Number(mat?.b) || 0;
-            const c = Number(mat?.c) || 0;
-            const d = Number(mat?.d) || 1;
-            const e = Number(mat?.e) || 0;
-            const f = Number(mat?.f) || 0;
-            return {
-                x: (a * x) + (c * y) + e,
-                y: (b * x) + (d * y) + f
-            };
-        };
-
-        const multiplyMatrix = (m1, m2) => {
-            const a1 = m1.a,
-                b1 = m1.b,
-                c1 = m1.c,
-                d1 = m1.d,
-                e1 = m1.e,
-                f1 = m1.f;
-            const a2 = m2.a,
-                b2 = m2.b,
-                c2 = m2.c,
-                d2 = m2.d,
-                e2 = m2.e,
-                f2 = m2.f;
-            return {
-                a: a1 * a2 + c1 * b2,
-                b: b1 * a2 + d1 * b2,
-                c: a1 * c2 + c1 * d2,
-                d: b1 * c2 + d1 * d2,
-                e: a1 * e2 + c1 * f2 + e1,
-                f: b1 * e2 + d1 * f2 + f1
-            };
-        };
-
-        const getCumulativeTransform = (node) => {
-            let mat = {
-                a: 1,
-                b: 0,
-                c: 0,
-                d: 1,
-                e: 0,
-                f: 0
-            };
-            let cur = node;
-            while (cur && cur !== svgDoc) {
-                const m = parseTransformOffset(cur);
-                mat = multiplyMatrix(mat, m);
-                cur = cur.parentNode;
-            }
-            return mat;
-        };
-
-        const applyMatrixToRect = (mat, x, y, w, h) => {
-            const pts = [
-                applyMatrix(mat, x, y),
-                applyMatrix(mat, x + w, y),
-                applyMatrix(mat, x, y + h),
-                applyMatrix(mat, x + w, y + h)
-            ];
-            const xs = pts.map(p => p.x);
-            const ys = pts.map(p => p.y);
-            const minX = Math.min(...xs);
-            const maxX = Math.max(...xs);
-            const minY = Math.min(...ys);
-            const maxY = Math.max(...ys);
-            return {
-                x: minX,
-                y: minY,
-                width: maxX - minX,
-                height: maxY - minY
-            };
-        };
-        const seededTextNodes = new WeakSet();
-
-        const findTextNodeByIdOrLabel = (id, label) => {
-            const byId = pickText(id);
-            if (byId) return byId;
-            const target = (label || id || '').trim().toLowerCase();
-            return allTexts.find(t => (t.textContent || '').trim().toLowerCase() === target) || null;
-        };
-
-        const elems = [];
-        let zCounter = 0;
-
-        // We add groups in DOM order during traversal to preserve stacking
-        const addText = (id, label, fillDefault, sizeDefault) => {
-            const node = findTextNodeByIdOrLabel(id, label);
-            if (!node) return;
-            // If the text node already has an id, let generic traversal handle it to avoid duplicates
-            if (node.hasAttribute('id')) return;
-            const nodeId = ensureId('text', id);
-            const transform = getCumulativeTransform(node);
-            const {
-                tx,
-                ty
-            } = transform;
-            const clsInline = inlineStyle(node);
-            const clsClass = classStyle(node);
-            const cls = Object.assign({}, clsClass, clsInline);
-            const fsAttr = toNum(node.getAttribute('font-size'), NaN);
-            const fsInline = Number.isFinite(cls.fontSize) ? cls.fontSize : NaN;
-            const fsClass = Number.isFinite(clsClass.fontSize) ? clsClass.fontSize : NaN;
-            let fs = Number.isFinite(fsAttr) ? fsAttr : (Number.isFinite(fsClass) ? fsClass : sizeDefault);
-            const hasAttrX = node.hasAttribute('x');
-            const hasAttrY = node.hasAttribute('y');
-            let x = (hasAttrX ? toNum(node.getAttribute('x'), 180) : 180);
-            let y = (hasAttrY ? toNum(node.getAttribute('y'), 180) : 180);
-            const fill = clsInline.fill || node.getAttribute('fill') || clsClass.fill || fillDefault;
-            // Use bbox when available to position by top-left of text box
-            try {
-                const bb = node.getBBox();
-                if (bb) {
-                    // getBBox excludes parent transforms; add tx/ty when falling back to bbox
-                    if (!hasAttrX) x = bb.x;
-                    if (!hasAttrY) y = bb.y;
-                    if (!Number.isFinite(fsAttr) && !Number.isFinite(fsClass) && bb.height) {
-                        fs = Math.max(fs, Math.round(bb.height));
-                    }
-                }
-            } catch (_e) {}
-            // Apply full cumulative transform to anchor and adjust width/height if bbox provided
-            const mapped = applyMatrix(transform, x, y);
-            x = mapped.x;
-            y = mapped.y;
-            // Do not nudge text; keep SVG-native positioning so it aligns with lines/shapes
-            const text = (node.textContent || '').trim();
-            const familyAttr = normalizeFontFamilyName(node.getAttribute('font-family'));
-            if (familyAttr) {
-                addFontFamilyCandidate(familyAttr);
-            }
-            const textEl = {
-                id: nodeId.toLowerCase(),
-                displayId: label || id,
-                type: 'text',
-                parentId: findParentId(node),
-                x,
-                y,
-                width: viewW * 0.8,
-                height: fs * 1.2,
-                color: fill,
-                opacity: getOpacity(node, cls, 1),
-                font: {
-                    size: fs,
-                    weight: cls.fontWeight || 'normal',
-                    style: cls.fontStyle || 'normal',
-                    family: familyAttr || normalizeFontFamilyName(cls.fontFamily) || ''
-                },
-                text,
-                colorFromStyle: Boolean(clsInline.fill || clsClass.fill),
-                z: zCounter++
-            };
-            ensureCoverElementBases(textEl);
-            elems.push(textEl);
-            existingIds.add(textEl.id);
-            seededTextNodes.add(node);
-        };
-        // Use empty default fills so dialog accent recoloring can apply when no explicit fill is present
-        addText('Title', 'Title', '', 36);
-        addText('Subtitle', 'Subtitle', '', 24);
-        addText('Date', 'Date', '', 18);
-        addText('Byline', 'Byline', '', 18);
-
-        // Skip auto-seeding the photo image; background renders it from SVG
-        let backgroundPhotoFrame = null;
-        let backgroundPhotoId = null;
-        const photoNode = svgDoc.getElementById('photo_1') || svgDoc.getElementById('photo_x5F_1') || svgDoc.getElementById('photo-1');
-        if (photoNode) {
-            try {
-                const bb = photoNode.getBBox();
-                backgroundPhotoFrame = {
-                    x: bb.x,
-                    y: bb.y,
-                    width: bb.width,
-                    height: bb.height,
-                    parentId: findParentId(photoNode),
-                    originalTransform: photoNode.getAttribute('transform') || ''
-                };
-                backgroundPhotoId = photoNode.getAttribute('id') || null;
-                // Capture intrinsic dimensions if present
-                backgroundPhotoFrame.intrinsicWidth = parseFloat(photoNode.getAttribute('width')) || bb.width || null;
-                backgroundPhotoFrame.intrinsicHeight = parseFloat(photoNode.getAttribute('height')) || bb.height || null;
-                const hrefRaw = photoNode.getAttribute('href') || photoNode.getAttribute('xlink:href') || '';
-                if (hrefRaw) {
-                    coverBuilderState.photoHref = hrefRaw;
-                }
-            } catch (_e) {}
-        }
-
-        // Named shapes
-        const pointsBBox = (pts) => {
-            const pairs = pts.trim().split(/\s+/).map(p => p.split(/[,\s]/).filter(Boolean).map(Number)).filter(a => a.length === 2 && a.every(n => Number.isFinite(n)));
-            if (!pairs.length) return null;
-            const xs = pairs.map(p => p[0]);
-            const ys = pairs.map(p => p[1]);
-            const minX = Math.min(...xs);
-            const maxX = Math.max(...xs);
-            const minY = Math.min(...ys);
-            const maxY = Math.max(...ys);
-            return {
-                x: minX,
-                y: minY,
-                width: maxX - minX,
-                height: maxY - minY
-            };
-        };
-
-        const parsePolygonPoints = (pts) => {
-            const pairs = pts.trim().split(/\s+/).map(p => p.split(/[\s,]/).filter(Boolean).map(Number)).filter(a => a.length === 2 && a.every(n => Number.isFinite(n)));
-            return pairs.map(p => ({
-                x: p[0],
-                y: p[1]
-            }));
-        };
-
-        const pushShape = (id, fallback) => {
-            const node = svgDoc.getElementById(id) || (fallback ? svgDoc.getElementById(fallback) : null);
-            if (!node) return;
-            const nodeId = ensureId('shape', id); // This line is unchanged
-            const {
-                tx,
-                ty
-            } = parseTransformOffset(node);
-            let x = toNum(node.getAttribute('x'), 0) + tx;
-            let y = toNum(node.getAttribute('y'), 0) + ty;
-            let w = toNum(node.getAttribute('width'), 100);
-            let h = toNum(node.getAttribute('height'), 100);
-            const tag = (node.tagName || '').toLowerCase();
-            let points = null;
-            let pathData = '';
-            let shapeOffsetX = 0;
-            let shapeOffsetY = 0;
-            let shapeViewW = w;
-            let shapeViewH = h;
-            if (tag === 'polygon' && node.getAttribute('points')) {
-                const bb = pointsBBox(node.getAttribute('points'));
-                if (bb) {
-                    x = bb.x + tx;
-                    y = bb.y + ty;
-                    w = bb.width;
-                    h = bb.height;
-                }
-                points = parsePolygonPoints(node.getAttribute('points'));
-            }
-            if (tag === 'path') {
-                pathData = node.getAttribute('d') || '';
-                // best-effort bbox for path
-                try {
-                    const bb = node.getBBox();
-                    if (bb) {
-                        x = bb.x + tx;
-                        y = bb.y + ty;
-                        w = bb.width;
-                        h = bb.height;
-                        // Capture offsets so rendering can normalize path origin
-                        shapeOffsetX = bb.x;
-                        shapeOffsetY = bb.y;
-                        shapeViewW = bb.width;
-                        shapeViewH = bb.height;
-                        if (window?.HOA_CONFIG?.debug) {
-                            console.debug('cover path seed bbox', {
-                                id,
-                                rawId: node.getAttribute('id'),
-                                bbx: bb.x,
-                                bby: bb.y,
-                                bbw: bb.width,
-                                bbh: bb.height,
-                                tx,
-                                ty
-                            });
-                        }
-                    }
-                } catch (_e) {}
-            }
-            // If still missing dimensions, try getBBox
-            if (!w || !h) {
-                try {
-                    const bb = node.getBBox();
-                    if (bb) {
-                        x = bb.x + tx;
-                        y = bb.y + ty;
-                        w = bb.width;
-                        h = bb.height;
-                        if (tag === 'path') {
-                            shapeOffsetX = shapeOffsetX ?? bb.x;
-                            shapeOffsetY = shapeOffsetY ?? bb.y;
-                            shapeViewW = shapeViewW ?? bb.width;
-                            shapeViewH = shapeViewH ?? bb.height;
-                            if (window?.HOA_CONFIG?.debug) {
-                                console.debug('cover path seed bbox (fallback)', {
-                                    id,
-                                    rawId: node.getAttribute('id'),
-                                    bbx: bb.x,
-                                    bby: bb.y,
-                                    bbw: bb.width,
-                                    bbh: bb.height,
-                                    tx,
-                                    ty
-                                });
-                            }
-                        }
-                    }
-                } catch (_e) {}
-            }
-            const clsInline = inlineStyle(node);
-            const clsClass = classStyle(node);
-            const cls = Object.assign({}, clsClass, clsInline);
-            const fill = clsInline.fill || node.getAttribute('fill') || clsClass.fill || '#cccccc';
-            let stroke = clsInline.stroke || node.getAttribute('stroke') || clsClass.stroke || 'none';
-            if (stroke === 'transparent') stroke = 'none';
-            let strokeWidth = Number.isFinite(clsInline.strokeWidth) ? clsInline.strokeWidth : toNum(node.getAttribute('stroke-width'), clsClass.strokeWidth ?? NaN);
-            if (!Number.isFinite(strokeWidth)) {
-                strokeWidth = (stroke === 'none' || stroke === 'transparent') ? 0 : 1;
-            }
-            if (stroke === 'none' || stroke === 'transparent') {
-                strokeWidth = 0;
-            }
-            const opacity = getOpacity(node, cls, 1);
-            const shapeEl = {
-                id: nodeId.toLowerCase(),
-                displayId: id,
-                type: 'shape',
-                shape: points ? 'polygon' : (tag === 'ellipse' ? 'ellipse' : (tag === 'path' ? 'path' : (tag === 'line' ? 'line' : 'rect'))),
-                parentId: findParentId(node),
-                points: points || undefined,
-                pathData: pathData || undefined,
-                x,
-                y,
-                width: w,
-                height: h,
-                pathOffsetX: typeof shapeOffsetX === 'number' ? shapeOffsetX : 0,
-                pathOffsetY: typeof shapeOffsetY === 'number' ? shapeOffsetY : 0,
-                pathViewW: typeof shapeViewW === 'number' ? shapeViewW : w,
-                pathViewH: typeof shapeViewH === 'number' ? shapeViewH : h,
-                color: fill,
-                stroke,
-                strokeWidth,
-                opacity: opacity,
-                colorFromStyle: Boolean(clsInline.fill || clsClass.fill),
-                strokeFromStyle: Boolean(clsInline.stroke || clsClass.stroke || Number.isFinite(clsInline.strokeWidth) || Number.isFinite(clsClass.strokeWidth)),
-                z: zCounter++
-            };
-            if (tag === 'line') {
-                shapeEl.x1 = toNum(node.getAttribute('x1'), x);
-                shapeEl.y1 = toNum(node.getAttribute('y1'), y);
-                shapeEl.x2 = toNum(node.getAttribute('x2'), x + w);
-                shapeEl.y2 = toNum(node.getAttribute('y2'), y + h);
-                // Recompute width/height from endpoints to preserve horizontal/vertical intent
-                shapeEl.width = Math.abs(shapeEl.x2 - shapeEl.x1) || w || 1;
-                shapeEl.height = Math.abs(shapeEl.y2 - shapeEl.y1) || h || 1;
-                console.log('cover seed line', {
-                    id: shapeEl.id,
-                    rawId: node.getAttribute('id'),
-                    cls: node.getAttribute('class') || '',
-                    stroke: stroke,
-                    strokeWidth: strokeWidth,
-                    inlineStroke: clsInline.stroke,
-                    inlineStrokeWidth: clsInline.strokeWidth,
-                    clsStroke: cls.stroke,
-                    clsStrokeWidth: cls.strokeWidth,
-                    x1: shapeEl.x1,
-                    y1: shapeEl.y1,
-                    x2: shapeEl.x2,
-                    y2: shapeEl.y2,
-                    width: shapeEl.width,
-                    height: shapeEl.height
-                });
-            }
-            if (window?.HOA_CONFIG?.debug && shapeEl.shape === 'path') {
-                console.debug('cover path seed final', {
-                    id: shapeEl.id,
-                    displayId: shapeEl.displayId,
-                    x: shapeEl.x,
-                    y: shapeEl.y,
-                    width: shapeEl.width,
-                    height: shapeEl.height,
-                    pathOffsetX: shapeEl.pathOffsetX,
-                    pathOffsetY: shapeEl.pathOffsetY,
-                    pathViewW: shapeEl.pathViewW,
-                    pathViewH: shapeEl.pathViewH,
-                    baseWidth: shapeEl.baseWidth,
-                    baseHeight: shapeEl.baseHeight
-                });
-            }
-            ensureCoverElementBases(shapeEl);
-            elems.push(shapeEl);
-            existingIds.add(shapeEl.id);
-        };
-        // Rely on generic traversal for named shapes to preserve DOM order
-
-        // Generic traversal to capture remaining nodes (including groups) with hierarchy
-        const decodeId = (id) => {
-            if (!id) return '';
-            let s = id;
-            s = s.replace(/_x5f_/gi, '_'); // underscore
-            s = s.replace(/_x002d_/gi, '-'); // dash
-            s = s.replace(/_x3c_/gi, ''); // strip encoded '<'
-            s = s.replace(/_x3e_/gi, ''); // strip encoded '>'
-            s = s.replace(/^_+|_+$/g, ''); // trim leading/trailing underscores
-            return s;
-        };
-        const deriveDisplayId = (rawId, resolvedType) => {
-            if (!rawId) return rawId;
-            const decoded = decodeId(rawId);
-            const m = decoded.match(/^element_(?:x5f_)?(.+)/i);
-            if (m && m[1]) return m[1];
-            return decoded;
-        };
-
-        const addGenericNode = (node, parentId = null) => {
-            if (!node || node.nodeType !== 1) return;
-            if (seededTextNodes.has(node)) return; // already added via seeding
-            const tag = (node.tagName || '').toLowerCase();
-            const traverseKids = () => Array.from(node.children || []).forEach(child => addGenericNode(child, parentId));
-            // Skip non-rendering containers; only descend
-            if (['defs', 'metadata', 'style', 'title', 'desc'].includes(tag)) return traverseKids();
-            // Skip masks/patterns/clipPath as elements; descend to allow contained shapes to surface
-            if (['mask', 'pattern', 'clippath'].includes(tag)) return traverseKids();
-            // Skip <use> entirely (avoid duplicates); we can inline later if needed
-            if (tag === 'use') return;
-
-            let rawId = node.getAttribute('id') || '';
-            // If a text node lacks id, derive one from its content to preserve ordering without duplication
-            if (!rawId && tag === 'text') {
-                if (seededTextNodes.has(node)) return traverseKids();
-                const txt = (node.textContent || '').trim() || 'text';
-                rawId = txt.toLowerCase().replace(/[^a-z0-9]+/g, '_');
-                // If this derived id already exists (e.g., Title/Date/Byline placeholders), skip to avoid dup
-                if (existingIds.has(rawId)) return traverseKids();
-            }
-            // Only surface elements that carry an id; unnamed non-text nodes create noise
-            if (!rawId) return traverseKids();
-            const typeFromTag = tagType(tag);
-            const typeFromPrefix = idPrefixType(rawId);
-            let resolvedType = typeFromTag || typeFromPrefix;
-
-            // Fallback: only treat unknown ids as shapes if the tag is shape-like or carries geometry
-            if (!resolvedType && rawId) {
-                const hasGeomAttrs = node.hasAttribute('d') || node.hasAttribute('points') || node.hasAttribute('x') || node.hasAttribute('y') || node.hasAttribute('width') || node.hasAttribute('height');
-                const shapeLikeTag = ['rect', 'ellipse', 'polygon', 'path', 'circle', 'line', 'polyline'].includes(tag);
-                if (shapeLikeTag || hasGeomAttrs) {
-                    resolvedType = 'shape';
-                }
-            }
-
-            if (!resolvedType) {
-                // Non-rendering/container node (e.g., switch); still walk its children
-                return traverseKids();
-            }
-
-            // Only create elements for drawable tags or groups; otherwise just walk children
-            const drawableTags = ['polygon', 'path', 'rect', 'ellipse', 'line', 'polyline', 'image', 'text'];
-            const isGroup = tag === 'g';
-            const isDrawable = drawableTags.includes(tag);
-            if (!(isGroup || isDrawable || resolvedType === 'clip')) {
-                return traverseKids();
-            }
-            const nodeId = ensureId(resolvedType, rawId);
-            const nodeIdLower = nodeId.toLowerCase();
-            if (!existingIds.has(nodeIdLower)) {
-                const vis = nodeVisible(node);
-                const clipPathAttr = node.getAttribute('clip-path') || '';
-                let clipPathId = null;
-                let clipPathDef = null;
-                if (clipPathAttr) {
-                    const m = clipPathAttr.match(/#([^\)]+)/);
-                    if (m && m[1]) {
-                        clipPathId = m[1];
-                        const clipNode = svgDoc.getElementById(clipPathId);
-                        if (clipNode) {
-                            clipPathDef = clipNode.outerHTML;
-                        }
-                    }
-                }
-
-                const baseEl = {
-                    id: nodeIdLower,
-                    displayId: deriveDisplayId(rawId, resolvedType) || rawId || nodeId,
-                    type: resolvedType,
-                    parentId: parentId || findParentId(node),
-                    visible: vis,
-                    z: zCounter++,
-                    clipPath: clipPathAttr || '',
-                    clipPathId,
-                    clipPathDef
-                };
-                if (resolvedType === 'group') {
-                    elems.push(baseEl);
-                    existingIds.add(baseEl.id);
-                } else if (resolvedType === 'text') {
-                    // Fallback text: bbox-based sizing
-                    const transform = getCumulativeTransform(node);
-                    const {
-                        tx,
-                        ty
-                    } = transform;
-                    let x = toNum(node.getAttribute('x'), 0);
-                    let y = toNum(node.getAttribute('y'), 0);
-                    let w = viewW * 0.8;
-                    let h = 24;
-                    const clsInline = inlineStyle(node);
-                    const clsClass = classStyle(node);
-                    const cls = Object.assign({}, clsClass, clsInline);
-                    let fs = toNum(node.getAttribute('font-size'), Number.isFinite(cls.fontSize) ? cls.fontSize : 24);
-                    try {
-                        const bb = node.getBBox();
-                        if (bb) {
-                            x = bb.x;
-                            y = bb.y;
-                            w = bb.width || w;
-                            h = bb.height || h;
-                            fs = Math.max(fs, bb.height || fs);
-                        }
-                    } catch (_e) {}
-                    // Apply cumulative transform to anchor (and indirectly to bbox)
-                    const mapped = applyMatrix(transform, x, y);
-                    x = mapped.x;
-                    y = mapped.y;
-                    const fill = clsInline.fill || node.getAttribute('fill') || clsClass.fill || '#000000';
-                    const text = (node.textContent || '').trim();
-                    const fam = normalizeFontFamilyName(node.getAttribute('font-family')) || normalizeFontFamilyName(cls.fontFamily) || '';
-                    const textEl = Object.assign(baseEl, {
-                        x,
-                        y,
-                        width: w,
-                        height: h || fs * 1.2,
-                        color: fill,
-                        opacity: getOpacity(node, cls, 1),
-                        font: {
-                            size: fs,
-                            weight: cls.fontWeight || 'normal',
-                            style: cls.fontStyle || 'normal',
-                            family: fam
-                        },
-                        text,
-                        colorFromStyle: Boolean(clsInline.fill || clsClass.fill)
-                    });
-                    ensureCoverElementBases(textEl);
-                    elems.push(textEl);
-                    existingIds.add(textEl.id);
-                } else if (resolvedType === 'image') {
-                    const {
-                        tx,
-                        ty
-                    } = parseTransformOffset(node);
-                    let x = toNum(node.getAttribute('x'), 0) + tx;
-                    let y = toNum(node.getAttribute('y'), 0) + ty;
-                    let w = toNum(node.getAttribute('width'), 100);
-                    let h = toNum(node.getAttribute('height'), 100);
-                    try {
-                        const bb = node.getBBox();
-                        if (bb) {
-                            if (!w) w = bb.width;
-                            if (!h) h = bb.height;
-                            if (!x) x = bb.x + tx;
-                            if (!y) y = bb.y + ty;
-                        }
-                    } catch (_e) {}
-                    const cls = mergedStyle(node);
-                    const href = node.getAttribute('href') || node.getAttribute('xlink:href') || '';
-                    const imgEl = Object.assign(baseEl, {
-                        type: 'image',
-                        x,
-                        y,
-                        width: w,
-                        height: h,
-                        opacity: getOpacity(node, cls, 1),
-                        imagePath: href || '',
-                        baseWidth: w,
-                        baseHeight: h,
-                        scale: 1
-                    });
-                    ensureCoverElementBases(imgEl);
-                    elems.push(imgEl);
-                    existingIds.add(imgEl.id);
-                } else if (resolvedType === 'shape' || resolvedType === 'clip') {
-                    const {
-                        tx,
-                        ty
-                    } = parseTransformOffset(node);
-                    let x = toNum(node.getAttribute('x'), 0) + tx;
-                    let y = toNum(node.getAttribute('y'), 0) + ty;
-                    let w = toNum(node.getAttribute('width'), 100);
-                    let h = toNum(node.getAttribute('height'), 100);
-                    let points = null;
-                    let pathData = '';
-                    if (tag === 'polygon' && node.getAttribute('points')) {
-                        const bb = (() => {
-                            const pairs = node.getAttribute('points').trim().split(/\s+/).map(p => p.split(/[\s,]/).filter(Boolean).map(Number)).filter(a => a.length === 2 && a.every(n => Number.isFinite(n)));
-                            if (!pairs.length) return null;
-                            const xs = pairs.map(p => p[0]);
-                            const ys = pairs.map(p => p[1]);
-                            return {
-                                x: Math.min(...xs),
-                                y: Math.min(...ys),
-                                width: Math.max(...xs) - Math.min(...xs),
-                                height: Math.max(...ys) - Math.min(...ys)
-                            };
-                        })();
-                        if (bb) {
-                            x = bb.x + tx;
-                            y = bb.y + ty;
-                            w = bb.width;
-                            h = bb.height;
-                        }
-                        points = node.getAttribute('points').trim().split(/\s+/).map(p => p.split(/[\s,]/).filter(Boolean).map(Number)).filter(a => a.length === 2 && a.every(n => Number.isFinite(n))).map(p => ({
-                            x: p[0],
-                            y: p[1]
-                        }));
-                    }
-                    if (tag === 'path') {
-                        pathData = node.getAttribute('d') || '';
-                        try {
-                            const bb = node.getBBox();
-                            if (bb) {
-                                x = bb.x + tx;
-                                y = bb.y + ty;
-                                w = bb.width;
-                                h = bb.height;
-                            }
-                        } catch (_e) {}
-                    }
-                    if (tag === 'line') {
-                        // Derive dimensions from endpoints; fall back to bbox if needed
-                        const x1 = toNum(node.getAttribute('x1'), x);
-                        const y1 = toNum(node.getAttribute('y1'), y);
-                        const x2 = toNum(node.getAttribute('x2'), x + w);
-                        const y2 = toNum(node.getAttribute('y2'), y + h);
-                        const minX = Math.min(x1, x2);
-                        const minY = Math.min(y1, y2);
-                        const lineW = Math.max(1, Math.abs(x2 - x1));
-                        const lineH = Math.max(1, Math.abs(y2 - y1));
-                        x = minX;
-                        y = minY;
-                        w = lineW;
-                        h = lineH;
-                    }
-                    if (!w || !h) {
-                        try {
-                            const bb = node.getBBox();
-                            if (bb) {
-                                x = bb.x + tx;
-                                y = bb.y + ty;
-                                w = bb.width;
-                                h = bb.height;
-                            }
-                        } catch (_e) {}
-                    }
-                    const clsInline = inlineStyle(node);
-                    const clsClass = classStyle(node);
-                    const cls = Object.assign({}, clsClass, clsInline);
-                    const fill = node.getAttribute('fill') || clsInline.fill || clsClass.fill || '#cccccc';
-                    let stroke = node.getAttribute('stroke') || clsInline.stroke || clsClass.stroke || 'none';
-                    if (stroke === 'transparent') stroke = 'none';
-                    let strokeWidth = Number.isFinite(clsInline.strokeWidth) ? clsInline.strokeWidth : toNum(node.getAttribute('stroke-width'), clsClass.strokeWidth ?? NaN);
-                    if (!Number.isFinite(strokeWidth)) {
-                        strokeWidth = (stroke === 'none' || stroke === 'transparent') ? 0 : 1;
-                    }
-                    if (stroke === 'none' || stroke === 'transparent') {
-                        strokeWidth = 0;
-                    }
-                    const opacity = getOpacity(node, cls, 1);
-                    const shapeType = points ? 'polygon' : (tag === 'ellipse' ? 'ellipse' : (tag === 'path' ? 'path' : (tag === 'line' || tag === 'polyline' ? 'line' : 'rect')));
-                    const shapeEl = Object.assign(baseEl, {
-                        type: resolvedType === 'clip' ? 'clip' : 'shape',
-                        shape: shapeType,
-                        points: points || undefined,
-                        pathData: pathData || undefined,
-                        x,
-                        y,
-                        width: w,
-                        height: h,
-                        color: fill,
-                        stroke,
-                        strokeWidth,
-                        opacity: opacity,
-                        colorFromStyle: Boolean(clsInline.fill || clsClass.fill),
-                        strokeFromStyle: Boolean(clsInline.stroke || clsClass.stroke || Number.isFinite(clsInline.strokeWidth) || Number.isFinite(clsClass.strokeWidth))
-                    });
-                    if (shapeType === 'line') {
-                        shapeEl.x1 = toNum(node.getAttribute('x1'), x);
-                        shapeEl.y1 = toNum(node.getAttribute('y1'), y);
-                        shapeEl.x2 = toNum(node.getAttribute('x2'), x + w);
-                        shapeEl.y2 = toNum(node.getAttribute('y2'), y + h);
-                        shapeEl.width = Math.abs(shapeEl.x2 - shapeEl.x1) || shapeEl.width || 1;
-                        shapeEl.height = Math.abs(shapeEl.y2 - shapeEl.y1) || shapeEl.height || 1;
-                        console.log('cover generic line', {
-                            id: shapeEl.id,
-                            rawId: rawId,
-                            cls: node.getAttribute('class') || '',
-                            stroke: stroke,
-                            strokeWidth: strokeWidth,
-                            inlineStroke: clsInline.stroke,
-                            inlineStrokeWidth: clsInline.strokeWidth,
-                            clsStroke: cls.stroke,
-                            clsStrokeWidth: cls.strokeWidth,
-                            x1: shapeEl.x1,
-                            y1: shapeEl.y1,
-                            x2: shapeEl.x2,
-                            y2: shapeEl.y2,
-                            width: shapeEl.width,
-                            height: shapeEl.height
-                        });
-                    }
-                    ensureCoverElementBases(shapeEl);
-                    elems.push(shapeEl);
-                    existingIds.add(shapeEl.id);
-                }
-            }
-            // Ensure the parent id we pass is stable (the id we resolved for this node)
-            const nextParentId = nodeIdLower;
-            // Recurse children
-            Array.from(node.children || []).forEach(child => addGenericNode(child, nextParentId));
-        };
-
-        const svgRoot = svgDoc.documentElement;
-        Array.from(svgRoot.children || []).forEach(child => addGenericNode(child, null));
-
-        coverBuilderState.photoFrame = backgroundPhotoFrame;
-        coverBuilderState.photoId = backgroundPhotoId;
-
-        // Drop empty groups that have no children to avoid listing inert containers
-        const childrenByParent = new Map();
-        elems.forEach(el => {
-            const p = (el.parentId || '').toLowerCase();
-            if (!p) return;
-            if (!childrenByParent.has(p)) childrenByParent.set(p, []);
-            childrenByParent.get(p).push(el.id);
-        });
-        const hasChildren = (id) => (childrenByParent.get(id) || []).length > 0;
-        const filtered = elems.filter(el => (el.type || '').toLowerCase() !== 'group' || hasChildren(el.id));
-        // Drop duplicate background photo_1 when an explicit photo-* exists
-        const images = filtered.filter(el => (el.type || '').toLowerCase() === 'image');
-        const hasNamedPhoto = images.some(img => img.displayId && img.displayId !== 'photo_1');
-        const protectedIds = (() => {
-            try {
-                const ids = new Set();
-                const findClipId = (imgNode) => {
-                    let cur = imgNode;
-                    while (cur && cur.nodeType === 1) {
-                        const cp = cur.getAttribute && cur.getAttribute('clip-path');
-                        if (cp && cp.match(/url\(#.+\)/i)) {
-                            return cp.replace(/.*url\(#([^\)]+)\).*/, '$1');
-                        }
-                        cur = cur.parentNode;
-                    }
-                    return null;
-                };
-                const imgNodes = Array.from(svgDoc.querySelectorAll('image'));
-                for (const imgNode of imgNodes) {
-                    const cid = findClipId(imgNode);
-                    if (cid) {
-                        ids.add(cid.toLowerCase());
-                        if (imgNode.id) ids.add(imgNode.id.toLowerCase());
-                        break; // first clipped image treated as background photo
-                    }
-                }
-                return ids;
-            } catch (_e) {
-                return new Set();
-            }
-        })();
-
-        const finalFiltered = filtered.filter(el => {
-            if ((el.type || '').toLowerCase() !== 'image') return true;
-            if (el.displayId === 'photo_1' && hasNamedPhoto) return false;
-            const idLower = (el.id || el.displayId || '').toLowerCase();
-            if (protectedIds.size && protectedIds.has(idLower)) return false;
-            return true;
-        });
-        // Reassign z based on DOM traversal order to match source stacking
-        finalFiltered.forEach((el, idx) => {
-            el.z = idx;
-        });
-
-        elems.length = 0;
-        finalFiltered.forEach(el => elems.push(el));
-
-        if (elems.length) {
-            // Debug aid: log imported element ids/types to verify naming and presence
-            if (window?.HOA_CONFIG?.debug) {
-                try {
-                    console.info('Cover import elements', elems.map(el => ({
-                        id: el.id,
-                        displayId: el.displayId,
-                        type: el.type,
-                        parentId: el.parentId
-                    })));
-                } catch (_e) {}
-            }
-            coverBuilderState.elements = normalizeCoverElements(elems);
-            coverBuilderState.selectedIds = [elems[0].id];
-            coverBuilderState.selectedId = elems[0].id;
-            if (fontCandidates.size) {
-                coverBuilderState.fontFamilies = Array.from(fontCandidates);
-            }
-            await applyCoverTextFromDialog();
-            await maybeApplyAccentPaletteToElements();
-            pushCoverHistory();
-        }
-    }
-
-    // Gather font families from the SVG document for dropdown suggestions
-    const fontCandidates = new Set();
-
-    function addFontFamilyCandidate(fam) {
-        const f = normalizeFontFamilyName((fam || '').trim());
-        if (!f) return;
-        fontCandidates.add(f.replace(/['"]/g, ''));
-    }
-
-    function nudgeCoverZ(delta) {
-        const ids = Array.isArray(coverBuilderState.selectedIds) && coverBuilderState.selectedIds.length ? coverBuilderState.selectedIds : (coverBuilderState.selectedId ? [coverBuilderState.selectedId] : []);
-        if (!ids.length) return;
-        pushCoverHistory();
-        const targets = coverBuilderState.elements.filter(e => ids.includes(e.id) && !e.locked);
-        if (!targets.length) {
-            alert('This element is locked. Unlock it to make changes.');
-            return;
-        }
-        targets.forEach(el => {
-            el.z = (el.z || 0) + delta;
-        });
-        renderCoverElementList();
-        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
-        pushCoverHistory();
-    }
-
-    function nextElementId(prefix) {
-        const existing = (coverBuilderState.elements || []).map(e => e.id || '');
-        let maxN = 0;
-        existing.forEach(id => {
-            const m = id.match(new RegExp('^' + prefix + '_(\\d+)$'));
-            if (m) {
-                const n = parseInt(m[1], 10);
-                if (Number.isFinite(n) && n > maxN) maxN = n;
-            }
-        });
-        return `${prefix}_${maxN + 1}`;
-    }
-
     // Insert a new element at the front of the array so it receives the highest z after normalization
-    function insertCoverElementAtTop(newEl, selectId) {
-        coverBuilderState.elements = [newEl, ...(coverBuilderState.elements || [])];
-        coverBuilderState.selectedIds = [selectId || newEl.id];
-        coverBuilderState.selectedId = selectId || newEl.id;
-        renderCoverElementList();
-        if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
-    }
 
-    function addCoverImageElement() {
-        const id = nextElementId('image');
-        const newEl = {
-            id,
-            displayId: id,
-            type: 'image',
-            x: 200,
-            y: 200,
-            width: 400,
-            height: 300,
-            opacity: 1,
-            z: (coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 0),
-            imagePath: '',
-            baseWidth: 400,
-            baseHeight: 300,
-            scale: 1,
-            visible: true
-        };
-        insertCoverElementAtTop(newEl, id);
-        openCoverImageBrowser(id);
-        pushCoverHistory();
-    }
-
-    function ensureUserPhotoElement() {
-        const existing = coverBuilderState.elements.find(e => e.id === 'photo_user');
-        if (existing) return existing.id;
-        let frame = coverBuilderState.photoFrame;
-        // Fallback: synthesize a frame from saved photoHref dimensions so local templates remain editable
-        if (!frame || !Number.isFinite(frame.width) || !Number.isFinite(frame.height)) {
-            if (coverBuilderState.photoHref || coverBuilderState.photoLocalPath) {
-                const bg = coverBuilderState.background;
-                frame = {
-                    x: 0,
-                    y: 0,
-                    width: bg?.width || 800,
-                    height: bg?.height || 1100,
-                    intrinsicWidth: bg?.width || 800,
-                    intrinsicHeight: bg?.height || 1100,
-                    originalTransform: ''
-                };
-                coverBuilderState.photoFrame = frame;
-            }
-        }
-        if (!frame || !Number.isFinite(frame.width) || !Number.isFinite(frame.height)) {
-            alert('This cover template does not define a replaceable photo frame.');
-            return null;
-        }
-        const zTop = coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 0;
-        const imgEl = {
-            id: 'photo_user',
-            displayId: 'photo_1 (background)',
-            type: 'image',
-            x: frame.x,
-            y: frame.y,
-            width: frame.width || frame.intrinsicWidth || 400,
-            height: frame.height || frame.intrinsicHeight || 300,
-            baseWidth: frame.width || frame.intrinsicWidth || 400,
-            baseHeight: frame.height || frame.intrinsicHeight || 300,
-            opacity: 1,
-            z: zTop,
-            imagePath: coverBuilderState.photoHref || '',
-            scale: 1,
-            parentId: frame.parentId || null,
-            visible: true,
-            isBackgroundProxy: true,
-            targetPhotoId: coverBuilderState.photoId || 'photo_x5F_1'
-        };
-        insertCoverElementAtTop(imgEl, 'photo_user');
-        ensureCoverElementBases(imgEl);
-        return 'photo_user';
-    }
-
-    function changeCoverPhoto() {
-        const targetId = ensureUserPhotoElement();
-        if (!targetId) return;
-        coverBuilderState.photoTargetId = targetId;
-        toggleInlineCoverPhotoChooser(true);
-        refreshInlineCoverPhotoChooser();
-    }
-
-    function toggleInlineCoverPhotoChooser(show) {
-        const panel = document.getElementById('coverInlinePhotoChooser');
-        if (!panel) return;
-        panel.style.display = show ? 'block' : 'none';
-    }
-
-    function renderInlineCoverPhotoChooserItems(items = []) {
-        const grid = document.getElementById('coverInlinePhotoChooserGrid');
-        if (!grid) return;
-        if (!Array.isArray(items) || items.length === 0) {
-            grid.innerHTML = '<div style="padding:12px; color:#666; font-size:0.85em;">No images found in images-md.</div>';
-            return;
-        }
-
-        const html = items.map((item) => {
-            const name = String(item.name || 'image');
-            const safeName = name.replace(/"/g, '&quot;');
-            const safePath = String(item.path || '').replace(/"/g, '&quot;');
-            const safeUrl = String(item.url || '').replace(/"/g, '&quot;');
-            return `
-                <button type="button" class="btn btn-light" title="${safeName}" onclick="selectInlineCoverPhoto('${safePath}', '${safeName}', '${safeUrl}')"
-                        style="text-align:left; border:1px solid #ddd; border-radius:4px; padding:6px; background:#fff; cursor:pointer;">
-                    <div style="width:100%; height:64px; border:1px solid #eee; border-radius:3px; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#fafafa;">
-                        <img src="${safeUrl}" alt="${safeName}" style="max-width:100%; max-height:100%; object-fit:contain;" />
-                    </div>
-                    <div style="font-size:11px; color:#333; margin-top:4px; word-break:break-word;">${safeName}</div>
-                </button>
-            `;
-        }).join('');
-
-        grid.innerHTML = `<div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(120px, 1fr)); gap:8px;">${html}</div>`;
-    }
-
-    async function refreshInlineCoverPhotoChooser() {
-        const grid = document.getElementById('coverInlinePhotoChooserGrid');
-        if (!grid) return;
-        grid.innerHTML = '<div style="padding:10px; color:#666; font-size:0.85em;">Loading images...</div>';
-
-        try {
-            const fileUtilsUrl = (window.HOA_CONFIG && window.HOA_CONFIG.url_path_file_utils) ? window.HOA_CONFIG.url_path_file_utils : '<?php echo $url_path_file_utils; ?>';
-            const isAuthorMode = (localStorage.getItem('isAuthorMode') || '').toLowerCase() === 'true';
-            const selection = typeof getLastPublicationSelection === 'function' ? getLastPublicationSelection() : null;
-            const pubFolder = selection?.publicationName || null;
-            const authorId = window.HOA_CONFIG?.session?.authorId || window.HOA_CONFIG?.session?.uid || (typeof getAuthorID === 'function' ? getAuthorID() : null) || (typeof COVER_SESSION_USER_ID !== 'undefined' ? COVER_SESSION_USER_ID : null);
-            const assnId = (fields && fields.assn_ID && fields.assn_ID.value) ? fields.assn_ID.value : (typeof getAssnID === 'function' ? getAssnID() : '');
-            const userId = isAuthorMode ? authorId : assnId;
-
-            const imagesPath = (pubFolder ? `${pubFolder}/images-md/` : 'images-md/');
-            const list = await getFileList(userId, imagesPath);
-            const files = Array.isArray(list?.files) ? list.files : [];
-            const imageFiles = files.filter(f => {
-                const nm = String(f?.name || '').toLowerCase();
-                return nm && !nm.startsWith('.') && /\.(png|jpg|jpeg|gif|webp|svg)$/i.test(nm);
-            });
-
-            const items = imageFiles.map(f => {
-                const fullPath = imagesPath + f.name;
-                const url = `${fileUtilsUrl}?action=getFile&assn_ID=${encodeURIComponent(userId || '')}&path=${encodeURIComponent(fullPath)}`;
-                return {
-                    name: f.name,
-                    path: fullPath,
-                    url,
-                };
-            });
-
-            renderInlineCoverPhotoChooserItems(items);
-        } catch (err) {
-            grid.innerHTML = `<div style="padding:10px; color:#b00; font-size:0.85em;">Unable to load images: ${err.message}</div>`;
-        }
-    }
-
-    async function selectInlineCoverPhoto(absPath, fileName, href) {
-        const targetId = coverBuilderState.photoTargetId || ensureUserPhotoElement();
-        const el = coverBuilderState.elements.find(e => e.id === targetId);
-        if (!el) return;
-
-        const lower = String(href || '').toLowerCase();
-        if (lower.endsWith('.svg')) {
-            const converted = await convertSvgImageToShape(el, href);
-            if (!converted) {
-                el.imagePath = href;
-            }
-        } else {
-            el.imagePath = href;
-        }
-
-        coverBuilderState.photoHref = href;
-        coverBuilderState.photoLocalPath = absPath;
-        coverRebuildBackgroundSvg(href, el, 'change-photo-inline');
-        renderCoverOverlay(coverBuilderState.background);
-        renderCoverElementList();
-        pushCoverHistory();
-        toggleInlineCoverPhotoChooser(false);
-    }
-
-    function addCoverTextElement(inheritCurrentFont = false) {
-        const id = nextElementId('text');
-        const fontFam = inheritCurrentFont ? (document.getElementById('coverInputFontFamily')?.value || '') : '';
-        const fontWeightVal = inheritCurrentFont ? (document.getElementById('coverInputFontWeight')?.value || '400') : '400';
-        const fontStyleVal = inheritCurrentFont ? (document.getElementById('coverInputFontStyle')?.value || 'normal') : 'normal';
-        const newEl = {
-            id,
-            displayId: id,
-            type: 'text',
-            text: 'New Text',
-            x: 160,
-            y: 160,
-            width: 200,
-            height: 40,
-            baseWidth: 200,
-            baseHeight: 40,
-            color: getElementValue('modal_accentColor') || ACCENT_DEFAULT,
-            opacity: 1,
-            z: (coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 1),
-            font: {
-                family: fontFam,
-                weight: normalizeFontWeightValue(fontWeightVal),
-                style: fontStyleVal,
-                size: 24
-            },
-            visible: true
-        };
-        if (fontFam) {
-            ensureFallbackFontsFromFamilies([fontFam]);
-        }
-        insertCoverElementAtTop(newEl, id);
-        pushCoverHistory();
-    }
-
-    function addCoverRectElement() {
-        const id = nextElementId('rect');
-        const newEl = {
-            id,
-            displayId: id,
-            type: 'shape',
-            shape: 'rect',
-            x: 140,
-            y: 140,
-            width: 180,
-            height: 120,
-            baseWidth: 180,
-            baseHeight: 120,
-            color: getElementValue('modal_accentColor') || ACCENT_DEFAULT,
-            fill: getElementValue('modal_accentColor') || ACCENT_DEFAULT,
-            stroke: 'none',
-            strokeWidth: 0,
-            opacity: 1,
-            visible: true,
-            rotation: 0,
-            z: (coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 1)
-        };
-        insertCoverElementAtTop(newEl, id);
-        pushCoverHistory();
-    }
-
-    function addCoverLineElement() {
-        const id = nextElementId('line');
-        const newEl = {
-            id,
-            displayId: id,
-            type: 'shape',
-            shape: 'line',
-            x: 160,
-            y: 200,
-            width: 240,
-            height: 2,
-            baseWidth: 240,
-            baseHeight: 2,
-            color: 'transparent',
-            fill: 'transparent',
-            stroke: '#333333',
-            strokeWidth: 2,
-            opacity: 1,
-            visible: true,
-            rotation: 0,
-            z: (coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 1)
-        };
-        insertCoverElementAtTop(newEl, id);
-        pushCoverHistory();
-    }
-
-    function addCoverRightTriangleElement() {
-        const id = nextElementId('triangle');
-        const w = 180;
-        const h = 140;
-        const x = 180;
-        const y = 180;
-        const pts = [{
-            x: x,
-            y: y + h
-        }, {
-            x: x,
-            y: y
-        }, {
-            x: x + w,
-            y: y + h
-        }];
-        const newEl = {
-            id,
-            displayId: id,
-            type: 'shape',
-            shape: 'polygon',
-            points: pts,
-            basePoints: pts.map(p => ({
-                ...p
-            })),
-            x,
-            y,
-            width: w,
-            height: h,
-            baseWidth: w,
-            baseHeight: h,
-            color: getElementValue('modal_accentColor') || ACCENT_DEFAULT,
-            fill: getElementValue('modal_accentColor') || ACCENT_DEFAULT,
-            stroke: '#333333',
-            strokeWidth: 1,
-            opacity: 1,
-            visible: true,
-            rotation: 0,
-            z: (coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 1)
-        };
-        insertCoverElementAtTop(newEl, id);
-        pushCoverHistory();
-    }
-
-    function addCoverCircleElement() {
-        const id = nextElementId('circle');
-        const size = 160;
-        const x = 200;
-        const y = 200;
-        const newEl = {
-            id,
-            displayId: id,
-            type: 'shape',
-            shape: 'ellipse',
-            x,
-            y,
-            width: size,
-            height: size,
-            baseWidth: size,
-            baseHeight: size,
-            color: getElementValue('modal_accentColor') || ACCENT_DEFAULT,
-            fill: getElementValue('modal_accentColor') || ACCENT_DEFAULT,
-            stroke: '#333333',
-            strokeWidth: 1,
-            opacity: 1,
-            visible: true,
-            rotation: 0,
-            z: (coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 1)
-        };
-        insertCoverElementAtTop(newEl, id);
-        pushCoverHistory();
-    }
-
-    function addCoverOvalElement() {
-        const id = nextElementId('oval');
-        const w = 220;
-        const h = 140;
-        const x = 180;
-        const y = 220;
-        const newEl = {
-            id,
-            displayId: id,
-            type: 'shape',
-            shape: 'ellipse',
-            x,
-            y,
-            width: w,
-            height: h,
-            baseWidth: w,
-            baseHeight: h,
-            color: getElementValue('modal_accentColor') || ACCENT_DEFAULT,
-            fill: getElementValue('modal_accentColor') || ACCENT_DEFAULT,
-            stroke: '#333333',
-            strokeWidth: 1,
-            opacity: 1,
-            visible: true,
-            rotation: 0,
-            z: (coverBuilderState.elements.length ? Math.max(...coverBuilderState.elements.map(e => e.z || 0)) + 1 : 1)
-        };
-        insertCoverElementAtTop(newEl, id);
-        pushCoverHistory();
-    }
-
-    function addSelectedCoverElement() {
-        const select = document.getElementById('coverAddElementSelect');
-        const val = (select && select.value) || 'image';
-        if (val === 'text') {
-            return addCoverTextElement(true);
-        }
-        if (val === 'image') return addCoverImageElement();
-        if (val === 'line') return addCoverLineElement();
-        if (val === 'rect') return addCoverRectElement();
-        if (val === 'triangle') return addCoverRightTriangleElement();
-        if (val === 'circle') return addCoverCircleElement();
-        if (val === 'oval') return addCoverOvalElement();
-    }
-
-    async function convertSvgImageToShape(el, svgUrl) {
-        if (!el || !svgUrl || !svgUrl.toLowerCase().endsWith('.svg')) return false;
-        try {
-            const resp = await fetch(svgUrl, {
-                credentials: 'same-origin'
-            });
-            if (!resp.ok) return false;
-            const text = await resp.text();
-            const parser = new DOMParser();
-            const doc = parser.parseFromString(text, 'image/svg+xml');
-            const pathNode = doc.querySelector('path');
-            if (!pathNode) return false;
-
-            // Clone into a live SVG to compute bbox
-            const tmpSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-            tmpSvg.setAttribute('style', 'position:absolute; visibility:hidden; width:0; height:0;');
-            const imported = document.importNode(pathNode, true);
-            tmpSvg.appendChild(imported);
-            document.body.appendChild(tmpSvg);
-            let bb = null;
-            try {
-                bb = imported.getBBox();
-            } catch (_e) {}
-            document.body.removeChild(tmpSvg);
-
-            const d = imported.getAttribute('d') || pathNode.getAttribute('d') || '';
-            if (!d) return false;
-            const fillAttr = imported.getAttribute('fill') || pathNode.getAttribute('fill');
-            const fill = (fillAttr && fillAttr.toLowerCase() === 'none') ? '#1c75bc' : (fillAttr || '#1c75bc');
-            const vbParts = (doc.documentElement.getAttribute('viewBox') || '').split(/\s+/).map(Number);
-            const vbW = vbParts.length === 4 ? vbParts[2] : null;
-            const vbH = vbParts.length === 4 ? vbParts[3] : null;
-            const width = vbW || bb?.width || Number(el.width) || 100;
-            const height = vbH || bb?.height || Number(el.height) || 100;
-
-            el.type = 'shape';
-            el.shape = 'path';
-            el.pathData = d;
-            el.imagePath = '';
-            el.color = el.fill || fill || '#000000';
-            el.fill = el.color;
-            el.stroke = 'none';
-            el.width = width;
-            el.height = height;
-            el.pathViewW = vbW || bb?.width || width || 1;
-            el.pathViewH = vbH || bb?.height || height || 1;
-            el.aspectRatio = (el.pathViewW && el.pathViewH) ? (el.pathViewH / el.pathViewW) : (height && width ? (height / width) : null);
-            el.baseWidth = el.baseWidth && el.baseWidth > 0 ? el.baseWidth : el.pathViewW;
-            el.baseHeight = el.baseHeight && el.baseHeight > 0 ? el.baseHeight : el.pathViewH;
-            return true;
-        } catch (err) {
-            console.warn('convertSvgImageToShape failed', err);
-            return false;
-        }
-    }
-
-    function coverRebuildBackgroundSvg(newPhotoHref, proxyEl = null, reason = 'unknown') {
-        if (!window._coverOriginalSvgText) {
-            console.log('cover photo swap aborted: no cached svg');
-            return;
-        }
-        const fallbackHref = proxyEl?.imagePath || coverBuilderState.photoHref || coverBuilderState.background?.imageAbsHref || coverBuilderState.background?.dataUrl || '';
-        const activeHref = newPhotoHref || coverBuilderState.photoHref || fallbackHref;
-        if (!activeHref) {
-            console.warn('cover photo swap aborted: no photo href available');
-            return;
-        }
-        // Skip redundant rebuilds if href and frame match last applied
-        const cache = coverBuilderState.photoSwapCache;
-        if (cache && cache.href === activeHref && proxyEl) {
-            const sameBox = cache.x === proxyEl.x && cache.y === proxyEl.y && cache.w === proxyEl.width && cache.h === proxyEl.height;
-            if (sameBox) {
-                if (window?.HOA_CONFIG?.debug) {
-                    console.debug('cover photo swap skipped (no changes)', {
-                        href: activeHref,
-                        reason,
-                        box: {
-                            x: proxyEl.x,
-                            y: proxyEl.y,
-                            w: proxyEl.width,
-                            h: proxyEl.height
-                        }
-                    });
-                }
-                return;
-            }
-        }
-        coverBuilderState.photoHref = activeHref;
-        // Debug logging can be noisy; keep it concise
-        if (window?.HOA_CONFIG?.debug) {
-            console.debug('cover photo swap start', {
-                href: activeHref,
-                reason,
-                box: proxyEl ? {
-                    x: proxyEl.x,
-                    y: proxyEl.y,
-                    w: proxyEl.width,
-                    h: proxyEl.height
-                } : null
-            });
-        }
-        const doc = new DOMParser().parseFromString(window._coverOriginalSvgText, 'image/svg+xml');
-
-        // Remove template placeholder text so only evaluated overlays show
-        ['Title', 'Subtitle', 'Date'].forEach(id => {
-            const n = doc.getElementById(id);
-            if (n && n.parentNode) n.parentNode.removeChild(n);
-        });
-        doc.querySelectorAll('text').forEach(n => {
-            const t = (n.textContent || '').trim();
-            if (t === 'Title' || t === 'Subtitle' || t === 'Date') {
-                if (n.parentNode) n.parentNode.removeChild(n);
-            }
-        });
-
-        // Swap photo href on known ids (case/format resilient)
-        const targetId = coverBuilderState.photoId || 'photo_x5F_1';
-        const idCandidates = [
-            targetId,
-            'photo_x5F_1',
-            'photo_x5f_1',
-            'photo_1',
-            'photo-1',
-            'photo'
-        ];
-        const photoNodes = [];
-        const seen = new Set();
-        idCandidates.forEach((id) => {
-            const node = doc.getElementById(id);
-            if (node && node.tagName && node.tagName.toLowerCase() === 'image' && !seen.has(node)) {
-                seen.add(node);
-                photoNodes.push(node);
-            }
-        });
-
-        // Fallback: if no known id exists, use the first image element so selected
-        // photo still applies rather than leaving broken template href/questionmark.
-        if (!photoNodes.length) {
-            const firstImage = doc.querySelector('image');
-            if (firstImage) {
-                photoNodes.push(firstImage);
-                if (!coverBuilderState.photoId) {
-                    coverBuilderState.photoId = firstImage.getAttribute('id') || 'photo_1';
-                }
-            }
-        }
-
-        if (!photoNodes.length) {
-            console.warn('cover photo swap aborted: no image nodes found in svg');
-            return;
-        }
-
-        photoNodes.forEach(img => {
-            img.setAttributeNS('http://www.w3.org/1999/xlink', 'href', activeHref);
-            img.setAttribute('href', activeHref);
-            if (img.hasAttribute('xlink:href')) {
-                img.setAttribute('xlink:href', activeHref);
-            }
-            if ((img.getAttribute('href') || '').startsWith('data:')) {
-                img.setAttribute('href', activeHref);
-            }
-
-            // If a proxy element is provided, map its position/size to the background photo
-            if (proxyEl) {
-                const px = Number(proxyEl.x) || 0;
-                const py = Number(proxyEl.y) || 0;
-                let pw = Number(proxyEl.width) || (coverBuilderState.photoFrame?.width) || (coverBuilderState.photoFrame?.intrinsicWidth) || 400;
-                let ph = Number(proxyEl.height) || (coverBuilderState.photoFrame?.height) || (coverBuilderState.photoFrame?.intrinsicHeight) || 300;
-                if (!Number.isFinite(proxyEl.baseWidth) || proxyEl.baseWidth <= 0) proxyEl.baseWidth = pw;
-                if (!Number.isFinite(proxyEl.baseHeight) || proxyEl.baseHeight <= 0) proxyEl.baseHeight = ph;
-                if (pw > 0 && ph > 0) {
-                    img.setAttribute('width', pw);
-                    img.setAttribute('height', ph);
-                    img.setAttribute('x', px);
-                    img.setAttribute('y', py);
-                    img.removeAttribute('transform');
-
-                    // Keep proxy in sync with what we applied
-                    proxyEl.width = pw;
-                    proxyEl.height = ph;
-                    proxyEl.x = px;
-                    proxyEl.y = py;
-                }
-            }
-        });
-
-        const svgString = new XMLSerializer().serializeToString(doc.documentElement);
-        const dataUrl = 'data:image/svg+xml;utf8,' + encodeURIComponent(svgString);
-
-        // Keep cached original in sync so subsequent rebuilds start from latest positions
-        window._coverOriginalSvgText = svgString;
-
-        // Keep background state in sync so overlay uses the updated photo
-        if (coverBuilderState.background) {
-            const nextVersion = (coverBuilderState.background.version || 0) + 1;
-            coverBuilderState.background = Object.assign({}, coverBuilderState.background, {
-                dataUrl,
-                svgDoc: doc,
-                imageAbsHref: activeHref || coverBuilderState.background.imageAbsHref || null,
-                imageDataUrl: null, // will be (re)inlined during merge
-                version: nextVersion
-            });
-        }
-
-        // Cache last applied photo swap to prevent redundant rebuilds on click
-        if (proxyEl) {
-            coverBuilderState.photoSwapCache = {
-                href: activeHref,
-                x: proxyEl.x,
-                y: proxyEl.y,
-                w: proxyEl.width,
-                h: proxyEl.height,
-                version: coverBuilderState.background?.version || 0,
-                reason
-            };
-        }
-
-        // Force the live <object> to reload the updated SVG immediately so the photo tracks the proxy on first drag
-        try {
-            const obj = document.querySelector('#coverBuilderPreview object');
-            if (obj && coverBuilderState.background) {
-                const ver = coverBuilderState.background.version || 0;
-                obj.data = `${coverBuilderState.background.dataUrl}#v=${ver}`;
-            }
-        } catch (_e) {}
-
-        // Keep photoFrame aligned with latest proxy/image box
-        if (proxyEl) {
-            coverBuilderState.photoFrame = {
-                x: proxyEl.x,
-                y: proxyEl.y,
-                width: proxyEl.width,
-                height: proxyEl.height,
-                intrinsicWidth: proxyEl.baseWidth || proxyEl.width,
-                intrinsicHeight: proxyEl.baseHeight || proxyEl.height
-            };
-        }
-
-        if (window.coverCanvas) {
-            window.coverCanvas.setBackgroundImage(
-                dataUrl,
-                () => {
-                    window.coverCanvas.renderAll();
-                }, {
-                    crossOrigin: 'anonymous',
-                    originX: 'left',
-                    originY: 'top'
-                }
-            );
-        }
-        if (window?.HOA_CONFIG?.debug) {
-            console.debug('cover photo swap done');
-        }
-    }
-
-    async function openCoverImageBrowser(targetId) {
+    async function openCoverImageBrowser(targetId, editor = publicationCoverEditor) {
+        const isCurrent = editor.sessionGuard();
         if (!targetId) return;
         if (typeof showImageSelectionDialog !== 'function') {
             alert('Image picker is unavailable. Please upload/select images from the images-md folder via the editor and try again.');
@@ -17866,7 +14711,7 @@
         const fileUtilsUrl = (window.HOA_CONFIG && window.HOA_CONFIG.url_path_file_utils) ? window.HOA_CONFIG.url_path_file_utils : '<?php echo $url_path_file_utils; ?>';
 
         // Mode-aware ids and picker path
-        const isAuthorMode = (localStorage.getItem('isAuthorMode') || '').toLowerCase() === 'true';
+        const isAuthorMode = (HOAWorkspaceStorage.getItem('isAuthorMode') || '').toLowerCase() === 'true';
         const selection = typeof getLastPublicationSelection === 'function' ? getLastPublicationSelection() : null;
         const pubFolder = selection?.publicationName || null;
         const authorId = window.HOA_CONFIG?.session?.authorId || window.HOA_CONFIG?.session?.uid || (typeof getAuthorID === 'function' ? getAuthorID() : null) || (typeof COVER_SESSION_USER_ID !== 'undefined' ? COVER_SESSION_USER_ID : null);
@@ -17879,39 +14724,51 @@
             window.coverPhotoPickerPath = `${pubFolder}/${imagesFolder}/`;
         } else if (userId) {
             // pubFolder not resolved: fall back to currentPath so the picker can still open.
-            const currentStoredPath = localStorage.getItem('currentPath') || '';
+            const currentStoredPath = HOAWorkspaceStorage.getItem('currentPath') || '';
             window.coverPhotoPickerPath = currentStoredPath || 'images-md/';
         }
 
         const desiredPath = window.coverPhotoPickerPath || null;
-        const prevPath = desiredPath ? localStorage.getItem('currentPath') : null;
-        const prevPathFile = desiredPath ? localStorage.getItem('currentPathFile') : null;
+        const prevPath = desiredPath ? HOAWorkspaceStorage.getItem('currentPath') : null;
+        const prevPathFile = desiredPath ? HOAWorkspaceStorage.getItem('currentPathFile') : null;
         if (desiredPath) {
-            localStorage.setItem('currentPath', desiredPath);
-            localStorage.setItem('currentPathFile', desiredPath);
+            HOAWorkspaceStorage.setItem('currentPath', desiredPath);
+            HOAWorkspaceStorage.setItem('currentPathFile', desiredPath);
         }
 
-        window.imagePickerOverride = async ({
+        let pickerActive = true;
+        const restorePickerState = () => {
+            pickerActive = false;
+            if (window.imagePickerOverride && window.imagePickerOverride !== onImageSelected) return;
+            if (desiredPath) {
+                if (prevPath !== null) HOAWorkspaceStorage.setItem('currentPath', prevPath);
+                else HOAWorkspaceStorage.removeItem('currentPath');
+                if (prevPathFile !== null) HOAWorkspaceStorage.setItem('currentPathFile', prevPathFile);
+                else HOAWorkspaceStorage.removeItem('currentPathFile');
+            }
+            window.imagePickerOverride = null;
+            window.coverPhotoPickerPath = null;
+        };
+        const onImageSelected = async ({
             relativePath,
             fileName,
             absolutePath
         }) => {
-            const el = coverBuilderState.elements.find(e => e.id === targetId);
+            const el = pickerActive && isCurrent() ? editor.state.elements.find(e => e.id === targetId) : null;
             if (!el) {
-                if (desiredPath) {
-                    if (prevPath !== null) localStorage.setItem('currentPath', prevPath);
-                    else localStorage.removeItem('currentPath');
-                    if (prevPathFile !== null) localStorage.setItem('currentPathFile', prevPathFile);
-                    else localStorage.removeItem('currentPathFile');
-                }
+                restorePickerState();
                 return true;
             }
             const absPath = absolutePath || relativePath;
-            const href = `${fileUtilsUrl}?action=getFile&assn_ID=${encodeURIComponent(userId || '')}&path=${encodeURIComponent(absPath)}`;
+            const href = hoaRequestUrl(`${fileUtilsUrl}?action=getFile&assn_ID=${encodeURIComponent(userId || '')}&path=${encodeURIComponent(absPath)}`);
             const photoUrlForBg = href; // use served URL so author/userfile paths resolve correctly
             const lower = href.toLowerCase();
             if (lower.endsWith('.svg')) {
-                const converted = await convertSvgImageToShape(el, href);
+                const converted = await editor.actions.convertSvgImageToShape(el, href);
+                if (!pickerActive || !isCurrent()) {
+                    restorePickerState();
+                    return true;
+                }
                 if (!converted) {
                     // fallback to normal image if conversion fails
                     el.imagePath = href;
@@ -17920,8 +14777,8 @@
                 el.imagePath = href;
             }
             // Remember local path for compose_cover to resolve without file_utils
-            coverBuilderState.photoHref = href;
-            coverBuilderState.photoLocalPath = absPath;
+            editor.state.photoHref = href;
+            editor.state.photoLocalPath = absPath;
             if (window?.HOA_CONFIG?.debug) {
                 console.debug('cover photo picker selected', {
                     href,
@@ -17930,20 +14787,14 @@
                 });
             }
             // If this is the photo swap path, rebuild background directly (serve URL used here)
-            coverRebuildBackgroundSvg(href, el, 'change-photo');
-            renderCoverOverlay(coverBuilderState.background);
-            renderCoverElementList();
-            pushCoverHistory();
-            if (desiredPath) {
-                if (prevPath !== null) localStorage.setItem('currentPath', prevPath);
-                else localStorage.removeItem('currentPath');
-                if (prevPathFile !== null) localStorage.setItem('currentPathFile', prevPathFile);
-                else localStorage.removeItem('currentPathFile');
-            }
-            window.imagePickerOverride = null;
-            window.coverPhotoPickerPath = null;
+            editor.actions.coverRebuildBackgroundSvg(href, el, 'change-photo');
+            editor.actions.renderCoverOverlay(editor.state.background);
+            editor.actions.renderCoverElementList();
+            editor.actions.pushCoverHistory();
+            restorePickerState();
             return true;
         };
+        window.imagePickerOverride = onImageSelected;
 
         // Prevent double dialogs
         if (typeof imageDialogInProgress !== 'undefined') {
@@ -17951,7 +14802,8 @@
         }
         window.imagePickerForceModal = true;
         try {
-            await showImageSelectionDialog();
+            const opened = await showImageSelectionDialog(null, { onClose: restorePickerState });
+            if (opened === false) restorePickerState();
         } finally {
             window.imagePickerForceModal = false;
         }
@@ -17969,37 +14821,6 @@
         return ua.includes('win') || plat.includes('win');
     }
 
-    function populateFontFamilyOptions(families) {
-        const sel = document.getElementById('coverInputFontFamily');
-        if (!sel) return;
-        const allowedFamilies = ['Open Sans', 'Arial', 'Helvetica', 'Times New Roman', 'Georgia', 'Garamond', 'Courier New', 'Verdana'];
-        const allowedSet = new Set(allowedFamilies.map(f => normalizeFontFamilyName(f).toLowerCase()));
-        const seen = new Set();
-        const entries = [];
-
-        const addIfAllowed = (fam) => {
-            const v = normalizeFontFamilyName(fam || '');
-            if (!v) return;
-            const key = v.toLowerCase();
-            if (!allowedSet.has(key)) return;
-            if (seen.has(key)) return;
-            seen.add(key);
-            entries.push(v);
-        };
-
-        (Array.isArray(families) ? families : []).forEach(addIfAllowed);
-        allowedFamilies.forEach(addIfAllowed);
-
-        const current = sel.value;
-        entries.sort((a, b) => a.localeCompare(b, undefined, {
-            sensitivity: 'base'
-        }));
-        sel.innerHTML = entries.map(f => `<option value="${f.replace(/"/g, '&quot;')}">${f}</option>`).join('');
-        if (current && seen.has(current.toLowerCase())) {
-            sel.value = current;
-        }
-    }
-
     async function coverTemplateNameExists(name, scope = (getCoverRuntimeContext().isAuthorMode ? 'author' : 'user')) {
         if (!name) return {
             found: false,
@@ -18008,7 +14829,7 @@
         };
         try {
             const ctx = getCoverRuntimeContext();
-            const resp = await fetch(`${COVER_TEMPLATES_API}?assn_id=${encodeURIComponent(ctx.assnId || '')}`, {
+            const resp = await hoaFetch(`${COVER_TEMPLATES_API}?assn_id=${encodeURIComponent(ctx.assnId || '')}`, {
                 credentials: 'same-origin'
             });
             if (!resp.ok) return {
@@ -18056,13 +14877,15 @@
             });
         }
         try {
-            const bg = coverBuilderState.background;
+            const bg = publicationCoverEditor.state.background;
             if (!bg || !bg.svgDoc) return null; // only SVG templates can be persisted
-            const elements = Array.isArray(coverBuilderState.elements) ? coverBuilderState.elements : [];
+            const currentElements = Array.isArray(publicationCoverEditor.state.elements) ? publicationCoverEditor.state.elements : [];
+            const elements = options.saveMode === 'template' ?
+                publicationCoverEditor.actions.coverElementsForTemplate(currentElements) : currentElements;
             // If an explicit merged SVG was provided, allow save even if elements are empty (e.g., base-only edits)
             if (!elements.length && !mergedSvgOverride) return null;
 
-            const sourceUrl = sourceUrlOverride || (coverBuilderState.background && coverBuilderState.background.sourceUrl) || currentCoverTemplate;
+            const sourceUrl = sourceUrlOverride || (publicationCoverEditor.state.background && publicationCoverEditor.state.background.sourceUrl) || publicationCoverEditor.currentTemplate;
             let mergedSvg = mergedSvgOverride || await buildMergedSvg(bg, elements, true);
             // If we received a merged SVG (e.g., from compose response), still strip template text/shapes
             // to avoid preserving the original Title/Subtitle in the saved file.
@@ -18111,7 +14934,7 @@
             const stamp = `<!-- HOA-Kit cover edited ${new Date().toISOString()} elements=${elements.length} -->\n`;
             const mergedToSave = stamp + mergedSvg.replace(/^<\?xml[^>]*>\s*/i, '');
 
-            const baseName = (sourceUrl || currentCoverTemplate || '').split('/').pop() || 'cover.svg';
+            const baseName = coverFileNameFromUrl(sourceUrl || publicationCoverEditor.currentTemplate || '');
             const outputName = outputNameOverride || nextCoverCopyName(baseName);
             const saveMode = options.saveMode || 'document';
             const publicationName = getLastPublicationSelection()?.publicationName || '';
@@ -18121,7 +14944,8 @@
             if (!forceOverwrite) {
                 const targetScope = options.targetScope || (getCoverRuntimeContext().isAuthorMode ? 'author' : 'user');
                 const exists = await coverTemplateNameExists(outputName, targetScope);
-                const currentBase = (currentCoverTemplate || lastSavedCoverTemplate || '').split('?')[0].split('/').pop() || '';
+                const currentRef = publicationCoverEditor.currentTemplate || publicationCoverEditor.savedTemplate || '';
+                const currentBase = currentRef ? coverFileNameFromUrl(currentRef) : '';
                 const nameClashWithCurrent = currentBase && currentBase.toLowerCase() === outputName.toLowerCase();
                 const shouldPrompt = exists.found || nameClashWithCurrent;
                 if (window?.HOA_CONFIG?.debug) {
@@ -18141,7 +14965,7 @@
                 }
             }
 
-            const resp = await fetch(COVER_SAVE_SVG_API, {
+            const resp = await hoaFetch(COVER_SAVE_SVG_API, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -18174,9 +14998,10 @@
                 });
                 throw new Error((data && data.error) || `HTTP ${resp.status}`);
             }
-            // Update state so subsequent operations reference the saved SVG
-            coverBuilderState.savedSvgUrl = data.url;
-            coverBuilderState.savedSvgPath = data.path;
+            if (saveMode === 'document') {
+                publicationCoverEditor.state.savedSvgUrl = data.url;
+                publicationCoverEditor.state.savedSvgPath = data.path;
+            }
             return {
                 url: data.url,
                 path: data.path
@@ -18195,46 +15020,12 @@
     }
 
     // Minimal overlay serializer fallback (used only if DOM merge somehow drops overlays)
-    function buildOverlaySvgString(elems) {
-        if (!Array.isArray(elems) || !elems.length) return '';
-        const ordered = [...elems].sort((a, b) => (a.z || 0) - (b.z || 0));
-        const esc = (s) => (s || '').toString().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        const parts = ['<g id="hoakit-overlays">'];
-        ordered.forEach(el => {
-            if (!el) return;
-            const x = Number(el.x) || 0;
-            const y = Number(el.y) || 0;
-            const w = Number(el.width) || 0;
-            const h = Number(el.height) || 0;
-            const color = el.color || '#000000';
-            const opacity = el.opacity !== undefined ? el.opacity : 1;
-            const elId = esc(el.displayId || el.id || '');
-            const elZ = el.z != null ? el.z : 0;
-            if (el.type === 'text') {
-                const fs = el.font?.size || 16;
-                const fw = el.font?.weight === 'bold' ? 'bold' : (el.font?.weight || 'normal');
-                const fst = el.font?.style === 'italic' ? 'italic' : (el.font?.style || 'normal');
-                const fam = esc(canonicalizeFontFamilyForSvg(el.font?.family || 'OpenSans') || 'OpenSans');
-                const lines = (el.text || '').toString().split(/\r?\n/);
-                const lineH = fs * 1.2;
-                // SVG text y = baseline; el.y is top-of-box. Offset by +fs so visual top == el.y
-                const tparts = lines.map((ln, idx) => `<tspan x="${x}" y="${y + fs + idx * lineH}">${esc(ln)}</tspan>`).join('');
-                parts.push(`<text id="${elId}" data-z="${elZ}" data-width="${w}" data-height="${h}" fill="${esc(color)}" fill-opacity="${opacity}" font-size="${fs}" font-weight="${fw}" font-style="${fst}" font-family="${fam}">${tparts}</text>`);
-            } else if (el.type === 'image' && el.imagePath) {
-                parts.push(`<image id="${elId}" data-z="${elZ}" href="${esc(el.imagePath)}" x="${x}" y="${y}"${w ? ` width="${w}"` : ''}${h ? ` height="${h}"` : ''} opacity="${opacity}" />`);
-            } else if (el.type === 'shape') {
-                const fill = esc(el.fill || color);
-                parts.push(`<rect id="${elId}" data-z="${elZ}" x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" fill-opacity="${opacity}" />`);
-            }
-        });
-        parts.push('</g>');
-        return parts.join('');
-    }
+
 
     async function verifySavedSvgMatches(url, expectedSvg, outputName) {
         try {
             if (!url || !expectedSvg) return;
-            const resp = await fetch(url + (url.includes('?') ? '&' : '?') + 'cb=' + Date.now(), {
+            const resp = await hoaFetch(url + (url.includes('?') ? '&' : '?') + 'cb=' + Date.now(), {
                 credentials: 'same-origin'
             });
             if (!resp.ok) return;
@@ -18250,549 +15041,6 @@
             });
         } catch (err) {
             console.warn('verifySavedSvgMatches failed', err);
-        }
-    }
-
-    async function buildMergedSvg(bg, elements, stripTemplateText = false) {
-        try {
-            const svgNS = 'http://www.w3.org/2000/svg';
-            const width = Number(bg?.width) || 0;
-            const height = Number(bg?.height) || 0;
-            if (!width || !height) return null;
-
-            const COVER_MERGE_DEBUG = (window?.HOA_CONFIG?.debug || window?.COVER_MERGE_DEBUG) ? true : false;
-            const logCover = COVER_MERGE_DEBUG ? console.log.bind(console) : null;
-            if (logCover) {
-                logCover('cover merge start', {
-                    width,
-                    height,
-                    elementsCount: Array.isArray(elements) ? elements.length : 0,
-                    stripTemplateText
-                });
-            }
-
-            // Track whether background photo should be hidden based on proxy visibility
-            const hideBgImage = Array.isArray(elements) && elements.some(el => (el?.isBackgroundProxy || (el?.id || '').toLowerCase().startsWith('photo_')) && el.visible === false);
-
-            let doc;
-            if (bg?.svgDoc) {
-                doc = bg.svgDoc.cloneNode(true);
-            } else if (bg?.dataUrl) {
-                // Build a fresh SVG using the raster background
-                doc = document.implementation.createDocument(svgNS, 'svg');
-                const root = doc.documentElement;
-                root.setAttribute('xmlns', svgNS);
-                root.setAttribute('xmlns:xlink', 'http://www.w3.org/1999/xlink');
-                root.setAttribute('width', width);
-                root.setAttribute('height', height);
-                root.setAttribute('viewBox', `0 0 ${width} ${height}`);
-                const img = doc.createElementNS(svgNS, 'image');
-                img.setAttribute('href', bg.dataUrl);
-                img.setAttribute('x', 0);
-                img.setAttribute('y', 0);
-                img.setAttribute('width', width);
-                img.setAttribute('height', height);
-                img.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-                root.appendChild(img);
-            } else {
-                return null;
-            }
-
-            const root = doc.documentElement;
-
-            // Inject gentle font fallbacks so dropdown families keep their intended serif/sans/mono character when rasterized
-            (() => {
-                const existing = doc.getElementById('hoakit-font-fallbacks');
-                if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
-                const style = doc.createElementNS(svgNS, 'style');
-                style.setAttribute('id', 'hoakit-font-fallbacks');
-                style.textContent = `
-@font-face { font-family: 'GaramondFallback'; src: local('Garamond'), local('Apple Garamond'), local('EB Garamond'), local('Garamond Premr Pro'), local('GARA'), local('EBGaramond-Regular'), local('Times New Roman'), local('Georgia'); }
-@font-face { font-family: 'OpenSansFallback'; src: local('Open Sans'), local('OpenSans'), local('Arial'), local('Helvetica'); }
-@font-face { font-family: 'ArialFallback'; src: local('Arial'), local('Helvetica'); }
-@font-face { font-family: 'HelveticaFallback'; src: local('Helvetica'), local('Arial'); }
-@font-face { font-family: 'TimesFallback'; src: local('Times New Roman'), local('Times'), local('Georgia'); }
-@font-face { font-family: 'GeorgiaFallback'; src: local('Georgia'), local('Times New Roman'), local('Times'); }
-@font-face { font-family: 'CourierFallback'; src: local('Courier New'), local('Courier'), local('Menlo'), local('Monaco'), local('Consolas'), local('Liberation Mono'); }
-@font-face { font-family: 'VerdanaFallback'; src: local('Verdana'), local('Arial'), local('Helvetica'); }
-
-text[font-family*="Garamond"], tspan[font-family*="Garamond"] {
-    font-family: 'Garamond', 'GaramondFallback', 'Apple Garamond', 'EB Garamond', 'Times New Roman', 'Georgia', serif;
-}
-text[font-family*="Open Sans"], tspan[font-family*="Open Sans"] {
-    font-family: 'Open Sans', 'OpenSansFallback', 'Arial', 'Helvetica', sans-serif;
-}
-text[font-family*="Arial"], tspan[font-family*="Arial"] {
-    font-family: 'Arial', 'ArialFallback', 'Helvetica', sans-serif;
-}
-text[font-family*="Helvetica"], tspan[font-family*="Helvetica"] {
-    font-family: 'Helvetica', 'HelveticaFallback', 'Arial', sans-serif;
-}
-text[font-family*="Times New Roman"], tspan[font-family*="Times New Roman"] {
-    font-family: 'Times New Roman', 'TimesFallback', 'Georgia', serif;
-}
-text[font-family*="Georgia"], tspan[font-family*="Georgia"] {
-    font-family: 'Georgia', 'GeorgiaFallback', 'Times New Roman', 'Times', serif;
-}
-text[font-family*="Courier"], tspan[font-family*="Courier"] {
-    font-family: 'Courier New', 'CourierFallback', 'Courier', 'Menlo', 'Monaco', 'Consolas', monospace;
-}
-text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
-    font-family: 'Verdana', 'VerdanaFallback', 'Arial', 'Helvetica', sans-serif;
-}
-`;
-                // Prefer defs; otherwise prepend to root
-                let defs = root.querySelector('defs');
-                if (!defs) {
-                    defs = doc.createElementNS(svgNS, 'defs');
-                    root.insertBefore(defs, root.firstChild);
-                }
-                defs.appendChild(style);
-            })();
-
-            // Ensure we have a visible background image: prefer inlined data URL, else absolute href; avoid blob/object URLs
-            // Normalize hrefs that may be missing a slash after cover_templates/
-            const normalizeImgHref = (href) => {
-                if (!href) return href;
-                if (/^https?:/i.test(href) || href.startsWith('data:')) return href;
-                return href.replace(/(cover_templates)([^/])/i, '$1/$2');
-            };
-
-            const toAbsolute = (href) => {
-                if (!href) return href;
-                if (/^https?:/i.test(href) || href.startsWith('data:')) return href;
-                try {
-                    return new URL(href.replace(/^\/*/, '/'), window.location.origin).toString();
-                } catch (_e) {
-                    return href;
-                }
-            };
-
-            const candidateHref = (() => {
-                if (coverBuilderState?.photoHref) return coverBuilderState.photoHref;
-                if (coverBuilderState?.photoLocalPath) return coverBuilderState.photoLocalPath;
-                if (bg?.imageAbsHref) return bg.imageAbsHref;
-                return null;
-            })();
-
-            // Do NOT inline the photo; keep original href to preserve clip/group relationships
-            let inlineHref = bg?.imageDataUrl || null;
-            if (!inlineHref && candidateHref) {
-                const raw = candidateHref;
-                const abs = normalizeImgHref(toAbsolute(raw));
-                // Only inline if already a data URL; otherwise leave as external href
-                if (abs.startsWith('data:')) {
-                    inlineHref = abs;
-                }
-            }
-
-            const bgHref = normalizeImgHref(candidateHref || inlineHref || bg?.imageAbsHref || null);
-            const targetId = coverBuilderState?.photoId || 'photo_x5F_1';
-            const images = Array.from(root.querySelectorAll('image'));
-            const basePhotoEl = root.querySelector('#photo_1, #photo-1');
-            const hasBaseImages = images.length > 0 || !!basePhotoEl;
-            const findClipChain = (img) => {
-                let cur = img;
-                while (cur && cur.nodeType === 1) {
-                    const cAttr = cur.getAttribute('clip-path');
-                    if (cAttr) return cAttr;
-                    const cStyle = (cur.getAttribute('style') || '').match(/clip-path\s*:\s*url\([^\)]+\)/i);
-                    if (cStyle && cStyle[0]) return cStyle[0].replace(/.*url\(([^)]+)\).*/, 'url($1)');
-                    cur = cur.parentNode;
-                }
-                return null;
-            };
-            const hasClippedBase = images.some(img => !!findClipChain(img));
-
-            if (logCover) {
-                logCover('cover merge base image state', {
-                    images: images.map(i => ({
-                        id: i.id || '',
-                        clip: findClipChain(i)
-                    })),
-                    basePhotoEl: basePhotoEl ? (basePhotoEl.id || '(no-id)') : null,
-                    hasBaseImages,
-                    hasClippedBase,
-                    bgHref
-                });
-            }
-
-            if (bgHref && images.length) {
-                const pickImage = () => {
-                    const clipped = images.find(img => !!findClipChain(img));
-                    if (clipped) return clipped;
-                    const byId = images.find(img => img.id === targetId);
-                    if (byId) return byId;
-                    return images[0] || null;
-                };
-
-                const img = pickImage();
-                if (img) {
-                    // Update href only; leave clip-path/group intact
-                    img.setAttribute('href', bgHref);
-                    img.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', bgHref);
-                    img.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-                    if (hideBgImage) {
-                        img.setAttribute('opacity', '0');
-                        img.style.opacity = '0';
-                    }
-                    // If no clip chain exists, wrap the image in a group with a known clip-path to restore clipping
-                    const existingClip = findClipChain(img);
-                    if (!existingClip) {
-                        const candidateIds = ['clip_x5f_1', 'clip_1', 'clip-x5f-1', 'clip-1'];
-                        let chosenClip = null;
-                        for (const cid of candidateIds) {
-                            if (doc.getElementById(cid) || root.getElementById(cid)) {
-                                chosenClip = cid;
-                                break;
-                            }
-                        }
-                        if (chosenClip) {
-                            const parent = img.parentNode;
-                            const wrapper = doc.createElementNS(svgNS, 'g');
-                            wrapper.setAttribute('clip-path', `url(#${chosenClip})`);
-                            // Insert wrapper in place of the image
-                            if (parent) {
-                                parent.replaceChild(wrapper, img);
-                            } else {
-                                root.appendChild(wrapper);
-                            }
-                            wrapper.appendChild(img);
-                        }
-                    }
-                }
-            } else if (bgHref && width && height) {
-                const baseImg = doc.createElementNS(svgNS, 'image');
-                baseImg.setAttribute('href', bgHref);
-                baseImg.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', bgHref);
-                baseImg.setAttribute('x', 0);
-                baseImg.setAttribute('y', 0);
-                baseImg.setAttribute('width', width);
-                baseImg.setAttribute('height', height);
-                baseImg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-                if (hideBgImage) {
-                    baseImg.setAttribute('opacity', '0');
-                    baseImg.style.opacity = '0';
-                }
-                root.insertBefore(baseImg, root.firstChild);
-            }
-
-            // Remove any prior injected overlays
-            const old = doc.getElementById('hoakit-overlays');
-            if (old && old.parentNode) old.parentNode.removeChild(old);
-
-            if (stripTemplateText) {
-                removeTemplateTextNodes(doc);
-                hideOriginalTemplateShapes(doc);
-            }
-
-            const overlayGroup = doc.createElementNS(svgNS, 'g');
-            overlayGroup.setAttribute('id', 'hoakit-overlays');
-
-            // Gather clip defs we must promote (e.g., clip_1) before rendering
-            const overlayClipIds = new Set();
-            // Use root-level defs so clips are visible to base images
-            let defsRoot = root.querySelector('defs');
-            if (!defsRoot) {
-                defsRoot = doc.createElementNS(svgNS, 'defs');
-                root.insertBefore(defsRoot, root.firstChild);
-            }
-
-            // Preserve incoming order (already matches DOM traversal); do not resort by z
-            const filteredElements = (() => {
-                if (!hasBaseImages) return elements || [];
-                const blockIds = new Set(['clip_1', 'clip-x5f-1', 'clip_x5f_1', 'clip-1', 'photo-1', 'photo_1', 'photo']);
-                return (elements || []).filter(el => {
-                    if (!el) return false;
-                    const idLower = (el.id || el.displayId || '').toLowerCase();
-                    return !blockIds.has(idLower);
-                });
-            })();
-
-            const ordered = [...filteredElements]
-                // Paint lower z first so higher z overlays draw on top in the merged SVG
-                .sort((a, b) => (a?.z || 0) - (b?.z || 0));
-
-            if (logCover) {
-                logCover('cover merge overlay elements', ordered.map(el => ({
-                    id: el?.id || el?.displayId || '',
-                    type: el?.type,
-                    shape: el?.shape,
-                    kind: el?.kind
-                })));
-            }
-
-            const applyHidden = (node, el) => {
-                if (!node || !el) return;
-                if (el.visible === false || el.visible === 'false' || el.visible === 0 || el.visible === '0') {
-                    node.setAttribute('data-hidden', '1');
-                    node.setAttribute('opacity', '0');
-                }
-            };
-
-            // First pass: promote clip polygons (clip_1 and x5f variants) into clipPath defs; do not render them visibly
-            ordered.forEach(el => {
-                if (!el) return;
-                const type = el.type || 'text';
-                const kind = (el.shape || el.kind || type || '').toLowerCase();
-                if (hasBaseImages) {
-                    // If base has images, ignore overlay clip shapes entirely
-                    return;
-                }
-                if (type === 'shape' && ['clip_1', 'clip-x5f-1', 'clip_x5f_1', 'clip-1'].includes(el.id)) {
-                    const cpId = 'clip_1';
-                    if (!overlayClipIds.has(cpId)) {
-                        const cp = doc.createElementNS(svgNS, 'clipPath');
-                        cp.setAttribute('id', cpId);
-                        const poly = doc.createElementNS(svgNS, 'polygon');
-                        poly.setAttribute('points', el.points || '');
-                        if (el.fill) poly.setAttribute('fill', el.fill);
-                        cp.appendChild(poly);
-                        defsRoot.appendChild(cp);
-                        overlayClipIds.add(cpId);
-                    }
-                }
-            });
-
-            ordered.forEach(el => {
-                if (!el) return;
-                const type = el.type || 'text';
-                const kind = (el.shape || el.kind || type || '').toLowerCase();
-                const idLower = (el.id || el.displayId || '').toLowerCase();
-                if (hasBaseImages && ['clip_1', 'clip-x5f-1', 'clip_x5f_1', 'clip-1', 'photo-1', 'photo_1', 'photo'].includes(idLower)) {
-                    return; // skip overlay clip/photo when base already has clipped image
-                }
-                const x = Number(el.x) || 0;
-                const y = Number(el.y) || 0;
-                const w = Number(el.width) || 0;
-                const h = Number(el.height) || 0;
-                const color = el.color || '#000000';
-                const opacity = el.opacity !== undefined ? el.opacity : 1;
-                const strokeWidth = Number(el.strokeWidth) || 0;
-                const rotation = Number(el.rotation) || 0;
-                const flipX = el.flipX ? -1 : 1;
-                const flipY = el.flipY ? -1 : 1;
-                const fs = el.font?.size || 16;
-                if (type === 'text') {
-                    // Use tspans (Imagick-friendly) with measured word-wrap to mirror Preview
-                    const fw = el.font?.weight === 'bold' ? 'bold' : (el.font?.weight || 'normal');
-                    const fst = el.font?.style === 'italic' ? 'italic' : (el.font?.style || 'normal');
-                    const fam = el.font?.family ? normalizeFontFamilyName(el.font.family) : '';
-                    const lineHeight = fs * 1.2;
-                    const maxWidth = w > 0 ? w : 9999;
-
-                    const ctx = (function() {
-                        if (!buildMergedSvg._wrapCtx) {
-                            const c = document.createElement('canvas');
-                            buildMergedSvg._wrapCtx = c.getContext('2d');
-                        }
-                        return buildMergedSvg._wrapCtx;
-                    })();
-                    const fontFace = `${fw} ${fst} ${fs}px ${fam || 'sans-serif'}`.replace(/\s+/g, ' ').trim();
-                    ctx.font = fontFace;
-
-                    const wrapLines = (text) => {
-                        const words = (text || '').split(/\s+/);
-                        const out = [];
-                        let cur = '';
-                        for (const word of words) {
-                            const candidate = cur ? cur + ' ' + word : word;
-                            const widthCandidate = ctx.measureText(candidate).width;
-                            const widthCur = cur ? ctx.measureText(cur).width : 0;
-                            if (widthCandidate > maxWidth && cur) {
-                                out.push(cur);
-                                cur = word;
-                            } else if (!cur && widthCandidate > maxWidth) {
-                                // single word too long, hard-break
-                                out.push(candidate);
-                                cur = '';
-                            } else {
-                                cur = candidate;
-                            }
-                        }
-                        if (cur) out.push(cur);
-                        return out;
-                    };
-
-                    const rawLines = (el.text || '').split(/\r?\n/);
-                    const wrapped = rawLines.flatMap(line => wrapLines(line));
-
-                    const t = doc.createElementNS(svgNS, 'text');
-                    t.setAttribute('id', el.displayId || el.id || '');
-                    t.setAttribute('data-z', el.z != null ? el.z : 0);
-                    t.setAttribute('data-locked', el.locked ? '1' : '0');
-                    t.setAttribute('data-width', w);
-                    t.setAttribute('data-height', h);
-                    t.setAttribute('fill', color);
-                    t.setAttribute('fill-opacity', opacity);
-                    t.setAttribute('font-size', fs);
-                    t.setAttribute('font-weight', fw);
-                    t.setAttribute('font-style', fst);
-                    if (fam) t.setAttribute('font-family', fam);
-                    wrapped.forEach((ln, idx) => {
-                        const span = doc.createElementNS(svgNS, 'tspan');
-                        span.setAttribute('x', x);
-                        // SVG text y = baseline; el.y is top-of-box. Offset by +fs so visual top == el.y
-                        span.setAttribute('y', y + fs + idx * lineHeight);
-                        span.textContent = ln;
-                        t.appendChild(span);
-                    });
-                    applyHidden(t, el);
-                    overlayGroup.appendChild(t);
-                } else if (type === 'image' && el.imagePath) {
-                    // Skip background proxy elements: they are UI-only helpers and the real
-                    // photo image (with its clip-path) already lives in the base SVG.
-                    if (el.isBackgroundProxy) {
-                        coverRebuildBackgroundSvg(coverBuilderState.photoHref || el.imagePath || '', el, 'export-overlay:image-proxy');
-                        return; // do not add proxy as overlay image
-                    }
-                    // If the base SVG already has at least one image (e.g., the clipped photo), do not add overlay images
-                    if (images && images.length) return;
-                    // Do not add a duplicate photo overlay if we already have a base photo image; overlays should not replace the clipped base
-                    if (el.displayId && el.displayId.toLowerCase().startsWith('photo') && images.length) {
-                        return;
-                    }
-                    // Ensure clipPath defs are present if needed
-                    let overlayDefs = overlayGroup.querySelector('defs');
-                    if (!overlayDefs) {
-                        overlayDefs = doc.createElementNS(svgNS, 'defs');
-                        overlayGroup.insertBefore(overlayDefs, overlayGroup.firstChild);
-                    }
-                    if (el.clipPathDef && el.clipPathId && !overlayDefs.querySelector(`#${el.clipPathId}`)) {
-                        try {
-                            const tmp = new DOMParser().parseFromString(`<svg xmlns="${svgNS}">${el.clipPathDef}</svg>`, 'image/svg+xml');
-                            const cp = tmp.documentElement.firstElementChild;
-                            if (cp) overlayDefs.appendChild(doc.importNode(cp, true));
-                        } catch (_e) {}
-                    }
-                    const imgEl = doc.createElementNS(svgNS, 'image');
-                    imgEl.setAttribute('href', el.imagePath);
-                    imgEl.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', el.imagePath);
-                    imgEl.setAttribute('x', x);
-                    imgEl.setAttribute('y', y);
-                    if (w) imgEl.setAttribute('width', w);
-                    if (h) imgEl.setAttribute('height', h);
-                    imgEl.setAttribute('opacity', opacity);
-                    imgEl.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-                    if (el.clipPath && el.clipPathId) {
-                        imgEl.setAttribute('clip-path', `url(#${el.clipPathId})`);
-                    }
-                    // If clipPathId exists, wrap image in a group that carries clip-path, mirroring source structure
-                    if (el.clipPathId) {
-                        const g = doc.createElementNS(svgNS, 'g');
-                        g.setAttribute('clip-path', `url(#${el.clipPathId})`);
-                        g.appendChild(imgEl);
-                        applyHidden(g, el);
-                        overlayGroup.appendChild(g);
-                    } else {
-                        applyHidden(imgEl, el);
-                        overlayGroup.appendChild(imgEl);
-                    }
-                } else if (type === 'shape') {
-                    const fill = el.fill || color;
-                    const stroke = el.stroke || 'none';
-                    if (el.isBackgroundProxy) {
-                        coverRebuildBackgroundSvg(coverBuilderState.photoHref || el.imagePath || '', el, 'export-overlay:shape-proxy');
-                    }
-                    const makeTransform = (extra = '') => {
-                        const cx = x + w / 2;
-                        const cy = y + h / 2;
-                        const pieces = [
-                            `translate(${cx},${cy})`,
-                            `rotate(${rotation})`,
-                            `scale(${flipX},${flipY})`,
-                            `translate(${-cx},${-cy})`
-                        ];
-                        if (extra) pieces.push(extra);
-                        return pieces.join(' ');
-                    };
-
-                    if (kind === 'ellipse') {
-                        const ell = doc.createElementNS(svgNS, 'ellipse');
-                        ell.setAttribute('id', el.displayId || el.id || '');
-                        ell.setAttribute('data-z', el.z != null ? el.z : 0);
-                        ell.setAttribute('data-locked', el.locked ? '1' : '0');
-                        ell.setAttribute('cx', x + w / 2);
-                        ell.setAttribute('cy', y + h / 2);
-                        ell.setAttribute('rx', w / 2);
-                        ell.setAttribute('ry', h / 2);
-                        ell.setAttribute('fill', fill);
-                        ell.setAttribute('fill-opacity', opacity);
-                        if (stroke !== 'none' && strokeWidth > 0) {
-                            ell.setAttribute('stroke', stroke);
-                            ell.setAttribute('stroke-width', strokeWidth);
-                        }
-                        if (rotation || flipX !== 1 || flipY !== 1) {
-                            ell.setAttribute('transform', makeTransform());
-                        }
-                        applyHidden(ell, el);
-                        overlayGroup.appendChild(ell);
-                    } else if (kind === 'polygon' && Array.isArray(el.points)) {
-                        const poly = doc.createElementNS(svgNS, 'polygon');
-                        poly.setAttribute('id', el.displayId || el.id || '');
-                        poly.setAttribute('data-z', el.z != null ? el.z : 0);
-                        poly.setAttribute('data-locked', el.locked ? '1' : '0');
-                        const pts = el.points.map(p => `${Number(p.x) || 0},${Number(p.y) || 0}`).join(' ');
-                        poly.setAttribute('points', pts);
-                        poly.setAttribute('fill', fill);
-                        poly.setAttribute('fill-opacity', opacity);
-                        if (stroke !== 'none' && strokeWidth > 0) {
-                            poly.setAttribute('stroke', stroke);
-                            poly.setAttribute('stroke-width', strokeWidth);
-                        }
-                        if (rotation || flipX !== 1 || flipY !== 1) {
-                            poly.setAttribute('transform', makeTransform());
-                        }
-                        applyHidden(poly, el);
-                        overlayGroup.appendChild(poly);
-                    } else if (type === 'image' && el.imagePath) {
-                        // If base already has images, ignore overlay photo entirely
-                        if (hasBaseImages) return;
-                        // If no base image, allow a single overlay image and attach clip_1 if present
-                        const imgEl = doc.createElementNS(svgNS, 'image');
-                        imgEl.setAttribute('href', el.imagePath);
-                        imgEl.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', el.imagePath);
-                        imgEl.setAttribute('x', x);
-                        imgEl.setAttribute('y', y);
-                        if (w) imgEl.setAttribute('width', w);
-                        if (h) imgEl.setAttribute('height', h);
-                        imgEl.setAttribute('opacity', opacity);
-                        imgEl.setAttribute('preserveAspectRatio', 'xMidYMid meet');
-                        if (overlayClipIds.has('clip_1') && root.querySelector('clipPath#clip_1')) {
-                            imgEl.setAttribute('clip-path', 'url(#clip_1)');
-                        }
-                        applyHidden(imgEl, el);
-                        overlayGroup.appendChild(imgEl);
-                    } else if (type === 'shape') {
-                        const r = doc.createElementNS(svgNS, 'rect');
-                        r.setAttribute('id', el.displayId || el.id || '');
-                        r.setAttribute('data-z', el.z != null ? el.z : 0);
-                        r.setAttribute('data-locked', el.locked ? '1' : '0');
-                        r.setAttribute('x', x);
-                        r.setAttribute('y', y);
-                        r.setAttribute('width', w);
-                        r.setAttribute('height', h);
-                        r.setAttribute('fill', fill);
-                        r.setAttribute('fill-opacity', opacity);
-                        if (stroke !== 'none' && strokeWidth > 0) {
-                            r.setAttribute('stroke', stroke);
-                            r.setAttribute('stroke-width', strokeWidth);
-                        }
-                        if (rotation || flipX !== 1 || flipY !== 1) {
-                            r.setAttribute('transform', makeTransform());
-                        }
-                        applyHidden(r, el);
-                        overlayGroup.appendChild(r);
-                    }
-                }
-            });
-
-            root.appendChild(overlayGroup);
-            const serializer = new XMLSerializer();
-            return serializer.serializeToString(doc);
-        } catch (err) {
-            console.error('buildMergedSvg failed:', err);
-            return null;
         }
     }
 
@@ -18857,9 +15105,9 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 const jpgPath = swapExt(decodedPath, 'jpg');
                 const pdfPath = swapExt(decodedPath, 'pdf');
                 return {
-                    png: `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(pngPath)}`,
-                    jpg: `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(jpgPath)}`,
-                    pdf: `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(pdfPath)}`
+                    png: hoaRequestUrl(`${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(pngPath)}`),
+                    jpg: hoaRequestUrl(`${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(jpgPath)}`),
+                    pdf: hoaRequestUrl(`${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(pdfPath)}`)
                 };
             }
         } catch (_e) {}
@@ -18875,6 +15123,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
     function toServedCoverUrl(rawUrl, assnOverride = null) {
         if (!rawUrl) return rawUrl;
+        rawUrl = resolveDocumentCoverAssetUrl(rawUrl);
         if (/authorfiles\//i.test(rawUrl) || /userfiles\//i.test(rawUrl) || /path=authorfiles%2F/i.test(rawUrl) || /path=userfiles%2F/i.test(rawUrl)) return rawUrl;
         const ctx = getCoverRuntimeContext();
         try {
@@ -18911,14 +15160,14 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 const pathParam = u.searchParams.get('path');
                 if (pathParam) {
                     const rel = ensureTemplatesPrefixIfAuthor(decodeURIComponent(pathParam));
-                    return `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(rel)}`;
+                    return hoaRequestUrl(`${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(rel)}`);
                 }
                 return rawUrl;
             }
             const pathParam = u.searchParams.get('path');
             if (pathParam) {
                 const rel = ensureTemplatesPrefixIfAuthor(decodeURIComponent(pathParam));
-                return `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(rel)}`;
+                return hoaRequestUrl(`${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(rel)}`);
             }
             const path = (u.pathname || '').replace(/^\//, '');
             // Cover templates are already web-served; avoid proxying through file_utils to prevent mode/path issues
@@ -18929,14 +15178,14 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 // Preserve the userfiles/authorfiles prefix so file_utils can locate the file
                 const relRaw = decodeURIComponent(path.replace(/^docs_factory\//, ''));
                 const rel = ensureTemplatesPrefixIfAuthor(relRaw);
-                return `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(rel)}`;
+                return hoaRequestUrl(`${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(rel)}`);
             }
         } catch (_e) {}
         // Relative author-mode cover assets (e.g., Directors_Handbook/cover/...) need templates/ prefix to resolve
         if (ctx.isAuthorMode && !/^https?:/i.test(rawUrl) && !rawUrl.startsWith('/')) {
             const rel = ensureTemplatesPrefixIfAuthor(rawUrl);
             if (rel && rel !== rawUrl) {
-                return `${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(rel)}`;
+                return hoaRequestUrl(`${FILE_UTILS_URL}?action=getFile&assn_ID=${encodeURIComponent(currentUserId || '')}&path=${encodeURIComponent(rel)}`);
             }
         }
         return rawUrl;
@@ -19018,10 +15267,8 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
         return elements;
     }
 
-
-
     function setCoverComposeSpinner(visible) {
-        const sp = document.getElementById('coverComposeSpinner');
+        const sp = publicationCoverEditor.element('coverComposeSpinner');
         if (!sp) return;
         sp.style.display = visible ? 'inline-block' : 'none';
     }
@@ -19042,8 +15289,9 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
         if (!url) return 'cover.svg';
         try {
             const u = new URL(url, window.location.origin);
+            // file_functions.php URLs carry the file in their path parameter (already decoded).
             const pathParam = u.searchParams.get('path');
-            const candidate = (pathParam || u.pathname || '').split('/').pop();
+            const candidate = pathParam ? pathParam.split('/').pop() : decodeURIComponent((u.pathname || '').split('/').pop());
             if (candidate) return candidate;
         } catch (_e) {}
         return (url.split('?')[0] || '').split('/').pop() || 'cover.svg';
@@ -19055,7 +15303,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
     }
 
     async function saveCoverAsTemplate() {
-        if (!currentCoverTemplate || !coverBuilderState.background || !coverBuilderState.background.dataUrl) {
+        if (!publicationCoverEditor.currentTemplate || !publicationCoverEditor.state.background || !publicationCoverEditor.state.background.dataUrl) {
             showAlert && showAlert({
                 title: 'Cover Builder',
                 message: 'Select and load a cover template before saving.',
@@ -19067,17 +15315,31 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
         updateBylinePermissionVisibility();
         setCoverComposeSpinner(true);
 
-        const tplSourceUrl = (coverBuilderState.background && coverBuilderState.background.sourceUrl) || currentCoverTemplate;
+        const tplSourceUrl = (publicationCoverEditor.state.background && publicationCoverEditor.state.background.sourceUrl) || publicationCoverEditor.currentTemplate;
         const tpl = parseCoverTemplateLocation(tplSourceUrl);
-        const elements = coverBuilderState.elements && coverBuilderState.elements.length ? coverBuilderState.elements : buildCoverElementsFromDialog();
+        const elements = publicationCoverEditor.state.elements && publicationCoverEditor.state.elements.length ? publicationCoverEditor.state.elements : buildCoverElementsFromDialog();
         const elementsSnapshot = JSON.parse(JSON.stringify(elements || []));
-        coverBuilderState.elements = normalizeCoverElements(elements);
+        publicationCoverEditor.state.elements = normalizeCoverElements(elements);
 
         // Ensure text expressions and accent palette are applied before persisting
         await applyCoverTextFromDialog();
         await maybeApplyAccentPaletteToElements();
 
-        const mergedSvg = await buildMergedSvg(coverBuilderState.background, coverBuilderState.elements, true);
+        let mergedSvg;
+        try {
+            mergedSvg = await buildMergedSvg(publicationCoverEditor.state.background,
+                publicationCoverEditor.actions.coverElementsForTemplate(publicationCoverEditor.state.elements), true);
+        } catch (error) {
+            setCoverComposeSpinner(false);
+            console.error('Preparing the cover template failed:', error);
+            showAlert && showAlert({
+                title: 'Cover Builder',
+                message: `The template could not be prepared: ${error.message}`,
+                type: 'danger'
+            });
+            return;
+        }
+        const savedDesignSignature = publicationCoverEditor.designSignature();
         if (window?.HOA_CONFIG?.debug) {
             console.debug('composeCoverNow mergedSvg head', mergedSvg ? mergedSvg.slice(0, 200) : null);
         }
@@ -19091,7 +15353,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             return;
         }
 
-        const baseName = coverFileNameFromUrl(currentCoverTemplate || tplSourceUrl || tpl.name || 'cover.svg');
+        const baseName = coverFileNameFromUrl(publicationCoverEditor.currentTemplate || tplSourceUrl || tpl.name || 'cover.svg');
         const defaultSaveName = ensureSvgExtension(decodeURIComponent(baseName));
         const nameResult = await promptCoverSaveName(defaultSaveName, tpl.source, {
             mode: 'template'
@@ -19111,26 +15373,19 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 saveMode: 'template'
             });
             if (svgPersistResult && svgPersistResult.url) {
-                currentCoverTemplate = svgPersistResult.url;
-                lastSavedCoverTemplate = svgPersistResult.url;
-                coverBuilderState.savedSvgUrl = svgPersistResult.url;
-                coverBuilderState.savedSvgPath = svgPersistResult.path;
-                coverBuilderState.dirty = false;
-                if (coverBuilderState.background) {
-                    coverBuilderState.background.sourceUrl = svgPersistResult.url;
+                publicationCoverEditor.currentTemplate = svgPersistResult.url;
+                publicationCoverEditor.savedTemplate = svgPersistResult.url;
+                publicationCoverEditor.markDesignSaved('template', savedDesignSignature);
+                if (publicationCoverEditor.state.background) {
+                    publicationCoverEditor.state.background.sourceUrl = svgPersistResult.url;
                 }
                 // Persist selection in the in-memory YAML so reopening the dialog keeps the thumbnail
                 if (!fullYamlObjectForModal) fullYamlObjectForModal = {};
                 if (!fullYamlObjectForModal.cover) fullYamlObjectForModal.cover = {};
                 fullYamlObjectForModal.cover_template = svgPersistResult.url;
                 // Do NOT overwrite existing doc cover output_svg; keep doc cover visible in doc section
-                coverPreviewCleared = false;
+                publicationCoverEditor.previewCleared = false;
                 updateCoverTemplateStatusLabel();
-                showAlert && showAlert({
-                    title: 'Cover Builder',
-                    message: 'Template saved. You can reuse it for other documents.',
-                    type: 'success'
-                });
             } else {
                 showAlert && showAlert({
                     title: 'Cover Builder',
@@ -19150,7 +15405,9 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
         }
     }
 
-    async function composeCoverNow() {
+    async function composeCoverNow({ automatic = false } = {}) {
+        const initialState = publicationCoverEditor.state;
+        const initialRoot = publicationCoverEditor.root;
         if (window?.HOA_CONFIG?.debug) {
             console.debug('composeCoverNow entry');
         }
@@ -19159,13 +15416,13 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             console.debug('composeCoverNow context', {
                 coverContext: coverCtx,
                 staticCoverModeAtPageLoad: COVER_IS_AUTHOR_MODE,
-                currentCoverTemplate,
-                savedSvgUrl: coverBuilderState?.savedSvgUrl || '',
-                photoHref: coverBuilderState?.photoHref || '',
-                photoLocalPath: coverBuilderState?.photoLocalPath || ''
+                currentCoverTemplate: publicationCoverEditor.currentTemplate,
+                savedSvgUrl: publicationCoverEditor.state?.savedSvgUrl || '',
+                photoHref: publicationCoverEditor.state?.photoHref || '',
+                photoLocalPath: publicationCoverEditor.state?.photoLocalPath || ''
             });
         }
-        if (!currentCoverTemplate || !coverBuilderState.background || !coverBuilderState.background.dataUrl) {
+        if (!publicationCoverEditor.currentTemplate || !publicationCoverEditor.state.background || !publicationCoverEditor.state.background.dataUrl) {
             showAlert && showAlert({
                 title: 'Cover Builder',
                 message: 'Select and load a cover template before composing.',
@@ -19175,11 +15432,14 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
         }
         updateBylinePermissionVisibility();
         setCoverComposeSpinner(true);
-        const tplSourceUrl = (coverBuilderState.background && coverBuilderState.background.sourceUrl) || currentCoverTemplate;
+        const tplSourceUrl = (publicationCoverEditor.state.background && publicationCoverEditor.state.background.sourceUrl) || publicationCoverEditor.currentTemplate;
         const tpl = parseCoverTemplateLocation(tplSourceUrl);
-        const elements = coverBuilderState.elements && coverBuilderState.elements.length ? coverBuilderState.elements : buildCoverElementsFromDialog();
-        coverBuilderState.elements = normalizeCoverElements(elements);
-        const elementsSnapshot = JSON.parse(JSON.stringify(coverBuilderState.elements || []));
+        const elements = publicationCoverEditor.state.elements && publicationCoverEditor.state.elements.length ? publicationCoverEditor.state.elements : buildCoverElementsFromDialog();
+        publicationCoverEditor.state.elements = normalizeCoverElements(elements);
+        const elementsSnapshot = JSON.parse(JSON.stringify(publicationCoverEditor.state.elements || []));
+        const hasBackgroundPhoto = elements.some(el => el.isBackgroundProxy) ||
+            Array.from(publicationCoverEditor.state.background.svgDoc?.querySelectorAll('image') || [])
+            .some(image => !image.closest('#hoakit-overlays'));
         // Work on a local copy of YAML data for persistence
         const yamlData = JSON.parse(JSON.stringify(fullYamlObjectForModal || {}));
         const lastSelection = getLastPublicationSelection();
@@ -19190,7 +15450,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
         await maybeApplyAccentPaletteToElements();
 
         if (window?.HOA_CONFIG?.debug) {
-            console.debug('cover compose elements snapshot', (coverBuilderState.elements || []).map(el => ({
+            console.debug('cover compose elements snapshot', (publicationCoverEditor.state.elements || []).map(el => ({
                 id: el.id,
                 type: el.type,
                 x: el.x,
@@ -19206,12 +15466,14 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
         // Prompt for edited SVG name (avoid silent overwrite, keep local copy)
         // Preserve spaces; do not URL-encode for the save prompt
-        const baseNameCompose = coverFileNameFromUrl(currentCoverTemplate || tplSourceUrl || tpl.name || 'cover.svg');
+        const baseNameCompose = coverFileNameFromUrl(publicationCoverEditor.currentTemplate || tplSourceUrl || tpl.name || 'cover.svg');
         const defaultSaveName = ensureSvgExtension(decodeURIComponent(baseNameCompose));
-        const nameResult = await promptCoverSaveName(defaultSaveName, tpl.source, {
-            mode: 'doc',
-            publicationName
-        });
+        const nameResult = automatic ?
+            { name: nextCoverCopyName(defaultSaveName), overwriteApproved: false } :
+            await promptCoverSaveName(defaultSaveName, tpl.source, {
+                mode: 'doc',
+                publicationName
+            });
         if (!nameResult || !nameResult.name) {
             setCoverComposeSpinner(false);
             return;
@@ -19245,23 +15507,24 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
         // Normalize background photo to doc-local served URL and update proxies before compose
         const deriveDocLocalPhotoHref = () => {
-            const fromPath = coverBuilderState.photoLocalPath ? buildServedPhotoUrl(stripDocsFactoryPrefix(coverBuilderState.photoLocalPath)) : '';
-            const fromHref = coverBuilderState.photoHref || '';
+            if (!hasBackgroundPhoto) return '';
+            const fromPath = publicationCoverEditor.state.photoLocalPath ? buildServedPhotoUrl(stripDocsFactoryPrefix(publicationCoverEditor.state.photoLocalPath)) : '';
+            const fromHref = publicationCoverEditor.state.photoHref || '';
             return fromPath || fromHref || '';
         };
         const docLocalPhotoHref = deriveDocLocalPhotoHref();
         if (window?.HOA_CONFIG?.debug) {
-            console.debug('composeCoverNow docLocalPhotoHref', docLocalPhotoHref, 'photoLocalPath', coverBuilderState.photoLocalPath);
+            console.debug('composeCoverNow docLocalPhotoHref', docLocalPhotoHref, 'photoLocalPath', publicationCoverEditor.state.photoLocalPath);
         }
         if (docLocalPhotoHref) {
-            coverBuilderState.photoHref = docLocalPhotoHref;
+            publicationCoverEditor.state.photoHref = docLocalPhotoHref;
             // If href contains a path param, store it back to photoLocalPath so server gets a doc-local path
             try {
                 const u = new URL(docLocalPhotoHref, window.location.origin);
                 const p = u.searchParams.get('path');
-                if (p) coverBuilderState.photoLocalPath = p;
+                if (p) publicationCoverEditor.state.photoLocalPath = p;
             } catch (_e) {}
-            coverBuilderState.elements = coverBuilderState.elements.map(el => {
+            publicationCoverEditor.state.elements = publicationCoverEditor.state.elements.map(el => {
                 if (el && el.isBackgroundProxy) {
                     return {
                         ...el,
@@ -19288,7 +15551,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 ...el
             };
             if (clone.isBackgroundProxy) {
-                const localPath = coverBuilderState.photoLocalPath || normalizeImagePathForServer(stripDocsFactoryPrefix(clone.imagePath)) || coverBuilderState.photoHref;
+                const localPath = publicationCoverEditor.state.photoLocalPath || normalizeImagePathForServer(stripDocsFactoryPrefix(clone.imagePath)) || publicationCoverEditor.state.photoHref;
                 clone.imagePath = stripDocsFactoryPrefix(localPath);
             } else if (clone.type === 'image') {
                 clone.imagePath = normalizeImagePathForServer(stripDocsFactoryPrefix(clone.imagePath));
@@ -19300,33 +15563,34 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
         // Persist byline omit permission into YAML
         if (yamlData) {
-            yamlData.author_omit_byline_permission = !!coverBuilderState.authorOmitBylinePermission;
+            yamlData.author_omit_byline_permission = !!publicationCoverEditor.state.authorOmitBylinePermission;
             yamlData.cover = yamlData.cover || {};
-            yamlData.cover.author_omit_byline_permission = !!coverBuilderState.authorOmitBylinePermission;
+            yamlData.cover.author_omit_byline_permission = !!publicationCoverEditor.state.authorOmitBylinePermission;
         }
 
-        const exportFormat = coverBuilderState.exportFormat || 'jpeg-high';
-        const exportQuality = coverBuilderState.exportQuality != null ? coverBuilderState.exportQuality : getExportQualityForFormat(exportFormat);
+        const exportFormat = publicationCoverEditor.state.exportFormat || 'jpeg-high';
+        const exportQuality = publicationCoverEditor.state.exportQuality != null ? publicationCoverEditor.state.exportQuality : getExportQualityForFormat(exportFormat);
         const exportExt = exportFormat.startsWith('jpeg') ? 'jpg' : 'png';
         const chosenBase = (chosenName || '').replace(/\.(svg|pdf|png|jpg|jpeg)$/i, '') || 'cover_composed';
         const outputName = `${chosenBase}.${exportExt}`;
 
         // Ensure background href is current (doc-local photo) before merging
-        if (coverBuilderState.photoHref || coverBuilderState.photoLocalPath) {
-            const hrefForBg = coverBuilderState.photoHref || buildServedPhotoUrl(coverBuilderState.photoLocalPath) || coverBuilderState.photoLocalPath;
+        if (hasBackgroundPhoto && (publicationCoverEditor.state.photoHref || publicationCoverEditor.state.photoLocalPath)) {
+            const hrefForBg = publicationCoverEditor.state.photoHref || buildServedPhotoUrl(publicationCoverEditor.state.photoLocalPath) || publicationCoverEditor.state.photoLocalPath;
             coverRebuildBackgroundSvg(hrefForBg, null, 'pre-compose-refresh');
             // Keep background imageAbsHref in sync so merged SVG uses doc-local
-            if (coverBuilderState.background) {
-                coverBuilderState.background.imageAbsHref = hrefForBg;
+            if (publicationCoverEditor.state.background) {
+                publicationCoverEditor.state.background.imageAbsHref = hrefForBg;
             }
         }
 
         // Force next swap to rebuild even if href/box unchanged
-        coverBuilderState.photoSwapCache = null;
+        publicationCoverEditor.state.photoSwapCache = null;
 
         // Build a merged SVG so server rasterization matches the on-screen preview
-        const mergedSvgRaw = await buildMergedSvg(coverBuilderState.background, elementsNormalized, true);
+        const mergedSvgRaw = await buildMergedSvg(publicationCoverEditor.state.background, elementsNormalized, true);
         const mergedSvg = sanitizeMergedSvgString(mergedSvgRaw);
+        const templateMatchesSavedDesign = publicationCoverEditor.savedDesigns.template === publicationCoverEditor.designSignature();
         if (!mergedSvg) {
             setCoverComposeSpinner(false);
             showAlert && showAlert({
@@ -19355,6 +15619,10 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
         };
 
         const sendComposeRequest = async () => {
+            if (automatic && (publicationCoverEditor.state !== initialState ||
+                publicationCoverEditor.root !== initialRoot || !initialRoot?.isConnected)) {
+                throw new Error('Publication Properties was closed before the initial cover could be saved.');
+            }
             const yamlPhotoPath = (yamlData && yamlData.cover && (yamlData.cover.photo_path || yamlData.cover.photo_local_path)) || '';
             const yamlPhotoHref = (yamlData && yamlData.cover && yamlData.cover.photo_href) || '';
             const payload = {
@@ -19368,8 +15636,8 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 publication: publicationName,
                 merged_svg: mergedSvg || null,
                 force_overwrite: composeOverwrite,
-                photo_path: normalizePossiblyEncodedPath(coverBuilderState.photoLocalPath || yamlPhotoPath || ''),
-                photo_href: normalizePossiblyEncodedPath(coverBuilderState.photoHref || yamlPhotoHref || '')
+                photo_path: hasBackgroundPhoto ? normalizePossiblyEncodedPath(publicationCoverEditor.state.photoLocalPath || yamlPhotoPath || '') : '',
+                photo_href: hasBackgroundPhoto ? normalizePossiblyEncodedPath(publicationCoverEditor.state.photoHref || yamlPhotoHref || '') : ''
             };
             if (window?.HOA_CONFIG?.debug) {
                 console.debug('compose payload', {
@@ -19387,7 +15655,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                     coverContext: coverCtx
                 });
             }
-            const resp = await fetch(COVER_COMPOSE_API, {
+            const resp = await hoaFetch(COVER_COMPOSE_API, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -19417,6 +15685,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             } = await sendComposeRequest();
 
             if ((resp && resp.status === 409) || data?.conflict) {
+                if (automatic) throw new Error('A cover already exists with the automatic save name. Save it manually to choose a different name.');
                 const ok = window.confirm('A cover with that name already exists. Overwrite it?');
                 if (!ok) {
                     setCoverComposeSpinner(false);
@@ -19464,18 +15733,18 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             };
 
             // New compose → reset existence cache so buttons re-evaluate with fresh assets
-            coverAssetExistenceCache.clear();
+            publicationCoverEditor.assetExistenceCache.clear();
             const assignRaster = (url) => {
                 if (!url) return;
                 const low = url.toLowerCase();
-                if (low.endsWith('.png')) coverBuilderState.outputRasterPngUrl = url;
-                if (low.endsWith('.jpg') || low.endsWith('.jpeg')) coverBuilderState.outputRasterJpgUrl = url;
-                coverBuilderState.outputRasterUrl = url;
+                if (low.endsWith('.png')) publicationCoverEditor.state.outputRasterPngUrl = url;
+                if (low.endsWith('.jpg') || low.endsWith('.jpeg')) publicationCoverEditor.state.outputRasterJpgUrl = url;
+                publicationCoverEditor.state.outputRasterUrl = url;
             };
             assignRaster(servedPng);
-            coverBuilderState.outputPath = data.path;
-            coverBuilderState.outputPdf = servedPdf || coverBuilderState.outputPdf;
-            coverBuilderState.outputPdfPath = data.pdf_path || coverBuilderState.outputPdfPath;
+            publicationCoverEditor.state.outputPath = data.path;
+            publicationCoverEditor.state.outputPdf = servedPdf || publicationCoverEditor.state.outputPdf;
+            publicationCoverEditor.state.outputPdfPath = data.pdf_path || publicationCoverEditor.state.outputPdfPath;
             if (!fullYamlObjectForModal) fullYamlObjectForModal = {};
             fullYamlObjectForModal.cover = fullYamlObjectForModal.cover || {};
             clearCoverOutputFamily(fullYamlObjectForModal.cover);
@@ -19487,15 +15756,24 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             fullYamlObjectForModal.cover.output_pdf = data.pdf || fullYamlObjectForModal.cover.output_pdf || '';
             rememberCoverAssetExistence(data.png, true);
             rememberCoverAssetExistence(servedPng, true);
-            rememberCoverAssetExistence(data.pdf || coverBuilderState.outputPdf, !!(data.pdf || coverBuilderState.outputPdf));
+            rememberCoverAssetExistence(data.pdf || publicationCoverEditor.state.outputPdf, !!(data.pdf || publicationCoverEditor.state.outputPdf));
             rememberCoverAssetExistence(servedPdf || data.pdf, !!(servedPdf || data.pdf));
+            if (!hasBackgroundPhoto) {
+                for (const cover of [fullYamlObjectForModal.cover, yamlData.cover]) {
+                    for (const key of ['photo_href', 'photo_path', 'photo_local_path', 'photo_id']) delete cover[key];
+                }
+                publicationCoverEditor.state.photoHref = '';
+                publicationCoverEditor.state.photoLocalPath = '';
+                publicationCoverEditor.state.photoId = '';
+                publicationCoverEditor.state.photoFrame = null;
+            }
             if (data.photo_href) {
                 fullYamlObjectForModal.cover.photo_href = data.photo_href;
-                coverBuilderState.photoHref = data.photo_href;
+                publicationCoverEditor.state.photoHref = data.photo_href;
             }
             if (data.photo_path) {
                 fullYamlObjectForModal.cover.photo_path = data.photo_path;
-                coverBuilderState.photoLocalPath = data.photo_path;
+                publicationCoverEditor.state.photoLocalPath = data.photo_path;
             }
             updateCoverDownloadButtons();
             validateCoverDownloadSources();
@@ -19504,13 +15782,13 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 await refreshCoverAssetsFromFolder();
             } catch (_e) {}
             if (data.svg) {
-                coverBuilderState.savedSvgUrl = data.svg;
-                coverBuilderState.savedSvgPath = data.svg_path || '';
-                currentCoverTemplate = data.svg;
-                lastSavedCoverTemplate = data.svg;
-                if (coverBuilderState.background) {
-                    coverBuilderState.background.sourceUrl = data.svg;
-                    coverBuilderState.background.templateUrl = data.svg;
+                publicationCoverEditor.state.savedSvgUrl = data.svg;
+                publicationCoverEditor.state.savedSvgPath = data.svg_path || '';
+                publicationCoverEditor.currentTemplate = data.svg;
+                publicationCoverEditor.savedTemplate = data.svg;
+                if (publicationCoverEditor.state.background) {
+                    publicationCoverEditor.state.background.sourceUrl = data.svg;
+                    publicationCoverEditor.state.background.templateUrl = data.svg;
                 }
                 fullYamlObjectForModal.cover.output_svg = data.svg;
                 // Track doc-specific cover for browser: store under cover.template too
@@ -19521,32 +15799,20 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             updateCoverDownloadButtons();
             const cacheBustSrc = data.png + (data.png.includes('?') ? '&' : '?') + 'v=' + Date.now();
             const svgBust = data.svg ? data.svg + (data.svg.includes('?') ? '&' : '?') + 'v=' + Date.now() : '';
-            const preview = document.getElementById('coverBuilderPreview');
-            if (preview && coverBuilderState.background) {
+            const preview = publicationCoverEditor.element('coverBuilderPreview');
+            if (preview && publicationCoverEditor.state.background) {
                 // Refresh background to new SVG for render, preserving current dataUrl if set
                 if (svgBust) {
-                    coverBuilderState.background.sourceUrl = svgBust;
-                    coverBuilderState.background.templateUrl = svgBust;
+                    publicationCoverEditor.state.background.sourceUrl = svgBust;
+                    publicationCoverEditor.state.background.templateUrl = svgBust;
                 }
-                renderCoverOverlay(coverBuilderState.background);
+                renderCoverOverlay(publicationCoverEditor.state.background);
             }
             // Restore element visibility/state from snapshot so hidden elements persist after compose
-            coverBuilderState.elements = normalizeCoverElements(elementsSnapshot);
+            publicationCoverEditor.state.elements = normalizeCoverElements(elementsSnapshot);
             renderCoverElementList();
-            // Guard against any late mutations; reapply snapshot on next tick
-            setTimeout(() => {
-                coverBuilderState.elements = normalizeCoverElements(elementsSnapshot);
-                renderCoverElementList();
-                if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
-            }, 0);
-            // Extra guard after async preview refresh completes
-            setTimeout(() => {
-                coverBuilderState.elements = normalizeCoverElements(elementsSnapshot);
-                renderCoverElementList();
-                if (coverBuilderState.background) renderCoverOverlay(coverBuilderState.background);
-            }, 300);
             // Update proof with latest composed PNG (higher quality look than vector dialog)
-            const proofBody = document.getElementById('coverBuilderProofBody');
+            const proofBody = publicationCoverEditor.element('coverBuilderProofBody');
             if (proofBody) {
                 proofBody.innerHTML = '';
                 const wrapper = document.createElement('div');
@@ -19599,21 +15865,21 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             // Server now persists SVG/bitmap into the publication cover folder; prefer those for this document
             const composedSvgUrl = data.svg || null;
             if (composedSvgUrl) {
-                currentCoverTemplate = composedSvgUrl;
-                lastSavedCoverTemplate = composedSvgUrl;
-                coverBuilderState.savedSvgUrl = composedSvgUrl;
-                coverBuilderState.savedSvgPath = data.svg_path || '';
+                publicationCoverEditor.currentTemplate = composedSvgUrl;
+                publicationCoverEditor.savedTemplate = composedSvgUrl;
+                publicationCoverEditor.state.savedSvgUrl = composedSvgUrl;
+                publicationCoverEditor.state.savedSvgPath = data.svg_path || '';
                 fullYamlObjectForModal.cover.output_svg = servedSvg;
                 fullYamlObjectForModal.cover_template = servedSvg;
-                coverPreviewCleared = false;
+                publicationCoverEditor.previewCleared = false;
                 rememberCoverAssetExistence(servedSvg, !!servedSvg);
-                if (coverBuilderState.background) {
-                    coverBuilderState.background.sourceUrl = servedSvg;
+                if (publicationCoverEditor.state.background) {
+                    publicationCoverEditor.state.background.sourceUrl = servedSvg;
                     try {
                         const freshParser = new DOMParser();
                         const freshDoc = freshParser.parseFromString(mergedSvg, 'image/svg+xml');
                         if (freshDoc && !freshDoc.querySelector('parsererror')) {
-                            coverBuilderState.background.svgDoc = freshDoc;
+                            publicationCoverEditor.state.background.svgDoc = freshDoc;
                         }
                     } catch (_pe) {}
                 }
@@ -19621,18 +15887,264 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
             // Re-render status bar/thumbnail and refresh buttons after assets settled
             await updateCoverTemplatePreview();
+            // The saved files now match the design; later edits mark it unsaved again.
+            publicationCoverEditor.state.savedOutputsMissing = false;
+            publicationCoverEditor.state.dirty = false;
+            publicationCoverEditor.markDesignSaved('document');
+            // Reloading the composed SVG changes serialization and asset URLs, not the saved template's design.
+            if (templateMatchesSavedDesign) publicationCoverEditor.markDesignSaved('template');
             updateCoverTemplateStatusLabel();
             updateCoverDownloadButtons();
             validateCoverDownloadSources();
+            return true;
         } catch (err) {
             console.error('Compose cover failed:', err);
+            if (automatic) throw err;
             showAlert && showAlert({
                 title: 'Cover Builder',
-                message: `Compose failed: ${err.message}`,
+                message: /^Compose failed:/i.test(err.message) ? err.message : `Compose failed: ${err.message}`,
                 type: 'danger'
             });
         } finally {
             setCoverComposeSpinner(false);
+        }
+    }
+
+    // The Save and Save as Template buttons appear under both the front and back designs; each acts on its own design.
+    async function saveCoverDesign(editor = publicationCoverEditor) {
+        try {
+            return await (editor === publicationCoverBackEditor ? saveCoverBack() : composeCoverNow());
+        } finally {
+            updateCoverSaveButton(editor);
+        }
+    }
+
+    // Document output and reusable templates have independent saved-design baselines.
+    function updateCoverSaveButton(editor) {
+        if (!editor?.root) return;
+        const button = editor.element('coverSaveDesignButton');
+        const templateButton = editor.element('coverSaveTemplateButton');
+        const hasDesign = !!(editor.currentTemplate && editor.state.background && !editor.state.loadError);
+        let needsSave = false;
+        const signature = editor.designSignature();
+        if (hasDesign) {
+            let hasSavedOutput;
+            if (editor === publicationCoverBackEditor) {
+                const saved = (fullYamlObjectForModal?.cover_pages || []).find(page => page?.id === 'back');
+                hasSavedOutput = !!saved?.output_svg && !!saved.template &&
+                    new URL(resolveCoverBackAssetUrl(saved.template), window.location.origin).href ===
+                    new URL(editor.currentTemplate, window.location.origin).href;
+            } else {
+                hasSavedOutput = !!editor.state.savedSvgUrl && !!editor.state.outputPdf;
+            }
+            needsSave = editor.state.savedOutputsMissing || !hasSavedOutput;
+            if (editor.savedDesigns.document !== null) {
+                needsSave = needsSave || editor.savedDesigns.document !== signature;
+            } else {
+                needsSave = needsSave || editor.state.dirty;
+                if (!needsSave && !editor.initializingCover) editor.savedDesigns.document = signature;
+            }
+        }
+        const setEnabled = (control, enabled, disabledTitle) => {
+            if (!control) return;
+            if (!control.dataset.enabledTitle) control.dataset.enabledTitle = control.title;
+            control.disabled = !enabled;
+            control.title = enabled ? control.dataset.enabledTitle : disabledTitle;
+        };
+        setEnabled(button, needsSave, hasDesign ? 'No changes to save. Edit the design to enable Save.' : 'Select a design first.');
+        setEnabled(templateButton, hasDesign && editor.savedDesigns.template !== signature,
+            hasDesign ? 'No changes since saving this design as a template.' : 'Select a design first.');
+    }
+
+    async function saveCoverDesignAsTemplate(editor = publicationCoverEditor) {
+        try {
+            return await (editor === publicationCoverBackEditor ? saveCoverBackAsTemplate() : saveCoverAsTemplate());
+        } finally {
+            updateCoverSaveButton(editor);
+        }
+    }
+
+    async function withCoverSpinner(editor, work) {
+        const spinner = editor.element('coverComposeSpinner');
+        if (spinner) spinner.style.display = 'inline-block';
+        try {
+            return await work();
+        } finally {
+            if (spinner) spinner.style.display = 'none';
+        }
+    }
+
+    // Composes the back's SVG/PDF/PNG now, as Save Publication Properties would, so its PDF is current for download.
+    async function saveCoverBack() {
+        const editor = publicationCoverBackEditor;
+        const publicationName = getLastPublicationSelection()?.publicationName || '';
+        const status = document.getElementById('coverBackLoadStatus');
+        try {
+            if (!publicationName) throw new Error('No publication is selected.');
+            await withCoverSpinner(editor, async () => {
+                const yamlData = JSON.parse(JSON.stringify(fullYamlObjectForModal || {}));
+                HOACoverPages.saveBack(yamlData, editor, true);
+                await persistCoverBackAssets(yamlData, publicationName, fields?.assn_ID?.value || '');
+                if (!fullYamlObjectForModal) fullYamlObjectForModal = {};
+                fullYamlObjectForModal.cover_pages = yamlData.cover_pages;
+                editor.state.savedOutputsMissing = false;
+                editor.state.dirty = false;
+                editor.markDesignSaved('document');
+            });
+            if (status) status.textContent = 'Cover back saved. Use Save Publication Properties to keep it with this publication.';
+            updateCoverBackStatusLabel((fullYamlObjectForModal?.cover_pages || []).find(page => page?.id === 'back')?.template || '');
+        } catch (error) {
+            console.error('Saving the cover back failed:', error);
+            showAlert && showAlert({
+                title: 'Cover Builder',
+                message: `The cover back could not be saved: ${error.message}`,
+                type: 'danger'
+            });
+        }
+    }
+
+    // Saves the back design to My Templates; the back keeps its current design and template.
+    async function saveCoverBackAsTemplate() {
+        const editor = publicationCoverBackEditor;
+        if (!editor.currentTemplate || !editor.state.background?.dataUrl) {
+            showAlert && showAlert({
+                title: 'Cover Builder',
+                message: 'Select and load a back template before saving.',
+                type: 'warning'
+            });
+            return;
+        }
+        const tpl = parseCoverTemplateLocation(editor.currentTemplate);
+        const nameResult = await promptCoverSaveName(ensureSvgExtension(coverFileNameFromUrl(editor.currentTemplate)), tpl.source, {
+            mode: 'template'
+        });
+        if (!nameResult?.name) return;
+        try {
+            await withCoverSpinner(editor, async () => {
+                await editor.actions.applyCoverTextFromDialog();
+                const mergedSvg = sanitizeMergedSvgString(
+                    await editor.actions.buildMergedSvg(editor.state.background,
+                        editor.actions.coverElementsForTemplate(editor.state.elements), true));
+                if (!mergedSvg) throw new Error('The back design could not be prepared. Reload its template and try again.');
+                const savedDesignSignature = editor.designSignature();
+                const stamp = `<!-- HOA-Kit cover edited ${new Date().toISOString()} elements=${editor.state.elements.length} -->\n`;
+                const resp = await hoaFetch(COVER_SAVE_SVG_API, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({
+                        svg_content: stamp + mergedSvg.replace(/^<\?xml[^>]*>\s*/i, ''),
+                        output_name: nameResult.name,
+                        assn_id: getCoverRuntimeContext().assnId || '',
+                        save_mode: 'template'
+                    })
+                });
+                const data = await resp.json().catch(() => null);
+                if (!resp.ok || !data?.success) throw new Error(data?.error || `HTTP ${resp.status}`);
+                editor.markDesignSaved('template', savedDesignSignature);
+            });
+        } catch (error) {
+            console.error('Saving the back as a template failed:', error);
+            showAlert && showAlert({
+                title: 'Cover Builder',
+                message: `Save failed: ${error.message}`,
+                type: 'danger'
+            });
+        }
+    }
+
+    // One PDF from the saved designs: the front, followed by the back when included.
+    async function downloadCoverPdf() {
+        const front = publicationCoverEditor;
+        const back = publicationCoverBackEditor;
+        const includeBack = getCheckboxValue('modal_coverBackEnabled');
+        const publicationName = getLastPublicationSelection()?.publicationName || '';
+        const frontPdf = fullYamlObjectForModal?.cover?.output_pdf || '';
+        const backPage = (Array.isArray(fullYamlObjectForModal?.cover_pages) ? fullYamlObjectForModal.cover_pages : [])
+            .find(page => page?.id === 'back');
+        const backPdf = backPage?.output_pdf || '';
+        const problems = [];
+        if (!front.currentTemplate || !front.state.background) {
+            problems.push('Select a front cover design.');
+        } else if (!frontPdf) {
+            problems.push('No saved front cover PDF is available. Click Save under the front cover.');
+        } else if (front.savedDesigns?.document != null ?
+            front.savedDesigns.document !== front.designSignature() : front.state.dirty) {
+            problems.push('The front cover has unsaved changes. Click Save under the front cover.');
+        }
+        if (includeBack) {
+            if (!back.currentTemplate || !back.state.background) {
+                problems.push('Select a back cover design, or uncheck Include cover back.');
+            } else if (!backPdf) {
+                problems.push('No saved back cover PDF is available. Click Save under the back cover.');
+            } else if ((back.savedDesigns?.document != null ?
+                    back.savedDesigns.document !== back.designSignature() : back.state.dirty) ||
+                (back.savedDesigns?.document == null &&
+                    new URL(resolveCoverBackAssetUrl(backPage.template), window.location.origin).href !==
+                    new URL(back.currentTemplate, window.location.origin).href)) {
+                problems.push('The back cover has unsaved changes. Click Save under the back cover.');
+            }
+        }
+        if (problems.length) {
+            showAlert && showAlert({
+                title: 'Download Cover PDF',
+                message: problems.join(' '),
+                type: 'warning'
+            });
+            return;
+        }
+        const button = document.getElementById('coverPdfDownloadBtn');
+        const spinner = document.getElementById('coverPdfDownloadSpinner');
+        if (button) button.disabled = true;
+        if (spinner) spinner.style.display = 'inline-block';
+        try {
+            const resp = await hoaFetch(COVER_PDF_DOWNLOAD_API, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'same-origin',
+                body: JSON.stringify({
+                    publication: publicationName,
+                    front_pdf: coverFileNameFromUrl(frontPdf),
+                    back_pdf: includeBack ? coverFileNameFromUrl(backPdf) : '',
+                    assn_id: getCoverRuntimeContext().assnId || ''
+                })
+            });
+            if (!resp.ok) {
+                const data = await resp.json().catch(() => null);
+                // The named design's saved PDF is missing or out of date: enable its Save button so it can be recreated.
+                const stale = data?.side === 'back' ? back : (data?.side === 'front' ? front : null);
+                if (stale) {
+                    stale.state.savedOutputsMissing = true;
+                    updateCoverSaveButton(stale);
+                }
+                throw new Error(data?.error || `HTTP ${resp.status}`);
+            }
+            const blob = await resp.blob();
+            const disposition = resp.headers.get('Content-Disposition') || '';
+            const encodedName = disposition.match(/filename\*=UTF-8''([^;]+)/i);
+            const filename = encodedName ? decodeURIComponent(encodedName[1]) : 'cover.pdf';
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        } catch (error) {
+            console.error('Cover PDF download failed:', error);
+            showAlert && showAlert({
+                title: 'Download Cover PDF',
+                message: error.message,
+                type: 'danger'
+            });
+        } finally {
+            if (button) button.disabled = false;
+            if (spinner) spinner.style.display = 'none';
         }
     }
 
@@ -19671,7 +16183,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 try {
                     if (mode === 'template') {
                         const ctx = getCoverRuntimeContext();
-                        const resp = await fetch(`${COVER_TEMPLATES_API}?assn_id=${encodeURIComponent(ctx.assnId || '')}`, {
+                        const resp = await hoaFetch(`${COVER_TEMPLATES_API}?assn_id=${encodeURIComponent(ctx.assnId || '')}`, {
                             credentials: 'same-origin'
                         });
                         if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
@@ -19700,7 +16212,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                         fd.append('action', 'getFileList');
                         fd.append('assn_ID', assn);
                         fd.append('pathFile', `${pubName}/cover/`);
-                        const resp = await fetch('/docs_factory/utilities/file_functions.php', {
+                        const resp = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                             method: 'POST',
                             credentials: 'same-origin',
                             body: fd
@@ -19802,7 +16314,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 if (saveToGlobal) {
                     fd.append('target', 'global');
                 }
-                const resp = await fetch(COVER_UPLOAD_API, {
+                const resp = await hoaFetch(COVER_UPLOAD_API, {
                     method: 'POST',
                     body: fd,
                     credentials: 'same-origin'
@@ -19814,7 +16326,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 const locationLabel = result.location || (target ? target.label : 'cover templates');
 
                 // Inline success message inside the picker to avoid closing the Publication Properties modal
-                const picker = document.getElementById('modal_coverPickerContainer');
+                const picker = publicationCoverEditor.element('modal_coverPickerContainer');
                 if (picker) {
                     picker.style.display = 'block';
                     picker.innerHTML = `
@@ -19897,14 +16409,14 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 sectionHdgSep: document.getElementById('modal_sectionHdgSep')?.value || '\\_--\\_',
                 sectionHdgSize: document.getElementById('modal_sectionHdgSize')?.value || 'normal',
                 sectionHdgStyle: document.getElementById('modal_sectionHdgStyle')?.value || 'normal',
-                cover_template: currentCoverTemplate || ''
+                cover_template: publicationCoverEditor.currentTemplate || ''
             };
 
             formData.accent_palette = buildAccentPalette(formData.accent_color || ACCENT_DEFAULT);
 
             // Cover builder state
             if (!formData.cover) formData.cover = {};
-            const tpl = parseCoverTemplateLocation(currentCoverTemplate || '');
+            const tpl = parseCoverTemplateLocation(publicationCoverEditor.currentTemplate || '');
             const coverAssetStem = (raw) => {
                 if (!raw || typeof raw !== 'string') return '';
                 try {
@@ -19914,28 +16426,28 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                     return String(raw || '').replace(/\.(svg|png|jpg|jpeg|pdf)$/i, '').trim().toLowerCase();
                 }
             };
-            if (currentCoverTemplate) {
+            if (publicationCoverEditor.currentTemplate) {
                 formData.cover.template = tpl.name || formData.cover.template || '';
                 formData.cover.template_source = tpl.source || formData.cover.template_source || '';
-                formData.cover.output_svg = currentCoverTemplate;
+                formData.cover.output_svg = publicationCoverEditor.currentTemplate;
                 // Avoid stale prior output_path from forcing the wrong cover.
                 delete formData.cover.output_path;
-                const sibling = deriveCoverSiblingOutputUrls(currentCoverTemplate);
+                const sibling = deriveCoverSiblingOutputUrls(publicationCoverEditor.currentTemplate);
                 formData.cover.output_png = sibling.png || formData.cover.output_png || '';
                 formData.cover.output_jpg = sibling.jpg || formData.cover.output_jpg || '';
                 formData.cover.output_pdf = sibling.pdf || formData.cover.output_pdf || '';
             }
-            if (coverBuilderState.outputPath || coverBuilderState.outputRasterUrl) {
-                const templateStem = coverAssetStem(currentCoverTemplate || formData.cover.output_svg || '');
-                const rasterStem = coverAssetStem(coverBuilderState.outputRasterUrl || '');
-                const pathStem = coverAssetStem(coverBuilderState.outputPath || '');
+            if (publicationCoverEditor.state.outputPath || publicationCoverEditor.state.outputRasterUrl) {
+                const templateStem = coverAssetStem(publicationCoverEditor.currentTemplate || formData.cover.output_svg || '');
+                const rasterStem = coverAssetStem(publicationCoverEditor.state.outputRasterUrl || '');
+                const pathStem = coverAssetStem(publicationCoverEditor.state.outputPath || '');
                 formData.cover.template = tpl.name || formData.cover.template || '';
                 formData.cover.template_source = tpl.source || formData.cover.template_source || '';
                 if (!templateStem || !rasterStem || rasterStem === templateStem) {
-                    formData.cover.output_png = coverBuilderState.outputRasterUrl || formData.cover.output_png || '';
+                    formData.cover.output_png = publicationCoverEditor.state.outputRasterUrl || formData.cover.output_png || '';
                 }
                 if (!templateStem || !pathStem || pathStem === templateStem) {
-                    formData.cover.output_path = coverBuilderState.outputPath || formData.cover.output_path || '';
+                    formData.cover.output_path = publicationCoverEditor.state.outputPath || formData.cover.output_path || '';
                 }
             }
 
@@ -19975,7 +16487,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             formData.append('action', 'getUserInfo');
             formData.append('assn_ID', assn_ID);
 
-            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData
             });
@@ -20007,7 +16519,9 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
         const fallback = await getCurrentUserPublicationInfo();
         if (!fallback) return yamlData;
 
-        const next = { ...(yamlData || {}) };
+        const next = {
+            ...(yamlData || {})
+        };
         if (!next.author && fallback.author) next.author = fallback.author;
         if (!next.authorPrefix && fallback.prefix) next.authorPrefix = fallback.prefix;
         if (!next.authorSuffix && fallback.suffix) next.authorSuffix = fallback.suffix;
@@ -20088,7 +16602,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
     /**
      * Load YAML data for a specific template (used by modal)
      */
-    async function loadYamlData(assn_ID, publicationName, specificSelectedFileRelativePath) {
+    async function loadYamlData(assn_ID, publicationName, specificSelectedFileRelativePath, requireSuccess = false) {
         try {
             const yamlPathToFetch = specificSelectedFileRelativePath ?
                 resolveYamlPathForMarkdown(specificSelectedFileRelativePath) :
@@ -20108,7 +16622,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             formData.append('publicationSubtitle', currentRow?.dataset.pubSubtitle || '');
             formData.append('publicationAuthor', currentRow?.dataset.pubAuthor || '');
 
-            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData
             });
@@ -20135,6 +16649,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                         console.log(`📄 Parsed YAML object:`, yamlObj);
                     } catch (parseError) {
                         console.error('Error parsing YAML content:', parseError);
+                        if (requireSuccess) throw parseError;
                         yamlObj = null;
                     }
                 }
@@ -20167,7 +16682,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                         authorComplete: authorBylineVal,
                         byline: authorBylineVal,
                         date: getYamlValue(yamlObj, selectedFormatKey, 'date', ''),
-                        toc: getYamlValue(yamlObj, selectedFormatKey, 'toc', false),
+                        toc: getYamlValue(yamlObj, selectedFormatKey, 'toc', true),
                         tocSeparate: getYamlValue(yamlObj, selectedFormatKey, 'toc_separate', false),
                         tocLevels: getYamlValue(yamlObj, selectedFormatKey, 'toc_depth', '3'),
                         tocFloat: getYamlValue(yamlObj, selectedFormatKey, 'toc_float', false),
@@ -20180,14 +16695,19 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                         sectionHdgSize: getYamlValue(yamlObj, selectedFormatKey, 'sectionator.section_hdg_size', 'normal'),
                         // Include preferred_format from top-level YAML (not format-specific)
                         preferred_format: yamlObj.preferred_format || null,
+                        available_formats: yamlObj.available_formats,
+                        customized: yamlObj.customized,
+                        customize: yamlObj.customize,
+                        allow_ai_enhancement: yamlObj.allow_ai_enhancement,
                         sectionHdgStyle: getYamlValue(yamlObj, selectedFormatKey, 'sectionator.section_hdg_style', 'normal'),
-                        cover_template: yamlObj.cover_template || null,
+                        cover_template: yamlObj.cover_template || yamlObj.cover?.template || null,
+                        cover_enabled: yamlObj.cover_enabled,
                         cover_output_svg: (yamlObj.cover && yamlObj.cover.output_svg) || null,
                         cover_output_png: null
                     };
 
                     // Surface cover template in the extracted subset for easier reuse
-                    extractedData.cover_template = yamlObj.cover_template || null;
+                    extractedData.cover_template = yamlObj.cover_template || yamlObj.cover?.template || null;
 
                     // 🎯 SMART DEFAULTS: If title is empty, suggest a default based on template name
                     console.log(`🔍 Smart defaults check: title="${extractedData.title}", publicationName="${publicationName}"`);
@@ -20206,15 +16726,18 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                     console.log(`📄 Extracted YAML data for modal:`, extractedData);
                     return extractedData;
                 } else {
+                    if (requireSuccess) throw new Error('Publication YAML could not be parsed.');
                     console.warn('YAML object could not be parsed, returning defaults');
                     return {};
                 }
             } else {
+                if (requireSuccess) throw new Error(result.message || 'No publication YAML data was returned.');
                 console.warn('No YAML data found in response, returning defaults');
                 return {};
             }
         } catch (error) {
             console.error('Error loading YAML data:', error);
+            if (requireSuccess) throw error;
             return {};
         }
     }
@@ -20277,21 +16800,12 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             const formatSelect = row.querySelector('.publish-format-select');
 
             if (pubName && formatSelect) {
-                if (formatSelect.dataset.userSelected === 'true') {
-                    continue; // Preserve user-chosen format in this session
-                }
                 try {
-                    const yamlData = await loadYamlData(assn_ID, pubName, null);
-                    if (yamlData?.preferred_format) {
-                        formatSelect.value = yamlData.preferred_format;
-                        setFormatLabel(formatSelect.closest('tr'), yamlData.preferred_format);
-                        // Update the previousFormat data attribute to match
-                        formatSelect.dataset.previousFormat = yamlData.preferred_format;
-                        restoredCount++;
-                        console.log(`✅ Restored format "${yamlData.preferred_format}" for ${pubName}`);
-                    }
+                    await refreshPublicationAvailableFormats(row, assn_ID);
+                    restoredCount++;
                 } catch (error) {
-                    console.warn(`⚠️ Could not restore format for ${pubName}:`, error);
+                    console.error(`Could not restore formats for ${pubName}:`, error);
+                    showAlert('Publication formats', `${pubName}: ${error.message}`);
                 }
             }
         }
@@ -20321,7 +16835,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             formData.append('publicationSubtitle', yamlData.subtitle || '');
             formData.append('publicationAuthor', yamlData.author || '');
 
-            const loadResponse = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const loadResponse = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData
             });
@@ -20381,7 +16895,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 fullYamlObj.special_author_overrides = yamlData.special_author_overrides;
             }
 
-            fullYamlObj.toc = yamlData.toc || false;
+            savePublicationTocSetting(fullYamlObj, yamlData.toc ?? true);
             fullYamlObj.toc_separate = yamlData.tocSeparate || false;
             fullYamlObj.toc_depth = yamlData.tocLevels || '3';
             fullYamlObj.toc_float = yamlData.tocFloat || false;
@@ -20473,7 +16987,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             saveFormData.append('yamlFileRelativePath', yamlPathToFetch);
             saveFormData.append('yamlContentString', yamlString);
 
-            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: saveFormData
             });
@@ -20490,7 +17004,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
             // Refresh global publication metadata fields so expression checks see latest YAML values
             if (typeof window.syncPublicationMetadataFieldsFromYaml === 'function') {
-                window.syncPublicationMetadataFieldsFromYaml(fullYamlObj);
+                await syncPublicationMetadataForDelivery(fullYamlObj, yamlPathToFetch);
             }
 
             console.log(`✅ YAML saved successfully - structure preserved`);
@@ -20509,7 +17023,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             const formData = new FormData();
             formData.append('action', 'getUserInfo');
 
-            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData
             });
@@ -20537,16 +17051,91 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
     }
 
     /**
+     * Displays the composition/AI optimization report from the most recent Test Publish run
+     * (window._compositionResult, populated by generate.php's applyCompositionFinalizeResult).
+     */
+    async function viewOptimizationReport(pubName) {
+        if (!CURRENT_USER_IS_ADMIN) {
+            return;
+        }
+        const compositionResult = window._compositionResult || null;
+        const reportRelPath = compositionResult?.report_relpath || '';
+
+        if (!reportRelPath) {
+            showAlert({
+                title: 'No Optimization Report Yet',
+                message: 'Run Test Publish for this template first, then use this button to view its composition/AI optimization report.'
+            });
+            return;
+        }
+
+        try {
+            // Test Publish may run against a test-profile assn_id different from fields.assn_ID.value.
+            const assn_ID = compositionResult.report_assn_id || fields.assn_ID.value;
+            const formData = new FormData();
+            formData.append('action', 'readDocumentReport');
+            formData.append('assn_ID', assn_ID);
+            formData.append('pathFile', reportRelPath);
+
+            const response = await hoaFetch(FILE_UTILS_URL, {
+                method: 'POST',
+                body: formData
+            });
+            const result = await response.json();
+
+            if (result.error || typeof result.content !== 'string') {
+                throw new Error(result.error || 'Report content was empty.');
+            }
+
+            const escapedContent = result.content
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+
+            showDialog({
+                modal: true,
+                title: `Optimization Report — ${pubName}`,
+                dialogMsg: `<pre style="white-space: pre-wrap; word-break: break-word; max-height: 65vh; overflow-y: auto; font-size: 12px;">${escapedContent}</pre>`,
+                width: 'min(92vw, 900px)',
+                buttons: [{
+                    text: 'Close',
+                    class: 'btn btn-secondary',
+                    onclick: 'closeDialog(event)'
+                }]
+            });
+        } catch (error) {
+            console.error('Error loading optimization report:', error);
+            showAlert({
+                title: 'Could Not Load Report',
+                message: `Failed to load the optimization report: ${error.message}`
+            });
+        }
+    }
+
+    /**
      * Publish a template (handles both author-mode Test Publish and normal-mode Publish)
      * In author-mode: Validates template expressions before publishing
      * In normal-mode: Skips validation (templates already validated by authors)
      */
-    async function testPublishTemplate(templateName, rootMdFile) {
+    async function testPublishTemplate(templateName, rootMdFile, legalOptimizationEnabledOverride = null) {
         const isAuthorMode = isCurrentlyInAuthorMode();
+        let previewWindow = null;
         const modeLabel = isAuthorMode ? 'Test publishing' : 'Publishing';
         console.log(`${isAuthorMode ? '🧪' : '📄'} ${modeLabel}: ${templateName}/${rootMdFile}`);
 
         const templateId = templateName.replace(/[^a-zA-Z0-9]/g, '_');
+        const legalOptimizationCheckbox = document.getElementById(`legalOpt_${templateId}`);
+        const legalOptimizationEnabled = !legalOptimizationCheckbox?.disabled && (typeof legalOptimizationEnabledOverride === 'boolean' ?
+            legalOptimizationEnabledOverride :
+            !!legalOptimizationCheckbox && legalOptimizationCheckbox.checked);
+        console.log('🔧 Test Publish checkbox state:', {
+            templateName,
+            templateId,
+            checkboxFound: !!legalOptimizationCheckbox,
+            checked: legalOptimizationCheckbox ? legalOptimizationCheckbox.checked : null,
+            explicitOverride: legalOptimizationEnabledOverride,
+            enabled: legalOptimizationEnabled
+        });
         // Note: status_${templateId} div removed - now using template-status-${templateId} in table row
 
         // 🧹 COMPREHENSIVE STATUS CLEARING at start of each Test Publish attempt
@@ -20582,9 +17171,20 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             const templateRow = document.querySelector(`tr[data-pub-name="${templateName}"]`);
             const formatSelect = templateRow.querySelector('.publish-format-select');
             const selectedFormat = formatSelect ? formatSelect.value : 'html';
+            if (templateRow.dataset.customized !== 'false' && templateRow.dataset.customize === 'false' &&
+                !window.confirm('Customize is unchecked. Published text may contain literal customization codes and may not be suitable for normal use. Continue?')) {
+                return;
+            }
+            if (['html', 'pdf'].includes(selectedFormat.toLowerCase())) {
+                previewWindow = HOAPreviewWindow.reserve({
+                    progressElement: document.getElementById(`template-status-${templateId}`)
+                });
+            }
 
             const selectedMdFile = `${templateName}/${rootMdFile}`;
             console.log(`📝 Template: ${templateName} -> ${selectedMdFile} (${selectedFormat})`);
+            const sharedReviewRevision = isAuthorMode ?
+                await window.HOASharedContent.reviewRevision(templateName) : '';
 
             // PHASE 0: Manifest preflight validation (manifest-first, legacy fallback)
             // If _publications.json exists, it must validate successfully and the selected
@@ -20601,7 +17201,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 fd.append('selectedEntryFile', rootMdFile);
                 appendExplicitModeFlags(fd, isAuthorMode);
 
-                const response = await fetch(FILE_UTILS_URL, {
+                const response = await hoaFetch(FILE_UTILS_URL, {
                     method: 'POST',
                     credentials: 'same-origin',
                     body: fd
@@ -20659,12 +17259,28 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 `<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"> ${startingMessage}`,
                 '#007bff');
 
+            if (templateRow.dataset.customized === 'false') {
+                return await pubDoc(templateName, rootMdFile, selectedFormat, null, templateId, false, previewWindow);
+            }
+            if (templateRow.dataset.customize === 'false') {
+                const result = await pubDoc(templateName, rootMdFile, selectedFormat, null, templateId, false, previewWindow);
+                if (!result || result.success !== true) throw new Error('Publish pipeline did not complete successfully.');
+                if (isAuthorMode) await window.HOASharedContent.markTested(templateName, rootMdFile, sharedReviewRevision);
+                showProcessingStatusInTemplateRow(templateId, `✅ Converted to ${PUBLISH_CONFIG.supported_formats[selectedFormat]?.display_name || selectedFormat}`, '#28a745');
+                await updatePreviewDownloadButtonStates(templateId);
+                await updatePackagePublishButtonState(templateId);
+                return;
+            }
+
             // PHASE 1: Template validation (AUTHOR MODE ONLY)
             // Normal-mode users work with pre-validated templates from the library
             // Only authors creating/testing templates need validation
             let validationResult = null; // Declare outside if block for broader scope
 
-            if (isAuthorMode) {
+            const preparedAssembly = isAuthorMode ?
+                await requestPublicationAssemblyCache(selectedMdFile, legalOptimizationEnabled) :
+                null;
+            if (isAuthorMode && !preparedAssembly.cacheHit) {
                 showProcessingStatusInTemplateRow(templateId,
                     '<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"> Validating...',
                     window.HOA_THEME_COLORS?.darkest || '#183F71');
@@ -20726,7 +17342,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                             for (const fileErr of filesWithErrors) {
                                 const rawFile = fileErr?.filename || fileErr?.filePath || '';
                                 if (!rawFile) continue;
-                                const fullPath = String(rawFile).includes('/') ? String(rawFile) : `${templateFolder}/${rawFile}`;
+                                const fullPath = resolveValidationIncludePath(templateFolder, rawFile);
                                 await invalidateTemplate(fullPath);
                                 console.log(`❌ Invalidated error-attributed include file: ${fullPath}`);
                             }
@@ -20749,8 +17365,6 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                     // ========================================================================
 
                     // Show validation errors in the template row
-                    showValidationErrorsInTemplateRow(validationResult.result || validationResult, templateId);
-
                     showValidationErrorsInTestPublish(validationResult, {
                         publicationName: templateName,
                         selectedMdFile: selectedMdFile,
@@ -20767,7 +17381,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                     const templateFolder = selectedMdFile.split('/')[0] || '';
                     const includeSet = window.templateIncludedFiles?.get(templateFolder) || new Set();
                     const includePaths = Array.from(includeSet).map(file =>
-                        String(file).includes('/') ? String(file) : `${templateFolder}/${file}`
+                        resolveValidationIncludePath(templateFolder, file)
                     );
                     await markTemplateAsValidated(selectedMdFile, includePaths);
                     console.log(`✅ Immediate badge update: marked ${1 + includePaths.length} file(s) validated after validation gate passed`);
@@ -20778,7 +17392,9 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 // Show validation success in template row
                 showValidationSuccessInTemplateRow(templateId);
             } else {
-                console.log('📄 Normal mode - skipping template validation (using pre-validated template from library)');
+                console.log(preparedAssembly?.cacheHit ?
+                    'Reusing previously validated assembly with unchanged inputs.' :
+                    'Normal mode - using pre-validated template from library.');
                 // Ensure downstream logic has a safe shape
                 validationResult = {
                     processedContent: null,
@@ -20789,7 +17405,9 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             // PHASE 2: Conversion steps (post-validation processing + conversion)
             const formatDisplayName = PUBLISH_CONFIG.supported_formats[selectedFormat]?.display_name || selectedFormat;
             const progressSummary = validationResult?.result?.progressSummary || validationResult?.progressSummary || null;
-            let finalValidationMessage = 'Starting conversion...';
+            let finalValidationMessage = preparedAssembly?.cacheHit ?
+                'Reusing unchanged prepared content; starting conversion...' :
+                'Starting conversion...';
             if (progressSummary?.mode === 'include-precheck') {
                 finalValidationMessage = `Starting conversion... precheck summary: ${progressSummary.includes} files, skipped ${progressSummary.skipped}, checked ${progressSummary.checked}, errors ${progressSummary.errors}`;
             } else if (progressSummary?.mode === 'cache-hit') {
@@ -20801,7 +17419,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
             const processedContent = validationResult?.result?.processedContent || validationResult?.processedContent || null;
             window.Logger.debug(`Calling pubDoc() with template: ${templateName}/${rootMdFile}, format: ${selectedFormat}, processedContent: ${processedContent ? 'provided' : 'will load fresh'}`);
-            const pubDocResult = await pubDoc(templateName, rootMdFile, selectedFormat, processedContent, templateId);
+            const pubDocResult = await pubDoc(templateName, rootMdFile, selectedFormat, processedContent, templateId, legalOptimizationEnabled, previewWindow, preparedAssembly);
             if (!pubDocResult || pubDocResult.success !== true) {
                 throw new Error('Publish pipeline did not complete successfully.');
             }
@@ -20814,13 +17432,28 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                     const templateFolder = selectedMdFile.split('/')[0] || '';
                     const includeSet = window.templateIncludedFiles?.get(templateFolder) || new Set();
                     const includePaths = Array.from(includeSet).map(file =>
-                        String(file).includes('/') ? String(file) : `${templateFolder}/${file}`
+                        resolveValidationIncludePath(templateFolder, file)
                     );
 
                     await markTemplateAsValidated(selectedMdFile, includePaths);
+                    await window.HOASharedContent.markTested(templateName, rootMdFile, sharedReviewRevision);
                     console.log(`✅ Test Publish: Marked ${1 + includePaths.length} file(s) validated after final pipeline succeeded`);
                 } catch (error) {
                     console.error("❌ Error recording Test Publish final validation status:", error);
+                    await invalidateTemplate(selectedMdFile);
+                    const safeReviewError = String(error.message).replace(/[&<>"']/g, (char) =>
+                        ({
+                            '&': '&amp;',
+                            '<': '&lt;',
+                            '>': '&gt;',
+                            '"': '&quot;',
+                            "'": '&#39;'
+                        } [char]));
+                    showAlert({
+                        title: 'Test Publish needs attention',
+                        message: 'The document was rendered, but its shared-content test status could not be recorded: ' + safeReviewError,
+                        type: 'warning'
+                    });
                 }
             }
             // ========================================================================
@@ -20839,8 +17472,25 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
         } catch (error) {
             console.error('❌ Test Publish error:', error);
-            const rowErrorMsg = (error && error.message) ? error.message : 'Unknown error';
-            showProcessingStatusInTemplateRow(templateId, `❌ ${rowErrorMsg}`, '#dc3545');
+            const detailItems = [...(error?.includeErrors || []), ...(error?.expressionErrors || [])];
+            const detailSummary = detailItems.slice(0, 3).map(item => {
+                const location = item.filePath || item.location ||
+                    (item.lineNumber ? `line ${item.lineNumber}` : '');
+                const explanation = String(item.error || '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+                const expression = String(item.expression || '').trim();
+                return [location, explanation, expression ? `Expression: ${expression}` : ''].filter(Boolean).join(' — ');
+            }).join('; ');
+            const rowErrorMsg = [(error && error.message) ? error.message : 'Unknown error', detailSummary]
+                .filter(Boolean).join(' ');
+            const safeRowErrorMsg = rowErrorMsg.replace(/[&<>"']/g, char =>
+                ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    '"': '&quot;',
+                    "'": '&#39;'
+                } [char]));
+            showProcessingStatusInTemplateRow(templateId, `❌ ${safeRowErrorMsg}`, '#dc3545');
 
             // If final pipeline failed, clear validation for the tested root file,
             // and only invalidate included files explicitly implicated by error metadata.
@@ -20853,7 +17503,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                     const implicated = new Set();
                     const includeSet = window.templateIncludedFiles?.get(templateFolder) || new Set();
                     const knownIncludePaths = Array.from(includeSet).map(file =>
-                        String(file).includes('/') ? String(file) : `${templateFolder}/${file}`
+                        resolveValidationIncludePath(templateFolder, file)
                     );
 
                     const ingestPath = (rawPath) => {
@@ -20864,7 +17514,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                             implicated.add(p);
                             return;
                         }
-                        const withFolder = `${templateFolder}/${p}`;
+                        const withFolder = resolveValidationIncludePath(templateFolder, p);
                         if (knownIncludePaths.includes(withFolder)) {
                             implicated.add(withFolder);
                         }
@@ -20905,41 +17555,57 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                 // Preserve detailed HTML already rendered by pubDoc (validation/include/expression details).
                 const hasDetailedHtml = /Template Validation Failed|Expression Error|Include Error|alert alert-warning|alert alert-danger/.test(errMsgEl.innerHTML || '');
                 if (!hasDetailedHtml) {
-                    errMsgEl.innerHTML = `Test Publish failed: ${error.message}`;
+                    errMsgEl.innerHTML = `Test Publish failed: ${escapeHtml(error.message)}`;
                 }
             }
+        } finally {
+            previewWindow?.closePending();
         }
     }
 
-    /**
-     * Store generated file information for template-specific preview/download buttons
-     */
-    async function storeTemplateGeneratedFiles(templateName, selectedFormat) {
-        try {
-            const currentMode = getCurrentModeForStorage();
-            const authorId = getAuthorID();
+    async function findTemplateOutputFileInfo(templateName, rootMdFile, selectedFormat) {
+        const storageKey = getTemplateOutputStorageKey(templateName, rootMdFile, selectedFormat);
+        const storedFileInfo = HOAWorkspaceStorage.getItem(storageKey);
+        if (storedFileInfo) return JSON.parse(storedFileInfo);
 
-            if (currentMode === 'author' && authorId) {
-                // Construct the expected file path based on the conversion pattern
-                const fileExtension = selectedFormat === 'html' ? 'html' : selectedFormat;
-                const fileName = `${templateName.replace(/[^a-zA-Z0-9]/g, '_')}.${fileExtension}`;
-                const filePath = `/docs_factory/authorfiles/${authorId}/templates/${templateName}/${fileName}`;
-
-                // Store in sessionStorage for this template
-                const templateFileInfo = {
-                    templateName: templateName,
-                    format: selectedFormat,
-                    filePath: filePath,
-                    fileName: fileName,
-                    timestamp: Date.now()
-                };
-
-                sessionStorage.setItem(`templateFile_${templateName}_${selectedFormat}`, JSON.stringify(templateFileInfo));
-                console.log(`💾 Stored file info for ${templateName} (${selectedFormat}):`, templateFileInfo);
-            }
-        } catch (error) {
-            console.error('Error storing template file info:', error);
+        const ctx = getCoverRuntimeContext();
+        if (!ctx.fileUserId) {
+            throw new Error(ctx.isAuthorMode ?
+                'Author session is unavailable. Please sign in again before accessing template output.' :
+                'Association profile is unavailable. Please select a profile before accessing document output.');
         }
+        const baseFilename = rootMdFile.replace(/\.md$/i, '').split('/').pop();
+        const fileName = `${baseFilename}.${selectedFormat.toLowerCase()}`;
+        const relativePath = `${templateName}/${fileName}`;
+        const formData = new FormData();
+        formData.append('action', 'checkFileExists');
+        formData.append('assn_ID', ctx.fileUserId);
+        formData.append('filePathRelative', relativePath);
+        appendExplicitModeFlags(formData, ctx.isAuthorMode);
+        const response = await hoaFetch('<?php echo $url_path_file_utils ?>', {
+            method: 'POST',
+            body: formData
+        });
+        if (!response.ok) {
+            throw new Error(`Could not check document output (HTTP ${response.status}).`);
+        }
+        const result = await response.json();
+        if (!result.success || result.error) {
+            throw new Error(result.error || result.message || 'Could not check document output.');
+        }
+        if (!result.exists) return null;
+
+        const fileInfo = {
+            templateName,
+            markdownFile: normalizeValidationPath(rootMdFile),
+            format: selectedFormat,
+            filePath: `/docs_factory/${ctx.isAuthorMode ? 'authorfiles' : 'userfiles'}/${ctx.fileUserId}/${ctx.isAuthorMode ? 'templates' : 'documents'}/${relativePath}`,
+            relativePath,
+            fileName,
+            timestamp: Date.now()
+        };
+        HOAWorkspaceStorage.setItem(storageKey, JSON.stringify(fileInfo));
+        return fileInfo;
     }
 
     /**
@@ -20950,84 +17616,26 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
         const templateId = templateName.replace(/[^a-zA-Z0-9]/g, '_');
 
+        let previewWindow = null;
         try {
             // Get the selected format for this template
             const templateRow = document.querySelector(`tr[data-pub-name="${templateName}"]`);
             const formatSelect = templateRow.querySelector('.publish-format-select');
             const selectedFormat = formatSelect ? formatSelect.value : 'html';
+            if (['html', 'pdf'].includes(selectedFormat.toLowerCase())) {
+                previewWindow = HOAPreviewWindow.reserve();
+            }
 
             console.log(`🔍 Looking for generated file: ${templateName} (${selectedFormat})`);
 
-            // Check if we have stored file info for this template and format
-            let storedFileInfo = sessionStorage.getItem(`templateFile_${templateName}_${selectedFormat}`);
-            let fileInfo = null;
-
-            if (storedFileInfo) {
-                fileInfo = JSON.parse(storedFileInfo);
-                console.log(`✅ Found stored file info in sessionStorage:`, fileInfo);
-            } else {
-                // SessionStorage empty - check server for existing file
-                console.log(`🔍 SessionStorage empty, checking server for existing ${selectedFormat.toUpperCase()} file...`);
-
-                // Determine file extension and construct expected filename
-                const fileExtension = selectedFormat.toLowerCase();
-                const fileName = `${templateName.replace(/_/g, ' ')}.${fileExtension}`;
-                const relativePath = `${templateName}/${fileName}`;
-
-                // Get author ID for path construction
-                const authorId = fields.author_id.value;
-                const currentMode = getCurrentModeForStorage();
-
-                // Check if file exists on server
-                const formData = new FormData();
-                formData.append('action', 'checkFileExists');
-                formData.append('assn_ID', authorId);
-                formData.append('filePathRelative', relativePath);
-
-                try {
-                    const response = await fetch('<?php echo $url_path_file_utils ?>', {
-                        method: 'POST',
-                        body: formData
-                    });
-
-                    const result = await response.json();
-
-                    if (result.success && result.exists) {
-                        console.log(`✅ File exists on server: ${relativePath}`);
-
-                        // Construct file paths (same logic as storeTemplateFileInfo)
-                        const filePath = currentMode === 'author' ?
-                            `/docs_factory/authorfiles/${authorId}/templates/${relativePath}` :
-                            `/docs_factory/userfiles/${authorId}/documents/${relativePath}`;
-
-                        // Populate sessionStorage with discovered file info
-                        fileInfo = {
-                            templateName: templateName,
-                            format: selectedFormat,
-                            filePath: filePath,
-                            relativePath: relativePath,
-                            fileName: fileName,
-                            timestamp: Date.now()
-                        };
-
-                        const storageKey = `templateFile_${templateName}_${selectedFormat}`;
-                        sessionStorage.setItem(storageKey, JSON.stringify(fileInfo));
-                        console.log(`💾 Populated sessionStorage with discovered file:`, fileInfo);
-                    } else {
-                        console.log(`❌ File not found on server: ${relativePath}`);
-                    }
-                } catch (checkError) {
-                    console.error('❌ Error checking file existence:', checkError);
-                }
-            }
+            const fileInfo = await findTemplateOutputFileInfo(templateName, rootMdFile, selectedFormat);
 
             if (fileInfo) {
-                // Show the template-specific preview (may throw error if file doesn't actually exist)
+                // Open the template-specific output or start its download.
                 try {
-                    if (selectedFormat === 'html') {
-                        await showTemplateHtmlPreview(fileInfo.filePath, fileInfo.fileName, templateName);
-                    } else if (selectedFormat === 'pdf') {
-                        await showTemplatePdfPreview(fileInfo.filePath, fileInfo.fileName, templateName);
+                    if (['html', 'pdf'].includes(selectedFormat.toLowerCase())) {
+                        const previewUrl = HOAPreviewWindow.publicationUrl(fileInfo.filePath, fileInfo.fileName, selectedFormat);
+                        if (!previewWindow.show(previewUrl)) showPopupBlockedDialog(previewUrl);
                     } else if (selectedFormat === 'docx') {
                         // DOCX format - auto-download (browsers cannot auto-open external apps)
                         console.log(`📄 DOCX format - triggering auto-download`);
@@ -21049,9 +17657,8 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                             '#dc3545');
                     }
                 } catch (previewError) {
-                    // File info was stored but actual file doesn't exist (cleanup/deletion)
-                    console.error('❌ Preview failed - file may have been deleted:', previewError);
-                    showFileNotFoundInRow(templateId, selectedFormat, 'preview');
+                    console.error('❌ Preview failed:', previewError);
+                    showProcessingStatusInTemplateRow(templateId, `Error previewing: ${escapeHtml(previewError.message)}`, '#dc3545');
                 }
             } else {
                 console.log('❌ No generated file found for this template/format combination');
@@ -21062,7 +17669,9 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
         } catch (error) {
             console.error('Preview template error:', error);
-            showProcessingStatusInTemplateRow(templateId, `Error previewing: ${error.message}`, '#dc3545');
+            showProcessingStatusInTemplateRow(templateId, `Error previewing: ${escapeHtml(error.message)}`, '#dc3545');
+        } finally {
+            previewWindow?.closePending();
         }
     }
 
@@ -21075,8 +17684,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             console.log(`🔍 Dynamic preview: Looking up current document for format: ${format}`);
 
             // Get current publication selection
-            const currentMode = getCurrentModeForStorage();
-            const publicationData = JSON.parse(localStorage.getItem(`publication_selection_${currentMode}`) || '{}');
+            const publicationData = getLastPublicationSelection() || {};
 
             if (!publicationData.publicationName) {
                 console.error('❌ No current publication selected');
@@ -21085,10 +17693,10 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             }
 
             const publicationName = publicationData.publicationName;
-            const sessionKey = `templateFile_${publicationName}_${format}`;
+            const sessionKey = getTemplateOutputStorageKey(publicationName, publicationData.selectedMdFile, format);
             console.log(`🔑 Looking for sessionStorage key: ${sessionKey}`);
 
-            const storedFileInfo = sessionStorage.getItem(sessionKey);
+            const storedFileInfo = HOAWorkspaceStorage.getItem(sessionKey);
 
             if (!storedFileInfo) {
                 console.error(`❌ No generated file found for ${publicationName} (${format})`);
@@ -21100,15 +17708,12 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             const fileInfo = JSON.parse(storedFileInfo);
             console.log(`✅ Found current file info:`, fileInfo);
 
-            // Call appropriate preview function based on format
+            // The embedded preview functions remain available for restoring the previous UI.
             switch (format.toLowerCase()) {
                 case 'html':
-                    console.log(`🌐 Calling previewHtmlEmbedded with: ${fileInfo.filePath}, ${fileInfo.fileName}`);
-                    await previewHtmlEmbedded(fileInfo.filePath, fileInfo.fileName, false);
-                    break;
                 case 'pdf':
-                    console.log(`📄 Calling previewPdfEmbedded with: ${fileInfo.filePath}, ${fileInfo.fileName}`);
-                    await previewPdfEmbedded(fileInfo.filePath, fileInfo.fileName);
+                    const previewUrl = HOAPreviewWindow.publicationUrl(fileInfo.filePath, fileInfo.fileName, format);
+                    if (!HOAPreviewWindow.open(previewUrl)) showPopupBlockedDialog(previewUrl);
                     break;
                 default:
                     console.log(`ℹ️ Format ${format} does not support preview`);
@@ -21129,8 +17734,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             console.log(`⬇️ Looking up current document for download: ${format}`);
 
             // Get current publication selection
-            const currentMode = getCurrentModeForStorage();
-            const publicationData = JSON.parse(localStorage.getItem(`publication_selection_${currentMode}`) || '{}');
+            const publicationData = getLastPublicationSelection() || {};
 
             if (!publicationData.publicationName) {
                 console.error('❌ No current publication selected');
@@ -21139,8 +17743,8 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             }
 
             const publicationName = publicationData.publicationName;
-            const sessionKey = `templateFile_${publicationName}_${format}`;
-            const storedFileInfo = sessionStorage.getItem(sessionKey);
+            const sessionKey = getTemplateOutputStorageKey(publicationName, publicationData.selectedMdFile, format);
+            const storedFileInfo = HOAWorkspaceStorage.getItem(sessionKey);
 
             if (!storedFileInfo) {
                 console.error(`❌ No generated file found for ${publicationName} (${format})`);
@@ -21244,7 +17848,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
                     formData.append('assn_ID', authorId);
                     formData.append('pathFile', outputFile);
 
-                    const response = await fetch('/docs_factory/utilities/file_functions.php', {
+                    const response = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                         method: 'POST',
                         body: formData
                     });
@@ -21320,7 +17924,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
             console.log(`📊 Recording ${origin} download: ${pubTitle} (${outputFormat})`);
 
-            const response = await fetch('<?php echo $url_path_file_utils; ?>', {
+            const response = await hoaFetch('<?php echo $url_path_file_utils; ?>', {
                 method: 'POST',
                 body: formData
             });
@@ -21365,68 +17969,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
             console.log(`🔍 Looking for generated file: ${templateName} (${selectedFormat})`);
 
-            // Check if we have stored file info for this template and format
-            let storedFileInfo = sessionStorage.getItem(`templateFile_${templateName}_${selectedFormat}`);
-            let fileInfo = null;
-
-            if (storedFileInfo) {
-                fileInfo = JSON.parse(storedFileInfo);
-                console.log(`✅ Found stored file info in sessionStorage:`, fileInfo);
-            } else {
-                // SessionStorage empty - check server for existing file
-                console.log(`🔍 SessionStorage empty, checking server for existing ${selectedFormat.toUpperCase()} file...`);
-
-                // Determine file extension and construct expected filename
-                const fileExtension = selectedFormat.toLowerCase();
-                const fileName = `${templateName.replace(/_/g, ' ')}.${fileExtension}`;
-                const relativePath = `${templateName}/${fileName}`;
-
-                // Get author ID for path construction
-                const authorId = fields.author_id.value;
-                const currentMode = getCurrentModeForStorage();
-
-                // Check if file exists on server
-                const formData = new FormData();
-                formData.append('action', 'checkFileExists');
-                formData.append('assn_ID', authorId);
-                formData.append('filePathRelative', relativePath);
-
-                try {
-                    const response = await fetch('<?php echo $url_path_file_utils ?>', {
-                        method: 'POST',
-                        body: formData
-                    });
-
-                    const result = await response.json();
-
-                    if (result.success && result.exists) {
-                        console.log(`✅ File exists on server: ${relativePath}`);
-
-                        // Construct file paths (same logic as storeTemplateFileInfo)
-                        const filePath = currentMode === 'author' ?
-                            `/docs_factory/authorfiles/${authorId}/templates/${relativePath}` :
-                            `/docs_factory/userfiles/${authorId}/documents/${relativePath}`;
-
-                        // Populate sessionStorage with discovered file info
-                        fileInfo = {
-                            templateName: templateName,
-                            format: selectedFormat,
-                            filePath: filePath,
-                            relativePath: relativePath,
-                            fileName: fileName,
-                            timestamp: Date.now()
-                        };
-
-                        const storageKey = `templateFile_${templateName}_${selectedFormat}`;
-                        sessionStorage.setItem(storageKey, JSON.stringify(fileInfo));
-                        console.log(`💾 Populated sessionStorage with discovered file:`, fileInfo);
-                    } else {
-                        console.log(`❌ File not found on server: ${relativePath}`);
-                    }
-                } catch (checkError) {
-                    console.error('❌ Error checking file existence:', checkError);
-                }
-            }
+            const fileInfo = await findTemplateOutputFileInfo(templateName, rootMdFile, selectedFormat);
 
             if (fileInfo) {
                 // Use the proper download system with relativePath for backend operations
@@ -21504,7 +18047,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
         } catch (error) {
             console.error('Download template error:', error);
-            showProcessingStatusInTemplateRow(templateId, `Error downloading: ${error.message}`, '#dc3545');
+            showProcessingStatusInTemplateRow(templateId, `Error downloading: ${escapeHtml(error.message)}`, '#dc3545');
         }
     }
 
@@ -21513,6 +18056,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
      * Sets the template selection and navigates to the Package & Publish tab
      */
     async function packageAndPublishTemplate(templateName, rootMdFile) {
+        HOAAuthorPublication.remember(templateName, rootMdFile);
         console.log(`📦 Package & Publish: ${templateName}/${rootMdFile}`);
 
         try {
@@ -21527,10 +18071,16 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             console.log(`📝 Template selection set for packaging: ${templateName} -> ${selectedMdFile}`);
 
             // Check if template is already validated
-            if (!isTemplateValidated(selectedMdFile)) {
-                console.log('⚠️ Template not validated yet. Must validate before packaging.');
-                alert(`Template "${templateName}" must be tested and validated before packaging. Please click "Test Publish" first.`);
-                return;
+            if (templateRow.dataset.customized === 'false') {
+                const readiness = await requestFixedPublicationReadiness(selectedMdFile);
+                if (!readiness.ready || readiness.customized !== false) throw new Error(readiness.reason);
+            } else if (templateRow.dataset.customize !== 'false') {
+                await verifyValidationTracking();
+                if (!isTemplateValidated(selectedMdFile)) {
+                    console.log('⚠️ Template not validated yet. Must validate before packaging.');
+                    alert(`Template "${templateName}" must be tested and validated before packaging. Please click "Test Publish" first.`);
+                    return;
+                }
             }
 
             console.log('✅ Template already validated, proceeding to Package & Publish tab');
@@ -21544,7 +18094,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             };
 
             // Navigate to Package & Publish tab using existing function
-            moveToPackagePublish();
+            await moveToPackagePublish();
 
         } catch (error) {
             console.error('Package & Publish template error:', error);
@@ -21605,7 +18155,7 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
         formData.append('forceAuthorMode', forceAuthorMode ? 'true' : 'false');
 
         try {
-            const response = await fetch('/docs_factory/utilities/file_functions.php', {
+            const response = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                 method: 'POST',
                 body: formData
             });
@@ -21638,6 +18188,15 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
 
         // Get template information from the row
         const templateRow = previewBtn.closest('tr');
+        if (templateRow.dataset.customized === 'false') {
+            try {
+                await refreshFixedPublicationActions(templateRow);
+            } catch (error) {
+                console.error('Fixed publication downloads:', error);
+                templateRow.querySelector('.publication-fixed-downloads').textContent = error.message;
+            }
+            return;
+        }
         const publicationName = templateRow.getAttribute('data-pub-name');
         const rootMdFile = templateRow.getAttribute('data-selected-md-file');
         const formatSelect = templateRow.querySelector('.publish-format-select');
@@ -21706,6 +18265,21 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
         const templateRow = packageBtn.closest('tr');
         const publicationName = templateRow.getAttribute('data-pub-name');
         const rootMdFile = templateRow.getAttribute('data-selected-md-file');
+        if (templateRow.dataset.customized === 'false') {
+            try {
+                const readiness = await requestFixedPublicationReadiness(rootMdFile);
+                if (templateRow.dataset.selectedMdFile !== rootMdFile) return;
+                packageBtn.disabled = !readiness.ready || readiness.customized !== false;
+                packageBtn.style.opacity = packageBtn.disabled ? '0.5' : '1';
+                packageBtn.style.cursor = packageBtn.disabled ? 'not-allowed' : 'pointer';
+                $(packageBtn).attr('data-original-title', readiness.reason);
+            } catch (error) {
+                packageBtn.disabled = true;
+                console.error('Fixed publication readiness:', error);
+                $(packageBtn).attr('data-original-title', error.message);
+            }
+            return;
+        }
 
         // Extract folder and filename
         let templateFolder = publicationName;
@@ -21898,6 +18472,13 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             return;
         }
 
+        const selectedTemplate = validationResult.selectedTemplate || {};
+        validationResult = {
+            ...validationResult,
+            ...validationResult.result,
+            selectedTemplate
+        };
+
         let errorText = '⚠️ Template Validation Errors: ';
         let hasErrors = false;
 
@@ -21909,6 +18490,10 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             errorText += `${validationResult.expressionErrors.length} expression error${validationResult.expressionErrors.length > 1 ? 's' : ''}, `;
             hasErrors = true;
         }
+        if (validationResult.isValid === false || validationResult.success === false ||
+            validationResult.error || validationResult.errors?.length || validationResult.filesWithErrors?.length) {
+            hasErrors = true;
+        }
 
         if (hasErrors) {
             errorText = errorText.replace(/, $/, '');
@@ -21918,7 +18503,6 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             const hasIncludedFileErrors = filesWithErrors.length > 0;
 
             // Get primary template name from validationResult
-            const selectedTemplate = validationResult.selectedTemplate || {};
             const primaryFileName = selectedTemplate.selectedMdFile ?
                 selectedTemplate.selectedMdFile.split('/').pop() : 'the template';
 
@@ -21926,23 +18510,30 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             let filesList = '';
 
             if (hasIncludedFileErrors) {
-                errorMessage = `The selected template, <strong>${primaryFileName}</strong>, has issues in its included files. Please load and test each file below individually in the editor to identify and fix the errors.`;
+                errorMessage = `The selected template, <strong>${escapeHtml(primaryFileName)}</strong>, has issues in its included files. Please load and test each file below individually in the editor to identify and fix the errors.`;
 
                 // Build list of files with errors
                 filesList = '<ul style="margin: 10px 0; padding-left: 20px; font-size: 13px;">';
                 filesWithErrors.forEach(fileInfo => {
                     const errorCountText = fileInfo.errorCount === '?' ? 'unknown error count' :
                         fileInfo.errorCount === 1 ? '1 error' : `${fileInfo.errorCount} errors`;
-                    filesList += `<li><strong>${fileInfo.filename}</strong> - ${errorCountText}</li>`;
+                    filesList += `<li><strong>${escapeHtml(fileInfo.filename)}</strong> - ${escapeHtml(errorCountText)}</li>`;
                 });
                 filesList += '</ul>';
             }
+            const details = validationResult.errors?.length ? validationResult.errors : validationResult.expressionErrors || [];
+            const errorDetails = details.slice(0, 3).map(detail =>
+                `<li>${escapeHtml(detail.error || detail.message || 'Validation failed')}${detail.expression ? `<br><code>${escapeHtml(detail.expression)}</code>` : ''}</li>`
+            ).join('');
+            const failureDetail = validationResult.error ? `<p>${escapeHtml(validationResult.error)}</p>` : '';
 
             statusDiv.innerHTML = `
                 <div style="background-color: #f8d7da; border: 1px solid #f5c6cb; padding: 15px; border-radius: 6px; color: #721c24;">
                     <p style="margin: 0 0 15px 0; font-weight: bold;">⚠️ Template Validation Issues</p>
                     <p style="margin: 0 0 ${hasIncludedFileErrors ? '10px' : '15px'} 0;">${errorMessage}</p>
                     ${filesList}
+                    ${failureDetail}
+                    ${errorDetails ? `<ul>${errorDetails}</ul>` : ''}
                     <div style="text-align: right;">
                         <button onclick="fixTemplateErrorsFromRow('${templateId}')" class="dialog-button" 
                                 style="background: #dc3545; border-color: #dc3545; color: white; padding: 6px 12px; font-size: 13px;">
@@ -22416,10 +19007,6 @@ text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
             </select>
         </div>
     </div>
-
-
-
-
 
     <!-- <div style="clear: both;"></div> Clear the float -->
 

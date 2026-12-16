@@ -1,0 +1,9 @@
+Hawaii law protects directors who decide carefully, not directors who decide casually. {ifThenElse(incorporated, "Because we are incorporated, Haw. Rev. Stat. § 414D-149 requires", "Although we are not incorporated, Haw. Rev. Stat. § 414D-149, which governs nonprofit corporations, sets a sound benchmark. It requires")} each director to act in good faith, with the care an ordinarily prudent person would use in a like position, and in a manner the director reasonably believes serves the association's best interests. Under that section, a director who meets this standard is not liable for actions taken or not taken. An unpaid volunteer director is liable only for gross negligence, meaning extreme carelessness rather than an honest mistake. Reimbursed expenses do not count as pay.
+
+Directors may rely on reports from officers or employees they reasonably believe are competent, on lawyers, accountants, and other experts, and on board committees. Reliance is not in good faith if a director knows something that makes it unwarranted.
+
+The protection rewards process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof fails early. A board that decides in a hallway has no record to point to.
+
+Conflicts need special care. Under § 414D-150, a transaction in which a director has an interest is protected if it was fair when made or if the board approved it after the material facts were disclosed. As best practice, the interested director should disclose and abstain. We should also never act outside our authority, ignore our governing documents, or overlook known hazards.
+
+Our working rule is this: before a consequential vote, we identify what a careful board would want to know, obtain it, and record what we relied on.

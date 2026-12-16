@@ -1,0 +1,11 @@
+Reserve disclosure lets members and prospective buyers judge whether we are funding replacement of what we are obligated to maintain.
+
+Arizona ties this obligation directly to resale. Under {ifThenElse(hasText(assn_type, "ondominium"), "A.R.S. § 33-1260", "A.R.S. § 33-1806")}, when an owner sells, we must furnish a dated statement on request that includes *the total amount of money held by the association as reserves*, together with the assessments and other charges currently due and unpaid for that {dwelling_type}. Statutory deadlines and fee limits apply, so our manager or secretary should have a standing process rather than assembling each package from scratch.
+
+That reserve figure comes straight from our books. Confirm before it goes out that the reserve balance reported to the buyer, the balance shown in our financial statements, and the balance assumed in our reserve study and budget agree. Members and buyers compare these documents, and members may examine our financial records under {ifThenElse(hasText(assn_type, "ondominium"), "A.R.S. § 33-1258", "A.R.S. § 33-1805")}, so inconsistencies surface quickly.
+
+Beyond that statutory minimum, a useful disclosure to our own members identifies the major components, their estimated remaining useful life and replacement cost, current reserve balances, the percentage funded, and the plan for closing any gap.
+
+Disclose the board's decisions, not only the study's projections. If we deferred a replacement, say so and explain why. If a special assessment or loan is likely, give the anticipated amount and timing. If we are contributing less than the study recommends, disclose that as well. Members generally accept difficult facts disclosed early and rarely accept them discovered late.
+
+Disclosure is not funding. Accurately reporting an underfunded reserve satisfies a disclosure obligation; it does not satisfy our obligation to maintain the property. Where the study shows a shortfall, pair the disclosure with a recorded board decision about how and when we will address it, and check our {docs_abbrev} for any additional reserve or reporting requirements that go beyond statute.

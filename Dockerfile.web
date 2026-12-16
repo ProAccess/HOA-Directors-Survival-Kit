@@ -6,8 +6,12 @@ FROM php:8.2-apache
 # is no separate "convert" service actually wired up in the app code, so this image must be
 # self-sufficient for publishing (PDF/DOCX/HTML/cover generation) to work at all.
 # libuv1-dev is required by R's 'fs' package (transitive dep of rmarkdown via bslib/sass).
+# fonts-open-sans supplies the default cover font: rsvg-convert renders cover text only with
+# installed fonts (SVG @font-face is ignored), and a missing font is silently substituted.
+# fontconfig provides fc-cache for the bundled cover fonts copied in below.
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git \
+    rsync \
     curl \
     unzip \
     zip \
@@ -19,6 +23,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libuv1-dev \
     ghostscript \
     librsvg2-bin \
+    fonts-open-sans \
+    fontconfig \
     qpdf \
     poppler-utils \
     pandoc \
@@ -49,14 +55,49 @@ RUN for f in /etc/ImageMagick-6/policy.xml /etc/ImageMagick-7/policy.xml; do \
 # so it isn't buried behind /root's default 700 permissions); binaries are symlinked onto
 # PATH for all users, and the tree is owned by www-data so tlmgr can still auto-install any
 # template-specific package at runtime that isn't in TinyTeX's default base set.
+#
+# TINYTEX_VERSION pins the TeX Live release so a rebuild never silently changes how PDFs are
+# typeset; developer machines should use the same release (Server Deployment Technical
+# Reference, "PDF toolchain"). The template packages are installed up front because an
+# older TeX Live can't download packages once the next year's release is out; from then
+# on, rebuilding needs TEXLIVE_REPO set to that year's frozen archive, e.g.
+# https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2026/tlnet-final
+ARG TINYTEX_VERSION=2026.10
+ARG TEXLIVE_REPO=
+COPY docs_factory/gendocs/templates/latex-packages.txt /tmp/latex-packages.txt
 RUN Rscript -e "install.packages(c('rmarkdown','knitr','tinytex','ggplot2'), repos='https://cloud.r-project.org')" \
-    && Rscript -e "tinytex::install_tinytex(dir = '/opt/TinyTeX')" \
+    && Rscript -e "tinytex::install_tinytex(dir = '/opt/TinyTeX', version = '${TINYTEX_VERSION}')" \
     && TINYTEX_BIN_DIR=$(find /opt/TinyTeX/bin -mindepth 1 -maxdepth 1 -type d) \
     && ln -sf "$TINYTEX_BIN_DIR"/* /usr/local/bin/ \
+    && if [ -n "$TEXLIVE_REPO" ]; then tlmgr option repository "$TEXLIVE_REPO"; fi \
+    && tlmgr update --self \
+    && tlmgr install $(grep -v '^#' /tmp/latex-packages.txt) \
+    && rm /tmp/latex-packages.txt \
     && chown -R www-data:www-data /opt/TinyTeX
 
 # Apache modules commonly required by PHP apps.
 RUN a2enmod rewrite headers
+COPY docker/catalog-import.conf /etc/apache2/conf-available/hoakit-catalog-import.conf
+RUN a2enconf hoakit-catalog-import
+COPY docker/contact-upload.conf /etc/apache2/conf-available/hoakit-contact-upload.conf
+RUN a2enconf hoakit-contact-upload
+COPY docker/documentation-downloads.conf /etc/apache2/conf-available/hoakit-documentation-downloads.conf
+RUN a2enconf hoakit-documentation-downloads
+
+# Apache's default Timeout (60s) governs how long it waits for PHP to produce ANY output.
+# runAiSourceDiscovery (legal_maint.php) and the Verify/Generate legal-check actions run
+# entirely inside PHP - which itself has no execution-time cap (set_time_limit(0)) - before
+# sending a single response at the end, so a large SOURCE_DISCOVERY_MAX_TOPICS_PER_RUN batch
+# across several jurisdictions can legitimately take minutes. Raise Apache's own ceiling so
+# it isn't the thing that kills a long legitimate run.
+RUN sed -i -E 's/^Timeout[[:space:]]+[0-9]+/Timeout 3600/' /etc/apache2/apache2.conf
+
+# Cover fonts that Debian does not package (SIL Open Font License; licenses travel with the
+# files). rsvg-convert finds them through fontconfig. Kept after the slow R/TeX layers so
+# adding a font does not rebuild them.
+COPY docker/fonts/ /usr/local/share/fonts/hoakit/
+# COPY keeps host modes; a font folder saved owner-only would be unreadable to www-data.
+RUN chmod -R a+rX /usr/local/share/fonts/hoakit && fc-cache -f
 
 WORKDIR /var/www/html
 
@@ -86,3 +127,14 @@ RUN mkdir -p \
     /var/www/html/docs_factory/userfiles \
     /var/www/html/docs_factory/authorfiles \
     /var/www/html/docs_factory/gendocs
+
+# Configure the relay at container start, never while building the image.
+RUN apt-get update && apt-get install -y --no-install-recommends msmtp ca-certificates \
+    && rm -rf /var/lib/apt/lists/* \
+    && printf 'sendmail_path = "/usr/bin/msmtp --file=/etc/msmtprc -t -i"\n' \
+       > /usr/local/etc/php/conf.d/mail.ini
+COPY docker/configure-smtp.php /usr/local/lib/hoa-configure-smtp.php
+COPY docker/entrypoint.sh /usr/local/bin/hoa-entrypoint
+RUN chmod 755 /usr/local/bin/hoa-entrypoint
+ENTRYPOINT ["hoa-entrypoint"]
+CMD ["apache2-foreground"]

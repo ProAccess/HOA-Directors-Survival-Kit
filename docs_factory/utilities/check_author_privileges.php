@@ -8,6 +8,8 @@
  */
 
 session_start();
+require_once __DIR__ . '/request_context.php';
+initializeHoaRequestContext();
 
 header('Content-Type: application/json');
 
@@ -23,7 +25,7 @@ if (!isset($_SESSION['login']) || empty($_SESSION['login'])) {
 }
 
 // Require author mode in session
-if (!isset($_SESSION['is_author_mode']) || !$_SESSION['is_author_mode']) {
+if (!hoaIsAuthorMode()) {
     echo json_encode([
         'success' => true,
         'authorized' => false,
@@ -33,6 +35,9 @@ if (!isset($_SESSION['is_author_mode']) || !$_SESSION['is_author_mode']) {
 }
 
 require_once(__DIR__ . '/../../hoa_kit_db.php');
+require_once(__DIR__ . '/../../vendor/autoload.php');
+
+use HOAKit\Db;
 
 try {
     $authorId = $_POST['authorId'] ?? $_SESSION['uid'] ?? $_SESSION['author_id'] ?? null;
@@ -49,24 +54,9 @@ try {
     error_log("🔐 Checking author privileges for user ID: " . $authorId);
 
     // Query the user_info table to verify user exists and has publishing privileges
-    $query = "SELECT uid, enable_publishing FROM user_info WHERE uid = ?";
-    $stmt = $conn->prepare($query);
+    $user = Db::fetchOne('SELECT uid, enable_publishing FROM user_info WHERE uid = ?', [$authorId]);
 
-    if (!$stmt) {
-        error_log("❌ Database prepare failed: " . $conn->error);
-        echo json_encode([
-            'success' => false,
-            'authorized' => false,
-            'message' => 'Database error'
-        ]);
-        exit;
-    }
-
-    $stmt->bind_param("i", $authorId);
-    $stmt->execute();
-    $result = $stmt->get_result();
-
-    if ($result->num_rows === 0) {
+    if ($user === null) {
         // User not found in database
         error_log("❌ User ID $authorId not found in user_info table");
         echo json_encode([
@@ -74,12 +64,8 @@ try {
             'authorized' => false,
             'message' => 'User not found in database'
         ]);
-        $stmt->close();
         exit;
     }
-
-    $user = $result->fetch_assoc();
-    $stmt->close();
 
     error_log("✅ User found: uid=" . $user['uid'] . ", enable_publishing=" . $user['enable_publishing']);
 

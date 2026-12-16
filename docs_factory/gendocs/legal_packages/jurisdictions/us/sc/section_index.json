@@ -1,0 +1,258 @@
+{
+    "version": 1,
+    "documents": {
+        "https://www.scstatehouse.gov/code/t33c031.php": {
+            "read_at": "2026-10-11T21:53:59-07:00",
+            "designation": "S.C. Code Ann.",
+            "sections": [],
+            "too_few": 0,
+            "contents_checked": true,
+            "reader": 2
+        },
+        "https://www.scstatehouse.gov/code/t27c030.php": {
+            "read_at": "2026-10-11T21:53:59-07:00",
+            "designation": "S.C. Code Ann.",
+            "sections": [],
+            "too_few": 0,
+            "contents_checked": true,
+            "reader": 2
+        },
+        "https://www.scag.gov/wp-content/uploads/2016/02/Davis-T.-OS-9885-FINAL-Opinion-1-26-2016-00852084xD2C78.pdf": {
+            "read_at": "2026-10-11T21:54:00-07:00",
+            "designation": "S.C. Code Ann.",
+            "sections": [],
+            "too_few": 0,
+            "contents_checked": true,
+            "reader": 2
+        },
+        "https://www.hopb.co/south-carolina-horizontal-property-act-title-27-chapter-31": {
+            "read_at": "2026-10-11T21:54:00-07:00",
+            "designation": "S.C. Code Ann.",
+            "sections": [],
+            "too_few": 11,
+            "contents_checked": true,
+            "reader": 2,
+            "heading_only": true,
+            "full_text_url": ""
+        },
+        "https://www.scstatehouse.gov/amendments.php?KEY=27431": {
+            "designation": "S.C. Code Ann.",
+            "read_at": "2026-10-11T21:54:01-07:00",
+            "sections": {
+                "27-30-110": {
+                    "heading": "Section 27-30-110. This article may be cited as the 'South Carolina Homeowners Association Act'.",
+                    "text_hash": "350992ade4a600127d5cbb09ab7b9954817c3615",
+                    "words": 15,
+                    "first_seen": "2026-10-11T21:54:01-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-11T21:54:01-07:00",
+                        "v": 2
+                    }
+                },
+                "27-30-120": {
+                    "heading": "Section 27-30-120. As used in this article: (1) 'Board' means the representative body, regardless of name, designated in the governing docum",
+                    "text_hash": "3a0f7efb322c4b38d34aa93727ce710e52ecc8b6",
+                    "words": 660,
+                    "first_seen": "2026-10-11T21:54:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "assessments/general_and_notices": {
+                            "verdict": "proposed",
+                            "reason": "Requires notice of the annual budget meeting and at least 48 hours' notice to homeowners before a board meeting that may increase assessments.",
+                            "at": "2026-10-11T21:54:06-07:00"
+                        },
+                        "assessments/regular_assessment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Sets a notice procedure for annual budget meetings and for board action to increase a homeowner's annual assessment.",
+                            "at": "2026-10-11T21:54:06-07:00"
+                        },
+                        "meetings/notice_requirement": {
+                            "verdict": "proposed",
+                            "reason": "Requires 48 hours' advance notice, which may be posted in a common area, of a meeting where the board may increase annual assessments.",
+                            "at": "2026-10-11T21:54:06-07:00"
+                        },
+                        "rules/amendment_procedures": {
+                            "verdict": "proposed",
+                            "reason": "Rules and regulations must be recorded to be enforceable, with updates and revisions recorded annually by December 31.",
+                            "at": "2026-10-11T21:54:06-07:00"
+                        },
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Rules and regulations must be posted online or provided on homeowner request, free if electronic and at actual cost if on paper.",
+                            "at": "2026-10-11T21:54:06-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:54:01-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "27-30-150": {
+                    "heading": "Section 27-30-150. The access to documents provisions of Sections 33-31-1602, 33-31-1603, 33-31-1604, and 33-31-1605 apply to all homeowners",
+                    "text_hash": "6207ffd40dc19854838fae9cce547b9527c9b1b3",
+                    "words": 55,
+                    "first_seen": "2026-10-11T21:54:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": {
+                        "disclosures/general_disclosures": {
+                            "verdict": "proposed",
+                            "reason": "Gives homeowners of associations outside the Nonprofit Corporation Act the right to inspect and copy the annual budget and membership lists.",
+                            "at": "2026-10-11T21:54:10-07:00"
+                        }
+                    },
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:54:06-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                },
+                "27-30-160": {
+                    "heading": "Section 27-30-160. Pursuant to Section 22-3-10, the magistrates court shall have concurrent jurisdiction to adjudicate monetary disputes ari",
+                    "text_hash": "787e6065bd8dab275e59ef2c56f8b8af78ab53d9",
+                    "words": 34,
+                    "first_seen": "2026-10-11T21:54:01-07:00",
+                    "examined": [],
+                    "topics": [],
+                    "page": {
+                        "contains": false,
+                        "reason": "Page shows the section heading but no statutory text, so there is nothing to rely on or to detect a later change in.",
+                        "checked_at": "2026-10-11T21:54:10-07:00",
+                        "v": 2
+                    }
+                },
+                "27-30-170": {
+                    "heading": "Section 27-30-170. No provision of this article may be construed to be in conflict with the provisions of the South Carolina Nonprofit Corpo",
+                    "text_hash": "d7c4d0d7909bcd759dec0e382e814f741352e421",
+                    "words": 1797,
+                    "first_seen": "2026-10-11T21:54:01-07:00",
+                    "examined": [
+                        "architectural/appeal_rights",
+                        "architectural/approval_authority",
+                        "architectural/decision_timeline",
+                        "assessments/general_and_notices",
+                        "assessments/regular_assessment_procedures",
+                        "assessments/special_assessment_procedures",
+                        "corp_structure/entity_type",
+                        "corp_structure/governing_hierarchy",
+                        "corp_structure/quasi_government",
+                        "disclosures/general_disclosures",
+                        "disclosures/resale_disclosure",
+                        "election/ballot_requirements",
+                        "election/candidate_eligibility",
+                        "election/inspector",
+                        "election/quorum",
+                        "election/timeline",
+                        "enforcement/adrs",
+                        "enforcement/due_process",
+                        "enforcement/fine_schedule",
+                        "enforcement/idrs",
+                        "fiduciary/business_judgment",
+                        "fiduciary/due_diligence",
+                        "fiduciary/duty_of_loyalty",
+                        "fiduciary/liability_exposure",
+                        "fiduciary/standard_of_care",
+                        "meetings/executive_session",
+                        "meetings/member_participation",
+                        "meetings/minutes_requirement",
+                        "meetings/notice_requirement",
+                        "meetings/virtual_meetings",
+                        "reserves/disclosures",
+                        "reserves/funding_standard",
+                        "reserves/study_requirement",
+                        "rules/amendment_procedures",
+                        "rules/enforcement_consistency"
+                    ],
+                    "topics": [],
+                    "page": {
+                        "contains": true,
+                        "reason": "",
+                        "checked_at": "2026-10-11T21:54:10-07:00",
+                        "v": 2
+                    },
+                    "read_by": 2
+                }
+            }
+        }
+    }
+}

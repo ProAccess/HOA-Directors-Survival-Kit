@@ -1,0 +1,332 @@
+{
+    "generated_at": "2026-09-13T11:29:50-07:00",
+    "jurisdiction": "us/or",
+    "model": "claude-sonnet-5",
+    "results": [
+        {
+            "topic_key": "fiduciary/standard_of_care",
+            "leg": "baseline",
+            "leg_label": "Unqualified (current behaviour)",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 94.640(1) (incorporating the standards of ORS 65.357)",
+            "url": "https://oregon.public.law/statutes/ors_94.640",
+            "confidence": 0.9,
+            "regimes": [
+                65,
+                94
+            ],
+            "regime_count": 2,
+            "expected_regimes": [],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 40153,
+            "output_tokens": 1475,
+            "elapsed_secs": 18.6
+        },
+        {
+            "topic_key": "fiduciary/standard_of_care",
+            "leg": "planned_community",
+            "leg_label": "Planned community",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 94.640(2): In the performance of their duties, officers and members of the board of directors are governed by this section and the applicable provisions of ORS 65.357 (General standards for directors), 65.361 (Director conflict of interest), 65.367 (Liability for unlawful distributions), 65.369 (Liability of qualified directors) and 65.377 (Standards of conduct for officers), whether or not the association is incorporated under ORS chapter 65.",
+            "url": "https://oregon.public.law/statutes/ors_94.640",
+            "confidence": 0.93,
+            "regimes": [
+                65,
+                94
+            ],
+            "regime_count": 2,
+            "expected_regimes": [
+                "94"
+            ],
+            "on_target": false,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 43059,
+            "output_tokens": 828,
+            "elapsed_secs": 12.5
+        },
+        {
+            "topic_key": "fiduciary/standard_of_care",
+            "leg": "condominium",
+            "leg_label": "Condominium",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 100.417(1) \u2013 In the performance of their duties, officers and members of the board of directors shall be governed by this section and the applicable provisions of ORS 65.357 (General standards for directors), 65.361 (Director conflict of interest), 65.367 (Liability for unlawful distributions), 65.369 (Liability of qualified directors) and 65.377 (Standards of conduct for officers) whether or not the association is incorporated under ORS chapter 65.",
+            "url": "https://oregon.public.law/statutes/ors_100.417",
+            "confidence": 0.9,
+            "regimes": [
+                65,
+                100
+            ],
+            "regime_count": 2,
+            "expected_regimes": [
+                "100"
+            ],
+            "on_target": false,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 43578,
+            "output_tokens": 993,
+            "elapsed_secs": 13
+        },
+        {
+            "topic_key": "fiduciary/due_diligence",
+            "leg": "baseline",
+            "leg_label": "Unqualified (current behaviour)",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 65.357 (2023) - General standards for directors",
+            "url": "https://oregon.public.law/statutes/ors_65.357",
+            "confidence": 0.85,
+            "regimes": [
+                65,
+                2023
+            ],
+            "regime_count": 2,
+            "expected_regimes": [],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 21324,
+            "output_tokens": 868,
+            "elapsed_secs": 11.2
+        },
+        {
+            "topic_key": "fiduciary/due_diligence",
+            "leg": "planned_community",
+            "leg_label": "Planned community",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 94.640 (Association board of directors; powers and duties) \u2014 incorporating standards of ORS 65.357 (General standards for directors)",
+            "url": "https://oregon.public.law/statutes/ors_94.640",
+            "confidence": 0.85,
+            "regimes": [
+                65,
+                94
+            ],
+            "regime_count": 2,
+            "expected_regimes": [
+                "94"
+            ],
+            "on_target": false,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 18285,
+            "output_tokens": 798,
+            "elapsed_secs": 9.3
+        },
+        {
+            "topic_key": "fiduciary/due_diligence",
+            "leg": "condominium",
+            "leg_label": "Condominium",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 100.417 (Board of directors of association; powers and duties)",
+            "url": "https://oregon.public.law/statutes/ors_100.417",
+            "confidence": 0.85,
+            "regimes": [
+                100
+            ],
+            "regime_count": 1,
+            "expected_regimes": [
+                "100"
+            ],
+            "on_target": false,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 43820,
+            "output_tokens": 1062,
+            "elapsed_secs": 14.7
+        },
+        {
+            "topic_key": "reserves/study_requirement",
+            "leg": "baseline",
+            "leg_label": "Unqualified (current behaviour)",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 94.595 \u2013 Reserve account for maintaining, repairing and replacing common property; reserve study; maintenance plan",
+            "url": "https://oregon.public.law/statutes/ors_94.595",
+            "confidence": 0.92,
+            "regimes": [
+                94
+            ],
+            "regime_count": 1,
+            "expected_regimes": [],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 18998,
+            "output_tokens": 731,
+            "elapsed_secs": 10.9
+        },
+        {
+            "topic_key": "reserves/study_requirement",
+            "leg": "planned_community",
+            "leg_label": "Planned community",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 94.595 \u2013 Reserve account for maintaining, repairing and replacing common property; reserve study; maintenance plan",
+            "url": "https://oregon.public.law/statutes/ors_94.595",
+            "confidence": 0.95,
+            "regimes": [
+                94
+            ],
+            "regime_count": 1,
+            "expected_regimes": [
+                "94"
+            ],
+            "on_target": false,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 20846,
+            "output_tokens": 552,
+            "elapsed_secs": 8.6
+        },
+        {
+            "topic_key": "reserves/study_requirement",
+            "leg": "condominium",
+            "leg_label": "Condominium",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 100.175(3)(a) \u2013 The board of directors of the association annually shall conduct a reserve study or review and update an existing study to determine the reserve account requirements, using information including the starting balance of the reserve account, estimated remaining useful life of each item, estimated cost of maintenance/repair/replacement at the end of each item's useful life, inflation rate, and returns on invested reserves.",
+            "url": "https://oregon.public.law/statutes/ors_100.175",
+            "confidence": 0.95,
+            "regimes": [
+                100
+            ],
+            "regime_count": 1,
+            "expected_regimes": [
+                "100"
+            ],
+            "on_target": false,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 41526,
+            "output_tokens": 869,
+            "elapsed_secs": 14.4
+        },
+        {
+            "topic_key": "meetings/notice_requirement",
+            "leg": "baseline",
+            "leg_label": "Unqualified (current behaviour)",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 94.644 \u2013 Meetings of board of directors; notice; executive sessions. In a planned community where the majority of the lots are the principal residences of the occupants, for meetings of the board other than emergency meetings, notice of meetings must include the required information and must be posted at a place or places on the property at least three days prior to the meeting, or provided by a method otherwise reasonably calculated to inform lot owners of the meetings, including by electronic communication under ORS 94.652.",
+            "url": "https://oregon.public.law/statutes/ors_94.644",
+            "confidence": 0.9,
+            "regimes": [
+                94
+            ],
+            "regime_count": 1,
+            "expected_regimes": [],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 45281,
+            "output_tokens": 1034,
+            "elapsed_secs": 14.3
+        },
+        {
+            "topic_key": "meetings/notice_requirement",
+            "leg": "planned_community",
+            "leg_label": "Planned community",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 94.644 - Meetings of board of directors; notice; executive sessions",
+            "url": "https://oregon.public.law/statutes/ors_94.644",
+            "confidence": 0.9,
+            "regimes": [
+                94
+            ],
+            "regime_count": 1,
+            "expected_regimes": [
+                "94"
+            ],
+            "on_target": false,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 21155,
+            "output_tokens": 621,
+            "elapsed_secs": 8.9
+        },
+        {
+            "topic_key": "meetings/notice_requirement",
+            "leg": "condominium",
+            "leg_label": "Condominium",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 100.420 (Board meetings; executive sessions)",
+            "url": "https://oregon.public.law/statutes/ors_100.420",
+            "confidence": 0.93,
+            "regimes": [
+                100
+            ],
+            "regime_count": 1,
+            "expected_regimes": [
+                "100"
+            ],
+            "on_target": false,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 22103,
+            "output_tokens": 874,
+            "elapsed_secs": 11
+        },
+        {
+            "topic_key": "architectural/approval_authority",
+            "leg": "baseline",
+            "leg_label": "Unqualified (current behaviour)",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 94.580(2)(t)(C)-(D) \u2014 Declaration; recordation; contents",
+            "url": "https://oregon.public.law/statutes/ors_94.580",
+            "confidence": 0.85,
+            "regimes": [
+                94
+            ],
+            "regime_count": 1,
+            "expected_regimes": [],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 40007,
+            "output_tokens": 953,
+            "elapsed_secs": 13.4
+        },
+        {
+            "topic_key": "architectural/approval_authority",
+            "leg": "planned_community",
+            "leg_label": "Planned community",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 94.580(1)(t)(C)-(D)",
+            "url": "https://oregon.public.law/statutes/ors_94.580",
+            "confidence": 0.85,
+            "regimes": [
+                94
+            ],
+            "regime_count": 1,
+            "expected_regimes": [
+                "94"
+            ],
+            "on_target": false,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 17814,
+            "output_tokens": 862,
+            "elapsed_secs": 10.5
+        },
+        {
+            "topic_key": "architectural/approval_authority",
+            "leg": "condominium",
+            "leg_label": "Condominium",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 100.535 (Maintenance and improvement of units)",
+            "url": "https://oregon.public.law/statutes/ors_100.535",
+            "confidence": 0.85,
+            "regimes": [
+                100
+            ],
+            "regime_count": 1,
+            "expected_regimes": [
+                "100"
+            ],
+            "on_target": false,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 43332,
+            "output_tokens": 698,
+            "elapsed_secs": 11.1
+        }
+    ]
+}

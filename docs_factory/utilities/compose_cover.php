@@ -6,6 +6,8 @@ session_start();
 header('Content-Type: application/json');
 
 require_once(__DIR__ . '/../config.php');
+require_once __DIR__ . '/publication_retirement.php';
+require_once __DIR__ . '/cover_pdf_svg.php';
 
 // Basic auth guard
 if (!isset($_SESSION['login']) || !$_SESSION['login']) {
@@ -14,16 +16,10 @@ if (!isset($_SESSION['login']) || !$_SESSION['login']) {
     exit;
 }
 
-if (!class_exists('Imagick')) {
-    http_response_code(500);
-    echo json_encode(['success' => false, 'error' => 'Imagick extension is not available on this server']);
-    exit;
-}
-
 // Session context
-$isAuthorMode = !empty($_SESSION['is_author_mode']);
+$isAuthorMode = hoaIsAuthorMode();
 $authorId = $_SESSION['author_id'] ?? null;
-$userId = $_SESSION['assn_ID'] ?? null;
+$userId = hoaAssociationID();
 $authorIdInt = $authorId !== null ? (int) $authorId : null;
 $canWriteGlobal = $isAuthorMode && $authorIdInt !== null && $authorIdInt > 0 && $authorIdInt < 10;
 
@@ -37,6 +33,9 @@ if (!is_array($payload)) {
     http_response_code(400);
     echo json_encode(['success' => false, 'error' => 'Invalid JSON payload']);
     exit;
+}
+if (!empty($payload['portable_svg'])) {
+    set_time_limit($publish_config['timeout_config']['pdf_conversion_timeout'] ?? 180);
 }
 
 // In normal mode, prefer explicit assn_id from the request so output context does not depend
@@ -65,6 +64,17 @@ $outputUrlBase = null;
 $coverDir = null;
 $coverUrlBase = null;
 $safePub = $publication ? basename($publication) : null;
+if ($isAuthorMode && $authorId) {
+    require_once __DIR__ . '/publication_retirement.php';
+    guardCatalogWritePaths([
+        rtrim($path_authorfiles, '/') . '/' . (int)$authorId . '/templates/' . ($safePub ?? ''),
+    ], $path_authorfiles, (int)$authorId);
+}
+if (!class_exists('Imagick')) {
+    http_response_code(500);
+    echo json_encode(['success' => false, 'error' => 'Imagick extension is not available on this server']);
+    exit;
+}
 
 // Normalize export quality for JPEG presets
 if ($exportQuality === null) {
@@ -182,16 +192,6 @@ if ($mergedSvg) {
         $mergedSvgForRaster = (string) $mergedSvg;
     }
 
-    // Enforce right-aligned fill for primary cover photo in raster path.
-    $tmpRaster = preg_replace('/(<image[^>]*id="photo-1"[^>]*preserveAspectRatio=")([^"]*)(")/i', '$1xMaxYMid slice$3', $mergedSvgForRaster, 1);
-    if (is_string($tmpRaster) && $tmpRaster !== '') {
-        $mergedSvgForRaster = $tmpRaster;
-    }
-    $tmpRaster = preg_replace('/(<image[^>]*id="photo-1"[^>]*\sx=")([^"]*)(")/i', '${1}0${3}', $mergedSvgForRaster, 1);
-    if (is_string($tmpRaster) && $tmpRaster !== '') {
-        $mergedSvgForRaster = $tmpRaster;
-    }
-
     if (trim($mergedSvgForRaster) === '') {
         throw new Exception('Merged SVG raster content is empty after localization');
     }
@@ -298,6 +298,7 @@ if (!$outputDir || !$outputUrlBase) {
 // Create folders up front so both bitmap and SVG saves succeed
 $dirsToEnsure = array_filter([$outputDir, $coverDir]);
 foreach ($dirsToEnsure as $dirToMake) {
+    guardCatalogWritePaths([$dirToMake], $path_authorfiles);
     if (!is_dir($dirToMake) && !mkdir($dirToMake, 0777, true)) {
         http_response_code(500);
         echo json_encode(['success' => false, 'error' => 'Unable to create output folder: ' . $dirToMake]);
@@ -358,7 +359,12 @@ function resolve_font_path($font)
         'verdana' => ['Verdana.ttf', 'Verdana-Bold.ttf'],
         'arial' => ['Arial.ttf', 'Arial Bold.ttf'],
         'helvetica' => ['Helvetica.ttc', 'Helvetica.dfont'],
-        'opensans' => ['OpenSans-Regular.ttf', 'OpenSans.ttf']
+        'opensans' => ['OpenSans-Regular.ttf', 'OpenSans.ttf', 'OpenSans-VariableFont_wdth,wght.ttf'],
+        'cormorantsc' => ['CormorantSC-Regular.ttf'],
+        'encodesanssemicondensed' => ['EncodeSansSemiCondensed-Regular.ttf'],
+        'meaculpa' => ['MeaCulpa-Regular.ttf'],
+        'oswald' => ['Oswald-VariableFont_wght.ttf', 'Oswald-Regular.ttf'],
+        'poppins' => ['Poppins-Regular.ttf']
     ];
 
     $systemDirs = [
@@ -369,7 +375,14 @@ function resolve_font_path($font)
         '/System/Library/Fonts/',
         '/System/Library/Fonts/Helvetica/',
         '/System/Library/Fonts/Cache/',
-        '/System/Library/AssetsV2/com_apple_MobileAsset_Font6/'
+        '/System/Library/AssetsV2/com_apple_MobileAsset_Font6/',
+        // Docker image: Debian fonts-open-sans and the bundled docker/fonts families
+        '/usr/share/fonts/truetype/open-sans/',
+        '/usr/local/share/fonts/hoakit/CormorantSC/',
+        '/usr/local/share/fonts/hoakit/EncodeSansSemiCondensed/',
+        '/usr/local/share/fonts/hoakit/MeaCulpa/',
+        '/usr/local/share/fonts/hoakit/Oswald/',
+        '/usr/local/share/fonts/hoakit/Poppins/'
     ];
 
     $candidates = [];
@@ -437,7 +450,7 @@ function resolve_local_image($pathOrUrl, $isAuthorMode, $authorId, $userId, $url
     if (preg_match('#^https?://#i', $pathOrUrl)) {
         $u = parse_url($pathOrUrl);
         if (!empty($u['path'])) {
-            $pathOrUrl = $u['path'];
+            $pathOrUrl = rawurldecode($u['path']);
         }
     }
 
@@ -555,20 +568,11 @@ function localize_svg_image_hrefs($svgString, callable $resolver)
     $images = $xpath->query('//svg:image');
 
     foreach ($images as $img) {
-        $imgId = (string)$img->getAttribute('id');
         $href = $img->getAttribute('href');
         if (!$href) {
             $href = $img->getAttribute('xlink:href');
         }
         if (!$href) continue;
-
-        // Keep the main cover photo anchored to the right and scaled to fill.
-        if (in_array($imgId, ['photo-1', 'photo_1', 'photo_x5F_1', 'photo_x5f_1', 'photo'], true)) {
-            $img->setAttribute('preserveAspectRatio', 'xMaxYMid slice');
-            if ($img->hasAttribute('x')) {
-                $img->setAttribute('x', '0');
-            }
-        }
 
         $localPath = $resolver($href);
         if (!$localPath) continue;
@@ -591,7 +595,7 @@ function localize_svg_image_hrefs($svgString, callable $resolver)
         }
 
         $img->setAttribute('href', $replacement);
-        $img->setAttribute('xlink:href', $replacement);
+        $img->setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', $replacement);
     }
 
     $out = $doc->saveXML();
@@ -628,6 +632,15 @@ function rewrite_saved_svg_background_href($svgString, $replacementHref, $matchH
 
     $updated = 0;
     foreach ($images as $img) {
+        // Editable overlay images are not the replaceable background photo, regardless of their names.
+        $inOverlay = false;
+        for ($parent = $img->parentNode; $parent instanceof DOMElement; $parent = $parent->parentNode) {
+            if ($parent->getAttribute('id') === 'hoakit-overlays') {
+                $inOverlay = true;
+                break;
+            }
+        }
+        if ($inOverlay) continue;
         $id = strtolower((string)$img->getAttribute('id'));
         $href = (string)$img->getAttribute('href');
         if ($href === '') {
@@ -647,23 +660,11 @@ function rewrite_saved_svg_background_href($svgString, $replacementHref, $matchH
         if ($shouldReplace) {
             $img->setAttribute('href', $replacementHref);
             $img->setAttribute('xlink:href', $replacementHref);
-            // Keep the main cover photo anchored to the right and scaled to fill.
-            if (in_array((string)$img->getAttribute('id'), $idTargets, true)) {
-                $img->setAttribute('preserveAspectRatio', 'xMaxYMid slice');
-                if ($img->hasAttribute('x')) {
-                    $img->setAttribute('x', '0');
-                }
-            }
             $updated++;
         }
     }
 
-    // Last resort: if nothing matched, update the first image so saved covers don't retain broken hrefs.
-    if ($updated === 0 && $images->length > 0) {
-        $img = $images->item(0);
-        $img->setAttribute('href', $replacementHref);
-        $img->setAttribute('xlink:href', $replacementHref);
-    }
+    if ($updated === 0) error_log('[compose_cover] No background image matched the saved photo metadata; image hrefs preserved.');
 
     $out = $doc->saveXML();
     libxml_clear_errors();
@@ -756,6 +757,7 @@ function materialize_cover_photo($pathOrUrl, $outputDir, $outputUrlBase)
 
     // Try to resolve a readable source on disk
     global $isAuthorMode, $authorId, $userId, $url_base, $authorfiles_segment, $userfiles_segment, $path_authorfiles, $path_userfiles, $path_gendocs_abs, $path_cover_templates_global, $url_cover_templates_global;
+    guardCatalogWritePaths([$destPath], $path_authorfiles);
     $srcPath = resolve_local_image($pathOrUrl, $isAuthorMode, $authorId, $userId, $url_base, $authorfiles_segment, $userfiles_segment, $path_authorfiles, $path_userfiles, $path_gendocs_abs, $path_cover_templates_global, $url_cover_templates_global);
     // Additional mapping: if path is a cover_templates URL or file_utils query, derive directly
     if (!$srcPath) {
@@ -1304,7 +1306,37 @@ try {
         }
     }
 
-    $img->writeImage($outPath);
+    guardCatalogWritePaths([$outPath], $path_authorfiles);
+    // Encode before replacing the saved cover so a failed write cannot truncate it.
+    $stagedCoverPath = tempnam(dirname($outPath), '.cover-image-');
+    if ($stagedCoverPath === false) {
+        throw new RuntimeException('Cannot create a temporary cover image. Check that the cover folder is writable.');
+    }
+    try {
+        try {
+            $encoded = $img->writeImage($stagedCoverPath);
+        } catch (ImagickException $writeError) {
+            error_log('[compose_cover] image encoding failed: format=' . $outExt
+                . ' dimensions=' . $imgWidth . 'x' . $imgHeight . ' destination=' . $outPath
+                . ' detail=' . $writeError->getMessage());
+            throw new RuntimeException('The cover image could not be encoded or written to temporary storage. '
+                . 'The previously saved image has not been replaced. Please try Save again. '
+                . 'Image writer: ' . $writeError->getMessage(), 0, $writeError);
+        }
+        clearstatcache(true, $stagedCoverPath);
+        if (!$encoded || !is_file($stagedCoverPath) || filesize($stagedCoverPath) === 0) {
+            throw new RuntimeException('The image writer produced no cover image. The previously saved image has not been replaced.');
+        }
+        $coverPermissions = is_file($outPath) ? fileperms($outPath) & 0777 : 0666 & ~umask();
+        if (!chmod($stagedCoverPath, $coverPermissions)) {
+            throw new RuntimeException('Cannot set permissions on the new cover image. The previously saved image has not been replaced.');
+        }
+        if (!rename($stagedCoverPath, $outPath)) {
+            throw new RuntimeException('Cannot replace the saved cover image. Check the cover folder permissions. The previously saved image has not been replaced.');
+        }
+    } finally {
+        if (is_file($stagedCoverPath)) unlink($stagedCoverPath);
+    }
 
     $siblingJpgPath = null;
 
@@ -1326,6 +1358,7 @@ try {
                 $canvas->setImageFormat('jpeg');
                 $canvas->setImageCompression(Imagick::COMPRESSION_JPEG);
                 $canvas->setImageCompressionQuality(90);
+                guardCatalogWritePaths([$jpgPath], $path_authorfiles);
                 $canvas->writeImage($jpgPath);
                 $base->clear();
                 $base->destroy();
@@ -1356,10 +1389,8 @@ try {
         $svgDir = $coverDir ?: $outputDir;
         $svgUrlBaseFinal = $coverUrlBase ?: $outputUrlBase;
         $svgPathCandidate = rtrim($svgDir, '/\\') . '/' . $svgName;
-        $finalSvg = $mergedSvg;
-        // Enforce right-aligned fill for primary cover photo in saved SVG path.
-        $finalSvg = preg_replace('/(<image[^>]*id="photo-1"[^>]*preserveAspectRatio=")([^"]*)(")/i', '$1xMaxYMid slice$3', $finalSvg, 1);
-        $finalSvg = preg_replace('/(<image[^>]*id="photo-1"[^>]*\sx=")([^"]*)(")/i', '${1}0${3}', $finalSvg, 1);
+        $portableSvg = !empty($payload['portable_svg']);
+        $finalSvg = $portableSvg ? $mergedSvgForRaster : $mergedSvg;
         // Normalize background href in saved SVG to a stable served URL.
         // Relative paths break when SVG is loaded through file_functions.php (proxy URL base).
         $replacementHrefForSearch = $photoRelativePath ?: $photoLocalPath ?: $bgPhotoPathOrUrl;
@@ -1372,7 +1403,7 @@ try {
             $replacementHref = $replacementHrefForSearch;
         }
 
-        if ($replacementHref) {
+        if ($replacementHref && !$portableSvg) {
             $servedBase = $url_base . $utilities_segment . 'file_functions.php';
             $finalSvg = rewrite_saved_svg_background_href($finalSvg, $replacementHref, [
                 $photoServedUrl,
@@ -1383,13 +1414,24 @@ try {
                 $servedBase
             ]);
         }
+        if ($portableSvg) {
+            $portableDoc = new DOMDocument();
+            if (!$portableDoc->loadXML($finalSvg)) throw new RuntimeException('The portable cover SVG is invalid.');
+            foreach ($portableDoc->getElementsByTagNameNS('*', 'image') as $image) {
+                $href = $image->getAttribute('href') ?: $image->getAttributeNS('http://www.w3.org/1999/xlink', 'href');
+                if (!str_starts_with($href, 'data:image/')) {
+                    throw new RuntimeException('A cover image could not be embedded. Check its source image and try saving again.');
+                }
+            }
+        }
+        guardCatalogWritePaths([$svgPathCandidate], $path_authorfiles);
         $written = file_put_contents($svgPathCandidate, $finalSvg);
         if ($written !== false) {
             $svgPath = $svgPathCandidate;
             $svgUrl = $svgUrlBaseFinal . rawurlencode($svgName);
         }
     }
-    // Optional: generate a vector-preserving PDF from the merged SVG; fall back to bitmap->PDF if needed
+    // Generate a vector-preserving PDF from the merged SVG, or use the bitmap when no SVG is available.
     $pdfPath = null;
     $pdfUrl = null;
     $pdfName = preg_replace('/\.(png|jpg|jpeg)$/i', '', basename($outputName)) . '.pdf';
@@ -1427,88 +1469,62 @@ try {
             });
 
             if ($svgLocalizedForPdf && $svgLocalizedForPdf !== $svgSrcRaw) {
-                $pdfTempLocalizedSvg = tempnam(sys_get_temp_dir(), 'cover_pdf_svg_') . '.svg';
-                @file_put_contents($pdfTempLocalizedSvg, $svgLocalizedForPdf);
-                if (is_file($pdfTempLocalizedSvg) && filesize($pdfTempLocalizedSvg) > 0) {
-                    $pdfSourceForVector = $pdfTempLocalizedSvg;
+                $pdfTempLocalizedSvg = tempnam(sys_get_temp_dir(), 'cover_pdf_svg_');
+                if ($pdfTempLocalizedSvg === false) throw new RuntimeException('Cannot stage the localized cover SVG.');
+                if (file_put_contents($pdfTempLocalizedSvg, $svgLocalizedForPdf) === false) {
+                    if (!unlink($pdfTempLocalizedSvg)) error_log('[compose_cover] Cannot remove temporary SVG: ' . $pdfTempLocalizedSvg);
+                    throw new RuntimeException('Cannot write the localized cover SVG.');
                 }
+                $pdfSourceForVector = $pdfTempLocalizedSvg;
             }
         }
     }
 
-    // Prefer raster->PDF first to guarantee WYSIWYG (photo + white background).
+    // Generate PDF from vector artwork before considering raster fallback.
     try {
-        $pdfCandidate = rtrim($pdfDir, '/\\') . '/' . $pdfName;
-        $rasterPdfSource = ($siblingJpgPath && is_file($siblingJpgPath)) ? $siblingJpgPath : $outPath;
-        $imgPdf = new Imagick($rasterPdfSource);
-        $imgPdf->setImageUnits(Imagick::RESOLUTION_PIXELSPERINCH);
-        $imgPdf->setImageResolution($ppi, $ppi);
-        $imgPdf->setImageBackgroundColor(new ImagickPixel('white'));
-        try {
-            $imgPdf = $imgPdf->mergeImageLayers(Imagick::LAYERMETHOD_FLATTEN);
-        } catch (Exception $_ignoreFlatten) {
-            // Continue with current frame if flatten is unavailable for this delegate.
-        }
-        $imgPdf->setImageFormat('pdf');
-        $imgPdf->writeImage($pdfCandidate);
-        $imgPdf->clear();
-        $imgPdf->destroy();
-        if (is_file($pdfCandidate) && filesize($pdfCandidate) > 0) {
-            $pdfPath = $pdfCandidate;
-            $pdfUrl = $pdfUrlBase . rawurlencode(basename($pdfCandidate));
-        }
-    } catch (Exception $pdfRasterEx) {
-        // If raster path fails, continue to vector attempt below.
-        error_log('[compose_cover] warning: raster PDF generation failed: ' . $pdfRasterEx->getMessage());
-    }
-
-    if (!$pdfPath && $pdfSourceForVector && $rsvgBin) {
-        $pdfCandidate = rtrim($pdfDir, '/\\') . '/' . $pdfName;
-        // Force letter page size (612x792 pt) so the cover fills the page without margin shrink
-        $cmd = escapeshellcmd($rsvgBin) . ' -f pdf --width 612 --height 792 -o ' . escapeshellarg($pdfCandidate) . ' ' . escapeshellarg($pdfSourceForVector);
-        $ret = 0;
-        $out = [];
-        @exec($cmd, $out, $ret);
-        $fs = (is_file($pdfCandidate) ? filesize($pdfCandidate) : 0);
-        if ($ret === 0 && $fs > 0) {
-            // Normalize page box to letter via Ghostscript and fit to page (allows scaling to fill)
-            $gsBin = find_ghostscript();
-            if ($gsBin) {
-                $gsOut = tempnam(sys_get_temp_dir(), 'cover_letter_') . '.pdf';
-                $gsCmd = escapeshellcmd($gsBin)
-                    . ' -dNOPAUSE -dBATCH -dSAFER'
-                    . ' -sDEVICE=pdfwrite'
-                    . ' -dCompatibilityLevel=1.5'
-                    . ' -dFIXEDMEDIA -dPDFFitPage'
-                    . ' -sPAPERSIZE=letter'
-                    . ' -o ' . escapeshellarg($gsOut)
-                    . ' ' . escapeshellarg($pdfCandidate);
-                $gsRet = 0;
-                $gsOutArr = [];
-                @exec($gsCmd . ' 2>&1', $gsOutArr, $gsRet);
-                if ($gsRet === 0 && is_file($gsOut) && filesize($gsOut) > 0) {
-                    @rename($gsOut, $pdfCandidate);
-                } else {
-                    @unlink($gsOut);
+        if (!$pdfPath && $pdfSourceForVector) {
+            if (!$rsvgBin) throw new RuntimeException('Cover SVG publishing requires rsvg-convert.');
+            $pdfCandidate = rtrim($pdfDir, '/\\') . '/' . $pdfName;
+            guardCatalogWritePaths([$pdfCandidate], $path_authorfiles);
+            $sizeArgs = implode(' ', array_map('escapeshellarg', coverSvgPdfSizeOptions($pdfSourceForVector)));
+            $stagedPdf = tempnam($pdfDir, '.cover_pdf_');
+            if ($stagedPdf === false) throw new RuntimeException('Cannot stage the cover PDF.');
+            try {
+                $cmd = escapeshellcmd($rsvgBin) . ' -f pdf ' . $sizeArgs . ' -o ' . escapeshellarg($stagedPdf) . ' ' . escapeshellarg($pdfSourceForVector);
+                $ret = 0;
+                $out = [];
+                exec($cmd . ' 2>&1', $out, $ret);
+                if ($ret !== 0 || !is_file($stagedPdf) || filesize($stagedPdf) === 0) {
+                    error_log('[compose_cover] vector PDF generation failed: ' . implode(' | ', $out));
+                    throw new RuntimeException('The cover SVG could not be rendered as a PDF (exit ' . $ret . ').');
+                }
+                if (!rename($stagedPdf, $pdfCandidate)) {
+                    throw new RuntimeException('Cannot save the cover PDF. Check folder permissions.');
+                }
+            } finally {
+                if (is_file($stagedPdf) && !unlink($stagedPdf)) {
+                    error_log('[compose_cover] Cannot remove staged PDF: ' . $stagedPdf);
                 }
             }
-
             $pdfPath = $pdfCandidate;
             $pdfUrl = $pdfUrlBase . rawurlencode(basename($pdfCandidate));
         }
-    }
-    if ($pdfTempLocalizedSvg && is_file($pdfTempLocalizedSvg)) {
-        @unlink($pdfTempLocalizedSvg);
+    } finally {
+        if ($pdfTempLocalizedSvg && is_file($pdfTempLocalizedSvg) && !unlink($pdfTempLocalizedSvg)) {
+            error_log('[compose_cover] Cannot remove temporary SVG: ' . $pdfTempLocalizedSvg);
+        }
     }
 
-    // Fallback: raster PDF from the bitmap if vector render failed
+    // Fallback: raster PDF from the bitmap when no SVG is available.
     if (!$pdfPath) {
+        error_log('[compose_cover] warning: using raster PDF fallback; vector cover generation was unavailable or failed');
         try {
             $imgPdf = new Imagick($outPath);
             $imgPdf->setImageUnits(Imagick::RESOLUTION_PIXELSPERINCH);
             $imgPdf->setImageResolution($ppi, $ppi);
             $imgPdf->setImageFormat('pdf');
             $pdfCandidate = rtrim($pdfDir, '/\\') . '/' . $pdfName;
+            guardCatalogWritePaths([$pdfCandidate], $path_authorfiles);
             $imgPdf->writeImage($pdfCandidate);
             $imgPdf->clear();
             $imgPdf->destroy();
@@ -1517,7 +1533,7 @@ try {
                 $pdfUrl = $pdfUrlBase . rawurlencode(basename($pdfCandidate));
             }
         } catch (Exception $pdfEx) {
-            // Ignore PDF fallback failures; caller can still use bitmap outputs.
+            error_log('[compose_cover] warning: raster PDF fallback failed: ' . $pdfEx->getMessage());
         }
     }
 
@@ -1555,6 +1571,7 @@ try {
     if ($canFallbackRaster) {
         try {
             $outPath = rtrim(($coverDir ?: $outputDir), '/\\') . '/' . basename($outputName);
+            guardCatalogWritePaths([$outPath], $path_authorfiles);
             $outUrl = ($coverUrlBase ?: $outputUrlBase) . rawurlencode(basename($outputName));
 
             if (!$forceOverwrite && file_exists($outPath)) {
@@ -1621,6 +1638,7 @@ try {
                 $svgDir = $coverDir ?: $outputDir;
                 $svgUrlBaseFinal = $coverUrlBase ?: $outputUrlBase;
                 $svgPathCandidate = rtrim($svgDir, '/\\') . '/' . $svgName;
+                guardCatalogWritePaths([$svgPathCandidate], $path_authorfiles);
                 if (@file_put_contents($svgPathCandidate, $mergedSvg) !== false) {
                     $svgPath = $svgPathCandidate;
                     $svgUrl = $svgUrlBaseFinal . rawurlencode($svgName);

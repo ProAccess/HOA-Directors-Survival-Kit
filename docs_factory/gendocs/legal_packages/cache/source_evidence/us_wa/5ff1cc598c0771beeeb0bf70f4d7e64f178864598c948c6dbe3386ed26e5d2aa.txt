@@ -1,0 +1,69 @@
+64.38.020(11) (“…an association may…impose and collect charges for
+late payments of assessments and, after notice and an opportunity to be
+heard by the board of directors or by the representative designated by
+the board of directors and in accordance with the procedures as provided
+in the bylaws or rules and regulations adopted by the board of directors,
+levy reasonable fines in accordance with a previously established
+schedule adopted by the board of directors and furnished to the owners
+for violation of the bylaws, rules, and regulations of the association…”)
+64.90.405(2)(l) (“the association may…enforce the governing documents
+and, after notice and opportunity to be heard, impose and collect
+reasonable fines for violations of the governing documents in accordance
+with a previously established schedule of fines adopted by the board of
+directors and furnished to the owners…”)
+3 Id.
+145
+CondoLaw’s 2019 Handbook for Community Associations
+29--Are Communications Between an
+Attorney and an Association’s Manager
+Privileged?
+The attorney-client privilege may extend to managers if the
+manager is communicating as an agent of the community and the
+communication is necessary for the lawyer to provide the
+community with legal advice. Attorney-client privilege protects
+communications from clients to attorneys, as well as
+communications from attorneys to clients, provided that the
+communications occur “in the course of [the attorney’s]
+professional employment.”1 The privilege also extends to agents
+of both clients and attorneys when the agents are necessary to
+the communication. Association managers should qualify as such
+agents. Privilege applies only to confidential communications,
+meaning that the presence of a third party who is not an agent of
+the client or attorney will destroy any privilege that otherwise
+would have existed.2 The burden of establishing a communication
+is protected by attorney-client privilege rests with the party
+claiming it.3
+Whether privilege exists is a highly fact-specific inquiry, and thus it
+is difficult to predict how a court will rule based on prior decisions.
+Nevertheless, cases from Washington and other states offer some
+guidance on when a court may find that communications between
+an Association’s management company and attorney(s) are
+privileged.
+One federal case, Greenlake Condominium Association v. Allstate
+Insurance Co., offers some insight into the factors courts will
+consider when assessing whether communications between
+management companies and an Association’s attorney(s) are
+privileged.4 In Greenlake, the defendant insurance company
+sought to compel disclosure of emails between the Association’s
+property manager and its attorneys. The court denied defendant’s
+request, finding that the property manager was “a necessary and
+customary participant in the consultative process between Plaintiff
+and Plaintiff’s attorney.”5 The Association, “like many
+146
+CondoLaw’s 2019 Handbook for Community Associations
+condominium boards, ha[d] no employees and [was] governed by
+a volunteer board of directors” who “relied on [the property
+manager] to handle day-to-day operation of the property and to
+act as a repository of information concerning ongoing issues
+affecting the property.”6 In other words, the property manager was
+acting as an agent of the Association and, as such, her
+communications with the attorneys were entitled to the same
+privilege extended to communications directly between the Board
+Members and attorneys.
+Washington courts have extended attorney-client privilege to
+communications between attorneys, and interpreters and claims
+adjusters, respectively, under what is sometimes referred to as the
+“Intermediary Doctrine,” which protects communications between
+attorneys and the agents of their clients provided that the agent is
+“effectuating the client’s purpose of receiving legal advice.” 7 Our
+firm would argue that these third parties are

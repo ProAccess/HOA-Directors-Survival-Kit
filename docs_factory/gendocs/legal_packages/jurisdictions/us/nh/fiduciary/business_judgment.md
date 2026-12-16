@@ -1,0 +1,9 @@
+The business judgment rule protects directors who decide carefully, not casually. Courts generally decline to second-guess a director who acts in good faith, in what the director reasonably believes to be the association's best interests, and after reasonable inquiry, even if the decision later proves wrong.
+
+{ifThen(hasText(lowerCase(assn_type), "condo"), "N.H. Rev. Stat. Ann. § 356-B:40(I) holds our owner-elected directors and officers to the care, loyalty, and conflict-of-interest rules that RSA 292 applies to corporate directors and officers, however our association is organized. " + ifThenElse(yearsSince(yr_assn) > 2, "", "Directors appointed by the declarant (the developer) owe a trustee's higher standard. ") + "Officers may not be paid or otherwise benefit financially from their service unless owners annually approve a waiver by a 2/3 vote of the voting interests present at a properly called meeting (§ 356-B:40(II-a)).")}
+
+The rule rewards process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof fails early. A hallway decision leaves no record.
+
+The protection does not cover acts outside our authority, decisions tainted by an undisclosed conflict, disregard of our {docs_abbrev} or a statute, or inaction despite a known hazard.
+
+Our working rule: before a consequential vote, ask what a careful board would want to know, obtain it, and record what we relied on. Because court deference to association boards rests on case law, we consult our attorney before relying on the rule in a dispute.

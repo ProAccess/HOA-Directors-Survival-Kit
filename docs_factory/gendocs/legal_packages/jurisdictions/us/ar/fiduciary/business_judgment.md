@@ -1,0 +1,9 @@
+The business judgment rule protects directors who decide carefully, not directors who decide casually. {ifThenElse(incorporated, "Because we are incorporated, the Arkansas Nonprofit Corporation Act sets our standard.", "Although we are not incorporated, the Arkansas Nonprofit Corporation Act offers a sound standard for us to follow.")} Under Ark. Code Ann. § 4-33-830, each director must act in good faith, with the care an ordinarily prudent person in a like position would use under similar circumstances, and in a manner the director reasonably believes is in the association's best interests. For a nonprofit corporation, the statute provides that a director who meets this standard is not liable to the corporation, any member, or anyone else for action taken or not taken. Section 4-33-842 applies the same standard to officers with discretionary authority.
+
+Directors may rely on reports, opinions, and financial statements from officers or employees they reasonably believe are reliable and competent. They may also rely on lawyers, accountants, and other professionals acting within their expertise, and on board committees they reasonably trust. That reliance is not in good faith, however, if a director knows something that makes it unwarranted.
+
+The protection rewards process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof still fails early. A board that decides the same question in a hallway conversation has no record to point to.
+
+As a practical matter, acting outside our authority, voting despite an undisclosed conflict, disregarding our {docs_abbrev}, or ignoring a known hazard is hard to square with good faith and prudent care.
+
+Our working rule is simple. Before a consequential vote, we ask what a careful board would want to know, obtain it, and record what we relied on.

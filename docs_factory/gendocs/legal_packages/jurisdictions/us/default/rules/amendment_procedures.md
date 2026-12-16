@@ -1,0 +1,13 @@
+Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or striking one from the books.
+
+*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. A rule addressing a subject reserved to the recorded {docs_abbrev} cannot be adopted by board action however the vote goes; that requires an amendment with the owner approval our documents specify. A valid rule must also be consistent with our governing documents and applicable law, be reasonably related to a legitimate association purpose, and be applied uniformly to similarly situated owners.
+
+*Respect subject-matter limits.* Statutes based on the Uniform Common Interest Ownership Act restrict rules that would interfere with owners' display of political or religious signs, peaceful assembly, or owner-to-owner communication about association matters, and they require rules to be reasonable. Any proposed rule touching speech, signage, or assembly deserves counsel's review before the board votes.
+
+*Follow the adoption procedure.* Under UCIOA-based statutes, and as good practice everywhere, the board gives owners advance notice of the proposed rule and a genuine opportunity to comment, adopts it by vote at a board meeting open to owners, and delivers the adopted rule to owners before enforcing it. UCIOA also lets a set percentage of owners petition for a special meeting to consider repealing a board-adopted rule, so plan for that possibility rather than treating adoption as final on the night of the vote.
+
+*Handle the corporate mechanics.* {ifThenElse(incorporated, "As an incorporated association, we", "We")} should confirm a quorum, take a recorded vote, and reflect the rule's exact text, the vote tally, and the effective date in the minutes. A rule that lives only in an email blast or a newsletter is difficult to defend.
+
+*Then make the rule usable.* State the effective date, apply the rule prospectively rather than to past conduct, and publish a current consolidated rule set instead of a stack of amendments. Keep the adoption record together: the proposed text, the notices sent, the comments received, and the vote.
+
+Confirm our state's current notice and adoption requirements with counsel or management before the board votes.

@@ -1,0 +1,112 @@
+{
+    "architectural/appeal_rights": {
+        "sources_signature": "1b5156a8636c1cbd5ecc6ad21ddecacb71c09508d57de31abf72bbcf7e6154b3",
+        "approved_at": "2026-09-19T12:05:23-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    },
+    "architectural/approval_authority": {
+        "sources_signature": "1b5156a8636c1cbd5ecc6ad21ddecacb71c09508d57de31abf72bbcf7e6154b3",
+        "approved_at": "2026-09-19T12:06:20-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    },
+    "architectural/decision_timeline": {
+        "sources_signature": "1b5156a8636c1cbd5ecc6ad21ddecacb71c09508d57de31abf72bbcf7e6154b3",
+        "approved_at": "2026-09-19T12:07:03-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    },
+    "assessments/general_and_notices": {
+        "sources_signature": "ffb7f2b562e0e18a67e178417223a33efa7530fb6cfa06e4355d06701560bdfd",
+        "approved_at": "2026-09-19T12:44:26-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    },
+    "assessments/regular_assessment_procedures": {
+        "sources_signature": "bce795801fd1ea438b544daced22bc33645f25161555fff7f4991fbe550772f4",
+        "approved_at": "2026-09-19T12:45:20-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    },
+    "election/quorum": {
+        "sources_signature": "639d8eb3709ff3f24ee51532dd5b880a2e0068a1e7b95d1a719e850ef804c615",
+        "approved_at": "2026-09-19T12:50:29-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    },
+    "fiduciary/due_diligence": {
+        "sources_signature": "7581971a805c12f89c286a71486d91cded82464a990a06dbfc4102b5cfdbf699",
+        "approved_at": "2026-09-19T12:51:21-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    },
+    "fiduciary/business_judgment": {
+        "sources_signature": "7581971a805c12f89c286a71486d91cded82464a990a06dbfc4102b5cfdbf699",
+        "approved_at": "2026-09-19T12:51:36-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    },
+    "fiduciary/standard_of_care": {
+        "sources_signature": "7581971a805c12f89c286a71486d91cded82464a990a06dbfc4102b5cfdbf699",
+        "approved_at": "2026-09-19T12:52:04-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    },
+    "rules/amendment_procedures": {
+        "sources_signature": "a51c290da7ebc6eba972042695241c96e2d0cc0b6d00fb46d558a901a77b7bc7",
+        "approved_at": "2026-09-19T12:53:04-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    },
+    "election/timeline": {
+        "sources_signature": "d36344b09322a1729ee47dc18443e5a16b3d0f384ff51dbf5711857c1352556d",
+        "approved_at": "2026-09-19T12:53:39-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    }
+}

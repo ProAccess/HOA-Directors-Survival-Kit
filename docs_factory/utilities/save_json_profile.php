@@ -1,6 +1,13 @@
 <?php
 session_start();
+require_once __DIR__ . '/request_context.php';
+initializeHoaRequestContext();
 header('Content-Type: application/json');
+if (hoaIsAuthorMode()) {
+    http_response_code(409);
+    echo json_encode(['message' => 'Use Save Test Profile in author mode; the normal profile was not changed.']);
+    exit;
+}
 
 require_once __DIR__ . '/../src/LegalPackageResolver.php';
 require_once __DIR__ . '/../../vendor/autoload.php';

@@ -5,7 +5,7 @@ namespace HOAKit;
 /**
  * LegalPackageResolver
  *
- * Resolves jurisdiction-specific legal content (Context Entries) from a
+ * Resolves jurisdiction-specific legal content (Adaptive Topics) from a
  * two-tier package hierarchy:
  *
  *   Tier 1 (author layer)  - docs_factory/authorfiles/{user_ID}/legal_packages/
@@ -21,7 +21,7 @@ namespace HOAKit;
  * Topic key format: "category/sub_key"
  *   e.g. "meetings/notice_requirement", "corp_structure/quasi_government"
  *
- * Context Entry files may contain HOA Kit template expressions ({variables}, {ifThen(...)}, etc.)
+ * Adaptive Topic files may contain HOA Kit template expressions ({variables}, {ifThen(...)}, etc.)
  * which are evaluated in context at the time the surrounding template is processed.
  *
  * Annual review cadence: January 1 (typical US statute effective date).
@@ -52,9 +52,9 @@ class LegalPackageResolver
     // -------------------------------------------------------------------------
 
     /** Resolve legal content using canonical base topic keys and .md files. */
-    public function content(string $topicKey, string $jKey, string $variant = 'brief', string $fallbackKey = ''): string
+    public function content(string $topicKey, string $jKey, string $fallbackKey = ''): string
     {
-        $meta = $this->contentWithMeta($topicKey, $jKey, $variant, $fallbackKey);
+        $meta = $this->contentWithMeta($topicKey, $jKey, $fallbackKey);
         return (string)($meta['content'] ?? '');
     }
 
@@ -63,7 +63,7 @@ class LegalPackageResolver
      *
      * @return array{content:string,resolved_path:?string,source_hash:string,version:string}
      */
-    public function contentWithMeta(string $topicKey, string $jKey, string $variant = 'brief', string $fallbackKey = ''): array
+    public function contentWithMeta(string $topicKey, string $jKey, string $fallbackKey = ''): array
     {
         $baseTopic = $this->baseTopicKey($topicKey);
 
@@ -83,33 +83,7 @@ class LegalPackageResolver
     }
 
     /**
-     * Resolve and return an insert for the given topic key.
-     *
-     * @param string $topicKey     e.g. "meetings/notice_requirement"
-     * @param string $jKey         Jurisdiction key e.g. "us/ca" (from jurisdictionKey())
-     * @param string $fallbackKey  Optional explicit fallback topic key if primary not found
-     * @return string              Resolved markdown content, or "" if not found anywhere
-     */
-    public function snippet(string $topicKey, string $jKey, string $fallbackKey = ''): string
-    {
-        return $this->content($topicKey, $jKey, 'insert', $fallbackKey);
-    }
-
-    /**
-     * Resolve and return a longer insert-compatible block for the given topic key.
-     *
-     * @param string $topicKey     e.g. "corp_structure/quasi_government"
-     * @param string $jKey         Jurisdiction key e.g. "us/ca"
-     * @param string $fallbackKey  Optional explicit fallback topic key
-     * @return string              Resolved markdown content, or "" if not found anywhere
-     */
-    public function section(string $topicKey, string $jKey, string $fallbackKey = ''): string
-    {
-        return $this->content($topicKey, $jKey, 'insert', $fallbackKey);
-    }
-
-    /**
-     * Return true if any tier has a Context Entry for this topic+jurisdiction.
+     * Return true if any tier has a Adaptive Topic for this topic+jurisdiction.
      *
      * @param string $topicKey  e.g. "meetings/executive_session"
      * @param string $jKey      Jurisdiction key e.g. "us/ca"
@@ -272,17 +246,7 @@ class LegalPackageResolver
 
     private function baseTopicKey(string $topicKey): string
     {
-        $cleanTopic = $this->sanitizeTopicKey($topicKey);
-        if ($cleanTopic === '') return '';
-
-        $parts = explode('/', $cleanTopic);
-        $last = end($parts);
-        if (preg_match('/^(.*)_(insert|brief|full)$/', (string)$last, $m)) {
-            $parts[count($parts) - 1] = (string)$m[1];
-            return implode('/', $parts);
-        }
-
-        return $cleanTopic;
+        return $this->sanitizeTopicKey($topicKey);
     }
 
     private function topicExistsAtTier(string $dir, string $baseTopic): bool

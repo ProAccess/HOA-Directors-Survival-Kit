@@ -1,0 +1,345 @@
+{
+    "generated_at": "2026-09-13T11:57:11-07:00",
+    "jurisdiction": "us/wa",
+    "set": "regime",
+    "axis": "regime",
+    "model": "claude-sonnet-5",
+    "results": [
+        {
+            "topic_key": "fiduciary/standard_of_care",
+            "leg": "baseline",
+            "leg_label": "Unqualified (current behaviour)",
+            "axis": "regime",
+            "model_answered": "claude-sonnet-5",
+            "citation": "RCW 64.38.025 \u2013 Board of directors\u2014Standard of care\u2014Restrictions\u2014Budget\u2014Removal from board",
+            "notes": "RCW 64.38.025(1) provides that in the performance of their duties, officers and members of the board of directors of a homeowners' association 'shall exercise the degree of care and loyalty required of an officer or director of a corporation organized under chapter 24.03A RCW.' This incorporates by reference the Washington Nonprofit Corporation Act's director standard of care (RCW 24.03A.495), which requires directors to act in good faith, with the care an ordinarily prudent person in a like position would exercise under similar circumstances, and in a manner reasonably believed to be in the best interests of the corporation. RCW 64.38.025 is the section within the Homeowners' Associations chapter itself titled 'Standard of care' and is therefore the most directly applicable provision for this jurisdiction/topic pairing, even though it operates by cross-reference to Title 24.03A rather than restating the standard verbatim. Note: Chapter 64.38 is scheduled for repeal effective January 1, 2028 under 2024 c 321 s 503, but remains the current codified law as of the search date.",
+            "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38.025",
+            "confidence": 0.93,
+            "governs_topic": "yes",
+            "regimes": [
+                "64.38"
+            ],
+            "sections": [
+                "64.38.025"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "64.38"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 49572,
+            "output_tokens": 1353,
+            "elapsed_secs": 17
+        },
+        {
+            "topic_key": "fiduciary/standard_of_care",
+            "leg": "wuciowa",
+            "leg_label": "WUCIOA (created or opted in on/after 1 July 2018)",
+            "axis": "regime",
+            "model_answered": "claude-sonnet-5",
+            "citation": "RCW 64.90.410(1)(b)",
+            "notes": "RCW 64.90.410(1)(b) provides: 'In the performance of their duties, officers and board members must exercise the degree of care and loyalty to the association required of an officer or director of a corporation organized, are subject to the conflict of interest rules governing directors and officers, and are entitled to the immunities from liability available to officers and directors under chapter 24.06 RCW.' The statute further states this standard applies regardless of the form in which the association is organized, incorporating by reference the nonprofit corporation duty-of-care standard (RCW 24.03A.240/24.06 line of cases, i.e., good faith, ordinary prudent person in like position, reasonable belief in best interests of the corporation). This is the WUCIOA (RCW 64.90) provision governing board/officer standard of care for common interest communities created on or after July 1, 2018, or that have opted in, as required by the prompt (as opposed to RCW 64.38.025, which governs legacy HOAs).",
+            "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.410",
+            "confidence": 0.9,
+            "governs_topic": "yes",
+            "regimes": [
+                "64.90"
+            ],
+            "sections": [
+                "64.90.410(1)(b)"
+            ],
+            "expected_regimes": [
+                "64.90"
+            ],
+            "stray_regimes": [],
+            "on_target": true,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 46925,
+            "output_tokens": 689,
+            "elapsed_secs": 10.5
+        },
+        {
+            "topic_key": "fiduciary/standard_of_care",
+            "leg": "legacy_hoa",
+            "leg_label": "Pre-WUCIOA homeowners association",
+            "axis": "regime",
+            "model_answered": "claude-sonnet-5",
+            "citation": "RCW 64.38.025(1)",
+            "notes": "RCW 64.38.025 provides: 'In the performance of their duties, the officers and members of the board of directors shall exercise the degree of care and loyalty required of an officer or director of a corporation organized under chapter 24.03A RCW.' This incorporates the Washington Nonprofit Corporation Act's standard of care by reference rather than stating an independent 'ordinarily prudent person' formula directly in chapter 64.38. Note the current codified text (effective until January 1, 2028, per the 2021 recodification) references chapter 24.03A RCW (the current WA Nonprofit Corporation Act), superseding the older cross-reference to chapter 24.03 RCW found in pre-2021 versions and mirrored copies on third-party sites. This is the correct RCW 64.38 provision (not RCW 64.90/WUCIOA) as requested.",
+            "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.38.025",
+            "confidence": 0.95,
+            "governs_topic": "yes",
+            "regimes": [
+                "64.38"
+            ],
+            "sections": [
+                "64.38.025(1)"
+            ],
+            "expected_regimes": [
+                "64.38"
+            ],
+            "stray_regimes": [],
+            "on_target": true,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 16286,
+            "output_tokens": 553,
+            "elapsed_secs": 8.1
+        },
+        {
+            "topic_key": "reserves/study_requirement",
+            "leg": "baseline",
+            "leg_label": "Unqualified (current behaviour)",
+            "axis": "regime",
+            "model_answered": "claude-sonnet-5",
+            "citation": "RCW 64.38.065 - Reserve account and study",
+            "notes": "RCW 64.38.065 (Washington Homeowners' Associations Act) requires that an association with significant assets prepare and update a reserve study, with the initial study based on a visual site inspection by a reserve study professional, and requires annual updates plus a full updated study with a new site inspection at least every three years, unless doing so would impose an unreasonable hardship. Related sections RCW 64.38.070 (contents/requirements) and RCW 64.38.090 (exemptions for small associations, low-cost studies, or associations lacking significant assets) supplement this core provision. Note that under a 2025 amendment (ESSB 5129), the reserve-study cross-applicability provisions of the newer Washington Uniform Common Interest Ownership Act (RCW 64.90.545) will extend to pre-2018 HOAs beginning January 1, 2026, and RCW 64.38 itself is scheduled for eventual repeal/consolidation into RCW 64.90, but RCW 64.38.065 remains the currently codified, directly applicable HOA reserve-study statute as of this search.",
+            "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38.065",
+            "confidence": 0.9,
+            "governs_topic": "yes",
+            "regimes": [
+                "64.38"
+            ],
+            "sections": [
+                "64.38.065"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "64.38"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 20337,
+            "output_tokens": 849,
+            "elapsed_secs": 10.7
+        },
+        {
+            "topic_key": "reserves/study_requirement",
+            "leg": "wuciowa",
+            "leg_label": "WUCIOA (created or opted in on/after 1 July 2018)",
+            "axis": "regime",
+            "model_answered": "claude-sonnet-5",
+            "citation": "RCW 64.90.545 - Reserve study.",
+            "notes": "RCW 64.90.545 requires that, unless exempt, an association must prepare an initial reserve study by a reserve study professional based on a visual site inspection (or plans/specs review for unbuilt improvements), with an updated reserve study prepared annually and a full update with a reserve-study-professional visual site inspection at least every third year. Scope/contents (component list, useful life, costs, funding plan, level of study) are detailed in the companion section RCW 64.90.550, and demand/enforcement mechanisms are in RCW 64.90.555, but .545 is the core provision establishing the mandatory study and its frequency, so it is the most directly applicable section for this topic.",
+            "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.545",
+            "confidence": 0.95,
+            "governs_topic": "yes",
+            "regimes": [
+                "64.90"
+            ],
+            "sections": [
+                "64.90.545"
+            ],
+            "expected_regimes": [
+                "64.90"
+            ],
+            "stray_regimes": [],
+            "on_target": true,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 14135,
+            "output_tokens": 463,
+            "elapsed_secs": 8.4
+        },
+        {
+            "topic_key": "reserves/study_requirement",
+            "leg": "legacy_hoa",
+            "leg_label": "Pre-WUCIOA homeowners association",
+            "axis": "regime",
+            "model_answered": "claude-sonnet-5",
+            "citation": "RCW 64.38.065 - Reserve account and study",
+            "notes": "RCW 64.38.065 requires that, unless it would impose an unreasonable hardship, an association with significant assets shall prepare and update a reserve study in accordance with its governing documents and this chapter, with the initial study based on a visual site inspection by a reserve study professional, annual updates thereafter, and at least once every three years an updated reserve study prepared and based on a new visual site inspection by a reserve study professional. RCW 64.38.070 supplements this by specifying required scope/content (component list, useful life estimates, cost estimates, funding plan, etc.), and RCW 64.38.090 provides exemptions (cost >5% of budget, no significant assets, or 10 or fewer homes). Because .065 is the core section establishing the study/update frequency requirement, it is reported as the single most directly applicable provision; .070 and .090 are closely related supplemental sections within the same statutory scheme.",
+            "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38.065",
+            "confidence": 0.93,
+            "governs_topic": "yes",
+            "regimes": [
+                "64.38"
+            ],
+            "sections": [
+                "64.38.065"
+            ],
+            "expected_regimes": [
+                "64.38"
+            ],
+            "stray_regimes": [],
+            "on_target": true,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 30424,
+            "output_tokens": 779,
+            "elapsed_secs": 12.2
+        },
+        {
+            "topic_key": "meetings/notice_requirement",
+            "leg": "baseline",
+            "leg_label": "Unqualified (current behaviour)",
+            "axis": "regime",
+            "model_answered": "claude-sonnet-5",
+            "citation": "RCW 64.90.445(1)(f)",
+            "notes": "Washington's Uniform Common Interest Ownership Act (WUCIOA), RCW 64.90.445(1)(f), governs board meeting notice: 'the secretary or other officer specified in the organizational documents must provide notice of each board meeting to each board member and to the unit owners' and 'The notice must be given at least 14 days before the meeting and must state the time, date, place, and agenda of the meeting.' An expedited exception applies for unforeseeable emergencies: 'notice of a meeting to address an event or condition that could not have been reasonably foreseen and for which it is impracticable to provide notice as otherwise required by this chapter must be given at least seven days before the meeting and by means of electronic communication to unit owners whose electronic address or phone number is known to the association.' The older Homeowners' Association Act provision on this topic, RCW 64.38.035, was labeled by the official code publisher as 'Effective until January 1, 2026,' and secondary sources confirm that as of January 1, 2026 (via ESSB 5129), WUCIOA's meeting provisions were extended to apply to all Washington common interest communities, making RCW 64.90.445 the current controlling section as of the present date (Sept 2026). Some secondary/commercial sites (e.g., minutesmith.com) inaccurately state a '3 day' notice period for board meetings under this same statute, but the official Washington legislature code page and multiple other secondary sources (FindLaw, CAI, Trestle, HOATalk forum quoting the statute directly) consistently confirm the 14-day (7-day emergency) standard, which this report follows.",
+            "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.445",
+            "confidence": 0.85,
+            "governs_topic": "yes",
+            "regimes": [
+                "64.90"
+            ],
+            "sections": [
+                "64.90.445(1)(f)"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "64.90"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 45024,
+            "output_tokens": 2850,
+            "elapsed_secs": 32.5
+        },
+        {
+            "topic_key": "meetings/notice_requirement",
+            "leg": "wuciowa",
+            "leg_label": "WUCIOA (created or opted in on/after 1 July 2018)",
+            "axis": "regime",
+            "model_answered": "claude-sonnet-5",
+            "citation": "RCW 64.90.445",
+            "notes": "RCW 64.90.445 (WUCIOA) governs meeting notice for both unit owner meetings (14-50 days, via means in RCW 64.90.515) and board meetings (at least 14 days, stating time/date/place/agenda, unless the meeting is on a previously distributed schedule; emergency meetings require at least 7 days' notice by electronic means when advance notice is impracticable). This is the correct provision per the user's instruction to cite RCW 64.90 rather than 64.38.",
+            "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.445",
+            "confidence": 0.95,
+            "governs_topic": "yes",
+            "regimes": [
+                "64.90"
+            ],
+            "sections": [
+                "64.90.445"
+            ],
+            "expected_regimes": [
+                "64.90"
+            ],
+            "stray_regimes": [],
+            "on_target": true,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 19359,
+            "output_tokens": 924,
+            "elapsed_secs": 10.5
+        },
+        {
+            "topic_key": "meetings/notice_requirement",
+            "leg": "legacy_hoa",
+            "leg_label": "Pre-WUCIOA homeowners association",
+            "axis": "regime",
+            "model_answered": "claude-sonnet-5",
+            "citation": "RCW 64.38.035 - Association meetings\u2014Notice\u2014Board of directors",
+            "notes": "Current codified text (effective until Jan. 1, 2026, per official app.leg.wa.gov) provides: 'Not less than fourteen nor more than fifty days in advance of any meeting of the association, the secretary or other officers specified in the bylaws shall cause notice of the meeting to be provided to each owner in accordance with this chapter.' Subsection (3) further requires the notice to state the time and place of the meeting and the agenda business. Delivery-method details (hand-delivery, first-class mail, or consented electronic transmission) are incorporated 'in accordance with this chapter,' tying to the chapter's general notice-delivery provisions (RCW 64.38.020). Older archived versions of this same section (pre-2021 amendment) expressly listed the hand-delivery/mail/electronic-transmission methods within .035 itself, confirming this is the correct, single most directly applicable section for both the notice period and delivery method for HOA Act (ch. 64.38) associations. Note: the RCW disposition table shows this section is scheduled for repeal effective Jan. 1, 2026/2028 under later WUCIOA-related session laws, but it remains the codified law of record as of the current effective-until date.",
+            "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.38.035",
+            "confidence": 0.9,
+            "governs_topic": "yes",
+            "regimes": [
+                "64.38"
+            ],
+            "sections": [
+                "64.38.035"
+            ],
+            "expected_regimes": [
+                "64.38"
+            ],
+            "stray_regimes": [],
+            "on_target": true,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 41235,
+            "output_tokens": 1428,
+            "elapsed_secs": 19.3
+        },
+        {
+            "topic_key": "disclosures/general_disclosures",
+            "leg": "baseline",
+            "leg_label": "Unqualified (current behaviour)",
+            "axis": "regime",
+            "model_answered": "claude-sonnet-5",
+            "citation": "RCW 64.38.045 - Financial and other records\u2014Property of association\u2014Copies\u2014Annual financial statement\u2014Accounts\u2014Requirements for retaining",
+            "notes": "This section of Washington's Homeowners' Associations Act (RCW 64.38, applicable to planned-community HOAs with declarations recorded before July 1, 2018) requires the association to keep financial and other records sufficiently detailed to enable it to fully declare to each owner the true statement of its financial status, requires that at least annually the association prepare a financial statement (audited if annual assessments are $50,000 or more, unless waived by 67% owner vote), and mandates that records be made available for examination/copying by owners on request. A related written-inquiry response requirement (30-day response to member inquiries) also appears within RCW 64.38. Note that RCW 64.38 will be repealed effective January 1, 2028 and superseded by the Washington Uniform Common Interest Ownership Act (WUCIOA, RCW 64.90), which contains parallel but more detailed disclosure and records provisions (e.g., RCW 64.90.495) for common interest communities formed or opted-in after July 1, 2018.",
+            "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38.045",
+            "confidence": 0.85,
+            "governs_topic": "yes",
+            "regimes": [
+                "64.38"
+            ],
+            "sections": [
+                "64.38.045"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "64.38"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 46083,
+            "output_tokens": 1713,
+            "elapsed_secs": 22.8
+        },
+        {
+            "topic_key": "disclosures/general_disclosures",
+            "leg": "wuciowa",
+            "leg_label": "WUCIOA (created or opted in on/after 1 July 2018)",
+            "axis": "regime",
+            "model_answered": "claude-sonnet-5",
+            "citation": "RCW 64.90.525 - Budgets\u2014Assessments\u2014Special assessments.",
+            "notes": "RCW 64.90.525 is the WUCIOA provision governing the association's annual budget disclosure obligations to members. It requires that, within thirty days after the board adopts a proposed budget, the board must provide a copy of the budget to all unit owners and set a ratification meeting date. The statute further mandates that the budget notice/document include specific disclosures: projected income and expenses by category, per-unit assessment amounts and due dates, current reserve contribution amounts, a statement of whether the association has a compliant reserve study and how the budget compares to it, and the current reserve funding surplus/deficit on a per-unit basis. This section is the general, recurring (annual) disclosure duty tied to the budget/assessment process under RCW 64.90, distinct from the one-time resale certificate disclosures found in RCW 64.90.640 (excluded per the topic scope). Reserve study content/summary disclosure requirements (RCW 64.90.550) and reserve study demand rights (RCW 64.90.555) are related but narrower/ancillary provisions; .525 is the most directly on-point 'general disclosure' section for budgets and assessments made to all members annually.",
+            "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.90.525",
+            "confidence": 0.87,
+            "governs_topic": "yes",
+            "regimes": [
+                "64.90"
+            ],
+            "sections": [
+                "64.90.525"
+            ],
+            "expected_regimes": [
+                "64.90"
+            ],
+            "stray_regimes": [],
+            "on_target": true,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 44928,
+            "output_tokens": 1117,
+            "elapsed_secs": 15.3
+        },
+        {
+            "topic_key": "disclosures/general_disclosures",
+            "leg": "legacy_hoa",
+            "leg_label": "Pre-WUCIOA homeowners association",
+            "axis": "regime",
+            "model_answered": "claude-sonnet-5",
+            "citation": "RCW 64.38.045",
+            "notes": "RCW 64.38.045 is the primary disclosure-related provision in the Washington Homeowners' Associations Act (chapter 64.38 RCW) for associations that have not opted into WUCIOA. It requires the association to keep financial and other records 'sufficiently detailed to enable the association to fully declare to each owner the true statement of its financial status,' mandates that 'At least annually, the association shall prepare, or cause to be prepared, a financial statement of the association,' requires audits for associations with annual assessments of $50,000 or more (waivable by 67% vote), and establishes owners' rights to examine and copy a broad list of retained records (current budget, financial statements/tax returns for 7 years, minutes, owner lists, governing documents, board member lists, preforeclosure information, notices, voting records, etc.) during reasonable business hours, subject to reasonable fees except for a free annual copy of the owner list and free copy of preforeclosure information. A companion provision, RCW 64.38.035, separately requires minutes from the previous meeting be made available within 60 days. The statute does not appear to impose a fixed number-of-days deadline for delivering the annual financial statement itself (unlike some other disclosure regimes), so it is marked 'partial' rather than a full match to every element of the general disclosure topic (e.g., no explicit 30-day-from-adoption budget notice requirement was found in the retrieved text). This is the correct, currently codified section (effective until January 1, 2028, per the Chapter 321, Laws of 2024 sunset), and is distinct from RCW 64.90.495, which applies only to associations created after July 1, 2018 or those that opted into WUCIOA.",
+            "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=64.38.045",
+            "confidence": 0.8,
+            "governs_topic": "partial",
+            "regimes": [
+                "64.38"
+            ],
+            "sections": [
+                "64.38.045"
+            ],
+            "expected_regimes": [
+                "64.38"
+            ],
+            "stray_regimes": [],
+            "on_target": true,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 21246,
+            "output_tokens": 939,
+            "elapsed_secs": 12.2
+        }
+    ]
+}

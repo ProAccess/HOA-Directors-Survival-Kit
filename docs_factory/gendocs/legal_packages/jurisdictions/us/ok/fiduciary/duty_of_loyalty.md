@@ -1,0 +1,9 @@
+The duty of loyalty means putting the association's interests ahead of our own. It binds every director, even one whose motives are beyond question.
+
+Conflicts are common: a director whose company bids on our work, whose relative seeks a contract, who has a claim against the association, or whose {dwelling_type} a proposed rule affects differently. Each such interest should be disclosed.
+
+{ifThenElse(incorporated, "Because we are incorporated, Okla. Stat. tit. 18 § 1030 applies. A contract with a director or officer, or with a business in which one holds a position or financial interest, is not void or voidable solely for that reason if (1) the material facts are disclosed and a majority of disinterested directors approve it in good faith, even if fewer than a quorum; (2) the voting members approve it in good faith after disclosure; or (3) it is fair to the association when approved. Interested directors may still count toward a quorum.", "Okla. Stat. tit. 18 § 1030 governs interested-director transactions only for corporations. Although we are not incorporated, following it is sound practice: disclose the material facts, have disinterested directors approve in good faith, and ensure the transaction is fair to the association.")}
+
+As best practice, disclose first, abstain from discussion and voting where impartiality could reasonably be questioned, and record both in the minutes. Check our governing documents for stricter procedures before approving any interested transaction.
+
+Never use or repeat confidential information learned as a director, and use association funds, property, and staff time only for association purposes.

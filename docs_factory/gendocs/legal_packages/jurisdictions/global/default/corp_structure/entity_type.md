@@ -1,0 +1,5 @@
+{formal_name} is a {assn_type} serving {num_homes} {pluralize(dwelling_type, number(num_homes))} in {state_abbr}, and ours is {ifThenElse(incorporated, "incorporated as a nonprofit corporation", "not incorporated")}.
+
+{ifThenElse(incorporated, "We answer to state nonprofit corporation law as well as our declaration and bylaws: keep the registered agent and annual filings current, act by recorded board vote, and contract in our formal name. Corporate status generally shields directors and members from personal liability for association obligations, so a lapsed filing risks that protection.", "We operate under our declaration, bylaws, and general association law, with less protection for directors and members against personal liability for association obligations. The board should ask counsel whether incorporating would serve us better.")}
+
+Either way, our {num_directors} directors owe the association duties of care, loyalty, and good faith, and decisions belong to the board acting as a body at properly noticed meetings, documented in the minutes.

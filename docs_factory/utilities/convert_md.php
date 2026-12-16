@@ -3,12 +3,17 @@ session_start(); // Start session to access Author mode information
 error_reporting(E_ERROR | E_PARSE); // Suppress notices/warnings that could corrupt JSON
 ini_set('display_errors', 0);
 include_once("../config.php"); // Include globals
+require_once __DIR__ . "/conversion_errors.php"; // Plain-language explanations for failed conversions
 require_once __DIR__ . '/../../vendor/autoload.php';
+require_once __DIR__ . '/publications_manifest.php';
+require_once __DIR__ . '/cover_pdf_svg.php';
 require_once __DIR__ . '/../src/LegalPackageResolver.php';
 require_once __DIR__ . '/../src/LegalZoneProcessor.php';
 
 use HOAKit\LegalPackageResolver;
 use HOAKit\LegalZoneProcessor;
+use HOAKit\CoverPages;
+use HOAKit\CoverTextPatches;
 
 // R/pandoc renders can run for minutes; holding the session lock would block every
 // other request for this user. $_SESSION stays readable after this call.
@@ -45,24 +50,30 @@ function add_debug_output(array &$response, $msg)
     }
 }
 
-// Global lock file variable for cleanup
-$globalLockFile = null;
-
-// Register shutdown function to ensure lock cleanup on ANY exit (including 500 errors)
-register_shutdown_function(function () {
-    global $globalLockFile;
-    if ($globalLockFile && file_exists($globalLockFile)) {
-        unlink($globalLockFile);
-        log_debug_msg("[SHUTDOWN-CLEANUP] Lock file cleaned up on exit: " . basename($globalLockFile));
+function acquire_conversion_lock(string $storageRoot, string $inputPath)
+{
+    $directory = \HOAKit\PublicationPreparationCache::directoryForStorageRoot($storageRoot) . '/conversion-locks';
+    if ((!is_dir($directory) && !mkdir($directory, 0700, true) && !is_dir($directory))
+        || is_link($directory)) {
+        throw new RuntimeException('Cannot create the publication conversion lock directory.');
     }
-});
+    $path = $directory . '/' . hash('sha256', $inputPath) . '.lock';
+    if (is_link($path)) throw new RuntimeException('Invalid publication conversion lock.');
+    $handle = fopen($path, 'c');
+    if ($handle === false) throw new RuntimeException('Cannot open the publication conversion lock.');
+    if (!flock($handle, LOCK_EX | LOCK_NB)) {
+        fclose($handle);
+        throw new RuntimeException('Document conversion is already in progress. Please try again in a moment.');
+    }
+    return $handle;
+}
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $assn_ID = $_POST['assn_ID'] ?? null;
     $markdownFileRelativePath = $_POST['markdownFile'] ?? null;
     $outputFormatKey = $_POST['format'] ?? null; // e.g., "html5", "pdf", "docx"
     $isProof = isset($_POST['isProof']) && $_POST['isProof'] === 'true'; // Add this line
-    $isAuthorMode = isset($_POST['isAuthorMode']) && $_POST['isAuthorMode'] === 'true'; // Author mode flag
+    $isAuthorMode = hoaIsAuthorMode();
     // Legal optimization flag: default true for normal users; authors can disable via UI checkbox for faster Test Publish
     $legalOptimization = !isset($_POST['legal_optimization']) || $_POST['legal_optimization'] !== 'false';
     $pubRelativePath = pathinfo($markdownFileRelativePath, PATHINFO_DIRNAME) . "/"; // Relative path to the publication
@@ -106,20 +117,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $response['debug_output'][] = "Using engine: $engine, format: $format";
 
     // Validate input file exists - use mode-aware path resolution
-    // Use explicit Author mode parameter passed from client, with session fallback
+    // Both branches use this request's validated workspace, not another window's mode.
     if ($isAuthorMode) {
         $author_id = $_SESSION['author_id'] ?? $assn_ID;
         $baseUserFilesPath = getAuthorfilesTemplatesPath($author_id);
     } else {
-        $sessionAuthorMode = session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'];
-        if ($sessionAuthorMode) {
-            $author_id = $_SESSION['author_id'] ?? $assn_ID;
-            $baseUserFilesPath = getAuthorfilesTemplatesPath($author_id);
-        } else {
-            $baseUserFilesPath = $path_userfiles . $assn_ID . '/' . $documents_area_segment;
-        }
+        $baseUserFilesPath = $path_userfiles . $assn_ID . '/' . $documents_area_segment;
     }
     $markdown_path_file = $baseUserFilesPath . $markdownFileRelativePath;
+    require_once __DIR__ . '/publication_retirement.php';
+    guardCatalogWritePaths([$markdown_path_file], $path_authorfiles, $isAuthorMode ? (int)($_SESSION['author_id'] ?? $_SESSION['uid'] ?? 0) : 0);
 
     if (!file_exists($markdown_path_file)) {
         log_verbose_msg("File not found at constructed path: " . $markdown_path_file);
@@ -128,6 +135,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ob_clean();
         }
         header('Content-Type: application/json');
+        echo json_encode($response);
+        exit;
+    }
+
+    try {
+        $canonicalInput = realpath($markdown_path_file);
+        if ($canonicalInput === false) throw new RuntimeException('Cannot resolve the publication conversion input.');
+        $conversionLock = acquire_conversion_lock($baseUserFilesPath, $canonicalInput);
+        register_shutdown_function(static function () use ($conversionLock): void {
+            fclose($conversionLock);
+        });
+    } catch (RuntimeException $error) {
+        $response['message'] = $error->getMessage();
+        error_log('convert_md.php: ' . $response['message']);
         echo json_encode($response);
         exit;
     }
@@ -174,23 +195,46 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($legalOptimization && LegalZoneProcessor::hasZones($markdownContent)) {
         try {
             $authorIdForZones = $isAuthorMode ? ($_SESSION['author_id'] ?? OUR_AUTHOR_ID) : OUR_AUTHOR_ID;
+            $authorLegalPath = rtrim(getAuthorfilesLegalPackagesPath($authorIdForZones), '/');
+            $systemLegalPath = $path_gendocs_abs . '/legal_packages';
+            $dependencies = [
+                'author_legal' => ['path' => $authorLegalPath, 'kind' => 'inputs'],
+                'system_legal' => ['path' => $systemLegalPath, 'kind' => 'inputs'],
+                'processor' => ['path' => __DIR__ . '/../src/LegalZoneProcessor.php', 'kind' => 'code'],
+                'resolver' => ['path' => __DIR__ . '/../src/LegalPackageResolver.php', 'kind' => 'code'],
+                'cache' => ['path' => __DIR__ . '/../src/PublicationPreparationCache.php', 'kind' => 'code'],
+                'converter' => ['path' => __FILE__, 'kind' => 'code'],
+                'configuration' => ['path' => __DIR__ . '/../config.php', 'kind' => 'code'],
+            ];
+            $legalContext = \HOAKit\PublicationPreparationCache::fingerprint($dependencies, []);
             $zoneResolver = new LegalPackageResolver(
-                rtrim(getAuthorfilesLegalPackagesPath($authorIdForZones), '/'),
-                $path_gendocs_abs . '/legal_packages'
+                $authorLegalPath,
+                $systemLegalPath
             );
             // Derive jurisdiction from profile state_abbr stored in session or request context.
             // Falls back to 'us/default' if not available — correct for most US associations.
-            $stateAbbr = $_SESSION['state_abbr'] ?? ($_POST['state_abbr'] ?? '');
+            $stateAbbr = $_POST['state_abbr'] ?? ($isAuthorMode ? '' : ($_SESSION['state_abbr'] ?? ''));
             $jKey      = LegalPackageResolver::jurisdictionKey($stateAbbr);
 
             $zoneProcessor = new LegalZoneProcessor(
-                $path_gendocs_abs . '/legal_packages/cache',
-                $zoneResolver
+                $systemLegalPath . '/cache',
+                $zoneResolver,
+                $legalContext
             );
-            $zoneResult    = $zoneProcessor->processZones($markdownContent, $jKey);
+            $cache = new \HOAKit\PublicationPreparationCache(
+                \HOAKit\PublicationPreparationCache::directoryForStorageRoot($baseUserFilesPath)
+            );
+            $inputName = preg_replace('/^temp_hoakit_[a-f0-9]{32}_/i', '', basename($markdown_path_file));
+            $slot = 'optimized:' . dirname($markdownFileRelativePath) . '/' . $inputName;
+            $zoneResult = $zoneProcessor->prepareWithCache(
+                $markdownContent, $jKey, $cache, $slot, $dependencies,
+                ($_POST['forceRebuild'] ?? 'false') === 'true'
+            );
             $markdownContent = $zoneResult['content'];
 
-            if (!empty($zoneResult['report'])) {
+            if ($zoneResult['cacheHit']) {
+                $response['debug_output'][] = 'Reused the optimized publication master.';
+            } elseif (!empty($zoneResult['report'])) {
                 $response['debug_output'][] = 'Legal zone processing: ' . count($zoneResult['report']) . ' zone(s) processed.';
                 if (!empty($debug)) {
                     foreach ($zoneResult['report'] as $zr) {
@@ -200,12 +244,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             // Write processed content back to the markdown file so R/pandoc uses the final content.
-            file_put_contents($markdown_path_file, $markdownContent);
+            if (file_put_contents($markdown_path_file, $markdownContent) !== strlen($markdownContent)) {
+                throw new RuntimeException('Cannot write the optimized publication working file.');
+            }
             log_verbose_msg('Legal zone processing complete, updated: ' . $markdown_path_file);
-        } catch (Exception $e) {
-            // Non-fatal: log and continue with unprocessed content
+        } catch (Throwable $e) {
             error_log('convert_md.php: Legal zone processing error: ' . $e->getMessage());
-            $response['debug_output'][] = 'Legal zone processing skipped due to error: ' . $e->getMessage();
+            $response['message'] = 'Legal optimization failed: ' . $e->getMessage();
+            echo json_encode($response);
+            exit;
         }
     }
 
@@ -213,15 +260,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $rExecutablePath = R_BIN;
     $pandocDirectory = PANDOC_DIR;
 
-    // Cleanup any orphaned R processes from previous failed attempts
-    $cleanupCmd = "pkill -f 'R.*rmarkdown::render.*" . basename($inputFile) . "' 2>/dev/null || true";
-    shell_exec($cleanupCmd);
+    if ($outputFileExtension === 'pdf') {
+        $imageStage = tempnam(sys_get_temp_dir(), 'hoakit_pdf_images_');
+        if ($imageStage === false || !unlink($imageStage) || !mkdir($imageStage, 0700)) {
+            throw new RuntimeException('Could not create temporary storage for PDF images.');
+        }
+        $previousImageStage = getenv('HOAKIT_PDF_IMAGE_DIR');
+        $previousRsvgBin = getenv('HOAKIT_RSVG_BIN');
+        putenv('HOAKIT_PDF_IMAGE_DIR=' . $imageStage);
+        putenv('HOAKIT_RSVG_BIN=' . RSVG_BIN);
+        register_shutdown_function(static function () use ($imageStage, $previousImageStage, $previousRsvgBin): void {
+            foreach (glob($imageStage . '/*') ?: [] as $image) {
+                if (!unlink($image)) error_log('Cannot remove temporary PDF image: ' . $image);
+            }
+            if (!rmdir($imageStage)) error_log('Cannot remove temporary PDF image directory: ' . $imageStage);
+            $previousImageStage === false ? putenv('HOAKIT_PDF_IMAGE_DIR') : putenv('HOAKIT_PDF_IMAGE_DIR=' . $previousImageStage);
+            $previousRsvgBin === false ? putenv('HOAKIT_RSVG_BIN') : putenv('HOAKIT_RSVG_BIN=' . $previousRsvgBin);
+        });
+    }
 
     // Ensure clean environment variable state
     if (is_dir($pandocDirectory)) {
         putenv("RSTUDIO_PANDOC=" . $pandocDirectory);
         $response['debug_RSTUDIO_PANDOC_SET'] = getenv('RSTUDIO_PANDOC');
-        $response['debug_environment_cleanup'] = 'Process cleanup executed';
     } else {
         error_log("convert_md.php: Specified pandoc directory for RSTUDIO_PANDOC ('" . $pandocDirectory . "') not found.");
     }
@@ -276,7 +337,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ] as $key => $yamlKey
             ) {
                 if (empty($coverMeta[$key]) && preg_match('/^\s*' . preg_quote($yamlKey, '/') . '\s*:\s*(.+)$/mi', $body, $mVal)) {
-                    $coverMeta[$key] = trim($mVal[1], " \"'\t");
+                    $coverMeta[$key] = trim($mVal[1], " \"'\t\r\n");
                 }
             }
         }
@@ -304,39 +365,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $extractCover($section);
     }
 
+    $coverBack = null;
+    try {
+        $coverBack = CoverPages::readBack($paletteSections);
+        if ($coverBack && !in_array($outputFileExtension, ['pdf', 'html'], true)) {
+            throw new RuntimeException('Cover backs support PDF and HTML publishing only. Choose PDF or HTML, or uncheck Include cover back and save Publication Properties to publish another format.');
+        }
+    } catch (RuntimeException $error) {
+        $response['message'] = $error->getMessage();
+        cover_log($response['message']);
+        echo json_encode($response);
+        exit;
+    }
+
     // Helper: resolve cover path/URL to local file (if exists)
     function resolve_cover_path_for_html($val, $docDir)
     {
-        if (empty($val)) return null;
-        $candidate = $val;
-        if (preg_match('/[?&]path=([^&]+)/', $candidate, $m)) {
-            $candidate = urldecode($m[1]);
-        }
-        if (preg_match('#https?://[^/]+(/.+)$#', $candidate, $m)) {
-            $candidate = $m[1];
-        }
-        $candidate = ltrim($candidate, '/');
-        $appRoot = defined('APP_ROOT') ? rtrim(APP_ROOT, '/') : null;
-        $variants = [$candidate];
-        $decoded = $candidate;
-        for ($i = 0; $i < 3; $i++) {
-            $next = urldecode($decoded);
-            if ($next === $decoded) break;
-            $decoded = $next;
-            $variants[] = $decoded;
-        }
-        $paths = [];
-        foreach ($variants as $cand) {
-            if ($appRoot) $paths[] = $appRoot . '/' . $cand;
-            $paths[] = $docDir . '/' . $cand;
-            $paths[] = '/' . $cand;
-        }
-        foreach ($paths as $p) {
-            if ($p && file_exists($p)) {
-                return realpath($p) ?: $p;
-            }
-        }
-        return null;
+        return resolve_cover_path($val, $docDir);
     }
 
     // Resolve a cover path for PDF merge; accepts relative paths, app-rooted paths, or full URLs
@@ -360,6 +405,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $decoded = $next;
             $variants[] = $decoded;
         }
+        if (preg_match('#^(cover|images-md)/#i', $decoded, $relativeAsset)) {
+            $localRoot = realpath($docDir . '/' . $relativeAsset[1]);
+            $local = $localRoot ? realpath($docDir . '/' . $decoded) : false;
+            return $local && str_starts_with($local, $localRoot . DIRECTORY_SEPARATOR) && is_file($local) ? $local : null;
+        }
+        // A catalog cover URL describes the author's saved output. Once copied into
+        // a user's document, only that document's own cover may be used.
+        if (preg_match('#(?:^|/)docs_factory/(?:authorfiles|userfiles)/[^/]+/(?:(?:templates|documents)/[^/]+/cover|cover_templates)/(.+)$#i', $decoded, $cover)) {
+            $localRoot = realpath($docDir . '/cover');
+            $local = $localRoot ? realpath($localRoot . '/' . $cover[1]) : false;
+            if ($local && str_starts_with($local, $localRoot . DIRECTORY_SEPARATOR) && is_file($local)) {
+                return $local;
+            }
+            if (preg_match('#(?:^|/)docs_factory/userfiles/[^/]+/documents/#', str_replace('\\', '/', $docDir))) {
+                return null;
+            }
+        }
+        if (preg_match('#(?:^|/)docs_factory/(?:authorfiles|userfiles)/[^/]+/(?:templates|documents)/[^/]+/images-md/(.+)$#i', $decoded, $image)) {
+            $localRoot = realpath($docDir . '/images-md');
+            $local = $localRoot ? realpath($localRoot . '/' . $image[1]) : false;
+            if ($local && str_starts_with($local, $localRoot . DIRECTORY_SEPARATOR) && is_file($local)) {
+                return $local;
+            }
+            if (preg_match('#(?:^|/)docs_factory/userfiles/[^/]+/documents/#', str_replace('\\', '/', $docDir))) {
+                return null;
+            }
+        }
         $paths = [];
         foreach ($variants as $cand) {
             if ($appRoot) $paths[] = $appRoot . '/' . $cand;
@@ -374,11 +446,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         return null;
     }
 
-    // Build a DOCX-friendly raster from an SVG cover while resolving image hrefs to local data URIs.
-    function rasterize_cover_svg_for_docx($svgPath, $docDir, $preferredPhotoPath = null)
+    // Make the vector cover self-contained for offline PDF conversion and Word.
+    function prepare_cover_svg($svgPath, $docDir, $preferredPhotoPath = null, $sourceXml = null)
     {
         if (!$svgPath || !file_exists($svgPath)) return null;
-        $svgXml = @file_get_contents($svgPath);
+        $svgXml = $sourceXml ?? @file_get_contents($svgPath);
         if ($svgXml === false || $svgXml === '') return null;
         $inlinedCount = 0;
         $missedCount = 0;
@@ -392,7 +464,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $preferredPhotoLocal = null;
             if (!empty($preferredPhotoPath)) {
                 $preferredPhotoLocal = resolve_cover_path($preferredPhotoPath, $docDir);
-                if ((!$preferredPhotoLocal || !is_file($preferredPhotoLocal)) && defined('APP_ROOT')) {
+                $decodedPhotoPath = $preferredPhotoPath;
+                for ($i = 0; $i < 3; $i++) {
+                    $next = urldecode($decodedPhotoPath);
+                    if ($next === $decodedPhotoPath) break;
+                    $decodedPhotoPath = $next;
+                }
+                $localPhotoRequired = preg_match('#(?:^|/)docs_factory/userfiles/[^/]+/documents/#', str_replace('\\', '/', $docDir))
+                    && preg_match('#(?:^|/)docs_factory/(?:authorfiles|userfiles)/[^/]+/(?:templates|documents)/[^/]+/images-md/#i', $decodedPhotoPath);
+                if (!$localPhotoRequired && (!$preferredPhotoLocal || !is_file($preferredPhotoLocal)) && defined('APP_ROOT')) {
                     $appRoot = rtrim(APP_ROOT, '/');
                     $candidatePreferred = $appRoot . '/docs_factory/' . ltrim($preferredPhotoPath, '/');
                     if (is_file($candidatePreferred)) {
@@ -426,6 +506,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $local = resolve_cover_path($href, $docDir);
                     }
 
+                    $decodedHref = $href;
+                    for ($i = 0; $i < 3; $i++) {
+                        $next = urldecode($decodedHref);
+                        if ($next === $decodedHref) break;
+                        $decodedHref = $next;
+                    }
+                    $localWorkspaceImageRequired = preg_match('#(?:^|/)docs_factory/userfiles/[^/]+/documents/#', str_replace('\\', '/', $docDir))
+                        && preg_match('#(?:^|/)docs_factory/(?:authorfiles|userfiles)/[^/]+/(?:templates|documents)/[^/]+/images-md/#i', $decodedHref);
+
                     // Resolve relative hrefs from SVG location first (../images-md/...)
                     if ((!$local || !is_file($local)) && !preg_match('#^(?:https?:|/)#i', $href)) {
                         $relCandidate = realpath(dirname($svgPath) . '/' . $href);
@@ -435,14 +524,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     }
 
                     // Direct URL-path mapping fallback for docs_factory URLs.
-                    if ((!$local || !is_file($local)) && preg_match('#https?://[^/]+/(docs_factory/.+)$#i', $href, $mDf)) {
+                    if (!$localWorkspaceImageRequired && (!$local || !is_file($local)) && preg_match('#https?://[^/]+/(docs_factory/.+)$#i', $href, $mDf)) {
                         $appRoot = defined('APP_ROOT') ? rtrim(APP_ROOT, '/') : '';
                         if ($appRoot) {
                             $candidate = $appRoot . '/' . ltrim($mDf[1], '/');
                             if (is_file($candidate)) $local = $candidate;
                         }
                     }
-                    if ((!$local || !is_file($local)) && strpos($href, '/docs_factory/') === 0) {
+                    if (!$localWorkspaceImageRequired && (!$local || !is_file($local)) && strpos($href, '/docs_factory/') === 0) {
                         $appRoot = defined('APP_ROOT') ? rtrim(APP_ROOT, '/') : '';
                         if ($appRoot) {
                             $candidate = $appRoot . '/' . ltrim($href, '/');
@@ -452,7 +541,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     // If href is a file_functions URL with a mode-relative path (templates/... or documents/...),
                     // resolve it against the same author/user root as the SVG itself.
-                    if ((!$local || !is_file($local)) && preg_match('/[?&]path=([^&]+)/', $href, $mPath)) {
+                    if (!$localWorkspaceImageRequired && (!$local || !is_file($local)) && preg_match('/[?&]path=([^&]+)/', $href, $mPath)) {
                         $rawPath = urldecode($mPath[1]);
                         if ($rawPath !== '') {
                             $svgPathNorm = str_replace('\\', '/', $svgPath);
@@ -464,6 +553,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             } elseif (strpos($rawPath, 'documents/') === 0 && preg_match('#/docs_factory/userfiles/([^/]+)/documents/[^/]+/cover/#', $svgPathNorm, $mUser)) {
                                 $candidate = $appRoot . '/docs_factory/userfiles/' . $mUser[1] . '/' . $rawPath;
                                 if (is_file($candidate)) $local = $candidate;
+                            } elseif (preg_match('#^(.*/docs_factory/(?:authorfiles/[0-9]+/templates|userfiles/[^/]+/documents))/[^/]+/cover/#', $svgPathNorm, $mModeRoot)) {
+                                // file_functions.php paths are relative to the SVG owner's mode root.
+                                $modeRoot = realpath($mModeRoot[1]);
+                                $candidate = $modeRoot ? realpath($modeRoot . '/' . ltrim($rawPath, '/')) : false;
+                                if ($candidate && str_starts_with($candidate, $modeRoot . DIRECTORY_SEPARATOR) && is_file($candidate)) {
+                                    $local = $candidate;
+                                }
                             }
                         }
                     }
@@ -476,26 +572,161 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                     if (!$local || !is_file($local)) {
                         $missedCount++;
-                        cover_log('DOCX rasterize: unresolved image href=' . $href . ' id=' . $imgId . ' svg=' . $svgPath);
+                        cover_log('Vector cover: unresolved image href=' . $href . ' id=' . $imgId . ' svg=' . $svgPath);
                         continue;
                     }
                     $bin = @file_get_contents($local);
-                    if ($bin === false || $bin === '') continue;
-                    // Write photo to a temp file and use file:// URI so magick can load it.
-                    $tmpPhoto = tempnam(sys_get_temp_dir(), 'cover_photo_') . '.' . strtolower(pathinfo($local, PATHINFO_EXTENSION));
-                    if (@file_put_contents($tmpPhoto, $bin) === false) continue;
-                    $photoFileUri = 'file://' . str_replace(' ', '%20', $tmpPhoto);
-                    $img->setAttribute('href', $photoFileUri);
-                    $img->setAttribute('xlink:href', $photoFileUri);
+                    if ($bin === false || $bin === '') {
+                        $missedCount++;
+                        continue;
+                    }
+                    $mime = (new finfo(FILEINFO_MIME_TYPE))->file($local);
+                    $imageUri = 'data:' . $mime . ';base64,' . base64_encode($bin);
+                    $img->setAttribute('href', $imageUri);
+                    $img->setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', $imageUri);
                     $inlinedCount++;
                 }
                 $svgXml = $doc->saveXML();
             }
         }
-        cover_log('DOCX rasterize: svg=' . $svgPath . ' inlined=' . $inlinedCount . ' unresolved=' . $missedCount);
+        cover_log('Prepare vector cover: svg=' . $svgPath . ' inlined=' . $inlinedCount . ' unresolved=' . $missedCount);
         libxml_clear_errors();
         libxml_use_internal_errors($prevUse);
+        if (!$doc->documentElement || $missedCount > 0) {
+            cover_log('Vector cover unavailable: invalid SVG or unresolved linked images: ' . $svgPath);
+            return null;
+        }
+        return $svgXml;
+    }
 
+    function resolve_cover_svg($coverMeta, $docDir)
+    {
+        if (isset($coverMeta['_runtime_svg'])) {
+            return is_file($coverMeta['_runtime_svg']) ? $coverMeta['_runtime_svg'] : null;
+        }
+        $candidates = [$coverMeta['output_svg'] ?? null];
+        if (!empty($coverMeta['template'])) {
+            $candidates[] = 'cover/' . basename($coverMeta['template']);
+        }
+        foreach ($candidates as $candidate) {
+            $path = resolve_cover_path($candidate, $docDir);
+            if ($path && strtolower(pathinfo($path, PATHINFO_EXTENSION)) === 'svg') {
+                return $path;
+            }
+            if ($candidate && $candidate === ($coverMeta['output_svg'] ?? null)
+                && preg_match('#(?:^|/)docs_factory/userfiles/[^/]+/documents/#', str_replace('\\', '/', $docDir))) {
+                return null;
+            }
+        }
+        return null;
+    }
+
+    function resolve_cover_svg_for_html($coverMeta, $docDir)
+    {
+        $svgPath = resolve_cover_svg($coverMeta, $docDir);
+        if (!$svgPath) return null;
+        $svgXml = prepare_cover_svg($svgPath, $docDir);
+        if ($svgXml === null) {
+            cover_log('HTML SVG cover preparation failed; trying raster assets.');
+            return null;
+        }
+        // An SVG loaded through <img> cannot inherit fonts from the surrounding HTML.
+        $doc = new DOMDocument();
+        if (!$doc->loadXML($svgXml, LIBXML_NONET)) {
+            throw new RuntimeException('Cannot embed cover fonts: the prepared SVG is invalid.');
+        }
+        $families = \HOAKit\CoverFonts::families();
+        $faces = [];
+        $xpath = new DOMXPath($doc);
+        foreach ($xpath->query('//*[local-name()="text" or local-name()="tspan"]') as $text) {
+            $properties = [];
+            for ($node = $text; $node instanceof DOMElement; $node = $node->parentNode) {
+                $inline = [];
+                foreach (explode(';', $node->getAttribute('style')) as $declaration) {
+                    $parts = explode(':', $declaration, 2);
+                    if (count($parts) === 2) {
+                        $inline[strtolower(trim($parts[0]))] = trim(preg_replace('/\s*!important\s*$/i', '', $parts[1]));
+                    }
+                }
+                foreach (['font-family', 'font-weight', 'font-style'] as $property) {
+                    if (isset($properties[$property])) continue;
+                    $value = $inline[$property] ?? $node->getAttribute($property);
+                    if ($value !== '' && !in_array(strtolower($value), ['inherit', 'unset'], true)) {
+                        $properties[$property] = $value;
+                    }
+                }
+            }
+            $family = null;
+            foreach (explode(',', $properties['font-family'] ?? '') as $candidate) {
+                $candidate = trim($candidate, " \t\n\r\"'");
+                if (in_array($candidate, $families, true)) {
+                    $family = $candidate;
+                    break;
+                }
+            }
+            if ($family === null) continue;
+            $weight = $properties['font-weight'] ?? '400';
+            $weight = $weight === 'bold' ? 700 : ($weight === 'normal' ? 400 : (int)$weight);
+            $italic = ($properties['font-style'] ?? '') === 'italic';
+            $font = \HOAKit\CoverFonts::resolve($family, $weight, $italic);
+            $italic = $font['italic'];
+            $key = $family . ':' . $weight . ':' . ($italic ? 'italic' : 'normal');
+            if (isset($faces[$key])) continue;
+            $bytes = file_get_contents($font['path']);
+            if ($bytes === false || $bytes === '') {
+                throw new RuntimeException('Cannot read the bundled cover font ' . basename($font['path']) . '. Restore the font file and publish again.');
+            }
+            $faces[$key] = "@font-face{font-family:'" . $family . "';font-weight:"
+                . ($font['variable'] ? '100 900' : $weight)
+                . ';font-style:' . ($italic ? 'italic' : 'normal')
+                . ";src:url(data:font/ttf;base64," . base64_encode($bytes) . ") format('truetype');}";
+        }
+        if ($faces) {
+            $style = $doc->createElementNS('http://www.w3.org/2000/svg', 'style');
+            $style->setAttribute('id', 'hoakit-embedded-cover-fonts');
+            $style->appendChild($doc->createTextNode(implode("\n", $faces)));
+            $doc->documentElement->appendChild($style);
+            $svgXml = $doc->saveXML();
+        }
+        return 'data:image/svg+xml;base64,' . base64_encode($svgXml);
+    }
+
+    function embed_cover_svg_in_docx($zip, $relsDom, $ctDom, $coverXml, $svgXml)
+    {
+        $ctXpath = new DOMXPath($ctDom);
+        $ctXpath->registerNamespace('ct', 'http://schemas.openxmlformats.org/package/2006/content-types');
+        if (!$ctXpath->query('/ct:Types/ct:Default[translate(@Extension,"SVG","svg")="svg"]')->length) {
+            $type = $ctDom->createElementNS('http://schemas.openxmlformats.org/package/2006/content-types', 'Default');
+            $type->setAttribute('Extension', 'svg');
+            $type->setAttribute('ContentType', 'image/svg+xml');
+            $ctDom->documentElement->appendChild($type);
+        }
+        $usedIds = [];
+        foreach ($relsDom->documentElement->childNodes as $node) {
+            if ($node instanceof DOMElement) $usedIds[] = $node->getAttribute('Id');
+        }
+        $rid = 'rIdCoverSvg';
+        while (in_array($rid, $usedIds, true)) $rid .= '_';
+        $rel = $relsDom->createElementNS('http://schemas.openxmlformats.org/package/2006/relationships', 'Relationship');
+        $rel->setAttribute('Id', $rid);
+        $rel->setAttribute('Type', 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/image');
+        $rel->setAttribute('Target', 'media/cover_prepend.svg');
+        $relsDom->documentElement->appendChild($rel);
+        if (!$zip->addFromString('word/media/cover_prepend.svg', $svgXml) ||
+            !$zip->addFromString('[Content_Types].xml', $ctDom->saveXML())) {
+            throw new RuntimeException('Cannot embed SVG cover in DOCX.');
+        }
+        // Office reads svgBlip; older viewers keep using the existing raster blip.
+        $extension = '<a:extLst><a:ext uri="{96DAC541-7B7A-43D3-8B79-37D633B846F1}">'
+            . '<asvg:svgBlip xmlns:asvg="http://schemas.microsoft.com/office/drawing/2016/SVG/main" r:embed="'
+            . $rid . '"/></a:ext></a:extLst>';
+        return preg_replace('/(<a:blip\b[^>]*?)\/>/', '$1>' . $extension . '</a:blip>', $coverXml, 1);
+    }
+
+    function rasterize_cover_svg_for_docx($svgPath, $docDir, $preferredPhotoPath = null)
+    {
+        $svgXml = prepare_cover_svg($svgPath, $docDir, $preferredPhotoPath);
+        if ($svgXml === null) return null;
         $tmpSvgBase = tempnam(sys_get_temp_dir(), 'cover_docx_svg_');
         if (!$tmpSvgBase) return null;
         $tmpSvgPath = $tmpSvgBase . '.svg';
@@ -508,30 +739,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $tmpJpg = $tmpSvgBase . '.jpg';
         $tmpPng = $tmpSvgBase . '.png';
         $cmds = [
-            // magick handles embedded data-URI base64 images; prefer it first for DOCX cover.
+            RSVG_BIN . ' --dpi-x 150 --dpi-y 150 -f png -o ' . escapeshellarg($tmpPng) . ' ' . escapeshellarg($tmpSvgPath),
+            'rsvg-convert --dpi-x 150 --dpi-y 150 -f png -o ' . escapeshellarg($tmpPng) . ' ' . escapeshellarg($tmpSvgPath),
             '/opt/homebrew/bin/magick -density 600 ' . escapeshellarg($tmpSvgPath) . ' -quality 95 ' . escapeshellarg($tmpJpg),
             'magick -density 600 ' . escapeshellarg($tmpSvgPath) . ' -quality 95 ' . escapeshellarg($tmpJpg),
             '/opt/homebrew/bin/convert -density 600 ' . escapeshellarg($tmpSvgPath) . ' -quality 95 ' . escapeshellarg($tmpJpg),
-            'convert -density 600 ' . escapeshellarg($tmpSvgPath) . ' -quality 95 ' . escapeshellarg($tmpJpg),
-            // rsvg-convert fallback: may not handle embedded data URIs, but try anyway.
-            RSVG_BIN . ' --dpi-x 600 --dpi-y 600 -f png -o ' . escapeshellarg($tmpPng) . ' ' . escapeshellarg($tmpSvgPath),
-            'rsvg-convert --dpi-x 600 --dpi-y 600 -f png -o ' . escapeshellarg($tmpPng) . ' ' . escapeshellarg($tmpSvgPath)
+            'convert -density 600 ' . escapeshellarg($tmpSvgPath) . ' -quality 95 ' . escapeshellarg($tmpJpg)
         ];
 
         foreach ($cmds as $cmd) {
             $out = [];
             $ret = 1;
             @exec($cmd . ' 2>&1', $out, $ret);
-            if (file_exists($tmpJpg) && filesize($tmpJpg) > 0) {
+            if ($ret === 0 && file_exists($tmpJpg) && filesize($tmpJpg) > 0) {
                 @unlink($tmpSvgPath);
                 @unlink($tmpSvgBase);
                 return ['path' => $tmpJpg, 'ext' => 'jpg'];
             }
-            if (file_exists($tmpPng) && filesize($tmpPng) > 0) {
+            if ($ret === 0 && file_exists($tmpPng) && filesize($tmpPng) > 0) {
                 @unlink($tmpSvgPath);
                 @unlink($tmpSvgBase);
                 return ['path' => $tmpPng, 'ext' => 'png'];
             }
+            cover_log('SVG cover raster fallback conversion failed: ' . implode(' | ', $out));
         }
 
         @unlink($tmpSvgPath);
@@ -611,8 +841,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             return ['path' => $assetPath, 'is_temp' => false];
         }
 
-        $tmpPdf = tempnam(sys_get_temp_dir(), 'cover_pdf_') . '.pdf';
-        @unlink($tmpPdf);
+        $tmpBase = tempnam(sys_get_temp_dir(), 'cover_pdf_');
+        if ($tmpBase === false) return null;
+        $tmpPdf = $tmpBase . '.pdf';
+        $tmpSvg = null;
 
         $cmds = [];
         if (in_array($ext, ['png', 'jpg', 'jpeg'], true)) {
@@ -623,11 +855,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'convert ' . escapeshellarg($assetPath) . ' ' . escapeshellarg($tmpPdf),
             ];
         } elseif ($ext === 'svg') {
+            $svgXml = prepare_cover_svg($assetPath, dirname($assetPath));
+            if ($svgXml === null) {
+                unlink($tmpBase);
+                return null;
+            }
+            $tmpSvg = $tmpBase . '.svg';
+            if (file_put_contents($tmpSvg, $svgXml) === false) {
+                unlink($tmpBase);
+                return null;
+            }
+            $assetPath = $tmpSvg;
+            try {
+                $sizeOptions = coverSvgPdfSizeOptions($assetPath);
+            } catch (RuntimeException $error) {
+                unlink($tmpSvg);
+                unlink($tmpBase);
+                throw $error;
+            }
+            $sizeArgs = implode(' ', array_map('escapeshellarg', $sizeOptions));
             $cmds = [
-                RSVG_BIN . ' -f pdf -o ' . escapeshellarg($tmpPdf) . ' ' . escapeshellarg($assetPath),
-                'rsvg-convert -f pdf -o ' . escapeshellarg($tmpPdf) . ' ' . escapeshellarg($assetPath),
-                '/opt/homebrew/bin/magick -density 300 ' . escapeshellarg($assetPath) . ' ' . escapeshellarg($tmpPdf),
-                'magick -density 300 ' . escapeshellarg($assetPath) . ' ' . escapeshellarg($tmpPdf),
+                RSVG_BIN . ' -f pdf ' . $sizeArgs . ' -o ' . escapeshellarg($tmpPdf) . ' ' . escapeshellarg($assetPath),
+                'rsvg-convert -f pdf ' . $sizeArgs . ' -o ' . escapeshellarg($tmpPdf) . ' ' . escapeshellarg($assetPath),
             ];
         }
 
@@ -636,24 +885,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $ret = 1;
             @exec($cmd . ' 2>&1', $out, $ret);
             if ($ret === 0 && file_exists($tmpPdf) && filesize($tmpPdf) > 0) {
+                if ($tmpSvg) unlink($tmpSvg);
+                unlink($tmpBase);
                 return ['path' => $tmpPdf, 'is_temp' => true];
             }
+            cover_log('Cover PDF conversion failed: ' . implode(' | ', $out));
         }
 
+        if ($tmpSvg) unlink($tmpSvg);
+        unlink($tmpBase);
         @unlink($tmpPdf);
         return null;
     }
 
     function resolve_cover_pdf_for_prepend($coverMeta, $docDir)
     {
-        // Prefer raster-derived cover assets first (often freshest with photo), then explicit PDF.
+        if (isset($coverMeta['_runtime_svg'])) {
+            $pdf = convert_cover_asset_to_pdf($coverMeta['_runtime_svg']);
+            if (!$pdf) throw new RuntimeException('The current cover artwork could not be rendered.');
+            return $pdf;
+        }
+        // Render the saved SVG first to preserve vector text and artwork.
         $candidates = [
+            resolve_cover_svg($coverMeta, $docDir),
+            $coverMeta['output_pdf'] ?? null,
             $coverMeta['output_png'] ?? null,
             $coverMeta['output_jpg'] ?? null,
             $coverMeta['output_jpeg'] ?? null,
             $coverMeta['output_path'] ?? null,
-            $coverMeta['output_pdf'] ?? null,
-            $coverMeta['output_svg'] ?? null,
         ];
 
         foreach ($candidates as $cand) {
@@ -663,11 +922,185 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $pdf = convert_cover_asset_to_pdf($resolved);
             if ($pdf && !empty($pdf['path'])) {
+                cover_log('PDF cover selected: ' . $resolved);
                 return $pdf;
             }
+            cover_log('PDF cover candidate failed; trying next asset: ' . $resolved);
         }
 
         return null;
+    }
+
+    function write_cover_only_pdf(array $coverMeta, string $docDir, string $outputPath): void
+    {
+        $cover = resolve_cover_pdf_for_prepend($coverMeta, $docDir);
+        if (!$cover) {
+            throw new RuntimeException('The document has no body content, and its enabled cover could not be loaded. Save the cover in Cover Builder, then publish again.');
+        }
+        $temporaryOutput = null;
+        try {
+            if (!is_file($cover['path']) || filesize($cover['path']) === 0) {
+                throw new RuntimeException('The cover PDF is empty or missing. Save the cover in Cover Builder, then publish again.');
+            }
+            $temporaryOutput = tempnam(dirname($outputPath), '.cover_only_');
+            if ($temporaryOutput === false || !copy($cover['path'], $temporaryOutput)
+                || !rename($temporaryOutput, $outputPath)) {
+                throw new RuntimeException('The cover-only PDF could not be saved. Check the publication folder permissions and available disk space.');
+            }
+            clearstatcache(true, $outputPath);
+            cover_log('Cover-only PDF saved: ' . $outputPath);
+        } finally {
+            if ($temporaryOutput && is_file($temporaryOutput)) unlink($temporaryOutput);
+            if (!empty($cover['is_temp'])) unlink($cover['path']);
+        }
+    }
+
+    function write_cover_pages_pdf(array $front, array $back, string $docDir, ?string $body, string $output): void
+    {
+        $frontPdf = resolve_cover_pdf_for_prepend($front, $docDir);
+        $backPdf = null;
+        try {
+            if (!$frontPdf) throw new RuntimeException('The front cover could not be loaded. Save it before publishing a cover back.');
+            // Do not fall back to a possibly stale sibling when saved back artwork is broken.
+            $backSvg = isset($back['_runtime_svg'])
+                ? resolve_cover_svg($back, $docDir)
+                : resolve_cover_path($back['output_svg'], $docDir);
+            if (!$backSvg || strtolower(pathinfo($backSvg, PATHINFO_EXTENSION)) !== 'svg') {
+                throw new RuntimeException('The saved cover-back SVG is missing. Save Publication Properties again.');
+            }
+            $backPdf = convert_cover_asset_to_pdf($backSvg);
+            if (!$backPdf) throw new RuntimeException('The cover-back artwork could not be rendered. Check its linked images and save Publication Properties again.');
+            CoverPages::assemble($frontPdf['path'], $backPdf['path'], $body, $output);
+        } finally {
+            if (!empty($frontPdf['is_temp'])) unlink($frontPdf['path']);
+            if (!empty($backPdf['is_temp'])) unlink($backPdf['path']);
+        }
+    }
+
+    if (isset($_POST['runtime_cover_patches'])) {
+        $runtimeCoverDir = null;
+        try {
+            $updates = json_decode((string)$_POST['runtime_cover_patches'], true, 64, JSON_THROW_ON_ERROR);
+            if (!is_array($updates) || array_diff(array_keys($updates), ['front', 'back'])
+                || !$updates || (isset($updates['front']) && !is_array($updates['front']))
+                || $coverMeta['enabled'] === false
+                || (isset($updates['back']) && !is_array($updates['back']))
+                || (!$coverBack && isset($updates['back']))
+                || !in_array($outputFileExtension, ['pdf', 'html', 'docx'], true)) {
+                throw new RuntimeException('Invalid current cover artwork request.');
+            }
+            $runtimeCoverDir = rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR
+                . 'hoakit-cover-' . bin2hex(random_bytes(16));
+            if (!mkdir($runtimeCoverDir, 0700)) throw new RuntimeException('Cannot create private cover staging.');
+            register_shutdown_function(static function () use ($runtimeCoverDir): void {
+                foreach (['front.svg', 'back.svg', 'front.png', 'front.jpg'] as $name) {
+                    $path = $runtimeCoverDir . DIRECTORY_SEPARATOR . $name;
+                    if (is_file($path) && !unlink($path)) error_log('[cover] Cannot clean staged artwork: ' . $path);
+                }
+                if (is_dir($runtimeCoverDir) && !rmdir($runtimeCoverDir)) {
+                    error_log('[cover] Cannot remove private staging directory: ' . $runtimeCoverDir);
+                }
+            });
+            $docDir = dirname($originalInputPath);
+            foreach (['front', 'back'] as $side) {
+                if (!isset($updates[$side])) continue;
+                $metadata = $side === 'front' ? $coverMeta : $coverBack;
+                $source = resolve_cover_svg($metadata, $docDir);
+                $original = $source ? file_get_contents($source) : false;
+                $prepared = $source && $original !== false ? prepare_cover_svg($source, $docDir, null, $original) : null;
+                if ($original === false || $prepared === null) {
+                    throw new RuntimeException('The saved ' . $side . ' cover artwork could not be loaded.');
+                }
+                $rendered = CoverTextPatches::apply($original, $prepared, $updates[$side]);
+                $target = $runtimeCoverDir . DIRECTORY_SEPARATOR . $side . '.svg';
+                if (file_put_contents($target, $rendered, LOCK_EX) === false) {
+                    throw new RuntimeException('The current ' . $side . ' cover artwork could not be staged.');
+                }
+                if ($side === 'front') $coverMeta['_runtime_svg'] = $target;
+                else $coverBack['_runtime_svg'] = $target;
+            }
+            if ($outputFileExtension === 'docx' && isset($coverMeta['_runtime_svg'])) {
+                $raster = rasterize_cover_svg_for_docx($coverMeta['_runtime_svg'], $docDir);
+                if (!$raster) throw new RuntimeException('The current Word cover could not be rendered. Check the cover artwork and try again.');
+                $rasterPath = $runtimeCoverDir . DIRECTORY_SEPARATOR . 'front.' . $raster['ext'];
+                if (!rename($raster['path'], $rasterPath)) {
+                    if (is_file($raster['path'])) unlink($raster['path']);
+                    throw new RuntimeException('The current Word cover could not be staged.');
+                }
+                $runtimeDocxCoverRaster = ['path' => $rasterPath, 'ext' => $raster['ext']];
+            }
+        } catch (RuntimeException | JsonException $error) {
+            $response['message'] = $error->getMessage();
+            cover_log('Current cover preparation failed: ' . $error->getMessage());
+            echo json_encode($response);
+            exit;
+        }
+    }
+
+    $coverBackHtmlSvg = null;
+    if ($coverBack && $outputFileExtension === 'html') {
+        try {
+            $coverBackHtmlSvg = resolve_cover_svg_for_html($coverBack, dirname($markdown_path_file));
+            if (!$coverBackHtmlSvg) {
+                throw new RuntimeException('The cover-back artwork could not be loaded. Check its linked images and save Publication Properties again.');
+            }
+        } catch (RuntimeException $error) {
+            $response['message'] = $error->getMessage();
+            cover_log('Cover-back HTML failed: ' . $response['message']);
+            echo json_encode($response);
+            exit;
+        }
+    }
+
+    $coverOnlyPdf = $outputFileExtension === 'pdf'
+        && $coverMeta['enabled'] !== false
+        && markdown_body_is_empty($markdownContent);
+
+    $coverOnlyHtml = $outputFileExtension === 'html'
+        && $coverMeta['enabled'] !== false
+        && markdown_body_is_empty($markdownContent);
+    $coverOnlyHtmlSvg = null;
+    if ($coverOnlyHtml || $coverBackHtmlSvg) {
+        try {
+            $docDir = dirname($markdown_path_file);
+            $coverOnlyHtmlSvg = resolve_cover_svg_for_html($coverMeta, $docDir);
+            if (!$coverOnlyHtmlSvg
+                && !resolve_cover_path_for_html($coverMeta['output_jpg'], $docDir)
+                && !resolve_cover_path_for_html($coverMeta['output_png'], $docDir)) {
+                throw new RuntimeException('The enabled cover could not be loaded. Open Publication Properties, save the cover in Cover Builder, and try HTML publishing again.');
+            }
+        } catch (RuntimeException $error) {
+            $response['message'] = $error->getMessage();
+            cover_log('Cover-only HTML failed: ' . $response['message']);
+            echo json_encode($response);
+            exit;
+        }
+    }
+
+    $coverPagesFinalPath = null;
+    $coverPagesError = null;
+    if ($coverBack && $outputFileExtension === 'pdf') {
+        // Render under a unique name so a failed body render/assembly cannot replace the last published PDF.
+        $finalStem = pathinfo($originalInputPath, PATHINFO_FILENAME);
+        if (!$coverOnlyPdf && str_starts_with($finalStem, 'Customized_')) $finalStem = substr($finalStem, 11);
+        $coverPagesFinalPath = dirname($originalInputPath) . '/' . $finalStem . '.pdf';
+        $stageStem = 'hoakit_graphics_' . bin2hex(random_bytes(12));
+        $stageInput = dirname($originalInputPath) . '/' . $stageStem . '.Rmd';
+        if (!copy($originalInputPath, $stageInput)) {
+            $response['message'] = 'Cannot stage the publication for two-page cover publishing. Check folder permissions.';
+            cover_log($response['message']);
+            echo json_encode($response);
+            exit;
+        }
+        register_shutdown_function(static function () use ($stageInput, $stageStem): void {
+            foreach ([$stageStem, 'palette_' . $stageStem] as $stem) {
+                foreach (['Rmd', 'pdf', 'tex', 'log', 'aux', 'out', 'toc', 'knit.md', 'utf8.md'] as $extension) {
+                    $path = dirname($stageInput) . '/' . $stem . '.' . $extension;
+                    if (is_file($path) && !unlink($path)) error_log('[cover_pages] Cannot clean staging file: ' . $path);
+                }
+            }
+        });
+        $markdown_path_file = $originalInputPath = $stageInput;
     }
 
     // Default palette for conversions (aligns to green docx theme)
@@ -686,6 +1119,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $palette[$k] = $v;
         }
     }
+    $previousImagePalette = getenv('HOAKIT_IMAGE_PALETTE');
+    $imagePalette = [];
+    foreach ($palette as $key => $value) {
+        $imagePalette[] = $key . '=' . $value;
+    }
+    putenv('HOAKIT_IMAGE_PALETTE=' . implode(';', $imagePalette));
+    register_shutdown_function(static function () use ($previousImagePalette): void {
+        $previousImagePalette === false ? putenv('HOAKIT_IMAGE_PALETTE') : putenv('HOAKIT_IMAGE_PALETTE=' . $previousImagePalette);
+    });
 
     // Check if filename contains characters that R's rmarkdown::render() doesn't support
     $basename = basename($markdown_path_file);
@@ -956,7 +1398,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // For PDF outputs, ensure eisvogel heading-color follows accent palette and map titlepage colors.
     // Always work on a fresh palette-patched copy so the first PDF run gets the correct colors.
-    if (($format === 'pdf_document' || $outputFileExtension === 'pdf') && !empty($palette['accent'])) {
+    if (!$coverOnlyPdf && ($format === 'pdf_document' || $outputFileExtension === 'pdf') && !empty($palette['accent'])) {
         $headingColorHex = ltrim($palette['accent'], '#');
         $titleTextHex = !empty($palette['accent-dark']) ? ltrim($palette['accent-dark'], '#') : null;
         $titleRuleHex = !empty($palette['accent']) ? ltrim($palette['accent'], '#') : null;
@@ -967,8 +1409,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (!copy($rInputPath, $paletteTemp)) {
             error_log("convert_md.php: Failed to create palette temporary file: $paletteTemp");
         } else {
+            if (($publish_config['cleanup_config']['auto_cleanup_enabled'] ?? true)
+                && preg_match('/^temp_hoakit_[a-f0-9]{32}_.+\.Rmd$/i', $safeBasename)) {
+                register_shutdown_function(static function () use ($paletteTemp): void {
+                    if (is_file($paletteTemp) && !unlink($paletteTemp)) {
+                        error_log('convert_md.php: Failed to clean palette temporary file: ' . $paletteTemp);
+                    }
+                });
+            }
             $needsTemporaryFile = true;
-            $rInputPath = $paletteTemp;
+            $temporaryFile = $rInputPath = $paletteTemp;
             $originalInputPath = $markdown_path_file; // ensure rename logic uses original name
 
             $content = file_get_contents($paletteTemp);
@@ -1021,6 +1471,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         return $content;
     }
 
+    $chapterLinkFilterArg = '--lua-filter=' . dirname(__DIR__) . '/gendocs/lua_filters/chapter-links.lua';
+
     if ($engine === 'rmarkdown') {
         // Use RMarkdown for supported formats
         $rExecutablePath = R_BIN;
@@ -1032,7 +1484,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             error_log("convert_md.php: [ENV-ERROR] RSTUDIO_PANDOC not properly set: '$pandocEnv'");
             $response['status'] = 'error';
             $response['message'] = 'Environment configuration error. Please try again.';
-            if (isset($lockFile) && file_exists($lockFile)) unlink($lockFile);
             echo json_encode($response);
             exit;
         }
@@ -1053,8 +1504,41 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // CRITICAL: Use original document directory for working directory to preserve relative paths
             $workingDirectory = dirname($originalInputPath);
             $templatePath = "../../../../gendocs/templates/eisvogel.latex";
-            $pdfHeaderInclude = "css-md/pdf.tex";
-            $luaFilters = "c('--lua-filter=../../../../gendocs/place-image.lua', '--lua-filter=../../../../gendocs/facelift.lua', '--lua-filter=../../../../gendocs/sectionator.lua', '--lua-filter=../../../../gendocs/index.lua', '" . $indexFeatureMetaArg . "')";
+            $pdfHeaderInclude = rtrim($path_gendocs_abs, '/') . '/css-md/pdf.tex';
+            require_once __DIR__ . '/inline_symbol_pdf_header.php';
+            require_once __DIR__ . '/../gendocs/lua_filters/makeup_styles/sandwich/pdf_header.php';
+            try {
+                $pdfSymbolHeader = createInlineSymbolPdfHeader(dirname(__DIR__) . '/gendocs');
+                $pdfStyleHeader = createSandwichPdfHeader(dirname(__DIR__) . '/gendocs');
+            } catch (RuntimeException $error) {
+                if (isset($pdfSymbolHeader) && file_exists($pdfSymbolHeader) && !unlink($pdfSymbolHeader)) {
+                    error_log("Cannot remove temporary PDF symbol header: $pdfSymbolHeader");
+                }
+                error_log('convert_md.php: PDF symbol setup failed: ' . $error->getMessage());
+                $response['success'] = false;
+                $response['message'] = "The PDF couldn't be created because the server's symbol or style configuration is invalid. Please tell your site administrator.";
+                echo json_encode($response);
+                exit;
+            }
+            register_shutdown_function(static function () use ($pdfSymbolHeader, $pdfStyleHeader): void {
+                if (file_exists($pdfSymbolHeader) && !unlink($pdfSymbolHeader)) {
+                    error_log("Cannot remove temporary PDF symbol header: $pdfSymbolHeader");
+                }
+                if (file_exists($pdfStyleHeader) && !unlink($pdfStyleHeader)) {
+                    error_log("Cannot remove temporary PDF style header: $pdfStyleHeader");
+                }
+            });
+            $pdfSymbolFilterArg = '--lua-filter=' . dirname(__DIR__) . '/gendocs/lua_filters/inline-symbol.lua';
+            $pdfSymbolHeaderArg = '--include-in-header=' . $pdfSymbolHeader;
+            $pdfStyleHeaderArg = '--include-in-header=' . $pdfStyleHeader;
+            $pdfStyleRenderer = dirname(__DIR__) . '/gendocs/lua_filters/makeup_styles/common_helpers/render_pdf.R';
+            $pdfStyleValidator = dirname(__DIR__) . '/gendocs/lua_filters/makeup_styles/sandwich/validate_pdf.R';
+            $pdfStyleFonts = dirname(__DIR__) . '/gendocs/lua_filters/makeup_styles/dropcap/pdf_fonts';
+            $luaFilters = "c(" . json_encode($chapterLinkFilterArg, JSON_UNESCAPED_SLASHES) . ", '--lua-filter=../../../../gendocs/lua_filters/place-image.lua', '--lua-filter=../../../../gendocs/lua_filters/makeup.lua', "
+                . json_encode($pdfSymbolFilterArg, JSON_UNESCAPED_SLASHES) . ", "
+                . json_encode($pdfSymbolHeaderArg, JSON_UNESCAPED_SLASHES) . ", "
+                . json_encode($pdfStyleHeaderArg, JSON_UNESCAPED_SLASHES)
+                . ", '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua', '--lua-filter=../../../../gendocs/lua_filters/index.lua', '" . $indexFeatureMetaArg . "', hoa_toc_metadata)";
 
             $rExpression = sprintf(
                 "tryCatch({
@@ -1085,7 +1569,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 yaml_content <- tryCatch({
                     rmarkdown:::yaml_front_matter('%s')
                 }, error = function(e) {
-                    log_debug(paste0('YAML ERROR: ', e$message))
+                    log_debug(paste0('YAML ERROR: ', e\$message))
                     NULL
                 })
                 
@@ -1094,16 +1578,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
                 
                 # Use YAML front matter configuration (including eisvogel template and Lua filters)
-                rmarkdown::render('%s', output_format = rmarkdown::pdf_document(
+                source(%s)
+                source(%s)
+                renderMarkdownStylePdf('%s', rmarkdown::pdf_document(
                                      keep_tex = %s,
+                                     toc = hoa_toc,
+                                     toc_depth = hoa_toc_depth,
                                      template = '%s',
                                      includes = rmarkdown::includes(in_header = '%s'),
                                      pandoc_args = %s
-                                 ))
+                                 ), %s, validateSandwichPdf, %s)
 
             }, error = function(e) {
                 # Specialized error handling for PDF
-                err_msg <- if(is.character(e$message)) e$message else paste('Error:', as.character(e))
+                err_msg <- if(is.character(e\$message)) e\$message else paste('Error:', as.character(e))
                 
                 # Check for common LaTeX errors
                 if (grepl('LaTeX Error', err_msg) || grepl('Fatal error', err_msg)) {
@@ -1118,14 +1606,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $workingDirectory,     // Working directory - ORIGINAL document location
                 $rInputPath,           // File being processed (may be temporary)
                 $rInputPath,           // For YAML check - properly quoted for R
+                json_encode($pdfStyleRenderer, JSON_UNESCAPED_SLASHES),
+                json_encode($pdfStyleValidator, JSON_UNESCAPED_SLASHES),
                 $rInputPath,           // For rendering - properly quoted for R
                 $keepTexR,             // keep_tex flag derived from cleanup/debug config
                 $templatePath,
                 $pdfHeaderInclude,
-                $luaFilters
+                $luaFilters,
+                $keepTexR,
+                json_encode($pdfStyleFonts, JSON_UNESCAPED_SLASHES)
             );
         } else {
-            // DOCX via RMarkdown: apply reference palette/template through reference_docx
+            // DOCX via RMarkdown: apply the reference template through reference_docx
             if ($format === 'word_document' || $outputFileExtension === 'docx') {
                 // DOCX cover fallback: prepend cover image into markdown before render.
                 // This is more resilient than post-zip XML insertion across Word variants.
@@ -1277,6 +1769,22 @@ LUA;
                     $originalDir = dirname($originalInputPath);
                     $svgMap = [];
                     $convertedAny = false;
+                    $docxImageStage = null;
+                    $getDocxImageStage = static function () use (&$docxImageStage): string {
+                        if ($docxImageStage !== null) return $docxImageStage;
+                        $stage = tempnam(sys_get_temp_dir(), 'hoakit_docx_images_');
+                        if ($stage === false || !unlink($stage) || !mkdir($stage, 0700)) {
+                            throw new RuntimeException('Could not create temporary storage for Word images.');
+                        }
+                        $docxImageStage = $stage;
+                        register_shutdown_function(static function () use ($stage): void {
+                            foreach (glob($stage . '/*') ?: [] as $image) {
+                                if (!unlink($image)) error_log('Cannot remove temporary Word image: ' . $image);
+                            }
+                            if (!rmdir($stage)) error_log('Cannot remove temporary Word image directory: ' . $stage);
+                        });
+                        return $stage;
+                    };
 
                     $normalize_hex = function ($val) {
                         if (!$val) return null;
@@ -1307,55 +1815,67 @@ LUA;
                         return $out;
                     };
 
-                    $apply_fill_overlay = function ($svgAbs, $fillColorHex, $strokeColorHex = null, $strokeWidth = null) use (&$normalize_hex) {
+                    $apply_fill_overlay = function ($svgAbs, $fillColorHex, $strokeColorHex = null, $strokeWidth = null) use (&$normalize_hex, $getDocxImageStage) {
                         $fillNorm = $normalize_hex($fillColorHex);
                         $strokeNorm = $normalize_hex($strokeColorHex);
                         if (!$fillNorm && !$strokeNorm) {
                             return $svgAbs;
                         }
                         $content = file_get_contents($svgAbs);
-                        if ($content === false) return $svgAbs;
-                        // Decide whether to touch stroke when no explicit strokeColor provided
-                        $hasStroke = (strpos($content, 'stroke=') !== false) || preg_match('/stroke\s*:/i', $content);
-                        $parts = [];
-                        if ($fillNorm) {
-                            $parts[] = 'fill: ' . $fillNorm . ' !important;';
+                        if ($content === false) throw new RuntimeException('Cannot read SVG image for recoloring: ' . $svgAbs);
+                        if ($fillNorm && !$strokeNorm) {
+                            if (!preg_match('/<svg[^>]*>/', $content, $open, PREG_OFFSET_CAPTURE) ||
+                                !preg_match_all('/<\/svg\s*>/', $content, $closes, PREG_OFFSET_CAPTURE)) {
+                                throw new RuntimeException('Cannot recolor an invalid SVG: ' . $svgAbs);
+                            }
+                            $openEnd = $open[0][1] + strlen($open[0][0]);
+                            $closeStart = end($closes[0])[1];
+                            if ($closeStart < $openEnd) throw new RuntimeException('Cannot recolor an invalid SVG: ' . $svgAbs);
+                            $hex = substr($fillNorm, 1);
+                            $id = 'hoakit-tint-' . sha1($content . $hex);
+                            $matrix = sprintf(
+                                '0 0 0 0 %.8F 0 0 0 0 %.8F 0 0 0 0 %.8F 0 0 0 1 0',
+                                hexdec(substr($hex, 0, 2)) / 255,
+                                hexdec(substr($hex, 2, 2)) / 255,
+                                hexdec(substr($hex, 4, 2)) / 255
+                            );
+                            $filter = '<defs><filter id="' . $id .
+                                '" x="-100%" y="-100%" width="300%" height="300%" color-interpolation-filters="sRGB">' .
+                                '<feColorMatrix type="matrix" values="' . $matrix . '"/></filter></defs>';
+                            $updated = substr($content, 0, $openEnd) . $filter . '<g filter="url(#' . $id . ')">' .
+                                substr($content, $openEnd, $closeStart - $openEnd) . '</g>' . substr($content, $closeStart);
+                        } else {
+                            $parts = [];
+                            if ($fillNorm) $parts[] = 'fill: ' . $fillNorm . ' !important;';
+                            if ($strokeNorm) $parts[] = 'stroke: ' . $strokeNorm . ' !important;';
+                            if ($strokeWidth) $parts[] = 'stroke-width: ' . $strokeWidth . ' !important;';
+                            $style = '<style>* { ' . implode(' ', $parts) . ' }</style>';
+                            $updated = preg_replace('/<svg([^>]*)>/', '<svg$1>' . $style, $content, 1);
+                            if ($updated === null || $updated === $content) {
+                                throw new RuntimeException('Cannot recolor an invalid SVG: ' . $svgAbs);
+                            }
                         }
-                        if ($strokeNorm || $hasStroke) {
-                            $parts[] = 'stroke: ' . ($strokeNorm ?: $fillNorm) . ' !important;';
+                        $tmp = tempnam($getDocxImageStage(), 'svg_fill_');
+                        if ($tmp === false) throw new RuntimeException('Could not create temporary Word SVG.');
+                        if (file_put_contents($tmp, $updated) === false) {
+                            throw new RuntimeException('Could not write temporary Word SVG.');
                         }
-                        if ($strokeWidth) {
-                            $parts[] = 'stroke-width: ' . $strokeWidth . ' !important;';
-                        }
-                        if (!$parts) {
-                            return $svgAbs;
-                        }
-                        $style = '<style>* { ' . implode(' ', $parts) . ' }</style>';
-                        if (strpos($content, '<svg') === false) return $svgAbs;
-                        $updated = preg_replace('/<svg([^>]*)>/', '<svg$1>' . $style, $content, 1);
-                        if ($updated === null) return $svgAbs;
-                        $tmp = tempnam(sys_get_temp_dir(), 'svg_fill_');
-                        if ($tmp === false) return $svgAbs;
-                        $tmpSvg = $tmp . '.svg';
-                        @unlink($tmpSvg);
-                        if (file_put_contents($tmpSvg, $updated) === false) {
-                            return $svgAbs;
-                        }
-                        return $tmpSvg;
+                        return $tmp;
                     };
 
                     $select_svg_source = function ($svgRel, $attrs) use ($originalDir, $palette, $apply_fill_overlay, $normalize_hex) {
-                        $svgAbs = realpath($originalDir . '/' . $svgRel);
+                        $svgAbs = realpath($originalDir . '/' . rawurldecode($svgRel));
                         $fillColor = null;
                         $strokeColor = null;
                         $strokeWidth = null;
                         if (!empty($attrs['fill'])) {
                             $val = $attrs['fill'];
                             if (isset($palette[$val])) {
-                                $fillColor = $palette[$val];
+                                $fillColor = $normalize_hex($palette[$val]);
                             } else {
                                 $fillColor = $normalize_hex($val);
                             }
+                            if (!$fillColor) throw new RuntimeException('Invalid SVG fill color: ' . $val);
                         }
                         if (!empty($attrs['stroke_color'])) {
                             $val = $attrs['stroke_color'];
@@ -1368,10 +1888,6 @@ LUA;
                         if (!empty($attrs['stroke_width'])) {
                             $strokeWidth = $attrs['stroke_width'];
                         }
-                        if (!$fillColor && !empty($palette['accent-dark'])) {
-                            $fillColor = $palette['accent-dark'];
-                        }
-
                         if (($fillColor || $strokeColor) && $svgAbs && is_file($svgAbs)) {
                             $colored = $apply_fill_overlay($svgAbs, $fillColor, $strokeColor, $strokeWidth);
                             if ($colored && is_file($colored)) {
@@ -1424,46 +1940,75 @@ LUA;
                         return [null, null];
                     };
 
-                    $select_png_target_name = function ($svgRelUse, $attrs) use ($originalDir, $normalize_hex, $palette, $parse_width_px) {
-                        $pathInfo = pathinfo($svgRelUse);
-                        $base = $pathInfo['filename'];
-                        $dir = $pathInfo['dirname'] === '.' ? '' : $pathInfo['dirname'] . '/';
-
-                        $fillHex = null;
-                        if (!empty($attrs['fill'])) {
-                            $val = $attrs['fill'];
-                            if (isset($palette[$val])) {
-                                $fillHex = $palette[$val];
-                            } else {
-                                $fillHex = $normalize_hex($val);
+                    // Preserve closed fenced examples during both SVG rewrite passes.
+                    $fencedExamples = [];
+                    $fencePrefix = '__HOAKIT_FENCED_' . bin2hex(random_bytes(16)) . '_';
+                    $fenceLines = preg_split('/(\r\n|\n|\r)/', $contentForDocx, -1, PREG_SPLIT_DELIM_CAPTURE);
+                    if ($fenceLines === false) {
+                        throw new RuntimeException('Could not read fenced code examples during Word publishing.');
+                    }
+                    $fence = null;
+                    for ($i = 0, $count = count($fenceLines); $i < $count; $i += 2) {
+                        $body = $fenceLines[$i];
+                        if ($fence !== null) {
+                            for ($q = 0; $q < $fence['quotes']; $q++) {
+                                if (!preg_match('/^ {0,3}>[ \t]?/', $body, $quote)) {
+                                    $fence = null;
+                                    break;
+                                }
+                                $body = substr($body, strlen($quote[0]));
+                            }
+                            if ($fence !== null && trim($body) !== '' && strspn($body, ' ') < $fence['indent']) {
+                                $fence = null;
+                            }
+                            if ($fence !== null) {
+                                if (preg_match('/^( *)(`{3,}|~{3,})(.*)$/', $body, $closing)
+                                    && strlen($closing[1]) >= $fence['indent']
+                                    && strlen($closing[1]) <= $fence['indent'] + 3
+                                    && $closing[2][0] === $fence['marker'][0]
+                                    && strlen($closing[2]) >= strlen($fence['marker'])
+                                    && trim($closing[3]) === '') {
+                                    for ($j = $fence['start']; $j <= $i; $j += 2) {
+                                        $placeholder = $fencePrefix . count($fencedExamples) . '__';
+                                        $fencedExamples[$placeholder] = $fenceLines[$j];
+                                        $fenceLines[$j] = $placeholder;
+                                    }
+                                    $fence = null;
+                                }
+                                continue;
                             }
                         }
-                        $fillTag = $fillHex ? strtoupper(ltrim($normalize_hex($fillHex), '#')) : null;
-                        $widthPx = $parse_width_px($attrs);
-
-                        if ($fillTag && $widthPx) {
-                            return [$dir . $base . '__fill-' . $fillTag . '__max-' . $widthPx . 'px.png', $widthPx];
+                        if (preg_match('/^((?: {0,3}>[ \t]?)*)( *)(?:([-+*]|\d{1,9}[.)])([ \t]+))?(`{3,}|~{3,})(.*)$/',
+                            $fenceLines[$i], $opening)
+                            && !($opening[5][0] === '`' && str_contains($opening[6], '`'))) {
+                            $indent = strlen($opening[2]);
+                            $fence = [
+                                'start' => $i,
+                                'marker' => $opening[5],
+                                'quotes' => substr_count($opening[1], '>'),
+                                'indent' => $opening[3] !== ''
+                                    ? $indent + strlen($opening[3]) + strlen($opening[4])
+                                    : ($indent >= 4 ? $indent : 0)
+                            ];
                         }
-                        if ($fillTag) {
-                            return [$dir . $base . '__fill-' . $fillTag . '.png', $widthPx];
-                        }
-                        return [preg_replace('/\.svg$/i', '.png', $svgRelUse), $widthPx];
-                    };
+                    }
+                    $contentForDocx = implode('', $fenceLines);
 
                     // Convert markdown image links ![alt](path.svg)
                     $contentForDocx = preg_replace_callback(
-                        '/!\[[^\]]*\]\(([^)]+\.svg)(#[^)]+)?\)\s*(\{[^}]*\})?/i',
-                        function ($m) use ($originalDir, &$svgMap, &$convertedAny, $rsvgBinary, $select_svg_source, $parse_attr_string, $find_precolored_png, $select_png_target_name) {
-                            $svgRel = $m[1];
-                            $anchor = $m[2] ?? '';
-                            $attrStr = $m[3] ?? '';
+                        '/!\[[^\]]*\]\((?:<([^<>]+\.svg)(#[^<>]+)?>|([^)]+\.svg)(#[^)]+)?)\)\s*(\{[^}]*\})?/i',
+                        function ($m) use ($originalDir, &$svgMap, &$convertedAny, $rsvgBinary, $select_svg_source, $parse_attr_string, $find_precolored_png, $parse_width_px, $getDocxImageStage) {
+                            $svgRel = $m[1] !== '' ? $m[1] : $m[3];
+                            $anchor = $m[1] !== '' ? ($m[2] ?? '') : ($m[4] ?? '');
+                            $attrStr = $m[5] ?? '';
                             $attrs = $parse_attr_string(trim($attrStr, '{} '));
                             [$svgRelUse, $svgAbs] = $select_svg_source($svgRel, $attrs);
                             if (!$svgAbs || !is_file($svgAbs)) {
                                 log_verbose_msg("SVG not found for DOCX conversion: {$svgRel}");
                                 return $m[0];
                             }
-                            [$targetPngRel, $targetWidth] = $select_png_target_name($svgRelUse, $attrs);
+                            $targetWidth = $parse_width_px($attrs);
+                            $svgKey = $svgAbs . "\0" . ($targetWidth ?? 'original');
 
                             // Prefer cached PNGs (size-aware), else generate larger if needed
                             [$prePng, $preSize] = $find_precolored_png($svgRelUse, $attrs, $targetWidth);
@@ -1486,19 +2031,15 @@ LUA;
                             }
 
                             if ($needGenerate) {
-                                if (!$targetPngRel) {
-                                    $targetPngRel = preg_replace('/\.svg$/i', '.png', $svgRelUse);
-                                }
-                                $pngRel = $targetPngRel;
-                                $pngAbs = $originalDir . '/' . $pngRel;
-
                                 // Generate at 3x requested width (or default to requested if unknown)
                                 if ($genWidth) {
                                     $genWidth = max($genWidth, (int)ceil($genWidth * 3));
                                 }
 
-                                if (!isset($svgMap[$svgAbs])) {
+                                if (!isset($svgMap[$svgKey])) {
                                     if ($rsvgBinary) {
+                                        $pngRel = $getDocxImageStage() . '/image-' . bin2hex(random_bytes(16)) . '.png';
+                                        $pngAbs = $pngRel;
                                         $cmd = escapeshellarg($rsvgBinary) . ' ' . escapeshellarg($svgAbs);
                                         if ($genWidth) {
                                             $cmd .= ' -w ' . (int)$genWidth;
@@ -1506,26 +2047,26 @@ LUA;
                                         $cmd .= ' -o ' . escapeshellarg($pngAbs);
                                         exec($cmd, $out, $ret);
                                         if ($ret === 0 && file_exists($pngAbs)) {
-                                            $svgMap[$svgAbs] = $pngRel;
+                                            $svgMap[$svgKey] = $pngRel;
                                             $convertedAny = true;
                                             log_debug_msg("Converted SVG to PNG for DOCX: {$svgRel} -> {$pngRel}" . ($genWidth ? " at width {$genWidth}px" : ""));
                                         } else {
                                             log_verbose_msg("Failed to convert SVG for DOCX: {$svgRel} (cmd exit {$ret})");
-                                            $svgMap[$svgAbs] = $svgRel; // fallback keep svg
+                                            $svgMap[$svgKey] = $svgRel; // fallback keep svg
                                         }
                                     } else {
                                         log_verbose_msg("DOCX prepass could not find or create PNG for {$svgRel}, leaving SVG reference");
-                                        $svgMap[$svgAbs] = $svgRel; // fallback keep svg
+                                        $svgMap[$svgKey] = $svgRel; // fallback keep svg
                                     }
                                 }
                             } else {
-                                $svgMap[$svgAbs] = $pngRel;
+                                $svgMap[$svgKey] = $pngRel;
                             }
 
-                            $replacement = '![](' . $svgMap[$svgAbs] . $anchor . ')';
+                            $replacement = '![](<' . $svgMap[$svgKey] . $anchor . '>)';
                             // Preserve alt text if present
                             if (preg_match('/^!\[([^\]]*)\]/', $m[0], $am)) {
-                                $replacement = '![' . ($am[1] ?? '') . '](' . $svgMap[$svgAbs] . $anchor . ')';
+                                $replacement = '![' . ($am[1] ?? '') . '](<' . $svgMap[$svgKey] . $anchor . '>)';
                             }
                             // Re-append attrs if present (other attrs like width)
                             if (!empty($attrs)) {
@@ -1545,7 +2086,7 @@ LUA;
                     // Convert <img src="...svg">
                     $contentForDocx = preg_replace_callback(
                         '/<img\s+([^>]*?)src=["\"]([^"\"]+\.svg)([^>]*)>/i',
-                        function ($m) use ($originalDir, &$svgMap, &$convertedAny, $rsvgBinary, $select_svg_source, $parse_attr_string, $find_precolored_png, $select_png_target_name) {
+                        function ($m) use ($originalDir, &$svgMap, &$convertedAny, $rsvgBinary, $select_svg_source, $parse_attr_string, $find_precolored_png, $parse_width_px, $getDocxImageStage) {
                             $beforeAttrs = $m[1] ?? '';
                             $svgRel = $m[2];
                             $tailAttrs = $m[3] ?? '';
@@ -1555,7 +2096,8 @@ LUA;
                                 log_verbose_msg("SVG not found for DOCX conversion: {$svgRel}");
                                 return $m[0];
                             }
-                            [$targetPngRel, $targetWidth] = $select_png_target_name($svgRelUse, $attrs);
+                            $targetWidth = $parse_width_px($attrs);
+                            $svgKey = $svgAbs . "\0" . ($targetWidth ?? 'original');
 
                             [$prePng, $preSize] = $find_precolored_png($svgRelUse, $attrs, $targetWidth);
                             $pngRel = null;
@@ -1577,18 +2119,14 @@ LUA;
                             }
 
                             if ($needGenerate) {
-                                if (!$targetPngRel) {
-                                    $targetPngRel = preg_replace('/\.svg$/i', '.png', $svgRelUse);
-                                }
-                                $pngRel = $targetPngRel;
-                                $pngAbs = $originalDir . '/' . $pngRel;
-
                                 if ($genWidth) {
                                     $genWidth = max($genWidth, (int)ceil($genWidth * 3));
                                 }
 
-                                if (!isset($svgMap[$svgAbs])) {
+                                if (!isset($svgMap[$svgKey])) {
                                     if ($rsvgBinary) {
+                                        $pngRel = $getDocxImageStage() . '/image-' . bin2hex(random_bytes(16)) . '.png';
+                                        $pngAbs = $pngRel;
                                         $cmd = escapeshellarg($rsvgBinary) . ' ' . escapeshellarg($svgAbs);
                                         if ($genWidth) {
                                             $cmd .= ' -w ' . (int)$genWidth;
@@ -1596,26 +2134,28 @@ LUA;
                                         $cmd .= ' -o ' . escapeshellarg($pngAbs);
                                         exec($cmd, $out, $ret);
                                         if ($ret === 0 && file_exists($pngAbs)) {
-                                            $svgMap[$svgAbs] = $pngRel;
+                                            $svgMap[$svgKey] = $pngRel;
                                             $convertedAny = true;
                                             log_debug_msg("Converted SVG to PNG for DOCX <img>: {$svgRel} -> {$pngRel}" . ($genWidth ? " at width {$genWidth}px" : ""));
                                         } else {
                                             log_verbose_msg("Failed to convert SVG for DOCX <img>: {$svgRel} (cmd exit {$ret})");
-                                            $svgMap[$svgAbs] = $svgRel;
+                                            $svgMap[$svgKey] = $svgRel;
                                         }
                                     } else {
                                         log_verbose_msg("DOCX prepass could not find or create PNG for {$svgRel}, leaving SVG reference");
-                                        $svgMap[$svgAbs] = $svgRel;
+                                        $svgMap[$svgKey] = $svgRel;
                                     }
                                 }
                             } else {
-                                $svgMap[$svgAbs] = $pngRel;
+                                $svgMap[$svgKey] = $pngRel;
                             }
 
-                            return '<img src="' . $svgMap[$svgAbs] . '"' . $tailAttrs . '>';
+                            return '<img src="' . $svgMap[$svgKey] . '"' . $tailAttrs . '>';
                         },
                         $contentForDocx
                     );
+
+                    $contentForDocx = strtr($contentForDocx, $fencedExamples);
 
                     if ($convertedAny) {
                         // Ensure we write to a temporary file so original remains untouched
@@ -1638,17 +2178,16 @@ LUA;
                     }
                 }
                 $gendocsBase = rtrim($path_gendocs_abs ?? '', '/');
-                $paletteRef = $gendocsBase ? $gendocsBase . '/templates/reference_palette.dotx' : null;
-                $fallbackRef = $gendocsBase ? $gendocsBase . '/templates/reference_template.dotx' : null;
+                $referencePath = $gendocsBase ? $gendocsBase . '/templates/reference_template.dotx' : null;
 
                 // Ensure lua filters are passed even when overriding output_format
-                $luaFilters = [];
+                $luaFilters = ['--lua-filter=' . __DIR__ . '/../gendocs/lua_filters/inline-symbol.lua'];
                 if ($gendocsBase && is_dir($gendocsBase)) {
                     $cand = [
-                        $gendocsBase . '/place-image.lua',
-                        $gendocsBase . '/facelift.lua',
-                        $gendocsBase . '/sectionator.lua',
-                        $gendocsBase . '/index.lua'
+                        $gendocsBase . '/lua_filters/place-image.lua',
+                        $gendocsBase . '/lua_filters/makeup.lua',
+                        $gendocsBase . '/lua_filters/sectionator.lua',
+                        $gendocsBase . '/lua_filters/index.lua'
                     ];
                     foreach ($cand as $lf) {
                         if (file_exists($lf)) {
@@ -1660,14 +2199,11 @@ LUA;
                 $pandocArgs[] = $indexFeatureMetaArg;
 
                 $selectedRef = null;
-                if ($paletteRef && file_exists($paletteRef)) {
-                    $selectedRef = $paletteRef;
-                    add_debug_output($response, "DOCX reference_palette.dotx mtime=" . @filemtime($paletteRef));
-                } elseif ($fallbackRef && file_exists($fallbackRef)) {
-                    $selectedRef = $fallbackRef;
-                    add_debug_output($response, "DOCX reference_template.dotx mtime=" . @filemtime($fallbackRef));
+                if ($referencePath && file_exists($referencePath)) {
+                    $selectedRef = $referencePath;
+                    add_debug_output($response, "DOCX reference_template.dotx mtime=" . @filemtime($referencePath));
                 } else {
-                    add_debug_output($response, "DOCX reference template not found (checked palette and fallback)");
+                    add_debug_output($response, "DOCX reference template not found");
                 }
 
                 // If we have a selected reference and a palette, create a temp reference with patched theme colors
@@ -1753,10 +2289,10 @@ LUA;
                         $stylesXml = $zip->getFromName('word/styles.xml');
                         if ($stylesXml !== false) {
                             $styleReplaceMap = [
-                                '2A5F93' => $norm($paletteVals['accent3'] ?? $paletteVals['accent'] ?? '2A5F93'),
-                                '3069A6' => $norm($paletteVals['accent4'] ?? $paletteVals['accent'] ?? '3069A6'),
-                                '162B46' => $norm($paletteVals['accent1'] ?? $paletteVals['accent'] ?? '162B46'),
-                                '598DC2' => $norm($paletteVals['accent5'] ?? $paletteVals['accent'] ?? '598DC2'),
+                                '2A5F93' => $norm($paletteVals['accent-dark'] ?? $paletteVals['accent'] ?? '2A5F93'),
+                                '3069A6' => $norm($paletteVals['accent-medium'] ?? $paletteVals['accent'] ?? '3069A6'),
+                                '162B46' => $norm($paletteVals['accent-darkest'] ?? $paletteVals['accent'] ?? '162B46'),
+                                '598DC2' => $norm($paletteVals['accent-light'] ?? $paletteVals['accent'] ?? '598DC2'),
                             ];
                             $styleCounts = [];
                             foreach ($styleReplaceMap as $oldHex => $newHex) {
@@ -1770,6 +2306,25 @@ LUA;
                                 );
                                 $styleCounts[$oldHex] = $count;
                             }
+                            $stylesDom = new DOMDocument();
+                            if (!$stylesDom->loadXML($stylesXml, LIBXML_NONET)) {
+                                throw new RuntimeException('Cannot apply the Word palette: reference styles are invalid.');
+                            }
+                            $styleXPath = new DOMXPath($stylesDom);
+                            $styleXPath->registerNamespace('w', 'http://schemas.openxmlformats.org/wordprocessingml/2006/main');
+                            $wordNs = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+                            foreach (['Heading1', 'Title', 'Subtitle', 'Header', 'Footer'] as $styleId) {
+                                $nodes = $styleXPath->query('/w:styles/w:style[@w:styleId="' . $styleId
+                                    . '"]/w:rPr/w:color | /w:styles/w:style[@w:styleId="' . $styleId . '"]/w:pPr/w:pBdr/*');
+                                foreach ($nodes as $node) {
+                                    $theme = $node->getAttributeNS($wordNs, 'themeColor');
+                                    if (!empty($map[$theme])) {
+                                        $attribute = $node->localName === 'color' ? 'val' : 'color';
+                                        $node->setAttributeNS($wordNs, 'w:' . $attribute, $norm($map[$theme]));
+                                    }
+                                }
+                            }
+                            $stylesXml = $stylesDom->saveXML();
                             $zip->addFromString('word/styles.xml', $stylesXml);
                             add_debug_output($response, 'DOCX styles fallback replacements: ' . json_encode($styleCounts));
                             log_debug_msg('DOCX styles fallback replacements=' . json_encode($styleCounts));
@@ -1791,18 +2346,22 @@ LUA;
                 // DOCX-specific metadata suppression: avoid propagating author fields
                 // into Word footer/header fields that resolve from document properties.
                 $docxPandocArgs = $pandocArgs;
+                array_unshift($docxPandocArgs, $chapterLinkFilterArg);
                 $docxPandocArgs[] = '--metadata=author=';
                 $docxPandocArgs[] = '--metadata=author-meta=';
+                if ($coverMeta['enabled'] === false) {
+                    $docxPandocArgs[] = '--lua-filter=' . dirname(__DIR__) . '/gendocs/lua_filters/word-body-boundary.lua';
+                }
                 if (!empty($docxCoverTitleBlockFilter)) {
                     $docxPandocArgs[] = '--lua-filter=' . $docxCoverTitleBlockFilter;
                 }
-                $pandocArgsList = "c('" . implode("','", array_map("addslashes", $docxPandocArgs)) . "')";
+                $pandocArgsList = "c('" . implode("','", array_map("addslashes", $docxPandocArgs)) . "', hoa_toc_metadata)";
 
                 if ($selectedRef) {
                     log_verbose_msg("Using DOCX reference_docx: " . $selectedRef);
                     add_debug_output($response, "DOCX using reference_docx=" . $selectedRef);
                     $rExpression = sprintf(
-                        "tryCatch({\n                rmarkdown::render('%s', output_format = rmarkdown::word_document(reference_docx = '%s', pandoc_args = %s))\n            }, error = function(e) {\n                tryCatch({\n                    err_msg <- if(is.character(e$message)) e$message else paste('Error:', as.character(e))\n                    cat('CONVERSION ERROR:', err_msg, '\\n')\n                }, error = function(nested_error) {\n                    cat('CONVERSION ERROR: Failed to process document. Check YAML structure.\\n')\n                })\n                quit(status = 1)\n            })",
+                        "tryCatch({\n                rmarkdown::render('%s', output_format = rmarkdown::word_document(reference_docx = '%s', toc = hoa_toc, toc_depth = hoa_toc_depth, pandoc_args = %s))\n            }, error = function(e) {\n                tryCatch({\n                    err_msg <- if(is.character(e\$message)) e\$message else paste('Error:', as.character(e))\n                    cat('CONVERSION ERROR:', err_msg, '\\n')\n                }, error = function(nested_error) {\n                    cat('CONVERSION ERROR: Failed to process document. Check YAML structure.\\n')\n                })\n                quit(status = 1)\n            })",
                         $rInputPath,
                         $selectedRef,
                         $pandocArgsList
@@ -1811,25 +2370,30 @@ LUA;
                     log_verbose_msg("No DOCX reference template found; rendering without reference_docx");
                     $response['debug_output'][] = "DOCX rendering without reference_docx";
                     $rExpression = sprintf(
-                        "tryCatch({\n                rmarkdown::render('%s', output_format = rmarkdown::word_document(pandoc_args = %s))\n            }, error = function(e) {\n                tryCatch({\n                    err_msg <- if(is.character(e$message)) e$message else paste('Error:', as.character(e))\n                    cat('CONVERSION ERROR:', err_msg, '\\n')\n                }, error = function(nested_error) {\n                    cat('CONVERSION ERROR: Failed to process document. Check YAML structure.\\n')\n                })\n                quit(status = 1)\n            })",
+                        "tryCatch({\n                rmarkdown::render('%s', output_format = rmarkdown::word_document(toc = hoa_toc, toc_depth = hoa_toc_depth, pandoc_args = %s))\n            }, error = function(e) {\n                tryCatch({\n                    err_msg <- if(is.character(e\$message)) e\$message else paste('Error:', as.character(e))\n                    cat('CONVERSION ERROR:', err_msg, '\\n')\n                }, error = function(nested_error) {\n                    cat('CONVERSION ERROR: Failed to process document. Check YAML structure.\\n')\n                })\n                quit(status = 1)\n            })",
                         $rInputPath,
                         $pandocArgsList
                     );
                 }
-            } elseif ($format === 'html_document' && ($yamlFrontMatter && isset($yamlFrontMatter['output']['html_document']) || $isProof)) {
+            } elseif ($format === 'html_document') {
+                $htmlSupportStem = preg_replace('/^(?:temp_hoakit_[a-f0-9]{32}_|Customized_)/i', '',
+                    pathinfo($originalInputPath ?? $markdown_path_file, PATHINFO_FILENAME));
+                $htmlSupportDir = json_encode($htmlSupportStem . '_html_support', JSON_THROW_ON_ERROR | JSON_UNESCAPED_SLASHES);
                 // For HTML with special YAML configuration (like toc_float), use YAML front matter
                 if ($isProof) {
                     $rExpression = sprintf(
                         "tryCatch({
-                    rmarkdown::render('%s', output_options = list(
+                    rmarkdown::render('%s', output_format = 'html_document', output_options = list(
                         self_contained = FALSE,
+                        lib_dir = %s,
+                        pandoc_args = chapter_link_args,
                         toc = TRUE,
                         toc_float = list(collapsed = FALSE, smooth_scroll = TRUE)
                     ))
                 }, error = function(e) {
                     # More robust error handling with better pattern matching
                     tryCatch({
-                        err_msg <- if(is.character(e$message)) e$message else paste('Error:', as.character(e))
+                        err_msg <- if(is.character(e\$message)) e\$message else paste('Error:', as.character(e))
                         cat('CONVERSION ERROR:', err_msg, '\\n')
                     }, error = function(nested_error) {
                         # If we can't extract the message properly, give a generic error
@@ -1837,16 +2401,20 @@ LUA;
                     })
                     quit(status = 1)
                 })",
-                        $rInputPath
+                        $rInputPath,
+                        $htmlSupportDir
                     );
                 } else {
                     $rExpression = sprintf(
                         "tryCatch({
-                    rmarkdown::render('%s', output_options = list(self_contained = FALSE))
+                    rmarkdown::render('%s', output_format = 'html_document', output_options = c(
+                        list(self_contained = FALSE, lib_dir = %s, pandoc_args = chapter_link_args, toc = hoa_toc),
+                        if (!hoa_toc) list(toc_float = FALSE) else list()
+                    ))
                 }, error = function(e) {
                     # More robust error handling with better pattern matching
                     tryCatch({
-                        err_msg <- if(is.character(e$message)) e$message else paste('Error:', as.character(e))
+                        err_msg <- if(is.character(e\$message)) e\$message else paste('Error:', as.character(e))
                         cat('CONVERSION ERROR:', err_msg, '\\n')
                     }, error = function(nested_error) {
                         # If we can't extract the message properly, give a generic error
@@ -1854,18 +2422,19 @@ LUA;
                     })
                     quit(status = 1)
                 })",
-                        $rInputPath
+                        $rInputPath,
+                        $htmlSupportDir
                     );
                 }
             } else {
                 // Original expression for other non-PDF formats
                 $rExpression = sprintf(
                     "tryCatch({
-                rmarkdown::render('%s', output_format = '%s')
+                rmarkdown::render('%s', output_format = '%s', output_options = list(pandoc_args = chapter_link_args))
             }, error = function(e) {
                 # More robust error handling with better pattern matching
                 tryCatch({
-                    err_msg <- if(is.character(e$message)) e$message else paste('Error:', as.character(e))
+                    err_msg <- if(is.character(e\$message)) e\$message else paste('Error:', as.character(e))
                     cat('CONVERSION ERROR:', err_msg, '\\n')
                 }, error = function(nested_error) {
                     # If we can't extract the message properly, give a generic error
@@ -1879,6 +2448,57 @@ LUA;
             }
         }
 
+        // Preserve format-specific YAML filters, with chapter links resolved before
+        // formatting filters alter heading text.
+        $htmlSymbolArg = $format === 'html_document'
+            ? ', ' . json_encode('--lua-filter=' . dirname(__DIR__) . '/gendocs/lua_filters/inline-symbol.lua', JSON_UNESCAPED_SLASHES)
+            : '';
+        $symbolYamlDedup = $format === 'html_document'
+            ? 'symbol_filter_path <- normalizePath('
+                . json_encode(dirname(__DIR__) . '/gendocs/lua_filters/inline-symbol.lua', JSON_UNESCAPED_SLASHES)
+                . ', winslash = "/", mustWork = FALSE)' . "\n"
+                . 'symbol_input_dir <- dirname(normalizePath(' . json_encode($rInputPath, JSON_UNESCAPED_SLASHES)
+                . ', winslash = "/", mustWork = TRUE))' . "\n"
+                . 'is_injected_symbol_filter <- function(path) {' . "\n"
+                . '  path <- path.expand(path)' . "\n"
+                . '  if (!grepl("^(/|[A-Za-z]:[/\\\\\\\\])", path)) path <- file.path(symbol_input_dir, path)' . "\n"
+                . '  identical(normalizePath(path, winslash = "/", mustWork = FALSE), symbol_filter_path)' . "\n"
+                . '}' . "\n"
+                . 'keep <- rep(TRUE, length(chapter_link_yaml_args))' . "\n"
+                . 'i <- 1L' . "\n"
+                . 'while (i <= length(chapter_link_yaml_args)) {' . "\n"
+                . '  arg <- chapter_link_yaml_args[[i]]' . "\n"
+                . '  if (startsWith(arg, "--lua-filter=") && is_injected_symbol_filter(substring(arg, 14L))) {' . "\n"
+                . '    keep[[i]] <- FALSE' . "\n"
+                . '  } else if (arg %in% c("--lua-filter", "-L") && i < length(chapter_link_yaml_args)) {' . "\n"
+                . '    if (is_injected_symbol_filter(chapter_link_yaml_args[[i + 1L]])) keep[c(i, i + 1L)] <- FALSE' . "\n"
+                . '    i <- i + 1L' . "\n"
+                . '  } else if (startsWith(arg, "-L") && nchar(arg) > 2L && is_injected_symbol_filter(substring(arg, 3L))) {' . "\n"
+                . '    keep[[i]] <- FALSE' . "\n"
+                . '  }' . "\n"
+                . '  i <- i + 1L' . "\n"
+                . '}' . "\n"
+                . 'chapter_link_yaml_args <- chapter_link_yaml_args[keep]' . "\n"
+            : '';
+        $rTocSetup = 'chapter_link_yaml <- rmarkdown:::yaml_front_matter('
+            . json_encode($rInputPath, JSON_UNESCAPED_SLASHES) . ')' . "\n"
+            . 'chapter_link_output <- if (is.list(chapter_link_yaml$output)) chapter_link_yaml$output[['
+            . json_encode($format) . ']] else NULL' . "\n"
+            . 'hoa_toc <- if (is.list(chapter_link_output) && !is.null(chapter_link_output$toc)) chapter_link_output$toc else chapter_link_yaml$toc' . "\n"
+            . 'if (is.null(hoa_toc)) hoa_toc <- TRUE' . "\n"
+            . 'if (is.character(hoa_toc) && length(hoa_toc) == 1L && tolower(hoa_toc) %in% c("true", "false")) hoa_toc <- tolower(hoa_toc) == "true"' . "\n"
+            . 'if (!is.logical(hoa_toc) || length(hoa_toc) != 1L || is.na(hoa_toc)) stop("Invalid table of contents setting in YAML")' . "\n"
+            . ($isProof && $format === 'html_document' ? 'hoa_toc <- TRUE' . "\n" : '')
+            . 'hoa_toc_depth <- if (is.list(chapter_link_output) && !is.null(chapter_link_output$toc_depth)) chapter_link_output$toc_depth else chapter_link_yaml$toc_depth' . "\n"
+            . 'if (is.null(hoa_toc_depth)) hoa_toc_depth <- 3' . "\n"
+            . 'hoa_toc_metadata <- paste0("--metadata=toc=", tolower(as.character(hoa_toc)))' . "\n";
+        $rExpression = $rTocSetup
+            . 'chapter_link_yaml_args <- c(unlist(chapter_link_yaml$pandoc_args), '
+            . 'if (is.list(chapter_link_output)) unlist(chapter_link_output$pandoc_args) else NULL)' . "\n"
+            . $symbolYamlDedup
+            . 'chapter_link_args <- c(' . json_encode($chapterLinkFilterArg, JSON_UNESCAPED_SLASHES) . $htmlSymbolArg
+            . ', chapter_link_yaml_args, hoa_toc_metadata)' . "\n"
+            . $rExpression;
         $escapedRExpression = escapeshellarg($rExpression);
         $command = $rExecutablePath . " -e " . $escapedRExpression;
     } elseif ($engine === 'pandoc') {
@@ -1889,7 +2509,8 @@ LUA;
         $escapedInputFileName = escapeshellarg($inputFileName);
         $outputFileName = pathinfo($markdown_path_file, PATHINFO_FILENAME) . '.' . $outputFileExtension;
         $escapedOutputFileName = escapeshellarg($outputFileName);
-        $command = $pandocExecutablePath . " " . $escapedInputFileName . " -o " . $escapedOutputFileName . " -t " . $format;
+        $command = $pandocExecutablePath . " " . $escapedInputFileName . " -o " . $escapedOutputFileName . " -t " . $format
+            . ' ' . escapeshellarg($chapterLinkFilterArg);
     } else {
         $response['message'] = "Unsupported engine: $engine";
         if (ob_get_length()) {
@@ -1905,39 +2526,9 @@ LUA;
     $exec_output = [];
     $return_var = -1;
 
-    // Ensure TeX Live binaries (including tlmgr) are on PATH for LaTeX engines
-    $texbin = '/Library/TeX/texbin';
-    if (is_dir($texbin)) {
-        $currentPath = getenv('PATH') ?: '';
-        if (strpos($currentPath, $texbin) === false) {
-            $newPath = $texbin . ':' . $currentPath;
-            putenv("PATH={$newPath}");
-            log_debug_msg("[ENV] Prepending TeX bin to PATH: {$texbin}");
-        }
-    } else {
-        log_verbose_msg("[ENV-WARN] TeX bin path not found: {$texbin}");
-    }
-
-    // File lock management - prevent concurrent conversions of same file
-    $lockFile = dirname($markdown_path_file) . '/.conversion_' . basename($markdown_path_file) . '.lock';
-    global $globalLockFile;
-    $globalLockFile = $lockFile; // Set global for shutdown cleanup
-
-    if (file_exists($lockFile)) {
-        $lockAge = time() - filemtime($lockFile);
-        if ($lockAge > 60) { // 1 minute - cleanup stale locks (reduced from 5 minutes for faster retry)
-            unlink($lockFile);
-            log_verbose_msg("Removed stale lock file (age: {$lockAge}s)");
-        } else {
-            $response['status'] = 'error';
-            $response['message'] = 'Document conversion already in progress. Please try again in a moment.';
-            log_verbose_msg("Active lock detected, conversion blocked (age: {$lockAge}s)");
-            echo json_encode($response);
-            exit;
-        }
-    }
-    file_put_contents($lockFile, time());
-    log_debug_msg("Lock file created: " . basename($lockFile));
+    // Put the configured TeX (TEX_BIN_DIR in config.php; TinyTeX preferred) first on PATH
+    useConfiguredTex();
+    log_debug_msg("[ENV] TeX bin folder: " . (TEX_BIN_DIR ?: 'none found'));
 
     // Change to the directory of the input file so relative paths work
     $original_dir = getcwd();
@@ -2034,7 +2625,25 @@ LUA;
     $exec_start = microtime(true);
     log_verbose_msg("[EXEC-START] Executing command at " . date('Y-m-d H:i:s.u') . ": " . $command);
 
-    exec($command . ' 2>&1', $exec_output, $return_var);
+    if ($coverOnlyPdf) {
+        try {
+            $coverOnlyOutput = dirname($markdown_path_file) . '/' . pathinfo($markdown_path_file, PATHINFO_FILENAME) . '.pdf';
+            if (!empty($coverBack)) {
+                write_cover_pages_pdf($coverMeta, $coverBack, dirname($originalInputPath), null, $coverOnlyOutput);
+            } else {
+                write_cover_only_pdf($coverMeta, dirname($originalInputPath), $coverOnlyOutput);
+            }
+            $exec_output[] = 'Published the cover as the entire PDF because the document body is empty.';
+            $return_var = 0;
+        } catch (RuntimeException $e) {
+            $coverOnlyError = $e->getMessage();
+            $exec_output[] = 'CONVERSION ERROR: ' . $coverOnlyError;
+            $return_var = 1;
+            cover_log('Cover-only PDF failed: ' . $coverOnlyError);
+        }
+    } else {
+        exec($command . ' 2>&1', $exec_output, $return_var);
+    }
     chdir($original_dir);
 
     // Log full exec output when debugging to capture pandoc/lua-filter stderr
@@ -2042,14 +2651,6 @@ LUA;
         foreach ($exec_output as $line) {
             log_debug_msg("[EXEC-OUTPUT] " . $line);
         }
-    }
-
-    // Cleanup lock file immediately after execution
-    if (isset($lockFile) && file_exists($lockFile)) {
-        unlink($lockFile);
-        global $globalLockFile;
-        $globalLockFile = null; // Clear global to prevent double cleanup
-        log_debug_msg("Lock file cleaned up after execution");
     }
 
     $exec_end = microtime(true);
@@ -2065,7 +2666,9 @@ LUA;
     $response['debug_output'] = array_merge($response['debug_output'], $exec_output);
 
     // If the tool reported failure but the output file actually exists, treat as warn-only
-    if ($return_var !== 0) {
+    if ($return_var !== 0 && !$coverOnlyPdf && $outputFileExtension !== 'pdf'
+        && $format !== 'pdf_document' && !isInlineSymbolConversionFailure($exec_output)
+        && !isMarkdownStyleConversionFailure($exec_output)) {
         $expectedPaths = [];
 
         // Normal expected output next to the markdown/Rmd being processed
@@ -2091,7 +2694,7 @@ LUA;
     }
 
     // Add PDF-specific recovery for failed conversions with enhanced diagnostics
-    if (($format == "pdf_document" || $outputFileExtension == "pdf") && $return_var !== 0) {
+    if (($format == "pdf_document" || $outputFileExtension == "pdf") && $return_var !== 0 && !$coverOnlyPdf) {
         $recovery_start = microtime(true);
         log_verbose_msg("[RECOVERY-START] PDF conversion failed (code: $return_var), analyzing error and attempting recovery");
 
@@ -2103,6 +2706,7 @@ LUA;
         // Enhanced error pattern detection
         if (
             strpos($errorMessage, "LaTeX Error") !== false ||
+            strpos($errorMessage, "LaTeX failed to compile") !== false ||
             strpos($errorMessage, "Fatal error") !== false ||
             strpos($errorMessage, "Emergency stop") !== false ||
             strpos($errorMessage, "pdflatex") !== false
@@ -2117,7 +2721,8 @@ LUA;
         }
 
         // Try alternate LaTeX engine as recovery strategy
-        if ($latex_error || $yaml_error) {
+        if (($latex_error || $yaml_error) && !isInlineSymbolConversionFailure($exec_output)
+            && !isMarkdownStyleConversionFailure($exec_output)) {
             log_verbose_msg("[RECOVERY-ATTEMPT] Starting XeLaTeX engine recovery");
 
             // Create a recovery R expression using XeLaTeX with proper working directory
@@ -2127,26 +2732,39 @@ LUA;
                 setwd('%s')
                 cat('[RECOVERY] Working directory set to:', getwd(), '\\n')
                 
-                rmarkdown::render('%s', 
-                                 output_format = rmarkdown::pdf_document(
+                source(%s)
+                source(%s)
+                renderMarkdownStylePdf('%s',
+                                 rmarkdown::pdf_document(
                                      keep_tex = %s,
+                                     toc = hoa_toc,
+                                     toc_depth = hoa_toc_depth,
                                      template = '%s',
                                      includes = rmarkdown::includes(in_header = '%s'),
                                      latex_engine = 'xelatex',
-                                     pandoc_args = c('--pdf-engine-opt=-shell-escape', '--lua-filter=../../../../gendocs/place-image.lua', '--lua-filter=../../../../gendocs/facelift.lua', '--lua-filter=../../../../gendocs/sectionator.lua', '--lua-filter=../../../../gendocs/index.lua')
-                                 ))
+                                     pandoc_args = c(%s, '--pdf-engine-opt=-shell-escape', '--lua-filter=../../../../gendocs/lua_filters/place-image.lua', '--lua-filter=../../../../gendocs/lua_filters/makeup.lua', %s, %s, %s, '--lua-filter=../../../../gendocs/lua_filters/sectionator.lua', '--lua-filter=../../../../gendocs/lua_filters/index.lua', %s, hoa_toc_metadata)
+                                 ), %s, validateSandwichPdf, %s)
             }, error = function(e) {
-                cat('RECOVERY ERROR:', e$message, '\\n')
+                cat('RECOVERY ERROR:', e\$message, '\\n')
                 quit(status = 1)
             })",
                 $workingDirectory,  // Use same working directory as main conversion
+                json_encode($pdfStyleRenderer, JSON_UNESCAPED_SLASHES),
+                json_encode($pdfStyleValidator, JSON_UNESCAPED_SLASHES),
                 $rInputPath,
                 $keepTexR,
                 $templatePath,
-                $pdfHeaderInclude
+                $pdfHeaderInclude,
+                json_encode($chapterLinkFilterArg, JSON_UNESCAPED_SLASHES),
+                json_encode($pdfSymbolFilterArg, JSON_UNESCAPED_SLASHES),
+                json_encode($pdfSymbolHeaderArg, JSON_UNESCAPED_SLASHES),
+                json_encode($pdfStyleHeaderArg, JSON_UNESCAPED_SLASHES),
+                json_encode($indexFeatureMetaArg, JSON_UNESCAPED_SLASHES),
+                $keepTexR,
+                json_encode($pdfStyleFonts, JSON_UNESCAPED_SLASHES)
             );
 
-            $escapedRecoveryExpression = escapeshellarg($recoveryExpression);
+            $escapedRecoveryExpression = escapeshellarg($rTocSetup . $recoveryExpression);
             $recoveryCommand = $rExecutablePath . " -e " . $escapedRecoveryExpression;
 
             // Execute recovery command with enhanced timing
@@ -2157,6 +2775,7 @@ LUA;
             log_verbose_msg("[RECOVERY-EXEC] Executing XeLaTeX recovery at " . date('Y-m-d H:i:s.u') . ": " . $recoveryCommand);
             // Note: Working directory is handled within R expression for recovery as well
             exec($recoveryCommand . ' 2>&1', $recovery_output, $recovery_status);
+            $response['debug_output'] = array_merge($response['debug_output'], $recovery_output);
 
             $recovery_exec_end = microtime(true);
             $recovery_exec_duration = ($recovery_exec_end - $recovery_exec_start) * 1000;
@@ -2184,7 +2803,7 @@ LUA;
         $response['success'] = true;
 
         // Handle temporary file output mapping
-        if ($needsTemporaryFile) {
+        if ($needsTemporaryFile && !$coverOnlyPdf) {
             // R generated output based on temporary filename, need to move to original filename
             $tempOutputFileName = pathinfo($temporaryFile, PATHINFO_FILENAME) . '.' . $outputFileExtension;
             $tempOutputPath = dirname($temporaryFile) . '/' . $tempOutputFileName;
@@ -2204,26 +2823,6 @@ LUA;
                 } elseif (rename($tempOutputPath, $actualOutputPath)) {
                     log_verbose_msg("Moved temporary output '$tempOutputPath' to '$actualOutputPath'");
 
-                    // Also rename the companion _files directory if it exists (applies to author mode too)
-                    $tempOutputBasename = pathinfo($tempOutputPath, PATHINFO_FILENAME);
-                    $actualOutputBasename = pathinfo($actualOutputPath, PATHINFO_FILENAME);
-                    $tempFilesDir = dirname($tempOutputPath) . '/' . $tempOutputBasename . '_files';
-                    $actualFilesDir = dirname($actualOutputPath) . '/' . $actualOutputBasename . '_files';
-
-                    if (is_dir($tempFilesDir)) {
-                        // Check if the source and destination directories are the same
-                        if (realpath($tempFilesDir) === realpath($actualFilesDir)) {
-                            log_verbose_msg("Companion directory already has correct name, skipping rename: '$actualFilesDir'");
-                        } elseif (!is_dir($actualFilesDir)) {
-                            if (rename($tempFilesDir, $actualFilesDir)) {
-                                log_verbose_msg("Moved companion directory '$tempFilesDir' to '$actualFilesDir'");
-                            } else {
-                                log_debug_msg("Failed to move companion directory from '$tempFilesDir' to '$actualFilesDir'");
-                            }
-                        } else {
-                            log_debug_msg("Target companion directory already exists, skipping rename: '$actualFilesDir'");
-                        }
-                    }
                 } else {
                     log_debug_msg("Failed to move temporary output from '$tempOutputPath' to '$actualOutputPath'");
                 }
@@ -2248,13 +2847,22 @@ LUA;
             if ($format == "html_document" || $outputFileExtension == "html") {
                 // Full path to the actual output file
                 $htmlFilePath = dirname($markdown_path_file) . '/' . $actualOutputFileName;
-                // RMarkdown may have written with hyphens instead of spaces
+                // RMarkdown may have written with hyphens instead of spaces.
                 $hyphenHtmlPath = dirname($markdown_path_file) . '/' . $baseNameWithHyphens . '.' . $outputFileExtension;
-                if (!file_exists($htmlFilePath) && file_exists($hyphenHtmlPath)) {
+                // Previously: !file_exists($htmlFilePath) && file_exists($hyphenHtmlPath).
+                // The later filename restoration prefers the hyphenated output even when
+                // an older spaced output exists, so post-process that same file.
+                if ($hyphenHtmlPath !== $htmlFilePath && file_exists($hyphenHtmlPath)) {
                     $htmlFilePath = $hyphenHtmlPath;
                     $actualOutputFileName = basename($hyphenHtmlPath);
                 }
                 // Path to the CSS file using config variable
+                if (is_file($htmlFilePath)) {
+                    $supportStem = preg_replace('/^temp_hoakit_[a-f0-9]{32}_/i', '',
+                        pathinfo($originalInputPath ?? $markdown_path_file, PATHINFO_FILENAME));
+                    $supportStem = preg_replace('/^Customized_/', '', $supportStem);
+                    \HOAKit\HtmlSupportAssets::normalize($htmlFilePath, $supportStem);
+                }
                 global $path_css_folder_abs;
                 $cssFilePath = $path_css_folder_abs . "mdstyles.css";
 
@@ -2381,9 +2989,10 @@ LUA;
                         $styleTag = "<style>\n" . $cssVars . $cssContent . "\n" . $enhancedTocCss . "\n";
 
                         // Cover CSS (HTML only): full-bleed first page with page break after
-                        $coverCss = "#cover-page { margin: 0; padding: 0; }\n"
-                            . "#cover-page img, #cover-page object { display: block; width: 100%; height: auto; margin: 0; padding: 0; }\n"
-                            . "@media print { #cover-page { page-break-after: always; } body { margin: 0; } }\n";
+                        $coverCss = "#cover-page, #cover-back-page { margin: 0; padding: 0; }\n"
+                            . "#cover-page img, #cover-page object, #cover-back-page img { display: block; width: 100%; height: auto; margin: 0; padding: 0; }\n"
+                            . "@media screen { #cover-page + #cover-back-page { margin-top: 1em; } }\n"
+                            . "@media print { #cover-page, #cover-back-page { page-break-after: always; } body { margin: 0; } }\n";
                         $styleTag .= $coverCss . "</style>";
 
                         // Prepend cover (HTML only)
@@ -2394,18 +3003,17 @@ LUA;
                             $coverChoice = null;
                             if ($coverEnabled) {
                                 $jpgPath = resolve_cover_path_for_html($coverMeta['output_jpg'], $docDir);
-                                $svgPath = resolve_cover_path_for_html($coverMeta['output_svg'], $docDir);
+                                $svgSource = $coverOnlyHtml ? $coverOnlyHtmlSvg : resolve_cover_svg_for_html($coverMeta, $docDir);
                                 $pngPath = resolve_cover_path_for_html($coverMeta['output_png'], $docDir);
-                                if ($jpgPath) {
+                                if ($svgSource) {
+                                    $coverChoice = 'svg';
+                                    $coverSrc = $svgSource;
+                                } elseif ($jpgPath) {
                                     $coverChoice = 'jpg';
                                     $coverSrc = (strpos($coverMeta['output_jpg'] ?? '', 'http') === 0) ? ($coverMeta['output_jpg']) : ltrim(str_replace($docDir . '/', '', $jpgPath), '/');
                                 } elseif ($pngPath) {
                                     $coverChoice = 'png';
                                     $coverSrc = (strpos($coverMeta['output_png'] ?? '', 'http') === 0) ? ($coverMeta['output_png']) : ltrim(str_replace($docDir . '/', '', $pngPath), '/');
-                                } elseif ($svgPath) {
-                                    $coverChoice = 'svg';
-                                    // Prefer relative path when under the same directory
-                                    $coverSrc = (strpos($coverMeta['output_svg'] ?? '', 'http') === 0) ? ($coverMeta['output_svg']) : ltrim(str_replace($docDir . '/', '', $svgPath), '/');
                                 }
 
                                 if ($coverSrc) {
@@ -2415,9 +3023,12 @@ LUA;
                                         // Remove legacy markdown-included cover image paragraph to avoid duplicate covers in HTML.
                                         $htmlContent = preg_replace('/<p>\s*<img[^>]*(cover-example|cover[_\- ]?example|cover-example-\d+)[^>]*>\s*<\/p>/i', '', $htmlContent, 1);
                                         $coverHtml = '<div id="cover-page"><img src="' . htmlspecialchars($coverSrc, ENT_QUOTES) . '" alt="Cover" /></div>';
+                                        if ($coverBackHtmlSvg) {
+                                            $coverHtml .= '<div id="cover-back-page"><img src="' . htmlspecialchars($coverBackHtmlSvg, ENT_QUOTES) . '" alt="Cover back" /></div>';
+                                        }
                                         // Insert cover immediately after <body>
                                         $htmlContent = preg_replace('/(<body[^>]*>)/i', '$1' . $coverHtml, $htmlContent, 1);
-                                        cover_log('HTML cover injected using ' . $coverChoice . ' asset: ' . $coverSrc);
+                                        cover_log('HTML cover injected using ' . $coverChoice . ' asset: ' . ($coverChoice === 'svg' ? 'embedded SVG' : $coverSrc));
                                     }
                                 } else {
                                     cover_log('HTML cover skipped (no cover asset resolved)');
@@ -2578,7 +3189,7 @@ $(document).ready(function() {
             $paletteOutputPathSpaces = dirname($markdown_path_file) . '/palette_' . $baseNameWithSpaces . '.' . $outputFileExtension;
             $paletteOutputPathHyphens = dirname($markdown_path_file) . '/palette_' . $baseNameWithHyphens . '.' . $outputFileExtension;
             $paletteRenamed = false;
-            if (file_exists($paletteOutputPathSpaces)) {
+            if (!$coverOnlyPdf && file_exists($paletteOutputPathSpaces)) {
                 if (rename($paletteOutputPathSpaces, $desiredOutputPath)) {
                     log_verbose_msg("Renamed palette-prefixed output to " . basename($desiredOutputPath));
                     $actualOutputFileName = basename($desiredOutputPath);
@@ -2586,7 +3197,7 @@ $(document).ready(function() {
                 } else {
                     log_debug_msg("Failed to rename palette output " . $paletteOutputPathSpaces . " to " . $desiredOutputPath);
                 }
-            } elseif (file_exists($paletteOutputPathHyphens)) {
+            } elseif (!$coverOnlyPdf && file_exists($paletteOutputPathHyphens)) {
                 if (rename($paletteOutputPathHyphens, $desiredOutputPath)) {
                     log_verbose_msg("Renamed hyphenated palette output to " . basename($desiredOutputPath));
                     $actualOutputFileName = basename($desiredOutputPath);
@@ -2594,23 +3205,10 @@ $(document).ready(function() {
                 } else {
                     log_debug_msg("Failed to rename palette output " . $paletteOutputPathHyphens . " to " . $desiredOutputPath);
                 }
-            } else {
-                // Fallback: glob any palette_*.<ext> in the directory and rename the first found
-                $paletteGlob = glob(dirname($markdown_path_file) . '/palette_*.' . $outputFileExtension);
-                if (!empty($paletteGlob)) {
-                    $found = $paletteGlob[0];
-                    if (rename($found, $desiredOutputPath)) {
-                        log_verbose_msg("Renamed palette output (fallback) " . basename($found) . " to " . basename($desiredOutputPath));
-                        $actualOutputFileName = basename($desiredOutputPath);
-                        $paletteRenamed = true;
-                    } else {
-                        log_debug_msg("Failed to rename palette output (fallback) " . $found . " to " . $desiredOutputPath);
-                    }
-                }
             }
 
             // Handle hyphenated outputs (spaces -> hyphens) as before
-            if ($baseNameWithSpaces !== $baseNameWithHyphens) {
+            if (!$coverOnlyPdf && $baseNameWithSpaces !== $baseNameWithHyphens) {
                 $hyphenatedOutputFileName = $baseNameWithHyphens . '.' . $outputFileExtension;
                 $hyphenatedOutputPath = dirname($markdown_path_file) . '/' . $hyphenatedOutputFileName;
 
@@ -2636,34 +3234,53 @@ $(document).ready(function() {
             }
 
             // Prepend cover PDF when requested (PDF outputs only)
-            if ($outputFileExtension === 'pdf') {
+            if ($outputFileExtension === 'pdf' && !$coverOnlyPdf) {
                 $finalPdfPath = dirname($markdown_path_file) . '/' . ($actualOutputFileName ?? ($baseNameWithSpaces . '.' . $outputFileExtension));
                 $actualOutputPath = $finalPdfPath;
                 $docDir = dirname($originalInputPath);
                 $coverEnabled = ($coverMeta['enabled'] === null) ? true : $coverMeta['enabled'];
                 cover_log('Cover prepend check: enabled=' . ($coverEnabled ? 'true' : 'false') . ' finalPdf=' . (file_exists($finalPdfPath) ? 'exists' : 'missing') . ' path=' . $finalPdfPath);
                 if ($coverEnabled && file_exists($finalPdfPath)) {
-                    $coverPdfInfo = resolve_cover_pdf_for_prepend($coverMeta, $docDir);
-                    $coverPdf = $coverPdfInfo['path'] ?? null;
-                    cover_log('Resolved cover prepend PDF path: ' . ($coverPdf ?: 'none'));
-                    $merged = false;
-                    if ($coverPdf) {
-                        $merged = merge_cover_pdf($coverPdf, $finalPdfPath);
-                    }
-                    if ($merged) {
-                        cover_log('Cover PDF prepended successfully: ' . basename($coverPdf));
+                    if ($coverBack) {
+                        try {
+                            write_cover_pages_pdf($coverMeta, $coverBack, $docDir, $finalPdfPath, $finalPdfPath);
+                            cover_log('Front and back prepended successfully.');
+                        } catch (RuntimeException $error) {
+                            $coverPagesError = $error->getMessage();
+                            cover_log('Two-page cover assembly failed: ' . $coverPagesError);
+                        }
                     } else {
-                        cover_log('Cover PDF merge skipped or failed (cover=' . ($coverPdf ?: 'none') . ').');
-                    }
+                        try {
+                            $coverPdfInfo = resolve_cover_pdf_for_prepend($coverMeta, $docDir);
+                            $coverPdf = $coverPdfInfo['path'] ?? null;
+                            cover_log('Resolved cover prepend PDF path: ' . ($coverPdf ?: 'none'));
+                            $merged = false;
+                            if ($coverPdf) {
+                                $merged = merge_cover_pdf($coverPdf, $finalPdfPath);
+                            }
+                            if ($merged) {
+                                cover_log('Cover PDF prepended successfully: ' . basename($coverPdf));
+                            } else {
+                                if (isset($coverMeta['_runtime_svg'])) {
+                                    throw new RuntimeException('The current cover could not be added to the PDF.');
+                                }
+                                cover_log('Cover PDF merge skipped or failed (cover=' . ($coverPdf ?: 'none') . ').');
+                            }
 
-                    if (!empty($coverPdfInfo['is_temp']) && !empty($coverPdfInfo['path'])) {
-                        @unlink($coverPdfInfo['path']);
+                            if (!empty($coverPdfInfo['is_temp']) && !empty($coverPdfInfo['path'])) {
+                                @unlink($coverPdfInfo['path']);
+                            }
+                        } catch (RuntimeException $error) {
+                            $coverPagesError = $error->getMessage();
+                            cover_log('Cover PDF assembly failed: ' . $coverPagesError);
+                        }
                     }
                 }
             }
 
             // Sanitize DOCX XML to escape bare ampersands that can corrupt Word docs
             if ($outputFileExtension === 'docx') {
+                $runtimeDocxCoverInserted = false;
                 $docxPath = isset($actualOutputPath) ? $actualOutputPath : (dirname($markdown_path_file) . '/' . $actualOutputFileName);
                 $actualOutputPath = $docxPath;
                 if (file_exists($docxPath)) {
@@ -2672,10 +3289,13 @@ $(document).ready(function() {
                     $zip = new ZipArchive();
                     if ($zip->open($docxPath) === true) {
                         $xmlParts = ['word/document.xml', 'word/footnotes.xml', 'word/endnotes.xml', 'word/comments.xml'];
+                        // ZipArchive may not read an entry again after replacing it before close.
+                        $documentXml = false;
                         foreach ($xmlParts as $part) {
                             $xml = $zip->getFromName($part);
                             if ($xml !== false) {
                                 $sanitized = preg_replace('/&(?![a-zA-Z0-9#]+;)/', '&amp;', $xml);
+                                if ($part === 'word/document.xml') $documentXml = $sanitized;
                                 if ($sanitized !== $xml) {
                                     $zip->addFromString($part, $sanitized);
                                 }
@@ -2723,7 +3343,6 @@ $(document).ready(function() {
                         }
 
                         // Main DOCX structure updates: optional cover prepend and page numbering sections.
-                        $documentXml = $zip->getFromName('word/document.xml');
                         $relsXml = $zip->getFromName('word/_rels/document.xml.rels');
                         if ($documentXml !== false && $relsXml !== false) {
                             $docDom = new DOMDocument();
@@ -2738,6 +3357,23 @@ $(document).ready(function() {
                                 $finalSectPr = $wx->query('/w:document/w:body/w:sectPr')->item(0);
 
                                 if ($body && $finalSectPr) {
+                                    if (!$coverEnabled) {
+                                        $boundary = $wx->query('w:p[w:pPr/w:pStyle[@w:val="HOAWordBodyBoundary"]]', $body)->item(0);
+                                        if ($boundary) {
+                                            $first = $wx->query('w:*[1]', $body)->item(0);
+                                            while ($first && $first !== $boundary && $first->localName === 'p') {
+                                                $style = $wx->evaluate('string(w:pPr/w:pStyle/@w:val)', $first);
+                                                if (!in_array($style, ['Title', 'Subtitle', 'Author', 'Date'], true)) break;
+                                                $next = $first->nextSibling;
+                                                $body->removeChild($first);
+                                                while ($next && $next->nodeType !== XML_ELEMENT_NODE) $next = $next->nextSibling;
+                                                $first = $next;
+                                            }
+                                            $body->removeChild($boundary);
+                                        } else {
+                                            error_log('convert_md.php: Word body boundary was not found; title block was not removed.');
+                                        }
+                                    }
                                     $firstBodyChild = null;
                                     foreach ($body->childNodes as $child) {
                                         if ($child->nodeType === XML_ELEMENT_NODE && !($child->localName === 'sectPr' && $child->namespaceURI === 'http://schemas.openxmlformats.org/wordprocessingml/2006/main')) {
@@ -2816,12 +3452,15 @@ $(document).ready(function() {
                                         }
                                     }
 
-                                    // Optional cover prepend for DOCX (prefer PNG/JPG; fall back to PDF first-page raster).
+                                    // Embed SVG artwork with a raster fallback for older Word viewers.
                                     if ($coverEnabled && $firstBodyChild && !$docxCoverPrependedInSource) {
                                         $coverImagePath = null;
                                         $coverImageExt = null;
+                                        $coverSvgPath = resolve_cover_svg($coverMeta, $docDir);
+                                        $coverSvgXml = $coverSvgPath ? prepare_cover_svg($coverSvgPath, $docDir) : null;
+                                        $coverRasterTemp = $runtimeDocxCoverRaster ?? null;
 
-                                        // DOCX policy: use pre-composed raster assets only (no SVG rasterization in this path).
+                                        // Saved raster assets remain available if SVG rendering is unavailable.
                                         $pickCoverImage = function () use (&$coverMeta, $docDir) {
                                             $candidates = [];
                                             // Strongest candidates first: explicit composed JPEG outputs.
@@ -2850,14 +3489,21 @@ $(document).ready(function() {
                                             return null;
                                         };
 
-                                        $coverImagePath = $pickCoverImage();
+                                        if ($coverRasterTemp && !is_file($coverRasterTemp['path'])) {
+                                            $coverRasterTemp = null;
+                                        }
+                                        if ($coverSvgXml !== null && !$coverRasterTemp && !isset($coverMeta['_runtime_svg'])) {
+                                            $coverRasterTemp = rasterize_cover_svg_for_docx($coverSvgPath, $docDir);
+                                        }
+                                        $coverImagePath = $coverRasterTemp['path'] ?? null;
+                                        if (!$coverImagePath && !isset($coverMeta['_runtime_svg'])) $coverImagePath = $pickCoverImage();
                                         if ($coverImagePath) {
                                             $coverImageExt = strtolower(pathinfo($coverImagePath, PATHINFO_EXTENSION));
                                             cover_log('DOCX ZIP prepend: raster candidate selected ' . $coverImagePath . ' ext=' . $coverImageExt);
                                         } else {
                                             cover_log('DOCX ZIP prepend: no raster candidate found in output_jpg/output_path/template cover folder.');
                                         }
-                                        if (!$coverImagePath && !empty($coverMeta['output_pdf'])) {
+                                        if (!$coverImagePath && !isset($coverMeta['_runtime_svg']) && !empty($coverMeta['output_pdf'])) {
                                             $coverPdfPath = resolve_cover_path($coverMeta['output_pdf'], $docDir);
                                             if ($coverPdfPath && file_exists($coverPdfPath)) {
                                                 $tmpJpg = tempnam(sys_get_temp_dir(), 'cover_docx_');
@@ -2886,26 +3532,28 @@ $(document).ready(function() {
                                         if ($coverImagePath && in_array($coverImageExt, ['png', 'jpg', 'jpeg'], true)) {
                                             $mediaExt = ($coverImageExt === 'jpeg') ? 'jpg' : $coverImageExt;
                                             $mediaTarget = 'word/media/cover_prepend.' . $mediaExt;
-                                            if ($zip->addFile($coverImagePath, $mediaTarget)) {
+                                            $imgInfo = getimagesize($coverImagePath);
+                                            $coverImageBytes = file_get_contents($coverImagePath);
+                                            if ($coverRasterTemp) unlink($coverRasterTemp['path']);
+                                            if ($coverImageBytes !== false && $zip->addFromString($mediaTarget, $coverImageBytes)) {
                                                 // Ensure content type exists for image extension.
                                                 $ctXml = $zip->getFromName('[Content_Types].xml');
-                                                if ($ctXml !== false) {
-                                                    $ctDom = new DOMDocument();
-                                                    if (@$ctDom->loadXML($ctXml)) {
-                                                        $ctx = new DOMXPath($ctDom);
-                                                        $ctx->registerNamespace('ct', 'http://schemas.openxmlformats.org/package/2006/content-types');
-                                                        $exists = $ctx->query('/ct:Types/ct:Default[translate(@Extension,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="' . $mediaExt . '"]')->item(0);
-                                                        if (!$exists) {
-                                                            $types = $ctx->query('/ct:Types')->item(0);
-                                                            if ($types) {
-                                                                $d = $ctDom->createElementNS('http://schemas.openxmlformats.org/package/2006/content-types', 'Default');
-                                                                $d->setAttribute('Extension', $mediaExt);
-                                                                $d->setAttribute('ContentType', $mediaExt === 'png' ? 'image/png' : 'image/jpeg');
-                                                                $types->appendChild($d);
-                                                                $zip->addFromString('[Content_Types].xml', $ctDom->saveXML());
-                                                            }
-                                                        }
+                                                $ctDom = new DOMDocument();
+                                                if ($ctXml === false || !@$ctDom->loadXML($ctXml)) {
+                                                    throw new RuntimeException('Cannot read DOCX content types for cover.');
+                                                }
+                                                $ctx = new DOMXPath($ctDom);
+                                                $ctx->registerNamespace('ct', 'http://schemas.openxmlformats.org/package/2006/content-types');
+                                                $exists = $ctx->query('/ct:Types/ct:Default[translate(@Extension,"ABCDEFGHIJKLMNOPQRSTUVWXYZ","abcdefghijklmnopqrstuvwxyz")="' . $mediaExt . '"]')->item(0);
+                                                if (!$exists) {
+                                                    $types = $ctx->query('/ct:Types')->item(0);
+                                                    if (!$types) {
+                                                        throw new RuntimeException('Cannot find DOCX content types for cover.');
                                                     }
+                                                    $d = $ctDom->createElementNS('http://schemas.openxmlformats.org/package/2006/content-types', 'Default');
+                                                    $d->setAttribute('Extension', $mediaExt);
+                                                    $d->setAttribute('ContentType', $mediaExt === 'png' ? 'image/png' : 'image/jpeg');
+                                                    $types->appendChild($d);
                                                 }
 
                                                 // Add relationship.
@@ -2936,7 +3584,6 @@ $(document).ready(function() {
                                                 $maxWemu = $maxWtw * 635;
                                                 $maxHemu = $maxHtw * 635;
 
-                                                $imgInfo = @getimagesize($coverImagePath);
                                                 $imgW = $imgInfo[0] ?? 1;
                                                 $imgH = $imgInfo[1] ?? 1;
                                                 $ratio = ($imgH > 0) ? ($imgW / $imgH) : 1;
@@ -2948,6 +3595,15 @@ $(document).ready(function() {
                                                 }
 
                                                 $coverXml = '<w:p xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:drawing><wp:inline><wp:extent cx="' . $cx . '" cy="' . $cy . '"/><wp:docPr id="7001" name="Cover" descr="Cover"/><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="7002" name="Cover"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="' . $coverRid . '"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="' . $cx . '" cy="' . $cy . '"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
+                                                if ($coverSvgXml !== null) {
+                                                    $coverXml = embed_cover_svg_in_docx($zip, $relsDom, $ctDom, $coverXml, $coverSvgXml);
+                                                    cover_log('DOCX vector cover embedded: ' . $coverSvgPath);
+                                                } else {
+                                                    if (!$zip->addFromString('[Content_Types].xml', $ctDom->saveXML())) {
+                                                        throw new RuntimeException('Cannot register DOCX raster cover content type.');
+                                                    }
+                                                    cover_log('DOCX vector cover unavailable; using raster fallback.');
+                                                }
                                                 $coverPara = $docDom->createDocumentFragment();
                                                 if ($coverPara->appendXML($coverXml)) {
                                                     // End the cover with a dedicated section break that
@@ -2977,23 +3633,39 @@ $(document).ready(function() {
 
                                                     $body->insertBefore($coverBreak, $firstBodyChild);
                                                     $body->insertBefore($coverPara, $coverBreak);
+                                                    $runtimeDocxCoverInserted = $coverSvgXml !== null;
                                                     log_debug_msg('DOCX cover page prepended from: ' . basename($coverImagePath));
                                                 }
-                                                $zip->addFromString('word/_rels/document.xml.rels', $relsDom->saveXML());
+                                                if (!$zip->addFromString('word/_rels/document.xml.rels', $relsDom->saveXML())) {
+                                                    $runtimeDocxCoverInserted = false;
+                                                }
                                             }
                                         }
                                     }
 
-                                    $zip->addFromString('word/document.xml', $docDom->saveXML());
+                                    if (!$zip->addFromString('word/document.xml', $docDom->saveXML())) {
+                                        $runtimeDocxCoverInserted = false;
+                                    }
                                 }
                             }
                         }
-                        $zip->close();
+                        if (!$zip->close()) $runtimeDocxCoverInserted = false;
                     }
                 }
             }
             //} else {
             $response['message'] = 'Pandoc conversion completed successfully.';
+        }
+
+        if ($outputFileExtension === 'docx' && isset($coverMeta['_runtime_svg'])
+            && empty($runtimeDocxCoverInserted)) {
+            $response['success'] = false;
+            $response['message'] = 'The current Word cover could not be added to the document. Please try publishing again.';
+            cover_log($response['message']);
+        }
+
+        if ($coverOnlyPdf) {
+            $response['message'] = 'Cover-only PDF published successfully.';
         }
 
         // Canonicalize output path before verification.
@@ -3030,13 +3702,91 @@ $(document).ready(function() {
             log_verbose_msg("[OUTPUT-CHECK] Output file verified: $actualOutputPath (" . filesize($actualOutputPath) . " bytes)");
         }
 
-        $response['output_file'] = dirname($markdownFileRelativePath) . '/' . $actualOutputFileName;
-    } else {
-        if ($engine === 'rmarkdown') {
-            $response['message'] = 'Error during RMarkdown conversion. Return code: ' . $return_var;
-        } else {
-            $response['message'] = 'Error during Pandoc conversion. Return code: ' . $return_var;
+        if ($response['success'] && $outputFileExtension === 'docx') {
+            try {
+                $fontDir = __DIR__ . '/../gendocs/fonts/NotoSansSymbols2';
+                $symbolProcessor = new \HOAKit\WordSymbolPostProcessor(new \HOAKit\WordSymbolFontEmbedder(
+                    $fontDir . '/NotoSansSymbols2-Regular-subset.ttf',
+                    $fontDir . '/OFL.txt'
+                ));
+                $symbolCount = $symbolProcessor->process($actualOutputPath);
+                log_debug_msg("[WORD-SYMBOLS] Formatted {$symbolCount} inline symbols.");
+            } catch (RuntimeException | InvalidArgumentException $e) {
+                $response['success'] = false;
+                $response['message'] = 'The Word document could not be finished because its inline symbols could not be formatted: '
+                    . $e->getMessage();
+                error_log('convert_md.php: ' . $response['message']);
+            }
         }
+
+        if ($response['success'] && $outputFileExtension === 'docx') {
+            try {
+                if (!class_exists(\HOAKit\MakeupStyles\dropcap\WordDropCapPostProcessor::class)) {
+                    throw new RuntimeException('Word drop-cap autoloading is unavailable. Regenerate the Composer autoloader.');
+                }
+                $dropCaps = new \HOAKit\MakeupStyles\dropcap\WordDropCapPostProcessor(
+                    dirname(__DIR__, 2) . '/docker/fonts'
+                );
+                $dropCapCount = $dropCaps->process($actualOutputPath);
+                log_debug_msg("[WORD-DROPCAPS] Formatted {$dropCapCount} drop-cap paragraphs.");
+            } catch (RuntimeException | InvalidArgumentException $e) {
+                $response['success'] = false;
+                $response['message'] = 'The Word document could not be finished because its drop caps could not be formatted: '
+                    . $e->getMessage();
+                error_log('convert_md.php: ' . $response['message']);
+            }
+        }
+
+        if ($response['success'] && $outputFileExtension === 'docx') {
+            try {
+                if (!class_exists(\HOAKit\MakeupStyles\sandwich\WordSandwichPostProcessor::class)) {
+                    throw new RuntimeException('Word style autoloading is unavailable. Regenerate the Composer autoloader.');
+                }
+                $styleProcessor = new \HOAKit\MakeupStyles\sandwich\WordSandwichPostProcessor(
+                    __DIR__ . '/../gendocs/lua_filters/makeup_styles/markdown_styles.json'
+                );
+                $styleCount = $styleProcessor->process($actualOutputPath, $selectedRef ?? null);
+                log_debug_msg("[WORD-STYLES] Formatted {$styleCount} sandwich paragraphs.");
+            } catch (RuntimeException | InvalidArgumentException $e) {
+                $response['success'] = false;
+                $response['message'] = 'The Word document could not be finished because its paragraph styling failed: '
+                    . $e->getMessage();
+                error_log('convert_md.php: ' . $response['message']);
+            }
+        }
+
+        if ($coverPagesFinalPath) {
+            if ($coverPagesError) {
+                $response['success'] = false;
+                $response['message'] = $coverPagesError;
+            } elseif ($response['success']) {
+                if (!rename($actualOutputPath, $coverPagesFinalPath)) {
+                    $response['success'] = false;
+                    $response['message'] = 'Cannot replace the published PDF with its front and back pages. The previous output was retained.';
+                    cover_log($response['message']);
+                } else {
+                    $actualOutputPath = $coverPagesFinalPath;
+                    $actualOutputFileName = basename($coverPagesFinalPath);
+                    $response['message'] = 'PDF published with front and back graphic pages.';
+                }
+            }
+        }
+        $response['output_file'] = $response['success']
+            ? dirname($markdownFileRelativePath) . '/' . $actualOutputFileName : null;
+    } else {
+        // Explain the failure in plain language, keeping the tool's own line as a detail
+        $explanation = explainConversionFailure($exec_output ?? [], (string)$outputFormatKey, (int)$return_var);
+        $response['message'] = $explanation['message']
+            . ($explanation['detail'] !== '' ? ' Details: ' . $explanation['detail'] : '');
+        if ($coverOnlyPdf) {
+            $response['message'] = $coverOnlyError;
+        }
+        $response['error_detail'] = $explanation['detail'];
+        // Also recorded where administrators look (Site Administration, Recent Errors)
+        $failureLines = array_values(array_filter(array_map('trim', $exec_output ?? []),
+            static fn(string $line): bool => $line !== '' && !str_starts_with($line, 'Fontconfig error')));
+        error_log('HOAKIT ERROR: ' . basename((string)$markdown_path_file) . " could not be converted to {$outputFormatKey} "
+            . "({$engine} exit {$return_var}). {$response['message']} Output: " . implode(' | ', array_slice($failureLines, -4)));
     }
 
     // Clean up temporary file if one was created (honor auto_cleanup_enabled flag)
@@ -3070,14 +3820,6 @@ $(document).ready(function() {
         'start_time' => date('Y-m-d H:i:s.u', $conversion_start_time),
         'end_time' => date('Y-m-d H:i:s.u', $conversion_end_time)
     ];
-
-    // Final cleanup before response
-    if (isset($lockFile) && file_exists($lockFile)) {
-        unlink($lockFile);
-        global $globalLockFile;
-        $globalLockFile = null; // Clear global to prevent double cleanup
-        log_debug_msg("Final lock cleanup completed");
-    }
 
     header('Content-Type: application/json');   // Set the content type to JSON
     ob_clean(); // Clear any previous output

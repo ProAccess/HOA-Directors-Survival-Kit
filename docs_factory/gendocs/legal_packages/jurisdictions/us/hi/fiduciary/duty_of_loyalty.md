@@ -1,0 +1,7 @@
+The duty of loyalty is simple to state and easy to breach inadvertently: put the association's interests ahead of our own. {ifThenElse(hasText(lowerCase(assn_type), "condo"), "Haw. Rev. Stat. § 514B-106(a) requires every officer and director to owe our association a fiduciary duty and the loyalty expected of a director of a Hawaii nonprofit corporation under chapter 414D.", "Haw. Rev. Stat. § 514B-106(a) holds condominium officers and directors to the loyalty standard of a Hawaii nonprofit corporation director under chapter 414D, and we follow that standard as sound practice.")} It binds every director, even one whose motives are beyond question.
+
+Conflicts arise more often than boards expect. Examples include a director whose company bids on our work, whose relative seeks a contract, who has a claim against the association, who is delinquent while the board sets collection policy, or whose {dwelling_type} is affected differently by a proposed rule.
+
+Disclose first, then abstain wherever impartiality could reasonably be questioned, and record both in the minutes. Before approving any transaction in which a director has an interest, confirm any procedure required by chapter 414D and our {docs_abbrev}.
+
+Loyalty also covers confidential information learned as a director, such as member financial details, executive session discussion, and legal advice. It is not ours to use or repeat. Association funds, property, and staff time serve association purposes only.

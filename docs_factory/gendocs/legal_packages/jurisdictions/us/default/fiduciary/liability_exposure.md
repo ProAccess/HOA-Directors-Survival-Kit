@@ -1,0 +1,7 @@
+Volunteer directors are generally well protected, and understanding the conditions of that protection is itself part of the job.
+
+Most states shield volunteer association directors who act in good faith, within the scope of their duties, and without willful or wanton misconduct. Many condition the shield on the association maintaining directors-and-officers liability insurance, sometimes in a statutory minimum amount tied to the number of units. We have {num_homes} separate interests, which is the figure that determines any such threshold.
+
+Exposure rarely arises from an honest judgment call. It arises from acting outside our authority, ignoring our {docs_abbrev} or a statute, deciding a matter under an undisclosed conflict, failing to address a known safety hazard, allowing insurance to lapse, or enforcing selectively. Fair-housing and discrimination claims and mishandled member records are also recurring sources.
+
+Concrete protective steps: confirm each year that our D&O policy is in force and understand its exclusions, since construction-defect, discrimination, and post-coverage claims are commonly excluded; review the indemnification provisions in our {ifThen(incorporated, "articles and ")}bylaws; disclose conflicts and recuse; and document the basis for consequential decisions. Confirm the volunteer-immunity and insurance requirements of {state}, and involve counsel before decisions involving litigation, employment, or major construction.

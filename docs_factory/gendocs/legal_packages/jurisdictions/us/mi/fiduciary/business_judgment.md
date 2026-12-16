@@ -1,0 +1,9 @@
+The business judgment rule protects directors who decide carefully, not casually. Under Michigan's Nonprofit Corporation Act (MCL 450.2541), directors and officers, including committee members, must act in good faith, with the care an ordinarily prudent person in a like position would use under similar circumstances, and in a manner they reasonably believe serves the corporation's best interests. One who meets that standard is not liable merely for having served. {ifThenElse(incorporated, "That standard applies to us directly.", "Because we are not incorporated, the Act does not govern us directly, but it is a sound benchmark.")}
+
+The standard rewards process, not outcome. Directors and officers may rely on information from fellow directors, officers, or employees they reasonably believe reliable and competent. They may also rely on attorneys, accountants, engineers, and other experts within their expertise, and on board committees they don't sit on but reasonably believe merit confidence. Reliance is unwarranted if a director knows something that undercuts it.
+
+A board that reviews the reserve study, gets competent bids, and records its reasoning is well positioned even if the roof fails early.
+
+{ifThen(incorporated, "Our articles may limit volunteer directors' personal liability for money damages or shift certain claims to the association, but only as the Act authorizes; counsel can confirm whether ours do. Breach claims must be filed within 3 years after they arise or 2 years after they were, or reasonably should have been, discovered, whichever comes first.")}
+
+As best practice, assume no protection for acts outside our authority, undisclosed conflicts, or disregard of our {docs_abbrev}. Before a consequential vote, ask what a careful board would want to know, get it, and record what we relied on.

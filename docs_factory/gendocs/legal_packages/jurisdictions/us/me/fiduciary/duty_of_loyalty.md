@@ -1,0 +1,9 @@
+The duty of loyalty is easy to state and easy to breach: put the association's interests ahead of our own.
+
+Disclose conflicts such as a director's company bidding on our work, a relative seeking a contract, a director's claim against us or delinquency while the board sets collection policy, or a rule affecting a director's {dwelling_type} differently.
+
+Disclose first, abstain wherever impartiality could reasonably be questioned, and record both in the minutes.
+
+{ifThenElse(incorporated, "Under Me. Rev. Stat. tit. 13-B, § 718, a conflict exists when a director or officer, or an entity in which they hold a material interest or serve as general partner, director, officer, or trustee, has a financial interest in a transaction. The transaction cannot be voided or create liability if it was fair when made or was approved, before or after the fact, with the material facts and interest disclosed or known. In a mutual benefit corporation, the board, a committee, or the members may approve. In a public benefit corporation, the board or a committee may approve only a fair and equitable transaction, and whoever claims fairness must prove it.", "Maine's nonprofit conflict-of-interest statute (Me. Rev. Stat. tit. 13-B, § 718) does not govern us directly, but its approach is sound practice. Treat any direct or indirect financial interest as a conflict, including one held through a business in which a director has a material interest or serves as general partner, director, officer, or trustee. Approve such a transaction only when it is fair and fully disclosed to the board.")}
+
+Confidential information, association funds, property, and staff time serve association purposes only.

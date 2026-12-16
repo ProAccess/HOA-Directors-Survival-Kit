@@ -1,0 +1,3 @@
+Our governing documents follow an order of precedence: applicable {state} law first, then our recorded {docs_name}, then {ifThen(incorporated, "our articles of incorporation, then ")}our bylaws, and finally our operating rules. A lower-ranked provision cannot override a higher one.{ifThen(hasText(assn_type, "condo"), " N.D. Cent. Code § 47-04.1-08 requires unit owners to comply strictly with our declaration, our bylaws, and the rules adopted under them.")}
+
+We cannot fix a {docs_abbrev} problem by adopting a rule. If a restriction we want conflicts with our recorded {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail. They never rewrite recorded covenants.

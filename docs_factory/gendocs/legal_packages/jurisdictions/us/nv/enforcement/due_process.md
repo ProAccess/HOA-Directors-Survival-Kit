@@ -1,0 +1,9 @@
+Before we impose a fine, suspend a privilege, or charge an owner for damage, that owner is entitled to fair process: notice of what is alleged and what is proposed, a real opportunity to respond, and a decision made under a consistent written procedure.
+
+Nevada anchors that expectation in NRS 116.31031. We may sanction an owner only after giving written notice of the alleged violation and an opportunity to be heard, and — where the violation does not pose an imminent threat to health, safety, or welfare — only after allowing a reasonable opportunity to cure. Our notice should identify the specific conduct alleged, the provision of our {docs_abbrev} or rules it violates, the sanction under consideration, the owner's right to a hearing, and the date, time, and place of that hearing. Because the statute also governs the amount of fines, the treatment of continuing violations, and the schedule of fines we must make available to owners, confirm the current figures and cure periods in NRS 116.31031 before issuing any notice rather than relying on an older fine schedule.
+
+NRS 116.31085 governs the hearing itself. The owner is entitled to attend the hearing on the alleged violation and to testify before we decide, and that hearing is held in executive session unless the owner requests an open hearing. We record the outcome in the minutes in a way that does not publicly identify the owner.
+
+Decide on what is actually in front of the board — the notice, the evidence, and the owner's response — not on recollection or unrelated prior complaints. Communicate the decision in writing, and keep the file complete.
+
+Consistency matters as much as procedure. Comparable violations should produce comparable outcomes, and any departure should have a documented reason recorded at the time we make it.

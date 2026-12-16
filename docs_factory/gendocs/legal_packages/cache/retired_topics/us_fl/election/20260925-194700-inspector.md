@@ -1,0 +1,9 @@
+Someone impartial must run the election. Depending on our documents and Florida law, the role may be called an inspector of elections, an election committee, or an administrator, but the function is the same: take custody of ballots, verify voter eligibility, resolve routine challenges, supervise the count, and report the result.
+
+Independence is the point. The person or committee running the election should not include a candidate, a director standing for election, or a spouse or household member of a candidate, and our manager, our accountant, a committee of non-candidate volunteers, or a professional election service can each be appropriate depending on the size and temperature of the race. Florida's community association statutes and the Division's election rules address who may handle ballots for {ifThenElse(hasText(assn_type, "Condo"), "condominium", "our type of")} associations, so confirm the current requirements before we appoint anyone.
+
+Define the duties in writing before appointment: who holds the ballots and where they are secured, how challenges are decided, who may observe the count, how a tie is resolved, and how results are certified and announced at the meeting.
+
+Ballots, envelopes, sign-in sheets, and proxies are association official records. Florida law sets minimum retention periods for those records and for our records generally, and members have inspection rights, so nothing should be discarded until the applicable period has run and any election challenge window has closed. Store them intact and unaltered, and log who accesses them.
+
+Where our {docs_abbrev} or bylaws impose stricter procedures than the statute — for example, a mandatory inspector, a specific certification form, or a longer retention period — follow our documents. When a race is contested or emotions are running high, engaging a neutral outside inspector is money well spent.

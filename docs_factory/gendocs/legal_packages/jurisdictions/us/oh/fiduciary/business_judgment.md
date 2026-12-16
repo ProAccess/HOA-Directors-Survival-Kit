@@ -1,0 +1,9 @@
+The business judgment rule protects directors who decide carefully, not directors who decide casually. {ifThenElse(incorporated, "As an Ohio nonprofit corporation, we are governed by Ohio Rev. Code § 1702.30, which", "Ohio Rev. Code § 1702.30 governs nonprofit corporations. Because we are not incorporated, it does not directly govern us, but it is a sound benchmark. It")} requires each director to act in good faith, in a manner the director reasonably believes to be in (or not opposed to) the association's best interests, and with the care an ordinarily prudent person would use in a similar position. Section 1702.341 imposes the same duties on officers.
+
+Ohio gives careful directors strong protection. A director may rely on reports from officers, employees, attorneys, accountants, other experts, and properly established board committees the director reasonably believes are competent. A breach must be proved by clear and convincing evidence. Personal liability for damages requires proof of deliberate intent to injure the association or reckless disregard of its best interests, unless the articles or regulations specifically opt out of that limit.
+
+The protection rewards process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof fails early. A hallway decision leaves no record.
+
+The protection has limits. Reliance on a report is not good faith if a director knows something that makes the report untrustworthy. As best practice, assume no protection for acts outside our authority, decisions tainted by an undisclosed conflict, or disregard of our {docs_abbrev} or a statute.
+
+Our working rule: before a consequential vote, ask what a careful board would want to know, obtain it, and record what we relied on{ifThen(incorporated, ". Also confirm that our articles and regulations have not opted out of the damages limit")}.

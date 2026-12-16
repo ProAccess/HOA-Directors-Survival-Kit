@@ -9,11 +9,12 @@ session_start();
 
 // Include configuration and security
 require_once('../config.php');
+require_once(__DIR__ . '/email.php'); // send_app_email() helper
 
 // Debug logging
 error_log("📧 Submit Template - Session data: " . json_encode([
     'login' => $_SESSION['login'] ?? 'not set',
-    'is_author_mode' => $_SESSION['is_author_mode'] ?? 'not set',
+    'is_author_mode' => hoaIsAuthorMode(),
     'author_id' => $_SESSION['author_id'] ?? 'not set',
     'uid' => $_SESSION['uid'] ?? 'not set'
 ]));
@@ -26,8 +27,8 @@ if (!isset($_SESSION['login']) || !$_SESSION['login']) {
     exit;
 }
 
-if (!isset($_SESSION['is_author_mode']) || !$_SESSION['is_author_mode']) {
-    error_log("❌ Submit Template - Auth failed: is_author_mode = " . ($_SESSION['is_author_mode'] ?? 'not set'));
+if (!hoaIsAuthorMode()) {
+    error_log("❌ Submit Template - Auth failed: is_author_mode = " . (hoaIsAuthorMode()));
     http_response_code(403);
     echo json_encode(['success' => false, 'message' => 'Author mode required']);
     exit;
@@ -44,6 +45,8 @@ if ($action !== 'submitTemplate') {
 
 $templateName = $_POST['templateName'] ?? '';
 $authorId = $_POST['authorId'] ?? '';
+require_once __DIR__ . '/publication_retirement.php';
+guardCatalogWritePaths([rtrim($path_authorfiles, '/') . '/' . (int)$authorId . '/templates/' . $templateName], $path_authorfiles, (int)$authorId);
 $publicationSuccess = ($_POST['publicationSuccess'] ?? 'false') === 'true';
 $publicationMessage = $_POST['publicationMessage'] ?? '';
 
@@ -96,7 +99,7 @@ $headers .= "X-Mailer: PHP/" . phpversion() . "\r\n";
 $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
 
 // Send email
-$success = mail($to, $subject, $message, $headers);
+$success = send_app_email($to, $subject, $message, $headers);
 
 if ($success) {
     // Log submission

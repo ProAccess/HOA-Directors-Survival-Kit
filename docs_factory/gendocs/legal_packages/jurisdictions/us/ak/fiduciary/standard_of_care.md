@@ -1,0 +1,5 @@
+Alaska's Common Interest Ownership Act requires our directors and officers, in performing their duties, to "exercise the care required of fiduciaries of the unit owners" (AS 34.08.330(a)). A fiduciary is someone trusted to look after other people's interests. The duty of care concerns how carefully we make decisions on our owners' behalf.
+
+As a best practice, we meet that standard by acting in good faith, with the diligence an ordinarily prudent person would use in a like position, and after reasonable inquiry. That means reading materials before meetings, attending consistently, and asking questions rather than deferring to the most confident voice. It also means understanding our budget and reserves well enough to spot an unaffordable proposal.
+
+Careful directors need not be experts. Relying in good faith on qualified engineers, attorneys, or reserve specialists is a sound way to exercise due care. So is recording in our minutes what information we considered. Read the statute alongside any standard stated in our {docs_abbrev} or bylaws.

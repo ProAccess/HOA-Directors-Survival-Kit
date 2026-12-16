@@ -1,3 +1,15 @@
+<?php
+require_once __DIR__ . '/../vendor/autoload.php';
+require_once __DIR__ . '/../docs_factory/utilities/documentation_guides.php';
+$documentationPermissionsError = false;
+try {
+    $documentationPermissions = documentationGuidePermissions($_SESSION);
+} catch (Throwable $error) {
+    error_log('Documentation menu authorization failed: ' . $error->getMessage());
+    $documentationPermissions = ['public' => true, 'author' => false, 'admin' => false];
+    $documentationPermissionsError = true;
+}
+?>
 <!DOCTYPE html>
 <!-- This comment line needed for bootstrap to work on mobile devices -->
 <html lang="en">
@@ -72,10 +84,37 @@
         <div class="collapse navbar-collapse" id="navbarSupportedContent1">
             <ul class="navbar-nav mr-auto">
                 <li class="nav-item"> <a class="nav-link" href="/index.php">Home</a> </li>
-                <li class="nav-item"> <a class="nav-link" href="/pages/pdfexamples.php">Example Documents</a> </li>
-                <li class="nav-item"> <a class="nav-link" href="/pages/profiler_form.php">Create Customized HOA Documents</a> </li>
-                <li class="nav-item"> <a class="nav-link" href="https://www.amazon.com/Homeowners-Association-Directors-Survival-Kit/dp/057804854X/ref=sr_1_1?ie=UTF8&qid=1492842729&sr=8-1&keywords=homeowners+association+directors+survival+kit" target="_blank">Buy</a> </li>
-                <li class="nav-item"> <a class="nav-link" href="/pages/contact.php">Contact</a> </li>
+                <!-- <li class="nav-item"> <a class="nav-link" href="/pages/pdfexamples.php">Example Documents</a> </li> -->
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" id="documentation-nav" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">How-To</a>
+                    <div class="dropdown-menu" aria-labelledby="documentation-nav">
+                        <?php foreach (documentationGuides() as $guideKey => $guide): ?>
+                            <?php if (!empty($documentationPermissions[$guide['access']])): ?>
+                                <a class="dropdown-item" href="/pages/documentation_download.php?guide=<?php echo rawurlencode($guideKey); ?>" target="_blank" rel="noopener noreferrer"><?php echo htmlspecialchars($guide['label'], ENT_QUOTES, 'UTF-8'); ?></a>
+                            <?php endif; ?>
+                        <?php endforeach; ?>
+                        <?php if ($documentationPermissionsError): ?>
+                            <span class="dropdown-item text-muted">Other guides temporarily unavailable</span>
+                        <?php endif; ?>
+                    </div>
+                </li>
+                <li class="nav-item"> <a class="nav-link" href="/pages/profiler_form.php">Create Documents</a> </li>
+                <li class="nav-item"> <a id="contact-nav-link" class="nav-link" href="/pages/contact.php?return_url=<?php echo htmlspecialchars(rawurlencode($_SERVER['REQUEST_URI'] ?? '/index.php'), ENT_QUOTES, 'UTF-8'); ?>">Contact</a> </li>
+                <script>
+                    (function() {
+                        const link = document.getElementById('contact-nav-link');
+
+                        function updateContext() {
+                            if (!window.hoaRequestUrl) return;
+                            const url = new URL(link.href);
+                            url.searchParams.delete('hoa_assn');
+                            link.href = window.hoaRequestUrl(url.href);
+                        }
+                        for (const event of ['pointerdown', 'click', 'auxclick', 'contextmenu']) {
+                            link.addEventListener(event, updateContext);
+                        }
+                    }());
+                </script>
             </ul>
 
             <?php
@@ -107,19 +146,12 @@
                     if (!isset($conn) || !($conn instanceof mysqli)) {
                         @include_once(__DIR__ . '/../hoa_kit_db.php');
                     }
-                    if (isset($conn) && ($conn instanceof mysqli)) {
-                        $uidForRole = (int)$_SESSION['uid'];
-                        $roleStmt = $conn->prepare('SELECT user_type FROM users WHERE uid = ? LIMIT 1');
-                        if ($roleStmt) {
-                            $roleStmt->bind_param('i', $uidForRole);
-                            if ($roleStmt->execute()) {
-                                $roleResult = $roleStmt->get_result();
-                                if ($roleResult && ($roleRow = $roleResult->fetch_assoc())) {
-                                    $_SESSION['user_type'] = (int)($roleRow['user_type'] ?? USER_TYPE_USER);
-                                    $_SESSION['is_admin'] = ($_SESSION['user_type'] === USER_TYPE_ADMIN) ? 1 : 0;
-                                }
-                            }
-                            $roleStmt->close();
+                    @require_once(__DIR__ . '/../vendor/autoload.php');
+                    if (isset($conn) && ($conn instanceof mysqli) && class_exists(\HOAKit\Db::class)) {
+                        $roleRow = \HOAKit\Db::fetchOne('SELECT user_type FROM users WHERE uid = ? LIMIT 1', [(int)$_SESSION['uid']]);
+                        if ($roleRow !== null) {
+                            $_SESSION['user_type'] = (int)($roleRow['user_type'] ?? USER_TYPE_USER);
+                            $_SESSION['is_admin'] = ($_SESSION['user_type'] === USER_TYPE_ADMIN) ? 1 : 0;
                         }
                     }
                 }
@@ -153,6 +185,7 @@
                         echo "<div class='dropdown-divider'></div>";
                         echo "<a class='dropdown-item' href='/pages/admin.php'><i class='fas fa-tachometer-alt'></i> Site Administration</a>";
                         echo "<a class='dropdown-item' href='/pages/admin_legal_packages.php'><i class='fas fa-balance-scale'></i> Legal Packages</a>";
+                        echo "<a class='dropdown-item' href='/pages/admin_forms.php'><i class='fas fa-edit'></i> Forms Editor</a>";
                         echo "<div class='dropdown-divider'></div>";
                         echo "<a class='dropdown-item' href='/pages/logout.php'>Logout</a>";
                         break;
@@ -170,3 +203,18 @@
         </div>
     </nav>
 </header>
+<?php if (!empty($_SESSION['dev_simulated_emails'])): ?>
+    <div class="container-fluid" style="padding-top: 10px;">
+        <?php foreach ($_SESSION['dev_simulated_emails'] as $simulatedEmail): ?>
+            <div class="alert alert-info alert-dismissible" style="font-family: monospace; font-size: 0.85em; white-space: pre-wrap;">
+                <button type="button" class="close" data-dismiss="alert">&times;</button>
+                <strong>&#128231; Dev mode - email simulated, not actually sent:</strong><br>
+                <strong>To:</strong> <?php echo htmlspecialchars($simulatedEmail['to']); ?><br>
+                <strong>Subject:</strong> <?php echo htmlspecialchars(mb_decode_mimeheader($simulatedEmail['subject']), ENT_QUOTES, 'UTF-8'); ?><br>
+                <strong>Body:</strong><br><?php echo htmlspecialchars($simulatedEmail['body']); ?>
+            </div>
+        <?php endforeach; ?>
+    </div>
+    <?php unset($_SESSION['dev_simulated_emails']); // Show once, then clear 
+    ?>
+<?php endif; ?>

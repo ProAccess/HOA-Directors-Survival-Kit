@@ -92,8 +92,7 @@ include_once("./docs_factory/config.php"); // Inlude globals;
                 </div>
                 <div class="col-md-5 col-lg-4">
                     <h3>Easily create your own Directors&#8216;, Committees&#8216; and Residents&#8216; handbooks</h3>
-                    <p id="triggerParachute">By effectively sharing the cost with many other homeowners associations, for a low, one-time cost, you can have the same proven management technologies used by successful business for your homeowners association.</p>
-                    <p>Stop having to <em>reinvent the wheel</em> and acquire essential operations
+                    <p id="triggerParachute">Stop having to <em>reinvent the wheel</em> and acquire essential operations
                         manuals embodying decades of experience.</p>
                     <p>Your purchase of the Homeowners Association Directors&#8216; Survival Kit truly will
                         be one of the most important investments your Association will ever make.

@@ -1,0 +1,11 @@
+We perform functions that resemble a small local government. We collect mandatory assessments, maintain shared property, adopt and enforce rules, and run elections. That resemblance explains why members expect procedural fairness from us rather than the discretion a private club might exercise.
+
+The comparison has limits, and they matter. We are not a government. Our authority comes entirely from our recorded {docs_name} and from state law, not from a charter or police power. We cannot regulate conduct our documents do not reach, spend assessments on purposes they do not authorize, or impose penalties our documents and state law do not permit.
+
+{ifThenElse(hasText(lowerCase(assn_type), "condo"), "Missouri's Uniform Condominium Act reflects both sides of this balance. Section 448.3-102 lets a condominium association, even if unincorporated, adopt rules, collect assessments, regulate the common elements, and levy fines, all subject to the provisions of the declaration. It permits fines only after notice and an opportunity to be heard, and only in reasonable amounts.", "Missouri's Uniform Condominium Act offers a useful model even though it governs condominiums rather than associations like ours. Section 448.3-102 makes a condominium association's powers subject to its declaration and permits fines only after notice and an opportunity to be heard, and only in reasonable amounts.")}
+
+The useful takeaway is a standard of conduct. Because our decisions affect members' homes and finances involuntarily, we should adopt the habits of good government even where a statute does not compel them. Those habits include adequate notice, meetings members may observe, decisions made on a record, consistent enforcement, and reasons that can be stated plainly.
+
+In practice, before imposing any fine, the board should confirm that our {docs_abbrev} authorize the rule. The board should then give the owner written notice of the violation, offer a hearing, and document the outcome.
+
+Where Missouri law imposes specific open-meeting, records-access, or due-process requirements, those requirements set the floor. Our {docs_abbrev} may set a higher one.

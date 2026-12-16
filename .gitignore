@@ -2,6 +2,7 @@
 .env
 .env.local
 .env.*.local
+.env.remote
 
 # TLS certs/keys (local MAMP PRO dev cert, never commit)
 certs/
@@ -32,6 +33,10 @@ certs/
 ######################
 *.log
 *.sql
+!migrations/0006_publication_retirements.sql
+!migrations/0007_ai_usage_audit.sql
+!migrations/0008_ai_usage_audit_coverage.sql
+!migrations/0009_publication_author_withdrawal.sql
 *.sqlite
 
 # OS generated files #
@@ -50,11 +55,15 @@ _Archived items/
  copy 
  copy.*
 /.Rhistory
-.Rmd
+*.Rmd
+!docs_factory/gendocs/render_check/render_check.Rmd
 ~$*.*
 *deprecated*.*
-Documentation
+Documentation/Construction_Notes/
+Documentation-Private/
+work-area/
 Debug log.txt
+*CPLAKE*.*
 
 # Additional patterns for test and copy files
 *copy*.php
@@ -67,17 +76,32 @@ Debug log.txt
 *copy*.docx
 * copy.*
 *exper*.php
-*nocopy*/
+*nocopy*
 Debug*.txt
 .vscode/
 _notes/
+*.bkp
 
 # All .DS_Store files recursively
 **/.DS_Store
 
+# Transient Jurisdiction Context Engine caches (regenerate themselves; no work is
+# lost by excluding them). Everything else under cache/ IS tracked on purpose --
+# ai_checks (AI review records), audit, source_evidence, discovery_runs and
+# grounding_overrides (human approval decisions) are all work product.
+docs_factory/gendocs/legal_packages/cache/source_discovery_progress/
+docs_factory/gendocs/legal_packages/cache/last_saved/
+docs_factory/gendocs/legal_packages/cache/dependency_index_*.json
+# Per-machine: this machine's AI account state, never another's.
+docs_factory/gendocs/legal_packages/cache/ai_account_status.json
+# One batch run's running spend against its limit; pruned after 30 days. Raises are kept in the audit log.
+docs_factory/gendocs/legal_packages/cache/spend_ledgers/
+*.lock
+
 # Backup and temporary files
 *.backup
 *.bak
+docs_factory/formfields.json.bak-*
 *.tmp
 ~*
 
@@ -105,3 +129,7 @@ html_dependencies_*
 
 # Cover builder generated assets (per-author/per-project output)
 docs_factory/authorfiles/*/templates/*/cover/
+docs_factory/authorfiles/*/templates/*/.shared-review.json
+
+# Large downloaded copy of the New Jersey Legislature statutes file (fetched on demand)
+docs_factory/gendocs/legal_packages/cache/statutes_nj/

@@ -1,43 +1,91 @@
 <?php
 
+require_once __DIR__ . '/utilities/request_context.php';
+initializeHoaRequestContext();
+
 $site_name = "Directors' Survival Kit"; // Name of site
 define('OUR_AUTHOR_ID', '1');  // Our own author ID for published templates
-$service_email = "service@proaccess.com"; // Service email
-$noreply_email = "no-reply@proaccess.com"; // No reply email
-$admin_email = "georgemarkle@icloud.com"; // Legacy contact/admin email (no longer used for role authorization).
+$service_email = "service@hoakit.org"; // Service email
+$noreply_email = "no-reply@hoakit.org"; // No reply email
+$contact_attachment_max_bytes = 6000000; // Combined unencoded contact attachments (6 MB).
+$contact_attachment_max_files = 4;
+$admin_email = "service@hoakit.org"; // Legacy contact/admin email (no longer used for role authorization).
 
 // Site globals used to set up the site and provide security.
 $app_version = "1.0.0"; // Version of the site
 $debug = false;   // Detailed technical debugging (Developer Mode)
 $verbose = false; // User-friendly status messages
 
-// Load .env file for environment configuration (local development and Docker)
-// When moving to Docker: copy the same .env to the server (keep it outside git)
-if (file_exists(__DIR__ . '/../.env')) {
+// Compose injects production settings; Apache must not read the root-owned .env.
+// Local installations without an injected production environment still load it.
+if (getenv('APP_ENV') !== 'production' && file_exists(__DIR__ . '/../.env')) {
+    if (!is_readable(__DIR__ . '/../.env')) {
+        throw new RuntimeException('Local environment configuration is not readable.');
+    }
+    $usesMampMysqlSocket = file_exists('/Applications/MAMP/tmp/mysql/mysql.sock');
     $lines = file(__DIR__ . '/../.env', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    if ($lines === false) {
+        throw new RuntimeException('Could not read local environment configuration.');
+    }
     foreach ($lines as $line) {
         if (strpos(trim($line), '#') === 0) continue;  // Skip comments
         if (strpos($line, '=') === false) continue;
         [$key, $val] = explode('=', $line, 2);
         $key = trim($key);
         $val = trim($val);
+        if ($usesMampMysqlSocket && str_starts_with($key, 'DB_')) continue;
         if ($key && !getenv($key)) {
             putenv("$key=$val");
         }
     }
 }
 
+// Set default timezone for application logging and report generation (defaults to America/Los_Angeles, env-overridable via APP_TIMEZONE or TZ).
+$default_timezone = trim((string)(getenv('APP_TIMEZONE') ?: getenv('TZ') ?: 'America/Los_Angeles'));
+if ($default_timezone !== '') {
+    date_default_timezone_set($default_timezone);
+}
+
+// R refuses to run Pandoc without HOME, and Debian's Apache start-up script (envvars)
+// unsets it, so web requests on the server have none. Programs PHP runs inherit this.
+if ((string)getenv('HOME') === '') {
+    putenv('HOME=' . sys_get_temp_dir());
+}
+
+// On macOS, rsvg-convert's text library (Pango) asks the CoreText font service by default.
+// MAMP's Apache is launched as root outside the login session and gets only system fonts
+// from that service, so every cover font in /Library/Fonts silently became Helvetica.
+// The fontconfig backend reads the font files directly, as the Linux server does.
+if (PHP_OS_FAMILY === 'Darwin' && (string)getenv('PANGOCAIRO_BACKEND') === '') {
+    putenv('PANGOCAIRO_BACKEND=fc');
+}
+
 // --- External binary paths (env-overridable for production/Docker; MAMP/Homebrew paths as fallback) ---
-// Resolution order: explicit env var -> `command -v` on PATH -> known install locations.
-// Set R_BIN/PANDOC_BIN/RSVG_BIN/GS_BIN in .env to override on hosts where none of this applies.
+// Resolution order: explicit env var -> PATH -> known install locations.
+// Set R_BIN/PANDOC_BIN/RSVG_BIN/GS_BIN/PDFTOPPM_BIN/PHP_CLI_BIN in .env to override on hosts where none of this applies.
+function findExternalBinaryOnPath(string $binaryName): string
+{
+    $path = getenv('PATH');
+    if ($path === false) {
+        return '';
+    }
+    foreach (explode(PATH_SEPARATOR, $path) as $directory) {
+        $candidate = ($directory === '' ? '.' : $directory) . DIRECTORY_SEPARATOR . $binaryName;
+        if (is_file($candidate) && is_executable($candidate)) {
+            return $candidate;
+        }
+    }
+    return '';
+}
+
 function resolveExternalBinary(string $envVar, string $binaryName, array $fallbackPaths): string
 {
     $envVal = trim((string)(getenv($envVar) ?: ''));
     if ($envVal !== '' && is_executable($envVal)) {
         return $envVal;
     }
-    $found = trim((string)@shell_exec('command -v ' . escapeshellarg($binaryName) . ' 2>/dev/null'));
-    if ($found !== '' && is_executable($found)) {
+    $found = findExternalBinaryOnPath($binaryName);
+    if ($found !== '') {
         return $found;
     }
     foreach ($fallbackPaths as $path) {
@@ -62,6 +110,59 @@ if (!defined('RSVG_BIN')) {
 }
 if (!defined('GS_BIN')) {
     define('GS_BIN', resolveExternalBinary('GS_BIN', 'gs', ['/opt/homebrew/bin/gs', '/usr/local/bin/gs', '/usr/bin/gs']));
+}
+// poppler's pdftotext reads statute PDFs in reading order; Ghostscript's txtwrite emits positioned word fragments.
+if (!defined('PDFTOTEXT_BIN')) {
+    define('PDFTOTEXT_BIN', resolveExternalBinary('PDFTOTEXT_BIN', 'pdftotext', ['/opt/homebrew/bin/pdftotext', '/usr/local/bin/pdftotext', '/usr/bin/pdftotext']));
+}
+if (!defined('PDFTOPPM_BIN')) {
+    define('PDFTOPPM_BIN', resolveExternalBinary('PDFTOPPM_BIN', 'pdftoppm', ['/opt/homebrew/bin/pdftoppm', '/usr/local/bin/pdftoppm', '/usr/bin/pdftoppm']));
+}
+// TeX for PDFs. TinyTeX comes first because it is what the server runs, pinned in
+// Dockerfile.web, and developer machines should match it (an older MacTeX may also be
+// installed). Set TEX_BIN_DIR in .env to choose another TeX's bin folder.
+if (!defined('TEX_BIN_DIR')) {
+    $texCandidates = [];
+    if (($texEnv = trim((string)(getenv('TEX_BIN_DIR') ?: ''))) !== '') {
+        $texCandidates[] = "$texEnv/pdflatex";
+    }
+    $texUserHome = function_exists('posix_getpwuid') ? (string)(posix_getpwuid(posix_geteuid())['dir'] ?? '') : '';
+    foreach (['/opt/TinyTeX', $texUserHome . '/Library/TinyTeX', $texUserHome . '/.TinyTeX'] as $tinyTex) {
+        $texCandidates = array_merge($texCandidates, glob($tinyTex . '/bin/*/pdflatex') ?: []);
+    }
+    $texCandidates[] = findExternalBinaryOnPath('pdflatex');
+    $texCandidates[] = '/Library/TeX/texbin/pdflatex';
+    $texBinDir = '';
+    foreach ($texCandidates as $candidate) {
+        if ($candidate !== '' && is_executable($candidate)) {
+            $texBinDir = dirname($candidate);
+            break;
+        }
+    }
+    define('TEX_BIN_DIR', $texBinDir);
+    unset($texCandidates, $texEnv, $texUserHome, $tinyTex, $candidate, $texBinDir);
+}
+
+/** Puts TEX_BIN_DIR first on PATH, so R, Pandoc, and tlmgr use the chosen TeX. */
+function useConfiguredTex(): void
+{
+    if (TEX_BIN_DIR === '') {
+        return;
+    }
+    $path = (string)(getenv('PATH') ?: '/usr/local/bin:/usr/bin:/bin');
+    if (!str_starts_with($path, TEX_BIN_DIR . ':')) {
+        putenv('PATH=' . TEX_BIN_DIR . ':' . $path);
+    }
+}
+// PHP_BINARY points at the web server under Apache/FPM, so a command-line PHP has to be found
+// the same way as any other external tool.
+if (!defined('PHP_CLI_BIN')) {
+    define('PHP_CLI_BIN', resolveExternalBinary('PHP_CLI_BIN', 'php', [
+        '/Applications/MAMP/bin/php/php8.4.17/bin/php',
+        '/usr/local/bin/php',
+        '/opt/homebrew/bin/php',
+        '/usr/bin/php',
+    ]));
 }
 
 // --- Protocol/hostname resolution (env-overridable for production) ---
@@ -92,6 +193,15 @@ function resolveAppProtocol(?string $host): string
 }
 
 // Cloudflare Turnstile (bot protection)
+if (!defined('APP_ENV')) {
+    define('APP_ENV', trim((string)(getenv('APP_ENV') ?: 'development')));
+}
+if (APP_ENV === 'development' && PHP_OS_FAMILY === 'Darwin'
+    && function_exists('posix_geteuid') && posix_geteuid() !== 0
+    && !is_dir((string)getenv('CATALOG_RETIREMENT_PRIVATE_DIR'))) {
+    require_once __DIR__ . '/utilities/local_housekeeping.php';
+    putenv('CATALOG_RETIREMENT_PRIVATE_DIR=' . LocalHousekeeping::defaultPrivateRoot());
+}
 if (!defined('TURNSTILE_SITE_KEY')) {
     define('TURNSTILE_SITE_KEY', trim((string)(getenv('TURNSTILE_SITE_KEY') ?: '')));
 }
@@ -99,7 +209,14 @@ if (!defined('TURNSTILE_SECRET_KEY')) {
     define('TURNSTILE_SECRET_KEY', trim((string)(getenv('TURNSTILE_SECRET_KEY') ?: '')));
 }
 if (!defined('TURNSTILE_ENABLED')) {
-    define('TURNSTILE_ENABLED', TURNSTILE_SITE_KEY !== '' && TURNSTILE_SECRET_KEY !== '');
+    // Skipped entirely in development so local/test logins and registration never need a Turnstile token.
+    define('TURNSTILE_ENABLED', APP_ENV !== 'development' && TURNSTILE_SITE_KEY !== '' && TURNSTILE_SECRET_KEY !== '');
+}
+
+if (!defined('SOURCE_SEARCH_TERM_BUDGET')) {
+    // How many curated search terms reach a source-discovery query. Lives here because the
+    // query builder and the guidance UI that reports the limit must never disagree.
+    define('SOURCE_SEARCH_TERM_BUDGET', 16);
 }
 if (!defined('TURNSTILE_DEBUG')) {
     $turnstile_debug_raw = strtolower(trim((string)(getenv('TURNSTILE_DEBUG') ?: '0')));
@@ -196,8 +313,15 @@ $user_type_role_options = getUserTypeRoleOptions();
 // AI verification (Phase 0 foundation)
 // -----------------------------------------------------------------------------
 $ai_provider = getenv('AI_PROVIDER') ?: "anthropic";
-$ai_model = getenv('AI_MODEL') ?: "claude-sonnet-4-6";
-$ai_legal_model = getenv('AI_LEGAL_MODEL') ?: "claude-opus-4-7";
+$ai_model = getenv('AI_MODEL') ?: "claude-sonnet-5";
+$ai_legal_model = getenv('AI_LEGAL_MODEL') ?: "claude-opus-5";
+// Retrieval-grounded source discovery is a search-and-verify task (formulate a
+// query, read a page, report the citation it declares), not the kind of deep
+// legal drafting $ai_legal_model is reserved for — and the deterministic
+// section-containment test, not the model, is what actually verifies the result.
+// Defaults to the standard model rather than the legal specialist so a 50-state
+// sweep isn't paying Opus rates for what Sonnet/Haiku-tier reasoning already covers.
+$ai_discovery_model = getenv('AI_DISCOVERY_MODEL') ?: $ai_model;
 $ai_model_strategy = strtolower(trim((string)(getenv('AI_MODEL_STRATEGY') ?: 'latest_family')));
 if ($ai_model_strategy !== 'latest_family' && $ai_model_strategy !== 'configured') {
     $ai_model_strategy = 'configured';
@@ -216,8 +340,8 @@ $ai_default_schedule = "annual_jan_1";
 
 // Governing insert overlay refresh budget:
 // 0  => cache-first (default, fastest)
-// >0 => live-refresh first N contextTopic() evaluations per run
-// -1 => live-refresh all contextTopic() evaluations per run
+// >0 => live-refresh first N adaptiveTopic() evaluations per run
+// -1 => live-refresh all adaptiveTopic() evaluations per run
 $overlay_refresh_budget_default = (int)(getenv('OVERLAY_REFRESH_BUDGET_DEFAULT') ?: 0);
 if ($overlay_refresh_budget_default < -1) {
     $overlay_refresh_budget_default = -1;
@@ -241,6 +365,376 @@ $legal_check_auto_apply = [
     'previous_text_short_threshold' => (int)(getenv('LEGAL_CHECK_AUTO_APPLY_PREV_TEXT_SHORT_THRESHOLD') ?: 5),
 ];
 
+// Below this AI rating, a source linked to a topic is a lead (typically a chapter landing page), not coverage,
+// unless a person ticks it in the source's Review panel.
+if (!defined('SOURCE_TOPIC_MIN_CONFIDENCE')) define('SOURCE_TOPIC_MIN_CONFIDENCE', 0.5);
+
+// Source review scheduling policy:
+// - Verification during the configured end-of-year window (default Oct 1 through
+//   shortly after Jan 1) counts for the upcoming Jan 1 cycle.
+// - Verification outside the window keeps the next upcoming Jan 1 due date.
+// This helps prevent a mid-year verification from skipping the year-end legal
+// update cycle.
+$source_review_schedule = [
+    'auto_set_next_review_due_on_verify' => strtolower(trim((string)(getenv('SOURCE_REVIEW_AUTO_SET_DUE_ON_VERIFY') ?: '1'))) !== '0',
+    'anchor_month' => (int)(getenv('SOURCE_REVIEW_ANCHOR_MONTH') ?: 1),
+    'anchor_day' => (int)(getenv('SOURCE_REVIEW_ANCHOR_DAY') ?: 1),
+    'window_start_month' => (int)(getenv('SOURCE_REVIEW_WINDOW_START_MONTH') ?: 10),
+    'window_start_day' => (int)(getenv('SOURCE_REVIEW_WINDOW_START_DAY') ?: 1),
+    'post_anchor_grace_days' => (int)(getenv('SOURCE_REVIEW_POST_ANCHOR_GRACE_DAYS') ?: 45),
+];
+
+if ($source_review_schedule['anchor_month'] < 1 || $source_review_schedule['anchor_month'] > 12) {
+    $source_review_schedule['anchor_month'] = 1;
+}
+if ($source_review_schedule['anchor_day'] < 1 || $source_review_schedule['anchor_day'] > 31) {
+    $source_review_schedule['anchor_day'] = 1;
+}
+if ($source_review_schedule['window_start_month'] < 1 || $source_review_schedule['window_start_month'] > 12) {
+    $source_review_schedule['window_start_month'] = 10;
+}
+if ($source_review_schedule['window_start_day'] < 1 || $source_review_schedule['window_start_day'] > 31) {
+    $source_review_schedule['window_start_day'] = 1;
+}
+if ($source_review_schedule['post_anchor_grace_days'] < 0) {
+    $source_review_schedule['post_anchor_grace_days'] = 0;
+}
+
+// AI source discovery admission policy.
+//
+// WHAT ACTUALLY GATES ADMISSION (verified against the live discovery loop, 2026-09-13):
+//   1. The cited section must be present on the retrieved page. This is UNCONDITIONAL —
+//      there is deliberately no switch for it. A candidate that fails is skipped, and the
+//      next candidate is tried. It also subsumes reachability, since a page that cannot be
+//      fetched cannot be shown to contain the section, and it rejects bills and session
+//      laws, which are changes to the law rather than the law of record.
+//   2. HTTPS, via 'require_https_url' below.
+// 'verify_topic_match' is NOT a gate: it reads the fetched section text and flags a source
+// whose text does not address the topic (coverage 'partial'), but never rejects it.
+// Authority is NOT a global switch. Candidates are ordered official-host-first, so an
+// official source is always tried before a commercial one (Justia, Cornell LII), and the
+// tier that won is recorded as 'official' or 'secondary' so it stays visible downstream.
+// To force a single jurisdiction onto non-official sources, set
+// source_discovery.authority_preference = "secondary_only" in that jurisdiction's
+// rules.json; see jurisdictionAuthorityPreference() in legal_maint.php.
+//
+// There is deliberately NO confidence threshold here. Self-reported confidence was measured
+// on 2026-09-13 not to predict correctness: regime probes reported 0.90-0.92 on four citations
+// that were all unreachable, and evidence-stage records only ever took two values (0.9 / 0.3).
+// A floor on it was removed rather than lowered, so no setting can reintroduce a gate on a
+// signal that does not discriminate. Rule 1 above replaced it: a fact about the page.
+$source_discovery_policy = [
+    'require_https_url' => strtolower(trim((string)(getenv('SOURCE_DISCOVERY_REQUIRE_HTTPS_URL') ?: '1'))) !== '0',
+    // One extra small AI call per admitted source, reusing the page excerpt already fetched
+    // for the containment test, to confirm the section actually addresses the topic.
+    // Set to 0 to skip it and rely on the model's unread governs_topic self-report instead.
+    'verify_topic_match' => strtolower(trim((string)(getenv('SOURCE_DISCOVERY_VERIFY_TOPIC_MATCH') ?: '1'))) !== '0',
+    'request_timeout_secs' => (int)(getenv('SOURCE_DISCOVERY_REQUEST_TIMEOUT_SECS') ?: 20),
+    // When a search would make no paid searches (everything covered or already answered),
+    // the previous results are shown instead if that run covered the exact same
+    // jurisdictions/topics within this many hours. 0 never shows them.
+    'recent_search_reuse_window_hours' => (int)(getenv('SOURCE_DISCOVERY_RECENT_SEARCH_REUSE_WINDOW_HOURS') ?: 24),
+
+    // Safety limits on reading whole documents (a state's chapters read section by section) during a source search.
+    // They are guards against a runaway, not budgets: set far above normal use (the largest state's whole backlog was
+    // 472 section readings on 2026-10-02), so reaching either is unusual. When a run does reach one, the results panel
+    // says so in a red box naming the state and what was left, and the audit log records it. Raise a limit if that appears.
+    // Section readings one run may make in one state; the rest waits for the next run.
+    'document_read_sections_per_state' => (int)(getenv('SOURCE_DISCOVERY_DOCUMENT_SECTIONS_PER_STATE') ?: 2000),
+    // Approximate dollars one run may spend reading documents across every state in it (estimated, not billed).
+    'document_read_run_budget_usd' => (float)(getenv('SOURCE_DISCOVERY_DOCUMENT_RUN_BUDGET_USD') ?: 300),
+
+    // Retrieval-grounded discovery: the model runs a real web search and each proposed
+    // page must pass the deterministic cited-section containment test before it can be
+    // admitted. web_search_20250305 = basic; web_search_20260209+ filters results before
+    // they reach the context window, which is where most of the cost of this flow lives.
+    'web_search_tool_version' => trim((string)(getenv('SOURCE_DISCOVERY_WEB_SEARCH_TOOL_VERSION') ?: 'web_search_20260209')),
+    // Anthropic's own guidance: simple factual lookups typically need 1-3 searches.
+    // A hard jurisdiction (no clean official section-level page) doesn't succeed with
+    // more attempts either — it just spends more reading unhelpful pages into context,
+    // which is the dominant cost driver, not the per-search fee. Confirmed empirically:
+    // us/nv succeeded in 3; us/co exhausted 5 and still only found a bill, not the
+    // codified statute — extra budget bought no better outcome there.
+    'max_searches_per_topic' => (int)(getenv('SOURCE_DISCOVERY_MAX_SEARCHES_PER_TOPIC') ?: 3),
+    // How many returned pages to fetch and section-test before giving up on a topic.
+    // Raised from 5 to 8 on 2026-09-22. Unlike max_searches_per_topic above, these are
+    // plain fetches, not AI turns: the extra attempts cost time and host pacing, not
+    // tokens or search fees. Candidates are ordered official-first, so the extra slots
+    // are spent on publisher mirrors after the official pages have had their turn.
+    'max_candidates_per_topic' => (int)(getenv('SOURCE_DISCOVERY_MAX_CANDIDATES_PER_TOPIC') ?: 8),
+    // One extra search per JURISDICTION (not per topic) when a topic cannot be verified,
+    // asking whether any code publisher carries this state's law. Bounded by a recorded
+    // outcome: success writes the gate, failure is recorded as settled and never retried.
+    // Mirror URLs cannot be constructed instead - 7 hand-built candidates across two states
+    // returned 0 hits on 2026-09-22.
+    'publisher_fallback_enabled' => (getenv('SOURCE_DISCOVERY_PUBLISHER_FALLBACK') ?: '1') !== '0',
+    // A search turn runs several provider-side searches and reads the results, so it
+    // takes minutes, not the seconds the recall-based path needed.
+    'web_search_timeout_secs' => (int)(getenv('SOURCE_DISCOVERY_WEB_SEARCH_TIMEOUT_SECS') ?: 300),
+    // When a subject may be searched again after an answer only a change in the law can alter
+    // ("no law governs this", "not governed here", "no section found addresses it"): the next of
+    // these month-day dates. Most states' new laws take effect January 1 or July 1; Texas's
+    // usual September 1 waits until January 1. Comma-separated MM-DD.
+    'law_change_recheck_dates' => array_values(array_filter(
+        array_map('trim', explode(
+            ',',
+            (string)(getenv('SOURCE_DISCOVERY_LAW_CHANGE_RECHECK_DATES') ?: '01-01,07-01')
+        )),
+        static fn(string $d): bool => (bool)preg_match('/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/', $d)
+    )),
+];
+if ($source_discovery_policy['web_search_timeout_secs'] < 60) {
+    $source_discovery_policy['web_search_timeout_secs'] = 60;
+}
+if ($source_discovery_policy['max_searches_per_topic'] < 1) {
+    $source_discovery_policy['max_searches_per_topic'] = 1;
+} elseif ($source_discovery_policy['max_searches_per_topic'] > 10) {
+    $source_discovery_policy['max_searches_per_topic'] = 10;
+}
+if ($source_discovery_policy['max_candidates_per_topic'] < 1) {
+    $source_discovery_policy['max_candidates_per_topic'] = 1;
+} elseif ($source_discovery_policy['max_candidates_per_topic'] > 20) {
+    $source_discovery_policy['max_candidates_per_topic'] = 20;
+}
+
+// Reading and re-checking the pages behind saved sources. Free: no AI and no searches.
+//
+// 'fetch_timeout_secs' was an undocumented 12 buried in fetchUrlDocument(), and it caused a
+// real false failure on 2026-09-20: Utah's 110KB chapter PDF overran it on the day's first,
+// cold read while the next four sources on the SAME url passed in about a second each. The
+// value now lives here, and a read that overruns is retried once at the larger budget below
+// before anything is reported against the source.
+//
+// Change detection costs nothing extra because screening already fetches the page and
+// extracts the cited section: the hash comparison is a step we simply were not taking.
+// Whitespace and boilerplate churn constantly on legislature sites, so a differing hash is
+// NOT reported on its own - the stored passage and the new one are compared as normalized
+// text, and only a difference of at least 'change_min_word_delta' words is treated as the
+// law having moved. Below that the baseline is refreshed silently, because reporting a
+// reflowed line as a legal change teaches operators to ignore the alert that matters.
+$source_validation_policy = [
+    'fetch_timeout_secs' => (int)(getenv('SOURCE_VALIDATION_FETCH_TIMEOUT_SECS') ?: 20),
+    'fetch_retry_timeout_secs' => (int)(getenv('SOURCE_VALIDATION_FETCH_RETRY_TIMEOUT_SECS') ?: 45),
+    // Per URL, and across all of a source's URLs. The excerpt is the cited section, not the
+    // whole page, so these bound what is stored as proof and what is sent to a model.
+    'excerpt_chars_per_url' => (int)(getenv('SOURCE_VALIDATION_EXCERPT_CHARS_PER_URL') ?: 4000),
+    'excerpt_chars_total' => (int)(getenv('SOURCE_VALIDATION_EXCERPT_CHARS_TOTAL') ?: 8000),
+    // Seconds between requests to one host, enforced across every process.
+    'host_pacing_secs' => (float)(getenv('SOURCE_VALIDATION_HOST_PACING_SECS') ?: 0.4),
+    'change_detection_enabled' => strtolower(trim((string)(getenv('SOURCE_VALIDATION_CHANGE_DETECTION_ENABLED') ?: '1'))) !== '0',
+    'change_min_word_delta' => (int)(getenv('SOURCE_VALIDATION_CHANGE_MIN_WORD_DELTA') ?: 3),
+    // A site that does not answer says nothing about the law, so silence never overturns a
+    // source whose page last proved out within this many days. After it, three unanswered
+    // screenings in a row are also needed. A page that answers and lacks the section, or is
+    // gone (404), is still reported at once: that is evidence, silence is not.
+    'unanswered_grace_days' => (int)(getenv('SOURCE_VALIDATION_UNANSWERED_GRACE_DAYS') ?: 90),
+    // 'Check Source Health' re-reads a page that last passed only after this many days, and
+    // reuses the relevance result while no source or page text has changed since it ran.
+    // Pages that never passed are always read. Statutes change on fixed effective dates, so a
+    // monthly re-read still catches an amendment long before the year-end review.
+    'rescreen_after_days' => (int)(getenv('SOURCE_VALIDATION_RESCREEN_AFTER_DAYS') ?: 30),
+    // Stamped on a source each time its pages are screened. A page that passed under an older number is read again by
+    // 'Check Source Health' whatever its age, so an improvement to screening reaches sources already marked ok instead of
+    // waiting for them to fall due. Raise it whenever screening can judge a page differently than before; it is code, not
+    // a setting, which is why it is not read from the environment.
+    //   1  the original screening (sources never stamped count as 1)
+    //   2  2026-10-13: bills and session laws recognised from the whole page, and by the AI reader's bill-first prompt
+    'screening_version' => 2,
+];
+if ($source_validation_policy['fetch_timeout_secs'] < 5) {
+    $source_validation_policy['fetch_timeout_secs'] = 5;
+}
+if ($source_validation_policy['fetch_retry_timeout_secs'] < $source_validation_policy['fetch_timeout_secs']) {
+    $source_validation_policy['fetch_retry_timeout_secs'] = $source_validation_policy['fetch_timeout_secs'];
+}
+if ($source_validation_policy['excerpt_chars_per_url'] < 500) {
+    $source_validation_policy['excerpt_chars_per_url'] = 500;
+}
+if ($source_validation_policy['excerpt_chars_total'] < $source_validation_policy['excerpt_chars_per_url']) {
+    $source_validation_policy['excerpt_chars_total'] = $source_validation_policy['excerpt_chars_per_url'];
+}
+if ($source_validation_policy['host_pacing_secs'] < 0.0) {
+    $source_validation_policy['host_pacing_secs'] = 0.0;
+}
+if ($source_validation_policy['change_min_word_delta'] < 1) {
+    $source_validation_policy['change_min_word_delta'] = 1;
+}
+if ($source_validation_policy['unanswered_grace_days'] < 0) {
+    $source_validation_policy['unanswered_grace_days'] = 0;
+}
+if ($source_validation_policy['rescreen_after_days'] < 0) {
+    $source_validation_policy['rescreen_after_days'] = 0;
+}
+
+// Curated search-term list size. Separate from SOURCE_SEARCH_TERM_BUDGET above, which caps
+// how many terms reach the query: a list may hold fewer than the budget, never more, so
+// raising the budget alone does not lengthen lists.
+if (!defined('SEED_MIN_TERMS')) {
+    define('SEED_MIN_TERMS', max(1, (int)(getenv('SOURCE_SEARCH_TERM_MIN') ?: 4)));
+}
+if (!defined('SEED_MAX_TERMS')) {
+    define('SEED_MAX_TERMS', min(SOURCE_SEARCH_TERM_BUDGET, max(SEED_MIN_TERMS, (int)(getenv('SOURCE_SEARCH_TERM_MAX') ?: 12))));
+}
+
+
+//
+// Every rule below contributes to one accumulated blocker list; a jurisdiction is eligible
+// only when that list is empty. No rule short-circuits, so none of them "fires first".
+//
+// 'min_confidence' applies ONLY to claims carrying a bootstrap_confidence, meaning claims an
+// AI proposed, and only while their proof does not verify: a passage found word-for-word on
+// the cited page outranks the model's opinion of it. A hand-authored claim never had a score
+// and is judged on corroboration alone.
+// The threshold is deliberately low. Measured against real California runs, self-reported
+// confidence did not separate good answers from bad: one run reported 0.90-0.92 on four
+// citations that were all unreachable, while the run that produced three sound citations
+// reported 0.80-0.90. It discriminated only at the low end, on an honest 0.25 from a probe
+// that found nothing, so the threshold is set to catch an admitted non-answer rather than to
+// pretend 0.75-vs-0.85 means something.
+//
+// The rules that do the real work are corroboration: evidence must exist and its quotes must
+// still verify against the live statute. Set min_confidence to 0 to rely on corroboration
+// alone.
+//
+// There is deliberately no official-host requirement. Source discovery already settled that
+// question the other way - authority is a PREFERENCE, official tried first, a secondary
+// publisher accepted only when no official page proves out, and the winning tier recorded as
+// `authority_tier`. A veto here contradicted that and made the states whose own legislatures
+// publish unreadable pages (co, tx) permanently unratifiable even once their statutes were
+// verified word-for-word on a readable mirror.
+$regime_auto_ratify = [
+    'min_confidence' => (float)(getenv('REGIME_AUTO_RATIFY_MIN_CONFIDENCE') ?: 0.5),
+    'require_evidence' => strtolower(trim((string)(getenv('REGIME_AUTO_RATIFY_REQUIRE_EVIDENCE') ?: '1'))) !== '0',
+    'block_on_range_disagreement' => strtolower(trim((string)(getenv('REGIME_AUTO_RATIFY_BLOCK_ON_RANGE_DISAGREEMENT') ?: '1'))) !== '0',
+];
+if ($regime_auto_ratify['min_confidence'] < 0.0) {
+    $regime_auto_ratify['min_confidence'] = 0.0;
+} elseif ($regime_auto_ratify['min_confidence'] > 1.0) {
+    $regime_auto_ratify['min_confidence'] = 1.0;
+}
+if ($source_discovery_policy['request_timeout_secs'] < 5) {
+    $source_discovery_policy['request_timeout_secs'] = 5;
+}
+if ($source_discovery_policy['recent_search_reuse_window_hours'] < 0) {
+    $source_discovery_policy['recent_search_reuse_window_hours'] = 0;
+}
+
+// Rates used to show an approximate running cost during long operations.
+// THESE ARE ESTIMATES ONLY and must be checked against current published provider
+// pricing — they are not billing figures and will drift as rates change. Displayed
+// costs are always labelled as approximate for this reason.
+//
+// Rates are per model tier because a single flat rate misreports badly once one
+// operation runs on a different model than another: discovery defaults to the
+// standard model while synthesis uses the legal specialist, and they differ by an
+// order of magnitude. Tiers are matched by substring against the model id, so dated
+// variants ("claude-haiku-5-0-20260115") resolve to the same row as the family.
+//
+// Checked against the published pricing table on 2026-10-02. The first matching tier wins, so a narrower name must
+// come before the family it belongs to: Sonnet 5 and 5.5 ($2/$10) before Sonnet 4.x ($3/$15), Opus 5.5 ($4/$20)
+// before the other current Opus models ($5/$25). Until then Sonnet 5.5 was costed at the 4.x rate, 50% too high.
+$ai_cost_estimates = [
+    'tiers' => [
+        'opus-5-5' => ['per_million_input_usd' => 4.0, 'per_million_output_usd' => 20.0],
+        'opus' => ['per_million_input_usd' => 5.0, 'per_million_output_usd' => 25.0],
+        'sonnet-5' => ['per_million_input_usd' => 2.0, 'per_million_output_usd' => 10.0],
+        'sonnet' => ['per_million_input_usd' => 3.0, 'per_million_output_usd' => 15.0],
+        'haiku' => ['per_million_input_usd' => 1.0, 'per_million_output_usd' => 5.0],
+    ],
+    // Used when the model is unknown or unrecognised. Deliberately the most expensive
+    // tier: an over-estimate prompts a check, an under-estimate invites a surprise bill.
+    'default' => [
+        'per_million_input_usd' => (float)(getenv('AI_COST_PER_MILLION_INPUT_USD') ?: 15.0),
+        'per_million_output_usd' => (float)(getenv('AI_COST_PER_MILLION_OUTPUT_USD') ?: 75.0),
+    ],
+    'per_web_search_usd' => (float)(getenv('AI_COST_PER_WEB_SEARCH_USD') ?: 0.01),
+];
+
+// Spending limit for one 'Process Selected Jurisdictions' batch run, in approximate US dollars.
+//
+// A batch can carry many jurisdictions through several paid steps (searching for sources, reading documents already
+// on file, comparing matching sections, the automatic fixes, drafting Adaptive Topics), one request per state and
+// step, so no single step can see what the whole run has cost. Every AI call the batch makes is counted against this
+// limit, estimated at the rates in $ai_cost_estimates above: an estimate, not a bill.
+//
+// When the estimate reaches the limit, the batch stops sending AI requests. Steps under way stop cleanly, as they do
+// for Stop, so nothing refused is recorded as an answer, and everything found so far is kept. The page then asks how
+// much more to allow, offering this amount (the admin may type another, up to BATCH_SPEND_STEP_MAX_USD below); Cancel
+// leaves the run paused, and 'Resume' asks the same question. The state that was interrupted is picked up again from
+// its start; its finished steps are skipped or cheap the second time. A call already under way when the limit is
+// reached completes, so a run can end slightly above it.
+//
+// Searches and drafting started outside a batch are not counted here. 0 turns the limit off (spending is still counted).
+$max_batch_dollar_limit = max(0.0, (float)(getenv('MAX_BATCH_DOLLAR_LIMIT') !== false ? getenv('MAX_BATCH_DOLLAR_LIMIT') : 200));
+// When a run reaches its limit, the admin may type how much more to allow (offered as $max_batch_dollar_limit). This
+// caps one such entry, so a mistyped extra zero cannot authorise a fortune; a larger total is reached by continuing again.
+if (!defined('BATCH_SPEND_STEP_MAX_USD')) define('BATCH_SPEND_STEP_MAX_USD', (float)(getenv('BATCH_SPEND_STEP_MAX_USD') ?: 1000));
+
+// Automatic follow-up: when the Jurisdiction Sources table has worked out each state's 'Next step', states whose step the
+// software can do itself are run without a click, one at a time, in the same run as 'Run Next Steps for Selected'
+// (progress, Pause and Stop in 'Setup & Maintenance'). A step that needs a person is never started, and Adaptive Topics
+// are never drafted. Each state is run once for the same set of reasons: if the step is still owed afterwards it stays
+// listed for a person instead of being run again on every page load. Accepts on/off, true/false, yes/no, 1/0.
+//   health_checks            'Run Check Source Health' (and the screening it needs) starts by itself
+//   missing_source_searches  'Search for missing sources' also runs, in states whose sources are settled; usually the
+//                            largest spend, so it has its own switch
+//   spend_limit_usd          what one page load's automatic run may spend in all, across states; 0 stops automatic runs
+//   once_daily               at most one automatic run per calendar day, shared by all admins (server timezone)
+//   jurisdictions            which jurisdictions it may run in, by key prefix ('us' covers us/ca, us/tx...); a comma list,
+//                            e.g. AUTO_FOLLOW_UP_JURISDICTIONS=us,ca. Others keep their 'Next step' button for a person.
+// A jurisdiction with no sources on file is never run automatically: its step is setting the jurisdiction up (paid searches
+// for its governing acts), not following up on work already done.
+$auto_follow_up_policy = [
+    'health_checks' => filter_var(getenv('AUTO_FOLLOW_UP_HEALTH_CHECKS') ?: 'on', FILTER_VALIDATE_BOOLEAN),
+    'missing_source_searches' => filter_var(getenv('AUTO_FOLLOW_UP_MISSING_SOURCE_SEARCHES') ?: 'on', FILTER_VALIDATE_BOOLEAN),
+    'once_daily' => filter_var(getenv('AUTO_FOLLOW_UP_ONCE_DAILY') !== false ? getenv('AUTO_FOLLOW_UP_ONCE_DAILY') : 'on', FILTER_VALIDATE_BOOLEAN),
+    'spend_limit_usd' => max(0.0, (float)(getenv('AUTO_FOLLOW_UP_SPEND_LIMIT_USD') !== false ? getenv('AUTO_FOLLOW_UP_SPEND_LIMIT_USD') : 10)),
+    'jurisdictions' => array_values(array_filter(array_map(
+        static fn(string $p): string => strtolower(trim($p, " \t/")),
+        explode(',', (string)(getenv('AUTO_FOLLOW_UP_JURISDICTIONS') ?: 'us'))
+    ))),
+];
+if ($max_batch_dollar_limit > 0 && $auto_follow_up_policy['spend_limit_usd'] > $max_batch_dollar_limit) {
+    $auto_follow_up_policy['spend_limit_usd'] = $max_batch_dollar_limit;
+}
+
+// Reader problems (reader_doctor.php) can be sent to GitHub as an issue, for a developer or a coding agent to fix. Off
+// unless READER_GITHUB_ISSUES=on in .env: with it off the "Open a GitHub issue" button is not shown and nothing is sent,
+// even when GITHUB_ISSUE_TOKEN and GITHUB_ISSUE_REPO are set. Everything else about reader problems works either way,
+// including "Download report", which gives the same report as a file. Accepts on/off, true/false, yes/no, 1/0.
+if (!defined('READER_GITHUB_ISSUES_ENABLED')) {
+    define('READER_GITHUB_ISSUES_ENABLED', filter_var(getenv('READER_GITHUB_ISSUES') ?: 'off', FILTER_VALIDATE_BOOLEAN));
+}
+
+// The AI excerpt reader (ai_excerpt.php) decides where a cited section starts and ends on a source page, after the
+// code's own reader has found it. On by default: a pilot found the code's excerpt wrong on about a third of sources,
+// and the AI right on every page tested, for about 2 cents a source, paid once (its quotes are kept and found again for
+// free). Set AI_EXCERPT_READER=off to use the code's excerpts only. AI_EXCERPT_MODEL picks the model.
+if (!defined('AI_EXCERPT_READER_ENABLED')) {
+    define('AI_EXCERPT_READER_ENABLED', filter_var(getenv('AI_EXCERPT_READER') ?: 'on', FILTER_VALIDATE_BOOLEAN));
+}
+if (!defined('AI_EXCERPT_MODEL')) {
+    define('AI_EXCERPT_MODEL', trim((string)(getenv('AI_EXCERPT_MODEL') ?: 'claude-haiku-5')));
+}
+
+// Jurisdiction table indicator thresholds: whether source coverage (Src) is substantial
+// enough to generate a jurisdiction-aligned document version, and the matched-source
+// share at which the Authority gauge turns green (below it stays neutral gray).
+$jurisdiction_alignment_indicator = [
+    'green_min_ratio' => (float)(getenv('JURISDICTION_ALIGNMENT_GREEN_MIN_RATIO') ?: 0.40),
+    'dark_gray_below_ratio' => (float)(getenv('JURISDICTION_ALIGNMENT_DARK_GRAY_BELOW_RATIO') ?: 0.40),
+    'light_gray_below_ratio' => (float)(getenv('JURISDICTION_ALIGNMENT_LIGHT_GRAY_BELOW_RATIO') ?: 0.20),
+    'very_light_gray_below_ratio' => (float)(getenv('JURISDICTION_ALIGNMENT_VERY_LIGHT_GRAY_BELOW_RATIO') ?: 0.10),
+    'authority_green_min_ratio' => (float)(getenv('JURISDICTION_AUTHORITY_GREEN_MIN_RATIO') ?: 0.67),
+];
+foreach ($jurisdiction_alignment_indicator as $alignmentKey => $alignmentValue) {
+    if ($alignmentValue < 0.0) {
+        $jurisdiction_alignment_indicator[$alignmentKey] = 0.0;
+    } elseif ($alignmentValue > 1.0) {
+        $jurisdiction_alignment_indicator[$alignmentKey] = 1.0;
+    }
+}
+
 if ($legal_check_auto_apply['min_confidence_default'] < 0) {
     $legal_check_auto_apply['min_confidence_default'] = 0.0;
 } elseif ($legal_check_auto_apply['min_confidence_default'] > 1) {
@@ -259,6 +753,34 @@ if ($legal_check_auto_apply['previous_text_short_threshold'] < 0) {
     $legal_check_auto_apply['previous_text_short_threshold'] = 0;
 }
 
+// Legal synthesis cache reuse policy. Normal Generate should preserve small human edits;
+// Force regenerate remains the explicit override for a new AI draft.
+$legal_check_cache_policy = [
+    'minor_edit_similarity_threshold' => (float)(getenv('LEGAL_CHECK_MINOR_EDIT_SIMILARITY_THRESHOLD') ?: 0.95),
+    'word_count_tolerance' => (float)(getenv('LEGAL_CHECK_WORD_COUNT_TOLERANCE') ?: 0.10),
+    // Minimum scoreInventoryItemAgainstSource() score (see legal_maint.php) for a source with
+    // no explicit topic_keys tag to be marked relevant to a topic during evidence checks. A
+    // matching cited section number alone is worth 4; each other shared content word is worth 1.
+    'evidence_fuzzy_relevance_min_score' => (int)(getenv('LEGAL_CHECK_EVIDENCE_FUZZY_RELEVANCE_MIN_SCORE') ?: 3),
+];
+if ($legal_check_cache_policy['minor_edit_similarity_threshold'] < 0.80) {
+    $legal_check_cache_policy['minor_edit_similarity_threshold'] = 0.80;
+} elseif ($legal_check_cache_policy['minor_edit_similarity_threshold'] > 1.0) {
+    $legal_check_cache_policy['minor_edit_similarity_threshold'] = 1.0;
+}
+if ($legal_check_cache_policy['word_count_tolerance'] < 0.0) {
+    $legal_check_cache_policy['word_count_tolerance'] = 0.0;
+} elseif ($legal_check_cache_policy['word_count_tolerance'] > 0.50) {
+    $legal_check_cache_policy['word_count_tolerance'] = 0.50;
+}
+if ($legal_check_cache_policy['evidence_fuzzy_relevance_min_score'] < 1) {
+    $legal_check_cache_policy['evidence_fuzzy_relevance_min_score'] = 1;
+} elseif ($legal_check_cache_policy['evidence_fuzzy_relevance_min_score'] > 9) {
+    // Must stay below the explicit topic_keys-tag match sentinel (10) or that path would
+    // stop counting as relevant too.
+    $legal_check_cache_policy['evidence_fuzzy_relevance_min_score'] = 9;
+}
+
 // Legal content alias enforcement (pre-release default is strict fail-fast).
 // Allowed values: "error" (block legacy aliases), "warn" (allow + deprecation warning)
 $legal_alias_mode = strtolower(trim((string)(getenv('LEGAL_ALIAS_MODE') ?: 'error')));
@@ -267,10 +789,10 @@ if ($legal_alias_mode !== 'warn' && $legal_alias_mode !== 'error') {
 }
 
 // -----------------------------------------------------------------------------
-// Composition tier — adjacency analysis for contextTopic() entries
+// Composition tier — adjacency analysis for adaptiveTopic() entries
 // -----------------------------------------------------------------------------
 // WHAT THIS DOES
-//   Library Context Entries are written to stand alone, so when several land close
+//   Library Adaptive Topics are written to stand alone, so when several land close
 //   together in one document they can restate the same rule or cite the same statute
 //   twice. The composition tier records where every entry actually landed
 //   ("prescan"), groups near-neighbours into "windows", then scores each window for
@@ -351,6 +873,17 @@ $composition_tuning['thresholds_version'] = 'thr-' . substr(hash('sha256', json_
     $composition_tuning['flag_same_heading_proximity'],
     $composition_tuning['same_heading_gap_chars'],
 ])), 0, 10);
+
+// How long each publish's composition files are kept (in days; 0 keeps them forever).
+// Every publish deletes expired files in its own document folder:
+//   working_files_days  the .composition/ working files (prescan, screening, settled
+//                       markdown, ...); only the run that wrote them reads them.
+//   reports_days        the Report_Composition*.md diagnostics in the folder's reports/,
+//                       which members can see. Older copies remain in off-site backups.
+$composition_retention = [
+    'working_files_days' => getenv('COMPOSITION_WORKING_FILES_DAYS') !== false ? (int)getenv('COMPOSITION_WORKING_FILES_DAYS') : 30,
+    'reports_days'       => getenv('COMPOSITION_REPORTS_DAYS') !== false ? (int)getenv('COMPOSITION_REPORTS_DAYS') : 90,
+];
 
 // Secrets must come from environment variables, not source-controlled files.
 $ai_api_key = (string)getenv('AI_API_KEY');  // Required for AI features; set via .env or platform secrets
@@ -476,7 +1009,9 @@ function makeConfiguredAiClient(?string $modelOverride = null, ?int $timeoutOver
     global $ai_model, $ai_model_strategy;
 
     $provider = getConfiguredAiProvider();
-    $model = trim((string)($modelOverride ?? $ai_model ?? ''));
+    // Callers pass '' to mean "no override"; treating it as a model name left the client unconfigured.
+    $model = trim((string)($modelOverride ?? ''));
+    if ($model === '') $model = trim((string)($ai_model ?? ''));
     $providerConfig = getConfiguredAiProviderConfig($provider);
 
     if ($timeoutOverride !== null && $timeoutOverride > 0) {
@@ -491,10 +1026,25 @@ function makeConfiguredAiClient(?string $modelOverride = null, ?int $timeoutOver
     );
 }
 
-$default_edu_org = "Community Associations Institute"; // Default educational organization
-$default_edu_org_abbrev = "CAI"; // Default educational organization abbreviation
-// Backward-compatible alias for legacy typo in variable name
-// $default_edut_org_abbrev = $default_edu_org_abbrev;
+$educational_organizations = [
+    'null' => [],
+    'cai' => [
+        'edu_org' => 'Community Associations Institute',
+        'edu_org_abbrev' => 'CAI',
+        'edu_org_logo' => 'logo-cai.png',
+    ],
+    'cai_bay' => [
+        'edu_org' => 'Community Associations Institute, Bay Area/Central California Chapter',
+        'edu_org_abbrev' => 'CAI-BayCen',
+        'edu_org_logo' => 'logo-cai-bay.png',
+    ],
+    'echo' => [
+        'edu_org' => 'Educational Community for HOA Homeowners',
+        'edu_org_abbrev' => 'ECHO',
+        'edu_org_logo' => 'logo-echo.png',
+    ],
+];
+$default_edu_id = 'cai';
 
 $session_timeout = 2 * 60 * 60; // Logout timeout duration in seconds (2 hours)
 $timeout_duration = $session_timeout; // Legacy alias
@@ -709,13 +1259,20 @@ function getAuthorfilesTemplateBaseUrl($author_id, $template_name)
 // Publication path resolution with Author Mode support  
 function resolvePublicationPathFromDB($conn, $pub_id)
 {
-    $query = "SELECT pub_filename, pub_author_ID FROM publications WHERE pub_id = ?";
-    $stmt = mysqli_prepare($conn, $query);
-    mysqli_stmt_bind_param($stmt, "s", $pub_id);
-    mysqli_stmt_execute($stmt);
-    $result = mysqli_stmt_get_result($stmt);
+    // Defensive: config.php loads in some minimal CLI contexts where Composer's
+    // autoloader may not be required yet, so fall back to raw mysqli if unavailable.
+    if (class_exists(\HOAKit\Db::class)) {
+        $row = \HOAKit\Db::fetchOne('SELECT pub_filename, pub_author_ID FROM publications WHERE pub_id = ?', [$pub_id]);
+    } else {
+        $query = "SELECT pub_filename, pub_author_ID FROM publications WHERE pub_id = ?";
+        $stmt = mysqli_prepare($conn, $query);
+        mysqli_stmt_bind_param($stmt, "s", $pub_id);
+        mysqli_stmt_execute($stmt);
+        $result = mysqli_stmt_get_result($stmt);
+        $row = mysqli_fetch_assoc($result) ?: null;
+    }
 
-    if ($row = mysqli_fetch_assoc($result)) {
+    if ($row) {
         // Extract folder name from pub_filename: remove .md extension, then replace spaces with underscores
         $folder_name = !empty($row['pub_filename'])
             ? str_replace(' ', '_', pathinfo($row['pub_filename'], PATHINFO_FILENAME))
@@ -723,8 +1280,7 @@ function resolvePublicationPathFromDB($conn, $pub_id)
 
         // Check if we're in Author Mode and have a pub_author_ID
         if (
-            session_status() === PHP_SESSION_ACTIVE &&
-            isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'] && !empty($row['pub_author_ID'])
+            hoaIsAuthorMode() && !empty($row['pub_author_ID'])
         ) {
             // Use authorfiles template structure when in Author Mode
             return getAuthorfilesTemplateBasePath($row['pub_author_ID'], $folder_name);
@@ -815,18 +1371,15 @@ $publish_config = [
         ]
     ],
     'cleanup_config' => [
-        'temp_file_max_age' => 60 * 2,        // 2 minutes for temp files
-        'test_debug_file_max_age' => 60 * 30, // 30 minutes for test/debug files
-        'auto_cleanup_enabled' => true,     // Enable automatic cleanup
-        'cleanup_on_session_end' => true,   // Clean up when user session ends
-        'preserve_debug_files' => false,     // Keep temp files when $debug = true
-        'exclude_folders' => [              // Folders to NEVER clean (preserve final state)
-            'package',                      // Package folders contain final deliverables
-            'examples',                     // Examples folders contain sample outputs
-            'cover',                         // Cover folder contains final cover templates
-            'images-md',                    // Image folders should be preserved
-            'css-md'                        // CSS folders should be preserved
-        ]
+        // Daily housekeeping on the production server (docs_factory/utilities/housekeeping.php,
+        // scheduled by ./server-ops.sh setup). Developer machines (APP_ENV other than
+        // 'production' in .env) keep test-publish output indefinitely.
+        'test_output_days' => APP_ENV === 'production' ? 60 : 0, // Days to keep test-publish output (0 = forever)
+        'test_output_extensions' => ['html', 'pdf', 'docx', 'tex'], // Output files at the top of a template folder, plus its *_files/ assets
+        'temp_file_max_age' => 60 * 60 * 24,  // Seconds to keep HTML download packages (documents/temp/html_pkg_*)
+        'test_debug_file_max_age' => 60 * 30, // Seconds to keep *_pre-optimized.md debug snapshots
+        'auto_cleanup_enabled' => true,     // Remove conversion intermediates (temporary input, .tex) after each conversion
+        'preserve_debug_files' => false,     // Keep conversion intermediates when $debug = true
     ],
     'timeout_config' => [
         // Document conversion timeouts (in seconds)
@@ -918,8 +1471,7 @@ $publish_config = [
 
 // APP_ENV=production always forces safe error handling regardless of $debug, since $debug
 // is a hardcoded source flag rather than an environment/deployment switch.
-$app_env = getenv('APP_ENV') ?: 'development';
-if ($app_env === 'production' || $debug) {
+if (APP_ENV === 'production' || $debug) {
     error_reporting(E_ALL);
     ini_set('display_errors', 0);  // Don't display errors in output (breaks JavaScript)
     ini_set('log_errors', 1);      // Log errors to PHP error log instead
@@ -950,9 +1502,10 @@ if (isset($_SESSION['user_email'])) {
 }
 
 if (!isset($_SESSION['homepage'])) { // If homepage not yet determined
-    $host = $_SERVER['SERVER_NAME'];
+    $host = $_SERVER['SERVER_NAME'] ?? 'localhost';
     $protocol = resolveAppProtocol($host);
-    $port = ($_SERVER['SERVER_PORT'] != '80' && $_SERVER['SERVER_PORT'] != '443') ? ':' . $_SERVER['SERVER_PORT'] : '';
+    $serverPort = (string)($_SERVER['SERVER_PORT'] ?? '80'); // Unset when run from the command line
+    $port = ($serverPort != '80' && $serverPort != '443') ? ':' . $serverPort : '';
     $_SESSION['homepage'] = $protocol . '://' . $host . $port . '/pages/profiler_form.php'; // Get home page url
 }
 
@@ -962,7 +1515,7 @@ if (!isset($_SESSION['homepage'])) { // If homepage not yet determined
 // ==============================
 
 // DOCUMENT THEME COLOR DEFINITIONS
-$accent_darkest_brightness = 0.3; // Darkest brightness for accent colors
+/* $accent_darkest_brightness = 0.3; // Darkest brightness for accent colors
 $accent_darker_brightness = 0.5; // Darker brightness for accent colors
 $accent_dark_brightness = 0.7;   // Dark brightness for accent colors
 $accent_medium_brightness = 0.8;  // Base brightness for accent colors
@@ -976,6 +1529,22 @@ $accent_dark_saturation = 0.7;   // Dark saturation for accent colors
 $accent_medium_saturation = 0.7;  // Base saturation for accent colors
 $accent_light_saturation = 0.5;  // Light saturation for accent colors
 $accent_lighter_saturation = 0.2; // Lighter saturation for accent colors
+$accent_lightest_saturation = 0.1; // Lightest saturation for accent colors
+ */
+$accent_darkest_brightness = 0.3; // Darkest brightness for accent colors
+$accent_darker_brightness = 0.45; // Darker brightness for accent colors
+$accent_dark_brightness = 0.6;   // Dark brightness for accent colors
+$accent_medium_brightness = 0.7;  // Base brightness for accent colors
+$accent_light_brightness = 0.85;  // Light brightness for accent colors
+$accent_lighter_brightness = 0.95; // Lighter brightness for accent
+$accent_lightest_brightness = 1; // Lightest brightness for accent colors
+
+$accent_darkest_brightness_dev = 0.2; // Darkest brightness for dev accent colors
+$accent_darker_saturation = 0.7; // Darker brightness for accent colors
+$accent_dark_saturation = 0.7;   // Dark saturation for accent colors
+$accent_medium_saturation = 0.7;  // Base saturation for accent colors
+$accent_light_saturation = 0.4;  // Light saturation for accent colors
+$accent_lighter_saturation = 0.15; // Lighter saturation for accent colors
 $accent_lightest_saturation = 0.1; // Lightest saturation for accent colors
 
 // SCREEN THEME COLORS
@@ -1033,7 +1602,7 @@ $color_primary_dev = $color_medium_dev;   // Primary color in dev mode
  */
 function getThemeClass()
 {
-    return (session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode']) ? 'author-mode' : 'normal-mode';
+    return (hoaIsAuthorMode()) ? 'author-mode' : 'normal-mode';
 }
 
 /**
@@ -1048,7 +1617,7 @@ function getThemeColor($type)
         $color_lightest_norm, $color_lightest_dev;
 
     // Check for author mode using the same session checking as other parts of the system
-    $is_author = session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'];
+    $is_author = hoaIsAuthorMode();
 
     switch ($type) {
         case 'primary':
@@ -1074,7 +1643,7 @@ function getThemeColor($type)
 function generateThemeCSS()
 {
     // Check for author mode using the same session checking as other parts of the system
-    $is_author = session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'];
+    $is_author = hoaIsAuthorMode();
     return "
         :root {
             --theme-primary: " . getThemeColor('primary') . ";
@@ -1094,7 +1663,7 @@ function getAreaSegment()
     global $documents_area_segment, $templates_area_segment;
 
     // Check for author mode using the same session checking as other parts of the system
-    $is_author = session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'];
+    $is_author = hoaIsAuthorMode();
 
     return $is_author ? $templates_area_segment : $documents_area_segment;
 }
@@ -1109,7 +1678,7 @@ function getFileOperationBasePath($user_id)
     global $path_userfiles, $path_authorfiles;
 
     // Check for author mode using the same session checking as other parts of the system
-    $is_author = session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'];
+    $is_author = hoaIsAuthorMode();
 
     if ($is_author) {
         // For author mode, use authorfiles with the author_id
@@ -1166,8 +1735,7 @@ function getIncludeFileSearchPaths(): array
 
     // Check if we're in Author mode
     if (
-        session_status() === PHP_SESSION_ACTIVE &&
-        isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode']
+        hoaIsAuthorMode()
     ) {
 
         // Author mode: /authorfiles/[author_ID]/templates/[document_id]/
@@ -1184,6 +1752,9 @@ function getIncludeFileSearchPaths(): array
             if (is_dir($authorTemplatesBase)) {
                 $templateDirs = array_filter(glob($authorTemplatesBase . '*'), 'is_dir');
                 foreach ($templateDirs as $templateDir) {
+                    // The shared content library is never searched directly: templates use their
+                    // own common/ copies, so author testing resolves includes as published packages do.
+                    if (strcasecmp(basename($templateDir), 'common_content') === 0) continue;
                     $searchPaths[] = $templateDir . '/';
                 }
             }
@@ -1319,7 +1890,7 @@ function findIncludeFile(string $filename, string $currentTemplateDir = ''): arr
  */
 function getUnifiedTemplateFunctions(): array
 {
-    return [
+    $functions = [
         'conditional' => [
             'name' => 'conditional',
             'signature' => 'expression ? "Text_if_true" : "Text_if_false"',
@@ -1471,11 +2042,11 @@ function getUnifiedTemplateFunctions(): array
             'jsImplementation' => 'return "[numberToWords requires full template processing]";'
         ],
 
-        'ifThenElse' => [
-            'name' => 'ifThenElse',
-            'signature' => 'ifThenElse(cond1, value1, cond2, value2, ..., elseValue)',
-            'description' => 'Checks condition/value pairs in order and returns the first matching value, with optional final else value.',
-            'example' => 'ifThenElse(zip > 94000, "Northern CA", zip > 90000, "Central CA", "Southern CA")',
+        'firstMatch' => [
+            'name' => 'firstMatch',
+            'signature' => 'firstMatch(cond1, value1, cond2, value2, ..., fallback)',
+            'description' => 'Tests condition/value pairs from left to right and returns the first matching value. Put specific conditions first. Returns the optional final fallback, or empty text if omitted. Prefer ifThen() for a single condition.',
+            'example' => 'firstMatch(zip > 94000, "Northern CA", zip > 90000, "Central CA", "Southern CA")',
             'parameters' => [
                 ['name' => 'cond1', 'type' => 'boolean', 'description' => 'First condition'],
                 ['name' => 'value1', 'type' => 'any', 'description' => 'Returned when first condition is true'],
@@ -1483,10 +2054,32 @@ function getUnifiedTemplateFunctions(): array
                 ['name' => 'value2', 'type' => 'any', 'description' => 'Returned when second condition is true'],
                 ['name' => 'elseValue', 'type' => 'any', 'description' => 'Optional fallback when no conditions match']
             ],
-            'phpImplementation' => 'ifThenElse',
+            'phpImplementation' => 'firstMatch',
             'jsImplementation' => 'if (arguments.length < 2) return ""; const args = Array.from(arguments); const hasElse = args.length % 2 === 1; const pairLimit = hasElse ? args.length - 1 : args.length; for (let i = 0; i < pairLimit; i += 2) { if (args[i]) return args[i + 1]; } return hasElse ? args[args.length - 1] : "";'
         ]
     ];
+    foreach (['left' => 'first', 'right' => 'last'] as $name => $direction) {
+        $functions[$name] = [
+            'name' => $name,
+            'signature' => "$name(count, text)",
+            'description' => "Returns the $direction count Unicode characters, preserving spaces. Count comes first and must be a nonnegative whole number. Zero returns empty text; oversized counts return all text.",
+            'example' => $name === 'left' ? 'left(3, "Redwood")' : 'right(2, "00" + (new Date().getFullYear() - 1))',
+            'parameters' => [
+                ['name' => 'count', 'type' => 'number', 'description' => 'Nonnegative whole-number character count'],
+                ['name' => 'text', 'type' => 'string', 'description' => 'Text from which to take characters']
+            ],
+            'phpImplementation' => $name,
+            'jsImplementation' => "return templateTextEdge(count, text, '$name');"
+        ];
+    }
+    $functions['ifThenElse'] = array_replace($functions['firstMatch'], [
+        'name' => 'ifThenElse',
+        'signature' => 'ifThenElse(cond1, value1, cond2, value2, ..., elseValue)',
+        'description' => 'Backward-compatible alias of firstMatch(), with identical arguments and results. Existing templates do not need changes; prefer firstMatch() for new expressions.',
+        'example' => 'ifThenElse(zip > 94000, "Northern CA", zip > 90000, "Central CA", "Southern CA")',
+        'phpImplementation' => 'ifThenElse'
+    ]);
+    return $functions;
 }
 
 /**

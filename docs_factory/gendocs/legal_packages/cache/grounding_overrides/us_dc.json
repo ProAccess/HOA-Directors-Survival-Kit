@@ -1,0 +1,22 @@
+{
+    "election/quorum": {
+        "sources_signature": "5165ec91f5f526a681f5b69cb718ebdebc64d8591a80d7ba40e32ebf39b25743",
+        "approved_at": "2026-10-05T14:29:51-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    },
+    "reserves/disclosures": {
+        "sources_signature": "2dc3f208c679d469dbb986cc29397391c8241669d13d90d00d2c5a338b8d4199",
+        "approved_at": "2026-10-05T14:30:02-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    }
+}

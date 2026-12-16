@@ -1,1 +1,5 @@
-Directors should make decisions only after reasonable inquiry and review of relevant facts, alternatives, and risks. Reliance on qualified professionals (for example, legal counsel, accountants, engineers, reserve specialists, and management experts) is generally appropriate when issues exceed ordinary board expertise, provided the board evaluates advice in good faith and documents key assumptions in meeting records.
+Before we vote, we gather the facts. Reasonable inquiry means requesting the documents, bids, financials, or reports relevant to the decision; asking questions until we understand them; and weighing the practical alternatives, including doing nothing.
+
+When an issue exceeds the board's ordinary knowledge — legal interpretation, reserve funding, construction defects, insurance, or accounting — we may rely in good faith on qualified professionals such as counsel, accountants, engineers, reserve specialists, and our manager. That reliance is reasonable only when we choose the professional with care, give them complete information, and read and question the advice rather than rubber-stamping it.
+
+Record the work in our minutes: what was reviewed, which alternatives were considered, which professionals were consulted, and the key assumptions behind the decision. Those records show that decisions at {assn_name} were informed, not improvised.

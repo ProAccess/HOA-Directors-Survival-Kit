@@ -1,0 +1,13 @@
+Quorum is the minimum share of our members' voting power that must be represented before a member meeting can elect directors or decide any other matter put to an owner vote. Without a quorum, the meeting can still hear reports and discussion. Any election or vote taken without one is open to challenge.
+
+*The threshold.* Our bylaws set the quorum first. When they are silent, Alaska's Common Interest Ownership Act supplies a default: a quorum exists if persons entitled to cast 20 percent of the votes that may be cast for election of the executive board (our board) are present in person or by proxy at the beginning of the meeting (AS 34.08.400(a)). {ifThen(incorporated, "Because we are an Alaska nonprofit corporation, the Nonprofit Corporation Act also applies. Its default member quorum is one-tenth of the votes entitled to be cast, and in no event may a member quorum be less than one-tenth (AS 10.20.076). ")}
+
+*What counts.* Owners present in person or by proxy count toward quorum. {ifThen(incorporated, "Unless our articles or bylaws provide otherwise, owners attending by remote communication also count, and proxies may be signed in writing or sent by electronic transmission. An electronic proxy must go to the proxy holder or the holder's authorized agent and must show that the member authorized it. A proxy expires 11 months after it is signed unless the proxy itself says otherwise. Our bylaws may also allow director elections to be conducted by mail (AS 10.20.071). ")}Check each proxy's date and signature at registration, before the count.
+
+*When it is measured.* Under AS 34.08.400(a), a quorum present at the start of the meeting is considered present throughout. Owners who leave early do not undo it. Take the count at the opening, before any business.
+
+{ifThen(incorporated, "*What it takes to decide.* Once a quorum is present, a matter passes by a majority of the votes represented and entitled to vote on it, unless the law, our articles, or our bylaws require more (AS 10.20.071(e), 10.20.076).
+
+")}*Planning for a shortfall.* As a best practice, announce the meeting early, explain why attendance matters, and make proxy forms easy to return. If we open short of quorum, we do not hold the election or vote. We adjourn and reconvene under the procedure and notice requirements in our bylaws.
+
+*Documenting it.* The minutes should record the number of votes represented in person, by proxy, and by any remote or mail method, and the threshold used. When a result is later questioned, that entry is often what settles it.

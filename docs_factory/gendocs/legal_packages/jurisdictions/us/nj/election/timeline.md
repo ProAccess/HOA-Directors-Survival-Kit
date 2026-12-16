@@ -1,0 +1,15 @@
+Elections fail on the calendar more often than on the count. Work backward from the meeting date (ours is held in {month_annual_meeting}) and build a written timeline. It should cover the call for candidates, the nomination deadline, candidate statements, ballot preparation and distribution, the return deadline, the counting meeting, announcement of results, and record retention.
+
+N.J.S.A. 45:22A-45.2 requires us to hold executive board elections as our governing documents provide, so long as those provisions don't conflict with the statute. If our documents set no specific time or interval, elections must be held every two years.
+
+{ifThenElse(num_homes >= 50, "Because our development has 50 or more units, the statute fixes key dates in our timeline. First, we must send all members written notice of their right to nominate themselves or other members in good standing no later than 30 days before the date we mail the meeting notice. Second, we may not refuse a nomination of a member in good standing that is made before ballots or proxies are mailed, and the statute limits how early that mailing may occur. Treat these dates as immovable.", "Because our development has fewer than 50 units, the statute does not prescribe specific day counts for us. It does require an election system that provides election notice, lets members nominate and vote for any member in good standing, offers an opportunity to review candidacy qualifications, gives ready access to information on when and how to vote, and counts ballots with verification of voter eligibility, all conducted in a non-fraudulent manner. Our timeline should show when and how each of these happens. As a best practice, consider sending a nomination notice at least 30 days before the meeting notice is mailed, the standard the statute sets for larger associations.")}
+
+If we use proxies, we must also make absentee ballots available. Each proxy form must prominently state that using it is voluntary, that it can be revoked before the proxy holder votes, and that absentee ballots are available. Build preparation of both forms into the ballot step.
+
+{ifThen(incorporated, "Because " + assn_name + " is incorporated, the board should also confirm any meeting-notice periods set by state nonprofit corporation law and by our " + docs_abbrev + " and bylaws. Where requirements differ, follow the more demanding one. ")}
+
+Build in margin. Mail delivery, printing errors, and address corrections routinely consume days a tight schedule doesn't have, and a missed deadline can put the election's validity in question. Set internal working deadlines several days ahead of each required date, and confirm the membership list and mailing addresses before ballots are printed.
+
+Assign each step to a named person, such as a director, the manager, or an independent inspector of election, so no task sits unowned. Record completion dates as you go.
+
+Confirm the current requirements each cycle, since statutes and our documents can be amended. Keep the completed timeline, the notices, and the mailing records with our election records as evidence that each step occurred when required.

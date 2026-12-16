@@ -2,6 +2,17 @@
 # PHP include/require still works — this only blocks HTTP access to these paths.
 # Apache 2.4+ and 2.2 syntax both included for portability across hosts.
 
+# Runtime diagnostics disclose secrets even when .env itself is protected.
+<FilesMatch "(?i)^phpinfo\.php$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
 <FilesMatch "^\.env">
     <IfModule mod_authz_core.c>
         Require all denied
@@ -24,5 +35,16 @@
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteRule ^(\.git|\.github|\.vscode|vendor|node_modules|certs|database|Connections)(/|$) - [F,L]
+    RewriteRule ^(\.git|\.github|\.vscode|vendor|node_modules|certs|database|Connections|docker)(/|$) - [F,L]
+
+    # Force HTTPS on production only (Nginx terminates TLS on 443 and proxies
+    # to Apache on 80, setting X-Forwarded-Proto). Scoped to hoakit.org so
+    # local MAMP dev (hoadirectorssurvivalkit) is unaffected. Exempts the ACME
+    # http-01 challenge path so Certbot webroot validation over plain HTTP
+    # still works (it always requests via http://, never https://).
+    RewriteCond %{REQUEST_URI} !^/\.well-known/acme-challenge/
+    RewriteCond %{HTTP_HOST} ^hoakit\.org$ [NC]
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 </IfModule>

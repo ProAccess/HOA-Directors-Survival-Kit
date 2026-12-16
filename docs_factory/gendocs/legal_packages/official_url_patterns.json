@@ -1,0 +1,983 @@
+{
+    "us/mi": {
+        "template": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-{chapter}-{tail_squashed}",
+        "support": 9,
+        "inferred_at": "2026-09-23T11:39:07-07:00",
+        "method": "inferred_from_stored_official_urls",
+        "human_confirmed": false,
+        "verified_against": {
+            "source_index": 22,
+            "citation": "MCL 450.2304(7) (Michigan Nonprofit Corporation Act, Act 162 of 1982)",
+            "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-450-2304"
+        },
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "The pattern did not build a page displaying 559.205 (https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-559-205)."
+            ],
+            "tests": [
+                {
+                    "citation": "MCL \u00a7 559.205",
+                    "section": "559.205",
+                    "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-559-205",
+                    "passed": false
+                }
+            ],
+            "proven_chapters": [],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-10-09T13:54:41-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-09T13:54:46-07:00",
+            "evidence": 39,
+            "ai_used": true
+        }
+    },
+    "us/fl": {
+        "template": "https://www.flsenate.gov/Laws/Statutes/2025/{section}",
+        "support": 40,
+        "method": "inferred_from_stored_official_urls",
+        "index_template": "https://www.flsenate.gov/Laws/Statutes/2025/Chapter{chapter}",
+        "ai_notes": "The chapter page for Chapter 720 came up in a search of flsenate.gov. It is the chapter's contents page, with parts and section ranges and an Entire Chapter link. I did not open the page to check that every section number is listed. The section template is unchanged. Other pages use a leading-zero form such as 0720.317, but the plain {section} form is the proven one.",
+        "human_confirmed": false,
+        "proof": {
+            "passed": true,
+            "reasons": [
+                "The chapter index did not list 720.401, so it is not used."
+            ],
+            "tests": [
+                {
+                    "citation": "Fla. Stat. \u00a7 720.401 (Prospective purchasers subject to association membership requirement; disclosure required; covenants; assessments; contract cancellation)",
+                    "section": "720.401",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.401",
+                    "passed": true
+                },
+                {
+                    "citation": "Fla. Stat. \u00a7 718.303(3) (Obligations of owners and occupants; remedies)",
+                    "section": "718.303",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/718.303",
+                    "passed": true
+                },
+                {
+                    "citation": "Fla. Stat \u00a7 617.0834",
+                    "section": "617.0834",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/617.0834",
+                    "passed": true
+                },
+                {
+                    "citation": "Fla. Stat. \u00a7 719.106(1)(k) (Bylaws; cooperative ownership) \u2013 structural integrity reserve study",
+                    "section": "719.106",
+                    "url": "https://www.flsenate.gov/Laws/Statutes/2025/719.106",
+                    "passed": true
+                }
+            ],
+            "proven_chapters": [
+                720,
+                718,
+                617,
+                719
+            ],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-09-28T13:42:42-07:00"
+        },
+        "attempt": {
+            "on": "2026-09-28T13:42:43-07:00",
+            "evidence": 54,
+            "ai_used": true
+        }
+    },
+    "us/or": {
+        "template": "https://www.oregonlegislature.gov/bills_laws/ors/ors{chapter_padded3}.html",
+        "support": 50,
+        "method": "inferred_from_stored_official_urls",
+        "human_confirmed": false,
+        "proof": {
+            "passed": true,
+            "reasons": [],
+            "tests": [
+                {
+                    "citation": "ORS 94.635(15) (Association bylaws) \u2014 read with ORS 94.630(1)(a)",
+                    "section": "94.635",
+                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors094.html",
+                    "passed": true
+                },
+                {
+                    "citation": "ORS 100.407(6)-(7) (Oregon Condominium Act; electronic meetings of the association of unit owners). Board meetings are covered separately by ORS 100.420(4)-(6), and \"electronic meeting\" is defined in ORS 100.005(17).",
+                    "section": "100.407",
+                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors100.html",
+                    "passed": true
+                },
+                {
+                    "citation": "ORS 62.135 (Bylaws), Oregon Cooperative Corporation Act, ORS chapter 62",
+                    "section": "62.135",
+                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors062.html",
+                    "passed": true
+                },
+                {
+                    "citation": "ORS \u00a7 65.369",
+                    "section": "65.369",
+                    "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors065.html",
+                    "passed": true
+                }
+            ],
+            "proven_chapters": [
+                94,
+                100,
+                62,
+                65
+            ],
+            "chapter_wide": true,
+            "index_passed": false,
+            "checked_at": "2026-10-06T19:30:08-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-06T19:30:15-07:00",
+            "evidence": 56,
+            "ai_used": false
+        }
+    },
+    "us/al": {
+        "template": "https://alison.legislature.state.al.us/code-of-alabama?section={section}",
+        "support": 28,
+        "method": "inferred_from_stored_official_urls",
+        "ai_notes": "Search results confirm the alison.legislature.state.al.us section pages (e.g. ?section=8-38-3) embed a sidebar listing all section numbers of the current chapter alongside neighboring chapters, but I could not locate a distinct, chapter-only index/table-of-contents URL built solely from {chapter}/{chapter_padded3}/{parent} (i.e., independent of a specific {section} value). Since the task requires",
+        "human_confirmed": false,
+        "proof": {
+            "passed": true,
+            "reasons": [],
+            "tests": [
+                {
+                    "citation": "Ala. Code \u00a7 35-8A-302(a)(1)",
+                    "section": "35-8A-302",
+                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=35-8A-302",
+                    "passed": true
+                },
+                {
+                    "citation": "Ala. Code \u00a7 10A-3-2.13",
+                    "section": "10A-3-2.13",
+                    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=10A-3-2.13",
+                    "passed": true
+                }
+            ],
+            "proven_chapters": [
+                35,
+                "10a"
+            ],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-09-27T15:09:02-07:00"
+        },
+        "attempt": {
+            "on": "2026-09-27T15:09:02-07:00",
+            "evidence": 31,
+            "ai_used": true
+        }
+    },
+    "us/ak": {
+        "template": "https://www.akleg.gov/basis/statutes.asp#{section}",
+        "support": 23,
+        "method": "inferred_from_stored_official_urls",
+        "ai_notes": "The section template is unchanged. I did not retrieve a chapter-level page for AS 34.08. The akleg.gov print view (statutes.asp?media=print&secStart=\u2026&secEnd=\u2026) returns a section range. I only saw it for 36.30.850\u201336.30.990. Each chapter's last section number differs, and the allowed placeholders can't express it. The plain statutes.asp page I retrieved lists only titles. So I left index_template",
+        "human_confirmed": false,
+        "proof": {
+            "passed": true,
+            "reasons": [],
+            "tests": [
+                {
+                    "citation": "Alaska Stat. \u00a7 34.07.200 (Maintenance, repair, and replacement of common areas and facilities)",
+                    "section": "34.07.200",
+                    "url": "https://www.akleg.gov/basis/statutes.asp#34.07.200",
+                    "passed": true
+                },
+                {
+                    "citation": "Alaska Stat. \u00a7 10.20.131 (Books and records) \u2014 Alaska Nonprofit Corporation Act",
+                    "section": "10.20.131",
+                    "url": "https://www.akleg.gov/basis/statutes.asp#10.20.131",
+                    "passed": true
+                }
+            ],
+            "proven_chapters": [
+                34,
+                10
+            ],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-10-06T10:46:18-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-06T10:46:18-07:00",
+            "evidence": 31,
+            "ai_used": true
+        }
+    },
+    "us/va": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "The pattern did not build a page displaying 55.1-1819 (https://law.lis.virginia.gov/vacode/title55.1/chapter18/)."
+            ],
+            "tests": [
+                {
+                    "citation": "Va. Code Ann. \u00a7 55.1-1819 (Property Owners' Association Act \u2014 Association charges; architectural review; hearing before the board)",
+                    "section": "55.1-1819",
+                    "url": "https://law.lis.virginia.gov/vacode/title55.1/chapter18/",
+                    "passed": false
+                }
+            ],
+            "proven_chapters": [],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-09-24T18:40:49-07:00"
+        },
+        "attempt": {
+            "on": "2026-09-24T18:41:54-07:00",
+            "evidence": 17,
+            "ai_used": true
+        }
+    },
+    "us/wa": {
+        "template": "https://app.leg.wa.gov/RCW/default.aspx?cite={section}",
+        "support": 33,
+        "method": "inferred_from_stored_official_urls",
+        "index_template": "https://app.leg.wa.gov/RCW/default.aspx?cite={parent}",
+        "ai_notes": "In every example, {parent} is the title.chapter pair (for example 64.90 or 64.38). The {chapter} piece is only the title number, so it can't be used here. I retrieved cite=64.90 and cite=64.38. Each returned the chapter's table of contents with its section numbers, so the index page lists the chapter's sections.",
+        "human_confirmed": false,
+        "proof": {
+            "passed": true,
+            "reasons": [
+                "The chapter index did not list 64.34.308, so it is not used."
+            ],
+            "tests": [
+                {
+                    "citation": "RCW \u00a7 64.34.308",
+                    "section": "64.34.308",
+                    "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.34.308",
+                    "passed": true
+                },
+                {
+                    "citation": "RCW 64.34.304(1)(k)",
+                    "section": "64.34.304",
+                    "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=64.34.304",
+                    "passed": true
+                }
+            ],
+            "proven_chapters": [
+                64
+            ],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-10-14T12:15:18-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-14T12:15:18-07:00",
+            "evidence": 38,
+            "ai_used": true
+        }
+    },
+    "us/az": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "The pattern did not build a page displaying 10-3842 (https://www.azleg.gov/ars/10/01242.htm)."
+            ],
+            "tests": [
+                {
+                    "citation": "A.R.S. \u00a7 33-1242 (Powers of unit owners' association; notice to unit owner of violation)",
+                    "section": "33-1242",
+                    "url": "https://www.azleg.gov/ars/33/01242.htm",
+                    "passed": true
+                },
+                {
+                    "citation": "A.R.S. \u00a7 10-3842",
+                    "section": "10-3842",
+                    "url": "https://www.azleg.gov/ars/10/01242.htm",
+                    "passed": false
+                }
+            ],
+            "proven_chapters": [],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-10-06T11:10:42-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-06T11:10:57-07:00",
+            "evidence": 42,
+            "ai_used": true
+        }
+    },
+    "us/ct": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "No consistent pattern could be inferred from the stored links."
+            ],
+            "checked_at": "2026-10-03T21:08:37-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-03T21:08:37-07:00",
+            "evidence": 29,
+            "ai_used": true
+        }
+    },
+    "us/ut": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "The pattern did not build a page displaying 57-8-57 (https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf)."
+            ],
+            "tests": [
+                {
+                    "citation": "Utah Code \u00a7 57-8-57 (Management committee meetings -- Open meetings)",
+                    "section": "57-8-57",
+                    "url": "https://le.utah.gov/xcode/Title57/Chapter8a/C57-8a_1800010118000101.pdf",
+                    "passed": false
+                }
+            ],
+            "proven_chapters": [],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-10-14T12:11:54-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-14T12:12:06-07:00",
+            "evidence": 25,
+            "ai_used": true
+        }
+    },
+    "us/sc": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "The pattern did not build a page displaying 27-30-130 (https://www.scstatehouse.gov/code/t27c031.php)."
+            ],
+            "tests": [
+                {
+                    "citation": "S.C. Code Ann. \u00a7 27-30-130 (South Carolina Homeowners Association Act, Article 1, Title 27, Chapter 30)",
+                    "section": "27-30-130",
+                    "url": "https://www.scstatehouse.gov/code/t27c031.php",
+                    "passed": false
+                }
+            ],
+            "proven_chapters": [],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-09-29T13:58:03-07:00"
+        },
+        "attempt": {
+            "on": "2026-09-29T13:58:16-07:00",
+            "evidence": 10,
+            "ai_used": true
+        }
+    },
+    "us/de": {
+        "template": "https://delcode.delaware.gov/title25/c0{head_padded}/sc03",
+        "support": 13,
+        "method": "inferred_from_stored_official_urls",
+        "human_confirmed": false,
+        "proof": {
+            "passed": true,
+            "reasons": [],
+            "tests": [
+                {
+                    "citation": "25 Del. C. \u00a7 81-315",
+                    "section": "81-315",
+                    "url": "https://delcode.delaware.gov/title25/c081/sc03",
+                    "passed": true
+                },
+                {
+                    "citation": "25 Del. C. \u00a7 81-311",
+                    "section": "81-311",
+                    "url": "https://delcode.delaware.gov/title25/c081/sc03",
+                    "passed": true
+                }
+            ],
+            "proven_chapters": [
+                81
+            ],
+            "chapter_wide": true,
+            "index_passed": false,
+            "checked_at": "2026-10-02T18:13:32-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-02T18:13:33-07:00",
+            "evidence": 27,
+            "ai_used": false
+        }
+    },
+    "us/id": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "The pattern did not build a page displaying 30-30-618 (https://legislature.idaho.gov/statutesrules/idstat/Title30/T30CH32/SECT30-30-618/)."
+            ],
+            "tests": [
+                {
+                    "citation": "Idaho Code \u00a7 55-3204(3)(a) (Homeowner's Association Act, Title 55, Chapter 32)",
+                    "section": "55-3204",
+                    "url": "https://legislature.idaho.gov/statutesrules/idstat/Title55/T55CH32/SECT55-3204/",
+                    "passed": true
+                },
+                {
+                    "citation": "Idaho Code \u00a7 30-30-618(1) (Idaho Nonprofit Corporation Act, General standards for directors)",
+                    "section": "30-30-618",
+                    "url": "https://legislature.idaho.gov/statutesrules/idstat/Title30/T30CH32/SECT30-30-618/",
+                    "passed": false
+                }
+            ],
+            "proven_chapters": [],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-09-30T13:41:14-07:00"
+        },
+        "attempt": {
+            "on": "2026-09-30T13:41:25-07:00",
+            "evidence": 21,
+            "ai_used": true
+        }
+    },
+    "us/ia": {
+        "template": "https://www.legis.iowa.gov/docs/code/{section}.pdf",
+        "support": 6,
+        "method": "inferred_from_stored_official_urls",
+        "index_template": "https://www.legis.iowa.gov/docs/code/{chapter}.pdf",
+        "ai_notes": "The section template is unchanged. I retrieved the chapter-level PDF for chapter 504 (docs/code/504.pdf). It contains the full text of the chapter's sections, so it shows every section number. For an alphanumeric chapter such as 499B, {chapter} would be '499B', which is the same as {parent}. I did not retrieve that chapter page, so the pattern is confirmed only for chapter 504. A web-page listing",
+        "human_confirmed": false,
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "The pattern did not build a page displaying 499C.1."
+            ],
+            "tests": [
+                {
+                    "citation": "Iowa Code \u00a7 499C.1 (Unit Owners Associations \u2014 Access to Records)",
+                    "section": "499C.1",
+                    "url": "",
+                    "passed": false
+                }
+            ],
+            "proven_chapters": [],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-10-14T10:06:34-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-14T10:06:41-07:00",
+            "evidence": 20,
+            "ai_used": true
+        }
+    },
+    "us/ks": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "The pattern did not build a page displaying 58-4617 (https://ksrevisor.gov/statutes/chapters/ch58/058_046_0012.html)."
+            ],
+            "tests": [
+                {
+                    "citation": "K.S.A. 58-4617(h) (Kansas Uniform Common Interest Owners Bill of Rights Act): \"Every rule must be reasonable.\"",
+                    "section": "58-4617",
+                    "url": "https://ksrevisor.gov/statutes/chapters/ch58/058_046_0012.html",
+                    "passed": false
+                }
+            ],
+            "proven_chapters": [],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-10-09T13:54:30-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-09T13:54:41-07:00",
+            "evidence": 27,
+            "ai_used": true
+        }
+    },
+    "us/ky": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "No consistent pattern could be inferred from the stored links."
+            ],
+            "checked_at": "2026-10-09T11:54:51-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-09T11:54:51-07:00",
+            "evidence": 18,
+            "ai_used": true
+        }
+    },
+    "us/la": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "No consistent pattern could be inferred from the stored links."
+            ],
+            "checked_at": "2026-10-02T20:14:24-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-02T20:14:24-07:00",
+            "evidence": 23,
+            "ai_used": true
+        }
+    },
+    "us/me": {
+        "template": "https://legislature.maine.gov/statutes/{title}/title{title}sec{section}.html",
+        "support": 15,
+        "method": "inferred_from_stored_official_urls",
+        "ai_notes": "Maine has chapter pages at /statutes/{title}/title{title}ch{chapter}sec0.html. One example is https://legislature.maine.gov/statutes/33/title33ch31sec0.html, which I found by search but did not open or check for completeness. The URL needs the title, and the allowed index placeholders ({chapter}, {chapter_padded3}, {parent}) don't include it. The chapter number (31 for sections 1603-xxx) also can'",
+        "human_confirmed": false,
+        "proof": {
+            "passed": true,
+            "reasons": [],
+            "tests": [
+                {
+                    "citation": "Me. Rev. Stat. tit. 13-B \u00a7 605",
+                    "section": "605",
+                    "url": "https://legislature.maine.gov/statutes/13-B/title13-Bsec605.html",
+                    "passed": true
+                },
+                {
+                    "citation": "33 M.R.S. \u00a7 1603-102",
+                    "section": "1603-102",
+                    "url": "https://legislature.maine.gov/statutes/33/title33sec1603-102.html",
+                    "passed": true
+                }
+            ],
+            "proven_chapters": [],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-10-14T11:50:14-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-14T11:50:14-07:00",
+            "evidence": 24,
+            "ai_used": true
+        }
+    },
+    "us/mn": {
+        "template": "https://www.revisor.mn.gov/statutes/cite/{section}",
+        "support": 11,
+        "method": "inferred_from_stored_official_urls",
+        "index_template": "https://www.revisor.mn.gov/statutes/cite/{chapter}/full",
+        "ai_notes": "The section template is unchanged. The chapter page at /statutes/cite/515B/full came up in search and starts with a Table of Sections, followed by the full chapter text. The search snippet was truncated, so I did not see the end of that table. Chapter 317A has the same URL pattern, but I did not retrieve its /full page. The examples give no chapter piece, so {chapter} is assumed to be the part bef",
+        "human_confirmed": false,
+        "proof": {
+            "passed": true,
+            "reasons": [],
+            "tests": [
+                {
+                    "citation": "Minn. Stat. \u00a7 515B.4-108",
+                    "section": "515B.4-108",
+                    "url": "https://www.revisor.mn.gov/statutes/cite/515B.4-108",
+                    "passed": true
+                },
+                {
+                    "citation": "Minn. Stat. \u00a7 317A.461",
+                    "section": "317A.461",
+                    "url": "https://www.revisor.mn.gov/statutes/cite/317A.461",
+                    "passed": true
+                }
+            ],
+            "proven_chapters": [
+                "515b",
+                "317a"
+            ],
+            "chapter_wide": false,
+            "index_passed": true,
+            "checked_at": "2026-10-11T21:32:48-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-11T21:32:49-07:00",
+            "evidence": 37,
+            "ai_used": true
+        }
+    },
+    "us/mo": {
+        "template": "https://revisor.mo.gov/main/OneSection.aspx?section={section}",
+        "support": 16,
+        "method": "inferred_from_stored_official_urls",
+        "ai_notes": "I only retrieved OneChapterRng pages, which cover a section range and list only part of a chapter. I did not retrieve a full-chapter page such as OneChapter.aspx?chapter={chapter}, so index_template is left empty.",
+        "human_confirmed": false,
+        "proof": {
+            "passed": true,
+            "reasons": [],
+            "tests": [
+                {
+                    "citation": "Mo. Rev. Stat. \u00a7 448.3-115",
+                    "section": "448.3-115",
+                    "url": "https://revisor.mo.gov/main/OneSection.aspx?section=448.3-115",
+                    "passed": true
+                },
+                {
+                    "citation": "Mo. Rev. Stat. \u00a7 355.266",
+                    "section": "355.266",
+                    "url": "https://revisor.mo.gov/main/OneSection.aspx?section=355.266",
+                    "passed": true
+                },
+                {
+                    "citation": "Mo. Rev. Stat. \u00a7 537.117 (Officers or members of governing bodies of certain corporations, charities, organizations or clubs immune from personal liability for official acts, exceptions)",
+                    "section": "537.117",
+                    "url": "https://revisor.mo.gov/main/OneSection.aspx?section=537.117",
+                    "passed": true
+                }
+            ],
+            "proven_chapters": [
+                448,
+                355,
+                537
+            ],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-10-06T22:14:24-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-06T22:14:24-07:00",
+            "evidence": 30,
+            "ai_used": true
+        }
+    },
+    "us/ne": {
+        "template": "https://nebraskalegislature.gov/laws/statutes.php?statute={section}",
+        "support": 10,
+        "method": "inferred_from_stored_official_urls",
+        "index_template": "https://nebraskalegislature.gov/laws/browse-chapters.php?chapter={chapter}",
+        "ai_notes": "The chapter page for chapter 76 says to click a section number to view it, and its search result lists each section as a 'View Statute' link. Individual section pages link back to 'Chapter 76 Index'. I did not open the page directly, so I haven't confirmed that the listing is complete. I also didn't retrieve a chapter 21 page, so I inferred that it uses the same pattern.",
+        "human_confirmed": false,
+        "proof": {
+            "passed": true,
+            "reasons": [],
+            "tests": [
+                {
+                    "citation": "Neb. Rev. Stat \u00a7 76-873",
+                    "section": "76-873",
+                    "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=76-873",
+                    "passed": true
+                },
+                {
+                    "citation": "Neb. Rev. Stat. \u00a7 52-2001(9) (homeowners' associations: if the declaration conflicts with the bylaws, rules, regulations or any other association agreement, the declaration prevails, except where the declaration is inconsistent with that section)",
+                    "section": "52-2001",
+                    "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=52-2001",
+                    "passed": true
+                },
+                {
+                    "citation": "Neb. Rev. Stat. \u00a7 21-1951 (Nebraska Nonprofit Corporation Act), Annual and regular meetings. Unless the articles or bylaws provide otherwise, members may take part in an annual or regular meeting by any means of communication that lets all participants hear each other simultaneously. A member taking part this way is deemed present.",
+                    "section": "21-1951",
+                    "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=21-1951",
+                    "passed": true
+                }
+            ],
+            "proven_chapters": [
+                76,
+                52,
+                21
+            ],
+            "chapter_wide": false,
+            "index_passed": true,
+            "checked_at": "2026-09-30T23:27:51-07:00"
+        },
+        "attempt": {
+            "on": "2026-09-30T23:27:52-07:00",
+            "evidence": 23,
+            "ai_used": true
+        }
+    },
+    "us/nd": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "The pattern did not build a page displaying 47-04.1-07 (https://ndlegis.gov/cencode/t47c33.pdf)."
+            ],
+            "tests": [
+                {
+                    "citation": "N.D. Cent. Code \u00a7 47-04.1-07",
+                    "section": "47-04.1-07",
+                    "url": "https://ndlegis.gov/cencode/t47c33.pdf",
+                    "passed": false
+                }
+            ],
+            "proven_chapters": [],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-10-06T18:41:52-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-06T18:42:06-07:00",
+            "evidence": 24,
+            "ai_used": true
+        }
+    },
+    "us/wv": {
+        "template": "https://code.wvlegislature.gov/{section}/",
+        "support": 16,
+        "method": "inferred_from_stored_official_urls",
+        "index_template": "https://code.wvlegislature.gov/{parent}/",
+        "ai_notes": "Section pages are /{section}/. The article page, e.g. /36B-3/, is a table of contents of that article's sections. {parent} is the section minus its last segment, so 36B-3-103 gives 36B-3. The chapter page /36B/ lists only articles, not sections, so it does not qualify. I only saw a truncated search snippet of /36B-3/ (it showed 101, 102, 103 and 119), so I did not check that every section is liste",
+        "human_confirmed": false,
+        "proof": {
+            "passed": true,
+            "reasons": [],
+            "tests": [
+                {
+                    "citation": "W. Va. Code \u00a7 36B-1-112 (Obligation of good faith)",
+                    "section": "36B-1-112",
+                    "url": "https://code.wvlegislature.gov/36B-1-112/",
+                    "passed": true
+                },
+                {
+                    "citation": "W. Va. Code \u00a7 31E-7-708(e)-(g) (West Virginia Nonprofit Corporation Act, conduct of member meetings; remote communication)",
+                    "section": "31E-7-708",
+                    "url": "https://code.wvlegislature.gov/31E-7-708/",
+                    "passed": true
+                }
+            ],
+            "proven_chapters": [
+                "36b",
+                "31e"
+            ],
+            "chapter_wide": false,
+            "index_passed": true,
+            "checked_at": "2026-10-02T17:54:37-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-02T17:54:41-07:00",
+            "evidence": 20,
+            "ai_used": true
+        }
+    },
+    "us/wy": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "No consistent pattern could be inferred from the stored links."
+            ],
+            "checked_at": "2026-10-11T19:11:16-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-11T19:11:16-07:00",
+            "evidence": 14,
+            "ai_used": true
+        }
+    },
+    "us/sd": {
+        "template": "https://sdlegislature.gov/api/Statutes/{section}.html",
+        "support": 3,
+        "method": "inferred_from_stored_official_urls",
+        "index_template": "https://sdlegislature.gov/api/Statutes/{parent}.html",
+        "ai_notes": "The chapter page https://sdlegislature.gov/api/Statutes/47-22.html lists every section of chapter 47-22, including decimal sections such as 47-22-2.1 and 47-22-65.8. {parent} is the chapter number (for example 47-22 or 43-4). The index URL follows the same pattern as the section URLs. I retrieved only the 47-22 page.",
+        "human_confirmed": false,
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "The pattern did not build a page displaying 43-4-44.1 (https://sdlegislature.gov/api/Statutes/43-23.html?all=true)."
+            ],
+            "tests": [
+                {
+                    "citation": "S.D. Codified Laws \u00a7 47-23-21",
+                    "section": "47-23-21",
+                    "url": "https://sdlegislature.gov/api/Statutes/47-23.html?all=true",
+                    "passed": true
+                },
+                {
+                    "citation": "SDCL \u00a7 43-4-44.1 (Additional disclosure--Residential real property under a homeowners' association)",
+                    "section": "43-4-44.1",
+                    "url": "https://sdlegislature.gov/api/Statutes/43-23.html?all=true",
+                    "passed": false
+                }
+            ],
+            "proven_chapters": [],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-10-11T21:56:29-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-11T21:56:37-07:00",
+            "evidence": 12,
+            "ai_used": true
+        }
+    },
+    "us/wi": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "The pattern did not build a page displaying 181.1021 (https://docs.legis.wisconsin.gov/statutes/statutes/181/1021)."
+            ],
+            "tests": [
+                {
+                    "citation": "Wis. Stat. \u00a7 703.20(1)(a)1.\u20132. (Association records; inspection by unit owners; financial audits). A condominium association must keep minutes of association and board meetings for at least 6 years, and must keep records of actions taken without a meeting for at least 6 years. Owner inspection and copying of records is covered in sub. (1g).",
+                    "section": "703.20",
+                    "url": "https://docs.legis.wisconsin.gov/statutes/statutes/703/20",
+                    "passed": true
+                },
+                {
+                    "citation": "Wis. Stat. \u00a7 710.18(4) (Homeowners' associations; regulation) \u2013 Notice of association meetings required",
+                    "section": "710.18",
+                    "url": "https://docs.legis.wisconsin.gov/statutes/statutes/710/18",
+                    "passed": true
+                },
+                {
+                    "citation": "Wis. Stat. \u00a7 181.1021",
+                    "section": "181.1021",
+                    "url": "https://docs.legis.wisconsin.gov/statutes/statutes/181/1021",
+                    "passed": false
+                }
+            ],
+            "proven_chapters": [],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-10-02T23:32:37-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-02T23:32:50-07:00",
+            "evidence": 20,
+            "ai_used": true
+        }
+    },
+    "us/oh": {
+        "template": "https://codes.ohio.gov/ohio-revised-code/chapter-{chapter}",
+        "support": 12,
+        "method": "inferred_from_stored_official_urls",
+        "index_template": "https://codes.ohio.gov/ohio-revised-code/chapter-{chapter}",
+        "ai_notes": "The proven template is unchanged. The chapter 5312 page on codes.ohio.gov shows the chapter's sections in sequence, including 5312.02, 5312.03 and 5312.04 and the later ones. The search result was only an excerpt, so I could not confirm that every section appears on that page. The same URL pattern is used for chapter 5311.",
+        "human_confirmed": false,
+        "proof": {
+            "passed": true,
+            "reasons": [
+                "The chapter index did not list 1702.30, so it is not used."
+            ],
+            "tests": [
+                {
+                    "citation": "Ohio Revised Code \u00a7 1702.30(B) (Authority of directors)",
+                    "section": "1702.30",
+                    "url": "https://codes.ohio.gov/ohio-revised-code/chapter-1702",
+                    "passed": true
+                },
+                {
+                    "citation": "Ohio Rev. Code \u00a7 5311.08(B)(6) (Unit owners association; bylaws must state by whom and the procedure by which administrative rules governing operation and use of the condominium property may be adopted and amended)",
+                    "section": "5311.08",
+                    "url": "https://codes.ohio.gov/ohio-revised-code/chapter-5311",
+                    "passed": true
+                }
+            ],
+            "proven_chapters": [],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-10-03T15:09:11-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-03T15:09:12-07:00",
+            "evidence": 16,
+            "ai_used": true
+        }
+    },
+    "us/ri": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "The pattern did not build a page displaying 34-36.1-2.03 (https://webserver.rilegislature.gov/Statutes/TITLE34/34-36.1/34-III/34-36.1-2.03.htm)."
+            ],
+            "tests": [
+                {
+                    "citation": "R.I. Gen. Laws \u00a7 34-36.1-2.03 (Construction and validity of declaration and bylaws), subsection (c), which begins with a conflict rule between the provisions of the declaration and bylaws",
+                    "section": "34-36.1-2.03",
+                    "url": "https://webserver.rilegislature.gov/Statutes/TITLE34/34-36.1/34-III/34-36.1-2.03.htm",
+                    "passed": false
+                }
+            ],
+            "proven_chapters": [],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-10-11T21:53:29-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-11T21:53:38-07:00",
+            "evidence": 22,
+            "ai_used": true
+        }
+    },
+    "us/vt": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "The pattern did not build a page displaying 5781."
+            ],
+            "tests": [
+                {
+                    "citation": "27 V.S.A. Appendix, Title 27A (Uniform Common Interest Ownership Act (1994)), \u00a7 2-103(c) (Construction and validity of declaration and bylaws)",
+                    "section": "2-103",
+                    "url": "https://legislature.vermont.gov/statutes/fullchapter/27A/002",
+                    "passed": true
+                },
+                {
+                    "citation": "27A V.S.A. \u00a7 3-108(b)(5) (Vermont Uniform Common Interest Ownership Act (1994), Meetings)",
+                    "section": "3-108",
+                    "url": "https://legislature.vermont.gov/statutes/fullchapter/27A/003",
+                    "passed": true
+                },
+                {
+                    "citation": "27A V.S.A. \u00a7 4-109 (Vermont Common Interest Ownership Act, Resales of units)",
+                    "section": "4-109",
+                    "url": "https://legislature.vermont.gov/statutes/fullchapter/27A/004",
+                    "passed": true
+                },
+                {
+                    "citation": "12 V.S.A. \u00a7 5781 (Nonprofit organizations)",
+                    "section": "5781",
+                    "url": "",
+                    "passed": false
+                }
+            ],
+            "proven_chapters": [],
+            "chapter_wide": false,
+            "index_passed": false,
+            "checked_at": "2026-10-08T22:02:53-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-08T22:03:04-07:00",
+            "evidence": 28,
+            "ai_used": true
+        }
+    },
+    "us/pa": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "No consistent pattern could be inferred from the stored links."
+            ],
+            "checked_at": "2026-10-10T16:48:35-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-10T16:48:35-07:00",
+            "evidence": 79,
+            "ai_used": true
+        }
+    },
+    "us/ms": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "No consistent pattern could be inferred from the stored links."
+            ],
+            "checked_at": "2026-10-11T21:36:40-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-11T21:36:40-07:00",
+            "evidence": 16,
+            "ai_used": true
+        }
+    },
+    "us/md": {
+        "proof": {
+            "passed": false,
+            "reasons": [
+                "No consistent pattern could be inferred from the stored links."
+            ],
+            "checked_at": "2026-10-14T11:49:00-07:00"
+        },
+        "attempt": {
+            "on": "2026-10-14T11:49:00-07:00",
+            "evidence": 8,
+            "ai_used": true
+        }
+    }
+}

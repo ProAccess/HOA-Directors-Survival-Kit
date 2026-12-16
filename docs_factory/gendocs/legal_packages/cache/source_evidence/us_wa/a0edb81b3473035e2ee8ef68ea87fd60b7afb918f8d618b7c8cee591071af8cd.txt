@@ -1,0 +1,68 @@
+64.32.170
+The New Act does not refer to time in the records provision, but states
+that records “shall be made reasonably available,” and courts are
+unlikely to construe a requirement that owners examine records during
+normal business hours as unreasonable. RCW 64.34.368. Furthermore,
+Washington’s Nonprofit Corporations acts both include the phrase “at
+any reasonable time,” and it’s unlikely a court would find it unreasonable
+for an association to refuse to allow an owner to examine records outside
+of its normal business hours.
+18 In Shioleno, the Texas Condo Act actually stated that an association
+was to make records available upon “written demand.” Washington law
+does not require a written request; however, it is very unlikely any
+Washington court would find it unreasonable for an association to
+request that an owner submit a written request listing the records they
+wanted to inspect and providing a brief statement of the purpose of the
+request.
+198
+CondoLaw’s 2018 Handbook for Community Associations
+40--Why Is Hardwood Flooring So Much
+Noisier than Carpet and What Can a
+Community Do About It?
+Hardwood flooring is much less effective then carpeting at
+insulating against the transmission of sound and produces impact
+noise when it is walked upon. Even if properly installed, “hard
+surface” floorings can result in noise issues for the Unit below. A
+community can adopt policies that ensure Unit flooring meets
+appropriate noise reduction standards and minimize the cost of
+investigating complaints and bringing noise enforcement actions
+against Owners who choose to install hard surface floor. Building
+code sets minimum standards for floors. Associations can adopt
+higher standards, even if the Declaration fails to restrict flooring.
+The Department of Housing and Urban Development (“HUD”)
+established standards in 1967, which are widely used today.
+How Is Noise Transmission Measured?
+Floors are evaluated on two noise reduction characteristics:
+impact insulation and sound transmission. The Impact Insulation
+Class (“IIC”) of the partition indicates how well it reduces structure
+borne sounds transmissions such as footsteps. The Sound
+Transmission Class (“STC”) indicates how well the partition
+reduces airborne sound transmission such as a television. The
+ratings approximate the sound reduction, in decibels, of the floor
+assembly. The sound testing uses a logarithmic scale and an
+increase of 10 points represents about a 50% reduction in
+perceived loudness. The higher the rating the better the material is
+at reducing noise.
+Sound transmission can be accurately and objectively tested. To
+determine a floor assembly’s actual performance, an acoustic
+professional will test the partition’s Apparent Impact Insulation
+199
+CondoLaw’s 2018 Handbook for Community Associations
+Class (“AIIC”). AIIC is a new standard that has replaced Field
+Impact Insulation Class (“FIIC”).1 AIIC is measured through on-site
+testing after the flooring has been installed. AIIC is the best
+indication of the floor assembly’s noise reduction performance.
+What Surfaces Perform Best?
+Cushioning impacts is the cheapest and most efficient way to
+prevent noise transfer through the floor. On a floor covered by a
+carpet and a pad, the floor is well cushioned and less noisy. When
+the flooring is hard, the only way to reduce the transmission of
+impact sounds is through the construction of the floor structure. 2
+In one of the most poorly constructed buildings we have worked
+with, a floor with carpet and pad tested at an AIIC rating of 58, but
+a “cork floor,” over one of the best sound pads, tested at only 40.
+Another building with carpet over concrete tested at over 70, but
+without the carpet it tested at less than 30. Carpeting offers a clear
+advantage in noise reduction and can be used to remedy impactbased noise issues. This option is available to an Owner even
+after the floor has been installed. Some Owners solve noise
+problems w

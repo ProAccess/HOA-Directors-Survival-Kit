@@ -1,0 +1,2584 @@
+{
+    "jurisdiction": "us/tn",
+    "jurisdiction_label": "United States \u2014 Tennessee",
+    "version": "0.4",
+    "effective_date": "",
+    "last_verified": "2026-10-14T13:46:27-07:00",
+    "next_review_due": "2028-01-01",
+    "sources": [
+        {
+            "citation": "Tenn. Code Ann. \u00a7 66-27-311(2) (Tennessee Condominium Act of 2008, Alterations of units)",
+            "url": "https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2015-january/2015Tab%209HOA_AppendixE.pdf",
+            "last_verified": "2026-10-14T13:45:54-07:00",
+            "last_change_check": "2026-10-14T13:45:54-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "f6a52a9d029ad3aee302fd11f259f30108e039a46a3c07f751141d7fe4f129a8",
+            "notes": "Subdivision (2) says that, subject to the declaration and other law, a unit owner may not change the appearance of the common elements or the exterior appearance of a unit or other part of the condominium without the association's permission. That is the only statutory basis I found for association approval of exterior or architectural changes. It covers condominiums only, and it does not create an architectural review committee, design guidelines, or a review process. Tennessee has no general statute on architectural control for single-family HOAs or planned communities, so that authority comes from the recorded declaration or covenants. A secondary source says the same thing, and a Tennessee Homeowners Association Act bill (SB 405) was reported as not enacted. I could not retrieve the official Tennessee legislature or Tennessee Code Annotated (LexisNexis) page for this section. The pages I did retrieve are Justia, which is a code publisher, and a law-firm reproduction of the Act. I did not retrieve a page showing the Horizontal Property Act provisions that apply to pre-2009 condominiums.",
+            "topic_keys": [
+                "architectural/approval_authority"
+            ],
+            "admission_status": "rejected",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-10-01T16:48:05-07:00",
+            "topic_discovery": {
+                "architectural/approval_authority": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text is a garbled comparison table of section numbers and headings (e.g., Monuments as Boundaries, Amendment of Declaration) and contains no provision on alterations of units or architectural approval authority."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T16:48:05-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T16:48:05-07:00",
+                        "verified_url": "https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2015-january/2015Tab%209HOA_AppendixE.pdf",
+                        "content_hash": "f6a52a9d029ad3aee302fd11f259f30108e039a46a3c07f751141d7fe4f129a8",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Tenn. Code Ann. \u00a7 66-27-311(2) (Tennessee Condominium Act of 2008, Alterations of units)",
+                        "sections_observed": [
+                            "66-27-311"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 4000,
+                        "excerpt_opening": "66-27-311 66-27-312 66-27-313 Monuments as Boundaries Use for Sales Purposes Easement and Use Rights Amendment of Declaration 66-27-314 66-27-315 66-27-316 66-27-317 2-106 2-107 2-108 2-109 2-110 2-111 2-112 2-113 2-114 (Alternative A) 2-114 (Alternative B) 2-115 2-116 2-117 Termination of Common Interest Community Rights of Secured Lenders Master Associations 66-27-318 66-27-319 66-27-321 2-118 2",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is a garbled comparison table of section numbers and headings (e.g., Monuments as Boundaries, Amendment of Declaration) and contains no provision on alterations of units or architectural approval authority.",
+                        "last_change_check": "2026-10-14T12:04:57-07:00",
+                        "excerpt_url": "https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2015-january/2015Tab%209HOA_AppendixE.pdf"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.tn.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.capitol.tn.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "www.tn.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.capitol.tn.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "capitol.tn.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "www.tn.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-14T12:04:57-07:00",
+            "link_screen_version": 2,
+            "link_content_hash": "f6a52a9d029ad3aee302fd11f259f30108e039a46a3c07f751141d7fe4f129a8",
+            "link_url_status": {
+                "https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2015-january/2015Tab%209HOA_AppendixE.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-14T12:05:00-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "The AI reader found that this page does not print the cited section's text (This is an appendix comparison table that lists 66-27-311 only as \"Alteration of Units\" next to uniform-act cross-references, without the section's operative text), and no other link, source or official page holding it could be found. Set aside automatically; the citation is kept, a search for its subjects looks for a page that shows the section, and it returns by itself if the AI reader later finds the section's text on its page.",
+            "admission_rejected_at": "2026-10-14T13:42:38-07:00",
+            "admission_rejected_by": "auto_exhausted",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2015-january/2015Tab%209HOA_AppendixE.pdf": {
+                    "66-27-311": {
+                        "version": 1,
+                        "token": "66-27-311",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:17:42-07:00",
+                        "page_kind": "heading_list",
+                        "version_note": "No version of \u00a7 66-27-311 appears on the page, so no version was selected.",
+                        "notes": "This is an appendix comparison table that lists 66-27-311 only as \"Alteration of Units\" next to uniform-act cross-references, without the section's operative text.",
+                        "status": "not_found",
+                        "retry_after": "2027-01-11T10:17:40-08:00",
+                        "disputes_code": true
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Tenn. Code Ann. \u00a7 66-27-303(c) (Tennessee Condominium Act of 2008)",
+            "url": "https://communityassociations.law/tennessee-condominium-act/",
+            "last_verified": "2026-10-14T13:45:54-07:00",
+            "last_change_check": "2026-10-14T13:45:54-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "5d04cf3f4d40772cedf5a91f1436d38fa381fc59eb84cf4fb11c82dba639fe08",
+            "notes": "I retrieved this from Justia, a code publisher. I did not retrieve the official Tennessee site. Subsection (c) says that if the declaration and bylaws conflict, the declaration prevails, except to the extent the declaration is inconsistent with the Condominium Act (parts 2-5 of ch. 27). This gives only part of the hierarchy: statute over declaration over bylaws. It says nothing about the rank of rules, and I found no Tennessee statute that does. Section 66-27-202 makes \u00a7 66-27-303 apply to condominiums created before 2009, but only for events after January 1, 2009. It does not override their existing documents. I found no general Tennessee statute setting this order for non-condominium HOAs. Those associations rely mainly on their own documents and the nonprofit corporation law.",
+            "topic_keys": [
+                "corp_structure/governing_hierarchy"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.6,
+            "discovered_at": "2026-10-01T16:49:23-07:00",
+            "topic_discovery": {
+                "corp_structure/governing_hierarchy": {
+                    "confidence": 0.6,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (communityassociations.law), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T16:49:23-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T16:49:23-07:00",
+                        "verified_url": "https://communityassociations.law/tennessee-condominium-act/",
+                        "content_hash": "5b490a2ca830a7565f65bd5ab9d1287a378225c40767ffba9d8762afc1e7770b",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Tenn. Code Ann. \u00a7 66-27-303(c) (Tennessee Condominium Act of 2008)",
+                        "sections_observed": [
+                            "66-27-303"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "786 days ago",
+                        "excerpt_chars": 832,
+                        "excerpt_opening": "\u00a7 66-27-303. Construction and Validity of Declaration and Bylaws All provisions of the declaration and bylaws are severable. The rule against perpetuities may not be applied to defeat any provision of the declaration, or the bylaws, rules, or regulations adopted pursuant to \u00a7 66-27-402(a)(1). In the event of a conflict between the declaration and the bylaws, the declaration prevails except to the ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section states that in a conflict between the declaration and bylaws, the declaration prevails unless it is inconsistent with the Act. This addresses the governing hierarchy of statute, declaration (CC&Rs), and bylaws, though it does not mention rules.",
+                        "last_change_check": "2026-10-14T13:45:29-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "5b490a2ca830a7565f65bd5ab9d1287a378225c40767ffba9d8762afc1e7770b"
+                        },
+                        "excerpt_url": "https://communityassociations.law/tennessee-condominium-act/"
+                    },
+                    "candidates": [
+                        {
+                            "host": "capitol.tn.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "capitol.tn.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "www.capitol.tn.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "publications.tnsosfiles.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "communityassociations.law",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-14T13:45:29-07:00",
+            "link_screen_version": 2,
+            "link_content_hash": "5b490a2ca830a7565f65bd5ab9d1287a378225c40767ffba9d8762afc1e7770b",
+            "link_url_status": {
+                "https://communityassociations.law/tennessee-condominium-act/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-14T13:45:32-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-01T20:44:25-07:00",
+                "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://communityassociations.law/tennessee-condominium-act/": {
+                    "66-27-303": {
+                        "checked_at": "2026-10-14T13:45:32-07:00",
+                        "version": 1,
+                        "token": "66-27-303",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:58:08-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 66-27-303 is printed on the page, so it is the version in force.",
+                        "notes": "The page prints the full text of \u00a7 66-27-303 within the Tennessee Condominium Act listing; quotes are excerpted from its start and end.",
+                        "status": "located",
+                        "start_quote": "\u00a7 66-27-303. Construction and Validity of Declaration and Bylaws All provisions of the declaration",
+                        "end_quote": "affected by part 2, this part and parts 4 and 5 of this chapter."
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Tenn. Code Ann. \u00a7 66-27-402 (Tennessee Condominium Act of 2008 \u2013 Powers of unit owners' association)",
+            "url": "https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2015-january/2015Tab%209HOA_AppendixE.pdf|https://communityassociations.law/tennessee-condominium-act/",
+            "last_verified": "2026-10-14T13:45:54-07:00",
+            "last_change_check": "2026-10-14T13:45:54-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "f929f1a6bd271d4094a6d725e7ed4b2b07dc0df67374e3a268de716c819296eb",
+            "notes": "I could not retrieve an official Tennessee government or legislative page for this section. The URLs are code publishers (Justia, FindLaw) that reproduce it. The section lets a condominium association adopt and amend bylaws and rules, regulate use of the common elements, and levy reasonable fines for violations after notice and an opportunity to be heard. It also grants general powers: it can do anything legal entities of the same type may do, and anything necessary and proper for the governance and operation of the association. It applies only to condominiums. The search results suggest that single-family or planned-community HOAs and pre-2009 condominiums (the Horizontal Property Act) have no comparable statute, though I did not check that against official sources. I did not retrieve the text on uniform enforcement, open meetings, records access, or sign restrictions. Records access for condominiums appears to be in \u00a7 66-27-417, based on a secondary source.",
+            "topic_keys": [
+                "corp_structure/quasi_government",
+                "fiduciary/liability_exposure"
+            ],
+            "admission_status": "rejected",
+            "discovery_confidence": 0.65,
+            "discovered_at": "2026-10-01T16:49:34-07:00",
+            "topic_discovery": {
+                "corp_structure/quasi_government": {
+                    "confidence": 0.65,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete.",
+                        "The section text on the page does not appear to address this topic: The fetched text is only a table of concordance section numbers and headings (a comparison chart of Tennessee and uniform act sections), with no substantive text on association powers or on the business versus mini-government nature of an HOA."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T16:49:34-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T16:49:34-07:00",
+                        "verified_url": "https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2015-january/2015Tab%209HOA_AppendixE.pdf",
+                        "content_hash": "f929f1a6bd271d4094a6d725e7ed4b2b07dc0df67374e3a268de716c819296eb",
+                        "method": "section_containment",
+                        "authority_tier": "official",
+                        "citation_claimed": "Tenn. Code Ann. \u00a7 66-27-402 (Tennessee Condominium Act of 2008 \u2013 Powers of unit owners' association)",
+                        "sections_observed": [
+                            "66-27-402"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3152,
+                        "excerpt_opening": "66-27-402 66-27-403 66-27-404 66-27-405 66-27-406 3-102 3-103 3-104 3-105 3-106 3-102 3-103 3-104 3-105 3-106 3-102 3-103 3-104 3-105 3-106 Section 8 Section 9 Section 10 Upkeep of Common Interest Community Meetings Quorum Voting; Proxies; Ballots 66-27-407 66-27-408 66-27-409 66-27-410 3-107 3-108 3-109 3-110 3-107 3-108 3-109 3-110 3-107 3-108 3-109 3-110 Sections 11 and 12 Section 13 Section 14",
+                        "topic_match": "no",
+                        "topic_match_reason": "The fetched text is only a table of concordance section numbers and headings (a comparison chart of Tennessee and uniform act sections), with no substantive text on association powers or on the business versus mini-government nature of an HOA.",
+                        "last_change_check": "2026-10-14T12:05:02-07:00",
+                        "excerpt_url": "https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2015-january/2015Tab%209HOA_AppendixE.pdf"
+                    },
+                    "candidates": [
+                        {
+                            "host": "capitol.tn.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "www.capitol.tn.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "capitol.tn.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "www.tn.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-14T12:05:02-07:00",
+            "link_screen_version": 2,
+            "link_content_hash": "f929f1a6bd271d4094a6d725e7ed4b2b07dc0df67374e3a268de716c819296eb",
+            "link_url_status": {
+                "https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2015-january/2015Tab%209HOA_AppendixE.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-14T12:05:03-07:00"
+                },
+                "https://communityassociations.law/tennessee-condominium-act/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-14T12:05:13-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "This source was filed under subjects its own text had never been checked against. Each cited section was then checked on its own page against the subjects it was filed under. None of its sections addresses those subjects, so it is no longer used as authority for them. Not carried over: Tenn. Code Ann \u00a7 66-27-402 (its own text does not address corp_structure/quasi_government, fiduciary/liability_exposure). No cited section addresses corp_structure/quasi_government, fiduciary/liability_exposure, so general guidance is used there until a better source is found.",
+            "admission_rejected_at": "2026-10-14T12:05:29-07:00",
+            "admission_rejected_by": "auto_split",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [
+                "Tenn. Code Ann. \u00a7 66-27-402 (Tennessee Condominium Act of 2008 \u2013 Powers of unit owners' association)",
+                "Tenn. Code Ann \u00a7 66-27-402"
+            ],
+            "consolidated_notes": [
+                "I could not retrieve an official Tennessee government or legislative page for this section. The URLs are code publishers (Justia, FindLaw) that reproduce it. The section lets a condominium association adopt and amend bylaws and rules, regulate use of the common elements, and levy reasonable fines for violations after notice and an opportunity to be heard. It also grants general powers: it can do anything legal entities of the same type may do, and anything necessary and proper for the governance and operation of the association. It applies only to condominiums. The search results suggest that single-family or planned-community HOAs and pre-2009 condominiums (the Horizontal Property Act) have no comparable statute, though I did not check that against official sources. I did not retrieve the text on uniform enforcement, open meetings, records access, or sign restrictions. Records access for condominiums appears to be in \u00a7 66-27-417, based on a secondary source.",
+                "Found by reading the whole document at communityassociations.law."
+            ],
+            "consolidated_at": "2026-10-14T12:05:23-07:00",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-14T12:05:29-07:00",
+                "outcome": "no_relevant_section",
+                "had_builder": false
+            },
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "official",
+            "excerpt_anchors": {
+                "https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2015-january/2015Tab%209HOA_AppendixE.pdf": {
+                    "66-27-402": {
+                        "version": 1,
+                        "token": "66-27-402",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T11:17:46-07:00",
+                        "page_kind": "citation_list",
+                        "version_note": "The page prints no version of \u00a7 66-27-402's text.",
+                        "notes": "This is an appendix comparison table that maps Tennessee sections to uniform act sections and lists short titles, without the section's operative text.",
+                        "status": "not_found",
+                        "retry_after": "2027-01-11T10:17:44-08:00",
+                        "disputes_code": true
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Tenn. Code Ann. \u00a7 66-27-502 (Tennessee Condominium Act of 2008), Responsibility to provide information. The section works with \u00a7 66-27-503, which lists the information to be provided.",
+            "url": "https://communityassociations.law/tennessee-condominium-act/",
+            "last_verified": "2026-10-14T13:45:54-07:00",
+            "last_change_check": "2026-10-14T13:45:54-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "5d50aca0f0bab26ef68e03f181b18c07b5b594717ac2d5b999eb2c97299cc623",
+            "notes": "Justia and FindLaw are code publishers. I did not retrieve the official Tennessee site. Under \u00a7 66-27-502(a), on request from a unit owner, purchaser, or their lender, the condominium association must provide the \u00a7 66-27-503 information within 10 business days. The association may charge a reasonable fee, and the fee may be assessed against the unit if unpaid. \u00a7 66-27-503 lists the contents, including declaration documents, financial information, and declarant-control status. Related provision: \u00a7 66-27-415(h) requires a statement of unpaid assessments within 7 days of a written request. The scope is partial for three reasons. It covers condominiums only. It is request-triggered, not an automatic delivery before closing. I found no purchaser right-to-cancel provision in the pages I retrieved. I found no comparable statute for non-condominium HOAs. I did not retrieve \u00a7 66-27-503 in full, only its opening lines.",
+            "topic_keys": [
+                "disclosures/resale_disclosure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-01T16:50:06-07:00",
+            "topic_discovery": {
+                "disclosures/resale_disclosure": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (communityassociations.law), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T16:50:06-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T16:50:06-07:00",
+                        "verified_url": "https://communityassociations.law/tennessee-condominium-act/",
+                        "content_hash": "dabacfee7f519f5f516f30bb055b5087a96b837bda039ec36aa0c9873e5fd31a",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Tenn. Code Ann. \u00a7 66-27-502 (Tennessee Condominium Act of 2008), Responsibility to provide information. The section works with \u00a7 66-27-503, which lists the information to be provided.",
+                        "sections_observed": [
+                            "66-27-502",
+                            "66-27-503"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "786 days ago",
+                        "excerpt_chars": 3762,
+                        "excerpt_opening": "\u00a7 66-27-502. Responsibility to Provide Information The association, upon request from a unit owner, a purchaser or any lender to either a unit owner or a purchaser, or their respective authorized agents, shall provide to the requesting party, within ten (10) business days following the date of the association's receipt of the request, the information specified in \u00a7 66-27-503, to the extent applica",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section requires the association (or declarant) to provide the information listed in \u00a7 66-27-503 to unit owners, purchasers, or lenders within ten business days of a request. That is a resale disclosure obligation, so it matches the topic of documents required at unit resale.",
+                        "last_change_check": "2026-10-14T13:45:29-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "dabacfee7f519f5f516f30bb055b5087a96b837bda039ec36aa0c9873e5fd31a"
+                        },
+                        "excerpt_url": "https://communityassociations.law/tennessee-condominium-act/"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.tn.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "www.capitol.tn.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "communityassociations.law",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-14T13:45:29-07:00",
+            "link_screen_version": 2,
+            "link_content_hash": "dabacfee7f519f5f516f30bb055b5087a96b837bda039ec36aa0c9873e5fd31a",
+            "link_url_status": {
+                "https://communityassociations.law/tennessee-condominium-act/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-14T13:45:32-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-01T20:44:33-07:00",
+                "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://communityassociations.law/tennessee-condominium-act/": {
+                    "66-27-502": {
+                        "checked_at": "2026-10-14T13:45:32-07:00",
+                        "version": 1,
+                        "token": "66-27-502",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:58:15-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section is printed on the page, so it is in force on October 13, 2026.",
+                        "notes": "The page prints the full text of \u00a7 66-27-502 within the Tennessee Condominium Act; the start quote joins the heading and first body words across a line break.",
+                        "status": "located",
+                        "start_quote": "\u00a7 66-27-502. Responsibility to Provide Information The association, upon request from a unit owner, a purchaser",
+                        "end_quote": "posting to a web site and providing a link and access to the web site."
+                    },
+                    "66-27-503": {
+                        "checked_at": "2026-10-14T13:45:32-07:00",
+                        "version": 1,
+                        "token": "66-27-503",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:58:20-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 66-27-503 is printed on the page, so no choice between versions was needed.",
+                        "notes": "The page prints the full text of \u00a7 66-27-503 as a list of required information items, followed by \u00a7 66-27-504.",
+                        "status": "located",
+                        "start_quote": "\u00a7 66-27-503. Information to Be Provided - General The information to be provided pursuant to",
+                        "end_quote": "under declarant control and, if so, when that period of control ends."
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Tenn. Code Ann. \u00a7 66-27-403 (Tennessee Condominium Act of 2008 \u2013 Board of directors and officers)",
+            "url": "https://communityassociations.law/tennessee-condominium-act/",
+            "last_verified": "2026-10-14T13:45:54-07:00",
+            "last_change_check": "2026-10-14T13:45:54-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "3e4394d5def1d0c83d4cca6e76668fba3fafbd7ca00268fca54162a16c283988",
+            "notes": "This section applies only to condominium associations. Subsection (e) requires an elected board of at least three members, and a majority of them must be unit owners. Subsection (b) bars the board from determining director qualifications or terms on its own. That power sits with the unit owners, who exercise it through the bylaws (the search snippet of \u00a7 66-27-406 says the bylaws must provide for director qualifications and terms). The statute sets no felony bar, self-nomination rule, or term limit. I found no Tennessee statute on candidate eligibility for non-condominium HOAs. Those associations rely on their governing documents and the Nonprofit Corporation Act (Title 48, e.g., \u00a7 48-58-102 on director qualifications), which I did not retrieve in full.",
+            "topic_keys": [
+                "election/candidate_eligibility",
+                "fiduciary/standard_of_care"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-01T20:41:09-07:00",
+            "topic_discovery": {
+                "election/candidate_eligibility": {
+                    "confidence": 0.55,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (communityassociations.law), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T16:50:33-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T16:50:33-07:00",
+                        "verified_url": "https://communityassociations.law/tennessee-condominium-act/",
+                        "content_hash": "9c5c8968ab749bc6c04d9305276929050d1f3b955910a3975f7fce31dd1cc6df",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Tenn. Code Ann. \u00a7 66-27-403 (Tennessee Condominium Act of 2008 \u2013 Board of directors and officers)",
+                        "sections_observed": [
+                            "66-27-403"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "786 days ago",
+                        "excerpt_chars": 3197,
+                        "excerpt_opening": "\u00a7 66-27-403. Board of Directors and Officers Except as provided in the declaration, the bylaws, in subsection (b), or other provisions of part 2, part 3, this part and part 5 of this chapter, the board of directors may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the board of directors are required to exercise: If appointed by t",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The section covers board powers and duties, and says the board cannot determine the qualifications or terms of board members except as subsection (f) allows. That touches on qualifications only indirectly. The fetched text is truncated before subsection (f) and gives no actual candidate eligibility ",
+                        "last_change_check": "2026-10-14T13:45:29-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "9c5c8968ab749bc6c04d9305276929050d1f3b955910a3975f7fce31dd1cc6df"
+                        },
+                        "excerpt_url": "https://communityassociations.law/tennessee-condominium-act/"
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.capitol.tn.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "www.capitol.tn.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_alternate",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "communityassociations.law",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                },
+                "fiduciary/standard_of_care": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: The fetched section expressly sets the standard of care for board members and officers: fiduciary care if appointed by the declarant, and ordinary and reasonable care if elected by unit owners. This is the applicable director duty of care standard, though it applies to condominium associations."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T20:41:09-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T20:41:09-07:00",
+                        "verified_url": "https://communityassociations.law/tennessee-condominium-act/",
+                        "content_hash": "9c5c8968ab749bc6c04d9305276929050d1f3b955910a3975f7fce31dd1cc6df",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Tenn. Code Ann \u00a7 66-27-403",
+                        "sections_observed": [
+                            "66-27-403"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3197,
+                        "excerpt_opening": "\u00a7 66-27-403. Board of Directors and Officers Except as provided in the declaration, the bylaws, in subsection (b), or other provisions of part 2, part 3, this part and part 5 of this chapter, the board of directors may act in all instances on behalf of the association. In the performance of their duties, the officers and members of the board of directors are required to exercise: If appointed by t",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section expressly sets the standard of care for board members and officers: fiduciary care if appointed by the declarant, and ordinary and reasonable care if elected by unit owners. This is the applicable director duty of care standard, though it applies to condominium associations.",
+                        "last_change_check": "2026-10-14T13:45:29-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "9c5c8968ab749bc6c04d9305276929050d1f3b955910a3975f7fce31dd1cc6df"
+                        },
+                        "excerpt_url": "https://communityassociations.law/tennessee-condominium-act/"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-14T13:45:29-07:00",
+            "link_screen_version": 2,
+            "link_content_hash": "9c5c8968ab749bc6c04d9305276929050d1f3b955910a3975f7fce31dd1cc6df",
+            "link_url_status": {
+                "https://communityassociations.law/tennessee-condominium-act/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-14T13:45:32-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-02T17:44:48-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-01T20:44:41-07:00",
+                "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://communityassociations.law/tennessee-condominium-act/": {
+                    "66-27-403": {
+                        "checked_at": "2026-10-14T13:45:32-07:00",
+                        "version": 1,
+                        "token": "66-27-403",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:58:25-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 66-27-403 is printed on the page, so it is the version used.",
+                        "notes": "The page prints the full text of \u00a7 66-27-403 within the Tennessee Condominium Act listing, with no other version shown.",
+                        "status": "located",
+                        "start_quote": "\u00a7 66-27-403. Board of Directors and Officers Except as provided in the declaration, the bylaws, in subsection (b),",
+                        "end_quote": "with or without cause, other than a member appointed by the declarant."
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Tenn. Code Ann. \u00a7 66-27-402(a)(11) (Tennessee Condominium Act of 2008, association powers)",
+            "url": "https://communityassociations.law/tennessee-condominium-act/|https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2015-january/2015Tab%209HOA_AppendixE.pdf",
+            "last_verified": "2026-10-14T13:45:54-07:00",
+            "last_change_check": "2026-10-14T13:45:54-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "472e230fa42fffde600ee2a76aa7ef7b496bc7fb7ef2be960eb63f6bf037e72e",
+            "notes": "The retrieved page is FindLaw's reproduction of the section. I did not retrieve a tn.gov or other official legislative page. Subsection (a)(11) lets the association, after notice and an opportunity to be heard, levy reasonable fines for violations of the declaration, bylaws, and rules. It sets no minimum notice period, hearing format, or written-decision requirement, so it covers only part of the topic. It applies to condominiums under the 2008 Act, and I did not find an equivalent statute for non-condominium HOAs. The Nonprofit Corporation Act, Tenn. Code Ann. \u00a7 48-56-302, requires fair procedures, including 15 days' written notice, before a member is expelled or suspended. It does not address fines, so I did not use it as the primary cite.",
+            "topic_keys": [
+                "enforcement/due_process",
+                "enforcement/fine_schedule"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.7,
+            "discovered_at": "2026-10-01T16:51:38-07:00",
+            "topic_discovery": {
+                "enforcement/due_process": {
+                    "confidence": 0.7,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (communityassociations.law), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T16:51:38-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T16:51:38-07:00",
+                        "verified_url": "https://communityassociations.law/tennessee-condominium-act/",
+                        "content_hash": "72b3afec1e65ebfa3ccbcd0276e76ece6f33a8d533de7d333aca7158a89bf1c6",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Tenn. Code Ann. \u00a7 66-27-402(a)(11) (Tennessee Condominium Act of 2008, association powers)",
+                        "sections_observed": [
+                            "66-27-402"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "786 days ago",
+                        "excerpt_chars": 2805,
+                        "excerpt_opening": "\u00a7 66-27-402. Powers of Unit Owners' Association Except as provided in subsection (b), and subject to the declaration, the association, even if unincorporated, or if incorporated or a limited liability company even if subsequently dissolved administratively, may: Adopt and amend bylaws, and rules and regulations; Adopt and amend budgets for revenues, expenditures, and reserves and collect assessmen",
+                        "topic_match": "uncertain",
+                        "topic_match_reason": "The fetched text of \u00a7 66-27-402 lists association powers but is truncated before subsection (a)(11), and nothing visible addresses notice-and-hearing procedures before fines. The power to impose fines may appear in the cut-off portion, but the section as shown does not clearly set out due process re",
+                        "last_change_check": "2026-10-14T13:45:29-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "72b3afec1e65ebfa3ccbcd0276e76ece6f33a8d533de7d333aca7158a89bf1c6"
+                        },
+                        "excerpt_url": "https://communityassociations.law/tennessee-condominium-act/"
+                    },
+                    "candidates": [
+                        {
+                            "host": "capitol.tn.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "www.capitol.tn.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www.cedarmanagementgroup.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "communityassociations.law",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-14T13:45:29-07:00",
+            "link_screen_version": 2,
+            "link_content_hash": "72b3afec1e65ebfa3ccbcd0276e76ece6f33a8d533de7d333aca7158a89bf1c6",
+            "link_url_status": {
+                "https://communityassociations.law/tennessee-condominium-act/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-14T13:45:32-07:00"
+                },
+                "https://www.tn.gov/content/dam/tn/tacir/commission-meetings/2015-january/2015Tab%209HOA_AppendixE.pdf": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-14T12:05:09-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [
+                "Tenn. Code Ann. \u00a7 66-27-402(a)(11) (Tennessee Condominium Act of 2008, association powers)",
+                "Tenn. Code Ann. \u00a7 66-27-402(a)(11) (Tennessee Condominium Act of 2008, powers of unit owners' association). After notice and an opportunity to be heard, the association may levy reasonable fines for violations of the declaration, bylaws, and rules and regulations."
+            ],
+            "consolidated_notes": [
+                "The retrieved page is FindLaw's reproduction of the section. I did not retrieve a tn.gov or other official legislative page. Subsection (a)(11) lets the association, after notice and an opportunity to be heard, levy reasonable fines for violations of the declaration, bylaws, and rules. It sets no minimum notice period, hearing format, or written-decision requirement, so it covers only part of the topic. It applies to condominiums under the 2008 Act, and I did not find an equivalent statute for non-condominium HOAs. The Nonprofit Corporation Act, Tenn. Code Ann. \u00a7 48-56-302, requires fair procedures, including 15 days' written notice, before a member is expelled or suspended. It does not address fines, so I did not use it as the primary cite.",
+                "I could not retrieve an official Tennessee legislative or government page, so the URLs are code publishers (Justia, FindLaw, LAWS.com). The pages I retrieved show only a 'reasonable' fines standard plus notice and hearing. They set no dollar cap, no per-day limit, and no required fine schedule. This applies only to condominiums, and the secondary sources I saw say it covers condos created on or after Jan. 1, 2009. I found no statute on fine amounts for single-family HOAs or planned communities. Section 66-27-415(a) makes fines enforceable as assessments with a lien. I read that only in a FindLaw snippet, not on a full page."
+            ],
+            "consolidated_at": "2026-10-14T12:05:23-07:00",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-14T12:05:36-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-01T20:44:55-07:00",
+                "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://communityassociations.law/tennessee-condominium-act/": {
+                    "66-27-402": {
+                        "checked_at": "2026-10-14T13:45:32-07:00",
+                        "version": 1,
+                        "token": "66-27-402",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:58:29-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 66-27-402 is printed on the page, so it is the version in force on October 13, 2026.",
+                        "notes": "The page prints the full text of \u00a7 66-27-402 within a Tennessee Condominium Act index, and the quotes bracket that section's operative text.",
+                        "status": "located",
+                        "start_quote": "\u00a7 66-27-402. Powers of Unit Owners\u2019 Association Except as provided in subsection (b),",
+                        "end_quote": "than the limitations imposed on the power of the association to deal with other persons."
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Tenn. Code Ann \u00a7 66-27-401",
+            "url": "https://communityassociations.law/tennessee-condominium-act/",
+            "last_verified": "2026-10-14T13:45:54-07:00",
+            "last_change_check": "2026-10-14T13:45:54-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "4c2d71d3aa2bed3e6d1f1a4acd841b5c0f30f129cf33a710a6a21003fe333f96",
+            "notes": "Found by reading the whole document at communityassociations.law.",
+            "topic_keys": [
+                "corp_structure/entity_type"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-01T20:41:08-07:00",
+            "topic_discovery": {
+                "corp_structure/entity_type": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: The section specifies how a unit owners' association must be organized (profit or nonprofit corporation, LLC, or unincorporated association for small condominiums), which directly addresses legal entity classification."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T20:41:08-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T20:41:08-07:00",
+                        "verified_url": "https://communityassociations.law/tennessee-condominium-act/",
+                        "content_hash": "af2e59e8e9bb62db05ae94d81fdfbe497ccbb7bb0da059a53784690b4fd50a8d",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Tenn. Code Ann \u00a7 66-27-401",
+                        "sections_observed": [
+                            "66-27-401"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 697,
+                        "excerpt_opening": "\u00a7 66-27-401. Organization of Unit Owners' Association A unit owners' association must be organized no later than the date the first unit in the condominium is conveyed. The membership of the association at all times shall consist exclusively of all the unit owners or, following termination of the condominium, of all former unit owners entitled to distributions of proceeds under \u00a7 66-27-318, or the",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section specifies how a unit owners' association must be organized (profit or nonprofit corporation, LLC, or unincorporated association for small condominiums), which directly addresses legal entity classification.",
+                        "last_change_check": "2026-10-14T13:45:29-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "af2e59e8e9bb62db05ae94d81fdfbe497ccbb7bb0da059a53784690b4fd50a8d"
+                        },
+                        "excerpt_url": "https://communityassociations.law/tennessee-condominium-act/"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-14T13:45:29-07:00",
+            "link_screen_version": 2,
+            "link_content_hash": "af2e59e8e9bb62db05ae94d81fdfbe497ccbb7bb0da059a53784690b4fd50a8d",
+            "link_url_status": {
+                "https://communityassociations.law/tennessee-condominium-act/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-14T13:45:32-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-01T20:45:02-07:00",
+                "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://communityassociations.law/tennessee-condominium-act/": {
+                    "66-27-401": {
+                        "checked_at": "2026-10-14T13:45:32-07:00",
+                        "version": 1,
+                        "token": "66-27-401",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:58:37-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 66-27-401 appears on the page, so it is the version in force.",
+                        "notes": "The page prints the full text of \u00a7 66-27-401 under its heading, and the quotes are taken from that text.",
+                        "status": "located",
+                        "start_quote": "\u00a7 66-27-401. Organization of Unit Owners\u2019 Association A unit owners\u2019 association must be organized no",
+                        "end_quote": "a master association, the association may be organized as an unincorporated association."
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Tenn. Code Ann \u00a7 66-27-409",
+            "url": "https://communityassociations.law/tennessee-condominium-act/",
+            "last_verified": "2026-10-14T13:45:54-07:00",
+            "last_change_check": "2026-10-14T13:45:54-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "d0a9fd674dc3a2c9e4edf08c0ef8148843d491f8b66793dede80be0077763967",
+            "notes": "Found by reading the whole document at communityassociations.law.",
+            "topic_keys": [
+                "election/quorum"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-01T20:41:09-07:00",
+            "topic_discovery": {
+                "election/quorum": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: The fetched section sets quorum thresholds for association meetings (20% of votes entitled to be cast for election of the board, in person or by proxy) and for board meetings (50%), directly addressing quorum for director elections and owner votes."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T20:41:09-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T20:41:09-07:00",
+                        "verified_url": "https://communityassociations.law/tennessee-condominium-act/",
+                        "content_hash": "47580564c63cd87f27a968374ba819d3aeefad8595d2a36cc47575f02a2248e8",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Tenn. Code Ann \u00a7 66-27-409",
+                        "sections_observed": [
+                            "66-27-409"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 715,
+                        "excerpt_opening": "\u00a7 66-27-409. Quorums Unless the bylaws provide otherwise, a quorum is present throughout any meeting of the association if persons entitled to cast twenty percent (20%) of the votes that may be cast for election of the board of directors are present in person or by proxy at the beginning of the meeting. Unless the bylaws specify a larger percentage, a quorum is deemed present throughout any meetin",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section sets quorum thresholds for association meetings (20% of votes entitled to be cast for election of the board, in person or by proxy) and for board meetings (50%), directly addressing quorum for director elections and owner votes.",
+                        "last_change_check": "2026-10-14T13:45:29-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "47580564c63cd87f27a968374ba819d3aeefad8595d2a36cc47575f02a2248e8"
+                        },
+                        "excerpt_url": "https://communityassociations.law/tennessee-condominium-act/"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-14T13:45:29-07:00",
+            "link_screen_version": 2,
+            "link_content_hash": "47580564c63cd87f27a968374ba819d3aeefad8595d2a36cc47575f02a2248e8",
+            "link_url_status": {
+                "https://communityassociations.law/tennessee-condominium-act/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-14T13:45:32-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://communityassociations.law/tennessee-condominium-act/": {
+                    "66-27-409": {
+                        "checked_at": "2026-10-14T13:45:32-07:00",
+                        "version": 1,
+                        "token": "66-27-409",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:58:48-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 66-27-409 is printed on the page, so it is the version used.",
+                        "notes": "The page prints the full text of \u00a7 66-27-409 (Quorums) between its heading and the next section, \u00a7 66-27-410.",
+                        "status": "located",
+                        "start_quote": "\u00a7 66-27-409. Quorums Unless the bylaws provide otherwise, a quorum is present",
+                        "end_quote": "Attendance at a meeting of the association may also be by proxy."
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Tenn. Code Ann \u00a7 66-27-414",
+            "url": "https://communityassociations.law/tennessee-condominium-act/",
+            "last_verified": "2026-10-14T13:45:54-07:00",
+            "last_change_check": "2026-10-14T13:45:54-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "54cd60ad3bd1ce9992c65a0c8ae223c5472adb781bb261c4b00f24f1782686e4",
+            "notes": "Found by reading the whole document at communityassociations.law.",
+            "topic_keys": [
+                "assessments/general_and_notices",
+                "assessments/regular_assessment_procedures",
+                "assessments/special_assessment_procedures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-01T20:41:10-07:00",
+            "topic_discovery": {
+                "assessments/regular_assessment_procedures": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: The section covers the board's authority to levy common expense assessments, requires annual assessments based on a board-adopted annual budget, and addresses interest and special assessments. It sets no percentage cap or member-vote trigger, but it does address the core regular assessment authority and process."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T20:41:09-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T20:41:09-07:00",
+                        "verified_url": "https://communityassociations.law/tennessee-condominium-act/",
+                        "content_hash": "f03ea0ad65f4eca7017dd5b691d11bb9ff68f6b3009e4949cbe6c23a2a32ac3d",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Tenn. Code Ann \u00a7 66-27-414",
+                        "sections_observed": [
+                            "66-27-414"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2461,
+                        "excerpt_opening": "\u00a7 66-27-414. Assessments for Common Expenses Until the board of directors makes a common expense assessment, the declarant shall pay all common expenses. After any assessment has been made by the board of directors, assessments must be made at least annually, based on a budget adopted at least annually by the board of directors. Except for assessments under subsections (c)-(e), all common expenses",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section covers the board's authority to levy common expense assessments, requires annual assessments based on a board-adopted annual budget, and addresses interest and special assessments. It sets no percentage cap or member-vote trigger, but it does address the core regular assessment authority",
+                        "last_change_check": "2026-10-14T13:45:29-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "f03ea0ad65f4eca7017dd5b691d11bb9ff68f6b3009e4949cbe6c23a2a32ac3d"
+                        },
+                        "excerpt_url": "https://communityassociations.law/tennessee-condominium-act/"
+                    },
+                    "candidates": []
+                },
+                "assessments/special_assessment_procedures": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: The fetched section governs common expense assessments, including the board's power to levy assessments at any time to preserve the physical integrity of the condominium or to comply with governmental requirements, which is special assessment authority. It also covers limits on how assessments are allocated. It does not address a member-vote trigger, but it still substantially addresses the topic."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T20:41:09-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T20:41:09-07:00",
+                        "verified_url": "https://communityassociations.law/tennessee-condominium-act/",
+                        "content_hash": "f03ea0ad65f4eca7017dd5b691d11bb9ff68f6b3009e4949cbe6c23a2a32ac3d",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Tenn. Code Ann \u00a7 66-27-414",
+                        "sections_observed": [
+                            "66-27-414"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2461,
+                        "excerpt_opening": "\u00a7 66-27-414. Assessments for Common Expenses Until the board of directors makes a common expense assessment, the declarant shall pay all common expenses. After any assessment has been made by the board of directors, assessments must be made at least annually, based on a budget adopted at least annually by the board of directors. Except for assessments under subsections (c)-(e), all common expenses",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section governs common expense assessments, including the board's power to levy assessments at any time to preserve the physical integrity of the condominium or to comply with governmental requirements, which is special assessment authority. It also covers limits on how assessments are a",
+                        "last_change_check": "2026-10-14T13:45:29-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "f03ea0ad65f4eca7017dd5b691d11bb9ff68f6b3009e4949cbe6c23a2a32ac3d"
+                        },
+                        "excerpt_url": "https://communityassociations.law/tennessee-condominium-act/"
+                    },
+                    "candidates": []
+                },
+                "assessments/general_and_notices": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: The fetched section covers condominium common expense assessments: their purpose, annual budget-based assessment, allocation, and board powers to levy them. This fits the general assessments topic. It does not contain explicit notice requirements, but it still addresses assessments generally."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T20:41:10-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T20:41:10-07:00",
+                        "verified_url": "https://communityassociations.law/tennessee-condominium-act/",
+                        "content_hash": "f03ea0ad65f4eca7017dd5b691d11bb9ff68f6b3009e4949cbe6c23a2a32ac3d",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Tenn. Code Ann \u00a7 66-27-414",
+                        "sections_observed": [
+                            "66-27-414"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2461,
+                        "excerpt_opening": "\u00a7 66-27-414. Assessments for Common Expenses Until the board of directors makes a common expense assessment, the declarant shall pay all common expenses. After any assessment has been made by the board of directors, assessments must be made at least annually, based on a budget adopted at least annually by the board of directors. Except for assessments under subsections (c)-(e), all common expenses",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section covers condominium common expense assessments: their purpose, annual budget-based assessment, allocation, and board powers to levy them. This fits the general assessments topic. It does not contain explicit notice requirements, but it still addresses assessments generally.",
+                        "last_change_check": "2026-10-14T13:45:29-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "f03ea0ad65f4eca7017dd5b691d11bb9ff68f6b3009e4949cbe6c23a2a32ac3d"
+                        },
+                        "excerpt_url": "https://communityassociations.law/tennessee-condominium-act/"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-14T13:45:29-07:00",
+            "link_screen_version": 2,
+            "link_content_hash": "f03ea0ad65f4eca7017dd5b691d11bb9ff68f6b3009e4949cbe6c23a2a32ac3d",
+            "link_url_status": {
+                "https://communityassociations.law/tennessee-condominium-act/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-14T13:45:32-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-02T17:44:56-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://communityassociations.law/tennessee-condominium-act/": {
+                    "66-27-414": {
+                        "checked_at": "2026-10-14T13:45:32-07:00",
+                        "version": 1,
+                        "token": "66-27-414",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:58:53-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints a single version of \u00a7 66-27-414 with no alternate or effective-date variants, so that text is the version relied on.",
+                        "notes": "The full section text appears on the page between the \u00a7 66-27-413 and \u00a7 66-27-415 headings, and the quotes bracket its operative text.",
+                        "status": "located",
+                        "start_quote": "\u00a7 66-27-414. Assessments for Common Expenses Until the board of directors makes",
+                        "end_quote": "to be paid in such installments as shall be determined by the board of directors."
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Tenn. Code Ann \u00a7 66-27-417",
+            "url": "https://communityassociations.law/tennessee-condominium-act/",
+            "last_verified": "2026-10-14T13:45:54-07:00",
+            "last_change_check": "2026-10-14T13:45:54-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "fc430512bad3e70dd4a1c7df8147e5d05f2ec782e1b609a91b20091946807a2c",
+            "notes": "Found by reading the whole document at communityassociations.law.",
+            "topic_keys": [
+                "disclosures/general_disclosures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-01T20:41:10-07:00",
+            "topic_discovery": {
+                "disclosures/general_disclosures": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: The section requires associations to keep financial records and make them reasonably available for examination by unit owners and mortgage holders, which is a member-requested disclosure obligation. It also ties to resale certificate sections but is not itself a resale disclosure provision. It does not set specific deadlines."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T20:41:10-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T20:41:10-07:00",
+                        "verified_url": "https://communityassociations.law/tennessee-condominium-act/",
+                        "content_hash": "e9aac8cb18116faefd1205c5a5d568674421abc6e2a012cea53e96180ed13744",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Tenn. Code Ann \u00a7 66-27-417",
+                        "sections_observed": [
+                            "66-27-417"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 374,
+                        "excerpt_opening": "\u00a7 66-27-417. Association Records The association shall keep financial records sufficiently detailed to enable the association to comply with \u00a7\u00a7 66-27-502 and 66-27-503. All financial and other records shall be made reasonably available for examination by any unit owner, the holder of any mortgage or deed of trust encumbering a unit, and their respective authorized agents.",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section requires associations to keep financial records and make them reasonably available for examination by unit owners and mortgage holders, which is a member-requested disclosure obligation. It also ties to resale certificate sections but is not itself a resale disclosure provision. It does ",
+                        "last_change_check": "2026-10-14T13:45:29-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "e9aac8cb18116faefd1205c5a5d568674421abc6e2a012cea53e96180ed13744"
+                        },
+                        "excerpt_url": "https://communityassociations.law/tennessee-condominium-act/"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-14T13:45:29-07:00",
+            "link_screen_version": 2,
+            "link_content_hash": "e9aac8cb18116faefd1205c5a5d568674421abc6e2a012cea53e96180ed13744",
+            "link_url_status": {
+                "https://communityassociations.law/tennessee-condominium-act/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-14T13:45:32-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://communityassociations.law/tennessee-condominium-act/": {
+                    "66-27-417": {
+                        "checked_at": "2026-10-14T13:45:32-07:00",
+                        "version": 1,
+                        "token": "66-27-417",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:58:59-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 66-27-417 is printed on the page, so it is the version in force.",
+                        "notes": "The page prints the full text of \u00a7 66-27-417 within a sidebar-linked list of Tennessee Condominium Act sections.",
+                        "status": "located",
+                        "start_quote": "\u00a7 66-27-417. Association Records The association shall keep financial records sufficiently detailed",
+                        "end_quote": "mortgage or deed of trust encumbering a unit, and their respective authorized agents."
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Tenn. Code Ann \u00a7 66-27-503",
+            "url": "https://communityassociations.law/tennessee-condominium-act/",
+            "last_verified": "2026-10-14T13:45:54-07:00",
+            "last_change_check": "2026-10-14T13:45:54-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "ec0c8e79d92b979909b6717e9854ab0eb46ee3486038d6b793c35116421aa457",
+            "notes": "Found by reading the whole document at communityassociations.law.",
+            "topic_keys": [
+                "reserves/disclosures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-01T20:41:10-07:00",
+            "topic_discovery": {
+                "reserves/disclosures": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; this section's own text addresses the subject: The section lists information to be provided to prospective buyers, including a budget statement on whether reserves for repairs and replacements are included, whether a reserve study exists and where it can be reviewed, and a statement of any other reserves. This directly covers reserve disclosure."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-01T20:41:10-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-01T20:41:10-07:00",
+                        "verified_url": "https://communityassociations.law/tennessee-condominium-act/",
+                        "content_hash": "234696cb2a8f1ed740c34c6ace6861afa5d5a51b6063f5fa475fc40f52e741cd",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Tenn. Code Ann \u00a7 66-27-503",
+                        "sections_observed": [
+                            "66-27-503"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3102,
+                        "excerpt_opening": "\u00a7 66-27-503. Information to Be Provided - General The information to be provided pursuant to \u00a7 66-27-502 shall include the following: The name and principal address of the declarant, during the period of declarant control only, the association, and the condominium; A copy of the recorded, or if not recorded then in substantially final form to the extent available, master deed or declaration, bylaw",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section lists information to be provided to prospective buyers, including a budget statement on whether reserves for repairs and replacements are included, whether a reserve study exists and where it can be reviewed, and a statement of any other reserves. This directly covers reserve disclosure.",
+                        "last_change_check": "2026-10-14T13:45:29-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "234696cb2a8f1ed740c34c6ace6861afa5d5a51b6063f5fa475fc40f52e741cd"
+                        },
+                        "excerpt_url": "https://communityassociations.law/tennessee-condominium-act/"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-14T13:45:29-07:00",
+            "link_screen_version": 2,
+            "link_content_hash": "234696cb2a8f1ed740c34c6ace6861afa5d5a51b6063f5fa475fc40f52e741cd",
+            "link_url_status": {
+                "https://communityassociations.law/tennessee-condominium-act/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-14T13:45:32-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://communityassociations.law/tennessee-condominium-act/": {
+                    "66-27-503": {
+                        "checked_at": "2026-10-14T13:45:32-07:00",
+                        "version": 1,
+                        "token": "66-27-503",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:59:05-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints only one version of \u00a7 66-27-503, so no choice between versions was needed.",
+                        "notes": "The full text of \u00a7 66-27-503 appears on the page, running from its heading through the item on declarant control. The start quote joins the heading and first sentence across a line break.",
+                        "status": "located",
+                        "start_quote": "\u00a7 66-27-503. Information to Be Provided - General The information to be provided pursuant to \u00a7 66-27-502",
+                        "end_quote": "declarant control and, if so, when that period of control ends."
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Tenn. Code Ann. \u00a7 66-27-408 (Tennessee Condominium Act of 2008 \u2013 Meetings)",
+            "url": "https://communityassociations.law/tennessee-condominium-act/",
+            "last_verified": "2026-10-14T13:45:54-07:00",
+            "last_change_check": "2026-10-14T13:45:54-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "9baccc2d68c44dec74c04cc2d7fc7afaeccdef8667bc3d5db81b3f0036fa8d8a",
+            "notes": "I retrieved this section from Justia, a code publisher, because I did not retrieve the official Tennessee site. The section requires an association meeting at least once a year. It requires notice not less than 10 and not more than 60 days before any meeting, delivered by hand, mail, fax, electronically, or another means the declaration authorizes. The notice must state the time, place, method of attendance and agenda items. It does not set a separate election notice, a candidate nomination period, a ballot deadline or a candidate-list timeline. Any such steps would come from the bylaws or the Tennessee Nonprofit Corporation Act, which I did not retrieve. Section 66-27-403 covers board elections after declarant control ends but sets no notice timeline. The Condominium Act applies to condominiums, not to single-family HOAs. Secondary sources say such HOAs are not subject to a statutory election timeline, but I did not retrieve an official source for that.",
+            "topic_keys": [
+                "election/timeline"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.55,
+            "discovered_at": "2026-10-02T17:45:13-07:00",
+            "topic_discovery": {
+                "election/timeline": {
+                    "confidence": 0.55,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (communityassociations.law), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-02T17:45:13-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-02T17:45:13-07:00",
+                        "verified_url": "https://communityassociations.law/tennessee-condominium-act/",
+                        "content_hash": "c7bc7aa0cf8c50cf3141821894b6cacb7daf469dd89c1ccd5c07d3c1a6d97df6",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Tenn. Code Ann. \u00a7 66-27-408 (Tennessee Condominium Act of 2008 \u2013 Meetings)",
+                        "sections_observed": [
+                            "66-27-408"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "788 days ago",
+                        "excerpt_chars": 1105,
+                        "excerpt_opening": "\u00a7 66-27-408. Meetings A meeting of the association must be held at least once each year. Special meetings of the association may be called by the president, a majority of the board of directors or by unit owners having twenty percent (20%), or any lower percentage specified in the bylaws, of the votes in the association. Not less than ten (10) nor more than sixty (60) days in advance of any meetin",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section sets the notice requirements for association meetings (10 to 60 days in advance, delivery methods, and required content such as time, place, and agenda). It also requires an annual meeting. Together these form the notice timeline that applies to an owner election meeting, although the se",
+                        "last_change_check": "2026-10-14T13:45:29-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "c7bc7aa0cf8c50cf3141821894b6cacb7daf469dd89c1ccd5c07d3c1a6d97df6"
+                        },
+                        "excerpt_url": "https://communityassociations.law/tennessee-condominium-act/"
+                    },
+                    "candidates": [
+                        {
+                            "host": "law.justia.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "law.justia.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "codes.findlaw.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "Page could not be retrieved."
+                        },
+                        {
+                            "host": "www2.myfloridalicense.com",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "unicourt.github.io",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "communityassociations.law",
+                            "origin": "search_result",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-14T13:45:29-07:00",
+            "link_screen_version": 2,
+            "link_content_hash": "c7bc7aa0cf8c50cf3141821894b6cacb7daf469dd89c1ccd5c07d3c1a6d97df6",
+            "link_url_status": {
+                "https://communityassociations.law/tennessee-condominium-act/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-14T13:45:32-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://communityassociations.law/tennessee-condominium-act/": {
+                    "66-27-408": {
+                        "checked_at": "2026-10-14T13:45:32-07:00",
+                        "version": 1,
+                        "token": "66-27-408",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:59:09-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section is printed on the page.",
+                        "notes": "The full text of \u00a7 66-27-408 appears on the page, running from the heading through the notice-waiver sentence, before the \u00a7 66-27-409 heading.",
+                        "status": "located",
+                        "start_quote": "\u00a7 66-27-408. Meetings A meeting of the association must be held at least once each year.",
+                        "end_quote": "Notice may be waived in writing signed by all unit owners."
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Tenn. Code Ann. \u00a7 66-27-112",
+            "url": "https://www.hopb.co/tennessee-horizontal-property-act-title-66-chapter-27-part-1",
+            "last_verified": "2026-10-14T13:45:54-07:00",
+            "last_change_check": "2026-10-14T13:45:54-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "b8420077cb6d0aae11540ed14f640db747aa9c2b95423549c991343085d79824",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "meetings/minutes_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-11T13:55:21-07:00",
+            "topic_discovery": {
+                "meetings/minutes_requirement": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section requires bylaws to specify who keeps the minute book in which co-owner assembly resolutions are recorded, so it addresses minutes recording. It says nothing about owner access to or availability of the minutes, so it only partly covers the topic."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-11T13:55:21-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-11T13:55:21-07:00",
+                        "verified_url": "https://www.hopb.co/tennessee-horizontal-property-act-title-66-chapter-27-part-1",
+                        "content_hash": "3e3fa00e698b8a05f80ecebae7de36dcf7e15cfaa15a159318a2a1fb000bc979",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Tenn. Code Ann. \u00a7 66-27-112",
+                        "sections_observed": [
+                            "66-27-112"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1520,
+                        "excerpt_opening": "\u00a7 66-27-112 Contents of bylaws - Modification (a) The bylaws must necessarily provide for at least the following: (1) Form of administration, indicating whether this shall be in charge of an administrator or of a board of administration, or otherwise, and specifying the powers, manner of removal, and, where proper, the compensation of such administrator, board of administration, or otherwise; (2) ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section requires bylaws to specify who keeps the minute book in which co-owner assembly resolutions are recorded, so it addresses minutes recording. It says nothing about owner access to or availability of the minutes, so it only partly covers the topic.",
+                        "last_change_check": "2026-10-14T13:45:29-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "3e3fa00e698b8a05f80ecebae7de36dcf7e15cfaa15a159318a2a1fb000bc979"
+                        },
+                        "excerpt_url": "https://www.hopb.co/tennessee-horizontal-property-act-title-66-chapter-27-part-1"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-14T13:45:29-07:00",
+            "link_screen_version": 2,
+            "link_content_hash": "3e3fa00e698b8a05f80ecebae7de36dcf7e15cfaa15a159318a2a1fb000bc979",
+            "link_url_status": {
+                "https://www.hopb.co/tennessee-horizontal-property-act-title-66-chapter-27-part-1": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-14T13:45:33-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://www.hopb.co/tennessee-horizontal-property-act-title-66-chapter-27-part-1": {
+                    "66-27-112": {
+                        "checked_at": "2026-10-14T13:45:33-07:00",
+                        "version": 1,
+                        "token": "66-27-112",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:59:15-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section is printed, with no effective-date variants; it is treated as the version in force on October 13, 2026.",
+                        "notes": "The page prints the full text of \u00a7 66-27-112, including subsections (a) and (b), and the quotes are taken from that text.",
+                        "status": "located",
+                        "start_quote": "\u00a7 66-27-112 Contents of bylaws - Modification (a) The bylaws must necessarily provide for",
+                        "end_quote": "or plat and original bylaws of the horizontal property regime involved."
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Tenn. Code Ann. \u00a7 66-27-311",
+            "url": "https://communityassociations.law/tennessee-condominium-act/",
+            "last_verified": "2026-10-14T13:45:54-07:00",
+            "last_change_check": "2026-10-14T13:45:54-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "c53f465c6bb58da0886b82dc01f47623ebb8af3841a87b72069acaad3c6377d8",
+            "notes": "Found by reading the whole document at communityassociations.law.",
+            "topic_keys": [
+                "architectural/approval_authority"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-14T13:44:46-07:00",
+            "topic_discovery": {
+                "architectural/approval_authority": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section says a unit owner may not change the appearance of common elements or the exterior appearance of a unit without the association's permission. This gives the association approval authority over exterior and architectural changes, though it applies to condominiums under the Tennessee Condominium Act rather than to HOAs in general."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-14T13:44:46-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-14T13:44:46-07:00",
+                        "verified_url": "https://communityassociations.law/tennessee-condominium-act/",
+                        "content_hash": "2df0c7bed5533c8ad7201c99a2b29c99bf727728bad34560a598d6deaff30859",
+                        "excerpt_url": "https://communityassociations.law/tennessee-condominium-act/",
+                        "method": "document_read",
+                        "excerpt_method": "ai_reader_v2",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Tenn. Code Ann. \u00a7 66-27-311",
+                        "sections_observed": [
+                            "66-27-311"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1146,
+                        "excerpt_opening": "\u00a7 66-27-311. Alterations of Units Subject to the declaration and other law, a unit owner: May make any improvements or alterations to the unit owner's unit that do not impair the structural integrity or mechanical systems or lessen the support of any portion of the condominium; May not change the appearance of the common elements, or the exterior appearance of a unit or any other portion of the co",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section says a unit owner may not change the appearance of common elements or the exterior appearance of a unit without the association's permission. This gives the association approval authority over exterior and architectural changes, though it applies to condominiums under the Tennessee Condo",
+                        "last_change_check": "2026-10-14T13:45:29-07:00",
+                        "rebaselined": {
+                            "at": "2026-10-14T13:45:29-07:00",
+                            "from_method": "code",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "c53f465c6bb58da0886b82dc01f47623ebb8af3841a87b72069acaad3c6377d8"
+                        }
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-14T13:45:29-07:00",
+            "link_screen_version": 2,
+            "link_content_hash": "2df0c7bed5533c8ad7201c99a2b29c99bf727728bad34560a598d6deaff30859",
+            "link_url_status": {
+                "https://communityassociations.law/tennessee-condominium-act/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-14T13:45:38-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://communityassociations.law/tennessee-condominium-act/": {
+                    "66-27-311": {
+                        "version": 1,
+                        "token": "66-27-311",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-14T13:45:38-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 66-27-311 appears on the page, so no choice among versions was needed.",
+                        "notes": "This law firm page reproduces the full Tennessee Condominium Act, including the operative text of \u00a7 66-27-311 'Alterations of Units'.",
+                        "status": "located",
+                        "start_quote": "\u00a7 66-27-311. Alterations of Units Subject to the declaration and other law, a unit owner:",
+                        "end_quote": "restore the removed partitions to their original condition or to close any apertures created."
+                    }
+                }
+            }
+        }
+    ],
+    "topic_status": {
+        "architectural/appeal_rights": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Tennessee statute that gives members a right to appeal or seek reconsideration of a denied architectural or design review application. Secondary sources say architectural authority and appeal procedures come from the declaration, covenants and bylaws. The nearest provision is Tenn. Code Ann. \u00a7 66-27-402(a)(11) in the Condominium Act. It requires notice and an opportunity to be heard only before an association levies fines, and it does not cover architectural denials. I could not retrieve the official Tennessee legislative or code-publisher page for that section. I saw only Justia, FindLaw and Laws.com excerpts in search results, so I did not cite a URL. This 'no' rests mainly on secondary summaries plus the absence of any such provision in the excerpts I saw. I did not read the full statute.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T16:31:47-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "architectural/approval_authority": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at communityassociations.law.",
+            "citation_proposed": "Tenn. Code Ann. \u00a7 66-27-311",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-14T13:44:46-07:00",
+            "recheck_after": "2026-11-13T12:44:46-08:00",
+            "attempts": 3
+        },
+        "architectural/decision_timeline": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Tennessee statute that sets a deadline for an association to decide an architectural application, and none that deems an application approved if the association misses a deadline. The only secondary source on point, a non-official HOA summary page, says the same: no statutory deadline, with the process left to the declaration or covenants. The closest provision is Tenn. Code Ann. \u00a7 66-27-311 (Tennessee Condominium Act of 2008). It says that, subject to the declaration, a unit owner may not change the exterior appearance of a unit or the common elements without the association's permission. It sets no decision timeframe, and it applies only to condominiums, not to non-condominium HOAs. I retrieved the Justia page for \u00a7 66-27-311 but not an official legislative page for it. I did not find or retrieve an official Tennessee government page that confirms the absence of a deadline, so this conclusion rests on not finding any such provision.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T16:32:16-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "assessments/general_and_notices": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at communityassociations.law.",
+            "citation_proposed": "Tenn. Code Ann \u00a7 66-27-414",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T20:41:10-07:00",
+            "recheck_after": "2026-10-31T20:41:10-07:00",
+            "attempts": 2
+        },
+        "assessments/regular_assessment_procedures": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at communityassociations.law.",
+            "citation_proposed": "Tenn. Code Ann \u00a7 66-27-414",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T20:41:09-07:00",
+            "recheck_after": "2026-10-31T20:41:09-07:00",
+            "attempts": 2
+        },
+        "assessments/special_assessment_procedures": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at communityassociations.law.",
+            "citation_proposed": "Tenn. Code Ann \u00a7 66-27-414",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T20:41:10-07:00",
+            "recheck_after": "2026-10-31T20:41:10-07:00",
+            "attempts": 2
+        },
+        "corp_structure/entity_type": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at communityassociations.law.",
+            "citation_proposed": "Tenn. Code Ann \u00a7 66-27-401",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T20:41:08-07:00",
+            "recheck_after": "2026-10-31T20:41:08-07:00",
+            "attempts": 2
+        },
+        "corp_structure/governing_hierarchy": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Tenn. Code Ann. \u00a7 66-27-303(c) (Tennessee Condominium Act of 2008)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 11,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T16:49:23-07:00",
+            "recheck_after": "2026-10-31T16:49:23-07:00",
+            "attempts": 1
+        },
+        "corp_structure/quasi_government": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "citation_proposed": "Tenn. Code Ann. \u00a7 66-27-402 (Tennessee Condominium Act of 2008 \u2013 Powers of unit owners' association)",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 4,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-14T12:05:29-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "disclosures/general_disclosures": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at communityassociations.law.",
+            "citation_proposed": "Tenn. Code Ann \u00a7 66-27-417",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T20:41:10-07:00",
+            "recheck_after": "2026-10-31T20:41:10-07:00",
+            "attempts": 2
+        },
+        "disclosures/resale_disclosure": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Tenn. Code Ann. \u00a7 66-27-502 (Tennessee Condominium Act of 2008), Responsibility to provide information. The section works with \u00a7 66-27-503, which lists the information to be provided.",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T16:50:07-07:00",
+            "recheck_after": "2026-10-31T16:50:07-07:00",
+            "attempts": 1
+        },
+        "election/ballot_requirements": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Tenn. Code Ann. \u00a7 48-57-108 (Action by written ballot), Tennessee Nonprofit Corporation Act",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 10,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T16:50:20-07:00",
+            "recheck_after": "2026-10-31T16:50:20-07:00",
+            "attempts": 1
+        },
+        "election/candidate_eligibility": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Tenn. Code Ann. \u00a7 66-27-403 (Tennessee Condominium Act of 2008 \u2013 Board of directors and officers)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 7,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T16:50:33-07:00",
+            "recheck_after": "2026-10-31T16:50:33-07:00",
+            "attempts": 1
+        },
+        "election/inspector": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Tenn. Code Ann. \u00a7 48-57-209 (Inspectors) \u2014 Tennessee Nonprofit Corporation Act",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T16:50:46-07:00",
+            "recheck_after": "2026-10-31T16:50:46-07:00",
+            "attempts": 1
+        },
+        "election/quorum": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at communityassociations.law.",
+            "citation_proposed": "Tenn. Code Ann \u00a7 66-27-409",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T20:41:09-07:00",
+            "recheck_after": "2026-10-31T20:41:09-07:00",
+            "attempts": 2
+        },
+        "election/timeline": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Tenn. Code Ann. \u00a7 66-27-408 (Tennessee Condominium Act of 2008 \u2013 Meetings)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 7,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-02T17:45:13-07:00",
+            "recheck_after": "2026-11-01T16:45:13-08:00",
+            "attempts": 2
+        },
+        "enforcement/adrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Tennessee statute that requires alternative dispute resolution before litigation for homeowners, condominium or cooperative associations. The Tennessee Condominium Act of 2008 (Tenn. Code Ann. 66-27-201 et seq.) and the HOA provisions in Title 66, Chapter 27, Parts 6-8 don't appear to contain a pre-suit ADR provision. I did not open the full text of every section, so this rests on search results and secondary sources. Those sources describe Tennessee as having no comprehensive HOA act and say mediation is left to the governing documents. I found no certificate of compliance, tolling, cost-allocation or refusal-to-participate provisions. Part 7 (66-27-701 to 66-27-706) deals with long-term rentals, voting records and special assessments, not ADR. Any ADR duty would have to come from an association's own declaration or bylaws, or from general court-annexed mediation rules, which are not association-specific statutes.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T16:51:27-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "enforcement/due_process": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Tenn. Code Ann. \u00a7 66-27-402(a)(11) (Tennessee Condominium Act of 2008, association powers)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 6,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T16:51:38-07:00",
+            "recheck_after": "2026-10-31T16:51:38-07:00",
+            "attempts": 1
+        },
+        "enforcement/fine_schedule": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: The fetched text is only a fragmentary table of section numbers and headings (a comparison chart) with no operative language about levying fines or limits on fine amounts, and it doesn't include \u00a7 66-27-402(a)(11).",
+            "citation_proposed": "Tenn. Code Ann. \u00a7 66-27-402(a)(11) (Tennessee Condominium Act of 2008, powers of unit owners' association). After notice and an opportunity to be heard, the association may levy reasonable fines for violations of the declaration, bylaws, and rules and regulations.",
+            "authority_tier": "official",
+            "fallback_recommendation": "",
+            "candidates_tried": 2,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T16:51:49-07:00",
+            "recheck_after": "2026-10-31T16:51:49-07:00",
+            "attempts": 1
+        },
+        "enforcement/idrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Tennessee statute requiring an association to offer an internal dispute resolution procedure. The procedure described in the topic would include a no-fee informal process, a designated director or committee, voluntary participation, a binding written agreement and an annual disclosure. The Tennessee provisions I retrieved cover condominium association powers and organization (\u00a7\u00a7 66-27-401, 66-27-402, 66-27-411, 66-27-414) and definitions for the homeowners' association part (\u00a7\u00a7 66-27-601, 66-27-701). None of them sets out an internal dispute resolution process. Secondary sources describe Tennessee as light-touch, with HOAs relying mostly on their governing documents and nonprofit corporation law (Title 48). I could not open the full text of Part 7 (homeowners' associations) or Title 48 on an official site, so a narrow provision may exist that I did not see.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T16:51:57-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "fiduciary/business_judgment": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Tenn. Code Ann. \u00a7 48-58-301 (General standards for directors) (Tennessee Nonprofit Corporation Act)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T16:52:08-07:00",
+            "recheck_after": "2026-10-31T16:52:08-07:00",
+            "attempts": 1
+        },
+        "fiduciary/due_diligence": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Tenn. Code Ann. \u00a7 48-58-301 (General standards for directors), Tennessee Nonprofit Corporation Act",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T16:52:19-07:00",
+            "recheck_after": "2026-10-31T16:52:19-07:00",
+            "attempts": 1
+        },
+        "fiduciary/duty_of_loyalty": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Tenn. Code Ann. \u00a7 48-58-702 (Tennessee Nonprofit Corporation Act, Director's or Officer's Conflicting Interest Transactions)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 10,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T16:52:45-07:00",
+            "recheck_after": "2026-10-31T16:52:45-07:00",
+            "attempts": 1
+        },
+        "fiduciary/liability_exposure": {
+            "status": "no_authority_found",
+            "reason_code": "no_relevant_section",
+            "detail": "A source was found for this subject, but reading its sections showed none addresses it.",
+            "citation_proposed": "Tenn. Code Ann \u00a7 66-27-402",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-14T12:05:29-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 2
+        },
+        "fiduciary/standard_of_care": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at communityassociations.law.",
+            "citation_proposed": "Tenn. Code Ann \u00a7 66-27-403",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T20:41:09-07:00",
+            "recheck_after": "2026-10-31T20:41:09-07:00",
+            "attempts": 2
+        },
+        "meetings/executive_session": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Tennessee statute on closed or executive sessions of a homeowners, condominium or cooperative association board. The Tennessee Condominium Act of 2008 section on meetings, T.C.A. 66-27-408, covers only the annual and special unit-owner meetings and their notice. It says nothing about closed sessions or the topics they may cover. A secondary source (zorexhoa.com) says the Condominium Act has no comprehensive open-board-meeting or executive-session regime. It says board-meeting openness depends on the declaration, bylaws, corporate law and board policy. The Nonprofit Corporation Act board-meeting provisions (T.C.A. 48-58-201 to 48-58-205) cover only call, notice, remote participation, action without a meeting, quorum and voting. They also say nothing about executive sessions. The Tennessee Sunshine Law (T.C.A. 8-44-102) applies to public bodies and certain public-funded nonprofits, not private HOAs. I did not retrieve the full text of every part of Title 66, Chapter 27 or Title 48, so a narrow provision elsewhere is not completely ruled out.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T16:53:17-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "meetings/member_participation": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "I found no Tennessee statute that gives HOA, condominium or cooperative members a right to attend and speak at open meetings. The Tennessee Condominium Act's meetings section, Tenn. Code Ann. \u00a7 66-27-408, only requires an annual association meeting and says who may call special meetings. The page I retrieved (Justia) shows nothing on member attendance or comment. The Nonprofit Corporation Act provisions I saw, such as \u00a7 48-58-201 on board meetings, cover meeting types, calling, and remote participation. I saw nothing in them on member attendance or comment. The Tennessee Open Meetings Act does not apply to private associations, according to a secondary source (verdeigroup.com), not an official one. Member participation rights therefore come only from an association's own bylaws and declaration. I could not retrieve official legislative pages (tn.gov, capitol.tn.gov); my results came from Justia, FindLaw and secondary sources, and that is the main limit on my confidence.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T16:53:27-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "meetings/minutes_requirement": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Tenn. Code Ann. \u00a7 66-27-112",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-11T13:55:21-07:00",
+            "recheck_after": "2026-11-10T12:55:21-08:00",
+            "attempts": 2
+        },
+        "meetings/notice_requirement": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Tenn. Code Ann. \u00a7 48-58-203 (Tennessee Nonprofit Corporation Act, notice of board meetings)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T16:53:59-07:00",
+            "recheck_after": "2026-10-31T16:53:59-07:00",
+            "attempts": 1
+        },
+        "meetings/virtual_meetings": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Tenn. Code Ann. \u00a7 48-57-109 (Participation of member or proxyholder in meeting by means of remote communication), Tennessee Nonprofit Corporation Act",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 10,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T16:54:16-07:00",
+            "recheck_after": "2026-10-31T16:54:16-07:00",
+            "attempts": 1
+        },
+        "reserves/disclosures": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at communityassociations.law.",
+            "citation_proposed": "Tenn. Code Ann \u00a7 66-27-503",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T20:41:10-07:00",
+            "recheck_after": "2026-10-31T20:41:10-07:00",
+            "attempts": 2
+        },
+        "reserves/funding_standard": {
+            "status": "no_authority_found",
+            "reason_code": "topic_not_governed",
+            "detail": "The retrieved text of \u00a7 66-27-403(g) requires a reserve study for condominium boards overseeing common elements with aggregate replacement cost above $10,000, updated every five years. Subsection (g)(5) says the board shall review the reserve funding annually for adequacy. The pages I retrieved set no minimum reserve contribution, percent-funded standard, or waiver or vote mechanism. Secondary sources (CAI and law-firm summaries) say Tennessee has no statutory requirement to fund reserves. I found no Tennessee statute that sets a reserve funding level for non-condominium HOAs. The pages are Justia and FindLaw, not the official Tennessee legislature or code site, which I did not retrieve. Related provisions are \u00a7 66-27-402(a)(2) (power to adopt budgets and reserves) and \u00a7 66-27-503 (reserve disclosure in resale information).",
+            "citation_proposed": "Tenn. Code Ann. \u00a7 66-27-403(g)(5) (Tennessee Condominium Act of 2008). This is the closest provision, not a funding-level rule: it requires only an annual review of reserve funding for adequacy.",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T16:54:43-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 1
+        },
+        "reserves/study_requirement": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Tenn. Code Ann. \u00a7 66-27-403(g) (Tennessee Condominium Act of 2008). It requires a reserve study and an update at least every five years. The definition of \"reserve study\" is in \u00a7 66-27-203(21).",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 9,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T16:54:56-07:00",
+            "recheck_after": "2026-10-31T16:54:56-07:00",
+            "attempts": 1
+        },
+        "rules/amendment_procedures": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Tenn. Code Ann. \u00a7 66-27-402(a)(1) (Tennessee Condominium Act of 2008, powers of unit owners' association)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 11,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T16:55:06-07:00",
+            "recheck_after": "2026-10-31T16:55:06-07:00",
+            "attempts": 1
+        },
+        "rules/enforcement_consistency": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Tenn. Code Ann. \u00a7 66-27-402(a)(11) (Tennessee Condominium Act of 2008, powers of unit owners' association)",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 10,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-01T16:55:24-07:00",
+            "recheck_after": "2026-10-31T16:55:24-07:00",
+            "attempts": 1
+        }
+    },
+    "integrity_last_check": {
+        "checked_at": "2026-10-14T13:44:50-07:00",
+        "healthy": true
+    },
+    "source_discovery": {
+        "publisher_probe": {
+            "attempted_on": "2026-10-01",
+            "found": false,
+            "host": "",
+            "reason": "No code publisher displayed the cited section (8 tried)."
+        }
+    },
+    "topic_basis": {
+        "assessments/general_and_notices": {
+            "sources_signature": "v2:45177d611d1fefbe0b4ef1b57645925905417f2e414a717fcf3616973e6521db",
+            "recorded_at": "2026-10-14T13:46:27-07:00"
+        },
+        "assessments/regular_assessment_procedures": {
+            "sources_signature": "v2:45177d611d1fefbe0b4ef1b57645925905417f2e414a717fcf3616973e6521db",
+            "recorded_at": "2026-10-14T13:46:27-07:00"
+        },
+        "assessments/special_assessment_procedures": {
+            "sources_signature": "v2:45177d611d1fefbe0b4ef1b57645925905417f2e414a717fcf3616973e6521db",
+            "recorded_at": "2026-10-14T13:46:27-07:00"
+        },
+        "corp_structure/entity_type": {
+            "sources_signature": "v2:af0691cc3ca03d46561084109cae8dbe47ed6a29765ea8dd75b8af31fb930cc4",
+            "recorded_at": "2026-10-14T13:46:27-07:00"
+        },
+        "corp_structure/governing_hierarchy": {
+            "sources_signature": "v2:67355b02b3ac2678ad19a284ed8161bbdb2a071ff7ffbe58375baf2a4755aa3d",
+            "recorded_at": "2026-10-14T13:46:27-07:00"
+        },
+        "disclosures/general_disclosures": {
+            "sources_signature": "v2:18d9f7c81108fac4e88e62bc53d9c9854c1478eb7a97cf8868ce2c48f676d654",
+            "recorded_at": "2026-10-14T13:46:27-07:00"
+        },
+        "disclosures/resale_disclosure": {
+            "sources_signature": "v2:627ff5faab357b7eb52292bc10e6934dea7403d550327e93526e474eb1048087",
+            "recorded_at": "2026-10-14T13:46:27-07:00"
+        },
+        "election/candidate_eligibility": {
+            "sources_signature": "v2:52a44b257d4bf4d9b73e07b6d47f3333c887795d8819f279003b89931f0c080b",
+            "recorded_at": "2026-10-14T13:46:27-07:00"
+        },
+        "election/quorum": {
+            "sources_signature": "v2:e25424e8bfcdcc500a0efce72d3f2d9475587c64021fbc76b704e1d157bac951",
+            "recorded_at": "2026-10-14T13:46:27-07:00"
+        },
+        "election/timeline": {
+            "sources_signature": "v2:9c78d37c611329f7a7525eba842424c506452b253a2d52095af314c94fe7c129",
+            "recorded_at": "2026-10-14T13:46:27-07:00"
+        },
+        "enforcement/due_process": {
+            "sources_signature": "v2:13f725104239333aa8707ac7d35c6111cbb897fc5efc5518db955000e3cfdd91",
+            "recorded_at": "2026-10-14T13:46:27-07:00"
+        },
+        "enforcement/fine_schedule": {
+            "sources_signature": "v2:13f725104239333aa8707ac7d35c6111cbb897fc5efc5518db955000e3cfdd91",
+            "recorded_at": "2026-10-14T13:46:27-07:00"
+        },
+        "fiduciary/standard_of_care": {
+            "sources_signature": "v2:52a44b257d4bf4d9b73e07b6d47f3333c887795d8819f279003b89931f0c080b",
+            "recorded_at": "2026-10-14T13:46:27-07:00"
+        },
+        "reserves/disclosures": {
+            "sources_signature": "v2:55e00009ca3e657db8b022aac0c7e9f3a1503ce64ba5e8fe3eef4dd35efcbda3",
+            "recorded_at": "2026-10-14T13:46:27-07:00"
+        },
+        "meetings/minutes_requirement": {
+            "sources_signature": "v2:54cba2d81320386f9b846de6dab67436838ecd725a75c333f4add1dbceeb4b5a",
+            "recorded_at": "2026-10-14T13:46:27-07:00"
+        },
+        "architectural/approval_authority": {
+            "sources_signature": "v2:6828b7d5144b9d83eea65333d265e16877069b40d57149f6e84fa07abaa892ee",
+            "recorded_at": "2026-10-14T13:46:27-07:00"
+        }
+    }
+}

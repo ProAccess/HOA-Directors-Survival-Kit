@@ -1,0 +1,5 @@
+{formal_name}—known to us as {assn_name}—is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. We are {ifThenElse(incorporated, "incorporated as a nonstock corporation, so Virginia nonstock corporation law works alongside our declaration, bylaws, and Virginia's common interest community statutes", "an unincorporated association, so our declaration, bylaws, and Virginia's common interest community statutes govern how we operate")}.
+
+Our {num_directors} directors act only as a board, in meetings noticed as our bylaws and Virginia law require, and each owes the association care, loyalty, and good faith. Personal preferences yield to the association's interests.
+
+We keep our records current and orderly: file the association's annual report and fee with Virginia's Common Interest Community Board{ifThen(incorporated, ", file with the State Corporation Commission and maintain a registered agent")}, keep accurate minutes and books open to members as the statutes provide, hold funds in accounts titled to the association, and sign contracts in the association's name rather than any individual's.

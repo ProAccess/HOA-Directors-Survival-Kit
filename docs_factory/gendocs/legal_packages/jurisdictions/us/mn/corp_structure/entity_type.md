@@ -1,0 +1,5 @@
+{formal_name}, known to us as {assn_name}, is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. Minn. Stat. § 515B.3-101 requires a common interest community to be run by an association incorporated as a Minnesota profit or nonprofit corporation{ifThen(hasText(assn_type, "ooperative"), " or, for a cooperative, under chapter 308A, 308B, or 308C")}. Our members are all unit owners and only unit owners. Where the Act conflicts with our corporate statute, the Act controls.
+
+{ifThenElse(incorporated, "Our corporate status means the board answers to both our governing documents and Minnesota corporate law.", "Our profile does not show us as incorporated, so the board should promptly confirm our status with the Minnesota Secretary of State and our attorney.")}
+
+As sound practice, our {num_directors} directors act only as a board in properly noticed meetings, placing the association's interests ahead of personal preferences. We keep corporate filings current, record accurate minutes, hold funds in association-titled accounts, and sign contracts in the association's name.

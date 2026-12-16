@@ -1,0 +1,13 @@
+Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule fails when someone finally challenges it. The same notice–comment–vote sequence applies whether we are creating a rule, revising one, or striking one from the books.
+
+*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. A rule cannot reach a subject reserved to the recorded {docs_abbrev}; changing that requires a document amendment with the owner approval our governing documents and NRS Chapter 116 specify, however the board vote goes. A valid rule must also be consistent with our governing documents and Nevada law, be reasonably related to a legitimate association purpose, and be applied uniformly to similarly situated owners. Directors act under the standard of care in NRS 116.3103 — informed, in good faith, and in the association's best interest — so a rule adopted on a thin record is a weak rule.
+
+*Watch subject-matter limits.* Nevada regulates rules that touch owner speech, signage, flags, assembly, and owner-to-owner communication about association matters. Route any proposed rule in those areas to counsel before the board votes rather than after an owner objects.
+
+*Follow the meeting procedure.* Under NRS 116.31083, board meetings require advance notice to owners with an agenda identifying the items to be considered, and owners must be given the opportunity to comment (NRS 116.31085). Circulate the proposed rule text with the agenda, hear comment, and vote in open session — never in executive session. Owners who object may pursue a special meeting under NRS 116.3108, so treat adoption night as the middle of the process, not the end.
+
+*Handle the mechanics.* {ifThenElse(incorporated, "As an incorporated association, we", "We")} should confirm a quorum, take a recorded vote, and capture the rule's exact text, the tally, and the effective date in the minutes we are required to keep and make available to owners under NRS 116.31083. A rule that lives only in an email blast or newsletter is difficult to defend.
+
+*Then make the rule usable.* State the effective date, apply the rule prospectively, and deliver it to owners before enforcing it. Fines for violations still require the notice and hearing process in NRS 116.31031. Update the documents furnished in resale packages under NRS 116.4109 so buyers receive the current rule set, publish one consolidated set rather than a stack of amendments, and keep the adoption record together: proposed text, notices, comments, and vote.
+
+Procedural shortcuts invite owner claims under NRS 116.4117. Confirm current notice and adoption requirements with counsel or management before the board votes.

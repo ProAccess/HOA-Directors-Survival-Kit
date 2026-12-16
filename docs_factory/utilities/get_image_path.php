@@ -35,16 +35,7 @@ try {
     $user_id = $_GET['assn_ID'] ?? $_POST['assn_ID'] ?? '';
 
     // Determine user_id based on current mode
-    $is_author_mode = isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'];
-
-    if ($is_author_mode && (!isset($_SESSION['is_author']) || !$_SESSION['is_author'])) {
-        // Session says author mode but user is not marked author; if client supplied an assn_ID, downgrade to normal mode
-        if (!empty($user_id)) {
-            $is_author_mode = false;
-        } else {
-            throw new Exception('User is not authorized for Author mode');
-        }
-    }
+    $is_author_mode = hoaIsAuthorMode();
 
     if ($is_author_mode) {
         // In Author mode, use author_id from session if assn_ID not provided

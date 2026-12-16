@@ -1,7 +1,8 @@
 {requireOnce("calculated_values.md")}
 
-{requireOnce("Directors Handbook introduction.md")}
+{requireOnce("common/Handbook introduction.md")}
 
+<hr />
 \newpage
 
 {requireOnce("Directors Handbook core.md")}

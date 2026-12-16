@@ -1,0 +1,7 @@
+{formal_name}, known to us as {assn_name}, is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}, governed by our declaration, bylaws, and the Colorado Common Interest Ownership Act (CCIOA). CCIOA directs every association to organize as a nonprofit, not-for-profit, or for-profit corporation or as a limited liability company (C.R.S. § 38-33.3-301).
+
+{ifThenElse(incorporated, "We are incorporated, so our articles of incorporation and Colorado corporation law apply alongside CCIOA, and we keep our state filings and registered agent current.", "We are not incorporated. With narrow exceptions, that does not undermine our community's existence or the rights of those who rely on it, but the board should ask counsel about formally organizing.")}
+
+Our entity form does not change our rights and obligations under CCIOA, and our members are always, and only, our owners. {ifThen(hasText(lowerCase(assn_type), "condo"), "Our bylaws should also state whether we are a nonprofit corporation, an unincorporated association, or a corporation (C.R.S. § 38-33-106(3)(h)). ")}
+
+The board acts in the association's name. It signs contracts as the association, keeps funds in accounts titled to it, and records decisions in accurate minutes.

@@ -1,0 +1,9 @@
+The duty of loyalty asks each director to put the association's interests ahead of personal ones.
+
+Conflicts arise more often than boards expect. A director's company bids on our work, a relative seeks a contract, or a director sits on a vendor's board.
+
+{ifThenElse(incorporated, "Under S.C. Code § 33-31-831, a director is indirectly interested when a party is an entity in which the director has a material interest, is a general partner, or serves as director, officer, or trustee. An interested transaction cannot be voided or create director liability if it was fair to the association when made, or was approved after the material facts and the director's interest were disclosed. Board approval requires a majority of disinterested directors, never a single director. In a public benefit corporation, approving directors must also believe in good faith that the deal is fair. A mutual benefit corporation may instead seek member approval, excluding votes the interested director or a related entity controls. Our articles, bylaws, or board resolutions may add requirements.", "As best practice, we follow South Carolina's nonprofit standard. We treat a director as interested when a party is an entity the director has a material stake in or helps lead. The director discloses the material facts and the interest, and the board approves only by a majority of the disinterested directors.")}
+
+Either way, the interested director should disclose and abstain, and the minutes should record both.
+
+Confidential information learned as a director is not ours to use or repeat. Association funds, property, and staff time serve association purposes only.

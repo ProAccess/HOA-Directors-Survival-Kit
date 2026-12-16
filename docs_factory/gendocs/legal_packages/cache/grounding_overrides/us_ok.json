@@ -1,0 +1,22 @@
+{
+    "corp_structure/governing_hierarchy": {
+        "sources_signature": "79a140397b73234bcb950ab80b857f506a0f675fd9dfa6bb808497415c14791c",
+        "approved_at": "2026-10-03T17:59:18-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    },
+    "disclosures/resale_disclosure": {
+        "sources_signature": "741afab987d02d2c78b6016340ec36adf93c5a8a1bd631c57c58730b6d573ec7",
+        "approved_at": "2026-10-03T18:00:06-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    }
+}

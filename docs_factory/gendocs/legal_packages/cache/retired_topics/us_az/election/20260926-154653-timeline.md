@@ -1,0 +1,11 @@
+Elections fail on the calendar more often than on the count. Work backward from the meeting date — ours is held in {month_annual_meeting} — and build a written timeline covering the call for candidates, the nomination deadline, candidate statements, ballot preparation and distribution, the return deadline, the counting meeting, announcement and certification of results, and record retention.
+
+Several dates are set by law or by our own documents rather than by convenience: the notice window for the meeting, the interval between ballot distribution and the return deadline, and any pre-ballot notice inviting nominations. Identify which dates are mandatory and treat them as immovable. {ifThen(incorporated, "Because " + assn_name + " is incorporated, the state nonprofit corporation act also sets notice periods for member meetings, and those apply alongside — not instead of — the requirements in our " + docs_abbrev + " and bylaws. ")}Statute controls where our governing documents conflict with it; where our documents are stricter than the statute and not inconsistent with it, follow the stricter schedule.
+
+Build in margin. Mail delivery, printing errors, and address corrections routinely consume days a tight schedule does not have, and a late notice or ballot can expose the election to challenge. A practical habit: set internal working deadlines several days ahead of each legal deadline, and confirm the membership list and mailing addresses before ballots are printed.
+
+Assign each step to a named person — a director, the manager, or an independent inspector of election — so no task sits unowned, and record the date each step is completed.
+
+Confirm the current election notice and timing requirements applicable in {state_abbr} at the start of every cycle, since statutes and adopted amendments change. Then keep the completed timeline, copies of the notices, mailing records, ballots, and the tally with our election records as evidence that each step occurred when required.
+
+A useful board practice is to adopt the timeline by motion at a meeting held well before the first deadline, so the schedule is documented in our minutes and any adjustment is a visible board decision rather than an informal slip.

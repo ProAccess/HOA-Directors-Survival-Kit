@@ -1,0 +1,22 @@
+{
+    "meetings/notice_requirement": {
+        "sources_signature": "7c8f13f115c5bfdcde0a28e4f765d7cfe59b5ffb23cd65318491ff7dfc71598c",
+        "approved_at": "2026-10-07T12:31:23-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    },
+    "fiduciary/duty_of_loyalty": {
+        "sources_signature": "656b919fea88823bc2866a05e424c3245b09d268cfb4593ea4484e2232e7a52e",
+        "approved_at": "2026-10-07T12:47:27-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    }
+}

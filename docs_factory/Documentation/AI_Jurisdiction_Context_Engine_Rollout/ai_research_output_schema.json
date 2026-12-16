@@ -123,11 +123,11 @@
             "type": ["string", "array"],
             "items": { "type": "string" }
           },
-          "draft_context_entry": {
+          "draft_adaptive_topic": {
             "type": "string",
             "maxLength": 60000
           },
-          "draft_context_entry_status": {
+          "draft_adaptive_topic_status": {
             "type": "string",
             "enum": ["pending", "generated", "not_applicable", "needs_revision"]
           },
@@ -177,7 +177,7 @@
             "then": {
               "properties": {
                 "authority_type_actual": { "const": "none_found" },
-                "draft_context_entry_status": { "enum": ["not_applicable", "pending"] }
+                "draft_adaptive_topic_status": { "enum": ["not_applicable", "pending"] }
               }
             }
           }

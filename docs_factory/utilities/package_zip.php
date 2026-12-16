@@ -14,6 +14,8 @@ ob_start();
 set_time_limit(180);
 
 session_start();
+require_once __DIR__ . '/request_context.php';
+initializeHoaRequestContext();
 
 // Set JSON header early
 header('Content-Type: application/json');
@@ -30,7 +32,7 @@ if (!isset($_SESSION['login']) || empty($_SESSION['login'])) {
 }
 
 // Require author mode
-if (!isset($_SESSION['is_author_mode']) || !$_SESSION['is_author_mode']) {
+if (!hoaIsAuthorMode()) {
     ob_end_clean();
     http_response_code(403);
     echo json_encode([
@@ -49,20 +51,89 @@ ob_end_clean();
 try {
     $action = $_POST['action'] ?? '';
 
-    if ($action === 'createPackage') {
+    if ($action === 'listCoverSources') {
+        $templateName = $_POST['templateName'] ?? '';
+        $authorId = $_SESSION['uid'] ?? $_SESSION['author_id'] ?? '';
+        $base = realpath(getFileOperationBasePath($authorId));
+        if (!is_string($templateName) || $templateName === '' || basename($templateName) !== $templateName
+            || in_array($templateName, ['.', '..'], true) || !$base) {
+            throw new RuntimeException('Invalid template selection.');
+        }
+        $template = realpath($base . '/' . $templateName);
+        if (!$template || dirname($template) !== $base || is_link($base . '/' . $templateName)) {
+            throw new RuntimeException('The selected template folder is unavailable.');
+        }
+        $cover = $template . '/cover';
+        $sources = [];
+        $manifest = requirePackagedPublicationsManifest($template);
+        $customizable = false;
+        foreach ($manifest['publications'] as $publication) {
+            $delivery = getPublicationDeliverySettings($template, $publication['entry_file']);
+            if ($delivery['customized'] && $delivery['customize']) {
+                $customizable = true;
+                break;
+            }
+        }
+        if ($customizable && is_dir($cover)) {
+            if (is_link($cover)) throw new RuntimeException('The cover folder cannot be a symbolic link.');
+            foreach (packagePublishDirectoryIterator($cover, RecursiveIteratorIterator::LEAVES_ONLY) as $file) {
+                if (!$file->isFile() || strtolower($file->getExtension()) !== 'svg') continue;
+                $real = $file->getRealPath();
+                if (!$real || is_link($file->getPathname()) || !str_starts_with($real, $cover . DIRECTORY_SEPARATOR)) {
+                    throw new RuntimeException('A cover source is outside the selected template.');
+                }
+                $content = file_get_contents($real);
+                if ($content === false) throw new RuntimeException('Cannot read a cover source.');
+                $previous = libxml_use_internal_errors(true);
+                try {
+                    $doc = new DOMDocument();
+                    if (!$doc->loadXML($content, LIBXML_NONET) || $doc->doctype
+                        || !$doc->documentElement || $doc->documentElement->localName !== 'svg'
+                        || $doc->documentElement->namespaceURI !== 'http://www.w3.org/2000/svg') {
+                        throw new RuntimeException('Invalid cover SVG: ' . $file->getFilename());
+                    }
+                    $xpath = new DOMXPath($doc);
+                    $xpath->registerNamespace('svg', 'http://www.w3.org/2000/svg');
+                    if ($xpath->query('//*[@id="hoakit-overlays"]//svg:text')->length) {
+                        $sources[] = [
+                            'path' => substr($file->getPathname(), strlen($cover) + 1),
+                            'content' => $content,
+                            'sha256' => hash('sha256', $content),
+                        ];
+                    }
+                } finally {
+                    libxml_clear_errors();
+                    libxml_use_internal_errors($previous);
+                }
+            }
+        }
+        echo json_encode(['success' => true, 'sources' => $sources], JSON_THROW_ON_ERROR);
+    } elseif ($action === 'createPackage' || $action === 'packageReadiness') {
         $templateName = $_POST['templateName'] ?? '';
         $templatePath = $_POST['templatePath'] ?? '';
 
-        if (empty($templateName) || empty($templatePath)) {
-            echo json_encode([
-                'success' => false,
-                'message' => 'Template name and path are required'
-            ]);
-            exit;
+        if (!is_string($templateName) || $templateName === '' || basename($templateName) !== $templateName ||
+            in_array($templateName, ['.', '..'], true) || str_contains($templateName, '\\')) {
+            throw new RuntimeException('Invalid template selection.');
         }
 
         // Get author ID from session
         $author_id = $_SESSION['uid'] ?? $_SESSION['author_id'] ?? '1';
+        $base = realpath(getFileOperationBasePath($author_id));
+        $folder = $base ? realpath($base . '/' . $templateName) : false;
+        if (!$folder || dirname($folder) !== $base || is_link($base . '/' . $templateName)) {
+            throw new RuntimeException('The selected template folder is unavailable.');
+        }
+        $packageName = $author_id . '_' . $templateName;
+        if ($action === 'packageReadiness') {
+            echo json_encode(['success' => true] + packagePublishReadiness($folder, $packageName), JSON_THROW_ON_ERROR);
+            exit;
+        }
+        require_once __DIR__ . '/publication_retirement.php';
+        assertCatalogDevelopmentWrite($folder);
+        if (!is_string($templatePath) || $templatePath === '') {
+            throw new RuntimeException('Template name and path are required.');
+        }
 
         // Extract the markdown filename from the full path
         // Path format: Directors_Handbook/Directors_Handbook.md (relative to templates folder)
@@ -81,9 +152,31 @@ try {
         error_log("  - Markdown File: " . $markdownFile);
 
         // Call the packaging function from package_publish.php utilities
-        $result = packageTemplateForPublication($author_id, $templateFolder, $markdownFile);
+        $coverPatches = isset($_POST['coverPatches'])
+            ? json_decode((string)$_POST['coverPatches'], true, 64, JSON_THROW_ON_ERROR) : null;
+        if ($coverPatches !== null && !is_array($coverPatches)) {
+            throw new RuntimeException('Invalid reusable cover artwork request.');
+        }
+        $sourceFingerprint = packagePublishSourceFingerprint($folder, $packageName);
+        $recordPath = $folder . '/.package-readiness.json';
+        if (is_link($recordPath) || (file_exists($recordPath) && !unlink($recordPath))) {
+            throw new RuntimeException('Cannot clear the previous package readiness record.');
+        }
+        $result = packageTemplateForPublication($author_id, $templateFolder, $markdownFile, null, $coverPatches);
 
         if ($result['success']) {
+            if (!hash_equals($sourceFingerprint, packagePublishSourceFingerprint($folder, $packageName))) {
+                throw new RuntimeException('Template files changed while packaging. Package the template again.');
+            }
+            $packageFingerprint = packagePublishFingerprint([
+                'package' => $folder . '/' . $packageName,
+                'package.zip' => $folder . '/' . $packageName . '.zip'
+            ]);
+            sharedContentWriteFile($recordPath, json_encode([
+                'version' => 1,
+                'source' => $sourceFingerprint,
+                'package' => $packageFingerprint
+            ], JSON_THROW_ON_ERROR) . "\n");
             // Add the zip file name to the response
             $zipFilename = $author_id . '_' . $templateName . '.zip';
             $result['packageFile'] = $zipFilename;

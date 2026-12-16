@@ -1,0 +1,15 @@
+Assessments are how we fund operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name}, and the amount comes from a budget the board adopts and can defend.
+
+{ifThenElse(hasText(assn_type, "ondo"), "Rhode Island's Condominium Act (R.I. Gen. Laws § 34-36.1-3.15) makes this an annual discipline. Once we begin assessing, we must assess at least annually, based on a budget adopted at least annually. Common expenses are assessed against all units according to the allocations in our declaration.", "Rhode Island's Condominium Act applies only to condominiums, but its approach is sound practice for us. We should assess at least annually, base each assessment on a budget adopted at least annually, and allocate each owner's share exactly as our governing documents provide.")}
+
+{ifThen(hasText(assn_type, "ondo"), "Some costs follow different rules when our declaration requires it. Costs of a limited common element, such as an assigned parking space or balcony, go to the units it serves. Costs that benefit fewer than all units go only to those units. Insurance is assessed in proportion to risk, and utilities in proportion to usage. The association may also assess a cost caused by an owner's misconduct against that owner's unit alone. A judgment against the association is assessed only against the units that existed when it was entered, in proportion to their shares. If shares are ever reallocated, we must recalculate any assessments not yet due.")}
+
+{ifThenElse(yearsSince(yr_assn) > 2, "", ifThen(hasText(assn_type, "ondo"), "Until we make our first common expense assessment, the declarant (the developer) pays all common expenses. After that, unless all units are restricted to non-residential use, the declarant must pay assessments on every unit it owns, starting when the declaration or amendment creating those units is recorded."))}
+
+Every assessment notice should answer four questions a member will ask: how much, for what period, on what authority, and what happens if it is not paid on time. State the late fee, interest, and collection consequences plainly rather than burying them, because these are the terms most often disputed later.
+
+{ifThen(hasText(assn_type, "ondo"), "Past-due assessments bear interest at the rate the association has established, so our notices should state that rate. If an assessment stays unpaid for 60 days and the unit is rented, the association may demand that the tenant pay the arrears and future monthly assessments directly, subject to the rights of any superior lienholder. The tenant's payments are credited against rent, and accepting them does not waive our other collection rights.")}
+
+Keep the paper trail. Tie each figure to the adopted budget, deliver notices by the method our {docs_abbrev} require, and retain proof of what was sent and when. Collection efforts fail more often on a defective notice than on the underlying debt.
+
+Before each assessment cycle, review our {docs_abbrev} for any due-date, notice, or delivery requirements the board must follow.

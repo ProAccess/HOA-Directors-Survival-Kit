@@ -1,0 +1,3 @@
+Our governing authorities rank in this order: Alaska law, our recorded {docs_name}, {ifThen(incorporated, "our articles of incorporation, ")}our bylaws, and finally our rules. A lower document cannot override a higher one. AS 34.08.110(c), part of the Alaska Common Interest Ownership Act, provides that when our {docs_name} and bylaws conflict, the {docs_name} prevails unless it is inconsistent with that Act.
+
+We cannot fix a {docs_name} problem by adopting a rule. Rules fill gaps and add procedural detail. Changing a recorded restriction requires an amendment approved by the owner vote our documents require.

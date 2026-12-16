@@ -1,0 +1,9 @@
+Texas law protects directors who decide carefully, not directors who decide casually. {ifThenElse(incorporated, "Because we are a nonprofit corporation, the Texas Business Organizations Code requires each of our directors", "Texas nonprofit corporation law sets a sound benchmark, and each of our directors should likewise aim")} to act in good faith, with ordinary care, and in a manner the director reasonably believes to be in the association's best interest.{ifThen(incorporated, " A director who meets that standard is not liable to the association, a member, or anyone else for an action taken or not taken as a director. Anyone challenging the decision must prove the director fell short of the standard.")}
+
+{ifThen(hasText(assn_type, "ondo"), "Chapter 82 of the Texas Property Code also applies to us. It says our board acts for the association when, in the board's good-faith judgment, the action is reasonable. It also makes each director and officer liable as a fiduciary of the unit owners for their acts and omissions. A fiduciary is someone trusted to act for others. ")}
+
+Notice what the standard rewards: *process*, not outcome. Suppose a board reviews the reserve study, obtains competent bids, asks questions, and records its reasoning. That board is well positioned even if the new roof fails early. A board that decides the same question in a hallway conversation has no record to point to.
+
+As a matter of best practice, some decisions are hard to defend as made in good faith and with ordinary care. These include acting outside our authority, voting despite an undisclosed conflict of interest, ignoring our governing documents, and doing nothing about a known hazard.
+
+Our working rule: before a consequential vote, ask what a careful board would want to know. Then obtain that information and record in the minutes what we relied on.

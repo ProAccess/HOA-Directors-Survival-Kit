@@ -1,0 +1,15 @@
+Adopting, amending, or repealing a rule follows a defined path, and skipping a step is the most common reason a rule fails when an owner finally challenges it. The same sequence applies whether we are creating a rule, revising one, or striking one from the books.
+
+*Confirm authority first.* Virginia's Property Owners' Association Act gives the board power to establish, adopt, and enforce rules governing use of the common area and the other areas of responsibility the declaration assigns to the association — except where the declaration expressly reserves the subject to the members. Va. Code § 55.1-1819(A). So read our {docs_abbrev} before drafting: a subject reserved to the recorded {docs_abbrev} or to a member vote cannot be handled by board resolution however the vote goes; that takes an amendment with the owner approval our documents require. {ifThen(hasText(assn_type, "ondominium"), "Because ours is a condominium, we should also confirm the parallel rulemaking provisions of the Virginia Condominium Act before acting. ")}
+
+*Respect subject-matter limits.* Virginia protects certain owner activity from restrictive rules — for example, display of the flag of the United States (§ 55.1-1820) — and requires the board to maintain a reasonable, effective, and free method for owners to communicate among themselves and with the board (§ 55.1-1817). Any proposed rule touching speech, signage, communication, or assembly deserves counsel's review before we vote.
+
+*Adopt in an open meeting and publish.* Rules may be adopted by resolution, and § 55.1-1819(A) requires that they be reasonably published or distributed throughout the development — a rule nobody received is a rule we cannot fairly enforce. Board meetings are subject to the open-meeting and notice requirements of §§ 55.1-1815 and 55.1-1816, so act at a properly noticed meeting rather than by informal consensus, and give owners advance notice and a real chance to comment as a matter of good practice.
+
+*Expect owner review.* At a special meeting of the association convened under our bylaws, a majority of the votes cast may repeal or amend any rule the board adopted. § 55.1-1819(A). Adoption night is not necessarily the last word.
+
+*Handle the mechanics.* {ifThenElse(incorporated, "As an incorporated association, we", "We")} should confirm a quorum, take a recorded vote, and capture the rule's exact text, the tally, and the effective date in the minutes.
+
+*Then make the rule usable.* Apply it prospectively, publish a current consolidated rule set rather than a stack of amendments, and keep the adoption record together — proposed text, notices, comments, and vote. Our current rules also travel with resale disclosure packets, so keep that set accurate.
+
+Confirm current notice and adoption requirements with counsel or management before the board votes.

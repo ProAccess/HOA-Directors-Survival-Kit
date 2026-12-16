@@ -1,0 +1,11 @@
+A fine holds up only if the groundwork exists first. {ifThenElse(hasText(assn_type, "ondo"), "Under 33 M.R.S. § 1603-102(a)(11), and subject to our declaration, our association may levy reasonable fines for violations of the declaration, bylaws, and rules, but only after notice and an opportunity to be heard.", "The Maine Condominium Act's fining provision, 33 M.R.S. § 1603-102(a)(11), does not govern our association, but its standard is sound practice: levy only reasonable fines, and only after notice and an opportunity to be heard. Our authority to fine must come from our " + docs_abbrev + ".")}
+
+That provision sets no dollar cap and does not require a written schedule. "Reasonable" is the test. As best practice, the board should adopt a written schedule of fines, distribute it to all owners before enforcing under it, and keep it current. A published schedule is our best evidence that a fine was reasonable and applied consistently.
+
+Build the schedule around the violations we actually enforce. State the amount or range for each. Say plainly whether fines escalate for repeated or continuing violations. Keep any daily fine proportionate, and consider a maximum total per violation, because an open-ended running total invites the argument that the fine became unreasonable. Specific categories also prevent disputes about whether a particular fine was authorized.
+
+Honor the hearing requirement every time, including before an escalated or continuing fine begins. Each violation notice should identify the violation, the proposed fine, and how and when the owner may be heard. File the notice, any hearing record, and the board's decision.
+
+Do not assume fines can be collected the same way as assessments. Before adding fines to a lien or suspending privileges over unpaid fines, check our {docs_abbrev} and get legal advice. {ifThen(hasText(assn_type, "ondo"), "Section 1603-102(a)(18) authorizes suspending privileges only for unpaid assessments. ")}
+
+Revise the schedule deliberately, giving owners notice before changes take effect, rather than adjusting amounts case by case.

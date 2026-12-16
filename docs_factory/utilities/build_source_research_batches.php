@@ -54,7 +54,7 @@ while (($r = fgetcsv($h, 0, ',', '"', '')) !== false) {
     if (($rec['country_code'] ?? '') !== 'us') continue;
 
     // Source-first execution: keep research fields, drop draft generation intent.
-    $rec['draft_context_entry_status'] = 'pending';
+    $rec['draft_adaptive_topic_status'] = 'pending';
     $rec['review_status'] = 'pending_human_review';
     $rec['ai_research_status'] = 'ready_for_ai_research';
 

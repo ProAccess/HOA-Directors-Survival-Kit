@@ -1,0 +1,17 @@
+A special assessment is a significant event for our members, and the board should treat it as one.
+
+*Do the threshold analysis first.* In Alabama, the limits on what our board may levy without owner approval come mainly from our own governing documents. For associations governed by the Alabama Homeowners' Association Act, the assessment provision, Ala. Code § 35-20-12, addresses the lien that secures unpaid assessments. It does not set a dollar or percentage cap. That means the limits in our {docs_abbrev} control, along with any quorum and voting percentages tied to them. These limits are typically a stated percentage of the annual budget, a dollar threshold, or a required member vote.
+
+{ifThen(hasText(lowerCase(assn_type), "condo"), "For condominiums, the Alabama Uniform Condominium Act, Ala. Code § 35-8A-315, requires that common expenses be assessed against all units according to the allocations in the declaration. The exceptions are limited. To the extent our declaration requires, limited common element costs go to the units assigned that element, expenses benefiting fewer than all units go only to the units benefited, and insurance costs are assessed in proportion to risk. Assessments to pay a judgment go only to units in the condominium when the judgment was entered. An expense caused by an owner's or invitee's misconduct may be charged to that unit only after notice and an opportunity to be heard. Past-due assessments may bear interest at a rate we set, not exceeding 18 percent per year. ")}As a best practice, where statute and our documents both speak, follow the stricter requirement. Confirm and document the answer before announcing anything.
+
+*Give members a complete notice.* State the purpose, the total amount, how each owner's share was calculated, and the payment schedule and any installment option. Include the specific provision authorizing the levy, and say whether a member vote is required and when it will occur.
+
+Under § 35-20-12(a), written notice of the assessment and lien goes to each owner by personal delivery or first-class mail, postage prepaid. Unless our documents provide otherwise, the statutory lien arises on the due date the board fixes at an annual meeting held after notice under Alabama's nonprofit corporation law (Title 10A, Chapter 3). Plan the levy's timing with that in mind.
+
+*Calendar the collection deadlines.* If an owner does not pay, § 35-20-12 requires us to give at least 30 days' written notice by certified mail before recording a statement of lien. We must record it in the probate office within 12 months after the assessment becomes due.
+
+*Explain why reserves are not covering it.* Members reasonably ask that question. A clear answer does more to preserve confidence than procedural correctness alone. Examples include an unanticipated failure, an uninsured loss, or a shortfall the board has already begun correcting.
+
+*Keep the supporting file.* Retain bids, engineering reports, insurance correspondence, and minutes reflecting the board's deliberation. That record is how we show the board acted in good faith, with ordinary prudence, and in the association's best interests.
+
+Confirm current notice, approval, and collection requirements with counsel before proceeding.

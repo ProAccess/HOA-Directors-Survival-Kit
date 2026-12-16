@@ -1,0 +1,11 @@
+Quorum is the minimum share of the voting power that must be represented before our members can validly elect directors or vote on any other matter. An election or owner vote taken without a quorum can be challenged and undone, so the board should confirm quorum before any vote begins.
+
+{ifThenElse(hasText(assn_type, "condo"), "For our condominium, Mo. Rev. Stat. § 448.3-109 sets the default rule. Unless our bylaws provide otherwise, a quorum exists if owners entitled to cast 20 percent of the votes for electing the board are present in person or by proxy at the beginning of the meeting. Once quorum is established at the start, it is deemed present for the rest of the meeting, even if some owners leave early.", ifThenElse(incorporated, "As a Missouri nonprofit corporation, we follow Mo. Rev. Stat. § 355.281. Unless the statute, our articles, or our bylaws set a higher or lower figure, 10 percent of the votes entitled to be cast on a matter must be represented at a members' meeting to constitute a quorum on that matter.", "Our bylaws and {docs_abbrev} set the quorum for member meetings. We should apply that figure consistently to every director election and owner vote."))}
+
+{ifThen(incorporated, "Because we are incorporated, § 355.281 also limits what a thinly attended meeting can do. Unless at least one-third of the voting power is present in person or by proxy, an annual or regular meeting may vote only on matters described in the meeting notice. Our notice should therefore list every election and question we expect to put to the members. If we ever change our quorum, a bylaw amendment lowering it may be approved by the members or, unless our bylaws prohibit it, by the board. An amendment raising it must be approved by the members.")}
+
+Good practice on meeting day:
+
+- Check in owners and proxies before the meeting opens, and confirm the quorum count before any vote.
+- Encourage owners who cannot attend to submit proxies (written authorizations for someone else to vote for them) well in advance. Low turnout is the most common reason a meeting fails.
+- Record in the minutes the number of votes represented in person and by proxy, the percentage this represents, and the threshold applied. That entry is often the deciding evidence if an election result is later questioned.

@@ -1,0 +1,19 @@
+An election is only as defensible as the ballot procedure behind it. Ours should state in writing how ballots are issued, who may vote, how ballots are returned, how voter identity is verified without exposing the vote itself, how challenges are decided, when and where counting occurs, and how long election materials are kept.
+
+Louisiana law sets the baseline. Under La. R.S. 9:1141.28 of the Louisiana Homeowners Association Planned Community Act, lot owners may vote at a meeting in person, by absentee ballot, or by proxy. When a vote is taken without a meeting, they may vote by paper ballot or electronic transmission, unless our community documents prohibit or limit that method. {ifThen(hasText(assn_type, "ondo"), "Because ours is a condominium, we should confirm with counsel which Louisiana statute governs our elections before relying on these rules. ")}The statute also requires the following:
+
+- *Absentee ballots:* We must promptly deliver an absentee ballot to any owner who requests one at least three days before the meeting.
+- *Signature acceptance:* If the name on a ballot, vote, or proxy matches an owner in our records, we may accept it in good faith. This makes current owner records essential.
+- *Co-owned lots:* If only one co-owner votes, that vote counts for the lot. If more than one votes, the lot's vote follows the agreement of a majority in interest. One co-owner voting without prompt protest from the others counts as that agreement. In a dispute we may rely on our records, and if they are silent, we treat co-owners as equal shareholders. A usufructuary (someone holding the right to use and enjoy the property, common after a Louisiana succession) is treated as the owner.
+- *Proxies:* An owner appoints a proxy by signed writing or by electronic transmission showing the owner authorized it. The appointment takes effect when our authorized tabulator receives it. It is valid only for that meeting and any recessed session, and it is revocable. Revocation, the owner's death, or a curator's appointment binds us only if the tabulator receives notice before the proxy votes.
+- *Association-owned lots:* Their votes are cast in the same proportion as the other owners' votes.
+- *Approval:* A majority of votes cast approves an action unless a greater number is required.
+- *Directors:* Directors may never vote by proxy at board or committee meetings.
+
+The statute does not itself require secret ballots or double envelopes. Even so, sound practice is to use them. A signed outer envelope verifies eligibility, and an unmarked inner ballot keeps the vote private. Our {docs_abbrev} and bylaws may add rules on eligibility, votes per {dwelling_type}, cumulative voting, and quorum. {ifThen(incorporated, "Because we are incorporated, we should also ask counsel whether Louisiana's nonprofit corporation law affects our procedures. ")}
+
+Best practice is to adopt the ballot procedure by board resolution well before the notice goes out. We should appoint neutral inspectors of election who are not candidates or their household members, publish deadlines and return methods in the notice, count in open session, and record the tally in the minutes.
+
+The common failures are avoidable: ballots that reveal the voter, closed-door counting, materials discarded too soon, and inconsistent handling of late, unsigned, or disputed returns. We should decide those cases in advance and apply the rules uniformly.
+
+We should retain ballots, envelopes, proxies, voter lists, and tally sheets for the period our documents require, and longer if a challenge is pending. Before each annual meeting notice is mailed, we should confirm the current {state_abbr} rules with counsel or our manager.

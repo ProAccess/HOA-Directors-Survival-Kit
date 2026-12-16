@@ -1,0 +1,9 @@
+Assessments are how we fund the operation, maintenance, and reserves that keep our community running. Because ours is a common interest development, our assessments and related notices are governed by California's Davis-Stirling Act (Civil Code §4000 and following){ifThen(incorporated === true, " and as a nonprofit corporation, by the Nonprofit Mutual Benefit Corporation Law in the Corporations Code (§7110 and following)")}.
+
+The purpose of the notice rules is to make sure important assessment information actually reaches each member. Certain assessment-related notices must be delivered individually. Under California Civil Code §4040, when a provision of the Davis-Stirling Act requires delivery by "individual delivery" or "individual notice," we must deliver that document using the preferred delivery method the member has specified under §4041 (for example, first-class mail to a designated address or, if the member has agreed to it in writing, email, facsimile, or another electronic method).
+
+If a member has not provided a valid delivery method under §4041, §4040 directs us to deliver the document by first-class mail, postage prepaid, to the member's mailing address so that no member is left uninformed.
+
+Because notices about assessment increases and special assessments generally require individual delivery, we should confirm that we have current delivery preferences on file for every member before sending them. Keeping these preferences up to date helps ensure our notices are both timely and legally effective.
+
+As a best practice, {ifThen(lengthOf(assn_name) > 2, assn_name, "our association")} should also document its assessment decisions and the supporting analysis in the board minutes and in our annual budget report, and consult our attorney whenever a proposed action raises questions.

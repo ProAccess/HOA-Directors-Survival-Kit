@@ -1,0 +1,5 @@
+Due diligence happens before the vote: identifying what we do not know, getting it from a competent source, and weighing realistic alternatives. Scale the effort to the stakes. A roof replacement or construction-defect claim calls for competitive proposals, a written scope, and qualified technical or legal advice that routine landscaping does not.
+
+{ifThenElse(incorporated, "Ohio Rev. Code §§ 1702.30(C) and 1702.341(B) let our directors and officers rely", "Using Ohio Rev. Code §§ 1702.30 and 1702.341 as a model, our directors and officers may rely")} on reports from fellow directors, officers, employees, and committees we reasonably believe reliable and competent. We may also rely on counsel, accountants, engineers, or reserve analysts on matters within their professional competence. Reliance is not in good faith if we know something that makes it unwarranted. Ask clear questions.
+
+Minutes should show the information before the board, the alternatives weighed, and the reason for the choice. That record turns diligence into protection. Also confirm any bidding requirements in our {docs_abbrev}.

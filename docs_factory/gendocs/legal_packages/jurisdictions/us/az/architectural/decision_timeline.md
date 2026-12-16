@@ -1,0 +1,5 @@
+Our governing documents set the deadline for deciding architectural applications at {ifThen(lengthOf(assn_name) > 2, assn_name, "our association")}. They also determine whether a missed deadline means the request is deemed approved. Treat that date as binding.{ifThenElse(hasText(lowerCase(assn_type), "condo"), "", " State law requires a board member to chair the reviewing committee. For a new or rebuilt main residence, when our design guidelines are in place and we require a security deposit, we must hold a final design approval meeting the owner may attend. We must also confirm in writing that the approved plans comply with current guidelines.")}
+
+*Timing.* The clock usually starts when the application is *complete*. Request missing information promptly in one consolidated notice. Never use information requests to stretch the deadline.
+
+*Process.* Date-stamp and acknowledge each submission in writing. Decide by documented vote before the deadline. Send a written decision stating the outcome, any conditions, the reasons for a denial, and appeal rights. Keep everything in the {dwelling_type} file.

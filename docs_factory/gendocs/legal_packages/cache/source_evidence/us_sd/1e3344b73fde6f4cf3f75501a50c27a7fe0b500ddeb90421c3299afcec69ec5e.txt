@@ -1,0 +1,103 @@
+43-4-44.1. Additional disclosure--Residential real property under a homeowners' association.In attempting to sell a residential real property governed by a homeowners' association, the seller must furnish to a buyer before the buyer makes a written offer:(1) A disclosure that the property is governed by a homeowners' association;(2) A copy of the governing documents of the homeowners' association;(3) A statement indicating whether there is an assessment and the amount, frequency, and purpose of any assessment; and(4) A list of any special onetime assessments from the most recent three years.If, after delivering the homeowners' association information to the buyer or the buyer's agent and prior to the date of closing for the property or the date of possession of the property, whichever comes first, the seller becomes aware of any change of material fact that would affect the information, the seller must furnish a written amendment disclosing the change of material fact.This section applies to all transfers of residential real property occurring after July 1, 2024.For the purposes of this section, the term "governing documents" means a written instrument by which the homeowners' association may exercise powers to manage, maintain, or otherwise affect the property under the jurisdiction of the homeowners' association.For the purposes of this section, the term "homeowners' association" means any incorporated or unincorporated association in which membership is based upon owning or possessing an interest in real property and that has the authority, pursuant to recorded covenants, bylaws, or other governing documents, to assess and record liens against the real property of its members. Source: SL 2024, ch 177, § 2.
+SDLRC - Codified Law 43 - PROPERTY43-4-45
+43-4-45.
+Repealed by SL 2005, ch 230, § 2.
+SDLRC - Codified Law 43 - PROPERTYspan { white-space: pre-wrap; }
+p.s2065014Normal {
+margin-top: 0;
+margin-bottom: 0;
+text-align: justify;
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+line-height: 108%;
+margin-left: 0;
+margin-right: 0;
+}
+span.s2065014SENU {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: bold;
+margin: 0;
+padding: 0;
+}
+span.s2065014CL {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: bold;
+margin: 0;
+padding: 0;
+}
+p.s2065014Normal-000000 {
+margin-top: 0;
+margin-bottom: 0;
+text-indent: 0.50in;
+text-align: justify;
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+line-height: 108%;
+margin-left: 0;
+margin-right: 0;
+}
+span.s2065014DefaultParagraphFont {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: normal;
+margin: 0;
+padding: 0;
+}
+span.s2065014000001 {
+font-size: 12pt;
+font-style: normal;
+font-weight: normal;
+margin: 0;
+padding: 0;
+}
+span.s2065014SCL {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: bold;
+margin: 0;
+padding: 0;
+}
+span.s2065014SCL-000002 {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: normal;
+margin: 0;
+padding: 0;
+}
+43-4-46. Transfer defined.For the purposes of §§ 43-4-47 to 43-4-57, inclusive, the term, transfer, means the sale, gift, conveyance, assignment, inheritance, or other transfer of an ownership interest in real property located in this state. Source: SL 2011, ch 196, § 1.SDLRC - Codified Law 43 - PROPERTYspan { white-space: pre-wrap; }
+p.s2065015Normal {
+text-align: justify;
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+line-height: 108%;
+margin-top: 0;
+margin-left: 0;
+margin-right: 0;
+margin-bottom: .001pt;
+}
+span.s2065015SENU {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: bold;
+margin: 0;
+padding: 0;
+}
+span.s2065015CL {
+font-family: 'Times New Roman', 'serif';
+font-size: 12pt;
+font-style: normal;
+font-weight: bold;
+margin: 0;
+padding: 0;
+}
+p.s2065015Normal-000000 {
+text-indent: 0.50in;
+text-align: j

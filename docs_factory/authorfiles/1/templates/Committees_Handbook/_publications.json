@@ -1,0 +1,16 @@
+{
+    "template_id": "committees_handbook",
+    "template_label": "Committees Handbook",
+    "primary_publication": "committees-handbook",
+    "publications": [
+        {
+            "id": "committees-handbook",
+            "label": "Committees Handbook",
+            "entry_file": "Committees Handbook.md",
+            "yaml_file": "Committees_Handbook_YAML.yaml",
+            "type": "publication",
+            "special_label": "",
+            "special_description": ""
+        }
+    ]
+}

@@ -1,3 +1,7 @@
-Most US state common-interest statutes, and most well-drafted CC&Rs, require an architectural decision within a defined period after a complete application is received — typically 30 to 60 days. Some jurisdictions provide that an application is deemed approved if the association does not act within the stated period; others require an explicit decision and treat silence as nothing more than a procedural failure.
+Every architectural application at {ifThen(lengthOf(assn_name) > 2, assn_name, "our association")} must be decided within the period fixed by our governing documents and applicable state law — commonly 30 to 60 days. Missing the deadline can mean the request is deemed approved, so treat the date as binding.
 
-The deadline ordinarily runs from the date the application is **complete**, not from the date it is first submitted. Requesting additional information from the applicant is appropriate, but the association should respond promptly and not use information requests to extend the timeline indefinitely.
+*Timing.* The clock generally starts when the application is *complete*, not when it is first submitted. Request missing information promptly in one consolidated notice; information requests should never be used to stretch the deadline.
+
+*Process.* Date-stamp each submission and confirm receipt in writing. Tell the applicant quickly if the package is incomplete and what is needed. Decide by documented committee or board vote before the deadline, and deliver a written decision stating the outcome, any conditions, the reasons for a denial, and available appeal rights.
+
+Keep the application, correspondence, and decision in the {dwelling_type} file as our record of compliance.

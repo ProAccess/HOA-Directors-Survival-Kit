@@ -1,0 +1,5 @@
+{formal_name}—known to us as {assn_name}—is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. We are {ifThenElse(incorporated, "incorporated as a nonprofit corporation, so our governing documents and state nonprofit corporation law shape how we operate", "an unincorporated association, so our governing documents and applicable common-interest ownership law—including the Uniform Common Interest Ownership Act where adopted—shape how we operate")}.
+
+Practically, our {num_directors} directors act only as a board, in properly noticed meetings, and each owes the association duties of care, loyalty, and good faith. Personal preferences yield to the association's interests.
+
+Consistent with CAI's national guidance, we keep entity records current and orderly: {ifThen(incorporated, "file required annual or biennial reports and maintain a registered agent, ")}maintain accurate minutes of every board and membership meeting, hold association funds in accounts titled to the association, and sign contracts in the association's name rather than any individual's.

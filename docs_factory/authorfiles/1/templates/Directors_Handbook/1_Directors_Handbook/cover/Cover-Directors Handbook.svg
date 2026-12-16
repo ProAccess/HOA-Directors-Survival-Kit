@@ -1,0 +1,102 @@
+<?xml version="1.0"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="Elements" version="1.1" viewBox="0 0 612 792" xml:base="https://proaccess:8890/docs_factory/authorfiles/1/cover_templates/">
+  <!-- Generator: Adobe Illustrator 30.8.2, SVG Export Plug-In . SVG Version: 2.1.4 Build 7)  -->
+  <defs>
+    <style>
+      .st0, .st1 {
+        fill: none;
+      }
+
+      .st2 {
+        font-size: 36px;
+      }
+
+      .st2, .st3, .st4 {
+        font-family:Cormorant SC;
+        font-weight: 600;
+      }
+
+      .st2, .st3, .st4, .st5 {
+        fill: #3d7322;
+      }
+
+      .st1, .st4, .st6 {
+        display: none;
+      }
+
+      .st3 {
+        font-size: 24px;
+      }
+
+      .st7 {
+        fill: #fff;
+        font-family:Cormorant SC;
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .st4 {
+        font-size: 14px;
+      }
+
+      .st8 {
+        fill: #448026;
+      }
+
+      .st8, .st6 {
+        opacity: .5;
+      }
+
+      .st6 {
+        fill: #d8ead0;
+      }
+
+      .st9 {
+        clip-path: url(#clippath);
+      }
+    </style>
+    <clipPath id="clippath">
+      <polygon id="clip_x5F_1" class="st0" points="611.3373 36.7485 67.2168 791.6979 312.3913 791.6841 611.3373 791.6841 611.3373 36.7485"/>
+    </clipPath>
+  <style id="hoakit-font-fallbacks">
+    @font-face { font-family:GaramondFallback; src: local('Garamond'), local('Apple Garamond'), local('EB Garamond'), local('Garamond Premr Pro'), local('GARA'), local('EBGaramond-Regular'), local('Times New Roman'), local('Georgia'); }
+    @font-face { font-family:Open Sans; src: local('Open Sans'), local('Open Sans'), local('Arial'), local('Helvetica'); }
+    @font-face { font-family:ArialFallback; src: local('Arial'), local('Helvetica'); }
+    @font-face { font-family:HelveticaFallback; src: local('Helvetica'), local('Arial'); }
+    @font-face { font-family:TimesFallback; src: local('Times New Roman'), local('Times'), local('Georgia'); }
+    @font-face { font-family:GeorgiaFallback; src: local('Georgia'), local('Times New Roman'), local('Times'); }
+    @font-face { font-family:CourierFallback; src: local('Courier New'), local('Courier'), local('Menlo'), local('Monaco'), local('Consolas'), local('Liberation Mono'); }
+    @font-face { font-family:VerdanaFallback; src: local('Verdana'), local('Arial'), local('Helvetica'); }
+
+    text[font-family*="Garamond"], tspan[font-family*="Garamond"] {
+        font-family:Garamond, GaramondFallback, Apple Garamond, EB Garamond, Times New Roman, Georgia, serif;
+    }
+    text[font-family*="Open Sans"], tspan[font-family*="Open Sans"] {
+        font-family:Open Sans;
+    }
+    text[font-family*="Arial"], tspan[font-family*="Arial"] {
+        font-family:Arial, ArialFallback, Helvetica, sans-serif;
+    }
+    text[font-family*="Helvetica"], tspan[font-family*="Helvetica"] {
+        font-family:Helvetica, HelveticaFallback, Arial, sans-serif;
+    }
+    text[font-family*="Times New Roman"], tspan[font-family*="Times New Roman"] {
+        font-family:Times New Roman, TimesFallback, Georgia, serif;
+    }
+    text[font-family*="Georgia"], tspan[font-family*="Georgia"] {
+        font-family:Georgia, GeorgiaFallback, Times New Roman, Times, serif;
+    }
+    text[font-family*="Courier"], tspan[font-family*="Courier"] {
+        font-family:Courier New, CourierFallback, Courier, Menlo, Monaco, Consolas, monospace;
+    }
+    text[font-family*="Verdana"], tspan[font-family*="Verdana"] {
+        font-family:Verdana, VerdanaFallback, Arial, Helvetica, sans-serif;
+    }
+    </style></defs>
+  <g id="photo">
+    <g class="st9">
+      <image id="photo-1" width="553.3920525312424" height="829.4400787353516" xlink:href="https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg" href="https://proaccess:8890/docs_factory/authorfiles/1/templates/Directors_Handbook/images-md/meadow.jpg" x="59.1421012878418" y="-36.608699798583984" preserveAspectRatio="xMidYMid meet"/>
+    </g>
+  </g>
+  
+<g id="hoakit-overlays"><polygon id="shader-accent-ligher" data-z="0" data-locked="0" points="611.3373,36.7485 67.2168,791.6979 611.5173,791.6979 611.3373,36.7485" fill="#d8ead0" fill-opacity="0.5" data-hidden="1" opacity="0"/><polygon id="shape-2-accent-darker" data-z="1" data-locked="0" points="0.2904,556.6185 0.2904,791.6979 67.2168,791.6979 157.3036,666.7055 0.2904,556.6185" fill="#3d7322" fill-opacity="1" data-cover-fill-painted="1" style="fill: rgb(61, 115, 34);"/><polygon id="shape-1-accent-light" data-z="2" data-locked="0" points="157.3036,666.7055 67.2168,791.6979 335.5731,791.6969 157.3036,666.7055" fill="#9fd982" fill-opacity="0.5" data-cover-fill-painted="1" style="fill: rgb(159, 217, 130);"/><text fill="#ffffff" stroke="none" stroke-width="0" fill-opacity="1" font-size="12" font-weight="700" font-style="normal" font-family="Cormorant SC" text-anchor="start" opacity="0" id="Date" data-z="3" data-locked="0" data-x="18.442699432373047" data-y="657.6878051757812" data-width="132.88099670410156" data-height="26.580217361450195" data-align="left" data-autofit="1" data-font-size="12" data-text="Date" data-cover-original-text="Date" data-cover-template-placeholder="Date" data-container-x="18.442699432373047" data-container-y="664.0485229492188" data-container-width="132.88099670410156" data-container-height="20.219499588012695" data-first-baseline="669.6878051757812" data-hidden="1"><tspan x="18.442699432373047" text-anchor="start" y="669.6878051757812">Date</tspan></text><text fill="#52992e" stroke="none" stroke-width="0" fill-opacity="1" font-size="14" font-weight="600" font-style="normal" font-family="Cormorant SC" text-anchor="start" opacity="0" id="Byline-accent-dark" data-z="4" data-locked="0" data-x="32.57509994506836" data-y="273.3888854980469" data-width="55.44000000000001" data-height="16.8" data-align="left" data-fit-overflow="1" data-text="Byline" data-cover-original-text="Byline" data-cover-template-placeholder="Byline" data-first-baseline="287.3888854980469" data-hidden="1" data-cover-fill-painted="1"><tspan x="32.57509994506836" text-anchor="start" y="287.3888854980469">Byline</tspan></text><text fill="#52992e" stroke="none" stroke-width="0" fill-opacity="1" font-size="24.5" font-weight="500" font-style="normal" font-family="Cormorant SC" text-anchor="start" id="Subtitle-accent-dark-fit-shrink" data-z="5" data-locked="0" data-x="27.855737434185777" data-y="172.89756707702915" data-width="441.61513974985223" data-height="94.10840756940797" data-align="left" data-fit-mode="shrink" data-autofit="1" data-font-size="24.5" data-leading="24" data-text="Subtitle" data-cover-original-text="Subtitle" data-cover-template-placeholder="Subtitle" data-container-x="31.375" data-container-y="176.82150268554688" data-container-width="435.6370849609375" data-container-height="45.37229919433594" data-first-baseline="197.39756707702915" data-cover-fill-painted="1"><tspan x="27.855737434185777" text-anchor="start" y="197.39756707702915">Subtitle</tspan></text><text fill="#52992e" stroke="none" stroke-width="0" fill-opacity="1" font-size="46.5" font-weight="500" font-style="normal" font-family="Cormorant SC" text-anchor="start" id="Title-accent-dark" data-z="6" data-locked="0" data-x="25.472866115018455" data-y="54.17796313831374" data-width="447.9336073816934" data-height="126.21960080437884" data-align="left" data-autofit="1" data-font-size="46.5" data-leading="45" data-text="Title" data-cover-original-text="Title" data-cover-template-placeholder="Title" data-container-x="29.375" data-container-y="88.25740051269531" data-container-width="485.29010009765625" data-container-height="67.93569946289062" data-first-baseline="100.67796313831374" data-cover-fill-painted="1"><tspan x="25.472866115018455" text-anchor="start" y="100.67796313831374">Title</tspan></text></g></svg>

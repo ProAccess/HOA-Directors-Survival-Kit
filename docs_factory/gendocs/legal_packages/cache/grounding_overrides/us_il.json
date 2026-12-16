@@ -1,0 +1,12 @@
+{
+    "election/quorum": {
+        "sources_signature": "8edd5178c33ccc24e6d982cebdef0a202feef30b9a6111e33146c9d2586b066e",
+        "approved_at": "2026-10-05T15:30:36-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    }
+}

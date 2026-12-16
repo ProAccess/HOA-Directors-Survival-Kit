@@ -1,0 +1,7 @@
+Our architectural review procedure should give an applicant a real opportunity to be heard before a denial becomes final. Check our governing documents for the route (committee reconsideration, board appeal, or both) and honor their deadlines.
+
+A written denial is our best safeguard. It should cite the specific standard relied on, explain how the plan falls short, and state the appeal route, deadline, and where to send the request.
+
+Unapproved construction triggers formal enforcement. {ifThenElse(hasText(lowerCase(assn_type), "condo"), "Before assessing violation charges, best practice modeled on Va. Code § 55.1-1819 is to", "Before assessing violation charges, Va. Code § 55.1-1819 requires us to")} give written notice and a reasonable chance to correct. If the violation continues, the owner gets a hearing before the board or other tribunal named in our documents, with the right to counsel. Send hearing notice at least 14 days ahead by hand delivery or by certified or registered mail, return receipt requested. Deliver the result the same way within seven days. Charges, where our documents authorize them, may not exceed $50 per offense or $10 per day, for up to 90 days.
+
+Record each decision, appeal, and outcome in our minutes and the owner's file.

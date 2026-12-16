@@ -1,0 +1,80 @@
+226. Louisiana Business Corporation Law, L
+A. REV. STAT. ANN. § 12:83(B) (2010);
+Delaware General Corporation Law, D
+EL. CODE ANN. tit. 8, § 145(c) (2011).
+WOLFE-PROOF (DO NOT DELETE) 12/19/2014 11:36 AM
+582 Loyola Law Review [Vol. 60
+corporation’s right of permissible indemnification with respect to
+the expenses of a partially successful defense of any claim, issue,
+227
+or matter.
+c. No Indemnification Dehors the BCA
+A third disadvantage to directors of the new law is that
+under § 1-859, a corporation may provide permissible
+indemnification or advancement of expenses only as permitted by
+§§ 1-850 through 1-859. In other words, no indemnification of or
+advancement to directors is permissible unless expressly
+228
+authorized by those sections of the statute.
+R.S. 12:83(E), per contra, provides that indemnification and
+advancement expressly authorized by other subsections of R.S.
+12:83 “shall not be deemed exclusive of any other rights to which
+the person indemnif . i.ed i. s entitled under any bylaw,
+229
+agreement, [or] authorization of shareholders or directors . . . .”
+The difference between the LBCL and the BCA is perhaps not as
+significant as might appear, however, because courts generally
+take the view that it is against public policy for directors to be
+indemnified for most types of conduct harmful to the
+230
+corporation.
+d. Advancement Subject to Director’s Affirmation of
+Belief He Has Met Relevant Standard of Conduct
+A further minor disadvantage of the BCA to directors is that
+under paragraph 1-853(A)(1) an advance of litigation expenses
+may be made to a director only if he provides the corporation, in
+addition to a written undertaking to repay the advance in the
+event it is ultimately determined he has not met the relevant
+standard of conduct, with a written affirmation of his good faith
+belief either that he has met the relevant standard or tha t the
+proceeding involves only duty of care claims from which he has
+227. See 2 MODEL BUS. CORP. ACT ANN. § 8.52 official cmt. ¶ 2, at 8-431 (2013).
+228. The BCA does not, however, limit a corporation’s power to indemnify
+employees and agents who are neither directors nor officers. Louisiana Business
+Corporation Act, No. 328, § 1-858(F) (May 30, 2014) (to be codified as amended at L
+A.
+REV. STAT. ANN. § 12:1-858(F)), available at http://www.legis.la.gov/Legis/ViewDocu
+ment.aspx?d=912786.
+229. Louisiana Business Corporation Law, LA REV. STAT. ANN. § 12:83 (2010).
+230. See 2 MODEL BUS. CORP. ACT ANN. subch. 8E intro. cmt. 1 ¶ 3t 8, a-382
+(2013).
+WOLFE-PROOF (DO NOT DELETE) 12/19/2014 11:36 AM
+2014] La. Business Corporation Act of 2014 583
+been exculpated.231
+R.S. 12:83(D), on the other hand, conditions a director’s
+entitlement to an advance only upon providing a written
+undertaking to repay in the event it is ultimately determinde he
+232 It does not
+did not meet the applicable standard of conduct.
+require a written affirmation of belief at the time of advancement
+that he has met the applicable standard of conduct. BCA § 1-
+853(B) improves upon R.S. 12D), h:83(owever, from the
+standpoint of a director, by providing that the written
+undertaking need not be secured and may be accepted by the
+corporation without reference to the financial ability of the
+233-although as a matter of practice these
+director to repay
+assumptions have customarily been made under existing law.
+4. INDEMNIFICATION OF OFFICERS AS DISTINGUISHED FROM
+DIRECTORS UNDER BCA COMPARED WITH LBCL
+a. Directors and Officers Grouped Together Under LBCL
+and Delaware Law
+As relates to officers, employees, and agents of a corporation
+other than directors, the indemnification structure of the BCA
+differs from that of existing law. Under R.S. 12:83(A), as under
+DGCL § 145, indemnification is authorized for directors, officers,
+234
+employees, and agents without distinction among those groups.
+b. Model Act
+Per contra, Model Act Subchapter 8E is focused almost
+entirely on the indemnification of directors.

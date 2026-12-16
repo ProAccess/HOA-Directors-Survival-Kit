@@ -5,7 +5,7 @@
  *
  * Purpose:
  *   Govdoc_Modified/<topic>.md overrides shadow the system base legal package via
- *   contextTopic(). A truncated override therefore publishes incomplete legal text
+ *   adaptiveTopic(). A truncated override therefore publishes incomplete legal text
  *   while the Jurisdiction Context Engine admin dialog still shows the healthy base,
  *   so the damage is invisible in the UI. This reports overrides that look cut off.
  *

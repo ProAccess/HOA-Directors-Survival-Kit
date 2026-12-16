@@ -1,0 +1,9 @@
+North Carolina law requires our directors and officers to discharge their duties in good faith and to meet the standards for nonprofit directors (G.S. 55A-8-30) and officers (G.S. 55A-8-42). {ifThenElse(hasText(assn_type, "ondo"), "G.S. 47C-3-103(a) adds that we stand in a fiduciary relationship to the association and the unit owners and must use the diligence and care ordinarily prudent persons would exercise in like positions.", "G.S. 47F-3-103(a) applies these standards to our board and officers.")} Courts generally add the business judgment rule: a board meeting these standards usually is not second-guessed just because a decision later proves wrong.
+
+The protection rewards process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof fails early. A hallway decision leaves no record.
+
+The protection does not reach acts outside our authority. Under G.S. {ifThenElse(hasText(assn_type, "ondo"), "47C", "47F")}-3-103(b), the board cannot act alone to amend the declaration, terminate the {ifThenElse(hasText(assn_type, "ondo"), "condominium", "planned community")}, elect board members, or set their qualifications, powers, duties, or terms, though it may fill a vacancy for the rest of the term.
+
+Nor should we count on it to cover disregard of our {docs_abbrev} or a statute, inaction on a known hazard, or decisions tainted by an undisclosed conflict of interest. A director with a personal stake should disclose it and step aside from the vote.
+
+Our working rule: before a consequential vote, ask what a careful board would want to know, obtain it, and record in the minutes what we relied on.

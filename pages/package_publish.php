@@ -18,12 +18,23 @@ if (!defined('APP_ROOT')) {
 }
 ?>
 
+<script defer src="/js/catalog-deployment.js"></script>
+
 <style>
     /* Package & Publish specific styles */
     .package-publish-container {
         padding: 20px;
         max-width: 1200px;
         margin: 0 auto;
+    }
+
+    #authorWithdrawalDestination .author-catalog-action {
+        width: 100%;
+        min-height: 64px;
+        margin: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        flex-shrink: 0;
     }
 
     .template-info-section {
@@ -105,20 +116,42 @@ if (!defined('APP_ROOT')) {
     }
 </style>
 
+<nav aria-label="Return navigation" style="padding: 8px; text-align: left;">
+    <a href="#page_publish" onclick="event.preventDefault(); HOAAuthorPublication.returnToPublish()">← Return to Publish</a>
+</nav>
 <div class="package-publish-container">
     <!-- Template Selection and Info Section -->
     <div class="template-info-section">
         <h3>📦 Template Ready for Packaging</h3>
         <div id="selectedTemplateInfo">
-            <p><em>Select a template from Test & Publish to package it for publication.</em></p>
+            <p><em>Select a template from Publish to package it for publication. Test Publish renders test files only; catalog submission is a separate step.</em></p>
         </div>
+        <p id="sharedContentPackageWarning" class="alert alert-warning" role="status" hidden></p>
     </div>
+
+    <?php if (APP_ENV === 'development' && (int)($_SESSION['user_type'] ?? 0) === USER_TYPE_ADMIN) { ?>
+    <fieldset id="catalogDeploymentControls" style="margin: 20px 0;" hidden>
+        <legend style="font-size: 16px;">Publication destination</legend>
+        <label style="margin-right: 20px;" data-toggle="tooltip"
+            title="Use this computer's development catalog for testing. This does not change the live website.">
+            <input type="radio" name="catalogDestination" id="catalogDestinationLocal" value="local" checked>
+            Local development catalog
+        </label>
+        <label data-toggle="tooltip"
+            title="Send the packaged template to the live website. You will review and confirm before anything is installed.">
+            <input type="radio" name="catalogDestination" id="catalogDestinationLive" value="live" disabled>
+            <span id="catalogLiveDestinationLabel">Live website</span>
+        </label>
+        <p id="catalogDeploymentSetup" style="margin-top: 8px;"></p>
+    </fieldset>
+    <?php } ?>
 
     <!-- Template Action Buttons -->
     <div class="template-action-buttons" id="templateActionButtons" style="display: none; margin: 20px 0;">
         <div style="display: inline-block; text-align: center; margin-right: 15px; vertical-align: top;">
             <button id="finalizePublicationInfoBtn" class="dialog-button" onclick="finalizePublicationInfo()"
-                style="cursor: pointer;">
+                style="cursor: pointer;" data-toggle="tooltip"
+                title="Review and save the publication properties, such as title and description. Package the template again after making changes.">
                 📝 Finalize Publication Info
             </button>
             <div id="finalizeCheckmark" style="visibility: hidden; color: #28a745; font-size: 24px; margin-top: 5px; height: 29px;">✓</div>
@@ -126,20 +159,64 @@ if (!defined('APP_ROOT')) {
 
         <div style="display: inline-block; text-align: center; margin-right: 15px; vertical-align: top;">
             <button id="packageTemplateBtn" class="dialog-button" onclick="packageTemplate()"
-                style="cursor: pointer;">
+                style="cursor: pointer;" data-toggle="tooltip"
+                title="Create the package from the current template files and publication properties. This does not publish to either catalog.">
                 📦 Package Template
             </button>
             <div id="packageCheckmark" style="visibility: hidden; color: #28a745; font-size: 24px; margin-top: 5px; height: 29px;">✓</div>
         </div>
 
-        <div style="display: inline-block; text-align: center; vertical-align: top;">
-            <button id="submitPackageBtn" class="dialog-button button-default" onclick="submitPackage()"
-                style="cursor: pointer;">
-                📤 Submit Package
+        <div style="display: inline-flex; gap: 15px; align-items: flex-start; vertical-align: top; max-width: 100%;">
+        <div style="text-align: center;">
+            <button id="submitPackageBtn" class="dialog-button button-default" onclick="submitPackage()" disabled
+                style="cursor: pointer;" data-toggle="tooltip"
+                title="<?php echo APP_ENV === 'development'
+                    ? 'Install this package in this computer&#039;s development catalog. The live website is not changed.'
+                    : 'Submit the prepared package for catalog publication. Read the result to confirm whether its publications are visible.'; ?>">
+                📤 <?php echo APP_ENV === 'development' ? 'Publish to Local Catalog' : 'Submit Package'; ?>
             </button>
-            <div id="submitCheckmark" style="visibility: hidden; color: #28a745; font-size: 14px; margin-top: 5px; height: 29px;">✓ Successfully submitted</div>
+            <div id="submitCheckmark" data-processing-src="<?php echo $url_path_kit_images ?>processing.gif"
+                style="visibility: hidden; color: #28a745; font-size: 14px; margin-top: 5px; min-height: 29px;">✓ Successfully submitted</div>
+        </div>
+        <?php if (APP_ENV === 'development' && (int)($_SESSION['user_type'] ?? 0) === USER_TYPE_ADMIN) { ?>
+        <span id="catalogDeploymentVisibility" hidden>
+        <span style="display: inline-block; max-width: 280px;">
+            <label data-toggle="tooltip"
+                title="Leave unchanged to preserve each publication's visibility; new publications default to shown. Check to hide all publications in this package, or clear to show them all. A mixed mark means visibility is not yet known or differs between publications. Hiding catalog entries does not make their files private.">
+                <input type="checkbox" id="catalogDeploymentHidden" aria-describedby="catalogDeploymentVisibilityHelp">
+                Don't show in catalog yet
+            </label>
+            <span id="catalogDeploymentVisibilityHelp" style="display: block; font-size: 13px;"></span>
+        </span>
+        </span>
+        <?php } ?>
         </div>
     </div>
+
+    <?php if (APP_ENV === 'development' && (int)($_SESSION['user_type'] ?? 0) === USER_TYPE_ADMIN) { ?>
+    <section id="catalogDeploymentReview" style="padding: 15px; border: 1px solid #dc3545; border-radius: 6px;" hidden>
+        <strong>This action changes the live website, not your local catalog.</strong>
+        <p id="catalogDeploymentSummary"></p>
+        <ul id="catalogDeploymentPublications"></ul>
+        <p>Existing publication IDs are preserved. Review catalog visibility beside the publishing button above. Editable source files stay on this Mac.</p>
+        <p>To change publication information or rebuild the package, cancel this preparation first.</p>
+    </section>
+    <div id="catalogDeploymentActions" style="margin-top: 10px;" hidden>
+        <button id="catalogDeploymentCancel" type="button" class="dialog-button" data-toggle="tooltip"
+            title="Dismiss this preparation without changing the live catalog.">Cancel preparation</button>
+        <button id="catalogDeploymentCheckStatus" type="button" class="dialog-button" data-toggle="tooltip"
+            title="Check whether this prepared release was published, especially after a lost connection. This does not start another publication." hidden>Check live publication status</button>
+        <button id="catalogDeploymentConfirm" type="button" class="dialog-button button-default" data-toggle="tooltip"
+            title="Install the reviewed package on the live website and apply the catalog visibility choice shown above. This may replace an existing live package.">Confirm Live Publication</button>
+    </div>
+    <div id="catalogDeploymentProgress" style="margin: 12px 0;" hidden>
+        <label for="catalogDeploymentProgressBar">Live website preparation — upload progress, not publication</label>
+        <progress id="catalogDeploymentProgressBar" max="100" style="display: block; width: 100%; height: 16px;"
+            aria-describedby="catalogDeploymentProgressText"></progress>
+        <div id="catalogDeploymentProgressText" role="status" aria-live="polite"></div>
+    </div>
+    <p id="catalogDeploymentStatus" role="status" aria-live="polite" style="overflow-wrap: anywhere;"></p>
+    <?php } ?>
 
     <!-- Template Validation Results -->
     <div class="validation-results" id="validationResults" style="display: none;">
@@ -177,19 +254,142 @@ if (!defined('APP_ROOT')) {
     // Package & Publish JavaScript Functions
     // Note: These functions exist in shared global scope with profiler_form.php
 
+    function setTemplatePackageReadiness(ready) {
+        if (window.currentTemplateData) {
+            window.currentTemplateData.packageReady = ready;
+            if (!ready) {
+                window.currentTemplateData.packageRevision = (window.currentTemplateData.packageRevision || 0) + 1;
+            }
+        }
+        document.getElementById('submitPackageBtn').disabled = !ready;
+        if (!ready) {
+            document.getElementById('packageCheckmark').style.visibility = 'hidden';
+            const indicator = document.getElementById('submitCheckmark');
+            indicator.textContent = '';
+            indicator.style.visibility = 'hidden';
+            window.HOACatalogDeployment?.reset();
+        }
+    }
+
+    async function requestTemplatePackageReadiness(templateName) {
+        const response = await hoaFetch('/docs_factory/utilities/package_zip.php', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+            body: new URLSearchParams({action: 'packageReadiness', templateName}).toString()
+        });
+        if (!response.ok) throw new Error('Cannot check the prepared package (HTTP ' + response.status + ').');
+        const result = await response.json();
+        if (!result.success || typeof result.ready !== 'boolean') {
+            throw new Error(result.message || 'Cannot check the prepared package.');
+        }
+        return result;
+    }
+
+    async function restoreTemplatePackageReadiness(templateData) {
+        const revision = templateData.packageRevision;
+        try {
+            const packageStatus = await requestTemplatePackageReadiness(templateData.name);
+            if (window.currentTemplateData !== templateData || templateData.packageRevision !== revision) return;
+            if (packageStatus.ready) {
+                templateData.packageSharedRevision = packageStatus.revision;
+                setTemplatePackageReadiness(true);
+                const checkmark = document.getElementById('packageCheckmark');
+                checkmark.textContent = '✓';
+                checkmark.style.color = '#28a745';
+                checkmark.style.fontSize = '24px';
+                checkmark.style.visibility = 'visible';
+                document.getElementById('finalizeCheckmark').style.visibility = 'visible';
+            } else {
+                setTemplatePackageReadiness(false);
+            }
+        } catch (error) {
+            if (window.currentTemplateData !== templateData || templateData.packageRevision !== revision) return;
+            setTemplatePackageReadiness(false);
+            const safeError = String(error.message).replace(/[&<>"']/g, (char) =>
+                ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
+            showAlert(safeError, 'Package verification failed', 'error');
+        }
+    }
+
+    function displayPackageSubmissionOutcome(result) {
+        if (result?.success) window.HOASharedContent?.refresh();
+        const indicator = document.getElementById('submitCheckmark');
+        const issues = result?.validation?.issues || [];
+        const hasIssues = issues.length > 0 || result?.validation?.valid === false;
+        let title;
+        let message;
+        let type;
+        if (!result?.success) {
+            title = 'Publication Failed';
+            message = result?.error || 'The package could not be submitted to the catalog.';
+            type = 'error';
+            indicator.textContent = 'Submission failed';
+            indicator.style.color = '#dc3545';
+        } else if (hasIssues) {
+            title = 'Submitted with Validation Issues';
+            message = 'Your package was submitted, but its publication information needs attention. ' +
+                (issues.length ? issues.join(' ') : 'Metadata validation did not pass.') +
+                ' To correct it: open Finalize Publication Info, complete the listed fields, and click Save Publication Properties. ' +
+                'Then click Package Template again to include your changes, followed by the publishing button for your selected destination. ' +
+                (result.published ? 'The catalog entry is currently enabled.' :
+                    'The catalog entry is disabled and is not visible to users. Resubmission preserves that setting; after validation passes, a catalog administrator must enable it.');
+            type = 'warning';
+            indicator.textContent = 'Submitted — validation issues';
+            indicator.style.color = '#856404';
+        } else if (!result.published) {
+            title = 'Submitted — Not Yet Visible to Users';
+            message = result.message || 'Your package was submitted and passed all checks, but is not yet visible to users in Create Documents. Ask a site administrator to enable it in the Template Catalog. You do not need to rebuild or submit the package again.';
+            type = 'warning';
+            indicator.textContent = 'Submitted — catalog disabled';
+            indicator.style.color = '#856404';
+        } else {
+            indicator.textContent = '✓ Submitted and enabled';
+            indicator.style.color = '#28a745';
+        }
+        if (result?.success && result.warnings?.length) {
+            const warnings = result.warnings.join(' ').replace(/[&<>"']/g, (char) =>
+                ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
+            title = title || 'Published with a warning';
+            message = (message ? message + ' ' : '') + warnings;
+            type = 'warning';
+            indicator.style.color = '#856404';
+        }
+        indicator.style.visibility = 'visible';
+        if (message) showAlert(message, title, type);
+    }
+
     /**
      * Initialize Package & Publish page with template from Test & Publish
      */
     async function initializePackagePublish(templateData) {
+        if (window.HOACatalogDeployment?.isBusy() || window.currentTemplateData?.packageInProgress) {
+            showAlert('Wait for packaging or live publication to finish before selecting another template.', 'Publication in progress', 'warning');
+            return;
+        }
         console.log('🚀 Initializing Package & Publish with template:', templateData);
 
         if (templateData) {
+            window.currentTemplateData = templateData;
+            setTemplatePackageReadiness(false);
+            disablePackagingButtons();
+            updateValidationStatus('not-verified', 'Not validated');
+            await window.HOASharedContent?.refresh();
+            if (window.currentTemplateData !== templateData) return;
+            document.getElementById('finalizeCheckmark').style.visibility = 'hidden';
             // Detect available formats by checking which files exist
             // Extract just the filename without folder path or .md extension
             const fullPath = templateData.path;
             const filenameWithExt = fullPath.includes('/') ? fullPath.split('/').pop() : fullPath;
             const baseFilename = filenameWithExt.replace(/\.md$/i, '');
-            const availableFormats = await detectAvailableFormats(templateData.name, baseFilename);
+            const row = document.querySelector(`tr[data-pub-name="${templateData.name}"]`);
+            const fixed = row?.dataset.customized === 'false';
+            const expressionsDisabled = row?.dataset.customize === 'false';
+            const readiness = fixed ? await requestFixedPublicationReadiness(fullPath) : null;
+            if (fixed && (!readiness.ready || readiness.customized !== false)) throw new Error(readiness.reason);
+            if (!fixed && !expressionsDisabled) await verifyValidationTracking();
+            const availableFormats = fixed ? readiness.available_formats.map(format => format.toUpperCase()).join(', ') :
+                await detectAvailableFormats(templateData.name, baseFilename);
+            if (window.currentTemplateData !== templateData) return;
 
             // Display template name without underscores for readability
             const displayName = templateData.name.replace(/_/g, ' ');
@@ -199,16 +399,31 @@ if (!defined('APP_ROOT')) {
             <div class="template-preview-item">
                 <h5><span class="status-indicator status-ready"></span>${displayName}</h5>
                 <p><strong>Path:</strong> ${templateData.path}</p>
-                <p><strong>Last Test:</strong> ${templateData.lastTest || 'Not tested'}</p>
-                <p><strong>Formats Tested:</strong> ${availableFormats}</p>
+                ${fixed ? '' : `<p><strong>Last Test:</strong> ${templateData.lastTest || 'Not tested'}</p>`}
+                <p><strong>${fixed ? 'Available downloads' : 'Formats Tested'}:</strong> ${availableFormats}</p>
             </div>
         `;
 
             // Show action buttons
             document.getElementById('templateActionButtons').style.display = 'block';
 
-            // Store template data for later use
-            window.currentTemplateData = templateData;
+            await window.HOACatalogDeployment?.configure();
+            const validate = document.getElementById('validateTemplateButton');
+            if (validate) validate.hidden = fixed || expressionsDisabled;
+            if (fixed) {
+                enablePackagingButtons();
+                updateValidationStatus('ready', 'Uploaded downloads verified');
+            } else if (expressionsDisabled) {
+                enablePackagingButtons();
+                updateValidationStatus('ready', 'Customization is disabled; expression validation is not applicable');
+            } else if (isTemplateValidated(fullPath)) {
+                enablePackagingButtons();
+                updateValidationStatus('verified', 'Template verified');
+            }
+            document.getElementById('submitPackageBtn').disabled = true;
+            if (fixed || expressionsDisabled || isTemplateValidated(fullPath)) {
+                await restoreTemplatePackageReadiness(templateData);
+            }
         }
     }
 
@@ -231,6 +446,20 @@ if (!defined('APP_ROOT')) {
         }
 
         try {
+            const selection = getLastPublicationSelection();
+            const row = selection && document.querySelector(`tr[data-pub-name="${selection.publicationName}"]`);
+            if (row?.dataset.customized === 'false') {
+                const readiness = await requestFixedPublicationReadiness(selection.selectedMdFile);
+                if (!readiness.ready || readiness.customized !== false) throw new Error(readiness.reason);
+                enablePackagingButtons();
+                updateValidationStatus('ready', 'Uploaded downloads verified');
+                return true;
+            }
+            if (row?.dataset.customize === 'false') {
+                enablePackagingButtons();
+                updateValidationStatus('ready', 'Customization is disabled; expression validation is not applicable');
+                return true;
+            }
             // Check if genDoc2 function exists
             if (typeof genDoc2 !== 'function') {
                 throw new Error('genDoc2 function not available. Make sure profiler_form.php has loaded properly.');
@@ -241,7 +470,7 @@ if (!defined('APP_ROOT')) {
             console.log('🔍 Template selection result:', selectedTemplate);
 
             if (!selectedTemplate) {
-                showValidationError("⚠️ No template selected from Test Publish. Please complete a successful Test Publish first.");
+                showValidationError("⚠️ No template selected from Publish. Select a template and complete its test rendering first.");
                 return false;
             }
 
@@ -281,7 +510,7 @@ if (!defined('APP_ROOT')) {
 
             console.log('📊 Validation result:', validationResult);
 
-            return handleValidationResult(validationResult, selectedTemplate);
+            return await handleValidationResult(validationResult, selectedTemplate);
 
         } catch (error) {
             console.error('❌ Template validation failed:', error);
@@ -299,7 +528,7 @@ if (!defined('APP_ROOT')) {
     /**
      * Handle validation results and update UI accordingly
      */
-    function handleValidationResult(result, selectedTemplate) {
+    async function handleValidationResult(result, selectedTemplate) {
         // Check for actual errors even if result.success is true
         // The validation system can return success=true but still have expression errors
         const hasIncludeErrors = result.includeErrors && result.includeErrors.length > 0;
@@ -324,11 +553,23 @@ if (!defined('APP_ROOT')) {
         });
 
         if (isActuallyValid) {
+            const templateData = window.currentTemplateData;
+            if (!templateData || templateData.name !== selectedTemplate.name ||
+                templateData.path !== selectedTemplate.markdownFile) {
+                throw new Error('The selected template changed during validation. Validate it again.');
+            }
+            const templateFolder = selectedTemplate.markdownFile.split('/')[0];
+            const included = window.templateIncludedFiles?.get(templateFolder) || new Set();
+            const dependencies = Array.from(included, file =>
+                resolveValidationIncludePath(templateFolder, file));
+            await markTemplateAsValidated(selectedTemplate.markdownFile, dependencies);
+            if (window.currentTemplateData !== templateData) return false;
             // Template is truly valid - enable packaging buttons
             console.log('✅ Template validation passed - no errors found');
             showValidationSuccess(selectedTemplate);
             enablePackagingButtons();
             updateValidationStatus('verified', 'Template verified');
+            await restoreTemplatePackageReadiness(templateData);
             return true;
         } else {
             // Template has errors - show detailed error info and navigation
@@ -524,10 +765,10 @@ if (!defined('APP_ROOT')) {
         const packageButtons = document.querySelectorAll('.package-action-button');
         packageButtons.forEach(button => {
             if (button.id !== 'validateTemplateButton') { // Don't disable the validate button itself
-                button.disabled = false;
+                button.disabled = button.id === 'submitPackageBtn' && window.currentTemplateData?.packageReady !== true;
                 button.classList.remove('disabled');
-                button.style.cursor = 'pointer';
-                button.style.opacity = '1';
+                button.style.cursor = button.disabled ? 'not-allowed' : 'pointer';
+                button.style.opacity = button.disabled ? '0.6' : '1';
             }
         });
 
@@ -585,7 +826,7 @@ if (!defined('APP_ROOT')) {
         console.log('📝 Opening publication info dialog');
 
         if (!window.currentTemplateData) {
-            showAlert('No template selected', 'Please select a template from Test Publish first.', 'error');
+            showAlert('No template selected', 'Please select a template from Publish first.', 'error');
             return;
         }
 
@@ -594,7 +835,7 @@ if (!defined('APP_ROOT')) {
 
         // Call the same function used on Test Publish page
         if (typeof openPublicationInfoModal === 'function') {
-            openPublicationInfoModal(templateName, markdownFile);
+            openPublicationInfoModal(templateName, getFileDetails(markdownFile).fullName);
         } else {
             console.error('openPublicationInfoModal function not available');
             showAlert('Error', 'Publication info dialog not available. Please ensure you are in author mode.', 'error');
@@ -606,17 +847,31 @@ if (!defined('APP_ROOT')) {
      * Creates a ZIP package of the template
      */
     async function packageTemplate() {
+        if (window.HOACatalogDeployment?.isBusy() || window.currentTemplateData?.packageInProgress) {
+            showAlert('Wait for the current packaging or live publication request to finish.', 'Publication in progress', 'warning');
+            return;
+        }
+        setTemplatePackageReadiness(false);
         console.log('📦 ========== PACKAGE TEMPLATE START ==========');
         console.log('📦 Step 1: Checking template data...');
 
         if (!window.currentTemplateData) {
             console.error('❌ No template data available');
-            showAlert('No template selected', 'Please select a template from Test Publish first.', 'error');
+            showAlert('No template selected', 'Please select a template from Publish first.', 'error');
             return;
         }
 
         const templateName = window.currentTemplateData.name;
         const templatePath = window.currentTemplateData.path || window.currentTemplateData.markdownFile;
+        const templateData = window.currentTemplateData;
+        const revision = templateData.packageRevision;
+        templateData.packageInProgress = true;
+        const packageButton = document.getElementById('packageTemplateBtn');
+        const finalizeButton = document.getElementById('finalizePublicationInfoBtn');
+        const packageDisabled = packageButton.disabled;
+        const finalizeDisabled = finalizeButton.disabled;
+        packageButton.disabled = true;
+        finalizeButton.disabled = true;
         console.log('✅ Template data found:', {
             templateName,
             templatePath
@@ -630,6 +885,38 @@ if (!defined('APP_ROOT')) {
         console.log('✅ Processing animation displayed');
 
         try {
+            const sharedRevision = await window.HOASharedContent.reviewRevision(templateName);
+            const sourceResponse = await hoaFetch('/docs_factory/utilities/package_zip.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ action: 'listCoverSources', templateName }).toString()
+            });
+            if (!sourceResponse.ok) throw new Error('Cannot load the publication cover sources.');
+            const sourceResult = await sourceResponse.json();
+            if (!sourceResult.success || !Array.isArray(sourceResult.sources)) {
+                throw new Error(sourceResult.message || 'Cannot load the publication cover sources.');
+            }
+            const coverPatches = {};
+            for (const source of sourceResult.sources) {
+                if (typeof source.path !== 'string' || typeof source.content !== 'string'
+                    || typeof source.sha256 !== 'string' || Object.prototype.hasOwnProperty.call(coverPatches, source.path)) {
+                    throw new Error('Invalid publication cover source.');
+                }
+                const svg = new DOMParser().parseFromString(source.content, 'image/svg+xml');
+                const editor = new HOACoverEditor();
+                editor.actions = HOACreateCoverEditorActions(editor);
+                try {
+                    coverPatches[source.path] = {
+                        sha256: source.sha256,
+                        patches: await editor.actions.prepareReusableCoverPatches(svg)
+                    };
+                } finally {
+                    editor.dispose();
+                }
+            }
+            if (window.currentTemplateData !== templateData || templateData.packageRevision !== revision) {
+                throw new Error('The template selection or publication properties changed while packaging. Click Package Template again before publishing.');
+            }
             // Create package using existing infrastructure
             console.log('📦 Step 3: Sending package creation request to backend...');
             console.log('📤 Request URL: /docs_factory/utilities/package_zip.php');
@@ -639,12 +926,15 @@ if (!defined('APP_ROOT')) {
                 templatePath
             });
 
-            const response = await fetch('/docs_factory/utilities/package_zip.php', {
+            const response = await hoaFetch('/docs_factory/utilities/package_zip.php', {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/x-www-form-urlencoded',
                 },
-                body: `action=createPackage&templateName=${encodeURIComponent(templateName)}&templatePath=${encodeURIComponent(templatePath)}`
+                body: new URLSearchParams({
+                    action: 'createPackage', templateName, templatePath,
+                    coverPatches: JSON.stringify(coverPatches)
+                }).toString()
             });
 
             console.log('📦 Step 4: Received response from backend');
@@ -656,7 +946,13 @@ if (!defined('APP_ROOT')) {
                 const result = await response.json();
                 console.log('📥 Parsed result:', result);
 
-                if (result.success) {
+                if (result.success === true) {
+                    if (await window.HOASharedContent.reviewRevision(templateName) !== sharedRevision) {
+                        throw new Error('Shared content changed while packaging. Click Package Template again before publishing.');
+                    }
+                    if (window.currentTemplateData !== templateData || templateData.packageRevision !== revision) {
+                        throw new Error('The template selection or publication properties changed while packaging. Click Package Template again before publishing.');
+                    }
                     console.log('✅ Package created successfully!');
                     console.log('📦 Package file:', result.packageFile);
 
@@ -665,6 +961,8 @@ if (!defined('APP_ROOT')) {
                     packageCheckmark.style.color = '#28a745';
                     packageCheckmark.style.fontSize = '24px';
                     document.getElementById('finalizeCheckmark').style.visibility = 'visible';
+                    templateData.packageSharedRevision = sharedRevision;
+                    setTemplatePackageReadiness(true);
                     console.log('✅ Checkmark displayed');
                     console.log('📦 ========== PACKAGE TEMPLATE SUCCESS ==========');
                 } else {
@@ -672,7 +970,7 @@ if (!defined('APP_ROOT')) {
                     // Hide processing animation on error
                     packageCheckmark.style.visibility = 'hidden';
                     packageCheckmark.innerHTML = '✓';
-                    showAlert('Package Error', result.message || 'Failed to create package', 'error');
+                    showAlert(result.message || 'Failed to create package', 'Package Error', 'error');
                     console.log('📦 ========== PACKAGE TEMPLATE FAILED ==========');
                 }
             } else {
@@ -680,7 +978,7 @@ if (!defined('APP_ROOT')) {
                 // Hide processing animation on error
                 packageCheckmark.style.visibility = 'hidden';
                 packageCheckmark.innerHTML = '✓';
-                showAlert('Package Error', 'Failed to communicate with packaging service', 'error');
+                showAlert('Failed to communicate with packaging service', 'Package Error', 'error');
                 console.log('📦 ========== PACKAGE TEMPLATE FAILED ==========');
             }
         } catch (error) {
@@ -689,8 +987,14 @@ if (!defined('APP_ROOT')) {
             // Hide processing animation on error
             packageCheckmark.style.visibility = 'hidden';
             packageCheckmark.innerHTML = '✓';
-            showAlert('Package Error', 'An error occurred while creating the package', 'error');
+            showAlert(error.message || 'An error occurred while creating the package', 'Package Error', 'error');
             console.log('📦 ========== PACKAGE TEMPLATE EXCEPTION ==========');
+        } finally {
+            templateData.packageInProgress = false;
+            if (window.currentTemplateData === templateData) {
+                packageButton.disabled = packageDisabled;
+                finalizeButton.disabled = finalizeDisabled;
+            }
         }
     }
 
@@ -699,12 +1003,49 @@ if (!defined('APP_ROOT')) {
      * Sends email submission to service team
      */
     async function submitPackage() {
+        if (window.currentTemplateData?.packageReady !== true || window.currentTemplateData.packageInProgress) {
+            showAlert('Click Package Template and wait for its green check mark before publishing to either catalog.', 'Package Required', 'warning');
+            return;
+        }
+        try {
+            const templateData = window.currentTemplateData;
+            const revision = templateData.packageRevision;
+            const packageStatus = await requestTemplatePackageReadiness(templateData.name);
+            if (window.currentTemplateData !== templateData || templateData.packageRevision !== revision || !templateData.packageReady) return;
+            if (!packageStatus.ready) {
+                setTemplatePackageReadiness(false);
+                showAlert(packageStatus.reason || 'The package is no longer current. Click Package Template again.', 'Package out of date', 'warning');
+                return;
+            }
+            const sharedRevision = await window.HOASharedContent.reviewRevision(templateData.name);
+            if (window.currentTemplateData !== templateData || templateData.packageRevision !== revision || !templateData.packageReady) return;
+            if (sharedRevision !== templateData.packageSharedRevision) {
+                setTemplatePackageReadiness(false);
+                showAlert('Shared content changed after packaging. Click Package Template again before publishing.', 'Package out of date', 'warning');
+                return;
+            }
+        } catch (error) {
+            setTemplatePackageReadiness(false);
+            const safeError = String(error.message).replace(/[&<>"']/g, (char) =>
+                ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
+            showAlert('Could not verify the package: ' + safeError, 'Package verification failed', 'error');
+            return;
+        }
+        if (document.getElementById('catalogDestinationLive')?.checked) {
+            if (!window.HOACatalogDeployment) {
+                showAlert('Remote publishing controls could not be loaded. Reload the page before publishing.', 'Publishing Unavailable', 'error');
+                return;
+            }
+            await window.HOACatalogDeployment.prepare();
+            return;
+        }
+        document.getElementById('submitCheckmark').style.visibility = 'hidden';
         console.log('📤 ========== SUBMIT PACKAGE START ==========');
         console.log('📤 Step 1: Checking template data...');
 
         if (!window.currentTemplateData) {
             console.error('❌ No template data available');
-            showAlert('No template selected', 'Please select a template from Test Publish first.', 'error');
+            showAlert('No template selected', 'Please select a template from Publish first.', 'error');
             return;
         }
 
@@ -720,12 +1061,16 @@ if (!defined('APP_ROOT')) {
         });
 
         try {
+            const indicator = document.getElementById('submitCheckmark');
+            indicator.innerHTML = '<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24" height="24" alt="Submitting package" style="vertical-align: middle;">';
+            indicator.style.visibility = 'visible';
+
             // Step 1: Check author privileges
             console.log('📤 Step 2: Verifying author privileges...');
             const authFormData = new FormData();
             authFormData.append('authorId', authorId);
 
-            const authResponse = await fetch('/docs_factory/utilities/check_author_privileges.php', {
+            const authResponse = await hoaFetch('/docs_factory/utilities/check_author_privileges.php', {
                 method: 'POST',
                 body: authFormData
             });
@@ -762,7 +1107,7 @@ if (!defined('APP_ROOT')) {
             checkFormData.append('filename', expectedZipFile);
             checkFormData.append('authorId', authorId);
 
-            const checkResponse = await fetch('/docs_factory/utilities/package_zip.php', {
+            const checkResponse = await hoaFetch('/docs_factory/utilities/package_zip.php', {
                 method: 'POST',
                 body: checkFormData
             });
@@ -802,7 +1147,7 @@ if (!defined('APP_ROOT')) {
             if (requiresAdminSubmission) {
                 console.log('📤 Step 4: Resolving sender email from profile...');
                 try {
-                    const userInfoResponse = await fetch('/docs_factory/utilities/file_functions.php', {
+                    const userInfoResponse = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                         method: 'POST',
                         body: new URLSearchParams({
                             action: 'getUserInfo'
@@ -835,7 +1180,7 @@ if (!defined('APP_ROOT')) {
                 adminFormData.append('zipPath', packageZipPath);
                 adminFormData.append('zipLabel', packageZipName);
 
-                const adminResponse = await fetch('/docs_factory/utilities/submit_package_to_admin.php', {
+                const adminResponse = await hoaFetch('/docs_factory/utilities/submit_package_to_admin.php', {
                     method: 'POST',
                     body: adminFormData
                 });
@@ -856,6 +1201,8 @@ if (!defined('APP_ROOT')) {
                 );
                 document.getElementById('finalizeCheckmark').style.visibility = 'visible';
                 document.getElementById('packageCheckmark').style.visibility = 'visible';
+                document.getElementById('submitCheckmark').textContent = '✓ Submitted for review';
+                document.getElementById('submitCheckmark').style.color = '#28a745';
                 document.getElementById('submitCheckmark').style.visibility = 'visible';
                 console.log('📤 ========== ADMIN PACKAGE SUBMISSION SUCCESS ==========');
                 return;
@@ -865,12 +1212,11 @@ if (!defined('APP_ROOT')) {
             console.log('📤 Step 5: Checking for existing publication...');
             const existingCheckFormData = new FormData();
             existingCheckFormData.append('action', 'checkExistingPublication');
+            existingCheckFormData.append('csrf', window.HOA_AUTHOR_CATALOG_CSRF);
             existingCheckFormData.append('authorId', authorId);
             existingCheckFormData.append('templateName', templateName);
 
-            let existingPubId = null; // track pub_id to reuse during publish
-
-            const existingCheckResponse = await fetch('/docs_factory/utilities/publish_to_catalog.php', {
+            const existingCheckResponse = await hoaFetch('/docs_factory/utilities/publish_to_catalog.php', {
                 method: 'POST',
                 body: existingCheckFormData
             });
@@ -880,7 +1226,6 @@ if (!defined('APP_ROOT')) {
                 console.log('📥 Existing publication check result:', existingCheckResult);
 
                 if (existingCheckResult.exists) {
-                    existingPubId = existingCheckResult.pub_id || null;
                     const publicationFolderExists = existingCheckResult.folderExists !== false;
 
                     if (!publicationFolderExists) {
@@ -967,16 +1312,14 @@ if (!defined('APP_ROOT')) {
             try {
                 const publishFormData = new FormData();
                 publishFormData.append('action', 'publishToCatalog');
+                publishFormData.append('csrf', window.HOA_AUTHOR_CATALOG_CSRF);
                 publishFormData.append('authorId', authorId);
                 publishFormData.append('templateName', templateName);
-                if (existingPubId) {
-                    publishFormData.append('pubId', existingPubId);
-                }
 
                 console.log('📤 Sending publication request to backend...');
                 console.log('📤 Request URL: /docs_factory/utilities/publish_to_catalog.php');
 
-                const publishResponse = await fetch('/docs_factory/utilities/publish_to_catalog.php', {
+                const publishResponse = await hoaFetch('/docs_factory/utilities/publish_to_catalog.php', {
                     method: 'POST',
                     body: publishFormData
                 });
@@ -991,14 +1334,7 @@ if (!defined('APP_ROOT')) {
                         publicationSuccess = true;
                         console.log('✅ Template published to catalog successfully!');
 
-                        if (!publishResult.published) {
-                            console.warn('⚠️ Template published but DISABLED:', publishResult.validation.issues);
-                            publicationMessage = 'Template published to catalog but disabled due to validation issues: ' +
-                                publishResult.validation.issues.join(', ');
-                        } else {
-                            console.log('✅ Template is ENABLED and available to users');
-                            publicationMessage = 'Template successfully published to catalog and enabled for users.';
-                        }
+                        publicationMessage = publishResult.message;
                     } else {
                         console.error('❌ Publication to catalog failed:', publishResult.error);
                         publicationMessage = 'Publication to catalog failed: ' + publishResult.error;
@@ -1012,6 +1348,8 @@ if (!defined('APP_ROOT')) {
                 publicationMessage = 'Publication encountered an error: ' + publishError.message;
             }
 
+            displayPackageSubmissionOutcome(publishResult || { success: false, error: publicationMessage });
+
             if (publicationSuccess && !requiresAdminSubmission) {
                 console.log('📤 Step 6: Sending self-publish notice to admin...');
                 try {
@@ -1020,7 +1358,7 @@ if (!defined('APP_ROOT')) {
                     selfPublishFormData.append('authorId', authorId);
                     selfPublishFormData.append('publicationName', templateName);
 
-                    const selfPublishResponse = await fetch('/docs_factory/utilities/submit_self_publish_to_admin.php', {
+                    const selfPublishResponse = await hoaFetch('/docs_factory/utilities/submit_self_publish_to_admin.php', {
                         method: 'POST',
                         body: selfPublishFormData
                     });
@@ -1059,7 +1397,7 @@ if (!defined('APP_ROOT')) {
 
             console.log('📤 Step 8: Sending email request to backend...');
             console.log('📤 Request URL: /docs_factory/utilities/submit_template.php');
-            const response = await fetch('/docs_factory/utilities/submit_template.php', {
+            const response = await hoaFetch('/docs_factory/utilities/submit_template.php', {
                 method: 'POST',
                 body: formData
             });
@@ -1076,33 +1414,14 @@ if (!defined('APP_ROOT')) {
                 if (result.success) {
                     console.log('✅ Email notification sent successfully!');
 
-                    // Show appropriate alert based on publication outcome
-                    if (publicationSuccess) {
-                        if (publishResult && !publishResult.published) {
-                            showAlert(
-                                publicationMessage,
-                                'Template Published (Disabled)',
-                                'warning'
-                            );
-                        }
-                    } else {
-                        showAlert(
-                            publicationMessage,
-                            'Publication Failed',
-                            'error'
-                        );
-                    }
-
                     console.log('📤 Step 11: Displaying success indicators...');
 
                     // Show all checkmarks - submission requires all previous steps
                     document.getElementById('finalizeCheckmark').style.visibility = 'visible';
                     document.getElementById('packageCheckmark').style.visibility = 'visible';
-                    document.getElementById('submitCheckmark').style.visibility = 'visible';
                     console.log('✅ All checkmarks displayed');
 
-                    console.log('📤 Step 12: Launching confetti celebration...');
-                    confetti({ // All published. Celebrate!
+                    if (<?php echo APP_ENV === 'production' ? 'true' : 'false'; ?> && publicationSuccess && publishResult.published && publishResult.validation?.valid !== false) confetti({
                         particleCount: 150,
                         spread: 90,
                         origin: {
@@ -1110,7 +1429,6 @@ if (!defined('APP_ROOT')) {
                         },
                         zIndex: 1060 // Display above Bootstrap modals (z-index: 1050)
                     });
-                    console.log('✅ Confetti launched!');
                     console.log('📤 ========== SUBMIT PACKAGE SUCCESS ==========');
                 } else {
                     console.error('❌ Backend reported email failure:', result.message);
@@ -1137,6 +1455,12 @@ if (!defined('APP_ROOT')) {
             console.error('❌ Error stack:', error.stack);
             showAlert('Submission Error', 'An error occurred while submitting the package', 'error');
             console.log('📤 ========== SUBMIT PACKAGE EXCEPTION ==========');
+        } finally {
+            const indicator = document.getElementById('submitCheckmark');
+            if (indicator.querySelector('img')) {
+                indicator.textContent = '';
+                indicator.style.visibility = 'hidden';
+            }
         }
     }
 
@@ -1175,7 +1499,7 @@ if (!defined('APP_ROOT')) {
             formData.append('htmlFile', htmlFile);
             formData.append('templatePath', templatePath);
 
-            const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+            const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                 method: 'POST',
                 body: formData
             });
@@ -1328,7 +1652,7 @@ if (!defined('APP_ROOT')) {
             formData.append('pathFile', templatePath);
 
             console.log('📤 Fetching file list...');
-            const response = await fetch('/docs_factory/utilities/file_functions.php', {
+            const response = await hoaFetch('/docs_factory/utilities/file_functions.php', {
                 method: 'POST',
                 body: formData
             });

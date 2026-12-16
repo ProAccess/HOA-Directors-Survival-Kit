@@ -1,6 +1,8 @@
 # Deployment excludes for syncing this repo to VPS web root.
 # Use with: rsync -avz --delete --exclude-from=deploy-exclude.txt <src>/ <dest>/
 # NOTE: Keep --delete, but DO NOT use --delete-excluded when preserving runtime data.
+# IMPORTANT: In rsync --exclude-from files, '!' is NOT git-style negation/unexclude.
+# For exceptions, use ordered --include/--exclude rules (or an rsync --filter file).
 
 # VCS/editor/local OS noise
 .git/
@@ -8,15 +10,36 @@
 .vscode/
 .DS_Store
 */.DS_Store
+._*
+Thumbs.db
+_notes/
+
+# Temporary test sandboxes, not application code or production runtime data.
+/.author-catalog-test-*/
+/.catalog-freeze-*/
+/.catalog-rsync-*/
+/.catalog-submit-*/
+/.package-manifest-*/
+/docs_factory/tests/
+
+# Generated download archives and a legacy local image backup.
+/docs_factory/gendocs/*.zip
+/docs_factory/images copy delete this/
 
 # Local diagnostics and logs
+phpinfo.php
 Debug log.txt
 *.log
 
 # Secrets and machine-local config
 .env
 .env.*
+.env.remote
 certs/
+
+# Association profiles are member data (real ones live in the data folders). Keep a
+# stray export anywhere in the code tree from being published to the web root.
+Profile_*.json
 
 # Local dev/build dependencies (install on VPS as needed)
 node_modules/
@@ -24,20 +47,45 @@ vendor/
 
 # Local/container tooling not needed in web root deploy
 docker-compose.yml
-Dockerfile.web
-.dockerignore
 
-# Runtime data on VPS (must be preserved)
+# Runtime data on VPS (must be preserved). deploy.sh refuses to run unless all three
+# runtime data folders below are listed. Once `./deploy.sh --relocate-data` has run,
+# this data lives in /srv/hoakit-data, outside the synced folder; these excludes keep
+# the empty mount points in place as a second safeguard.
 docs_factory/userfiles/
 docs_factory/publications/
 
-# Author runtime content can be server-specific (profiles, generated assets).
-# Keep excluded in the main sync to avoid accidental deletion of server-side author data.
-# If you need canonical author seed content (author 1), run a second targeted sync.
+# For development only
+Construction_Notes/
+
+# Author working copies (profiles, cover templates, legal packages, templates) are
+# server data too. Never sync this folder wholesale: promote one template at a time
+# with ./deploy-template.sh <TemplateFolder>, which syncs only that template's source
+# and submits it to the catalog. Internal templates that must stay out of the catalog,
+# such as author 1's HOA_Directors_Survival_Kit (the Authors and Administrators
+# Guides), use ./deploy-template.sh <TemplateFolder> --source-only.
 docs_factory/authorfiles/
 
 # Misc transient backups/temp
 *.bak
 *.backup
+*.bkp
 *.tmp
+* nocopy*
 *~
+
+# Transient Jurisdiction Context Engine caches. These regenerate themselves, and
+# the progress/lock files are per-run state that must never overwrite the VPS's own.
+# Other cache/ subfolders (ai_checks, audit, source_evidence, discovery_runs,
+# grounding_overrides) are work product and are deliberately NOT excluded.
+docs_factory/gendocs/legal_packages/cache/source_discovery_progress/
+docs_factory/gendocs/legal_packages/cache/last_saved/
+dependency_index_*.json
+# Per-machine AI account state; a local one would show a false notice on the server.
+docs_factory/gendocs/legal_packages/cache/ai_account_status.json
+# The project's composer.lock must reach the server (the image build installs from it);
+# this anchored include must stay above *.lock, which matches runtime lock files.
++ /composer.lock
+*.lock
+
+docs_factory/gendocs/legal_packages/cache/statutes_nj

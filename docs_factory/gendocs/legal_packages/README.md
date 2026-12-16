@@ -2,7 +2,7 @@
 
 ## What this folder is
 
-`legal_packages/` is the **system base layer** of the HOA Kit jurisdiction-aware legal content system. It supplies deterministic Context Entry text for `contextTopic()` and optional zone markers for future AI-assisted review.
+`legal_packages/` is the **system base layer** of the HOA Kit jurisdiction-aware legal content system. It supplies deterministic Adaptive Topic text for `adaptiveTopic()` and optional zone markers for future AI-assisted review.
 
 Authors maintain their own layer at:
 ```
@@ -14,7 +14,7 @@ Author-layer content takes priority over this system base.
 
 ## Resolution chain
 
-When a template calls `{contextTopic("meetings/notice_requirement")}`, the system searches in this order and uses the first file found:
+When a template calls `{adaptiveTopic("meetings/notice_requirement")}`, the system searches in this order and uses the first file found:
 
 ```
 author layer: us/ca  →  author layer: us/default  →  author layer: global/default
@@ -64,7 +64,7 @@ Canonical naming (only supported naming):
 
 | Pattern | Description |
 |---|---|
-| `{sub_key}.md` | One canonical Context Entry per topic key and jurisdiction tier |
+| `{sub_key}.md` | One canonical Adaptive Topic per topic key and jurisdiction tier |
 
 Any other suffix pattern is unsupported in active resolution.
 
@@ -94,15 +94,15 @@ Adding a new sub-key requires no code changes — create the file and it becomes
 ## Template functions
 
 ```
-{contextTopic("meetings/notice_requirement")}
-{contextTopic("corp_structure/quasi_government")}
+{adaptiveTopic("meetings/notice_requirement")}
+{adaptiveTopic("corp_structure/quasi_government")}
 {legalExists("meetings/executive_session")}
 {legalVersion("meetings/notice_requirement")}
 ```
 
 Notes:
 
-- `contextTopic()` is the canonical insertion function.
+- `adaptiveTopic()` is the canonical insertion function.
 - `legalExists()` and `legalVersion()` are diagnostic/provenance utilities.
 - `legalExists()` and `legalVersion()` currently take one argument (`topic_key`) in active runtime paths.
 - Functions above are registered in both Symfony (primary) and JavaScript fallback.
@@ -152,9 +152,9 @@ requirements applicable to homeowners associations in {state}. This means...
 
 Potential value remains, but for a narrow scope:
 
-- Good fit for nuanced prose that does not map cleanly to topic/subtopic Context Entries.
-- Good fit for final QA checks on delineated sections after `contextTopic()` placement.
-- Not a replacement for the Context Entry system or composition screening.
+- Good fit for nuanced prose that does not map cleanly to topic/subtopic Adaptive Topics.
+- Good fit for final QA checks on delineated sections after `adaptiveTopic()` placement.
+- Not a replacement for the Adaptive Topic system or composition screening.
 
 Recommended approach:
 
@@ -220,7 +220,7 @@ For US templates the jurisdiction key is derived automatically from the associat
 1. Create: `jurisdictions/{country}/{region}/rules.json` (copy from an existing one, update fields)
 2. Create topic files as needed: `jurisdictions/{country}/{region}/{category}/{sub_key}.md`
 3. Add the state abbreviation → jurisdiction key mapping in `src/LegalPackageResolver.php` `$stateKeyMap`.
-4. Test with `{contextTopic("fiduciary/standard_of_care")}` in a template using a profile with that state.
+4. Test with `{adaptiveTopic("fiduciary/standard_of_care")}` in a template using a profile with that state.
 
 ---
 

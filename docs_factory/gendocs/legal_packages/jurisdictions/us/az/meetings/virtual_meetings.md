@@ -1,0 +1,11 @@
+Arizona expressly allows electronic board meetings. Under {ifThenElse(hasText(lowerCase(assn_type), "condo"), "A.R.S. § 33-1248", "A.R.S. § 33-1804")}, our board may hold a *properly noticed* meeting by means of a technological device, so meeting by video or telephone needs no document amendment. We should still follow any added procedures in our {docs_abbrev} or bylaws that don't conflict with the statute.
+
+Open-meeting rights apply to virtual meetings too, and they override contrary language in our documents. Board meetings and regularly scheduled committee meetings must stay open to members and to anyone a member designates in writing. Attendees may speak at an appropriate time. The board may set reasonable time limits, announced at the start. It must still let a member speak once after the board discusses an agenda item and before it takes formal action. It must also allow a reasonable number of speakers on each side of an issue. Choose a platform where attendees can hear everything and be heard.
+
+Give at least 48 hours' notice of board meetings. Put the link, dial-in number, and any passcode alongside the agenda. For a hybrid meeting, list both the physical location, which must be in Arizona, and the electronic access details.
+
+Attendees may audio- or video-record open portions without advance notice. Our reasonable recording rules cannot bar this unless the board records the meeting itself and provides the unedited recording to members on request. If the board records, it must keep the recording at least six months and make it available to any member who asks.
+
+Executive session belongs on a separate link members cannot join. It is limited to the topics the statute lists{ifThenElse(hasText(lowerCase(assn_type), "condo"), "", ", for consideration without action")}. Recess the open session and move directors to the closed channel. Then return everyone to the open meeting before resuming business.
+
+Beforehand, plan roll call, quorum confirmation, how votes are taken and recorded in the minutes, and what happens if the connection drops. Assign someone other than the chair to monitor raised hands.

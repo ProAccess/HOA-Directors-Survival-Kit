@@ -17,13 +17,13 @@
  * 
  * This caused {3 + 2} to become string concatenation = "32" instead of 5 (math).
  * 
- * CURRENT APPROACH: Smart conversion that preserves mathematical expressions
+ * CURRENT APPROACH: Symfony AST compatibility preserves operand types
  *    - Mathematical: {3 + 2} = 5 
- *    - String concat: {"hello" + "world"} becomes string concatenation = "helloworld"
+ *    - String concat: {"hello" + "world"} = "helloworld"
  *    - Functions: {numberToWords(yearsSince("yr_assn"))} = unchanged
  * 
- * IF YOU NEED TO MODIFY: Only convert + to string operators in very specific string contexts
- * where you can GUARANTEE it's string concatenation, not mathematical addition.
+ * TemplateExpressionHandler owns syntax compatibility. Do not add a second
+ * regex conversion layer here; function results may be either numbers or text.
  * 
  * TESTING: Always test {3 + 2} = 5 after any changes to this file.
  */
@@ -50,7 +50,12 @@ function compositionWriteArtifacts(
     string $docFolder,
     string $runId
 ): array {
-    global $path_userfiles;
+    global $path_userfiles, $composition_retention;
+
+    $ledger->pruneExpired(
+        (int)($composition_retention['working_files_days'] ?? 30),
+        (int)($composition_retention['reports_days'] ?? 90)
+    );
 
     @file_put_contents(
         $ledger->screeningPath(),
@@ -181,11 +186,21 @@ function compositionApplyHarmonization(
         }
     }
 
-    $windows = (array)($screening['windows'] ?? []);
-    foreach ($windows as $window) {
-        if (empty($window['flagged'])) {
-            continue;
+    $windows = compositionSelectHarmonizationWindows((array)($screening['windows'] ?? []), (int)($tuning['harmonize_max_windows'] ?? 0));
+    $selectedWindowIds = [];
+    foreach ($windows as $selectedWindow) {
+        $selectedWindowIds[(string)($selectedWindow['window_id'] ?? '')] = true;
+    }
+    foreach ((array)($screening['windows'] ?? []) as $screenedWindow) {
+        if (!empty($screenedWindow['flagged']) && empty($selectedWindowIds[(string)($screenedWindow['window_id'] ?? '')])) {
+            $stats['skipped_windows'][] = [
+                'window_id' => (string)($screenedWindow['window_id'] ?? ''),
+                'reason' => 'Skipped by AI composition optimization window limit.',
+            ];
         }
+    }
+
+    foreach ($windows as $window) {
         $stats['windows_examined']++;
 
         $windowId = (string)($window['window_id'] ?? '');
@@ -196,7 +211,7 @@ function compositionApplyHarmonization(
                 'topic_keys' => (array)($window['topic_keys'] ?? []),
                 'triggers' => $triggers,
                 'completed_windows' => (int)$stats['windows_examined'] - 1,
-                'total_windows' => (int)($screening['flagged_count'] ?? 0),
+                'total_windows' => count($windows),
             ]);
         }
         $indexes = array_map('intval', (array)($window['occurrence_indexes'] ?? []));
@@ -228,17 +243,23 @@ function compositionApplyHarmonization(
                     'topic_keys' => (array)($window['topic_keys'] ?? []),
                     'status' => 'skipped',
                     'completed_windows' => (int)$stats['windows_examined'],
-                    'total_windows' => (int)($screening['flagged_count'] ?? 0),
+                    'total_windows' => count($windows),
                 ]);
             }
             continue;
         }
 
-        $harmonized = $harmonizer->harmonizeWindow($windowEntries, (string)($prescan['jurisdiction_key'] ?? ''));
+        $harmonized = $harmonizer->harmonizeWindowWithRecovery($windowEntries, (string)($prescan['jurisdiction_key'] ?? ''));
 
         if (empty($harmonized['ok'])) {
             $stats['failed_windows']++;
-            $stats['skipped_windows'][] = ['window_id' => $windowId, 'reason' => (string)($harmonized['error'] ?? 'Unknown error.')];
+            $reason = (string)($harmonized['error'] ?? 'Unknown error.');
+            $stats['skipped_windows'][] = [
+                'window_id' => $windowId,
+                'reason' => str_contains(strtolower($reason), 'output token limit')
+                    ? 'AI composition optimization hit the output token limit; this window was left unchanged.'
+                    : $reason,
+            ];
             if ($progressCallback !== null) {
                 $progressCallback('window_end', [
                     'window_id' => $windowId,
@@ -246,7 +267,7 @@ function compositionApplyHarmonization(
                     'status' => 'failed',
                     'reason' => (string)($harmonized['error'] ?? 'Unknown error.'),
                     'completed_windows' => (int)$stats['windows_examined'],
-                    'total_windows' => (int)($screening['flagged_count'] ?? 0),
+                    'total_windows' => count($windows),
                 ]);
             }
             continue;
@@ -257,7 +278,7 @@ function compositionApplyHarmonization(
             $stats['window_notes'][] = [
                 'window_id' => $windowId,
                 'triggers' => $triggers,
-                'notes' => (string)$harmonized['notes'],
+                'notes' => trim((string)($harmonized['notes'] ?? '') . (!empty($harmonized['recovery_strategy']) ? ' Recovery: ' . $harmonized['recovery_strategy'] . '.' : '')),
             ];
         }
 
@@ -273,7 +294,7 @@ function compositionApplyHarmonization(
             $entryKey = (string)$windowEntry['entry_key'];
             $ok = $ledger->rewriteEntryContent($entryKey, $rewritten, [
                 'window_id' => $windowId,
-                'strategy' => 'ai_harmonize_window',
+                'strategy' => 'ai_composition_optimization' . (!empty($harmonized['recovery_strategy']) ? '_' . $harmonized['recovery_strategy'] : ''),
                 'notes' => (string)($harmonized['notes'] ?? ''),
             ]);
             if (!$ok) {
@@ -287,7 +308,7 @@ function compositionApplyHarmonization(
                 'topic_key' => (string)$windowEntry['topic_key'],
                 'occurrence_index' => $idx,
                 'window_id' => $windowId,
-                'strategy' => 'ai_harmonize_window',
+                'strategy' => 'ai_composition_optimization' . (!empty($harmonized['recovery_strategy']) ? '_' . $harmonized['recovery_strategy'] : ''),
                 'notes' => (string)($harmonized['notes'] ?? ''),
                 'citations_before' => \HOAKit\CompositionHarmonizer::citations($currentText),
                 'citations_after' => \HOAKit\CompositionHarmonizer::citations($rewritten),
@@ -302,12 +323,118 @@ function compositionApplyHarmonization(
                 'topic_keys' => (array)($window['topic_keys'] ?? []),
                 'status' => 'ok',
                 'completed_windows' => (int)$stats['windows_examined'],
-                'total_windows' => (int)($screening['flagged_count'] ?? 0),
+                'total_windows' => count($windows),
             ]);
         }
     }
 
     return $stats;
+}
+
+function compositionOptimizeSavedRun(string $assnId, string $docFolder, string $runId, bool $aiEnhanceEnabled = true): array
+{
+    global $composition_tuning;
+
+    $ledger = new HOAKit\CompositionLedger($assnId, $docFolder, $runId);
+    $settledMarkdown = $ledger->readSettledMarkdown();
+    if (!$ledger->isUsable() || $settledMarkdown === '' || empty($ledger->readStore())) {
+        return ['success' => false, 'error' => 'Saved composition run is unavailable or incomplete.'];
+    }
+
+    $originalSubstitution = $ledger->substitute($settledMarkdown);
+    if (!empty($originalSubstitution['unresolved'])) {
+        return ['success' => false, 'error' => 'Saved composition run contains unresolved context topics.'];
+    }
+
+    $prescan = is_file($ledger->prescanPath())
+        ? json_decode((string)@file_get_contents($ledger->prescanPath()), true)
+        : null;
+    if (!is_array($prescan)) {
+        $prescan = $ledger->buildPrescan($settledMarkdown, '', '');
+        $ledger->writePrescan($prescan);
+    }
+
+    $screener = new HOAKit\CompositionScreener($composition_tuning ?? []);
+    $windows = $screener->buildWindows((array)($prescan['occurrences'] ?? []));
+    $screening = $screener->screen($windows, $ledger->readStore());
+    $preFlaggedCount = (int)($screening['flagged_count'] ?? 0);
+    $harmonization = compositionApplyHarmonization($ledger, $prescan, $screening, $composition_tuning ?? [], $aiEnhanceEnabled);
+    if (!empty($harmonization['rewritten_entries'])) {
+        $screening = $screener->screen($windows, $ledger->readStore());
+    }
+    $harmonization['pre_flagged_count'] = $preFlaggedCount;
+    $harmonization['post_flagged_count'] = (int)($screening['flagged_count'] ?? 0);
+    $screening['harmonization'] = $harmonization;
+    $artifactPaths = compositionWriteArtifacts($ledger, $screener, $prescan, $screening, $assnId, $docFolder, $runId);
+    $substitution = $ledger->substitute($settledMarkdown);
+    if (empty($substitution['unresolved'])) {
+        @file_put_contents($ledger->optimizedMarkdownPath(), $substitution['markdown']);
+    }
+    $debugDiffPath = '';
+    if (!empty($GLOBALS['debug']) && $originalSubstitution['markdown'] !== $substitution['markdown']) {
+        $sourceTemp = tempnam(sys_get_temp_dir(), 'composition_source_');
+        $optimizedTemp = tempnam(sys_get_temp_dir(), 'composition_optimized_');
+        if ($sourceTemp !== false && $optimizedTemp !== false) {
+            @file_put_contents($sourceTemp, $originalSubstitution['markdown']);
+            @file_put_contents($optimizedTemp, $substitution['markdown']);
+            $diff = shell_exec('diff -u -- ' . escapeshellarg($sourceTemp) . ' ' . escapeshellarg($optimizedTemp));
+            @unlink($sourceTemp);
+            @unlink($optimizedTemp);
+            if (is_string($diff) && $diff !== '') {
+                $debugDiffPath = $ledger->debugDiffPath();
+                @file_put_contents($debugDiffPath, $diff);
+            }
+        }
+    }
+    if (empty($substitution['unresolved'])) {
+        $ledger->discardStore();
+    }
+
+    return [
+        'success' => true,
+        'markdown' => $substitution['markdown'],
+        'substituted' => $substitution['substituted'],
+        'unresolved' => $substitution['unresolved'],
+        'window_count' => $screening['window_count'] ?? 0,
+        'flagged_count' => $screening['flagged_count'] ?? 0,
+        'harmonization' => $harmonization,
+        'report_path' => (string)($artifactPaths['composition_report_path'] ?? ''),
+        'rewrite_report_path' => (string)($artifactPaths['rewrite_report_path'] ?? ''),
+        'optimized_markdown_path' => $ledger->optimizedMarkdownPath(),
+        'debug_diff_path' => $debugDiffPath,
+    ];
+}
+
+function compositionSelectHarmonizationWindows(array $windows, int $maxWindows): array
+{
+    $flagged = array_values(array_filter($windows, static fn($window) => !empty($window['flagged'])));
+    if ($maxWindows === 0 || count($flagged) <= $maxWindows) {
+        return $flagged;
+    }
+
+    usort($flagged, static function ($a, $b) {
+        $score = static function ($window): array {
+            $signals = (array)($window['signals'] ?? []);
+            $signalCount = count(array_filter($signals));
+            $hasPhrase = !empty($signals['repeated_legal_phrase']) ? 1 : 0;
+            $hasHeading = !empty($signals['same_heading_proximity']) ? 1 : 0;
+            $hasCitation = !empty($signals['repeated_citation']) ? 1 : 0;
+            return [$signalCount, $hasPhrase, $hasHeading, $hasCitation];
+        };
+        $aScore = $score($a);
+
+        $bScore = $score($b);
+        for ($i = 0; $i < count($aScore); $i++) {
+            if ($aScore[$i] !== $bScore[$i]) {
+                return $bScore[$i] <=> $aScore[$i];
+            }
+        }
+
+        return ((int)preg_replace('/\D+/', '', (string)($a['window_id'] ?? '0')))
+            <=> ((int)preg_replace('/\D+/', '', (string)($b['window_id'] ?? '0')));
+    });
+
+    return array_slice($flagged, 0, $maxWindows);
 }
 
 // Set JSON response headers
@@ -325,6 +452,15 @@ try {
         $content = $_POST['content'] ?? '';
         $variables = $_POST['variables'] ?? [];
         $runtimeVariables = $_POST['runtimeVariables'] ?? []; // Variables created by let()
+        foreach (['variables_json' => 'variables', 'runtimeVariables_json' => 'runtimeVariables'] as $jsonKey => $target) {
+            if (!array_key_exists($jsonKey, $_POST)) continue;
+            if (!is_string($_POST[$jsonKey])) throw new InvalidArgumentException("$jsonKey must be a JSON object.");
+            $decoded = json_decode($_POST[$jsonKey], false, 64, JSON_THROW_ON_ERROR);
+            if (!is_object($decoded)) throw new InvalidArgumentException("$jsonKey must be a JSON object.");
+            $decoded = json_decode($_POST[$jsonKey], true, 64, JSON_THROW_ON_ERROR);
+            if ($target === 'variables') $variables = $decoded;
+            else $runtimeVariables = $decoded;
+        }
         $context = $_POST['context'] ?? [];
 
         $toBool = static function ($v): bool {
@@ -362,7 +498,7 @@ try {
             error_log("📁 Template directory set for include() resolution: " . $context['templateDir']);
         }
 
-        // Generation context is used by optional contextTopic() overlays that may
+        // Generation context is used by optional adaptiveTopic() overlays that may
         // consult uploaded governing docs.
         if (!is_array($context)) {
             $context = [];
@@ -392,16 +528,16 @@ try {
         }
 
         if (empty($context['assn_id'])) {
-            $context['assn_id'] = (string)($_SESSION['assn_ID'] ?? $variables['assn_ID'] ?? '');
+            $context['assn_id'] = (string)($variables['assn_ID'] ?? hoaAssociationID() ?? '');
         }
         $handler->setGenerationContext($context);
 
         // Development bootstrap: ensure a report file exists for this generation
         // run when Create-page AIEnhance overlay is enabled. This guarantees the
-        // report artifact is visible even if no contextTopic() expressions execute.
+        // report artifact is visible even if no adaptiveTopic() expressions execute.
         ensureGoverningReportStub($context);
 
-        // Wire up legal package resolver so contextTopic/legalExists/legalVersion
+        // Wire up legal package resolver so adaptiveTopic/legalExists/legalVersion
         // work in Test & Debug (same resolver as the publish path in convert_md.php).
         $authorIdForLegal = $_SESSION['author_id'] ?? ($_SESSION['user_id'] ?? null);
         $authorLegalBase  = $authorIdForLegal
@@ -434,14 +570,14 @@ try {
         $content = applyQuoteTolerance($content, $variables);
 
         // Process {} syntax for Symfony (no conversion needed - native format)
-        $symfonyContent = convertToSymfonySyntax($content);
+        $symfonyContent = $content;
 
         // Process template
-        $result = $handler->processTemplate($symfonyContent, $variables);
+        $result = $handler->processTemplate($symfonyContent, array_merge($variables, $runtimeVariables));
         $insertTraceBuffer = $handler->consumeInsertTraceBuffer();
 
-        $hasLegalFunctionCall = preg_match('/\b(contextTopic|legalExists|legalVersion)\s*\(/i', (string)$content) === 1;
-        $insertOccurrences = preg_match_all('/\bcontextTopic\s*\(/i', (string)$content, $dummyMatch);
+        $hasLegalFunctionCall = preg_match('/\b(adaptiveTopic|legalExists|legalVersion)\s*\(/i', (string)$content) === 1;
+        $insertOccurrences = preg_match_all('/\badaptiveTopic\s*\(/i', (string)$content, $dummyMatch);
 
         appendGoverningExpressionTrace($context, [
             'phase' => 'symfony_process_template',
@@ -473,9 +609,8 @@ try {
             }, (array)($result['errors'] ?? []))) : [],
         ]);
 
-        // Get ONLY NEW runtime variables created by let() (not the original variables)
-        $allVariables = $handler->getAllVariablesWithValues();
-        $newRuntimeVariables = array_diff_key($allVariables, $variables);
+        // Return actual let() assignments, including reassignment of existing variables.
+        $newRuntimeVariables = $handler->getAssignedRuntimeVariables();
 
         // Merge with existing runtime variables
         $updatedRuntimeVariables = array_merge($runtimeVariables, $newRuntimeVariables);
@@ -529,7 +664,7 @@ try {
             'errors' => $formattedErrors,
             'expressionErrors' => $formattedErrors, // mirror for consumers expecting expressionErrors
             'hasErrors' => $result['hasErrors'],
-            'runtimeVariables' => $updatedRuntimeVariables, // Return updated runtime variables
+            'runtimeVariables' => (object)$updatedRuntimeVariables, // Return updated runtime variables as a JSON object
             'occurrenceCacheStats' => $result['occurrenceCacheStats'] ?? ['hits' => 0, 'misses' => 0],
             'insertTraceBuffer' => $insertTraceBuffer,
             'usingSymfony' => true
@@ -556,7 +691,13 @@ try {
             session_write_close();
         }
 
-        // Replaces contextTopic() sentinels in the settled document, then writes the
+        // AI optimization of several windows runs for minutes. The default web
+        // execution limit aborts it mid-run, which silently degrades the document
+        // to unoptimized output instead of failing visibly.
+        set_time_limit(0);
+        ignore_user_abort(true);
+
+        // Replaces adaptiveTopic() sentinels in the settled document, then writes the
         // Phase 1 prescan and Phase 2 screening artifacts for that run.
         $markdown = (string)($_POST['markdown'] ?? '');
         $assnId = trim((string)($_POST['assn_id'] ?? ''));
@@ -565,6 +706,8 @@ try {
         $templateId = trim((string)($_POST['template_id'] ?? ''));
         $jurisdictionKey = trim((string)($_POST['jurisdiction_key'] ?? ''));
         $aiEnhanceEnabled = compositionToBool($_POST['create_ai_enhance_enabled'] ?? false);
+        $deferAiOptimization = compositionToBool($_POST['defer_ai_optimization'] ?? false);
+        $isAuthorModeTestPublish = compositionToBool($_POST['is_author_mode_test_publish'] ?? false);
 
         $ledger = new HOAKit\CompositionLedger($assnId, $docFolder, $runId);
 
@@ -584,11 +727,40 @@ try {
 
             $prescan = $ledger->buildPrescan($markdown, $templateId, $jurisdictionKey);
             $ledger->writePrescan($prescan);
+            $ledger->writeSettledMarkdown($markdown);
 
             $screener = new HOAKit\CompositionScreener($composition_tuning ?? []);
             $windows = $screener->buildWindows((array)($prescan['occurrences'] ?? []));
             $screening = $screener->screen($windows, $ledger->readStore());
             $preHarmonizationFlaggedCount = (int)($screening['flagged_count'] ?? 0);
+
+            // Preserve a readable, resolved baseline for local debugging only.
+            // The source template Markdown is never modified by this artifact.
+            $preOptimized = $ledger->substitute($markdown);
+            $preOptimizedFilename = trim((string)($_POST['pre_optimized_filename'] ?? ''));
+            $preOptimizedPath = '';
+            if (
+                !empty($GLOBALS['composition_save_preoptimized_debug'])
+                && empty($preOptimized['unresolved'])
+                && $preOptimizedFilename !== ''
+            ) {
+                $safeFilename = basename(str_replace('\\', '/', $preOptimizedFilename));
+                if ($safeFilename === $preOptimizedFilename && preg_match('/^[A-Za-z0-9][A-Za-z0-9_-]*_pre-optimized\.md$/', $safeFilename)) {
+                    $debugBase = $isAuthorModeTestPublish && !empty($_SESSION['author_id'])
+                        ? rtrim((string)$path_authorfiles, '/') . '/' . (string)$_SESSION['author_id'] . '/templates/'
+                        : rtrim((string)$path_userfiles, '/') . '/' . $assnId . '/documents/';
+                    $debugPath = $debugBase . trim($docFolder, '/') . '/' . $safeFilename;
+                    require_once __DIR__ . '/publication_retirement.php';
+                    guardCatalogWritePaths([$debugPath], $path_authorfiles, $isAuthorModeTestPublish ? (int)($_SESSION['author_id'] ?? 0) : 0);
+                    $debugDir = dirname($debugPath);
+                    if (!is_dir($debugDir)) {
+                        @mkdir($debugDir, 0777, true);
+                    }
+                    if (@file_put_contents($debugPath, $preOptimized['markdown']) !== false) {
+                        $preOptimizedPath = $debugPath;
+                    }
+                }
+            }
 
             compositionWriteProgress($assnId, $docFolder, $runId, [
                 'phase' => 'harmonizing',
@@ -612,14 +784,29 @@ try {
                 ]);
             };
 
-            $harmonization = compositionApplyHarmonization(
-                $ledger,
-                $prescan,
-                $screening,
-                $composition_tuning ?? [],
-                $aiEnhanceEnabled,
-                $progressCallback
-            );
+            $harmonization = $deferAiOptimization
+                ? [
+                    'enabled' => false,
+                    'deferred' => true,
+                    'ai_enhance_enabled' => $aiEnhanceEnabled,
+                    'rewrite_enabled' => !empty(($composition_tuning ?? [])['rewrite_enabled']),
+                    'dry_run' => !empty(($composition_tuning ?? [])['dry_run']),
+                    'windows_examined' => 0,
+                    'harmonized_windows' => 0,
+                    'failed_windows' => 0,
+                    'rewritten_entries' => 0,
+                    'skipped_windows' => [],
+                    'window_notes' => [],
+                    'rewritten_entry_details' => [],
+                ]
+                : compositionApplyHarmonization(
+                    $ledger,
+                    $prescan,
+                    $screening,
+                    $composition_tuning ?? [],
+                    $aiEnhanceEnabled,
+                    $progressCallback
+                );
 
             // Re-screen after any rewrite so report and counters reflect final output.
             if (!empty($harmonization['rewritten_entries'])) {
@@ -641,7 +828,7 @@ try {
 
             $artifactPaths = compositionWriteArtifacts($ledger, $screener, $prescan, $screening, $assnId, $docFolder, $runId);
 
-            if (empty($substitution['unresolved'])) {
+            if (empty($substitution['unresolved']) && !$deferAiOptimization) {
                 $ledger->discardStore();
             }
 
@@ -658,8 +845,23 @@ try {
                 'window_count' => $screening['window_count'] ?? 0,
                 'flagged_count' => $screening['flagged_count'] ?? 0,
                 'harmonization' => $harmonization,
+                'optimization_pending' => $deferAiOptimization,
+                'run_id' => $runId,
+                'pre_optimized_path' => $preOptimizedPath,
             ];
         }
+    } elseif ($action === 'compositionOptimize') {
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_write_close();
+        }
+
+        set_time_limit(0);
+        ignore_user_abort(true);
+
+        $assnId = trim((string)($_POST['assn_id'] ?? ''));
+        $docFolder = trim((string)($_POST['generated_doc_folder'] ?? ''));
+        $runId = trim((string)($_POST['generation_run_id'] ?? ''));
+        $response = compositionOptimizeSavedRun($assnId, $docFolder, $runId, true);
     } elseif ($action === 'compositionProgress') {
         if (session_status() === PHP_SESSION_ACTIVE) {
             session_write_close();
@@ -712,6 +914,17 @@ try {
 
     echo json_encode($response);
 } catch (\Throwable $e) {
+    // Without this the endpoint fails as an unexplained HTTP 500: the message
+    // only reaches the response body, which no log captures.
+    error_log(sprintf(
+        'symfony_expression_processor action=%s %s: %s at %s:%d',
+        (string)($_POST['action'] ?? '(none)'),
+        get_class($e),
+        $e->getMessage(),
+        $e->getFile(),
+        $e->getLine()
+    ));
+
     $errorResponse = [
         'success' => false,
         'error' => $e->getMessage(),
@@ -720,180 +933,6 @@ try {
 
     http_response_code(500);
     echo json_encode($errorResponse);
-}
-
-/**
- * Convert template expressions for Symfony processing
- * Since we now use native {expression} syntax, mainly handle string concatenation
- *
- * 📝 AUTHOR GUIDANCE: Symfony uses '~' for string concatenation but use '+' for ALL 
- * string concatenation in templates because the system intelligently converts + to ~ 
- * only in string contexts while preserving math.
- * Examples:
- *   ✅ {"Hello " + assn_name} → string concatenation
- *   ✅ {3 + 2} → mathematical addition (= 5)
- *   ✅ {assn_name + " was started in " + yr_assn} → string concatenation
- * 
- * CRITICAL FOR FUTURE DEVELOPERS & AI AGENTS:
- * 
- * This function fixes the MATHEMATICAL EXPRESSION BUG that occurred when
- * blanket conversion changed ALL + operators to concatenation operators.
- * 
- * NEVER USE THIS BROKEN PATTERN:
- *   Blanket conversion of all + operators to concatenation operators
- *   (Note: The actual operator is Symfony's tilde character, but PHP parser
- *   throws syntax errors when we include it in comments, even escaped)
- * 
- * This converted {3 + 2} to string concatenation = "32" instead of 5.
- * 
- * CURRENT INTELLIGENT APPROACH:
- *   - Detect string concatenation contexts using regex patterns
- *   - Only convert + to string operators when quotes or variables indicate strings
- *   - Preserve mathematical expressions: {3 + 2} = 5
- *   - Preserve function calls: {numberToWords(yearsSince("yr_assn"))}
- * 
- * STRING CONCATENATION PATTERNS WE DETECT:
- *   - "text" + "text" (quoted string + quoted string)
- *   - "text" + variableName (quoted string + variable)
- *   - variableName + "text" (variable + quoted string)
- * 
- * MATHEMATICAL PATTERNS WE PRESERVE:
- *   - Pure numbers: {3 + 2}, {10 + count}, {total + 5}
- *   - Function calls: {func(arg) + other}
- * 
- * IF YOU MODIFY: Test both {3 + 2} = 5 AND {"a" + "b"} = "ab"
- */
-function convertToSymfonySyntax($content)
-{
-    // 🔒 Protect fenced code blocks (``` ... ```) from expression evaluation.
-    // R chunks like ```{r chunk-name} contain {braces} that must NOT be sent to Symfony.
-    $fencedBlocks = [];
-    $fenceIndex = 0;
-    $content = preg_replace_callback('/```[\s\S]*?```/U', function ($matches) use (&$fencedBlocks, &$fenceIndex) {
-        $placeholder = '__FENCED_CODE_' . $fenceIndex . '__';
-        $fencedBlocks[$placeholder] = $matches[0];
-        $fenceIndex++;
-        return $placeholder;
-    }, $content);
-
-    // Handle nested expressions by flattening them first
-    $content = flattenNestedExpressions($content);
-
-    // Expressions are already in {expression} format, no conversion needed
-
-    // Smart string concatenation and operator conversion
-    $content = preg_replace_callback('/\{([^}]+)\}/', function ($matches) {
-        $expression = $matches[1];
-
-        // Convert JavaScript-style operators to Symfony equivalents
-        // Convert !== to != and === to == (Symfony doesn't support strict comparison)
-        $expression = str_replace('!==', '!=', $expression);
-        $expression = str_replace('===', '==', $expression);
-
-        // 🎯 AUTHOR-FRIENDLY: Convert single = to == for equality comparison
-        // This allows non-coders to use natural comparison syntax: ifThen(state="CA", "California")
-        // Uses negative lookbehind and lookahead to avoid matching operators:
-        // - NOT preceded by !, <, >, = (preserves !=, <=, >=, ==)
-        // - NOT followed by = or > (preserves ==, ===, =>)
-        // This allows: state="CA", state = "CA", (x=5), etc.
-        $expression = preg_replace('/(?<![!<>=])=(?![=>])/', '==', $expression);
-
-        // CRITICAL: Smart conversion of + operator
-        // - In string contexts: Convert + to ~ (concatenation)
-        // - In numeric contexts: Keep + (addition)
-
-        // Pattern 1: "string" + anything → "string" ~ anything
-        $expression = preg_replace(
-            '/("[^"]*")\s*\+\s*/',
-            '$1 ~ ',
-            $expression
-        );
-
-        // Pattern 2: anything + "string" → anything ~ "string"
-        $expression = preg_replace(
-            '/\s*\+\s*("[^"]*")/',
-            ' ~ $1',
-            $expression
-        );
-
-        // Pattern 3: variable + "string" or "string" + variable
-        // This catches cases where a variable is concatenated with strings
-        // E.g., state + " some text" or "text " + state + " more"
-        $expression = preg_replace(
-            '/([a-zA-Z_][a-zA-Z0-9_\.]*)\s*\+\s*("[^"]*")/',
-            '$1 ~ $2',
-            $expression
-        );
-
-        $expression = preg_replace(
-            '/("[^"]*")\s*\+\s*([a-zA-Z_][a-zA-Z0-9_\.]*)/',
-            '$1 ~ $2',
-            $expression
-        );
-
-        return '{' . $expression . '}';
-    }, $content);
-
-    // 🔒 Restore fenced code blocks now that expression evaluation is done
-    if (!empty($fencedBlocks)) {
-        foreach ($fencedBlocks as $placeholder => $original) {
-            $content = str_replace($placeholder, $original, $content);
-        }
-    }
-
-    return $content;
-}
-
-/**
- * Flatten nested expressions before conversion
- */
-function flattenNestedExpressions($content)
-{
-    // This is a simplified version - in production you might want more sophisticated handling
-    $maxIterations = 10;
-    $iteration = 0;
-
-    while ($iteration < $maxIterations && preg_match('/\{[^{}]*\{[^}]*\}[^{}]*\}/', $content)) {
-        // Find and flatten simple nested patterns
-        $content = preg_replace_callback('/\{([^{}]*)\{([^}]*)\}([^{}]*)\}/', function ($matches) {
-            $before = $matches[1];
-            $inner = $matches[2];
-            $after = $matches[3];
-
-            // If the nested token appears inside a quoted string segment,
-            // convert it to explicit concatenation so the variable resolves.
-            // Example:
-            //   "our board of {num_directors} directors"
-            // becomes:
-            //   "our board of " ~ num_directors ~ " directors"
-            $doubleBefore = preg_match_all('/(?<!\\\\)"/', $before);
-            $doubleAfter = preg_match_all('/(?<!\\\\)"/', $after);
-            $singleBefore = preg_match_all('/(?<!\\\\)\'/', $before);
-            $singleAfter = preg_match_all('/(?<!\\\\)\'/', $after);
-
-            $insideDoubleQuotedSegment = ($doubleBefore % 2 === 1) && ($doubleAfter % 2 === 1);
-            $insideSingleQuotedSegment = ($singleBefore % 2 === 1) && ($singleAfter % 2 === 1);
-
-            if ($insideDoubleQuotedSegment || $insideSingleQuotedSegment) {
-                $quote = $insideDoubleQuotedSegment ? '"' : "'";
-                return '{' . $before . $quote . ' ~ ' . trim($inner) . ' ~ ' . $quote . $after . '}';
-            }
-
-            // Simple flattening: if it's just concatenation, flatten it
-            if (empty($before) && empty($after)) {
-                return '{' . $inner . '}';
-            } elseif (preg_match('/^["\s]*$/', $before) && preg_match('/^["\s]*$/', $after)) {
-                return '{' . trim($before, '" ') . ' ~ ' . $inner . ' ~ ' . trim($after, '" ') . '}';
-            } else {
-                // More complex nesting - return flattened approximation
-                return '{' . trim($before) . ' ~ (' . $inner . ') ~ ' . trim($after) . '}';
-            }
-        }, $content);
-
-        $iteration++;
-    }
-
-    return $content;
 }
 
 /**
@@ -972,7 +1011,7 @@ function ensureGoverningReportStub(array $context): void
     $bootstrap = "## Development bootstrap\n\n" .
         $stubMarker . "\n" .
         '- AIEnhance gate: enabled\n' .
-        '- Report file created before contextTopic() overlay processing for visibility.\n\n';
+        '- Report file created before adaptiveTopic() overlay processing for visibility.\n\n';
 
     if (!is_file($reportFile)) {
         @file_put_contents($reportFile, $header . $bootstrap);

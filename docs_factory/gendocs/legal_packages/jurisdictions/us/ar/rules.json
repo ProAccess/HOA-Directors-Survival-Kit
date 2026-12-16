@@ -1,0 +1,2797 @@
+{
+    "jurisdiction": "us/ar",
+    "jurisdiction_label": "United States \u2014 Arkansas",
+    "version": "0.5",
+    "effective_date": "",
+    "last_verified": "2026-10-09T15:27:19-07:00",
+    "next_review_due": "2028-01-01",
+    "sources": [
+        {
+            "citation": "Ark. Code Ann. \u00a7 4-33-830 (Arkansas Nonprofit Corporation Act of 1993)",
+            "url": "https://arkansasliteracy.org/wp-content/uploads/LegalGuideARNonprofits2009.pdf",
+            "last_verified": "",
+            "last_change_check": "2026-10-08T18:09:39-07:00",
+            "last_verified_method": "",
+            "content_hash": "88c859fa085ca9e6749e680bb961af58a3ae15ffcf40598b6d164367dfc80e9b",
+            "notes": "Arkansas has no separate homeowners association statute; HOAs in Arkansas are typically organized and governed as nonprofit corporations under the Arkansas Nonprofit Corporation Act of 1993 (Ark. Code Ann. \u00a7 4-33-101 et seq.), so this general director standard-of-conduct/business-judgment provision applies to HOA boards formed under that Act. Section 4-33-830 requires directors to act in good faith, with the care an ordinarily prudent person would exercise, and in a manner reasonably believed to be in the corporation's best interests, and states a director who complies is not liable for actions taken or not taken (subsection (d)), effectively codifying business judgment rule protection; it also allows reasonable reliance on officers, experts, and committees, with limits where the director has disqualifying actual knowledge (subsection (c)). Older Arkansas nonprofit corporations formed before 1994 that have not opted into the 1993 Act may instead be governed by the prior Arkansas Nonprofit Corporation Act (Ark. Code Ann. Title 4, Chapter 28), which contains an analogous but separately numbered standards-of-conduct provision; this response addresses the currently operative 1993 Act version, which is the default for newly formed and most modern Arkansas nonprofit corporations, including HOAs.",
+            "topic_keys": [
+                "fiduciary/business_judgment",
+                "fiduciary/standard_of_care"
+            ],
+            "admission_status": "rejected",
+            "discovery_confidence": 0.75,
+            "discovered_at": "2026-09-20T16:07:57-07:00",
+            "topic_discovery": {
+                "fiduciary/business_judgment": {
+                    "confidence": 0.72,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "The section text on the page does not appear to address this topic: The fetched text is merely a list of footnote citations from a guide and does not contain or discuss the actual text of \u00a7 4-33-830 or the business judgment rule."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-17T14:37:30-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-17T14:37:30-07:00",
+                        "verified_url": "https://arkansasliteracy.org/wp-content/uploads/LegalGuideARNonprofits2009.pdf",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ark. Code Ann. \u00a7 4-33-830 (Arkansas Nonprofit Corporation Act of 1993)",
+                        "sections_observed": [
+                            "1993"
+                        ],
+                        "sections_not_on_page": [
+                            "4-33-830"
+                        ],
+                        "page_age": "",
+                        "excerpt_chars": 3909,
+                        "excerpt_opening": "1993 Ark. Acts 1147, codified at Ark. Code Ann. \u00a7 4-33-101-1707 (West 2004). 10 Ark. Code Ann. \u00a7 4-33-203. 11 Ark. Code Ann. \u00a7\u00a7 4-33-701, 820. 12 Ark. Code Ann. \u00a7\u00a7 4-33-160, 704, 821. 13 Ark. Code Ann. \u00a7\u00a7 4-33-721-30. 14 Ark. Code Ann. \u00a7\u00a7 4-33-141, 705, 706, 822, 823. 15 Ark. Code Ann. \u00a7\u00a7 4-33-207, 303. 16 Ark. Code Ann. \u00a7 4-33-840(a). 17 Ark. Code Ann. \u00a7 4-33-824(a). 18 16 U. Ark. Little Rock L. ",
+                        "last_change_check": "2026-09-20T16:16:05-07:00"
+                    },
+                    "candidates": []
+                },
+                "fiduciary/standard_of_care": {
+                    "confidence": 0.75,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "The section text on the page does not appear to address this topic: The fetched text is a list of footnote citations from a legal guide and does not contain the actual text of \u00a7 4-33-830 or any content establishing the director standard of care."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-20T16:07:57-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-20T16:07:57-07:00",
+                        "verified_url": "https://arkansasliteracy.org/wp-content/uploads/LegalGuideARNonprofits2009.pdf",
+                        "content_hash": "88c859fa085ca9e6749e680bb961af58a3ae15ffcf40598b6d164367dfc80e9b",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ark. Code Ann. \u00a7 4-33-830 (General standards for directors, Arkansas Nonprofit Corporation Act of 1993)",
+                        "sections_observed": [
+                            "1993"
+                        ],
+                        "sections_not_on_page": [
+                            "4-33-830"
+                        ],
+                        "page_age": "",
+                        "excerpt_chars": 3909,
+                        "excerpt_opening": "1993 Ark. Acts 1147, codified at Ark. Code Ann. \u00a7 4-33-101-1707 (West 2004). 10 Ark. Code Ann. \u00a7 4-33-203. 11 Ark. Code Ann. \u00a7\u00a7 4-33-701, 820. 12 Ark. Code Ann. \u00a7\u00a7 4-33-160, 704, 821. 13 Ark. Code Ann. \u00a7\u00a7 4-33-721-30. 14 Ark. Code Ann. \u00a7\u00a7 4-33-141, 705, 706, 822, 823. 15 Ark. Code Ann. \u00a7\u00a7 4-33-207, 303. 16 Ark. Code Ann. \u00a7 4-33-840(a). 17 Ark. Code Ann. \u00a7 4-33-824(a). 18 16 U. Ark. Little Rock L. ",
+                        "last_change_check": "2026-09-20T16:16:05-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "section_missing",
+            "link_status_detail": "The page loads but no longer displays the cited section.",
+            "link_checked_at": "2026-10-13T16:00:59-07:00",
+            "link_content_hash": "88c859fa085ca9e6749e680bb961af58a3ae15ffcf40598b6d164367dfc80e9b",
+            "link_url_status": {
+                "https://arkansasliteracy.org/wp-content/uploads/LegalGuideARNonprofits2009.pdf": {
+                    "status": "section_missing",
+                    "detail": "The page loads but no longer displays the cited section.",
+                    "checked_at": "2026-10-13T16:01:00-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "The page was read and did not contain the cited section, and a replacement search run on Sep 20, 2026 found no page that displays it. Rejected automatically so it is not presented as authority; the citation is kept, general guidance covers its subjects, and it returns by itself if the page displays the section again.",
+            "admission_rejected_at": "2026-09-20T17:33:14-07:00",
+            "admission_rejected_by": "auto_exhausted",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Ark. Code Ann. \u00a7 4-33-831 (Arkansas Nonprofit Corporation Act of 1993, Conflict of Interest Transactions)",
+            "url": "https://arkansasliteracy.org/wp-content/uploads/LegalGuideARNonprofits2009.pdf",
+            "last_verified": "",
+            "last_change_check": "2026-10-08T18:09:39-07:00",
+            "last_verified_method": "",
+            "content_hash": "88c859fa085ca9e6749e680bb961af58a3ae15ffcf40598b6d164367dfc80e9b",
+            "notes": "Arkansas has no HOA-specific statute; the Arkansas Horizontal Property Act (Title 18, Ch. 13) governs condominiums but contains no self-dealing/loyalty provision. Most Arkansas HOAs are organized as nonprofit corporations under the Arkansas Nonprofit Corporation Act of 1993 (Ark. Code Ann. \u00a7 4-33-101 et seq.), and \u00a7 4-33-831 is the statute governing director conflict-of-interest transactions: a conflict of interest transaction is defined as one in which a director has a direct or indirect interest, and it is not voidable if fair, or if disclosed and approved by the board or members. This section functions as the applicable duty-of-loyalty/self-dealing provision for HOA board directors incorporated as nonprofits, though it is a general corporate-law provision rather than an HOA-specific statute.",
+            "topic_keys": [
+                "fiduciary/duty_of_loyalty"
+            ],
+            "admission_status": "rejected",
+            "discovery_confidence": 0.7,
+            "discovered_at": "2026-09-20T16:06:39-07:00",
+            "topic_discovery": {
+                "fiduciary/duty_of_loyalty": {
+                    "confidence": 0.7,
+                    "reasons": [
+                        "Cited section located on the retrieved official page.",
+                        "The section text on the page does not appear to address this topic: The fetched text is merely a footnote/reference list from a legal guide and does not contain the actual text of \u00a7 4-33-831 or any conflict-of-interest transaction provisions."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-20T16:06:39-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-09-20T16:06:39-07:00",
+                        "verified_url": "https://arkansasliteracy.org/wp-content/uploads/LegalGuideARNonprofits2009.pdf",
+                        "content_hash": "88c859fa085ca9e6749e680bb961af58a3ae15ffcf40598b6d164367dfc80e9b",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ark. Code Ann. \u00a7 4-33-831 (Arkansas Nonprofit Corporation Act of 1993, Conflict of Interest Transactions)",
+                        "sections_observed": [
+                            "1993"
+                        ],
+                        "sections_not_on_page": [
+                            "4-33-831"
+                        ],
+                        "page_age": "",
+                        "excerpt_chars": 3909,
+                        "excerpt_opening": "1993 Ark. Acts 1147, codified at Ark. Code Ann. \u00a7 4-33-101-1707 (West 2004). 10 Ark. Code Ann. \u00a7 4-33-203. 11 Ark. Code Ann. \u00a7\u00a7 4-33-701, 820. 12 Ark. Code Ann. \u00a7\u00a7 4-33-160, 704, 821. 13 Ark. Code Ann. \u00a7\u00a7 4-33-721-30. 14 Ark. Code Ann. \u00a7\u00a7 4-33-141, 705, 706, 822, 823. 15 Ark. Code Ann. \u00a7\u00a7 4-33-207, 303. 16 Ark. Code Ann. \u00a7 4-33-840(a). 17 Ark. Code Ann. \u00a7 4-33-824(a). 18 16 U. Ark. Little Rock L. ",
+                        "last_change_check": "2026-09-20T16:16:12-07:00"
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "section_missing",
+            "link_status_detail": "The page loads but no longer displays the cited section.",
+            "link_checked_at": "2026-10-13T16:01:00-07:00",
+            "link_content_hash": "88c859fa085ca9e6749e680bb961af58a3ae15ffcf40598b6d164367dfc80e9b",
+            "link_url_status": {
+                "https://arkansasliteracy.org/wp-content/uploads/LegalGuideARNonprofits2009.pdf": {
+                    "status": "section_missing",
+                    "detail": "The page loads but no longer displays the cited section.",
+                    "checked_at": "2026-10-13T16:01:00-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "The page was read and did not contain the cited section, and a replacement search run on Sep 20, 2026 found no page that displays it. Rejected automatically so it is not presented as authority; the citation is kept, general guidance covers its subjects, and it returns by itself if the page displays the section again.",
+            "admission_rejected_at": "2026-09-20T17:33:14-07:00",
+            "admission_rejected_by": "auto_exhausted",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary"
+        },
+        {
+            "citation": "Ark. Code Ann. \u00a7 18-13-116 (Horizontal Property Act \u2014 liability for expenses and assessments)",
+            "url": "https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13|https://case-law.vlex.com/vid/damron-v-university-estates-888288310",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:22:08-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "3717a8d48ebf2350f2bd971fcc58f79b848faf7243cb97a2613294bab5496291",
+            "notes": "",
+            "topic_keys": [
+                "assessments/general_and_notices",
+                "assessments/special_assessment_procedures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-05T13:55:18-07:00",
+            "topic_discovery": {
+                "assessments/general_and_notices": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section addresses co-owner liability for common expense assessments, including their purpose (administration, maintenance, repair), additional assessments, declarant obligations, interest, and unpaid assessments on sale. It does not contain notice requirements, but it does substantively cover the general assessments topic."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-05T13:55:18-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-05T13:55:29-07:00",
+                        "verified_url": "https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13",
+                        "content_hash": "3717a8d48ebf2350f2bd971fcc58f79b848faf7243cb97a2613294bab5496291",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ark. Code Ann. \u00a7 18-13-116",
+                        "sections_observed": [
+                            "18-13-116"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3197,
+                        "excerpt_opening": "\u00a7 18-13-116 Liability for expenses and assessments. (a)(1) The co-owners of an apartment or unit are bound to pay according to the percentages established by a master deed toward: (A) The expenses of administration and of maintenance and repair of the general common elements and the limited common elements of the building; and (B) Any other expense lawfully agreed upon. (2)(A) However, the adminis",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section addresses co-owner liability for common expense assessments, including their purpose (administration, maintenance, repair), additional assessments, declarant obligations, interest, and unpaid assessments on sale. It does not contain notice requirements, but it does substantively cover th",
+                        "last_change_check": "2026-10-13T16:22:08-07:00",
+                        "baseline_accepted_from": "3717a8d48ebf2350f2bd971fcc58f79b848faf7243cb97a2613294bab5496291",
+                        "excerpt_url": "https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T16:22:08-07:00",
+                            "from_url": "https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FBills%2F2001%2FPublic%2FSB421.pdf",
+                            "to_url": "https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13",
+                            "previous_content_hash": "37bd3256620147dc281827472f8427f2901d8b12d055e3e27a7b4f73fd89d5b7"
+                        }
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-13T16:22:08-07:00",
+            "link_content_hash": "3717a8d48ebf2350f2bd971fcc58f79b848faf7243cb97a2613294bab5496291",
+            "link_url_status": {
+                "https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T16:22:08-07:00"
+                },
+                "https://case-law.vlex.com/vid/damron-v-university-estates-888288310": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-05T13:55:37-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "2026-10-05T13:55:29-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
+            "consolidated_citations": [
+                "Ark. Code Ann. \u00a7 18-13-116 (Horizontal Property Act \u2014 liability for expenses and assessments)",
+                "Ark. Code Ann. \u00a7 18-13-116 \u2014 Liability for expenses and assessments (Arkansas Horizontal Property Act)"
+            ],
+            "consolidated_notes": [
+                "Arkansas has no comprehensive statewide HOA or common-interest-community act. The only association-specific statute is the Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.), which applies only to condominium-type 'horizontal property regimes' that elect into it by recording a master deed; it does not apply to ordinary subdivision HOAs, which are governed instead by their recorded covenants plus the general Nonprofit Corporation Act. Within the Horizontal Property Act, \u00a7 18-13-116 ('Liability for expenses and assessments') is the section most directly on point, establishing co-owners' liability for their pro-rata share of common expenses/assessments, but the statute's text (as summarized across code-index and secondary sources) does not appear to spell out a distinct 'special assessment' procedure, dollar/percentage caps, or a specific member-vote threshold triggering a special assessment \u2014 those matters are typically left to the individual regime's bylaws/master deed. I was unable to load the full operative text of \u00a7 18-13-116 directly (only its title/index entries and secondary summaries were retrievable in this session, since the official Lexis-hosted Arkansas Code page returned a login wall), so confidence is moderate and the section is reported as only partially governing the topic as described."
+            ],
+            "consolidated_at": "2026-10-13T16:01:01-07:00",
+            "url_rewritten_at": "2026-10-13T16:13:59-07:00",
+            "url_rewritten_reason": "AI review identified a proposed bill as non-operative. The bill URL was removed; validated alternate URLs and the admitted source record were kept.",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-05T14:11:43-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13": {
+                    "18-13-116": {
+                        "version": 1,
+                        "token": "18-13-116",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T16:22:08-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints only one version of \u00a7 18-13-116, which includes the 2025 amendments (declarant payment provisions in (b)(2) and (3)); no earlier version is shown.",
+                        "notes": "The page reproduces the full operative text of \u00a7 18-13-116 through subsection (d), with surrounding commentary and other sections that were excluded from the quotes.",
+                        "status": "located",
+                        "start_quote": "\u00a7 18-13-116 Liability for expenses and assessments. (a)(1) The co-owners of an apartment or unit are bound",
+                        "end_quote": "from the other party the amounts paid by him or her as the joint debtor."
+                    }
+                }
+            },
+            "replaced_urls": [
+                {
+                    "url": "https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FBills%2F2001%2FPublic%2FSB421.pdf",
+                    "replaced_by": "https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13",
+                    "at": "2026-10-13T16:13:59-07:00",
+                    "reason": "The AI excerpt review identified this bill document as proposed, non-operative text; the URL was removed because another validated URL in this source carries the cited section. AI note: This page is the 2001 text of Senate Bill 421, which proposes amendments to \u00a7 18-13-116 with strikeouts and underlining lost in the text. It is not the codified section in force on October 13, 2026, so it is not the section's own operative text."
+                }
+            ]
+        },
+        {
+            "citation": "Ark. Code Ann. \u00a7 18-13-110 (Horizontal Property Act) - Book of receipts and expenditures \u2014 Examination",
+            "url": "https://jasonbolden.com/practice-areas/real-estate-law/property-owners-associations/poa-statutes/|https://unicourt.github.io/cic-code-ar/transforms/ar/ocar/r76/gov.ar.code.title.18.html",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:22:14-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "328834dbd4304e3abd769bd947f04a7df38e703177fada1253e6c946b2b42ed7",
+            "notes": "Arkansas has no comprehensive HOA statute analogous to other states' 'Common Interest Community Acts.' The Arkansas Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.) applies only to horizontal property regimes (condominiums) that elect coverage by recording a master deed. Section 18-13-110 requires the administrator/board to keep a chronological book of receipts and expenditures, available for examination by co-owners at set convenient hours \u2014 this is the closest codified provision addressing member access to financial disclosures, but it is framed as a records-inspection right rather than an affirmative annual-report, budget-delivery, or assessment-increase-notice requirement. Secondary sources (law-firm and industry blogs) reference a 2019 Act (HB 1508) said to require bylaws to address budgeting/reserve disclosures and 60-day notice of fee increases, but I could not locate the actual codified section implementing that requirement in the official Arkansas Code during this search session, so I am not reporting it as the primary citation per the instruction not to cite bills/session laws. I was unable to retrieve the official arkleg.state.ar.us or a dedicated code-publisher (Justia/Casetext) page displaying \u00a7 18-13-110 itself within the search budget available, so the citation above relies on a law-firm page quoting the statutory text; this should be verified against an official Arkansas Code source. For non-condominium property owners' associations organized as nonprofit corporations, general disclosure duties would instead derive from the Arkansas Nonprofit Corporation Act (Ark. Code Ann. \u00a7\u00a7 4-33-101 et seq.), which was not directly examined here.",
+            "topic_keys": [
+                "disclosures/general_disclosures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.45,
+            "discovered_at": "2026-09-23T14:57:45-07:00",
+            "topic_discovery": {
+                "disclosures/general_disclosures": {
+                    "confidence": 0.45,
+                    "reasons": [
+                        "No official page could be retrieved for this citation; the cited section was located on a secondary publisher of the statute (jasonbolden.com), which is admitted as a fallback and can be upgraded when an official page becomes reachable.",
+                        "Model reports this provision covers only part of the topic, so it is admitted but flagged for review rather than treated as complete."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-09-23T14:57:45-07:00",
+                    "coverage": "partial",
+                    "governs_topic": "partial",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-05T13:55:48-07:00",
+                        "verified_url": "https://jasonbolden.com/practice-areas/real-estate-law/property-owners-associations/poa-statutes/",
+                        "content_hash": "c8cfe11f7e9fe9827e572a524c29dad42d1d85b07681fcc8d179f649b5c5a415",
+                        "method": "section_containment",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ark. Code Ann. \u00a7 18-13-110 (Horizontal Property Act) - Book of receipts and expenditures \u2014 Examination",
+                        "sections_observed": [
+                            "18-13-110"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 639,
+                        "excerpt_opening": "18-13-110. Book of receipts and expenditures - Examination. (a)The administrator, the board of administration, or other form of administration specified in the bylaws shall keep a book with a detailed account, in chronological order, of the receipts and expenditures affecting the building and its administration and specifying the maintenance and repair expenses of the common elements and any other",
+                        "last_change_check": "2026-10-13T16:22:14-07:00",
+                        "baseline_accepted_from": "328834dbd4304e3abd769bd947f04a7df38e703177fada1253e6c946b2b42ed7",
+                        "excerpt_url": "https://jasonbolden.com/practice-areas/real-estate-law/property-owners-associations/poa-statutes/",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T16:22:14-07:00",
+                            "from_url": "https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FBills%2F2001%2FPublic%2FSB421.pdf",
+                            "to_url": "https://jasonbolden.com/practice-areas/real-estate-law/property-owners-associations/poa-statutes/",
+                            "previous_content_hash": "0140cdcf66e5da9860fa1b61c884e4d414f916e005691699cf0a76a613015f7f"
+                        }
+                    },
+                    "candidates": [
+                        {
+                            "host": "www.dfa.arkansas.gov",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "arkleg.state.ar.us",
+                            "origin": "search_result",
+                            "tier": "official",
+                            "passed": false,
+                            "reason": "The cited section does not appear on this page as a locatable section heading."
+                        },
+                        {
+                            "host": "capitol.texas.gov",
+                            "origin": "search_result",
+                            "tier": "",
+                            "passed": false,
+                            "reason": "Page is a session law, enrolled bill or slip law rather than codified law in f.."
+                        },
+                        {
+                            "host": "jasonbolden.com",
+                            "origin": "model_choice",
+                            "tier": "secondary",
+                            "passed": true,
+                            "reason": ""
+                        }
+                    ]
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-13T16:22:14-07:00",
+            "link_content_hash": "c8cfe11f7e9fe9827e572a524c29dad42d1d85b07681fcc8d179f649b5c5a415",
+            "link_url_status": {
+                "https://jasonbolden.com/practice-areas/real-estate-law/property-owners-associations/poa-statutes/": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T16:22:14-07:00"
+                },
+                "https://unicourt.github.io/cic-code-ar/transforms/ar/ocar/r76/gov.ar.code.title.18.html": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:21:35-07:00"
+                }
+            },
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "2026-10-05T13:55:48-07:00",
+            "baseline_rebased_reason": "The passage on file was re-recorded because this source was repointed to the official publisher, not because the law changed. No one has reviewed the wording.",
+            "consolidated_citations": [
+                "Ark. Code Ann. \u00a7 18-13-110 (Horizontal Property Act) - Book of receipts and expenditures \u2014 Examination",
+                "Ark. Code Ann. \u00a7 18-13-110 (Horizontal Property Act) \u2013 Book of receipts and expenditures; examination"
+            ],
+            "consolidated_notes": [
+                "Arkansas has no comprehensive HOA statute analogous to other states' 'Common Interest Community Acts.' The Arkansas Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.) applies only to horizontal property regimes (condominiums) that elect coverage by recording a master deed. Section 18-13-110 requires the administrator/board to keep a chronological book of receipts and expenditures, available for examination by co-owners at set convenient hours \u2014 this is the closest codified provision addressing member access to financial disclosures, but it is framed as a records-inspection right rather than an affirmative annual-report, budget-delivery, or assessment-increase-notice requirement. Secondary sources (law-firm and industry blogs) reference a 2019 Act (HB 1508) said to require bylaws to address budgeting/reserve disclosures and 60-day notice of fee increases, but I could not locate the actual codified section implementing that requirement in the official Arkansas Code during this search session, so I am not reporting it as the primary citation per the instruction not to cite bills/session laws. I was unable to retrieve the official arkleg.state.ar.us or a dedicated code-publisher (Justia/Casetext) page displaying \u00a7 18-13-110 itself within the search budget available, so the citation above relies on a law-firm page quoting the statutory text; this should be verified against an official Arkansas Code source. For non-condominium property owners' associations organized as nonprofit corporations, general disclosure duties would instead derive from the Arkansas Nonprofit Corporation Act (Ark. Code Ann. \u00a7\u00a7 4-33-101 et seq.), which was not directly examined here.",
+                "The page I retrieved reproduces \u00a7 18-13-110 from a code-publisher mirror of the Official Code of Arkansas. It is not the official arkleg.state.ar.us site, which I did not retrieve. The section requires the administrator or board to keep a chronological book of receipts and expenditures, including maintenance and repair expenses for the common elements. It also requires that the book and its vouchers be available for examination by all co-owners at convenient hours on announced working days. This is only a member-inspection duty. In the pages I retrieved, I found no requirement for an annual budget, financial statement, assessment-increase notice, reserve study or insurance summary. The Act applies only to regimes that record a master deed under it. Searches suggested no general Arkansas HOA statute covers other disclosures. One source says Act 516 of 2025 updated the Horizontal Property Act. The mirror may predate that change, so check the current wording against the official code. Justia chapter pages (law.justia.com/codes/arkansas/title-18/subtitle-2/chapter-13/) list the section title, but I did not retrieve the section text there."
+            ],
+            "consolidated_at": "2026-10-13T16:01:01-07:00",
+            "url_rewritten_at": "2026-10-13T16:13:59-07:00",
+            "url_rewritten_reason": "AI review identified a proposed bill as non-operative. The bill URL was removed; validated alternate URLs and the admitted source record were kept.",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "excerpt_anchors": {
+                "https://jasonbolden.com/practice-areas/real-estate-law/property-owners-associations/poa-statutes/": {
+                    "18-13-110": {
+                        "version": 1,
+                        "token": "18-13-110",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T16:22:14-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 18-13-110 is printed. The page says its compilation is current as of June 2009, so it may not reflect later amendments.",
+                        "notes": "The page is a law firm's compilation that prints the full operative text of \u00a7 18-13-110 between the chapter's other sections.",
+                        "status": "located",
+                        "start_quote": "18-13-110. Book of receipts and expenditures - Examination. (a) The administrator, the board of administration,",
+                        "end_quote": "on working days that shall be set and announced for general knowledge."
+                    }
+                }
+            },
+            "replaced_urls": [
+                {
+                    "url": "https://www.arkleg.state.ar.us/Home/FTPDocument?path=%2FBills%2F2001%2FPublic%2FSB421.pdf",
+                    "replaced_by": "https://jasonbolden.com/practice-areas/real-estate-law/property-owners-associations/poa-statutes/",
+                    "at": "2026-10-13T16:13:59-07:00",
+                    "reason": "The AI excerpt review identified this bill document as proposed, non-operative text; the URL was removed because another validated URL in this source carries the cited section. AI note: The page reproduces a proposed amendment bill, not the codified section, so it does not qualify as the section's own text."
+                }
+            ]
+        },
+        {
+            "citation": "Ark. Code Ann. \u00a7 18-13-108",
+            "url": "https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:01:00-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "92c53f8b9399fe8eb49576afe45ad34467b285704fcc07898c73f9f415f144c0",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "election/quorum",
+                "meetings/minutes_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-05T13:55:18-07:00",
+            "topic_discovery": {
+                "meetings/minutes_requirement": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Section 18-13-108(b)(2) requires bylaws to state who will keep the minute book in which co-owner meeting resolutions are recorded. This addresses minutes recording, but it does not address availability or inspection of minutes, so the match is partial."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-05T13:55:18-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-05T13:55:18-07:00",
+                        "verified_url": "https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13",
+                        "content_hash": "92c53f8b9399fe8eb49576afe45ad34467b285704fcc07898c73f9f415f144c0",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ark. Code Ann. \u00a7 18-13-108",
+                        "sections_observed": [
+                            "18-13-108"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1691,
+                        "excerpt_opening": "\u00a7 18-13-108 Bylaws. (a) The administration of every building constituted into horizontal property shall be governed by bylaws which shall be inserted in, or appended to, and recorded with the master deed. (b) The bylaws must necessarily provide for at least the following: (1) Form of administration, indicating whether this shall be in charge of an administrator or of a board of administration, or ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 18-13-108(b)(2) requires bylaws to state who will keep the minute book in which co-owner meeting resolutions are recorded. This addresses minutes recording, but it does not address availability or inspection of minutes, so the match is partial.",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "92c53f8b9399fe8eb49576afe45ad34467b285704fcc07898c73f9f415f144c0"
+                        }
+                    },
+                    "candidates": []
+                },
+                "election/quorum": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Section 18-13-108(b)(2) requires bylaws to provide for calling owner assemblies and states that a majority of at least 51% is required to adopt decisions. This is a voting threshold for owner votes, so it partly addresses the topic. It does not set a quorum for director elections specifically."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-05T13:55:18-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-05T13:55:18-07:00",
+                        "verified_url": "https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13",
+                        "content_hash": "92c53f8b9399fe8eb49576afe45ad34467b285704fcc07898c73f9f415f144c0",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ark. Code Ann. \u00a7 18-13-108",
+                        "sections_observed": [
+                            "18-13-108"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1691,
+                        "excerpt_opening": "\u00a7 18-13-108 Bylaws. (a) The administration of every building constituted into horizontal property shall be governed by bylaws which shall be inserted in, or appended to, and recorded with the master deed. (b) The bylaws must necessarily provide for at least the following: (1) Form of administration, indicating whether this shall be in charge of an administrator or of a board of administration, or ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 18-13-108(b)(2) requires bylaws to provide for calling owner assemblies and states that a majority of at least 51% is required to adopt decisions. This is a voting threshold for owner votes, so it partly addresses the topic. It does not set a quorum for director elections specifically.",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "92c53f8b9399fe8eb49576afe45ad34467b285704fcc07898c73f9f415f144c0"
+                        }
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "92c53f8b9399fe8eb49576afe45ad34467b285704fcc07898c73f9f415f144c0",
+            "link_url_status": {
+                "https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:21:34-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-05T14:11:48-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-05T13:55:57-07:00",
+                "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://www.hopb.co/arkansas-horizontal-property-act-title-18-subtitle-2-chapter-13": {
+                    "18-13-108": {
+                        "checked_at": "2026-10-13T11:21:34-07:00",
+                        "version": 1,
+                        "token": "18-13-108",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:32:25-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 18-13-108 is printed on the page, so it is treated as the version in force; the page notes it is an unofficial reference copy.",
+                        "notes": "The page prints the full operative text of \u00a7 18-13-108, including subsections (a), (b), and (c)(1)-(2), under its heading.",
+                        "status": "located",
+                        "start_quote": "\u00a7 18-13-108 Bylaws. (a) The administration of every building constituted into horizontal property",
+                        "end_quote": "procedures to adopt decisions under the bylaws of the horizontal property regime."
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Ark. Code Ann. \u00a7 4-33-202",
+            "url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:01:00-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "576c5aaf6081511e19a53b301c6b9e3b582554edc059cb4c1946884c30056d16",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "corp_structure/entity_type"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-09T15:20:38-07:00",
+            "topic_discovery": {
+                "corp_structure/entity_type": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section requires articles of incorporation to state whether the corporation is a public benefit, mutual benefit, or religious corporation. This is the legal entity classification for nonprofit corporations, which covers HOA entity type."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:20:38-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:20:38-07:00",
+                        "verified_url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+                        "content_hash": "576c5aaf6081511e19a53b301c6b9e3b582554edc059cb4c1946884c30056d16",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ark. Code Ann. \u00a7 4-33-202",
+                        "sections_observed": [
+                            "4-33-202"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3387,
+                        "excerpt_opening": "\u00a7 4-33-202 Articles of incorporation. (a) The articles of incorporation must set forth: (1) a corporate name for the corporation that satisfies the requirements of \u00a7 4-33-401; (2) one (1) of the following statements: (i) this corporation is a public benefit corporation; (ii) this corporation is a mutual benefit corporation; or (iii) this corporation is a religious corporation; (3) the information ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section requires articles of incorporation to state whether the corporation is a public benefit, mutual benefit, or religious corporation. This is the legal entity classification for nonprofit corporations, which covers HOA entity type.",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "576c5aaf6081511e19a53b301c6b9e3b582554edc059cb4c1946884c30056d16"
+                        }
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "576c5aaf6081511e19a53b301c6b9e3b582554edc059cb4c1946884c30056d16",
+            "link_url_status": {
+                "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:21:36-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-09T15:20:49-07:00",
+                "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33": {
+                    "4-33-202": {
+                        "checked_at": "2026-10-13T11:21:36-07:00",
+                        "version": 1,
+                        "token": "4-33-202",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:32:36-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 4-33-202 appears on the page, so no choice between versions was needed.",
+                        "notes": "The page prints the full text of \u00a7 4-33-202, including subsections (a) through (f), before \u00a7 4-33-203 begins.",
+                        "status": "located",
+                        "start_quote": "\u00a7 4-33-202 Articles of incorporation. (a) The articles of incorporation must set forth:",
+                        "end_quote": "Secretary of State has collected the filing fees, service fees, and copying fees required under \u00a7 4-33-122."
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Ark. Code Ann. \u00a7 4-33-1707",
+            "url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:01:00-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "a0883f363cfc248c7030c5f5a63c5dff1695ea5034d43e270ffff56d09622dae",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "corp_structure/entity_type"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-09T15:20:38-07:00",
+            "topic_discovery": {
+                "corp_structure/entity_type": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section classifies Arkansas corporations as public benefit, mutual benefit, or religious, which is the legal entity type classification the topic covers. It applies to corporations existing on January 1, 1994 that elect to be governed by the chapter, but it still directly addresses entity classification."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:20:38-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:20:38-07:00",
+                        "verified_url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+                        "content_hash": "a0883f363cfc248c7030c5f5a63c5dff1695ea5034d43e270ffff56d09622dae",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ark. Code Ann. \u00a7 4-33-1707",
+                        "sections_observed": [
+                            "4-33-1707"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1447,
+                        "excerpt_opening": "\u00a7 4-33-1707 Public benefit, mutual benefit and religious corporations. Upon electing to be governed by the provisions of this chapter, each domestic corporation existing on January 1, 1994, that becomes subject to this chapter shall be designated as a public benefit, mutual benefit or religious corporation as follows: (1) Any corporation designated by statute as a public benefit corporation, a mut",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section classifies Arkansas corporations as public benefit, mutual benefit, or religious, which is the legal entity type classification the topic covers. It applies to corporations existing on January 1, 1994 that elect to be governed by the chapter, but it still directly addresses entity classi",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "a0883f363cfc248c7030c5f5a63c5dff1695ea5034d43e270ffff56d09622dae"
+                        }
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "a0883f363cfc248c7030c5f5a63c5dff1695ea5034d43e270ffff56d09622dae",
+            "link_url_status": {
+                "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:21:36-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-09T15:20:49-07:00",
+                "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33": {
+                    "4-33-1707": {
+                        "checked_at": "2026-10-13T11:21:36-07:00",
+                        "version": 1,
+                        "token": "4-33-1707",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:32:42-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "The page prints a single version of \u00a7 4-33-1707, so no version choice was needed.",
+                        "notes": "The section's operative text appears in the statute listing at the bottom of the page, followed by the site's advertisement and disclaimer, which are excluded from the quotes.",
+                        "status": "located",
+                        "start_quote": "\u00a7 4-33-1707 Public benefit, mutual benefit and religious corporations. Upon electing to be governed by",
+                        "end_quote": "or (4) of this section is a mutual benefit corporation."
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Ark. Code Ann. \u00a7 4-33-708",
+            "url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:01:00-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "b027bb5693e6ed2bfc643cc09c950742aa078945026e7a21cf3116fc5a6b3b74",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "election/ballot_requirements"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-09T15:20:38-07:00",
+            "topic_discovery": {
+                "election/ballot_requirements": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section governs written (mail-type) ballots for nonprofit corporation member votes, covering ballot content, quorum, solicitation requirements, deadlines, and delivery. This is relevant to mail ballot rules, though it does not address secret ballots or double envelopes specifically."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:20:38-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:20:38-07:00",
+                        "verified_url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+                        "content_hash": "b027bb5693e6ed2bfc643cc09c950742aa078945026e7a21cf3116fc5a6b3b74",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ark. Code Ann. \u00a7 4-33-708",
+                        "sections_observed": [
+                            "4-33-708"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1625,
+                        "excerpt_opening": "\u00a7 4-33-708 Action by written ballot. (a) Unless prohibited or limited by the articles or bylaws, any action that may be taken at any annual, regular, or special meeting of members may be taken without a meeting if the corporation delivers a written ballot to every member entitled to vote on the matter. (b) A written ballot shall: (1) set forth each proposed action; and (2) provide an opportunity t",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section governs written (mail-type) ballots for nonprofit corporation member votes, covering ballot content, quorum, solicitation requirements, deadlines, and delivery. This is relevant to mail ballot rules, though it does not address secret ballots or double envelopes specifically.",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "b027bb5693e6ed2bfc643cc09c950742aa078945026e7a21cf3116fc5a6b3b74"
+                        }
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "b027bb5693e6ed2bfc643cc09c950742aa078945026e7a21cf3116fc5a6b3b74",
+            "link_url_status": {
+                "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:21:36-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-09T15:20:49-07:00",
+                "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33": {
+                    "4-33-708": {
+                        "checked_at": "2026-10-13T11:21:36-07:00",
+                        "version": 1,
+                        "token": "4-33-708",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:32:53-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 4-33-708 appears on the page, so no choice between versions was needed.",
+                        "notes": "The page prints the full operative text of \u00a7 4-33-708 (subsections (a) through (f)) between the \u00a7 4-33-707 and \u00a7 4-33-709 headings.",
+                        "status": "located",
+                        "start_quote": "\u00a7 4-33-708 Action by written ballot. (a) Unless prohibited or limited by the articles",
+                        "end_quote": "by electronic communication, including without limitation facsimile transmission or electronic mail."
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Ark. Code Ann. \u00a7 4-33-802",
+            "url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:01:00-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "b2e77a73b1d462c05545babce081a7c69a6b2c336c62b601f2e6fe1a44207fbf",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "election/candidate_eligibility"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-09T15:20:38-07:00",
+            "topic_discovery": {
+                "election/candidate_eligibility": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The fetched section, titled 'Qualification of directors,' requires directors to be individuals and allows the articles or bylaws to prescribe other qualifications. That directly addresses candidate eligibility and qualification rules for board elections."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:20:38-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:20:38-07:00",
+                        "verified_url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+                        "content_hash": "b2e77a73b1d462c05545babce081a7c69a6b2c336c62b601f2e6fe1a44207fbf",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ark. Code Ann. \u00a7 4-33-802",
+                        "sections_observed": [
+                            "4-33-802"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 146,
+                        "excerpt_opening": "\u00a7 4-33-802 Qualification of directors. All directors must be individuals. The articles or bylaws may prescribe other qualifications for directors.",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section, titled 'Qualification of directors,' requires directors to be individuals and allows the articles or bylaws to prescribe other qualifications. That directly addresses candidate eligibility and qualification rules for board elections.",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "b2e77a73b1d462c05545babce081a7c69a6b2c336c62b601f2e6fe1a44207fbf"
+                        }
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "b2e77a73b1d462c05545babce081a7c69a6b2c336c62b601f2e6fe1a44207fbf",
+            "link_url_status": {
+                "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:21:36-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-09T15:20:49-07:00",
+                "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33": {
+                    "4-33-802": {
+                        "checked_at": "2026-10-13T11:21:36-07:00",
+                        "version": 1,
+                        "token": "4-33-802",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:32:58-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 4-33-802 appears on the page, so no choice among versions was needed.",
+                        "notes": "The page prints the section's operative text under its heading, after a long index of section titles.",
+                        "status": "located",
+                        "start_quote": "\u00a7 4-33-802 Qualification of directors. All directors must be individuals.",
+                        "end_quote": "The articles or bylaws may prescribe other qualifications for directors."
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Ark. Code Ann. \u00a7 4-33-820",
+            "url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:01:00-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "ee1cb8a6dd47c340850929e9c531083216cba8579a0116013777b8bc9c2db180",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "meetings/virtual_meetings"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-09T15:20:38-07:00",
+            "topic_discovery": {
+                "meetings/virtual_meetings": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Subsection (c) expressly lets a board permit directors to participate in regular or special meetings by any communication means that allows simultaneous hearing, and deems them present in person. This is direct authority for virtual and hybrid board meetings, though it covers directors' meetings only, not member meetings."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:20:38-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:20:38-07:00",
+                        "verified_url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+                        "content_hash": "ee1cb8a6dd47c340850929e9c531083216cba8579a0116013777b8bc9c2db180",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ark. Code Ann. \u00a7 4-33-820",
+                        "sections_observed": [
+                            "4-33-820"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 697,
+                        "excerpt_opening": "\u00a7 4-33-820 Regular and special meetings. (a) If the time and place of a directors' meeting is fixed by the bylaws or the board, the meeting is a regular meeting. All other meetings are special meetings. (b) A board of directors may hold regular or special meetings in or out of this state. (c) Unless the articles or bylaws provide otherwise, a board may permit any or all directors to participate in",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Subsection (c) expressly lets a board permit directors to participate in regular or special meetings by any communication means that allows simultaneous hearing, and deems them present in person. This is direct authority for virtual and hybrid board meetings, though it covers directors' meetings onl",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "ee1cb8a6dd47c340850929e9c531083216cba8579a0116013777b8bc9c2db180"
+                        }
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "ee1cb8a6dd47c340850929e9c531083216cba8579a0116013777b8bc9c2db180",
+            "link_url_status": {
+                "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:21:36-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-09T15:20:49-07:00",
+                "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33": {
+                    "4-33-820": {
+                        "checked_at": "2026-10-13T11:21:36-07:00",
+                        "version": 1,
+                        "token": "4-33-820",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:33:03-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 4-33-820 appears on the page, so no version choice was needed.",
+                        "notes": "The page prints the full text of \u00a7 4-33-820 in the body, after the index listing that only names it.",
+                        "status": "located",
+                        "start_quote": "\u00a7 4-33-820 Regular and special meetings.",
+                        "end_quote": "by this means is deemed to be present in person at the meeting."
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Ark. Code Ann. \u00a7 4-33-822",
+            "url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:01:00-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "0fb6e945f9451fb945c1eb8c9b0a02d678fd351fdd681313452abe695de84d0e",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "meetings/notice_requirement"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-09T15:20:38-07:00",
+            "topic_discovery": {
+                "meetings/notice_requirement": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The fetched section governs call and notice of board meetings, including the advance notice period (two days for special meetings, seven days' written notice in certain cases) and who must receive it, which matches the topic. It does not detail delivery method beyond written notice in subsection (c), but it substantively addresses the notice requirement."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:20:38-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:20:38-07:00",
+                        "verified_url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+                        "content_hash": "0fb6e945f9451fb945c1eb8c9b0a02d678fd351fdd681313452abe695de84d0e",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ark. Code Ann. \u00a7 4-33-822",
+                        "sections_observed": [
+                            "4-33-822"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1013,
+                        "excerpt_opening": "\u00a7 4-33-822 Call and notice of meetings. (a) Unless the articles, bylaws or subsection (c) of this section provide otherwise, regular meetings of the board may be held without notice. (b) Unless the articles, bylaws or subsection (c) of this section provide otherwise, special meetings of the board must be preceded by at least two (2) days' notice to each director of the date, time, and place, but n",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section governs call and notice of board meetings, including the advance notice period (two days for special meetings, seven days' written notice in certain cases) and who must receive it, which matches the topic. It does not detail delivery method beyond written notice in subsection (c)",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "0fb6e945f9451fb945c1eb8c9b0a02d678fd351fdd681313452abe695de84d0e"
+                        }
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "0fb6e945f9451fb945c1eb8c9b0a02d678fd351fdd681313452abe695de84d0e",
+            "link_url_status": {
+                "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:21:36-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-09T15:20:49-07:00",
+                "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33": {
+                    "4-33-822": {
+                        "checked_at": "2026-10-13T11:21:36-07:00",
+                        "version": 1,
+                        "token": "4-33-822",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:33:08-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 4-33-822 appears on the page.",
+                        "notes": "The page prints the full operative text of \u00a7 4-33-822, subsections (a) through (d), before the \u00a7 4-33-823 heading.",
+                        "status": "located",
+                        "start_quote": "\u00a7 4-33-822 Call and notice of meetings. (a) Unless the articles, bylaws or subsection",
+                        "end_quote": "may call and give notice of a meeting of the board."
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Ark. Code Ann. \u00a7 4-33-830",
+            "url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:01:00-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "0714fc29f4269a3358d37d409af2662da50b9bfdfb6404b5017e9058f44747e4",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "fiduciary/business_judgment",
+                "fiduciary/due_diligence",
+                "fiduciary/liability_exposure",
+                "fiduciary/standard_of_care"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-09T15:20:39-07:00",
+            "topic_discovery": {
+                "fiduciary/standard_of_care": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The fetched section sets the general standard of conduct for directors of Arkansas nonprofit corporations, including good faith and the care an ordinarily prudent person in a like position would exercise. This directly addresses the director duty of care standard."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:20:38-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:20:38-07:00",
+                        "verified_url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+                        "content_hash": "0714fc29f4269a3358d37d409af2662da50b9bfdfb6404b5017e9058f44747e4",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ark. Code Ann. \u00a7 4-33-830",
+                        "sections_observed": [
+                            "4-33-830"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2058,
+                        "excerpt_opening": "\u00a7 4-33-830 General standards for directors. (a) A director shall discharge his or her duties as a director, including his or her duties as a member of a committee: (1) in good faith; (2) with the care an ordinarily prudent person in a like position would exercise under similar circumstances; and (3) in a manner the director reasonably believes to be in the best interests of the corporation. (b) In",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section sets the general standard of conduct for directors of Arkansas nonprofit corporations, including good faith and the care an ordinarily prudent person in a like position would exercise. This directly addresses the director duty of care standard.",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "0714fc29f4269a3358d37d409af2662da50b9bfdfb6404b5017e9058f44747e4"
+                        }
+                    },
+                    "candidates": []
+                },
+                "fiduciary/due_diligence": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Section 4-33-830 sets the director standard of care (ordinarily prudent person) and addresses reliance on information, reports and experts, with a good-faith limit when the director has contrary knowledge. This relates to investigation and informed decision-making, although it does not use the term 'due diligence' explicitly."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:20:38-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:20:38-07:00",
+                        "verified_url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+                        "content_hash": "0714fc29f4269a3358d37d409af2662da50b9bfdfb6404b5017e9058f44747e4",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ark. Code Ann. \u00a7 4-33-830",
+                        "sections_observed": [
+                            "4-33-830"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2058,
+                        "excerpt_opening": "\u00a7 4-33-830 General standards for directors. (a) A director shall discharge his or her duties as a director, including his or her duties as a member of a committee: (1) in good faith; (2) with the care an ordinarily prudent person in a like position would exercise under similar circumstances; and (3) in a manner the director reasonably believes to be in the best interests of the corporation. (b) In",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 4-33-830 sets the director standard of care (ordinarily prudent person) and addresses reliance on information, reports and experts, with a good-faith limit when the director has contrary knowledge. This relates to investigation and informed decision-making, although it does not use the term ",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "0714fc29f4269a3358d37d409af2662da50b9bfdfb6404b5017e9058f44747e4"
+                        }
+                    },
+                    "candidates": []
+                },
+                "fiduciary/business_judgment": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Section 4-33-830 sets the director standard of conduct (good faith, ordinary prudence, reasonable belief in the corporation's best interests), allows reliance on officers, counsel and committees, and shields compliant directors from liability. It also limits that protection: reliance is unwarranted if the director has contrary knowledge. These are the core elements of business judgment protection and its limits, though the term itself is not used."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:20:39-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:20:39-07:00",
+                        "verified_url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+                        "content_hash": "0714fc29f4269a3358d37d409af2662da50b9bfdfb6404b5017e9058f44747e4",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ark. Code Ann. \u00a7 4-33-830",
+                        "sections_observed": [
+                            "4-33-830"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2058,
+                        "excerpt_opening": "\u00a7 4-33-830 General standards for directors. (a) A director shall discharge his or her duties as a director, including his or her duties as a member of a committee: (1) in good faith; (2) with the care an ordinarily prudent person in a like position would exercise under similar circumstances; and (3) in a manner the director reasonably believes to be in the best interests of the corporation. (b) In",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Section 4-33-830 sets the director standard of conduct (good faith, ordinary prudence, reasonable belief in the corporation's best interests), allows reliance on officers, counsel and committees, and shields compliant directors from liability. It also limits that protection: reliance is unwarranted ",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "0714fc29f4269a3358d37d409af2662da50b9bfdfb6404b5017e9058f44747e4"
+                        }
+                    },
+                    "candidates": []
+                },
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section sets the standards of conduct for nonprofit corporation directors and, in subsection (d), says a director who complies is not liable to the corporation, members, or others. This directly addresses personal liability exposure. It does not mention D&O insurance, but the core liability topic is covered."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:20:39-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:20:39-07:00",
+                        "verified_url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+                        "content_hash": "0714fc29f4269a3358d37d409af2662da50b9bfdfb6404b5017e9058f44747e4",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ark. Code Ann. \u00a7 4-33-830",
+                        "sections_observed": [
+                            "4-33-830"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2058,
+                        "excerpt_opening": "\u00a7 4-33-830 General standards for directors. (a) A director shall discharge his or her duties as a director, including his or her duties as a member of a committee: (1) in good faith; (2) with the care an ordinarily prudent person in a like position would exercise under similar circumstances; and (3) in a manner the director reasonably believes to be in the best interests of the corporation. (b) In",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section sets the standards of conduct for nonprofit corporation directors and, in subsection (d), says a director who complies is not liable to the corporation, members, or others. This directly addresses personal liability exposure. It does not mention D&O insurance, but the core liability topi",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "0714fc29f4269a3358d37d409af2662da50b9bfdfb6404b5017e9058f44747e4"
+                        }
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "0714fc29f4269a3358d37d409af2662da50b9bfdfb6404b5017e9058f44747e4",
+            "link_url_status": {
+                "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:21:36-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-09T15:20:59-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-09T15:20:49-07:00",
+                "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33": {
+                    "4-33-830": {
+                        "checked_at": "2026-10-13T11:21:36-07:00",
+                        "version": 1,
+                        "token": "4-33-830",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:33:13-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 4-33-830 is printed on the page, so no choice between versions was needed.",
+                        "notes": "The page is mainly commentary on Arkansas HOA law, but it reproduces the full operative text of \u00a7 4-33-830, which ends at subsection (e) before \u00a7 4-33-831.",
+                        "status": "located",
+                        "start_quote": "\u00a7 4-33-830 General standards for directors.\n(a) A director shall discharge his or her duties",
+                        "end_quote": "subject to restrictions imposed by the donor or transferor of such property."
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Ark. Code Ann. \u00a7 4-33-842",
+            "url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:01:00-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "65acbf15ca4d38466dc183cb0a875fec39d90784e2d7fafcaf853671aef5a045",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "fiduciary/business_judgment",
+                "fiduciary/due_diligence",
+                "fiduciary/liability_exposure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-09T15:20:39-07:00",
+            "topic_discovery": {
+                "fiduciary/due_diligence": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section sets a prudent-person standard of care for officers and addresses reliance on information, reports, and experts, with reliance unwarranted where the officer has contrary knowledge. This covers the duty to be informed and to make informed decisions, though it applies to officers of nonprofit corporations rather than HOA directors specifically."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:20:38-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:20:38-07:00",
+                        "verified_url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+                        "content_hash": "65acbf15ca4d38466dc183cb0a875fec39d90784e2d7fafcaf853671aef5a045",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ark. Code Ann. \u00a7 4-33-842",
+                        "sections_observed": [
+                            "4-33-842"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1595,
+                        "excerpt_opening": "\u00a7 4-33-842 Standards of conduct for officers. (a) An officer with discretionary authority shall discharge his or her duties under that authority: (1) in good faith; (2) with the care an ordinarily prudent person in a like position would exercise under similar circumstances; and (3) in a manner the officer reasonably believes to be in the best interests of the corporation and its members, if any. (",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section sets a prudent-person standard of care for officers and addresses reliance on information, reports, and experts, with reliance unwarranted where the officer has contrary knowledge. This covers the duty to be informed and to make informed decisions, though it applies to officers of nonpro",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "65acbf15ca4d38466dc183cb0a875fec39d90784e2d7fafcaf853671aef5a045"
+                        }
+                    },
+                    "candidates": []
+                },
+                "fiduciary/business_judgment": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section sets officers' standards of conduct (good faith, ordinary prudence, reasonable belief in the corporation's best interests), allows reliance on reports and experts, and provides that compliance means no liability. These are business judgment-style protections. Subsection (c) limits that protection when reliance is unwarranted, so the section covers both the protection and its limits."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:20:39-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:20:39-07:00",
+                        "verified_url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+                        "content_hash": "65acbf15ca4d38466dc183cb0a875fec39d90784e2d7fafcaf853671aef5a045",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ark. Code Ann. \u00a7 4-33-842",
+                        "sections_observed": [
+                            "4-33-842"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1595,
+                        "excerpt_opening": "\u00a7 4-33-842 Standards of conduct for officers. (a) An officer with discretionary authority shall discharge his or her duties under that authority: (1) in good faith; (2) with the care an ordinarily prudent person in a like position would exercise under similar circumstances; and (3) in a manner the officer reasonably believes to be in the best interests of the corporation and its members, if any. (",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section sets officers' standards of conduct (good faith, ordinary prudence, reasonable belief in the corporation's best interests), allows reliance on reports and experts, and provides that compliance means no liability. These are business judgment-style protections. Subsection (c) limits that p",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "65acbf15ca4d38466dc183cb0a875fec39d90784e2d7fafcaf853671aef5a045"
+                        }
+                    },
+                    "candidates": []
+                },
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section sets officers' standards of conduct (good faith, prudent care, reliance on experts) and subsection (d) provides that an officer is not liable if acting in compliance, which directly addresses personal liability exposure, though it does not mention D&O insurance."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:20:39-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:20:39-07:00",
+                        "verified_url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+                        "content_hash": "65acbf15ca4d38466dc183cb0a875fec39d90784e2d7fafcaf853671aef5a045",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ark. Code Ann. \u00a7 4-33-842",
+                        "sections_observed": [
+                            "4-33-842"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1595,
+                        "excerpt_opening": "\u00a7 4-33-842 Standards of conduct for officers. (a) An officer with discretionary authority shall discharge his or her duties under that authority: (1) in good faith; (2) with the care an ordinarily prudent person in a like position would exercise under similar circumstances; and (3) in a manner the officer reasonably believes to be in the best interests of the corporation and its members, if any. (",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section sets officers' standards of conduct (good faith, prudent care, reliance on experts) and subsection (d) provides that an officer is not liable if acting in compliance, which directly addresses personal liability exposure, though it does not mention D&O insurance.",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "65acbf15ca4d38466dc183cb0a875fec39d90784e2d7fafcaf853671aef5a045"
+                        }
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "65acbf15ca4d38466dc183cb0a875fec39d90784e2d7fafcaf853671aef5a045",
+            "link_url_status": {
+                "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:21:36-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": {
+                "version": 1,
+                "at": "2026-10-09T15:21:06-07:00",
+                "outcome": "all_subjects_confirmed"
+            },
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-09T15:20:49-07:00",
+                "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33": {
+                    "4-33-842": {
+                        "checked_at": "2026-10-13T11:21:36-07:00",
+                        "version": 1,
+                        "token": "4-33-842",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:33:19-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 4-33-842 appears on the page, so no version choice was needed.",
+                        "notes": "The page includes a table of contents listing the section, but also prints its full operative text, which runs from subsections (a) through (d).",
+                        "status": "located",
+                        "start_quote": "\u00a7 4-33-842 Standards of conduct for officers. (a) An officer with discretionary authority shall discharge his or her duties",
+                        "end_quote": "not taken as an officer, if the officer acted in compliance with this section."
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Ark. Code Ann. \u00a7 4-33-833",
+            "url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:01:00-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "b1a588e4814af8403177717920fbd843d181c781d88ebd296c4cf53f197a0c20",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "fiduciary/liability_exposure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-09T15:20:39-07:00",
+            "topic_discovery": {
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section imposes personal liability on directors who vote for or assent to unlawful distributions, with contribution rights. This directly addresses director personal liability exposure, though it does not mention D&O insurance."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:20:39-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:20:39-07:00",
+                        "verified_url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+                        "content_hash": "b1a588e4814af8403177717920fbd843d181c781d88ebd296c4cf53f197a0c20",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ark. Code Ann. \u00a7 4-33-833",
+                        "sections_observed": [
+                            "4-33-833"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 866,
+                        "excerpt_opening": "\u00a7 4-33-833 Liability for unlawful distributions. (a) Unless a director complies with the applicable standards of conduct described in \u00a7 4-33-830, a director who votes for or assents to a distribution made in violation of this chapter is personally liable to the corporation for the amount of the distribution that exceeds what could have been distributed without violating this chapter. (b) A directo",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section imposes personal liability on directors who vote for or assent to unlawful distributions, with contribution rights. This directly addresses director personal liability exposure, though it does not mention D&O insurance.",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "b1a588e4814af8403177717920fbd843d181c781d88ebd296c4cf53f197a0c20"
+                        }
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "b1a588e4814af8403177717920fbd843d181c781d88ebd296c4cf53f197a0c20",
+            "link_url_status": {
+                "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:21:36-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-09T15:20:49-07:00",
+                "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33": {
+                    "4-33-833": {
+                        "checked_at": "2026-10-13T11:21:36-07:00",
+                        "version": 1,
+                        "token": "4-33-833",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:33:23-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of the section appears on the page.",
+                        "notes": "The page prints the full operative text of \u00a7 4-33-833 within a long list of nonprofit corporation act sections.",
+                        "status": "located",
+                        "start_quote": "\u00a7 4-33-833 Liability for unlawful distributions. (a) Unless a director complies with the applicable",
+                        "end_quote": "the person receiving the distribution knew it was made in violation of this chapter."
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Ark. Code Ann. \u00a7\u00a7 4-33-851 to 4-33-855",
+            "url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:01:00-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "e1484e0c45615789f33eb530f7cfeaf88bb427d2226e4c794d8e2f391c3934b1",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "fiduciary/liability_exposure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-09T15:20:39-07:00",
+            "topic_discovery": {
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: Each of 5 adjacent sections addresses the subject. The section covers when a nonprofit corporation may indemnify directors against liability, including standards of conduct and limits on indemnification. This bears directly on directors' personal liability exposure, which is the core of the topic, though it does not mention D&O insurance."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:20:39-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:20:39-07:00",
+                        "verified_url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+                        "content_hash": "919cfa448cdd344eac363a5593d0d2f73d3b6c7001a5fba9b1de86367a0db791",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ark. Code Ann. \u00a7\u00a7 4-33-851 to 4-33-855",
+                        "sections_observed": [
+                            "4-33-851",
+                            "4-33-855"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 3902,
+                        "excerpt_opening": "\u00a7 4-33-851 Authority to indemnify. (a) Except as provided in subsection (d) of this section, a corporation may indemnify an individual made a party to a proceeding because the individual is or was a director against liability incurred in the proceeding if the individual: (1) conducted himself or herself in good faith; and (2) reasonably believed: (i) in the case of conduct in his or her official c",
+                        "topic_match": "yes",
+                        "topic_match_reason": "Each of 5 adjacent sections addresses the subject. The section covers when a nonprofit corporation may indemnify directors against liability, including standards of conduct and limits on indemnification. This bears directly on directors' personal liability exposure, which is the core of the topic, t",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "919cfa448cdd344eac363a5593d0d2f73d3b6c7001a5fba9b1de86367a0db791"
+                        }
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "919cfa448cdd344eac363a5593d0d2f73d3b6c7001a5fba9b1de86367a0db791",
+            "link_url_status": {
+                "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:21:37-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-09T15:20:49-07:00",
+                "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33": {
+                    "4-33-851": {
+                        "checked_at": "2026-10-13T11:21:37-07:00",
+                        "version": 1,
+                        "token": "4-33-851",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:33:27-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 4-33-851 is printed on the page, so no version choice was needed.",
+                        "notes": "The page prints the full text of \u00a7 4-33-851 (subsections (a) through (e)) after a long table of section headings; the quotes are from that operative text.",
+                        "status": "located",
+                        "start_quote": "\u00a7 4-33-851 Authority to indemnify. (a) Except as provided in subsection (d) of this section",
+                        "end_quote": "is limited to reasonable expenses incurred in connection with the proceeding."
+                    },
+                    "4-33-855": {
+                        "checked_at": "2026-10-13T11:21:37-07:00",
+                        "version": 1,
+                        "token": "4-33-855",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:33:32-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 4-33-855 appears on the page, so no version choice was needed.",
+                        "notes": "The full text of \u00a7 4-33-855 is printed, including subsections (a) through (d), though the page's index lists are not part of the section.",
+                        "status": "located",
+                        "start_quote": "\u00a7 4-33-855 Determination and authorization of indemnification. (a) A corporation may not indemnify a director",
+                        "end_quote": "effective date of written notice to the Attorney General of the proposed indemnification."
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Ark. Code Ann. \u00a7 4-33-857",
+            "url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:01:00-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "4f41cabc67c8414604c016b22d015604310eaf37d5805a7e741b562e84a524dc",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "fiduciary/liability_exposure"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-09T15:20:39-07:00",
+            "topic_discovery": {
+                "fiduciary/liability_exposure": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section authorizes a corporation to buy and maintain insurance for directors and officers against liability arising from their roles, which is the D&O insurance context of the topic. It does not itself address HOA-specific personal liability, but it directly covers D&O insurance."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:20:39-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:20:39-07:00",
+                        "verified_url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+                        "content_hash": "4f41cabc67c8414604c016b22d015604310eaf37d5805a7e741b562e84a524dc",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ark. Code Ann. \u00a7 4-33-857",
+                        "sections_observed": [
+                            "4-33-857"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 791,
+                        "excerpt_opening": "\u00a7 4-33-857 Insurance. A corporation may purchase and maintain insurance on behalf of an individual who is or was a director, officer, employee, or agent of the corporation, or who, while a director, officer, employee, or agent of the corporation, is or was serving at the request of the corporation as a director, officer, partner, trustee, employee, or agent of another foreign or domestic business ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section authorizes a corporation to buy and maintain insurance for directors and officers against liability arising from their roles, which is the D&O insurance context of the topic. It does not itself address HOA-specific personal liability, but it directly covers D&O insurance.",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "4f41cabc67c8414604c016b22d015604310eaf37d5805a7e741b562e84a524dc"
+                        }
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "4f41cabc67c8414604c016b22d015604310eaf37d5805a7e741b562e84a524dc",
+            "link_url_status": {
+                "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:21:37-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-09T15:20:49-07:00",
+                "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33": {
+                    "4-33-857": {
+                        "checked_at": "2026-10-13T11:21:37-07:00",
+                        "version": 1,
+                        "token": "4-33-857",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:33:36-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 4-33-857 appears on the page, so no version choice was needed.",
+                        "notes": "The page prints the operative text of \u00a7 4-33-857 (Insurance) in the Arkansas Nonprofit Corporation Act, following \u00a7 4-33-856 and preceding \u00a7 4-33-858.",
+                        "status": "located",
+                        "start_quote": "\u00a7 4-33-857 Insurance. A corporation may purchase and maintain insurance on behalf of an individual",
+                        "end_quote": "the person against the same liability under \u00a7 4-33-851 or \u00a7 4-33-852."
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Ark. Code Ann. \u00a7 4-33-831",
+            "url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:01:00-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "6c6abc7fda04f086cdd03d4dcb88ef5861dc756fe4f847ce98f73665ee9a521d",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "fiduciary/duty_of_loyalty"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-09T15:20:39-07:00",
+            "topic_discovery": {
+                "fiduciary/duty_of_loyalty": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The fetched section, Ark. Code Ann. \u00a7 4-33-831, governs director conflict-of-interest transactions. It sets out when self-dealing transactions are valid (fairness, disclosure and board approval, or member approval), which directly matches the topic of conflict-of-interest avoidance and self-dealing."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:20:39-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:20:39-07:00",
+                        "verified_url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+                        "content_hash": "6c6abc7fda04f086cdd03d4dcb88ef5861dc756fe4f847ce98f73665ee9a521d",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ark. Code Ann. \u00a7 4-33-831",
+                        "sections_observed": [
+                            "4-33-831"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 2628,
+                        "excerpt_opening": "\u00a7 4-33-831 Director conflict of interest. (a) A conflict of interest transaction is a transaction with the corporation in which a director of the corporation has a direct or indirect interest. A conflict of interest transaction is not voidable or the basis for imposing liability on the director if any of the following is true: (1) the transaction was fair to the corporation at the time it was ente",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The fetched section, Ark. Code Ann. \u00a7 4-33-831, governs director conflict-of-interest transactions. It sets out when self-dealing transactions are valid (fairness, disclosure and board approval, or member approval), which directly matches the topic of conflict-of-interest avoidance and self-dealing.",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "6c6abc7fda04f086cdd03d4dcb88ef5861dc756fe4f847ce98f73665ee9a521d"
+                        }
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "6c6abc7fda04f086cdd03d4dcb88ef5861dc756fe4f847ce98f73665ee9a521d",
+            "link_url_status": {
+                "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:21:37-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-09T15:20:49-07:00",
+                "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33": {
+                    "4-33-831": {
+                        "checked_at": "2026-10-13T11:21:37-07:00",
+                        "version": 1,
+                        "token": "4-33-831",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:33:41-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 4-33-831 appears on the page, so no version choice was needed.",
+                        "notes": "The full statute text of \u00a7 4-33-831 is printed in the page's statutory section, after the explanatory commentary and contents list.",
+                        "status": "located",
+                        "start_quote": "\u00a7 4-33-831 Director conflict of interest. (a) A conflict of interest transaction is a transaction",
+                        "end_quote": "resolution of the board may impose additional requirements on conflict of interest transactions."
+                    }
+                }
+            }
+        },
+        {
+            "citation": "Ark. Code Ann. \u00a7 4-33-1021",
+            "url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+            "last_verified": "2026-10-13T16:01:00-07:00",
+            "last_change_check": "2026-10-13T16:01:00-07:00",
+            "last_verified_method": "ai",
+            "content_hash": "a149854575e4b5202d0ed8ebc1b7ab26b5f549413baf31b98b6db71e39123e7b",
+            "notes": "Found by reading the whole document at www.hopb.co.",
+            "topic_keys": [
+                "rules/amendment_procedures"
+            ],
+            "admission_status": "admitted",
+            "discovery_confidence": 0.8,
+            "discovered_at": "2026-10-09T15:20:39-07:00",
+            "topic_discovery": {
+                "rules/amendment_procedures": {
+                    "confidence": 0.8,
+                    "reasons": [
+                        "Read section by section from the whole document; the section's own text addresses the subject: The section sets out the procedural requirements for amending a nonprofit corporation's bylaws (required board/member approvals, voting thresholds, conditions, and notice or consent materials). Bylaws are the operating rules of an HOA organized as a nonprofit corporation, so it addresses amendment procedures."
+                    ],
+                    "admission_status": "admitted",
+                    "discovered_at": "2026-10-09T15:20:39-07:00",
+                    "coverage": "full",
+                    "governs_topic": "yes",
+                    "regime": "",
+                    "verification": {
+                        "verified_at": "2026-10-09T15:20:39-07:00",
+                        "verified_url": "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33",
+                        "content_hash": "908983bc2ca696294a9ecd9d2b5202401927e7eb6af14a1ff8f03e7f448258b5",
+                        "method": "document_read",
+                        "authority_tier": "secondary",
+                        "citation_claimed": "Ark. Code Ann. \u00a7 4-33-1021",
+                        "sections_observed": [
+                            "4-33-1021"
+                        ],
+                        "sections_not_on_page": [],
+                        "page_age": "",
+                        "excerpt_chars": 1706,
+                        "excerpt_opening": "\u00a7 4-33-1021 Amendment by directors and members. (a) Unless this chapter, the articles, bylaws, the members (acting pursuant to subsection (b) of this section), or the board of directors (acting pursuant to subsection (c) of this section) require a greater vote or voting by class, an amendment to a corporation's bylaws to be adopted must be approved: (1) by the board if the corporation is a public ",
+                        "topic_match": "yes",
+                        "topic_match_reason": "The section sets out the procedural requirements for amending a nonprofit corporation's bylaws (required board/member approvals, voting thresholds, conditions, and notice or consent materials). Bylaws are the operating rules of an HOA organized as a nonprofit corporation, so it addresses amendment p",
+                        "last_change_check": "2026-10-13T11:21:32-07:00",
+                        "excerpt_method": "ai_reader_v2",
+                        "rebaselined": {
+                            "at": "2026-10-13T11:21:32-07:00",
+                            "from_method": "ai_reader_v1",
+                            "to_method": "ai_reader_v2",
+                            "previous_content_hash": "908983bc2ca696294a9ecd9d2b5202401927e7eb6af14a1ff8f03e7f448258b5"
+                        }
+                    },
+                    "candidates": []
+                }
+            },
+            "link_status": "ok",
+            "link_status_detail": "Cited section is still displayed on this page.",
+            "link_checked_at": "2026-10-13T11:21:32-07:00",
+            "link_content_hash": "908983bc2ca696294a9ecd9d2b5202401927e7eb6af14a1ff8f03e7f448258b5",
+            "link_url_status": {
+                "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33": {
+                    "status": "ok",
+                    "detail": "Cited section is still displayed on this page.",
+                    "checked_at": "2026-10-13T11:21:37-07:00"
+                }
+            },
+            "link_unanswered_count": 0,
+            "link_unanswered_at": "",
+            "admission_rejected_reason": "",
+            "admission_rejected_at": "",
+            "admission_rejected_by": "",
+            "admission_restored_at": "",
+            "admission_restored_reason": "",
+            "baseline_rebased_at": "",
+            "baseline_rebased_reason": "",
+            "consolidated_citations": [],
+            "consolidated_notes": [],
+            "consolidated_at": "",
+            "url_rewritten_at": "",
+            "url_rewritten_reason": "",
+            "citation_corrections": [],
+            "nonexistent_sections": [],
+            "split_checked": [],
+            "repair_checked": [],
+            "admission_replaced": null,
+            "folded_into": null,
+            "authority_tier": "secondary",
+            "official_upgrade": {
+                "probe_checked_at": "2026-10-09T15:20:49-07:00",
+                "probe_result": "none_found"
+            },
+            "excerpt_anchors": {
+                "https://www.hopb.co/arkansas-nonprofit-corporation-act-of-1993-title-4-chapter-33": {
+                    "4-33-1021": {
+                        "checked_at": "2026-10-13T11:21:37-07:00",
+                        "version": 1,
+                        "token": "4-33-1021",
+                        "model": "claude-haiku-5",
+                        "at": "2026-10-13T10:33:45-07:00",
+                        "page_kind": "section_text",
+                        "version_note": "Only one version of \u00a7 4-33-1021 is printed on the page, so no choice between versions was needed.",
+                        "notes": "The page prints the full operative text of \u00a7 4-33-1021, which runs from subsection (a) through (e) before \u00a7 4-33-1022 begins.",
+                        "status": "located",
+                        "start_quote": "\u00a7 4-33-1021 Amendment by directors and members. (a) Unless this chapter, the articles, bylaws",
+                        "end_quote": "be accompanied by a copy or summary of the amendment."
+                    }
+                }
+            }
+        }
+    ],
+    "topic_status": {
+        "architectural/appeal_rights": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "Arkansas's principal common-interest-community statute, the Arkansas Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.), governs formation, master deed content, bylaws, and additional-unit construction for horizontal property regimes, but contains no provision requiring architectural review committees to issue written denials with explanations or affording members a statutory right to appeal/reconsideration by the board, unlike statutes in states such as California (Civ. Code \u00a7 4765) or Florida (Fla. Stat. \u00a7 720). No separate Arkansas Planned Community Act or Common Interest Ownership Act addressing architectural appeal rights was found. Architectural appeal procedures in Arkansas communities (e.g., Hot Springs Village) appear to arise solely from private declarations/bylaws rather than state statute. Confidence reflects that while the Horizontal Property Act was reviewed, an exhaustive search of every subsection (e.g., 18-13-116 as amended by SB323 2025) was not fully retrievable in full text to rule out a narrow relevant clause with absolute certainty.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T16:29:35-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 4
+        },
+        "architectural/approval_authority": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "Arkansas has no comprehensive planned-community/HOA act for standard subdivisions and no statute that confers or regulates architectural review/approval authority for associations. The only Arkansas association statute is the Horizontal Property Act (A.C.A. \u00a7 18-13-101 et seq.), which applies solely to condominiums that opt in via a recorded master deed, and its provisions (e.g., \u00a7 18-13-108 requiring bylaws to address administration) do not address architectural approval authority, design review, or exterior modification approval. Architectural control in Arkansas communities is therefore established purely through private declarations/bylaws/CC&Rs rather than a statutory grant of authority.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:53:54-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
+        },
+        "architectural/decision_timeline": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "Arkansas has no comprehensive planned-community/HOA act and no condominium statute provision imposing a required decision timeframe for architectural review. The state's only association-specific statute, the Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.), governs formation, bylaws, administration, common elements, and insurance/reconstruction, but its bylaws-content section (\u00a718-13-108) contains no mandate on architectural review timelines or deemed-approval consequences. Independent commentary confirms Arkansas 'has nothing comparable' to states with statutory architectural-review deadlines, leaving such timeframes to be set solely by each association's private declaration/bylaws rather than by state law.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:54:11-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
+        },
+        "assessments/general_and_notices": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Ark. Code Ann. \u00a7 18-13-116",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-05T13:55:18-07:00",
+            "recheck_after": "2026-11-04T12:55:18-08:00",
+            "attempts": 4
+        },
+        "assessments/regular_assessment_procedures": {
+            "status": "no_authority_found",
+            "reason_code": "no_verifiable_page",
+            "detail": "A citation was proposed but no retrieved page displayed that section, so it could not be verified.",
+            "citation_proposed": "Ark. Code Ann. \u00a7 18-13-116 (Liability for expenses and assessments), Arkansas Horizontal Property Act",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 8,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:55:04-07:00",
+            "recheck_after": "2026-10-23T14:55:04-07:00",
+            "attempts": 3
+        },
+        "assessments/special_assessment_procedures": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "The section text on the page does not appear to address this topic: The fetched text is case law discussing attorney's fees recovery, not the statutory text of \u00a7 18-13-116 governing special assessment authority or procedures.",
+            "citation_proposed": "Ark. Code Ann. \u00a7 18-13-116 \u2014 Liability for expenses and assessments (Arkansas Horizontal Property Act)",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 3,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:55:36-07:00",
+            "recheck_after": "2026-10-23T14:55:36-07:00",
+            "attempts": 3
+        },
+        "corp_structure/entity_type": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Ark. Code Ann. \u00a7 4-33-1707",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-09T15:20:38-07:00",
+            "recheck_after": "2026-11-08T14:20:38-08:00",
+            "attempts": 5
+        },
+        "corp_structure/governing_hierarchy": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "Arkansas has no comprehensive common-interest-community or planned-community act (unlike UCIOA-based states such as North Carolina's G.S. 47F-2-103 or Minnesota's 515A.2-103) that expressly sets a statutory priority order among statutes, declaration/CC&Rs, bylaws, and rules. The only association-specific statute is the Arkansas Horizontal Property Act, A.C.A. \u00a7 18-13-101 et seq., which applies only to condominiums that expressly elect coverage by recording a master deed. Its bylaws provision, A.C.A. \u00a7 18-13-108, requires bylaws to be recorded with the master deed and lists required content, but contains no 'void to the extent inconsistent' or declaration-prevails-over-bylaws hierarchy language. Standard single-family subdivision HOAs in Arkansas are governed only by their own recorded declaration/bill of assurance, articles, and bylaws (and the general Nonprofit Corporation Act, A.C.A. \u00a7 4-33-101 et seq. or \u00a7 4-28-201 et seq. for pre-1993 entities), with no statutory conflict-priority clause. Because no Arkansas statute establishes the specific governing-document hierarchy described by this topic, source_found is reported as 'no.'",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:56:21-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
+        },
+        "corp_structure/quasi_government": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "Arkansas has no comprehensive HOA/common-interest-community act comparable to a UCIOA-style 'general powers' or 'powers of the association' statute that bundles the quasi-governmental duties described (notice-and-hearing before fines, uniform rule enforcement, records inspection rights, open meetings, sign-display limits). The Arkansas Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.), which applies only to condominium-type regimes that elect coverage by recording a master deed, is a sparse 20-section act whose closest provision, \u00a7 18-13-108 (Bylaws), only requires that bylaws address 'Form of administration,' meeting-call procedures, upkeep of common elements, and expense collection \u2014 it does not impose statutory notice-and-hearing/fine, records-access, or open-meeting mandates. A separate provision, \u00a7 18-13-110, addresses only a 'Book of receipts and expenditures' available for examination, not general association records. For ordinary subdivision HOAs (non-condo), there is no applicable statute at all; governance of fines, notice, hearings, and records is left entirely to the recorded declaration/bill of assurance and, if incorporated, the Arkansas Nonprofit Corporation Act (Ark. Code Ann. \u00a7 4-33-101 et seq.), which supplies general corporate meeting/records rules but not the specific quasi-governmental due-process bundle described in this topic. Sources retrieved (secondary, non-official) describe this gap directly, e.g. one industry legal-blog source states Arkansas 'has no general homeowners association act for standard subdivisions' and no statute overriding covenants for related issues. Because no single Arkansas statute governs this specific bundle of quasi-governmental HOA powers/duties, source_found is 'no.'",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:56:57-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 4
+        },
+        "disclosures/general_disclosures": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "",
+            "citation_proposed": "Ark. Code Ann. \u00a7 18-13-110 (Horizontal Property Act) \u2013 Book of receipts and expenditures; examination",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 5,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-06T11:13:49-07:00",
+            "recheck_after": "2026-11-05T10:13:49-08:00",
+            "attempts": 4
+        },
+        "disclosures/resale_disclosure": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "Extensive searching of Arkansas's Horizontal Property Act (Ark. Code Ann. \u00a7 18-13-101 et seq., covering condominiums) and the Property Owners' Associations Act (Title 14, Subtitle 14, Chapter 236) did not reveal any provision imposing a resale certificate/disclosure requirement (i.e., a duty on the association to furnish a statement of unpaid assessments, pending litigation, or governing documents to a prospective purchaser before closing). The Horizontal Property Act's table of contents (\u00a7\u00a7 18-13-101 through 18-13-120) covers formation, master deed, bylaws, ownership, conveyances, liability for assessments, and insurance, but no resale-certificate section was found. Arkansas Code \u00a7 14-236-109 addresses POA 'Powers and duties' generally, but its text could not be retrieved to confirm any resale-disclosure content, and no secondary source confirmed Arkansas imposes this type of statutory duty. Unlike many other states that have adopted UCIOA-style resale certificate provisions, Arkansas does not appear to have a codified requirement of this kind. This conclusion is based on the absence of evidence after multiple targeted searches, not on an affirmative statutory text stating no such requirement exists, so some residual uncertainty remains.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:58:08-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
+        },
+        "election/ballot_requirements": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Ark. Code Ann. \u00a7 4-33-708",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-09T15:20:38-07:00",
+            "recheck_after": "2026-11-08T14:20:38-08:00",
+            "attempts": 4
+        },
+        "election/candidate_eligibility": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Ark. Code Ann. \u00a7 4-33-802",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-09T15:20:38-07:00",
+            "recheck_after": "2026-11-08T14:20:38-08:00",
+            "attempts": 4
+        },
+        "election/inspector": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "Arkansas has no statute establishing an 'inspector of elections' role, qualifications, or duties for community associations. The only Arkansas statute governing common-interest communities is the Horizontal Property Act (A.C.A. \u00a7 18-13-101 et seq.), a narrow condominium statute. Its bylaws provision, \u00a7 18-13-108, only requires that bylaws specify 'who is to preside over the meeting, and who will keep the minute book' and set a 51% threshold to adopt decisions -- it does not mandate or define any inspector-of-elections function, impartiality/independence requirements, ballot custody, or vote verification duties. Non-condominium HOAs/POAs in Arkansas are governed only by their own recorded declarations/bylaws plus the general Arkansas Nonprofit Corporation Act of 1993 (A.C.A. \u00a7 4-33-101 et seq.), neither of which creates a statutory inspector-of-elections role either. Because no Arkansas statute imposes this specific duty, source_found is 'no' per instructions, though \u00a7 18-13-108 is the closest related provision if a partial citation is desired.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T14:59:38-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
+        },
+        "election/quorum": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Ark. Code Ann. \u00a7 18-13-108",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-05T13:55:18-07:00",
+            "recheck_after": "2026-11-04T12:55:18-08:00",
+            "attempts": 4
+        },
+        "election/timeline": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "Arkansas has no statute comparable to the detailed condominium/HOA election-timeline regimes found in some other states (e.g., specific first/second notice of election deadlines, candidate nomination periods, ballot-receipt deadlines). The Arkansas Horizontal Property Act (Ark. Code Ann. \u00a7 18-13-101 et seq., Title 18, Subtitle 2, Chapter 13) governs condominium formation, management, and meetings generally, and Arkansas HOAs organized as nonprofit corporations are otherwise governed by the Arkansas Nonprofit Corporation Act of 1993 (Title 4, Chapter 33), which contains a general member-meeting notice provision at Ark. Code Ann. \u00a7 4-33-705 (cross-referenced repeatedly in related sections such as \u00a7\u00a7 4-33-1003 and 4-33-1006). However, I was unable to retrieve the actual text of \u00a7 4-33-705 in this session, and none of the retrieved pages show a dedicated statutory election-notice/preparation timeline (nomination periods, second notice, candidate lists, ballot deadlines) applicable to HOA or condominium board elections in Arkansas. Given that I cannot confirm from a retrieved page that any single section imposes the specific election-timeline duties described, and that no HOA-specific election statute of this kind appears to exist in Arkansas law, I report no confirmed governing source for this topic.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T15:00:31-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
+        },
+        "enforcement/adrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "Arkansas has no statute imposing a mandatory pre-litigation ADR requirement specific to homeowners associations, condominium associations, or horizontal property regimes. The Arkansas Horizontal Property Act (Ark. Code Ann. Title 18, Subtitle 2, Chapter 13) and general HOA-related provisions contain no certificate-of-compliance/pre-suit mediation demand requirement analogous to statutes in states like Florida. Arkansas's general ADR statutes (e.g., Ark. Code Ann. \u00a7 16-7-202, part of the Alternative Dispute Resolution Commission subchapter) only authorize courts to encourage or, on joint motion, refer any pending civil case to mediation or another dispute resolution process \u2014 this is discretionary court-annexed ADR available in any lawsuit, not a mandatory prefiling condition tied to community-association enforcement disputes. No Arkansas Code section was found requiring an HOA or unit owner to serve a formal request for resolution, obtain a certificate of compliance, or complete ADR before filing an enforcement action, so this topic is not governed by a dedicated statute in this jurisdiction.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T15:00:43-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
+        },
+        "enforcement/due_process": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "Arkansas has no comprehensive HOA/POA statute and no statute requiring notice-and-hearing procedures before an association may impose fines. Multiple independent secondary sources confirm that 'there are no state statutes or acts that specifically apply to homeowners associations in Arkansas, except for the Arkansas Horizontal Property Act,' and that 'the Arkansas Horizontal Property Act, though, does not address violations and fines' (hoamanagement.com). A second source likewise states the Horizontal Property Act, A.C.A. \u00a7 18-13-101 et seq., is 'the only Arkansas statute built for associations' and applies only to condominiums whose master deed elects coverage, and that Arkansas has no comprehensive planned-community statute for standard subdivisions setting out fine/notice requirements. I was unable to retrieve an official Arkansas Code (arkleg.state.ar.us) page or reliable code-publisher page showing any Arkansas provision requiring notice and a hearing before HOA fines. One low-quality secondary source (stateregstoday.com) references an 'Arkansas Condominium Owners' Association Act (ACOA)' and 'Arkansas Uniform Common Interest Ownership Act (AUCIOA)' imposing 30-day notice/hearing requirements, but no such acts could be verified in the actual Arkansas Code, and Arkansas does not appear on the list of states that adopted the Uniform Common Interest Ownership Act (per Wikipedia's UCIOA article, which lists Colorado, Washington, and 'some other states' but not Arkansas). Given the weight of corroborating sources and the absence of a verifiable statutory text, this claim appears unreliable/fabricated, and I report that no governing statute was found for this topic in Arkansas; HOA fine notice/hearing procedures in Arkansas are governed solely by each association's private governing documents (declaration/bylaws) rather than state statute.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T15:01:17-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
+        },
+        "enforcement/fine_schedule": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "Extensive searching of the Arkansas Code (the Horizontal Property Act, Ark. Code Title 18, Subtitle 2, Chapter 13, which is the only Arkansas statute specifically addressing condominium/community associations) turned up no provision setting statutory limits, schedules, or guidance for HOA/condominium fine amounts. A secondary source (hoamanagement.com) explicitly confirms: 'There are no state statutes or acts that specifically apply to homeowners associations in Arkansas, except for the Arkansas Horizontal Property Act,' and that 'The Arkansas Horizontal Property Act, though, does not address violations and fines.' No official Arkansas government or code-publisher page (Justia, Arkansas Legislature site, Code of Arkansas Rules) was found containing any fine-schedule or per-violation monetary-penalty provision applicable to community/condominium associations. A pending 2025 bill (SB323) amends several Horizontal Property Act sections but was not located to add a fine-schedule provision, and in any case a bill/session law cannot be reported as the codified source of record. Based on this, Arkansas currently appears to impose no statutory fine-schedule requirement for HOAs or condominium associations.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T15:01:29-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
+        },
+        "enforcement/idrs": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "No Arkansas statute was found that imposes an internal dispute resolution (IDR) requirement on community associations. Arkansas's primary community-association statutes are the Horizontal Property Act (Ark. Code Ann. \u00a7 18-13-101 et seq., governing condominiums) and the Nonprofit Corporation Act (Title 4, Ch. 33, governing corporate HOA administration); neither contains provisions mandating a fee-free internal complaint/meet-and-confer procedure, a designated director/committee to meet with members, binding written resolution agreements, or related disclosure requirements of the kind found in states like California's Davis-Stirling Act. Secondary sources confirm Arkansas has no dedicated HOA statute and takes what one source called a light-touch, document-driven approach, with dispute resolution left to each association's governing documents rather than state law.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T15:01:46-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
+        },
+        "fiduciary/business_judgment": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Ark. Code Ann. \u00a7 4-33-842",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-09T15:20:39-07:00",
+            "recheck_after": "2026-11-08T14:20:39-08:00",
+            "attempts": 5
+        },
+        "fiduciary/due_diligence": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Ark. Code Ann. \u00a7 4-33-842",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-09T15:20:38-07:00",
+            "recheck_after": "2026-11-08T14:20:38-08:00",
+            "attempts": 5
+        },
+        "fiduciary/duty_of_loyalty": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Ark. Code Ann. \u00a7 4-33-831",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-09T15:20:39-07:00",
+            "recheck_after": "2026-11-08T14:20:39-08:00",
+            "attempts": 5
+        },
+        "fiduciary/liability_exposure": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Ark. Code Ann. \u00a7 4-33-857",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-09T15:20:39-07:00",
+            "recheck_after": "2026-11-08T14:20:39-08:00",
+            "attempts": 8
+        },
+        "fiduciary/standard_of_care": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Ark. Code Ann. \u00a7 4-33-830",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-09T15:20:38-07:00",
+            "recheck_after": "2026-11-08T14:20:38-08:00",
+            "attempts": 5
+        },
+        "meetings/executive_session": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "Arkansas has no HOA-specific statute. Condominiums may elect coverage under the Horizontal Property Act (Ark. Code Ann. \u00a7 18-13-101 et seq.), which leaves meeting administration to bylaws recorded with the master deed and does not address executive/closed sessions. Most associations are organized as nonprofit corporations under the Arkansas Nonprofit Corporation Act of 1993 (Ark. Code Ann. \u00a7 4-33-101 et seq.); its board-meeting provisions (e.g., \u00a7\u00a7 4-33-820 through 4-33-826, retrieved via Justia mirrors of the Arkansas Code) cover notice, quorum, and remote participation but contain no provision authorizing or regulating executive/closed sessions, permitted topics, or requirements to note such sessions in minutes. No official Arkansas government or code-publisher source was found establishing an executive-session framework for community associations of any type in this jurisdiction.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T15:05:03-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
+        },
+        "meetings/member_participation": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "Extensive searching of Arkansas's two relevant HOA-governing statutes \u2014 the Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq., which governs condominium regimes that record a master deed) and the Arkansas Nonprofit Corporation Act of 1993 (Ark. Code Ann. \u00a7\u00a7 4-33-101 et seq., which governs most incorporated HOAs) \u2014 found no provision guaranteeing members a right to attend and speak at board or membership meetings, comparable to statutes in states like Arizona, Florida, or Virginia. The Horizontal Property Act leaves meeting administration to the recorded bylaws and does not address member participation rights at all. The Nonprofit Corporation Act's meeting provisions (e.g., \u00a7 4-33-820 on board meetings, \u00a7 4-33-701 on annual meetings) address notice, quorum, and voting/proxy mechanics for directors and members but contain no 'open meeting' or 'right to speak' requirement. Commentary sources confirm Arkansas has no dedicated HOA/condo open-meeting statute and that owner participation depends entirely on the association's own governing documents (bylaws/CC&Rs) rather than state law. Because no Arkansas statute imposes this duty, source_found is 'no'.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T15:05:24-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
+        },
+        "meetings/minutes_requirement": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Ark. Code Ann. \u00a7 18-13-108",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-05T13:55:18-07:00",
+            "recheck_after": "2026-11-04T12:55:18-08:00",
+            "attempts": 4
+        },
+        "meetings/notice_requirement": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Ark. Code Ann. \u00a7 4-33-822",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-09T15:20:38-07:00",
+            "recheck_after": "2026-11-08T14:20:38-08:00",
+            "attempts": 4
+        },
+        "meetings/virtual_meetings": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Ark. Code Ann. \u00a7 4-33-820",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-09T15:20:38-07:00",
+            "recheck_after": "2026-11-08T14:20:38-08:00",
+            "attempts": 4
+        },
+        "reserves/disclosures": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "Multiple independent secondary sources (a state reserve-fund law summary, and several HOA-law guides) consistently report that Arkansas imposes no statutory requirement to conduct a reserve study, maintain a minimum reserve balance, or disclose reserve information to members or prospective buyers. The Arkansas Horizontal Property Act (Ark. Code Ann. \u00a7 18-13-101 et seq.) is the primary statute governing condominium regimes in the state, and I retrieved several of its sections directly (e.g., \u00a7\u00a718-13-101, 18-13-103) via Justia/FindLaw, but none contain resale-certificate or reserve-disclosure provisions comparable to those found in other states' condominium acts (e.g., resale certificates disclosing reserve fund balances). Arkansas HOAs/POAs are otherwise governed by recorded CC&Rs and the Nonprofit Corporation Act, neither of which imposes a reserve disclosure duty. Because I could not locate any Arkansas statute or regulation that actually mandates reserve disclosure to members or prospective buyers, I am reporting source_found as 'no' rather than citing the Horizontal Property Act as if it satisfied this topic, per instructions to answer 'no' when the jurisdiction imposes no requirement of this kind.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T15:06:52-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
+        },
+        "reserves/funding_standard": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "Arkansas has no statute establishing a required reserve funding level, minimum reserve balance, or reserve percentage for HOAs, condominiums, or cooperatives. The Arkansas Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.) governs condominium formation, common expenses, and assessments, but contains no reserve study or reserve funding mandate. CAI's June 2025 50-state survey confirms Arkansas has 'No' for all reserve funding/study requirement categories for condominium associations, and multiple secondary sources (PropFusion, Steadily, BoardStack) confirm there is no statutory minimum reserve balance or funding percentage requirement in Arkansas; obligations, if any, derive only from governing documents and general fiduciary duty/nonprofit corporation law principles.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T15:07:00-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
+        },
+        "reserves/study_requirement": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "Arkansas imposes no statutory reserve study or reserve funding requirement for condominium or homeowners associations. The Arkansas Horizontal Property Act (Ark. Code Title 18, Subtitle 2, Chapter 13) governs condominium creation, common expense allocation, and association powers, but contains no reserve study mandate. This is confirmed by the Community Associations Institute's June 2025 50-state chart of condominium reserve laws, which lists 'No' across all reserve study and funding requirement columns for Arkansas, and by multiple secondary legal guides stating Arkansas is among ~27 states with no reserve study statute. Any reserve study practice in Arkansas stems from governing documents (declaration/bylaws) or general fiduciary duty under the Arkansas Nonprofit Corporation Act, not from a codified reserve study statute.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T15:07:08-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
+        },
+        "rules/amendment_procedures": {
+            "status": "admitted",
+            "reason_code": "admitted",
+            "detail": "Found by reading the whole document at www.hopb.co.",
+            "citation_proposed": "Ark. Code Ann. \u00a7 4-33-1021",
+            "authority_tier": "secondary",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-10-09T15:20:40-07:00",
+            "recheck_after": "2026-11-08T14:20:40-08:00",
+            "attempts": 4
+        },
+        "rules/enforcement_consistency": {
+            "status": "no_authority_found",
+            "reason_code": "no_authority_found",
+            "detail": "Arkansas has no comprehensive statewide HOA act analogous to a Uniform Common Interest Ownership Act. The primary relevant statute, the Arkansas Horizontal Property Act (Ark. Code Ann. \u00a7\u00a7 18-13-101 et seq.), governs formation, management, and powers of condominium regimes but contains no provision requiring uniform, non-arbitrary, or non-capricious enforcement of rules against unit owners. Enforcement-consistency requirements in Arkansas arise, if at all, from common-law contract/equity doctrines applied by courts to restrictive covenants (e.g., courts may refuse to enforce covenants for 'inconsistent, arbitrary, or capricious enforcement'), not from a codified statute. No Arkansas statute or regulation specifically imposing a duty of uniform/non-arbitrary rule enforcement on homeowners or condominium associations was located in official Arkansas Code sources.",
+            "citation_proposed": "",
+            "authority_tier": "",
+            "fallback_recommendation": "",
+            "candidates_tried": 0,
+            "regime": "",
+            "acts_searched": [],
+            "checked_at": "2026-09-23T15:07:41-07:00",
+            "recheck_after": "2027-01-01T00:00:00-08:00",
+            "attempts": 3
+        }
+    },
+    "source_discovery": {
+        "publisher_probe": {
+            "attempted_on": "2026-09-23",
+            "found": false,
+            "host": "",
+            "reason": "No code publisher displayed the cited section (8 tried). Official code is hosted by LexisNexis in a JavaScript viewer; Justia refuses automated fetches (403); arkansas.public.law does not exist."
+        }
+    },
+    "integrity_last_check": {
+        "checked_at": "2026-10-13T16:01:01-07:00",
+        "healthy": false
+    },
+    "topic_basis": {
+        "assessments/general_and_notices": {
+            "sources_signature": "v2:014c8575353783da80035d3cc289bf3c7378081900600f64b560a727fa066ee8",
+            "recorded_at": "2026-10-12T23:48:43-07:00"
+        },
+        "assessments/special_assessment_procedures": {
+            "sources_signature": "v2:014c8575353783da80035d3cc289bf3c7378081900600f64b560a727fa066ee8",
+            "recorded_at": "2026-10-12T23:48:43-07:00"
+        },
+        "disclosures/general_disclosures": {
+            "sources_signature": "v2:9af26fd3ef6aa1cf19b96fa8b14bf316349440d3cce03b9dbf2e65c493093ef8",
+            "recorded_at": "2026-10-12T23:48:43-07:00"
+        },
+        "election/quorum": {
+            "sources_signature": "v2:f55ab53054ae92c3957ea32b08cf41d6b3a8ef1e8ed84d009f4c50a421f10b1c",
+            "recorded_at": "2026-10-12T23:48:43-07:00"
+        },
+        "meetings/minutes_requirement": {
+            "sources_signature": "v2:f55ab53054ae92c3957ea32b08cf41d6b3a8ef1e8ed84d009f4c50a421f10b1c",
+            "recorded_at": "2026-10-12T23:48:43-07:00"
+        },
+        "corp_structure/entity_type": {
+            "sources_signature": "v2:d9cf12e978e709d9ac8128f28445d8a2a48c65a593f596af756f2539202bbc6d",
+            "recorded_at": "2026-10-12T23:48:43-07:00"
+        },
+        "election/ballot_requirements": {
+            "sources_signature": "v2:559538925f42978aeb20e767892d46ed35098ca8e8285721f5721188777f1718",
+            "recorded_at": "2026-10-12T23:48:43-07:00"
+        },
+        "election/candidate_eligibility": {
+            "sources_signature": "v2:a9906e31cc9a252f1a88c4211d3926127116a5eeb7007d8c4af3d4d17719f607",
+            "recorded_at": "2026-10-12T23:48:43-07:00"
+        },
+        "fiduciary/business_judgment": {
+            "sources_signature": "v2:dec89d4fbdfe7a7f3dbba7d6defc35bf0fd50ec05fe9743f5f303a542e9a4e1b",
+            "recorded_at": "2026-10-12T23:48:43-07:00"
+        },
+        "fiduciary/due_diligence": {
+            "sources_signature": "v2:dec89d4fbdfe7a7f3dbba7d6defc35bf0fd50ec05fe9743f5f303a542e9a4e1b",
+            "recorded_at": "2026-10-12T23:48:43-07:00"
+        },
+        "fiduciary/duty_of_loyalty": {
+            "sources_signature": "v2:45b7115a6b84ca87e0763c53eab055a1c7cead9c206dffe3bda66fa84230aab6",
+            "recorded_at": "2026-10-12T23:48:43-07:00"
+        },
+        "fiduciary/liability_exposure": {
+            "sources_signature": "v2:ce90bd463a7f80cf6d4bbbf7137f64b25fe15e01b9231e3233aa6f7e8c8836a5",
+            "recorded_at": "2026-10-12T23:48:43-07:00"
+        },
+        "fiduciary/standard_of_care": {
+            "sources_signature": "v2:efefb8184b2e2f659d92717a1785e01eb2a9aefc442514f5ca9e099b3f8efca8",
+            "recorded_at": "2026-10-12T23:48:43-07:00"
+        },
+        "meetings/notice_requirement": {
+            "sources_signature": "v2:58f476427f63b05ff8fd76fda7fe5482dc754c44b755075b14822ffbe293d527",
+            "recorded_at": "2026-10-12T23:48:43-07:00"
+        },
+        "meetings/virtual_meetings": {
+            "sources_signature": "v2:d6a94de2224419ab085cff06583d65ed5986fc45ea6ce21ce89ee43fcf4597c6",
+            "recorded_at": "2026-10-12T23:48:43-07:00"
+        },
+        "rules/amendment_procedures": {
+            "sources_signature": "v2:661db9e4511ad12ab74cff1510a88920629407425936a856a9e5884dbbcfd321",
+            "recorded_at": "2026-10-12T23:48:43-07:00"
+        }
+    }
+}

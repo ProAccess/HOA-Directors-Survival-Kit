@@ -1,0 +1,17 @@
+Assessments fund our operations, maintenance, insurance, reserves, and the contractual and legal obligations we take on for the community. The power to levy them and the formula for allocating them come from our recorded {docs_name}. The dollar figure comes from a budget the board adopts and can defend line by line.
+
+{ifThenElse(hasText(lowerCase(assn_type), "condo"), "Under Va. Code § 55.1-1964, common expenses that are not specially assessed are allocated among units in proportion to their votes in the association or, where our condominium instruments so specify, their undivided interests in the common elements. The association makes assessments annually, or more often if our instruments provide. Unless our instruments say otherwise, the cost of maintaining, repairing, or replacing a limited common element (such as a balcony or parking space assigned to particular units) is specially assessed against the unit or units to which it is assigned. No unit, including one owned by the declarant, is exempt because of who owns it.", ifThenElse(hasText(lowerCase(assn_type), "coop"), "Under Va. Code § 55.1-2146, once the association begins assessing, it must make assessments at least annually, based on a budget it adopts at least annually. Common expenses are assessed against all cooperative interests according to the allocations in our declaration, except for the special cases the statute and declaration identify, such as limited common element costs and expenses caused by a particular proprietary lessee's misconduct.", "Va. Code § 55.1-1805 confirms that nothing in the Property Owners' Association Act prevents an association from levying or using assessments, charges, or fees to pay its contractual or other legal obligations in carrying out its duties and responsibilities."))}
+
+Adopt assessments in the open. As a matter of best practice, place budget and assessment decisions on a properly noticed board meeting agenda. Record the motion, the vote, and the supporting figures in the minutes. That record is what turns a number into a defensible obligation.
+
+Every assessment notice should answer four questions an owner will ask:
+- How much is due?
+- For what period, and by what due date?
+- On what authority? (Cite the governing document provision and the adopting board action.)
+- What happens if payment is late?
+
+State late fees, interest, and collection consequences plainly, citing the provision or resolution that authorizes them. Those are the terms most often disputed later.{ifThen(hasText(lowerCase(assn_type), "condo"), " When the executive board finds that regular assessments are insufficient and levies an additional assessment under Va. Code § 55.1-1964(E), the law requires written notice to unit owners stating the amount, the reasons, and the due date. If that additional assessment is payable in a lump sum, it cannot be due earlier than 90 days after the notice is delivered or mailed.")}
+
+Keep the paper trail. Tie each figure to the adopted budget. Deliver notices by the method our {docs_abbrev} and Virginia law require, and keep proof of what was sent, to whom, and when. Accurate ledgers also feed the disclosure documents prepared when a {dwelling_type} is sold, which must report what the owner owes.
+
+Finally, keep two tracks separate. Regular and special assessments follow the budget process. A charge for violating our governing documents follows its own notice-and-hearing procedure, covered elsewhere in this manual. Don't fold violation charges into an assessment notice.

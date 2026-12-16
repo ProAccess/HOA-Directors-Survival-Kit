@@ -1,0 +1,7 @@
+Under 25 Del. C. § 81-303(a), our directors and officers must show the same loyalty to the association that Delaware law requires of directors and officers of a nonprofit corporation. Those appointed by the declarant (the developer) are held to the standard for a Delaware for-profit corporation. These standards apply whatever our legal form. In practice, loyalty means putting the association's interests ahead of our own. It binds every director, including the one whose motives are beyond question.
+
+Conflicts arise more often than boards expect. Examples include a director whose company bids on our work, whose relative is in line for a contract, who has a claim against the association, who is delinquent while the board sets collection policy, or whose {dwelling_type} is affected differently by a proposed rule.
+
+As best practice, the interested director discloses the material facts and abstains wherever impartiality could reasonably be questioned. The disinterested directors then decide. Record the disclosure and the abstention in the minutes.
+
+Loyalty also covers confidential information, such as member financial details, executive session discussion, and legal advice, which is not ours to use or repeat. It also covers association funds, property, and staff time, which are for association purposes only. Before approving any interested transaction, confirm any procedure our governing documents require.

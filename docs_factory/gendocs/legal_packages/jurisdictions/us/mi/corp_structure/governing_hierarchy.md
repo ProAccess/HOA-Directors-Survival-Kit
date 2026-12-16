@@ -1,0 +1,3 @@
+Our governing authorities rank in this order: applicable {state} law, then our recorded {docs_name}, then {ifThen(incorporated, "our articles of incorporation, then ")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it.{ifThen(hasText(lowerCase(assn_type), "condo"), " MCL 559.165 requires every co-owner, tenant, and occupant to comply with the Condominium Act, master deed, bylaws, and rules.")}
+
+That means we cannot fix a {docs_abbrev} problem by adopting a rule. If a restriction we want conflicts with our {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail. They do not rewrite recorded covenants.

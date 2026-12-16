@@ -1,0 +1,21 @@
+The reserve funding question is straightforward to state: are we setting aside enough, on a defensible schedule, to replace the components we are obligated to maintain, without relying on a future special assessment we have not disclosed?
+
+Start with the study, not with last year's number. A sound funding plan rests on three inputs:
+
+- a component inventory, meaning what we are responsible for replacing
+- a condition assessment
+- estimates of each component's remaining useful life and replacement cost
+
+Percent funded is a useful summary but a poor target on its own. A community with one large near-term component can be in worse shape than the ratio suggests.
+
+{ifThenElse(hasText(assn_type, "Condo"), "Because ours is a condominium, Haw. Rev. Stat. § 514B-148 sets the standard. Our annual budget must show our total replacement reserves as of the budget date and the estimated replacement reserves we need, based on a reserve study. It must also include a general explanation of how that estimate is computed, the amount we must collect this fiscal year, and whether that amount uses a percent-funded or cash flow plan. Neither method may be used to get around the reserve study's estimate.", "Haw. Rev. Stat. § 514B-148 sets detailed reserve rules for Hawaii condominiums. That section governs condominiums, so it does not directly govern ours. Its structure is still a sound benchmark: a budget based on a reserve study, with a clear explanation of how the reserve estimate is computed and how much we will collect this year.")}
+
+{ifThenElse(hasText(assn_type, "Condo"), "The statute requires us to assess owners to fund at least 50 percent of the estimated replacement reserves, or 100 percent when using a cash flow plan, and to collect the amount assessed each year. A new association need not collect reserves until the fiscal year after its first annual meeting. The estimate must be based on the estimated life and expected capital or major maintenance cost of each part of the property. Each part costing more than $10,000 needs its own designated reserve. Smaller items may be grouped in a single reserve.", "Confirm which Hawaii statute and which provisions of our {docs_abbrev} govern our reserves. Record what minimum, if any, applies to us.")}
+
+{ifThenElse(hasText(assn_type, "Condo"), "These rules override our {docs_abbrev} on budgeting and reserves. There are two exceptions. A document provision requiring us to collect more than 50 percent still binds us, and so do provisions on upgrades to the common elements. Directors and others who make a good-faith effort to calculate the estimate are not liable if it later proves wrong. That protection depends on a real effort, so document it.", "Wherever the board funds below the study's recommendation, make that a deliberate decision. Disclose it to members and record it in the minutes with its rationale and projected consequence.")}
+
+Keep the study current. Update it on a regular cycle and whenever something changes the inventory: a completed roof or paving project, a new amenity, storm damage, or a sharp move in construction costs.
+
+Underfunding is the predictable failure. Holding assessments artificially low shifts cost onto future owners. It usually resurfaces as a special assessment, a loan, or deferred maintenance that damages property values. {ifThen(hasText(assn_type, "Condo"), "Under § 514B-148(e), the board may not exceed the total adopted operating budget by more than 20 percent without majority owner approval, except in an emergency. Before imposing an assessment under that subsection without owner approval, the board must adopt a resolution with written findings on why the expense was necessary and unforeseeable, and distribute it with the notice of assessment.")}
+
+Act on an informed basis. Review the current study, ask the preparer about assumptions we question, and record the basis for each year's contribution in the minutes. A reserve decision the board can explain is far more defensible than a number nobody can trace to a source.

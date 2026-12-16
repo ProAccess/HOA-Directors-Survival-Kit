@@ -636,6 +636,39 @@ button.button-default {
 	height: 100%;
 }
 
+/* Alerts scroll their message, not the header and action footer. */
+.modal[data-alert-dialog="true"] {
+	overflow: hidden !important;
+}
+
+.modal[data-alert-dialog="true"] .modal-dialog {
+	display: flex;
+	flex-direction: column;
+	max-height: calc(100vh - 8px) !important;
+	max-height: calc(100dvh - 8px) !important;
+	overflow: hidden !important;
+}
+
+.modal[data-alert-dialog="true"] .modal-content {
+	height: auto;
+	min-height: 0;
+	max-height: calc(100vh - 8px);
+	max-height: calc(100dvh - 8px);
+	overflow: hidden !important;
+}
+
+.modal[data-alert-dialog="true"] .modal-header,
+.modal[data-alert-dialog="true"] .modal-footer {
+	flex: 0 0 auto;
+}
+
+.modal[data-alert-dialog="true"] .modal-body {
+	min-height: 0 !important;
+	overflow: auto !important;
+	overscroll-behavior: contain;
+	overflow-wrap: anywhere;
+}
+
 /* Modal and dialog footer styling */
 .modal-footer,
 .dialog-footer {
@@ -727,10 +760,11 @@ button.button-default {
 	margin: 0px 0px 25px 0px;
 	padding-bottom: 0px;
 	display: grid;
+	grid-template-columns: 66px minmax(0, 1fr);
 	grid-template-areas:
-		'header header header header header header'
-		'left main main main main main'
-		'left legal legal legal legal legal';
+		'header header'
+		'left main'
+		'left legal';
 	/*gap: 10px;*/
 	background-color: white;
 	border-bottom: #183F71 solid 1px;
@@ -745,6 +779,10 @@ button.button-default {
 
 .pub-header {
 	grid-area: header;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	grid-template-areas: 'title actions' 'subtitle actions' 'author author';
+	gap: 4px 10px;
 	color: white;
 	/*margin: 0px 0px 10px 0px;*/
 	padding: 0px 0px;
@@ -753,9 +791,9 @@ button.button-default {
 }
 
 .pub-author {
-	/*grid-area: header;*/
-	width: 200px;
-	float:right;
+	grid-area: author;
+	min-width: 0;
+	overflow-wrap: anywhere;
 	text-align: right;
 	font-size: .8rem;
 	font-weight: 400;
@@ -764,11 +802,52 @@ button.button-default {
 	padding: 0px 0px;
 }
 
+.pub-actions {
+	grid-area: actions;
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+	text-align: right;
+	align-self: start;
+}
+
+.pub-actions label {
+	margin: 0;
+	font-size: .8rem;
+	white-space: nowrap;
+}
+
+.pub-actions .dialog-button.publication-create-button,
+.pub-actions .dialog-button.publication-download-button {
+	background: var(--btn-bg, #e8eef7) !important;
+	color: var(--btn-text, #183F71) !important;
+	border: 1px solid var(--btn-text, #183F71);
+	margin: 0;
+	padding: 4px 8px;
+	font-size: .8rem;
+	font-weight: 600;
+	line-height: 1.25;
+	display: inline-block;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.pub-actions .dialog-button.publication-create-button:hover:not(:disabled),
+.pub-actions .dialog-button.publication-create-button:focus-visible,
+.pub-actions .dialog-button.publication-download-button:hover,
+.pub-actions .dialog-button.publication-download-button:focus-visible {
+	background: var(--btn-hover-bg, #7fbbff) !important;
+	color: var(--btn-text, #183F71) !important;
+}
+
 .pub-title {
 	width:auto;
-	grid-area: header;
+	grid-area: title;
+	min-width: 0;
+	overflow-wrap: anywhere;
 	font-size: 1.25rem;
-	line-height: 1.3rem;
+	line-height: 1.2;
 	font-weight: 600;
 	/*color: white;*/
 	margin: 0px 0px;
@@ -777,38 +856,36 @@ button.button-default {
 
 .pub-subtitle {
 	width: auto;
-	grid-area: header;
+	grid-area: subtitle;
+	min-width: 0;
+	overflow-wrap: anywhere;
 	font-size: 1rem;
-	line-height: 1.2rem;
+	line-height: 1.25;
 	font-weight: 600;
 	/*color: white;*/
-	margin: 0px 10px;
+	margin: 0;
 	padding: 0px 0px;
 }
 
-.pub-select {
-	grid-area: left;
-	float: left;
-	width: 45px;
-	height: 100%;
-	margin: 0px 10px 0px 0px;
-	padding: 0px 0px 0px 0px;
-	font-size: 1rem;
-	font-weight: 600;
-	text-align: center;
-	color: white;
-	border-right: 1px inset #fff;
+@media (max-width: 1199px) {
+	.b-container.create-documents-layout {
+		margin: 0 15px;
+	}
 }
 
-.pub-checkbox {
-	font-size: 1.5rem;
-	font-weight: 600;
-	text-align: center;
-	color: white;
+@media (max-width: 767px) {
+	.b-container.create-documents-layout {
+		margin: 0 5px;
+	}
+
+	.pub-header {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas: 'actions' 'title' 'subtitle' 'author';
+	}
 }
 
 .pub-examples {
-	float: left;
+	grid-area: left;
 	width: 55px;
 	height: 90%;
 	margin: 5px 5px 5px 0px;
@@ -849,6 +926,21 @@ button.button-default {
 	font-size: .7rem;
 	font-weight: 400;
 	line-height: 1.1rem;
+}
+
+.normal-mode .pub-description {
+	display: flow-root;
+}
+
+.normal-mode .pub-cover-thumbnail {
+	float: left;
+	width: 100px;
+	max-width: 100%;
+	height: auto;
+	margin: 0 14px 10px 0;
+	background: white;
+	border: 1px solid #d0d7e0;
+	box-shadow: 4px 6px 5px rgba(0, 0, 0, .14);
 }
 
 .invisible_record {

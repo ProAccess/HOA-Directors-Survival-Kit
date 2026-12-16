@@ -1,0 +1,13 @@
+Rules should be enforced uniformly and in good faith. Selective, arbitrary, or capricious enforcement can undermine legal enforceability, increase dispute risk, and expose our association to claims of unfair treatment.
+
+Consistent enforcement also aligns with the standard California law expects of our directors. Under Corporations Code §7231, each director must act in good faith, in a manner the director believes to be in the best interests of the corporation, and with the care an ordinarily prudent person would use under similar circumstances. Courts extend meaningful deference to board decisions made this way. In *Lamden v. La Jolla Shores Clubdominium Homeowners Assn.* (1999) 21 Cal.4th 249, the California Supreme Court held that where a duly constituted board exercises discretion within the scope of its authority, and acts in good faith, upon reasonable investigation, and in the best interests of the community, courts should defer to that judgment. Even-handed, well-documented enforcement is how we earn that deference; erratic or discriminatory enforcement forfeits it.
+
+A few practices help keep our enforcement consistent and defensible:
+
+- Apply the same standards to every member and every home, regardless of personal relationships or board turnover.
+- Follow the notice-and-hearing procedures required before imposing discipline or monetary charges. Civil Code §5855 requires that, before the board meets to consider discipline or a related monetary charge, the member receive written notice at least 10 days beforehand explaining the basis for the proposed action, the date, time, and place of the meeting, an invitation to attend, and the opportunity to be heard, with the board's decision then delivered in writing within 15 days.
+- Meet in executive session when considering member discipline, as permitted under Civil Code §4935, to protect member privacy.
+- Where our governing documents require approval before a member alters a separate interest or the common area, apply architectural standards consistently and follow the fair, reasonable, and good-faith review procedures required by Civil Code §4765.
+- Keep clear records of violations, notices, hearings, and outcomes so our enforcement history shows a pattern of equal treatment.
+
+Uniform enforcement is not about being rigid or unkind. It is about treating neighbors fairly, protecting community property values, and ensuring that when a rule truly needs to be enforced, it will hold up.

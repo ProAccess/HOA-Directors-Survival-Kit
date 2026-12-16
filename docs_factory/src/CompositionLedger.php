@@ -5,7 +5,7 @@ namespace HOAKit;
 /**
  * CompositionLedger — Phase 1 of the composition tier.
  *
- * contextTopic() resolves to a sentinel comment instead of content while the
+ * adaptiveTopic() resolves to a sentinel comment instead of content while the
  * generation pass loop runs. Once the document settles, every sentinel sits in
  * its true final position, which is the only point where entry adjacency can be
  * measured. This class owns that run-scoped store, the prescan artifact, and the
@@ -186,6 +186,36 @@ class CompositionLedger
         return $this->baseDir() . 'screening_' . $this->runId . '.json';
     }
 
+    public function settledMarkdownPath(): string
+    {
+        return $this->baseDir() . 'settled_' . $this->runId . '.md';
+    }
+
+    public function optimizedMarkdownPath(): string
+    {
+        return $this->baseDir() . 'optimized_' . $this->runId . '.md';
+    }
+    public function debugDiffPath(): string
+    {
+        return $this->baseDir() . 'composition_diff_' . $this->runId . '.diff';
+    }
+
+    public function writeSettledMarkdown(string $markdown): bool
+    {
+        $dir = $this->baseDir();
+        if (!is_dir($dir) && !@mkdir($dir, 0777, true) && !is_dir($dir)) {
+            return false;
+        }
+        return @file_put_contents($this->settledMarkdownPath(), $markdown) !== false;
+    }
+
+    public function readSettledMarkdown(): string
+    {
+        return is_file($this->settledMarkdownPath())
+            ? (string)@file_get_contents($this->settledMarkdownPath())
+            : '';
+    }
+
     public function readStore(): array
     {
         $path = $this->storePath();
@@ -243,6 +273,41 @@ class CompositionLedger
 
         return rtrim((string)$path_userfiles, '/') . '/' . $this->assnId
             . '/documents/' . $this->docFolder . '/.composition/';
+    }
+
+    private function reportsDir(): string
+    {
+        return dirname($this->baseDir()) . '/reports/';
+    }
+
+    /**
+     * Deletes this document folder's composition files older than the given ages (in
+     * days; 0 or less keeps them). Only files named like a run's own output are touched,
+     * and the current run's files are always kept. Returns the number deleted.
+     */
+    public function pruneExpired(int $workingFilesDays, int $reportsDays): int
+    {
+        $deleted = 0;
+        $sweeps = [
+            [$this->baseDir(), '/^(entries|prescan|screening|settled|optimized|composition_diff|progress)_.+\.(json|md|diff)$/', $workingFilesDays],
+            [$this->reportsDir(), '/^Report_Composition(_Rewrite_Effects)?-.+\.md$/', $reportsDays],
+        ];
+        foreach ($sweeps as [$dir, $pattern, $days]) {
+            if ($days <= 0 || !is_dir($dir)) {
+                continue;
+            }
+            $cutoff = time() - $days * 86400;
+            foreach (scandir($dir) ?: [] as $name) {
+                $path = $dir . $name;
+                if (!preg_match($pattern, $name) || str_contains($name, $this->runId) || is_link($path) || !is_file($path)) {
+                    continue;
+                }
+                if ((@filemtime($path) ?: PHP_INT_MAX) < $cutoff && @unlink($path)) {
+                    $deleted++;
+                }
+            }
+        }
+        return $deleted;
     }
 
     /** Read-modify-write under an exclusive lock; entries arrive across separate requests. */

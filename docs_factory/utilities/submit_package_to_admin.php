@@ -10,6 +10,8 @@ ob_start();
 set_time_limit(180);
 
 session_start();
+require_once __DIR__ . '/request_context.php';
+initializeHoaRequestContext();
 
 header('Content-Type: application/json');
 
@@ -20,7 +22,7 @@ if (!isset($_SESSION['login']) || empty($_SESSION['login'])) {
     exit;
 }
 
-if (!isset($_SESSION['is_author_mode']) || !$_SESSION['is_author_mode']) {
+if (!hoaIsAuthorMode()) {
     ob_end_clean();
     http_response_code(403);
     echo json_encode(['success' => false, 'message' => 'Author mode required']);
@@ -28,6 +30,7 @@ if (!isset($_SESSION['is_author_mode']) || !$_SESSION['is_author_mode']) {
 }
 
 require_once(__DIR__ . '/../config.php');
+require_once(__DIR__ . '/email.php'); // send_app_email() helper
 
 ob_end_clean();
 
@@ -49,10 +52,21 @@ try {
     }
 
     $fullZipPath = $zipPath;
+    require_once __DIR__ . '/publication_retirement.php';
+    guardCatalogWritePaths([$fullZipPath, rtrim($path_authorfiles, '/') . '/' . (int)($_SESSION['author_id'] ?? $_SESSION['uid'] ?? 0) . '/templates/' . $templateName], $path_authorfiles);
     if (!is_file($fullZipPath)) {
         echo json_encode(['success' => false, 'message' => 'Zip file not found']);
         exit;
     }
+    require_once __DIR__ . '/shared_content.php';
+    $authorId = (int)($_SESSION['author_id'] ?? $_SESSION['uid'] ?? 0);
+    $templatePath = catalogRetirementFolder($path_authorfiles, $authorId, $templateName);
+    $packageName = $authorId . '_' . $templateName;
+    $expectedZip = $templatePath . '/' . $packageName . '.zip';
+    if (is_link($fullZipPath) || realpath($fullZipPath) !== realpath($expectedZip)) {
+        throw new RuntimeException('The selected ZIP is not this template’s package. Package the template again.');
+    }
+    sharedContentAssertPackageCurrent($templatePath, $templatePath . '/' . $packageName, $expectedZip);
 
     $destination = $admin_email;
     $subject = 'SUBMISSION: ' . $templateName . '; ' . $authorEmail;
@@ -90,7 +104,7 @@ try {
     $message .= chunk_split(base64_encode($fileContents)) . "\r\n";
     $message .= "--{$boundary}--\r\n";
 
-    $success = mail($destination, $subject, $message, implode("\r\n", $headers));
+    $success = send_app_email($destination, $subject, $message, implode("\r\n", $headers));
 
     if ($success) {
         error_log('✅ Package submission email sent to admin: ' . $destination . ' template=' . $templateName . ' author=' . $authorEmail);

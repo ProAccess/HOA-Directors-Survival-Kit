@@ -18,6 +18,21 @@ if (file_exists($aiAutoloadPath)) {
     require_once $aiAutoloadPath;
 }
 
+/** After publication properties are saved or their dialog closes, removes cover-back sets no longer used. Never fails. */
+function pruneSupersededCoverBacks(string $publicationDir): void
+{
+    global $path_authorfiles;
+    require_once __DIR__ . '/publication_retirement.php';
+    guardCatalogWritePaths([$publicationDir . '/cover'], $path_authorfiles);
+    try {
+        if (!class_exists(\HOAKit\CoverPages::class)) return;
+        $deleted = \HOAKit\CoverPages::pruneUnusedBackOutputs($publicationDir);
+        if ($deleted) error_log('Removed superseded cover-back files in ' . $publicationDir . ': ' . implode(', ', $deleted));
+    } catch (Throwable $e) {
+        error_log('Cover-back cleanup skipped: ' . $e->getMessage());
+    }
+}
+
 function getPublicationAuthorFallbackFromUserRecord(string $fallback = ''): string
 {
     if (!isset($_SESSION['login']) || !$_SESSION['login']) {
@@ -32,25 +47,11 @@ function getPublicationAuthorFallbackFromUserRecord(string $fallback = ''): stri
     try {
         include_once(APP_ROOT . '/hoa_kit_db.php');
 
-        if (!isset($conn) || !($conn instanceof mysqli)) {
+        if (!class_exists(\HOAKit\Db::class)) {
             return $fallback;
         }
 
-        $stmt = $conn->prepare("SELECT name_first, name_last, prefix, suffix FROM user_info WHERE email_author = ?");
-        if (!$stmt) {
-            return $fallback;
-        }
-
-        $stmt->bind_param('s', $userEmail);
-        $stmt->execute();
-        $result = $stmt->get_result();
-        if (!$result || $result->num_rows === 0) {
-            $stmt->close();
-            return $fallback;
-        }
-
-        $userInfo = $result->fetch_assoc() ?: [];
-        $stmt->close();
+        $userInfo = \HOAKit\Db::fetchOne('SELECT name_first, name_last, prefix, suffix FROM user_info WHERE email_author = ?', [$userEmail]) ?? [];
 
         $parts = [];
         foreach (['prefix', 'name_first', 'name_last', 'suffix'] as $key) {
@@ -134,37 +135,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $pathFile = $_POST['pathFile'] ?? 'untitled';   // Posted filename includes local path, (to be added to $rel_pages_base_dir)
     $targetPathFile = $_POST['targetPathFile'] ?? ''; // Target path for moving files
 
-    // Keep backend mode aligned with explicit client mode flags for this request.
-    // This prevents accidental fallback to userfiles/documents when Author mode UI is active.
-    $parsePostedBool = function ($value) {
-        if (is_bool($value)) {
-            return $value;
-        }
-        $normalized = strtolower(trim((string)$value));
-        if (in_array($normalized, ['1', 'true', 'yes', 'on'], true)) {
-            return true;
-        }
-        if (in_array($normalized, ['0', 'false', 'no', 'off'], true)) {
-            return false;
-        }
-        return null;
-    };
-
-    $requestedAuthorMode = null;
-    if (array_key_exists('forceAuthorMode', $_POST)) {
-        $requestedAuthorMode = $parsePostedBool($_POST['forceAuthorMode']);
-    } elseif (array_key_exists('isAuthorMode', $_POST)) {
-        $requestedAuthorMode = $parsePostedBool($_POST['isAuthorMode']);
-    }
-
-    if ($requestedAuthorMode !== null) {
-        $_SESSION['is_author_mode'] = $requestedAuthorMode;
-        error_log("file_functions.php: synced session is_author_mode from request flag to " . ($requestedAuthorMode ? 'TRUE' : 'FALSE'));
-    }
-
-
-
-    cleanupTempFiles(); // Clean up any temporary files from previous actions
     if ($pathFile === 'undefined') {
         $pathFile = 'untitled'; // Default filename if not provided
     }
@@ -178,6 +148,45 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     $rel_pages_base_dir = getFileOperationBasePath($assn_ID); // Mode-aware base directory
     $user_publications_path = $rel_pages_base_dir; // Same as rel_pages_base_dir
+    require_once __DIR__ . '/publication_retirement.php';
+    $GLOBALS['catalog_file_request_read_only'] = in_array($action, [
+        'getFileList', 'openFile', 'getPublicationsManifestStatus', 'getPublicationsManifest',
+        'getPublicationRegistration', 'readDocumentReport', 'checkFileExists', 'getYamlData',
+        'getFileModTime', 'downloadFile', 'downloadAuthorFile', 'openAuthorFileForApp',
+        'checkFileSize', 'directoryExists', 'getUserInfo', 'checkPackageExists',
+        'getProfileList', 'loadProfile',
+    ], true);
+    // Cover every source/destination, including arrays used by bulk operations.
+    // Actual validated paths are checked again by validatePath below.
+    if (!$GLOBALS['catalog_file_request_read_only']) {
+        $retirementPaths = [];
+        $collectRetirementPaths = static function ($value, $key) use (&$retirementPaths, $rel_pages_base_dir): void {
+            if (is_scalar($value) && preg_match('/path|file|folder|directory|publication|template|parent/i', (string)$key)
+                && !preg_match('/content|data|profile|force|mode/i', (string)$key)) {
+                $value = (string)$value;
+                $retirementPaths[] = $rel_pages_base_dir . str_replace('templates/', '', ltrim(str_replace('..', '', $value), '/'));
+                if (str_starts_with($value, '/')) $retirementPaths[] = $value;
+            }
+        };
+        array_walk_recursive($_POST, $collectRetirementPaths);
+        guardCatalogWritePaths($retirementPaths, $path_authorfiles, hoaIsAuthorMode() ? (int)($_SESSION['author_id'] ?? $_SESSION['uid'] ?? 0) : 0);
+        // Template common/ folders hold managed copies of shared content. Authors change them only
+        // through the shared content library (templates/common_content) and Manage shared content.
+        if (hoaIsAuthorMode()) {
+            foreach ($retirementPaths as $retirementPath) {
+                $sharedCopy = sharedContentManagedCopyPath($rel_pages_base_dir, $retirementPath);
+                if ($sharedCopy !== null) {
+                    http_response_code(409);
+                    header('Content-Type: application/json');
+                    $message = 'Shared content copies in a template\'s common folder are managed for you. Edit '
+                        . ($sharedCopy === '' ? 'files in common_content' : 'common_content/' . $sharedCopy)
+                        . ' instead, then update the templates that use it.';
+                    echo json_encode(['success' => false, 'error' => $message, 'message' => $message]);
+                    exit;
+                }
+            }
+        }
+    }
 
     if ($pathFile !== "") { // If a path is provided
         $pathFile = validatePath($pathFile); // Validate the path to prevent directory traversal
@@ -194,6 +203,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
+    if (!$GLOBALS['catalog_file_request_read_only']) {
+        guardCatalogWritePaths([$rel_pages_base_dir . $pathFile], $path_authorfiles);
+    }
+
     // Ensure user's base documents directory exists
     if (!is_dir($rel_pages_base_dir)) {
         if (!mkdir($rel_pages_base_dir, 0777, true)) {
@@ -203,12 +216,112 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($action === 'saveAs') {
         header('Content-Type: application/json');
-        if (saveToFile($assn_ID, $rel_pages_base_dir . $pathFile, $content)) {
+        if (($_POST['createOnly'] ?? '') === 'true') {
+            if (!hoaIsAuthorMode() || rtrim($area_segment, '/') !== 'templates') {
+                http_response_code(403);
+                echo json_encode(['success' => false, 'error' => 'Create-only saves are available only in Author Mode.']);
+                exit;
+            }
+
+            $createPath = validatePath($pathFile);
+            $createFileName = basename($createPath);
+            if (!preg_match('/\.md$/i', $createFileName) || str_contains($createFileName, '#')
+                || str_starts_with($createFileName, '.')) {
+                http_response_code(400);
+                echo json_encode(['success' => false, 'error' => 'Create-only saves require a visible Markdown filename without # characters.']);
+                exit;
+            }
+            $createFullPath = $rel_pages_base_dir . $createPath;
+            $realBase = realpath($rel_pages_base_dir);
+            $realParent = realpath(dirname($createFullPath));
+            if ($realBase === false || $realParent === false || strpos($realParent, $realBase) !== 0) {
+                http_response_code(403);
+                echo json_encode(['success' => false, 'error' => 'Access denied: invalid file path.']);
+                exit;
+            }
+
+            $fileHandle = @fopen($createFullPath, 'x');
+            if ($fileHandle === false) {
+                http_response_code(file_exists($createFullPath) ? 409 : 500);
+                echo json_encode([
+                    'success' => false,
+                    'error' => file_exists($createFullPath)
+                        ? 'A file already exists at that path. Choose a different filename.'
+                        : 'Could not create the Markdown master.'
+                ]);
+                exit;
+            }
+
+            $bytesWritten = fwrite($fileHandle, $content);
+            $closed = fclose($fileHandle);
+            if ($bytesWritten !== strlen($content) || !$closed) {
+                @unlink($createFullPath);
+                http_response_code(500);
+                echo json_encode(['success' => false, 'error' => 'The Markdown master could not be written completely.']);
+                exit;
+            }
+
             echo json_encode(['success' => true]);
+            exit;
+        }
+        if (($_POST['testPublishTemporary'] ?? '') === 'true') {
+            try {
+                if (!hoaIsAuthorMode()) {
+                    throw new RuntimeException('Invalid Test Publish temporary file.');
+                }
+                writeTestPublishTemporary(dirname($rel_pages_base_dir . $pathFile), basename($pathFile), $content);
+                echo json_encode(['success' => true]);
+            } catch (RuntimeException $error) {
+                error_log('Test Publish temporary file: ' . $error->getMessage());
+                http_response_code(409);
+                echo json_encode(['success' => false, 'message' => $error->getMessage()]);
+            }
+            exit;
+        }
+        if (saveToFile($assn_ID, $rel_pages_base_dir . $pathFile, $content)) {
+            $response = ['success' => true];
+            $libraryPrefix = SHARED_CONTENT_LIBRARY_FOLDER . '/';
+            if (hoaIsAuthorMode() && str_starts_with($pathFile, $libraryPrefix)) {
+                try {
+                    $relative = sharedContentRelativePath(substr($pathFile, strlen($libraryPrefix)));
+                    $authorId = (int)($_SESSION['author_id'] ?? $_SESSION['uid'] ?? 0);
+                    $response['sharedPropagation'] = sharedContentPropagate($rel_pages_base_dir, $relative,
+                        static fn(string $folder) => assertCatalogTemplateWritable($authorId, $folder));
+                } catch (Throwable $e) {
+                    error_log('Shared content propagation after save failed: ' . $e->getMessage());
+                    $response['sharedPropagation'] = ['updated' => [], 'skipped' => [],
+                        'error' => 'The master was saved, but template copies could not be updated: ' . $e->getMessage()];
+                }
+            }
+            echo json_encode($response);
         } else {
             http_response_code(500);
             echo json_encode(['error' => 'Failed to save the file.']);
         }
+    } elseif ($action === 'publishPreparedOutput') {
+        header('Content-Type: application/json');
+        try {
+            $target = validatePath($targetPathFile);
+            if ($pathFile === '' || $target === ''
+                || dirname($pathFile) !== dirname($target)) {
+                throw new RuntimeException('Invalid publication output location.');
+            }
+            $format = strtolower(pathinfo($target, PATHINFO_EXTENSION));
+            $entryFile = null;
+            if (hoaIsAuthorMode() && in_array($format, ['pdf', 'docx'], true)) {
+                $entryFile = (string)($_POST['publicationEntryFile'] ?? '');
+                guardCatalogWritePaths([$rel_pages_base_dir . dirname($pathFile) . '/examples'], $path_authorfiles,
+                    (int)($_SESSION['author_id'] ?? $_SESSION['uid'] ?? 0));
+            }
+            replacePreparedPublishOutput($rel_pages_base_dir . dirname($pathFile), basename($pathFile), basename($target),
+                $entryFile, $rel_pages_base_dir);
+            echo json_encode(['success' => true]);
+        } catch (RuntimeException $error) {
+            error_log('Publication output: ' . $error->getMessage());
+            http_response_code(409);
+            echo json_encode(['success' => false, 'message' => $error->getMessage()]);
+        }
+        exit;
     } elseif ($action === 'getFileList') {
         $fullPath = $rel_pages_base_dir . $pathFile;
 
@@ -354,6 +467,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'entry_file' => (string)($pub['entry_file'] ?? ''),
                 'yaml_file' => (string)($pub['yaml_file'] ?? ''),
                 'type' => (string)($pub['type'] ?? ''),
+                'special_label' => (string)($pub['special_label'] ?? ''),
+                'special_description' => (string)($pub['special_description'] ?? ''),
                 'version' => (string)($pub['version'] ?? ''),
                 'last_published' => $pub['last_published'] ?? null,
             ];
@@ -578,6 +693,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $inputPath = $_POST['pathFile'] ?? '';
         $registerFlag = filter_var($_POST['registered'] ?? false, FILTER_VALIDATE_BOOLEAN);
         $labelInput = trim((string)($_POST['label'] ?? ''));
+        $typeInput = trim((string)($_POST['type'] ?? ''));
+
+        if ($registerFlag && $typeInput !== '' && !in_array($typeInput, PUBLICATION_TYPES, true)) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'Publication type must be publication, companion, or internal.']);
+            exit;
+        }
 
         if (empty($inputPath)) {
             echo json_encode(['success' => false, 'error' => 'Missing pathFile parameter.']);
@@ -587,6 +709,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $relativePath = validatePath(str_replace($area_segment, '', $inputPath));
         $entryFile = basename($relativePath);
         $templateDirRel = trim(dirname($relativePath), '/');
+        if (str_contains($entryFile, '#')) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'Publication filenames cannot contain # because the editor treats it as a URL fragment.']);
+            exit;
+        }
         if (!preg_match('/\.md$/i', $entryFile) || preg_match('/\.rmd$/i', $entryFile) || $entryFile === $untitledName || $templateDirRel === '' || $templateDirRel === '.') {
             echo json_encode(['success' => false, 'error' => 'Only saved markdown files inside a publication/template folder are eligible.']);
             exit;
@@ -603,9 +730,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $manifestPath = $templatePath . '/_publications.json';
         $manifest = loadPublicationsManifest($templatePath);
         if ($manifest === null) {
+            if (is_file($manifestPath)) {
+                http_response_code(409);
+                echo json_encode(['success' => false, 'error' => '_publications.json exists but is invalid. Repair it before registering another variant.']);
+                exit;
+            }
             $folderName = basename($templatePath);
             $manifest = [
-                'template_id' => preg_replace('/[^a-z0-9_]+/i', '_', strtolower((string)$folderName)),
+                'template_id' => deriveTemplateId((string)$folderName),
                 'template_label' => str_replace('_', ' ', (string)$folderName),
                 'template_description' => '',
                 'primary_publication' => '',
@@ -627,6 +759,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($registerFlag) {
             $label = $labelInput !== '' ? $labelInput : pathinfo($entryFile, PATHINFO_FILENAME);
             if ($existingIdx >= 0 && is_array($existingPub)) {
+                if ($typeInput !== '' && publicationType($existingPub) !== $typeInput) {
+                    http_response_code(409);
+                    echo json_encode(['success' => false, 'error' => 'This entry is already registered with a different publication type.']);
+                    exit;
+                }
                 if ($labelInput !== '') {
                     $manifest['publications'][$existingIdx]['label'] = $label;
                 }
@@ -648,10 +785,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $n++;
                 }
 
-                $manifest = addPublicationVariant($manifest, $candidateId, $label, $entryFile);
+                $manifest = addPublicationVariant($manifest, $candidateId, $label, $entryFile, '', $typeInput !== '' ? $typeInput : 'publication');
                 if (empty($manifest['primary_publication'])) {
                     $manifest['primary_publication'] = $candidateId;
                 }
+            }
+
+            $manifestValidation = validatePublicationsManifest($manifest);
+            if (!$manifestValidation['ok']) {
+                http_response_code(409);
+                echo json_encode([
+                    'success' => false,
+                    'error' => 'Cannot register this publication variant: ' . implode(' ', $manifestValidation['errors']),
+                ]);
+                exit;
             }
 
             if (!savePublicationsManifest($templatePath, $manifest)) {
@@ -717,7 +864,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         "output:\n  html_document:\n    toc: true\n  pdf_document:\n    toc: true\n" .
                         "---\n";
                 }
-                @file_put_contents($yamlFullPath, $yamlContent);
+                if (!createPublicationYamlFile($yamlFullPath, $yamlContent)) {
+                    http_response_code(500);
+                    echo json_encode([
+                        'success' => false,
+                        'registered' => true,
+                        'error' => 'The manifest entry was saved, but its YAML properties could not be created. No partial target YAML was published; retry the registration action after fixing the write problem.',
+                        'entry_file' => $entryFile,
+                        'yaml_file' => $yamlFile,
+                        'manifest_file' => basename($manifestPath),
+                    ]);
+                    exit;
+                }
             }
 
             echo json_encode([
@@ -811,6 +969,47 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         exit; // Stop script after handling action
 
+    } elseif ($action === 'readDocumentReport') {
+        // Composition/AI-optimization reports always live under userfiles/<assn>/documents/,
+        // regardless of whether the requesting session is currently in Author mode, so this
+        // action deliberately ignores getFileOperationBasePath()'s author/normal mode switch.
+        global $path_userfiles;
+        header('Content-Type: application/json');
+
+        if (!isset($_SESSION['user_type']) || (int)$_SESSION['user_type'] !== USER_TYPE_ADMIN) {
+            http_response_code(403);
+            echo json_encode(['error' => 'Access Denied: Admin access required.']);
+            exit;
+        }
+
+        $pathFile = validatePath($pathFile);
+        $reportsBaseDir = rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/documents/';
+        $filePath = $reportsBaseDir . $pathFile;
+
+        $realBaseDir = realpath($reportsBaseDir);
+        $realFileDir = realpath(dirname($filePath));
+        if (
+            $realBaseDir === false || $realFileDir === false || strpos($realFileDir, $realBaseDir) !== 0
+            || strpos($pathFile, '/reports/') === false || substr($pathFile, -3) !== '.md'
+        ) {
+            http_response_code(403);
+            echo json_encode(['error' => 'Access Denied: Path is outside allowed directory.']);
+            exit;
+        }
+
+        if (file_exists($filePath) && is_readable($filePath)) {
+            $content = file_get_contents($filePath);
+            if ($content === false) {
+                http_response_code(500);
+                echo json_encode(['error' => 'Failed to read file content.']);
+            } else {
+                echo json_encode(['content' => $content, 'error' => null]);
+            }
+        } else {
+            http_response_code(404);
+            echo json_encode(['error' => 'File not found or not readable.']);
+        }
+        exit;
     } elseif ($action === 'renameFile') {
         $oldPathFile = $pathFile ?? '';
         $newFileName = $_POST['newFileName'] ?? '';
@@ -1269,7 +1468,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ]);
 
         $started = microtime(true);
-        $raw = curl_exec($ch);
+        $raw = \HOAKit\AI\AuditedProviderTransport::execute($ch, 'models', '', 'provider_probe');
         $elapsedMs = (int)round((microtime(true) - $started) * 1000);
 
         if ($raw === false) {
@@ -1512,7 +1711,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         $authorLegalBase = $authorIdForLegal ? rtrim(getAuthorfilesLegalPackagesPath($authorIdForLegal), '/') : '';
         $legalResolver = new \HOAKit\LegalPackageResolver($authorLegalBase, APP_ROOT . '/docs_factory/gendocs/legal_packages');
-        $baseContent = $legalResolver->content($topicKey, $jurisdictionKey, 'insert');
+        $baseContent = $legalResolver->content($topicKey, $jurisdictionKey);
         if (trim((string)$baseContent) === '') {
             echo json_encode(['success' => false, 'error' => 'No base content found for selected topic.']);
             exit;
@@ -1767,7 +1966,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         $authorLegalBase = $authorIdForLegal ? rtrim(getAuthorfilesLegalPackagesPath($authorIdForLegal), '/') : '';
         $legalResolver = new \HOAKit\LegalPackageResolver($authorLegalBase, APP_ROOT . '/docs_factory/gendocs/legal_packages');
-        $baseContent = $legalResolver->content($topicKey, $jurisdictionKey, 'insert');
+        $baseContent = $legalResolver->content($topicKey, $jurisdictionKey);
         if (trim((string)$baseContent) === '') {
             echo json_encode(['success' => true, 'has_cache' => false, 'source' => '', 'topic_key' => $topicKey, 'content' => '', 'updated_at' => null]);
             exit;
@@ -2170,7 +2369,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'started_at' => date('c'),
             ]);
 
-            $baseContent = $legalResolver->content($topicKey, $jurisdictionKey, 'insert');
+            $baseContent = $legalResolver->content($topicKey, $jurisdictionKey);
             if (trim($baseContent) === '') {
                 error_log("⚠️  Topic {$topicKey} has no base content");
                 $errors[] = $topicKey;
@@ -3033,7 +3232,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $assn_ID = $_POST['assn_ID'] ?? null;
 
         // Check if we're in Author Mode (from session)
-        $isAuthorMode = isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'] === true;
+        $isAuthorMode = hoaIsAuthorMode();
 
         // Debug logging
         error_log("🔍 getProfileList: assn_ID = " . ($assn_ID ?? 'NULL'));
@@ -3114,7 +3313,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $filename = $_POST['filename'] ?? null;
 
         // Check if we're in Author Mode (from session)
-        $isAuthorMode = isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'] === true;
+        $isAuthorMode = hoaIsAuthorMode();
 
         header('Content-Type: application/json');
 
@@ -3180,7 +3379,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 throw new Exception('No valid profile data found');
             }
 
-            echo json_encode(['success' => true, 'profileData' => $profileData]);
+            echo json_encode(['success' => true, 'profileData' => $profileData, 'savedAt' => filemtime($profilePath)]);
         } catch (Exception $e) {
             error_log("Error loading profile: " . $e->getMessage());
             http_response_code(500);
@@ -3194,7 +3393,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $profileData = $_POST['profileData'] ?? null;
 
         // Check if we're in Author Mode (from session)
-        $isAuthorMode = isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'] === true;
+        $isAuthorMode = hoaIsAuthorMode();
 
         header('Content-Type: application/json');
 
@@ -3359,55 +3558,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $file_size_val = $file_size ? (float)$file_size : null;
 
             // Insert into published table
-            $stmt = $conn->prepare("
-                INSERT INTO published (
+            $download_id = \HOAKit\Db::insertGetId(
+                "INSERT INTO published (
                     user_id, pub_id, pub_title, pub_category, assn_id, 
                     author_id, origin, output_format, download_date, 
                     file_size, ip_address
-                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW(), ?, ?)
-            ");
-
-            $stmt->bind_param(
-                "iisssissds",
-                $user_id,
-                $pub_id_val,
-                $pub_title,
-                $pub_category,
-                $assn_id,
-                $author_id_val,
-                $origin,
-                $output_format,
-                $file_size_val,
-                $ip_address
+                ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, NOW(), ?, ?)",
+                [$user_id, $pub_id_val, $pub_title, $pub_category, $assn_id, $author_id_val, $origin, $output_format, $file_size_val, $ip_address]
             );
 
-            if ($stmt->execute()) {
-                $download_id = $stmt->insert_id;
-
-                // Update associations table last_activity and total_downloads if assn_id exists
-                if (!empty($assn_id)) {
-                    $updateStmt = $conn->prepare("
-                        INSERT INTO associations (assn_id, assn_name, last_activity, total_downloads)
-                        VALUES (?, 'Unknown', NOW(), 1)
-                        ON DUPLICATE KEY UPDATE 
-                            last_activity = NOW(),
-                            total_downloads = total_downloads + 1
-                    ");
-                    $updateStmt->bind_param("s", $assn_id);
-                    $updateStmt->execute();
-                    $updateStmt->close();
-                }
-
-                echo json_encode([
-                    'success' => true,
-                    'download_id' => $download_id,
-                    'message' => 'Download recorded successfully'
-                ]);
-            } else {
-                throw new Exception('Failed to insert download record: ' . $stmt->error);
+            // Update associations table last_activity and total_downloads if assn_id exists
+            if (!empty($assn_id)) {
+                \HOAKit\Db::execute(
+                    "INSERT INTO associations (assn_id, assn_name, last_activity, total_downloads)
+                     VALUES (?, 'Unknown', NOW(), 1)
+                     ON DUPLICATE KEY UPDATE 
+                         last_activity = NOW(),
+                         total_downloads = total_downloads + 1",
+                    [$assn_id]
+                );
             }
 
-            $stmt->close();
+            echo json_encode([
+                'success' => true,
+                'download_id' => $download_id,
+                'message' => 'Download recorded successfully'
+            ]);
         } catch (Exception $e) {
             error_log("recordDownload error: " . $e->getMessage());
             http_response_code(500);
@@ -3600,15 +3776,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         exit;
     } elseif ($action === 'copyTemplateDirectory') {
-        // Copy entire template directory to user's document area
-        $templateFolderName = $_POST['templateFolderName'] ?? null; // e.g., "Directors_Handbook"
+        // Copy a catalog template folder into the user's document area
+        $templateFolderName = $_POST['templateFolderName'] ?? null; // Catalog folder, e.g., "Directors_Handbook"
+        $destinationFolderName = $_POST['destinationFolderName'] ?? null; // Named for the entry file
         $authorId = $_POST['authorId'] ?? null;
         $overwrite = isset($_POST['overwrite']) && $_POST['overwrite'] === 'true';
 
         header('Content-Type: application/json');
 
-        if (!$assn_ID || !$templateFolderName || !$authorId) {
+        if (!$assn_ID || !$templateFolderName || !$destinationFolderName || !$authorId) {
             echo json_encode(['success' => false, 'message' => 'Missing required parameters for template directory copy.']);
+            exit;
+        }
+
+        $isSafeFolder = static fn(string $name): bool => basename($name) === $name && $name[0] !== '.';
+        if (!$isSafeFolder($templateFolderName) || !$isSafeFolder($destinationFolderName) || !ctype_digit((string)$authorId)) {
+            echo json_encode(['success' => false, 'message' => 'Invalid template or document folder name.']);
             exit;
         }
 
@@ -3617,7 +3800,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $sourcePath = APP_ROOT . '/docs_factory/publications/authors/' . $authorId . '/templates/' . $templateFolderName;
 
             // Destination: user's documents area
-            $destinationPath = $rel_pages_base_dir . $templateFolderName;
+            $destinationPath = $rel_pages_base_dir . $destinationFolderName;
 
             // Validate source exists
             if (!is_dir($sourcePath)) {
@@ -3642,7 +3825,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     deleteDirectory($destinationPath);
                 }
 
-                copyDirectory($sourcePath, $destinationPath);
+                copyDirectory($sourcePath, $destinationPath, true);
             } finally {
                 $strayOutput = trim((string)ob_get_clean());
             }
@@ -3653,14 +3836,40 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             echo json_encode([
                 'success' => true,
                 'message' => 'Template directory copied successfully.',
-                'folderName' => $templateFolderName
+                'folderName' => $destinationFolderName
             ]);
         } catch (Exception $e) {
             echo json_encode(['success' => false, 'message' => 'Error copying template directory: ' . $e->getMessage()]);
         }
         exit;
-    } elseif ($action === 'getYamlData') {
+    } elseif ($action === 'getYamlData' || $action === 'initializeYamlData') {
         $yamlFileRelativePath = $_POST['yamlFileRelativePath'] ?? '';
+        if (!empty($_POST['publicationEntryPath'])) {
+            $entryRelative = preg_replace('#^(?:templates|documents)/#', '', (string)$_POST['publicationEntryPath']);
+            $entryPath = realpath($rel_pages_base_dir . validatePath($entryRelative));
+            $workspaceRoot = realpath($rel_pages_base_dir);
+            if (!$workspaceRoot || !$entryPath || !str_starts_with($entryPath, $workspaceRoot . '/') || !is_file($entryPath)) {
+                echo json_encode(['success' => false, 'message' => 'Publication entry is outside the current workspace or unavailable.']);
+                exit;
+            }
+            $manifest = loadPublicationsManifest(dirname($entryPath));
+            if (($manifest === null && is_file(dirname($entryPath) . '/_publications.json')) ||
+                ($manifest !== null && !validatePublicationsManifest($manifest)['ok'])) {
+                error_log('getYamlData: invalid publication manifest for ' . $entryRelative);
+                echo json_encode(['success' => false, 'message' => 'The publication manifest is invalid. Repair it before testing or generating this publication.']);
+                exit;
+            }
+            if ($manifest) {
+                $publications = getPublicationsFromManifest($manifest);
+                $chosen = $publications[$manifest['primary_publication'] ?? ''] ?? null;
+                foreach ($publications as $publication) {
+                    if (($publication['entry_file'] ?? '') === basename($entryPath)) $chosen = $publication;
+                }
+                if ($chosen && isset($chosen['yaml_file'])) {
+                    $yamlFileRelativePath = dirname($entryRelative) . '/' . $chosen['yaml_file'];
+                }
+            }
+        }
         $publicationTitle = $_POST['publicationTitle'] ?? 'Default Title';
         $publicationSubtitle = $_POST['publicationSubtitle'] ?? '';
         $publicationAuthor = $_POST['publicationAuthor'] ?? '';
@@ -3673,11 +3882,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         header('Content-Type: application/json');
         if (empty($yamlFileRelativePath) || empty($assn_ID)) {
-            echo json_encode(['success' => false, 'message' => 'Missing parameters for getYamlData.']);
+            echo json_encode(['success' => false, 'message' => 'Missing parameters for ' . $action . '.']);
             exit;
         }
 
         $fullYamlPath = $rel_pages_base_dir . validatePath($yamlFileRelativePath);
+        $yamlDir = dirname($fullYamlPath);
+        if (!is_dir($yamlDir)) {
+            echo json_encode(['success' => false, 'message' => 'Publication folder not found. Select an existing publication or create one first.']);
+            exit;
+        }
         $templatePath = __DIR__ . '/../gendocs/R_header.yaml'; // More robust path
         $is_template = false;
         $yamlContent = '';
@@ -3693,7 +3907,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Convert format:parameter to format.parameter
             //$yamlContent = convert_format_indicators($yamlContent);
         } else {
-            // File doesn't exist, create it from the template
+            // Reads return defaults in memory; only explicit initialization persists them.
             if (!file_exists($templatePath)) {
                 echo json_encode(['success' => false, 'message' => 'YAML template file not found.']);
                 exit;
@@ -3715,14 +3929,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $templateContent
             );
 
-            // Ensure the directory exists before writing
-            $yamlDir = dirname($fullYamlPath);
-            if (!is_dir($yamlDir)) {
-                mkdir($yamlDir, 0777, true);
-            }
-
-            // Save the new YAML file
-            if (file_put_contents($fullYamlPath, $yamlContent) === false) {
+            if ($action === 'initializeYamlData' && file_put_contents($fullYamlPath, $yamlContent) === false) {
                 echo json_encode(['success' => false, 'message' => 'Could not write new YAML file.']);
                 exit;
             }
@@ -3751,9 +3958,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'success' => true,
             'data' => $yamlContent,
             'is_template' => $is_template,
+            'persisted' => !$is_template || $action === 'initializeYamlData',
+            'yaml_relative_path' => $yamlFileRelativePath,
             'yaml_content' => $yamlContent, // For compatibility with some client-side logic
             'author_hint' => $authorHint ?? ''
         ]);
+        exit;
+    } elseif ($action === 'resolveTemplateSettings') {
+        header('Content-Type: application/json');
+        header('Cache-Control: no-store');
+        try {
+            if (empty($_SESSION['login'])) throw new RuntimeException('Sign in to resolve publication settings.');
+            $yamlPath = \HOAKit\TemplateSettings::workspaceYaml(
+                $rel_pages_base_dir, (string)($_POST['yamlFileRelativePath'] ?? ''), false
+            );
+            $profile = json_decode((string)($_POST['profile'] ?? '{}'), true, 32, JSON_THROW_ON_ERROR);
+            if (!is_array($profile)) throw new InvalidArgumentException('Invalid settings profile inputs.');
+            $resolved = (new \HOAKit\TemplateSettings())->resolve(
+                dirname($yamlPath), is_file($yamlPath) ? \HOAKit\TemplateSettings::readYaml($yamlPath) : [], $profile
+            );
+            echo json_encode(['success' => true, 'available' => $resolved !== null,
+                'values' => $resolved['values'] ?? []], JSON_THROW_ON_ERROR);
+        } catch (Throwable $e) {
+            error_log('resolveTemplateSettings: ' . $e->getMessage());
+            http_response_code(422);
+            echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+        }
         exit;
     } elseif ($action === 'saveYamlData') {
         $yamlPathFileRelative = $_POST['yamlPathFile'] ?? '';
@@ -3776,24 +4006,58 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         //$yamlContent = convert_format_indicators($yamlContent);
 
         $fullYamlPath = $rel_pages_base_dir . validatePath($yamlPathFileRelative);
-        $fullYamlPath = $rel_pages_base_dir . validatePath($yamlPathFileRelative);
         $yamlDir = dirname($fullYamlPath);
 
+        if (!is_dir($yamlDir)) {
+            http_response_code(404);
+            echo json_encode(['success' => false, 'message' => 'Publication folder not found. YAML changes were not saved.']);
+            exit;
+        }
         if (strpos(realpath($yamlDir), realpath($rel_pages_base_dir)) !== 0) {
             http_response_code(403);
             echo json_encode(['success' => false, 'message' => 'Access Denied: YAML path outside allowed directory.']);
             exit;
         }
-        if (!is_dir($yamlDir)) { // Should exist if _YAML.yaml was created, but good check
-            mkdir($yamlDir, 0777, true);
+        try {
+            $settingsService = new \HOAKit\TemplateSettings();
+            if (\HOAKit\TemplateSettings::usesSettings($fullYamlPath, $yamlContent)) {
+                $fullYamlPath = \HOAKit\TemplateSettings::workspaceYaml($rel_pages_base_dir, $yamlPathFileRelative);
+                $settingsService->saveValidated($fullYamlPath, $yamlContent, [], hoaIsAuthorMode(),
+                    $_POST['templateSettingsYamlRevision'] ?? null, $_POST['templateSettingsDefinitionRevision'] ?? null,
+                    static fn() => \HOAKit\TemplateSettings::atomicWrite($fullYamlPath, $yamlContent));
+                echo json_encode(['success' => true, 'message' => 'YAML data saved.']);
+                exit;
+            }
+        } catch (Throwable $e) {
+            error_log('saveYamlData template settings: ' . $e->getMessage());
+            echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+            exit;
         }
-
         if (file_put_contents($fullYamlPath, $yamlContent) !== false) {
             echo json_encode(['success' => true, 'message' => 'YAML data saved.']);
         } else {
             http_response_code(500);
             echo json_encode(['success' => false, 'message' => 'Failed to save YAML data.']);
         }
+        exit;
+    } elseif ($action === 'pruneCoverBacks') { // Publication Properties closed: remove back-cover sets its YAML does not use
+        $yamlFileRelativePath = $_POST['yamlFileRelativePath'] ?? null;
+        if ($yamlFileRelativePath) {
+            $yamlFileRelativePath = str_replace($area_segment, "", $yamlFileRelativePath);
+        }
+        header('Content-Type: application/json');
+        if (!$assn_ID || !$yamlFileRelativePath) {
+            echo json_encode(['success' => false, 'message' => 'Missing parameters for pruneCoverBacks.']);
+            exit;
+        }
+        $publicationDir = realpath(dirname($rel_pages_base_dir . validatePath($yamlFileRelativePath)));
+        $baseDir = realpath($rel_pages_base_dir);
+        if ($publicationDir === false || $baseDir === false || !str_starts_with($publicationDir, rtrim($baseDir, '/') . '/')) {
+            echo json_encode(['success' => false, 'message' => 'Access Denied: publication path is outside the allowed directory.']);
+            exit;
+        }
+        pruneSupersededCoverBacks($publicationDir);
+        echo json_encode(['success' => true]);
         exit;
     } elseif ($action === 'saveYamlString') { // This action saves a YAML string to a file
         $yamlFileRelativePath = $_POST['yamlFileRelativePath'] ?? null;
@@ -3824,12 +4088,200 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
 
+        try {
+            $settingsService = new \HOAKit\TemplateSettings();
+            if (\HOAKit\TemplateSettings::usesSettings($fullYamlPath, $yamlContentString)) {
+                $fullYamlPath = \HOAKit\TemplateSettings::workspaceYaml($rel_pages_base_dir, $yamlFileRelativePath);
+                $isSettingsAuthor = hoaIsAuthorMode();
+                $expectedYaml = $_POST['templateSettingsYamlRevision'] ?? null;
+                $expectedDefinition = $_POST['templateSettingsDefinitionRevision'] ?? null;
+                $profile = json_decode((string)($_POST['templateSettingsProfile'] ?? '{}'), true, 32, JSON_THROW_ON_ERROR);
+                if (!is_array($profile)) throw new InvalidArgumentException('Invalid settings profile inputs.');
+                $result = $settingsService->saveValidated($fullYamlPath, $yamlContentString, $profile, $isSettingsAuthor,
+                    $expectedYaml, $expectedDefinition,
+                    function () use ($fullYamlPath, $isSettingsAuthor, $yamlContentString) {
+                        if (isset($_POST['specialPublicationSettings'])) {
+                            if (!$isSettingsAuthor) throw new RuntimeException('Only authors can change Special template settings.');
+                            $special = json_decode($_POST['specialPublicationSettings'], true, 32, JSON_THROW_ON_ERROR);
+                            if (!is_array($special)) throw new InvalidArgumentException('Invalid Special template settings.');
+                            $publication = savePublicationPropertiesWithSpecial(dirname($fullYamlPath),
+                                (string)($_POST['publicationEntryFile'] ?? ''), basename($fullYamlPath), $yamlContentString, $special);
+                            return ['publication' => $publication];
+                        }
+                        \HOAKit\TemplateSettings::atomicWrite($fullYamlPath, $yamlContentString);
+                        return [];
+                    });
+                pruneSupersededCoverBacks(dirname($fullYamlPath));
+                echo json_encode(['success' => true, 'message' => 'Publication properties saved.'] + $result);
+                exit;
+            }
+        } catch (Throwable $e) {
+            error_log('saveYamlString template settings: ' . $e->getMessage());
+            echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+            exit;
+        }
+
+        if (isset($_POST['specialPublicationSettings'])) {
+            if (!hoaIsAuthorMode()) {
+                echo json_encode(['success' => false, 'message' => 'Only authors can change Special template settings.']);
+                exit;
+            }
+            try {
+                $settings = json_decode($_POST['specialPublicationSettings'], true, 512, JSON_THROW_ON_ERROR);
+                if (!is_array($settings)) {
+                    throw new InvalidArgumentException('Invalid Special template settings.');
+                }
+                $publication = savePublicationPropertiesWithSpecial(
+                    dirname($fullYamlPath),
+                    (string)($_POST['publicationEntryFile'] ?? ''),
+                    basename($fullYamlPath),
+                    $yamlContentString,
+                    $settings
+                );
+                pruneSupersededCoverBacks(dirname($fullYamlPath));
+                echo json_encode(['success' => true, 'message' => 'Publication properties saved.', 'publication' => $publication]);
+            } catch (Exception $e) {
+                error_log('saveYamlString Special settings: ' . $e->getMessage());
+                echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+            }
+            exit;
+        }
+
         // This is the key fix: file_put_contents() by default overwrites the file.
         // This prevents the creation of a multi-document YAML stream.
         if (file_put_contents($fullYamlPath, $yamlContentString) !== false) {
+            pruneSupersededCoverBacks(dirname($fullYamlPath));
             echo json_encode(['success' => true, 'message' => 'YAML properties saved successfully.']);
         } else {
             echo json_encode(['success' => false, 'message' => 'Failed to write to YAML file. Check file permissions.']);
+        }
+        exit;
+    } elseif ($action === 'publicationDownloadFiles') {
+        header('Content-Type: application/json');
+        try {
+            if (empty($_SESSION['login']) || !hoaIsAuthorMode() || empty($_SESSION['author_id'])) {
+                throw new RuntimeException('Only signed-in authors can choose publication downloads.');
+            }
+            $base = realpath($rel_pages_base_dir);
+            $resolveDownloadPath = static function (string $relative) use ($base, $rel_pages_base_dir): string {
+                if (!$base || $relative === '' || str_starts_with($relative, '/')
+                    || str_contains($relative, '\\') || in_array('..', explode('/', $relative), true)) {
+                    throw new RuntimeException('Invalid publication download path.');
+                }
+                $relative = preg_replace('#^templates/#', '', $relative);
+                $candidate = rtrim($rel_pages_base_dir, '/');
+                foreach (explode('/', $relative) as $part) {
+                    $candidate .= '/' . $part;
+                    if (is_link($candidate)) throw new RuntimeException('Download paths cannot contain symbolic links.');
+                }
+                $resolved = realpath($rel_pages_base_dir . validatePath($relative));
+                if (!$resolved || !str_starts_with($resolved, $base . '/')) {
+                    throw new RuntimeException('Download path is outside your author files.');
+                }
+                return $resolved;
+            };
+            $entryPath = $resolveDownloadPath((string)($_POST['publicationEntryPath'] ?? ''));
+            $templatePath = dirname($entryPath);
+            guardCatalogWritePaths([$templatePath], $path_authorfiles);
+            $operation = $_POST['operation'] ?? 'status';
+            if ($operation === 'upload') {
+                $uploads = $_FILES['downloadFiles'] ?? null;
+                if (!is_array($uploads) || !is_array($uploads['name'] ?? null)
+                    || count($uploads['name']) < 1 || count($uploads['name']) > 2) {
+                    throw new RuntimeException('Select PDF and Word versions, or one available version.');
+                }
+                $sources = [];
+                foreach ($uploads['name'] as $index => $name) {
+                    $format = strtolower(pathinfo((string)$name, PATHINFO_EXTENSION));
+                    $temporary = $uploads['tmp_name'][$index] ?? '';
+                    if (!in_array($format, ['pdf', 'docx'], true) || isset($sources[$format])) {
+                        throw new RuntimeException('Select at most one PDF and one Word (.docx) file.');
+                    }
+                    if (($uploads['error'][$index] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK
+                        || !is_uploaded_file($temporary) || !is_readable($temporary) || filesize($temporary) === 0) {
+                        throw new RuntimeException('The selected file could not be uploaded or is empty: ' . basename((string)$name));
+                    }
+                    $sources[$format] = $temporary;
+                }
+                getPublicationDownloadFiles($templatePath, basename($entryPath));
+                foreach ($sources as $format => $temporary) {
+                    savePublicationExampleOutput($templatePath, basename($entryPath), $temporary, $format);
+                }
+                $result = getPublicationDownloadFiles($templatePath, basename($entryPath));
+            } elseif ($operation === 'import') {
+                $source = $resolveDownloadPath((string)($_POST['sourceFilePath'] ?? ''));
+                $result = importPublicationDownloadFiles($templatePath, basename($entryPath), $source);
+            } elseif ($operation === 'list') {
+                $folder = (string)($_POST['sourceFolderPath'] ?? '');
+                $directory = $folder === '' ? $base : $resolveDownloadPath($folder);
+                $result = getFileList($directory);
+                if (isset($result['error'])) throw new RuntimeException($result['error']);
+            } elseif ($operation === 'readiness') {
+                $settings = getPublicationDeliverySettings($templatePath, basename($entryPath));
+                $result = getPublicationDownloadFiles($templatePath, basename($entryPath)) + $settings;
+                $result['missing_formats'] = array_values(array_diff($settings['available_formats'], $result['available_formats']));
+                $manifest = requirePackagedPublicationsManifest($templatePath);
+                $result['ready'] = false;
+                $result['reason'] = '';
+                try {
+                    validatePublicationDownloadFiles($templatePath, $manifest);
+                    $result['ready'] = !$result['missing_formats'];
+                    $result['reason'] = $result['ready'] ? 'Ready to package uploaded downloads.' : 'Upload all declared download formats.';
+                } catch (RuntimeException $e) {
+                    $result['reason'] = $e->getMessage();
+                }
+                $relativeFolder = substr($templatePath, strlen($base) + 1);
+                $result['examples_url'] = rtrim(getAuthorfilesTemplateBaseUrl($_SESSION['author_id'], ''), '/') . '/' .
+                    implode('/', array_map('rawurlencode', explode('/', $relativeFolder))) . '/examples/';
+                $result['has_html'] = is_file($templatePath . '/examples/' . $result['base_name'] . '.html');
+            } elseif ($operation === 'status') {
+                $result = getPublicationDownloadFiles($templatePath, basename($entryPath));
+            } else {
+                throw new RuntimeException('Invalid download operation.');
+            }
+            echo json_encode(['success' => true] + $result);
+        } catch (Exception $e) {
+            error_log('publicationDownloadFiles: ' . $e->getMessage());
+            http_response_code(400);
+            echo json_encode(['success' => false, 'message' => $e->getMessage()]);
+        }
+        exit;
+    } elseif ($action === 'publicationPreparationCache') {
+        header('Content-Type: application/json');
+        try {
+            if (empty($_SESSION['login'])) {
+                throw new RuntimeException('Please log in before preparing a publication.');
+            }
+            $entry = validatePath((string)($_POST['markdownFileRelativePath'] ?? ''));
+            if ($entry === '' || !is_file($rel_pages_base_dir . $entry)) {
+                throw new RuntimeException('Publication source file not found: ' . $entry);
+            }
+            $context = json_decode((string)($_POST['preparationContext'] ?? ''), true, 512, JSON_THROW_ON_ERROR);
+            if (!is_array($context)) {
+                throw new RuntimeException('Invalid publication preparation context.');
+            }
+            $snapshot = getPublicationPreparationSnapshot($assn_ID, $entry, $context);
+            $cache = new \HOAKit\PublicationPreparationCache(
+                \HOAKit\PublicationPreparationCache::directoryForStorageRoot($rel_pages_base_dir)
+            );
+            $operation = $_POST['operation'] ?? 'read';
+            $slot = 'assembly:' . $entry;
+            if ($operation === 'store') {
+                if (!hash_equals($snapshot, (string)($_POST['fingerprint'] ?? ''))) {
+                    throw new RuntimeException('Publication inputs changed during preparation. Publish again to rebuild from the current inputs.');
+                }
+                $cache->write($slot, $snapshot, (string)($_POST['processedContent'] ?? ''));
+                $cachedContent = null;
+            } elseif ($operation === 'read') {
+                $cachedContent = ($_POST['forceRebuild'] ?? 'false') === 'true' ? null : $cache->read($slot, $snapshot);
+            } else {
+                throw new RuntimeException('Unknown publication preparation cache operation.');
+            }
+            echo json_encode(['success' => true, 'fingerprint' => $snapshot,
+                'cacheHit' => $cachedContent !== null, 'processedContent' => $cachedContent]);
+        } catch (Throwable $e) {
+            error_log('Publication preparation cache: ' . $e->getMessage());
+            echo json_encode(['success' => false, 'message' => $e->getMessage()]);
         }
         exit;
     } elseif ($action === 'prepareRmdFile') {
@@ -3863,17 +4315,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Call the YAML processing function (defined in this file)
         error_log("prepareRmdFile: About to call prepareRmdDocument with params - assn_ID: $assn_ID, markdown: $markdownFileRelativePath, yaml: $yamlFileRelativePath, output: $outputRmdFileRelativePath");
 
+        $reservedOutput = null;
         try {
+            if (($_POST['isolatedPublish'] ?? '') === 'true') {
+                $input = validatePath($markdownFileRelativePath);
+                $output = validatePath($outputRmdFileRelativePath);
+                if (dirname($input) !== dirname($output)
+                    || !preg_match('/^temp_hoakit_[a-f0-9]{32}_.+\.Rmd$/i', basename($output))) {
+                    throw new RuntimeException('Invalid isolated publication preparation path.');
+                }
+                $reservedOutput = $rel_pages_base_dir . $output;
+                $reservation = @fopen($reservedOutput, 'x');
+                if ($reservation === false) {
+                    $reservedOutput = null;
+                    throw new RuntimeException('Cannot create a separate publication preparation file.');
+                }
+                fclose($reservation);
+            }
             $result = prepareRmdDocument(
                 $assn_ID,
                 $markdownFileRelativePath,
                 $yamlFileRelativePath,
-                $outputRmdFileRelativePath
+                $outputRmdFileRelativePath,
+                $_POST['runtimeYamlContent'] ?? null,
+                ($_POST['forceRebuild'] ?? 'false') === 'true'
             );
             error_log("prepareRmdFile: prepareRmdDocument returned - success: " . ($result['success'] ? 'true' : 'false') . ", message: " . $result['message']);
         } catch (Exception $e) {
             error_log("prepareRmdFile: Exception in prepareRmdDocument - " . $e->getMessage());
             $result = ['success' => false, 'message' => 'Error: ' . $e->getMessage()];
+        }
+        if ($reservedOutput !== null && !$result['success'] && is_file($reservedOutput) && !unlink($reservedOutput)) {
+            error_log('Cannot remove failed publication preparation: ' . $reservedOutput);
         }
 
         // Add backwards compatibility fields if needed
@@ -4004,6 +4477,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Handle downloads for Author mode files
         $filePathRelative = $_POST['pathFile'] ?? null;
         $author_ID = $_SESSION['author_id'] ?? '';
+
+        $previewAuthorId = $_POST['previewAuthorId'] ?? null;
+        if ($previewAuthorId !== null && (empty($_SESSION['login']) || !is_string($previewAuthorId)
+            || !$author_ID || !hash_equals((string)$author_ID, $previewAuthorId))) {
+            http_response_code(403);
+            exit('You do not have access to this author preview.');
+        }
 
         if (!$author_ID || !$filePathRelative) {
             http_response_code(400);
@@ -4146,7 +4626,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         // Check for Author mode and use appropriate base directory
-        $isAuthorMode = isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode'] === true;
+        $isAuthorMode = hoaIsAuthorMode();
 
         if ($isAuthorMode) {
             // Author mode: use authorfiles directory
@@ -4170,7 +4650,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $hasImagesFolder = is_dir($imagesFolderPath);
 
         // Create a temporary directory for the zip package
-        $tempDir = $rel_pages_base_dir . '/temp/' . uniqid('html_pkg_');
+        $tempDir = $rel_pages_base_dir . '/temp_package/' . uniqid('html_pkg_');
         if (!is_dir($tempDir)) {
             mkdir($tempDir, 0777, true);
         }
@@ -4193,15 +4673,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             copyDirectory($cssFolderPath, $packageDir . '/css-md');
         }
 
-        // Find and copy ALL RMarkdown dependency folders (any folder ending with "_files")
-        // This includes folders like "My-Document_files", "html_dependencies_*_files", etc.
+        // Include only support folders referenced by this HTML document.
+        $packageHtml = file_get_contents($fullHtmlPath);
+        if ($packageHtml === false) throw new RuntimeException('Cannot read HTML package dependencies.');
+        $packageHtml = rawurldecode(html_entity_decode($packageHtml, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
         $dirContents = scandir($htmlDirPath);
         foreach ($dirContents as $item) {
             if ($item === '.' || $item === '..') continue;
 
             $itemPath = $htmlDirPath . '/' . $item;
-            // Check if it's a directory ending with "_files"
-            if (is_dir($itemPath) && str_ends_with($item, '_files')) {
+            if (is_dir($itemPath) && \HOAKit\HtmlSupportAssets::isSupportFolder($item)
+                && str_contains($packageHtml, $item . '/')) {
                 copyDirectory($itemPath, $packageDir . '/' . $item);
                 error_log("HTML ZIP: Included dependency folder: " . $item);
             }
@@ -4223,39 +4705,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'message' => 'HTML package created successfully'
             ]);
 
-            // DEBUGGING: Temporarily disable cleanup to debug ZIP download issue
-            global $debug;
-            error_log("DEBUG: ZIP file created at: " . $zipFilePath . " (size: " . filesize($zipFilePath) . " bytes)");
-            error_log("DEBUG: ZIP file will be kept for debugging - manual cleanup required");
-
-            // Comment out cleanup for debugging
-            /*
-            if (!isset($debug) || $debug !== true) {
-                // Schedule the temp files for deletion after download completes
-                // Store the paths to delete in a session variable
-                if (!isset($_SESSION['temp_files_to_delete'])) {
-                    $_SESSION['temp_files_to_delete'] = [];
-                }
-                if (!isset($_SESSION['temp_files_to_delete'])) {
-                    $_SESSION['temp_files_to_delete'] = [];
-                }
-                $currentTime = time();
-                $_SESSION['temp_files_to_delete'][] = [
-                    'path' => $zipFilePath,
-                    'created' => $currentTime,
-                    'type' => 'file'
-                ];
-                $_SESSION['temp_files_to_delete'][] = [
-                    'path' => $tempDir,
-                    'created' => $currentTime,
-                    'type' => 'directory'
-                ];
-                deleteDirectory($packageDir);
-
-                // The zip file will be deleted by a separate cleanup process
-                // after download completes
-            }
-            */
+            // The temp folder is removed by daily housekeeping (docs_factory/utilities/housekeeping.php)
         } else {
             echo json_encode(['success' => false, 'message' => 'Failed to create ZIP file']);
         }
@@ -4519,7 +4969,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
 
-        $result = convertWordXmlToFieldCodes($xmlContent, $sessionId);
+        $result = convertWordXmlToFieldCodes($xmlContent, $sessionId, $_POST['numberingXml'] ?? '', $_POST['stylesXml'] ?? '');
         echo json_encode($result);
         exit;
     } elseif ($action === 'convertFieldCodesToMarkdownTemplate') {
@@ -4565,13 +5015,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             // Query user_info table for user details
-            $stmt = $conn->prepare("SELECT name_first, name_last, prefix, suffix, position, organization, email_author, phone, address1, address2, city, state, zip FROM user_info WHERE email_author = ?");
-            $stmt->bind_param("s", $userEmail);
-            $stmt->execute();
-            $result = $stmt->get_result();
+            $userInfo = \HOAKit\Db::fetchOne(
+                "SELECT name_first, name_last, prefix, suffix, position, organization, email_author, phone, address1, address2, city, state, zip FROM user_info WHERE email_author = ?",
+                [$userEmail]
+            );
 
-            if ($result->num_rows > 0) {
-                $userInfo = $result->fetch_assoc();
+            if ($userInfo !== null) {
                 echo json_encode([
                     'success' => true,
                     'message' => 'User info retrieved successfully',
@@ -4584,8 +5033,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'data' => null
                 ]);
             }
-
-            $stmt->close();
         } catch (Exception $e) {
             error_log("Error getting user info: " . $e->getMessage());
             echo json_encode([
@@ -4676,87 +5123,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ]);
             exit;
         }
-    } elseif ($action === 'scheduleCleanup') {
-        // AUTHOR MODE ONLY: Schedule file cleanup after specified delay
-        $file_path = $_POST['file_path'] ?? '';
-        $pathFile = $_POST['pathFile'] ?? '';
-        $assn_ID = $_POST['assn_ID'] ?? '';
-        $max_age = (int)($_POST['max_age'] ?? 300); // Default 5 minutes
-
-        // Compatibility bridge: callers may pass a relative path as pathFile.
-        // Normalize into an absolute filesystem path under author/user roots.
-        if (empty($file_path) && !empty($pathFile)) {
-            $normalizedRel = ltrim(str_replace('\\', '/', (string)$pathFile), '/');
-
-            // Prefer author-mode path when assn_ID is present and author folder exists.
-            if (!empty($assn_ID)) {
-                $authorCandidate = rtrim((string)$path_authorfiles, '/') . '/' . $assn_ID . '/templates/' . $normalizedRel;
-                if (file_exists($authorCandidate)) {
-                    $file_path = $authorCandidate;
-                }
-            }
-
-            // Fallback to user documents path when author path not found.
-            if (empty($file_path) && !empty($assn_ID)) {
-                $userCandidate = rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/documents/' . $normalizedRel;
-                if (file_exists($userCandidate)) {
-                    $file_path = $userCandidate;
-                }
-            }
-
-            // Last resort: if caller already provided an absolute path-like value, keep it.
-            if (empty($file_path) && (strpos($pathFile, '/') === 0 || preg_match('/^[A-Za-z]:\\\\/', (string)$pathFile))) {
-                $file_path = (string)$pathFile;
-            }
-        }
-
-        if (empty($file_path)) {
-            echo json_encode(['success' => false, 'error' => 'File path is required']);
-            exit;
-        }
-
-        // Validate file path exists and is within allowed directories
-        if (!file_exists($file_path)) {
-            echo json_encode(['success' => false, 'error' => 'File not found']);
-            exit;
-        }
-
-        // For security, ensure file is in a temp or allowed directory
-        $allowed_paths = [
-            $path_userfiles,
-            $path_authorfiles,
-            $path_gendocs_abs
-        ];
-
-        $file_real_path = realpath($file_path);
-        $is_allowed = false;
-        foreach ($allowed_paths as $allowed) {
-            if (strpos($file_real_path, realpath($allowed)) === 0) {
-                $is_allowed = true;
-                break;
-            }
-        }
-
-        if (!$is_allowed) {
-            echo json_encode(['success' => false, 'error' => 'File cleanup not allowed for this path']);
-            exit;
-        }
-
-        // Log the cleanup request (files will be cleaned up by background process)
-        $cleanup_info = [
-            'file_path' => $file_path,
-            'scheduled_time' => time(),
-            'cleanup_time' => time() + $max_age,
-            'max_age' => $max_age
-        ];
-
-        // For now, just acknowledge the request - actual cleanup would be handled by cron job
-        echo json_encode([
-            'success' => true,
-            'message' => 'File cleanup scheduled',
-            'cleanup_info' => $cleanup_info
-        ]);
-        exit;
     } else {
         http_response_code(400);
         //echo "Invalid action requested from " . $path_file_utils . ".";
@@ -6049,7 +6415,7 @@ function preprocess_images_for_pandoc_php($markdownContent)
  * @param string $sessionId Optional session ID for progress tracking
  * @return array Result with extracted field codes
  */
-function convertWordXmlToFieldCodes($xmlContent, $sessionId = null)
+function convertWordXmlToFieldCodes($xmlContent, $sessionId = null, $numberingXml = '', $stylesXml = '')
 {
 
     if ($sessionId) {
@@ -6066,7 +6432,7 @@ function convertWordXmlToFieldCodes($xmlContent, $sessionId = null)
 
     try {
         // Parse XML and extract text with field codes from instruction areas
-        $extractedContent = extractTextFromWordXmlWithFieldCodes($xmlContent, $sessionId);
+        $extractedContent = extractTextFromWordXmlWithFieldCodes($xmlContent, $sessionId, $numberingXml, $stylesXml);
 
         $result['content'] = $extractedContent['content'];
         $result['extractedFields'] = $extractedContent['fields'];
@@ -6090,7 +6456,7 @@ function convertWordXmlToFieldCodes($xmlContent, $sessionId = null)
  * Extract text from Word XML while preserving field codes from instruction areas
  * Based on the working approach from edit copy 47.php
  */
-function extractTextFromWordXmlWithFieldCodes($xmlContent, $sessionId = null)
+function extractTextFromWordXmlWithFieldCodes($xmlContent, $sessionId = null, $numberingXml = '', $stylesXml = '')
 {
     $log = [];
     $warnings = [];
@@ -6126,6 +6492,8 @@ function extractTextFromWordXmlWithFieldCodes($xmlContent, $sessionId = null)
     // Find all paragraphs and tables in document order
     $xpath = new DOMXPath($dom);
     $xpath->registerNamespace('w', 'http://schemas.openxmlformats.org/wordprocessingml/2006/main');
+    $listDefinitions = parseWordListDefinitions($numberingXml, $stylesXml);
+    normalizeWordComplexFields($dom, $xpath);
 
     $paragraphs = $xpath->query('//w:p');
     $tables = $xpath->query('//w:tbl');
@@ -6141,7 +6509,10 @@ function extractTextFromWordXmlWithFieldCodes($xmlContent, $sessionId = null)
     foreach ($bodyElements as $element) {
         if ($element->nodeName === 'w:p') {
             // Process paragraph
-            $paragraphResult = buildParagraphWithFieldCodes($element, $xpath);
+            $paragraphResult = buildParagraphWithFieldCodes($element, $xpath, $listDefinitions);
+            if (!empty($paragraphResult['listInfo']['warning'])) {
+                $warnings[] = $paragraphResult['listInfo']['warning'];
+            }
 
             if (!empty($paragraphResult['text'])) {
                 if (!empty($markdownContent)) {
@@ -6154,7 +6525,7 @@ function extractTextFromWordXmlWithFieldCodes($xmlContent, $sessionId = null)
                     $markdownContent .= $hashMarks . ' ' . trim($paragraphResult['text']);
                 } elseif ($paragraphResult['listInfo']['isList']) {
                     // Apply list formatting
-                    $indent = str_repeat('  ', $paragraphResult['listInfo']['level']);
+                    $indent = str_repeat('    ', $paragraphResult['listInfo']['level']);
                     $marker = $paragraphResult['listInfo']['isOrdered'] ? '1. ' : '- ';
                     $markdownContent .= $indent . $marker . trim($paragraphResult['text']);
                 } else {
@@ -6200,15 +6571,139 @@ function extractTextFromWordXmlWithFieldCodes($xmlContent, $sessionId = null)
         'content' => $markdownContent,
         'fields' => $extractedFields,
         'log' => $log,
-        'warnings' => $warnings
+        'warnings' => array_values(array_unique($warnings))
     ];
+}
+
+function normalizeWordComplexFields(DOMDocument $dom, DOMXPath $xpath): void
+{
+    $ns = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+    // Split control runs so text before a begin or after an end retains its position.
+    foreach (iterator_to_array($xpath->query('//w:body//w:r[w:fldChar][not(ancestor::w:fldSimple)]')) as $run) {
+        $properties = $xpath->query('w:rPr', $run)->item(0);
+        foreach (iterator_to_array($run->childNodes) as $child) {
+            if ($child->nodeType !== XML_ELEMENT_NODE || $child === $properties) continue;
+            $part = $run->cloneNode(false);
+            if ($properties) $part->appendChild($properties->cloneNode(true));
+            $part->appendChild($child->cloneNode(true));
+            $run->parentNode->insertBefore($part, $run);
+        }
+        $run->parentNode->removeChild($run);
+    }
+
+    $stack = [];
+    $previousParagraph = null;
+    $nodes = iterator_to_array($xpath->query('//w:body//w:r[not(ancestor::w:fldSimple)] | //w:body//w:fldSimple[not(ancestor::w:fldSimple)]'));
+    foreach ($nodes as $node) {
+        $paragraph = $xpath->query('ancestor::w:p[1]', $node)->item(0);
+        if ($stack && $paragraph !== $previousParagraph && !$stack[count($stack) - 1]['result']) {
+            $stack[count($stack) - 1]['instruction'] .= "\n\n";
+        }
+        $previousParagraph = $paragraph;
+        if ($node->localName === 'fldSimple') {
+            if ($stack) {
+                if (!$stack[count($stack) - 1]['result']) {
+                    $stack[count($stack) - 1]['instruction'] .= '{' . trim($node->getAttributeNS($ns, 'instr')) . '}';
+                }
+                $node->parentNode->removeChild($node);
+            }
+            continue;
+        }
+        $control = $xpath->query('w:fldChar', $node)->item(0);
+        $type = $control ? $control->getAttributeNS($ns, 'fldCharType') : '';
+        if ($type === 'begin') {
+            $placeholder = null;
+            if (!$stack) {
+                $placeholder = $dom->createElementNS($ns, 'w:fldSimple');
+                $node->parentNode->insertBefore($placeholder, $node);
+            }
+            $stack[] = ['instruction' => '', 'result' => false, 'placeholder' => $placeholder];
+        } elseif ($type === 'separate' || $type === 'end') {
+            if (!$stack) throw new Exception('Word field has an unmatched ' . $type . ' marker.');
+            if ($type === 'separate') {
+                $stack[count($stack) - 1]['result'] = true;
+            } else {
+                $field = array_pop($stack);
+                $instruction = trim($field['instruction']);
+                if ($stack) {
+                    if (!$stack[count($stack) - 1]['result']) {
+                        $stack[count($stack) - 1]['instruction'] .= '{' . $instruction . '}';
+                    }
+                } else {
+                    $field['placeholder']->setAttributeNS($ns, 'w:instr', $instruction);
+                }
+            }
+        } elseif ($stack && !$stack[count($stack) - 1]['result']) {
+            foreach ($xpath->query('w:instrText | w:t | w:br | w:cr | w:tab', $node) as $text) {
+                $stack[count($stack) - 1]['instruction'] .= match ($text->localName) {
+                    'br', 'cr' => "\n",
+                    'tab' => "\t",
+                    default => $text->textContent
+                };
+            }
+        }
+        if ($stack || $type !== '') {
+            $node->parentNode->removeChild($node);
+        }
+    }
+    if ($stack) throw new Exception('Word document contains an unclosed field. Its instruction cannot be extracted safely.');
+}
+
+function parseWordListDefinitions($numberingXml, $stylesXml)
+{
+    $ns = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+    $result = ['numbers' => [], 'styles' => []];
+    foreach (['numbering' => $numberingXml, 'styles' => $stylesXml] as $kind => $xml) {
+        if ($xml === '') {
+            continue;
+        }
+        $dom = new DOMDocument();
+        if (!$dom->loadXML($xml, LIBXML_NONET)) {
+            throw new Exception("Invalid Word $kind XML.");
+        }
+        $xp = new DOMXPath($dom);
+        $xp->registerNamespace('w', $ns);
+        $attr = static function ($node, $name) use ($ns) {
+            return $node ? $node->getAttributeNS($ns, $name) : '';
+        };
+        if ($kind === 'numbering') {
+            $abstracts = [];
+            foreach ($xp->query('/w:numbering/w:abstractNum') as $abstract) {
+                $id = $attr($abstract, 'abstractNumId');
+                foreach ($xp->query('w:lvl', $abstract) as $level) {
+                    $abstracts[$id][$attr($level, 'ilvl')] = $attr($xp->query('w:numFmt', $level)->item(0), 'val');
+                }
+            }
+            foreach ($xp->query('/w:numbering/w:num') as $num) {
+                $id = $attr($num, 'numId');
+                $abstractId = $attr($xp->query('w:abstractNumId', $num)->item(0), 'val');
+                $result['numbers'][$id] = $abstracts[$abstractId] ?? [];
+                foreach ($xp->query('w:lvlOverride', $num) as $override) {
+                    $format = $attr($xp->query('w:lvl/w:numFmt', $override)->item(0), 'val');
+                    if ($format !== '') {
+                        $result['numbers'][$id][$attr($override, 'ilvl')] = $format;
+                    }
+                }
+            }
+        } else {
+            foreach ($xp->query('/w:styles/w:style') as $style) {
+                $id = $attr($style, 'styleId');
+                $result['styles'][$id] = [
+                    'base' => $attr($xp->query('w:basedOn', $style)->item(0), 'val'),
+                    'numId' => $attr($xp->query('w:pPr/w:numPr/w:numId', $style)->item(0), 'val'),
+                    'level' => $attr($xp->query('w:pPr/w:numPr/w:ilvl', $style)->item(0), 'val')
+                ];
+            }
+        }
+    }
+    return $result;
 }
 
 /**
  * Build paragraph content with field codes extracted from instruction areas
  * This is the core function that distinguishes instruction areas from result areas
  */
-function buildParagraphWithFieldCodes($paragraph, $xpath)
+function buildParagraphWithFieldCodes($paragraph, $xpath, $listDefinitions = ['numbers' => [], 'styles' => []])
 {
     $paragraphText = '';
     $headingLevel = 0;
@@ -6231,24 +6726,32 @@ function buildParagraphWithFieldCodes($paragraph, $xpath)
             }
         }
 
-        // Check for list numbering
+        // Resolve paragraph numbering and inherited paragraph styles.
         $numPr = $xpath->query('w:numPr', $pPr)->item(0);
-        if ($numPr) {
-            $listInfo['isList'] = true;
-
-            // Get list level
-            $ilvl = $xpath->query('w:ilvl', $numPr)->item(0);
-            if ($ilvl) {
-                $listInfo['level'] = intval($ilvl->getAttribute('w:val'));
-            }
-
-            // Try to determine if it's ordered or unordered
-            // This is a simplified detection - Word's numbering is complex
-            $numId = $xpath->query('w:numId', $numPr)->item(0);
-            if ($numId) {
-                $numIdVal = $numId->getAttribute('w:val');
-                // Simple heuristic: even numbers tend to be ordered lists
-                $listInfo['isOrdered'] = (intval($numIdVal) % 2 === 0);
+        $ns = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main';
+        $numIdNode = $numPr ? $xpath->query('w:numId', $numPr)->item(0) : null;
+        $levelNode = $numPr ? $xpath->query('w:ilvl', $numPr)->item(0) : null;
+        $numId = $numIdNode ? $numIdNode->getAttributeNS($ns, 'val') : '';
+        $level = $levelNode ? $levelNode->getAttributeNS($ns, 'val') : '';
+        $styleId = $pStyle ? $pStyle->getAttributeNS($ns, 'val') : '';
+        $visited = [];
+        while ($styleId !== '' && !isset($visited[$styleId]) && isset($listDefinitions['styles'][$styleId])) {
+            $visited[$styleId] = true;
+            $style = $listDefinitions['styles'][$styleId];
+            if ($numId === '') $numId = $style['numId'];
+            if ($level === '') $level = $style['level'];
+            $styleId = $style['base'];
+        }
+        if ($numId !== '' && $numId !== '0') {
+            $listInfo['level'] = max(0, min(8, intval($level)));
+            $format = $listDefinitions['numbers'][$numId][$listInfo['level']] ?? '';
+            if ($format === 'bullet') {
+                $listInfo['isList'] = true;
+            } elseif ($format !== '' && $format !== 'none') {
+                $listInfo['isList'] = true;
+                $listInfo['isOrdered'] = true;
+            } elseif ($format === '') {
+                $listInfo['warning'] = "Could not determine list formatting for Word numbering ID $numId; review affected paragraphs.";
             }
         }
     }
@@ -6295,37 +6798,23 @@ function buildParagraphWithFieldCodes($paragraph, $xpath)
             if ($simpleFields->length > 0) {
                 foreach ($simpleFields as $field) {
                     $instr = $field->getAttribute('w:instr');
-                    if (strpos($instr, 'MERGEFIELD') !== false) {
-                        if (preg_match('/MERGEFIELD\s+([^\s\\\\]+)/', $instr, $matches)) {
-                            $fieldName = $matches[1];
-                            $fieldCode = "{ MERGEFIELD $fieldName }";
-                            $paragraphText .= $fieldCode;
-                            $fields[] = $fieldCode;
-                        }
-                    }
+                    $fieldCode = '{' . trim($instr) . '}';
+                    $paragraphText .= $fieldCode;
+                    $fields[] = $fieldCode;
                 }
             } else {
                 // Extract regular text from this run with formatting
                 $runText = extractFormattedTextFromRun($child, $xpath);
                 if (!empty($runText)) {
-                    // Add space before run if paragraph already has content and doesn't end with whitespace
-                    if (!empty($paragraphText) && !preg_match('/\s$/', $paragraphText) && !preg_match('/^\s/', $runText)) {
-                        $paragraphText .= ' ';
-                    }
                     $paragraphText .= $runText;
                 }
             }
         } elseif ($child->nodeName === 'w:fldSimple') {
             // This is a simple field at paragraph level
             $instr = $child->getAttribute('w:instr');
-            if (strpos($instr, 'MERGEFIELD') !== false) {
-                if (preg_match('/MERGEFIELD\s+([^\s\\\\]+)/', $instr, $matches)) {
-                    $fieldName = $matches[1];
-                    $fieldCode = "{ MERGEFIELD $fieldName }";
-                    $paragraphText .= $fieldCode;
-                    $fields[] = $fieldCode;
-                }
-            }
+            $fieldCode = '{' . trim($instr) . '}';
+            $paragraphText .= $fieldCode;
+            $fields[] = $fieldCode;
         }
         // For other elements (w:pPr, w:commentRangeStart, etc.), just skip them
 
@@ -6853,7 +7342,7 @@ function reconstructFieldInstructionFromChildren($children, $startIndex, $endInd
             if ($nestedBegin->length > 0) {
                 // Handle nested complex field recursively
                 $nestedResult = processComplexFieldWithAllChildren($children, $i, $xpath);
-                $instruction .= ' ' . $nestedResult['fieldCode'];
+                $instruction .= $nestedResult['fieldCode'];
                 $i = $nestedResult['nextChildIndex'];
                 continue;
             }
@@ -6880,15 +7369,7 @@ function reconstructFieldInstructionFromChildren($children, $startIndex, $endInd
         } elseif ($child->nodeName === 'w:fldSimple') {
             // Handle simple field (like MERGEFIELD) - this is the key fix!
             $instr = $child->getAttribute('w:instr');
-            if (strpos($instr, 'MERGEFIELD') !== false) {
-                if (preg_match('/MERGEFIELD\s+([^\s\\\\]+)/', $instr, $matches)) {
-                    $fieldName = $matches[1];
-                    $instruction .= ' { MERGEFIELD ' . $fieldName . ' }';
-                }
-            } else {
-                // For non-MERGEFIELD simple fields, include the raw instruction
-                $instruction .= ' { ' . trim($instr) . ' }';
-            }
+            $instruction .= '{' . trim($instr) . '}';
         }
 
         $i++;
@@ -7249,7 +7730,7 @@ function normalizeRmdTextForLatex($content, $contextLabel = 'content')
         'literal_newline_escape' => true,   // convert literal "\n" escapes (not commands) to newlines
         'unicode_spaces'          => true,   // collapse NBSP and U+2000–U+200B, U+2028/2029 to spaces
         'care_of_symbol'          => true,   // U+2105 -> c/o
-        'checkbox_glyphs'         => true,   // U+F06F, U+2610, U+2611 -> [ ] / [x]
+        'checkbox_glyphs'         => true,   // legacy U+F06F -> [ ]
         'bullet_glyph'            => true,   // U+2022 -> "- "
         'collapse_invisible'      => true    // final catchall collapse of invisible separators
     ];
@@ -7297,8 +7778,6 @@ function normalizeRmdTextForLatex($content, $contextLabel = 'content')
     }
     if ($normalizeOptions['checkbox_glyphs']) {
         $glyphMap["\u{F06F}"] = '[ ]';    // checkbox glyph (FontAwesome-style)
-        $glyphMap["\u{2610}"] = '[ ]';    // ballot box
-        $glyphMap["\u{2611}"] = '[x]';    // ballot box with check
     }
     if ($normalizeOptions['bullet_glyph']) {
         $glyphMap["\u{2022}"] = '- ';
@@ -7344,16 +7823,49 @@ function detectUnevaluatedTemplateExpressions($content, $contextLabel = 'content
     return $findings;
 }
 
+function getPublicationPreparationSnapshot(string $assn_ID, string $entry, array $context): string
+{
+    global $path_userfiles, $path_gendocs_abs, $composition_tuning, $ai_model, $ai_legal_model, $ai_model_strategy;
+    $profileId = (string)($context['profileAssociationId'] ?? $assn_ID);
+    if (!preg_match('/^[A-Za-z0-9_-]+$/D', $profileId)) {
+        throw new RuntimeException('Invalid association in publication preparation context.');
+    }
+    $authorMode = hoaIsAuthorMode();
+    $authorId = $_SESSION['author_id'] ?? $assn_ID;
+    $base = getFileOperationBasePath($assn_ID);
+    $roots = [
+        'publication' => ['path' => $authorMode ? $base : dirname($base . $entry), 'kind' => $authorMode ? 'templates' : 'document'],
+        'shared_templates' => ['path' => getPubAuthorTemplatesPath(OUR_AUTHOR_ID), 'kind' => 'templates'],
+        'profile' => ['path' => $path_userfiles . $profileId . '/Profile_' . $profileId . '.json', 'kind' => 'inputs'],
+        'governing_documents' => ['path' => $path_userfiles . $profileId . '/governing_docs', 'kind' => 'inputs'],
+        'legacy_governing_documents' => ['path' => $path_userfiles . $profileId . '/documents/governing_docs', 'kind' => 'inputs'],
+        'governing_topics' => ['path' => $path_userfiles . $profileId . '/Govdoc_Modified', 'kind' => 'inputs'],
+        'legal_packages' => ['path' => $path_gendocs_abs . 'legal_packages', 'kind' => 'inputs'],
+        'author_legal_packages' => ['path' => getAuthorfilesLegalPackagesPath($authorMode ? $authorId : OUR_AUTHOR_ID), 'kind' => 'inputs'],
+        'pages' => ['path' => APP_ROOT . '/pages', 'kind' => 'code'],
+        'javascript' => ['path' => APP_ROOT . '/js', 'kind' => 'code'],
+        'engine' => ['path' => APP_ROOT . '/docs_factory/src', 'kind' => 'code'],
+        'utilities' => ['path' => APP_ROOT . '/docs_factory/utilities', 'kind' => 'code'],
+        'configuration' => ['path' => APP_ROOT . '/docs_factory/config.php', 'kind' => 'code'],
+        'profile_schema' => ['path' => APP_ROOT . '/docs_factory/formfields.json', 'kind' => 'code'],
+        'render_header' => ['path' => $path_gendocs_abs . 'R_header.yaml', 'kind' => 'code'],
+    ];
+    $context['mode'] = $authorMode ? 'author' : 'normal';
+    $context['entry'] = $entry;
+    $context['day'] = date('Y-m-d');
+    $context['composition'] = $composition_tuning;
+    $context['ai_models'] = [$ai_model, $ai_legal_model, $ai_model_strategy];
+    return \HOAKit\PublicationPreparationCache::fingerprint($roots, $context);
+}
+
 /**
- * Prepares an Rmd file by combining YAML front matter with markdown content
- * 
- * @param string $assn_ID Association ID
- * @param string $markdownPath Relative path to markdown file
- * @param string $yamlPath Relative path to YAML file
- * @param string $outputRmdPath Relative path for output Rmd file
- * @return array Result with success status and message
+ * Combines resolved YAML and Markdown into a reusable master and fresh working Rmd.
+ *
+ * @param string|null $runtimeYamlContent Resolved metadata; never saved to source YAML
+ * @param bool $forceRebuild Bypass the prepared Rmd cache
+ * @return array Result with success, message, rmdPath, and cacheHit
  */
-function prepareRmdDocument($assn_ID, $markdownPath, $yamlPath, $outputRmdPath)
+function prepareRmdDocument($assn_ID, $markdownPath, $yamlPath, $outputRmdPath, $runtimeYamlContent = null, $forceRebuild = false)
 {
     error_log("prepareRmdDocument: START - assn_ID: $assn_ID, markdownPath: $markdownPath, yamlPath: $yamlPath");
 
@@ -7377,6 +7889,9 @@ function prepareRmdDocument($assn_ID, $markdownPath, $yamlPath, $outputRmdPath)
             throw new Exception("Input file not found: $markdownPath (full path: $fullMarkdownPath)");
         }
         $markdownContent = file_get_contents($fullMarkdownPath);
+        if ($markdownContent === false) {
+            throw new RuntimeException('Cannot read publication Markdown: ' . $markdownPath);
+        }
 
         // Read the YAML file content (auto-create from R_header.yaml if missing and path matches *_YAML.yaml)
         if (!file_exists($fullYamlPath)) {
@@ -7434,6 +7949,9 @@ function prepareRmdDocument($assn_ID, $markdownPath, $yamlPath, $outputRmdPath)
             }
         }
         $yamlContent = file_get_contents($fullYamlPath);
+        if ($yamlContent === false) {
+            throw new RuntimeException('Cannot read publication YAML: ' . $yamlPath);
+        }
 
         // If YAML exists but is missing expected sections (e.g., output block), regenerate from template once
         if ($yamlContent !== false && strpos($yamlContent, 'output:') === false && str_ends_with($yamlPath, '_YAML.yaml')) {
@@ -7479,8 +7997,50 @@ function prepareRmdDocument($assn_ID, $markdownPath, $yamlPath, $outputRmdPath)
             }
         }
 
-        // NEW: Process template expressions in YAML content using existing unified evaluation system
-        $yamlContent = processYamlTemplateExpressions($yamlContent, $assn_ID);
+        if ($runtimeYamlContent !== null && (!is_string($runtimeYamlContent) || trim($runtimeYamlContent) === '')) {
+            throw new Exception('Resolved publication YAML must be a non-empty string.');
+        }
+        $deliveryYaml = $runtimeYamlContent ?? $yamlContent;
+        $deliveryProperties = \Symfony\Component\Yaml\Yaml::parse(
+            trim(preg_replace('/^---\s*\R|\R---\s*$/', '', trim($deliveryYaml))),
+            \Symfony\Component\Yaml\Yaml::PARSE_CUSTOM_TAGS
+        );
+        if (!is_array($deliveryProperties)) {
+            throw new Exception('Publication YAML must contain properties.');
+        }
+        if (isset($deliveryProperties['customize']) && !is_bool($deliveryProperties['customize'])) {
+            throw new Exception('Customize must be checked or unchecked.');
+        }
+        $allowUnevaluatedExpressions = ($deliveryProperties['customized'] ?? true) === false ||
+            ($deliveryProperties['customize'] ?? true) === false;
+
+        // The browser resolves publication fields with the active profile. Only the
+        // generated Rmd receives this copy; the author's source YAML stays reusable.
+        if ($runtimeYamlContent !== null) {
+            $yamlContent = $runtimeYamlContent;
+        } elseif (!$allowUnevaluatedExpressions) {
+            $yamlContent = processYamlTemplateExpressions($yamlContent, $assn_ID);
+        }
+
+        $cache = new \HOAKit\PublicationPreparationCache(
+            \HOAKit\PublicationPreparationCache::directoryForStorageRoot($rel_pages_base_dir)
+        );
+        $cacheMarkdownName = preg_replace('/^temp_hoakit_[a-f0-9]{32}_/i', '', basename($markdownPath));
+        $cacheMarkdownPath = dirname($markdownPath) === '.' ? $cacheMarkdownName : dirname($markdownPath) . '/' . $cacheMarkdownName;
+        $cacheSlot = 'rmd:' . $cacheMarkdownPath . ':' . $yamlPath;
+        $cacheFingerprint = \HOAKit\PublicationPreparationCache::fingerprint(
+            ['assembler' => ['path' => __FILE__, 'kind' => 'code'],
+             'cache_engine' => ['path' => __DIR__ . '/../src/PublicationPreparationCache.php', 'kind' => 'code']],
+            ['markdown' => $markdownContent, 'resolved_yaml' => \HOAKit\PublicationPreparationCache::yamlFingerprint($yamlContent),
+             'allow_unevaluated_expressions' => $allowUnevaluatedExpressions]
+        );
+        $cachedRmd = $forceRebuild ? null : $cache->read($cacheSlot, $cacheFingerprint);
+        if ($cachedRmd !== null) {
+            // The converter may mutate this working file, never the cached master.
+            \HOAKit\PublicationPreparationCache::writeAtomically($fullOutputRmdPath, $cachedRmd);
+            return ['success' => true, 'message' => 'Reused prepared Rmd; restored a fresh conversion copy.',
+                'rmdPath' => $outputRmdPath, 'cacheHit' => true];
+        }
 
         // Convert format indicators if needed
         //$yamlContent = convert_format_indicators($yamlContent);
@@ -7511,6 +8071,12 @@ function prepareRmdDocument($assn_ID, $markdownPath, $yamlPath, $outputRmdPath)
 
         $yamlContent = trim($yamlContent);
 
+        $yamlContent = preg_replace_callback(
+            '/^(titlepage[ \t]*:[ \t]*)([\'"]?)(yes|no)\2(?=[ \t]*(?:#|\r?$))/mi',
+            static fn($match) => $match[1] . (strtolower($match[3]) === 'yes' ? 'true' : 'false'),
+            $yamlContent
+        );
+
         // Strip any existing YAML front matter from the markdown file
         $markdownContent = strip_yaml_front_matter($markdownContent);
 
@@ -7519,12 +8085,12 @@ function prepareRmdDocument($assn_ID, $markdownPath, $yamlPath, $outputRmdPath)
 
         // Fail fast only for YAML; log warnings for Markdown (evaluation happens later in pipeline)
         $yamlIssues = detectUnevaluatedTemplateExpressions($yamlContent, 'YAML');
-        if (!empty($yamlIssues)) {
+        if (!$allowUnevaluatedExpressions && !empty($yamlIssues)) {
             throw new Exception("Unevaluated template expressions found before Rmd generation: " . implode('; ', $yamlIssues));
         }
 
         $markdownIssues = detectUnevaluatedTemplateExpressions($markdownContent, 'Markdown');
-        if (!empty($markdownIssues)) {
+        if (!$allowUnevaluatedExpressions && !empty($markdownIssues)) {
             error_log("prepareRmdDocument: [WARN] Markdown contains unevaluated template expressions (will be handled in later evaluation): " . implode('; ', $markdownIssues));
         }
 
@@ -7542,10 +8108,13 @@ function prepareRmdDocument($assn_ID, $markdownPath, $yamlPath, $outputRmdPath)
         }
 
         // Write the combined content to the output Rmd file
-        if (file_put_contents($fullOutputRmdPath, $combinedRmdContent) !== false) {
+        $cache->write($cacheSlot, $cacheFingerprint, $combinedRmdContent);
+        \HOAKit\PublicationPreparationCache::writeAtomically($fullOutputRmdPath, $combinedRmdContent);
+        if (is_file($fullOutputRmdPath)) {
             $result['success'] = true;
             $result['message'] = 'Rmd file prepared successfully';
             $result['rmdPath'] = $outputRmdPath;
+            $result['cacheHit'] = false;
         } else {
             $result['message'] = 'Failed to write combined Rmd file';
         }
@@ -7614,129 +8183,6 @@ function convertRmdToFormat($assn_ID, $rmdPath, $format)
     return $result;
 }
 
-function cleanupTempFiles()
-{
-    global $publish_config, $debug;
-
-    // Honor cleanup toggles from config.php
-    $cleanupConfig = $publish_config['cleanup_config'] ?? [];
-    $autoCleanupEnabled = $cleanupConfig['auto_cleanup_enabled'] ?? true;
-    $preserveDebugFiles = $cleanupConfig['preserve_debug_files'] ?? false;
-
-    if (!$autoCleanupEnabled) {
-        return;
-    }
-    if ($preserveDebugFiles && $debug) {
-        return;
-    }
-
-    $maxAge = $cleanupConfig['temp_file_max_age'] ?? 1800; // Default 30 minutes
-    $currentTime = time();
-
-    // Check if there are any temp files to delete
-    if (isset($_SESSION['temp_files_to_delete']) && is_array($_SESSION['temp_files_to_delete'])) {
-        $filesToKeep = [];
-
-        foreach ($_SESSION['temp_files_to_delete'] as $fileInfo) {
-            if (!is_array($fileInfo) || !isset($fileInfo['path']) || !isset($fileInfo['created'])) {
-                continue;
-            }
-
-            $path = $fileInfo['path'];
-            $created = $fileInfo['created'];
-            $fileAge = $currentTime - $created;
-
-            if ($fileAge > $maxAge && file_exists($path)) {
-                if (isset($fileInfo['type']) && $fileInfo['type'] === 'directory') {
-                    deleteDirectory($path);
-                    error_log("Deleted old temporary directory: $path (age: {$fileAge}s)");
-                } else {
-                    unlink($path);
-                    error_log("Deleted old temporary file: $path (age: {$fileAge}s)");
-                }
-            } else if (file_exists($path)) {
-                $filesToKeep[] = $fileInfo;
-            }
-        }
-
-        $_SESSION['temp_files_to_delete'] = $filesToKeep;
-    }
-
-    // Clean up empty temp directories
-    global $rel_pages_base_dir;
-    $tempParentDir = $rel_pages_base_dir . '/temp';
-    if (is_dir($tempParentDir)) {
-        $subdirs = glob($tempParentDir . '/*', GLOB_ONLYDIR);
-        foreach ($subdirs as $subdir) {
-            $files = array_diff(scandir($subdir), array('.', '..'));
-            if (count($files) === 0) {
-                rmdir($subdir);
-                error_log("Removed empty temp subdirectory: $subdir");
-            }
-        }
-
-        $remainingItems = array_diff(scandir($tempParentDir), array('.', '..'));
-        if (count($remainingItems) === 0) {
-            rmdir($tempParentDir);
-            error_log("Removed empty temp parent directory");
-        }
-    }
-
-    // Clean up test and debug files from website root
-    $websiteRoot = dirname(dirname(dirname(__FILE__))); // Go up 3 levels from utilities
-    $testDebugMaxAge = $publish_config['cleanup_config']['test_debug_file_max_age'] ?? 86400; // Default 24 hours
-
-    if (is_dir($websiteRoot)) {
-        $files = glob($websiteRoot . '/{test_*,debug_*,*test*,*debug*}', GLOB_BRACE);
-
-        foreach ($files as $file) {
-            // Skip if it's a directory we want to preserve (like docs_factory itself)
-            if (is_dir($file)) {
-                $basename = basename($file);
-                // Skip important directories that might contain 'test' in their name
-                if (in_array($basename, ['docs_factory', 'css', 'js', 'images', 'pages'])) {
-                    continue;
-                }
-            }
-
-            // Check file age
-            $fileAge = $currentTime - filemtime($file);
-
-            if ($fileAge > $testDebugMaxAge) {
-                if (is_dir($file)) {
-                    deleteDirectory($file);
-                    error_log("Deleted old test/debug directory: $file (age: {$fileAge}s)");
-                } else if (is_file($file)) {
-                    unlink($file);
-                    error_log("Deleted old test/debug file: $file (age: {$fileAge}s)");
-                }
-            }
-        }
-    }
-
-    // The following block is commented out because it's too aggressive and deletes
-    // temporary files (like ZIP packages for download) before the user has a chance
-    // to download them. The session-based cleanup at the start of this function
-    // is a safer approach.
-    /*
-    global $path_userfiles, $documents_area_segment;
-
-    // Scan all user directories
-    if (is_dir($path_userfiles)) {
-        $userDirs = glob($path_userfiles . '*', GLOB_ONLYDIR);
-        foreach ($userDirs as $userDir) {
-            $documentsDir = $userDir . '/' . $documents_area_segment;
-            $tempDir = $documentsDir . '/temp';
-            if (is_dir($tempDir)) {
-                // Remove the temp directory and all its contents
-                deleteDirectory($tempDir);
-                error_log("Removed lingering temp directory: $tempDir");
-            }
-        }
-    }
-    */
-}
-
 // Helper function to add directory contents to ZIP file
 
 
@@ -7772,8 +8218,10 @@ function isConflictCopyWithBaseSibling(string $fullPath): bool
     return file_exists($baseSibling);
 }
 
-function copyDirectory($source, $dest)
+function copyDirectory($source, $dest, bool $excludeCatalogExamples = false)
 {
+    require_once __DIR__ . '/publication_retirement.php';
+    assertCatalogDevelopmentWrite($dest);
     if (!is_dir($source)) {
         throw new InvalidArgumentException("Source directory does not exist: $source");
     }
@@ -7786,7 +8234,11 @@ function copyDirectory($source, $dest)
     }
 
     $iterator = new \RecursiveIteratorIterator(
-        new \RecursiveDirectoryIterator($source, \RecursiveDirectoryIterator::SKIP_DOTS),
+        new \RecursiveCallbackFilterIterator(
+            new \RecursiveDirectoryIterator($source, \RecursiveDirectoryIterator::SKIP_DOTS),
+            static fn(\SplFileInfo $item, string $key, \RecursiveDirectoryIterator $directory): bool =>
+                !$excludeCatalogExamples || !$item->isDir() || $directory->getSubPathname() !== 'examples'
+        ),
         \RecursiveIteratorIterator::SELF_FIRST
     );
 
@@ -7820,6 +8272,8 @@ function copyDirectory($source, $dest)
 // Add helper function to delete directory and its contents
 function deleteDirectory($dir)
 {
+    require_once __DIR__ . '/publication_retirement.php';
+    assertCatalogDevelopmentWrite($dir);
     if (!is_dir($dir)) {
         return true;
     }
@@ -7854,6 +8308,11 @@ function validatePath($fpath)
     $fpath = str_replace('..', '', $fpath); // Remove any occurrences of .. (parent directory)
 
 
+    global $rel_pages_base_dir, $path_authorfiles;
+    require_once __DIR__ . '/publication_retirement.php';
+    if (empty($GLOBALS['catalog_file_request_read_only'])) {
+        guardCatalogWritePaths([$rel_pages_base_dir . $fpath], $path_authorfiles);
+    }
     return $fpath;
 }
 
@@ -7882,11 +8341,17 @@ function getFileList($fullPathToList)
     }
 
     if (is_dir($fullPathToList)) { // Check if the target directory exists
+        // Author mode hides each template's managed common/ folder; shared files are edited in common_content.
+        $hideSharedCopies = hoaIsAuthorMode() && $realBasePath !== false && $realFullPath !== false
+            && dirname($realFullPath) === $realBasePath && !sharedContentIsLibraryFolder(basename($realFullPath));
         if ($handle = opendir($fullPathToList)) {  // Open the target directory
             while (false !== ($entry = readdir($handle))) {
                 // Skip the current and parent directory entries and hidden files
                 // Also skip files starting with underscore or containing "INVISIBLE"
                 $isDir = is_dir(rtrim($fullPathToList, '/') . '/' . $entry);
+                if ($hideSharedCopies && $isDir && strcasecmp($entry, SHARED_CONTENT_TEMPLATE_FOLDER) === 0) {
+                    continue;
+                }
 
                 if (
                     $entry != "." && $entry != ".." &&
@@ -7903,6 +8368,7 @@ function getFileList($fullPathToList)
                     $fileInfo = [
                         'name' => $entry,
                         'type' => $itemType,
+                        'is_symlink' => is_link($itemFullPath),
                         'size' => $isDir ? null : filesize($itemFullPath),
                         'modified' => $modTime
                     ];
@@ -7922,6 +8388,9 @@ function getFileList($fullPathToList)
 // Write a generated document to a file on the server
 function saveToFile($assn_ID, $full_path, $content)
 {
+    global $path_authorfiles;
+    require_once __DIR__ . '/publication_retirement.php';
+    guardCatalogWritePaths([$full_path], $path_authorfiles);
     $directory = dirname($full_path) . "/";   // Get full
     if (!is_dir($directory)) {  // Ensure the directory exists
         if (!mkdir($directory, 0777, true)) { // Create directories recursively
@@ -8668,6 +9137,8 @@ function processEmbeddedIfStatements($text, &$fieldReferences, &$log, &$warnings
  */
 function duplicateDirectoryRecursive($source, $destination)
 {
+    require_once __DIR__ . '/publication_retirement.php';
+    assertCatalogDevelopmentWrite($destination);
     if (!is_dir($source)) {
         return false;
     }

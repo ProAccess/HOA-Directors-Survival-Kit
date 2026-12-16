@@ -1,1 +1,9 @@
-Regular assessments should be set through the annual budget process using documented operating and reserve needs, then noticed to members in the manner and timeframe required by governing documents and applicable law before the rate takes effect.
+Regular assessments fund our operating expenses and reserve contributions, so we set them through a documented annual budget process rather than by ad hoc action.
+
+*The process.* Build the budget from actual operating costs and a reserve funding plan (ideally supported by a current reserve study), calculate each {dwelling_type}'s share strictly according to the allocation formula in our declaration, adopt the budget and assessment rate by board vote at a properly noticed meeting, and record the vote and supporting figures in the minutes. Then deliver the budget and the new rate to members in the manner and within the timeframe our governing documents and applicable law require, before the new rate takes effect. Late or defective notice is one of the most common reasons an increase becomes uncollectible or unpopular, and it is entirely avoidable.
+
+*Increase limits.* Before adopting an increase, confirm whether a cap applies. Two sources can limit us: statute — some jurisdictions cap the percentage a board may raise regular assessments without member approval or ratification — and our own declaration or bylaws, which may impose their own percentage ceiling or vote requirement. Where both apply, follow the stricter of the two, and confirm the current statutory text rather than relying on institutional memory.
+
+If a needed increase would exceed a cap, our realistic options are a member vote to approve the higher amount, a special assessment for the specific shortfall, or deferring discretionary spending. Document the choice and the reasoning.
+
+*Communication.* Send members the adopted budget, the new rate and effective date, payment instructions, and a plain explanation of the main cost drivers. Owners accept increases far more readily when they see the numbers behind them, and a well-documented budget file is our best defense if an assessment is later challenged.

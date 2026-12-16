@@ -1,6 +1,7 @@
 <?php
 // Load .env if not already loaded by config.php (this file is included standalone in some entry points)
 if (getenv('DB_NAME') === false && file_exists(__DIR__ . '/.env')) {
+    $usesMampMysqlSocket = file_exists('/Applications/MAMP/tmp/mysql/mysql.sock');
     $lines = file(__DIR__ . '/.env', FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
     foreach ($lines as $line) {
         if (strpos(trim($line), '#') === 0) continue;
@@ -8,6 +9,7 @@ if (getenv('DB_NAME') === false && file_exists(__DIR__ . '/.env')) {
         [$envKey, $envVal] = explode('=', $line, 2);
         $envKey = trim($envKey);
         $envVal = trim($envVal);
+        if ($usesMampMysqlSocket && str_starts_with($envKey, 'DB_')) continue;
         if ($envKey && getenv($envKey) === false) {
             putenv("$envKey=$envVal");
         }

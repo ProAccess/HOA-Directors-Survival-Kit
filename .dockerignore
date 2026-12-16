@@ -2,10 +2,15 @@
 .git/
 .github/
 .vscode/
+.env
+.env.*
+Debug log.txt
+**/phpinfo.php
 vendor/
 node_modules/
 composer.phar
-docs_factory/Documentation/
+docs_factory/Documentation/*
+!docs_factory/Documentation/Downloads/
 docs_factory/userfiles/
 docs_factory/authorfiles/*
 !docs_factory/authorfiles/1/
@@ -16,3 +21,4 @@ database/
 *exper*
 *damaged*
 *.bak*
+*nocopy*

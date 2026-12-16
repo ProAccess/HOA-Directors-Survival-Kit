@@ -1,0 +1,9 @@
+Assessments fund operations, maintenance, insurance, and reserves. Our authority to levy them comes from our recorded {docs_name} and from the Alaska Uniform Common Interest Ownership Act, AS 34.08.010–34.08.995, and the amount comes from a budget the board adopts and can defend line by line.
+
+Under AS 34.08.470, assessments must be made at least annually and be based on a budget adopted at least annually, so the budget cycle and the billing cycle should track each other. Special or individual charges permitted by the Act and our {docs_abbrev} should be identified separately rather than folded silently into the regular assessment.
+
+Budget ratification is the notice step boards most often miss. AS 34.08.330(b) directs that after the board adopts a proposed budget, it provide a summary to all owners and set a meeting for owners to consider ratification within the statutory window. Unless the required number of owners rejects the budget at that meeting, it is ratified — whether or not a quorum attends. Confirm the current mailing and meeting deadlines in the statute before each cycle, calendar them backward from the meeting date, and record adoption, mailing, and the ratification result in the minutes.
+
+Every assessment notice should answer four questions an owner will ask: how much, for what period, on what authority, and what happens if payment is late. State late charges, interest, and collection consequences plainly rather than burying them; these are the terms most often disputed later.
+
+Keep the paper trail. Tie each figure to the ratified budget, deliver notices by the method our {docs_abbrev} and the Act require, and retain proof of what was sent and when. Collection efforts fail more often on a defective notice than on the underlying debt. Where our {docs_abbrev} impose stricter procedures than the statute, follow the stricter path.

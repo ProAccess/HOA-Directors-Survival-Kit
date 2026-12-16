@@ -40,7 +40,8 @@ header("Pragma: no-cache");
 
 session_start(); // Start session
 include_once("../docs_factory/config.php"); // Inlude globals;
-include_once("../hoa_kit_db.php");  // Include database connection
+// include_once("../Connections/hoa_kit_db.php");  // Inlude database connection
+require_once __DIR__ . '/../hoa_kit_db.php';
 
 // SYMFONY EXPRESSIONLANGUAGE INTEGRATION
 require_once __DIR__ . '/../vendor/autoload.php';
@@ -50,6 +51,12 @@ use HOAKit\TemplateExpressionHandler;
 
 // Initialize Symfony Expression Handler for enhanced template processing
 $templateExpressionHandler = new TemplateExpressionHandler();
+$localHousekeepingEnabled = APP_ENV === 'development' && PHP_OS_FAMILY === 'Darwin'
+    && !empty($_SESSION['login']) && (int)($_SESSION['user_type'] ?? 0) === USER_TYPE_ADMIN
+    && hoaIsAuthorMode();
+if ($localHousekeepingEnabled) {
+    $_SESSION['local_housekeeping_csrf'] ??= bin2hex(random_bytes(32));
+}
 ?>
 
 <!DOCTYPE html>
@@ -57,6 +64,15 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
 <head>
     <meta charset="UTF-8">
+    <script>
+        window.HOA_WORKSPACE_BOOTSTRAP = <?php echo json_encode([
+                                                'mode' => hoaIsAuthorMode() ? 'author' : 'normal',
+                                                'account' => $_SESSION['uid'] ?? null,
+                                                'association' => $_SESSION['assn_ID'] ?? null,
+                                            ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
+    </script>
+    <script src="/js/workspace-context.js?v=<?php echo filemtime(__DIR__ . '/../js/workspace-context.js'); ?>"></script>
+    <script src="/js/preview-window.js?v=<?php echo filemtime(__DIR__ . '/../js/preview-window.js'); ?>"></script>
     <title>Directors' Survival Kit - Create Your HOA's Profile</title>
     <link rel="icon" href="/images/favicon_kit.ico" type="image/x-icon" />
     <title>HOA Directors' Survival Kit</title>
@@ -70,20 +86,37 @@ $templateExpressionHandler = new TemplateExpressionHandler();
     <link type="text/css" rel="stylesheet" href="/css/bootstrap-vue.css" />
     <!-- Load Vue followed by BootstrapVue -->
     <script src="/js/vue.js"></script>
+    <script src="/js/profile-form-components.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-form-components.js'); ?>"></script>
+    <script src="/js/profile-appearance.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-appearance.js'); ?>"></script>
+    <script src="/js/profile-disable-rules.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-disable-rules.js'); ?>"></script>
+    <script src="/js/profile-smart-select.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-smart-select.js'); ?>"></script>
+    <script src="/js/profile-form-initializer.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-form-initializer.js'); ?>"></script>
+    <script src="/js/profile-expression-values.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-expression-values.js'); ?>"></script>
+    <script src="/js/template-balanced-expressions.js?v=<?php echo filemtime(__DIR__ . '/../js/template-balanced-expressions.js'); ?>"></script>
+    <script src="/js/template-style-helper.js?v=<?php echo filemtime(__DIR__ . '/../js/template-style-helper.js'); ?>"></script>
+    <script src="/js/profile-help.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-help.js'); ?>"></script>
+    <script src="/js/profile-validation.js?v=<?php echo filemtime(__DIR__ . '/../js/profile-validation.js'); ?>"></script>
     <script src="/js/bootstrap-vue.min.js"></script>
     <script>
         Vue.use(BootstrapVue);
     </script>
 
     <script src="../js/jquery-3.5.1.min.js"></script> <!-- Still required -->
-    <script src="/js/ed-org-capture.js"></script> <!-- Capture educational org params -->
     <script src="/js/session-monitor.js"></script> <!-- Session timeout monitoring -->
+    <?php if ($localHousekeepingEnabled): ?>
+        <script>
+            window.HOA_LOCAL_HOUSEKEEPING = <?php echo json_encode([
+                                                'csrf' => $_SESSION['local_housekeeping_csrf'],
+                                            ], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT); ?>;
+        </script>
+        <script src="/js/local-housekeeping.js?v=<?php echo filemtime(__DIR__ . '/../js/local-housekeeping.js'); ?>"></script>
+    <?php endif; ?>
     <script src="../js/popper.min.js"></script> <!-- Must be loaded before bootstrap.min.js -->
     <script src="../js/bootstrap-4.4.1.js"></script> <!-- Bootstrap-Vue requires bootstrap -->
 
     <!-- Shared utility functions -->
     <script src="https://cdn.jsdelivr.net/npm/@tsparticles/confetti@3.0.3/tsparticles.confetti.bundle.min.js"></script>
-    <link href="/css/style_sheet.css" rel="stylesheet" type="text/css"> <!-- Local stylesheet -->
+    <link href="/css/style_sheet.css?v=<?php echo filemtime(__DIR__ . '/../css/style_sheet.css'); ?>" rel="stylesheet" type="text/css"> <!-- Local stylesheet -->
 
     <!-- ================================================================
          SECTION 1: BASE INFRASTRUCTURE & SHARED UTILITIES
@@ -136,6 +169,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         window.HOA_CONFIG = {
             url_base: "<?php echo $url_base; ?>",
             url_path_file_utils: "<?php echo $url_path_file_utils; ?>",
+            url_path_kit_images: <?php echo json_encode($url_path_kit_images); ?>,
             imageFormats: <?php echo json_encode($imageFormats); ?>,
             editableFormats: <?php echo json_encode($editableFormats); ?>, // Formats that can be edited in the editor
             sideBySideSizeLimitKB: <?php echo (int)$side_by_side_size_limit; ?>, // Max file size (KB) before auto-disabling side-by-side preview
@@ -153,15 +187,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // Template evaluation configuration
             maxDocEvalTimeSecs: <?php echo $max_doc_eval_time_secs; ?>, // Maximum time for document expression evaluation
             governingSuggestions: <?php echo json_encode($governing_suggestions_config ?? []); ?>,
-            defaults: {
-                edu_org: <?php echo json_encode($default_edu_org ?? ''); ?>,
-                edu_org_abbrev: <?php echo json_encode(($default_edu_org_abbrev ?? $default_edut_org_abbrev ?? '')); ?>
-            },
             // Session variables exposed to JavaScript
             session: {
                 isLoggedIn: <?php echo json_encode(isset($_SESSION['login']) && $_SESSION['login'] == true); ?>,
                 authorId: "<?php echo isset($_SESSION['author_id']) ? $_SESSION['author_id'] : ''; ?>",
-                isAuthorMode: <?php echo json_encode(isset($_SESSION['is_author_mode']) && $_SESSION['is_author_mode']); ?>,
+                isAuthorMode: <?php echo json_encode(hoaIsAuthorMode()); ?>,
                 isAdmin: <?php echo json_encode(isset($_SESSION['user_type']) && (int)$_SESSION['user_type'] === USER_TYPE_ADMIN); ?>,
                 userEmail: "<?php echo isset($_SESSION['user_email']) ? $_SESSION['user_email'] : ''; ?>"
             }
@@ -232,9 +262,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
         };
 
-        // Diagnostics hook intentionally disabled for normal operation.
-        function profileBreadcrumb(step, details = {}) {}
-
         /**
          * Shared utility functions for HOA Directors' Survival Kit
          * Used across profiler_form.php, edit.php, generate.php, publish.php
@@ -297,7 +324,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 const fileUtilsUrl = window.HOA_CONFIG?.url_path_file_utils || '../docs_factory/utilities/file_functions.php';
                 Logger.debug("Using fileUtilsUrl:", fileUtilsUrl);
 
-                const response = await fetch(fileUtilsUrl, {
+                const response = await hoaFetch(fileUtilsUrl, {
                     method: 'POST',
                     body: formData
                 });
@@ -414,6 +441,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 const wasModal = dialog.classList.contains('modal');
 
                 dialog.remove(); // Remove the dialog element
+
+                if (typeof dialog._onClose === 'function') {
+                    dialog._onClose();
+                }
 
                 // Use '.modal.show' (not '.modal') to avoid matching Bootstrap's dormant
                 // modal elements that are always present in the DOM but never visible.
@@ -550,7 +581,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 formData.append('assn_ID', assn_ID);
                 formData.append('pathFile', testFilePath);
 
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: formData
                 });
@@ -600,56 +631,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         }
 
         /**
-         * Get Association ID with automatic session restoration
-         * Checks session first, then restores from localStorage if needed
+         * Get the current window's association without changing the shared session.
          * @returns {Promise<string|null>} Association ID or null
          */
         async function getAssociationID() {
-            // Check if session has assn_ID
-            let assn_ID = '<?php echo isset($_SESSION["assn_ID"]) ? $_SESSION["assn_ID"] : ""; ?>';
-
-            if (assn_ID) {
-                return assn_ID; // Session has it, return immediately
-            }
-
-            // Session doesn't have it - try to restore from localStorage
-            const storedAssn_ID = localStorage.getItem('assn_ID');
-            if (!storedAssn_ID) {
-                console.log('ℹ️ No assn_ID found in session or localStorage');
-                return null; // Neither session nor localStorage has it
-            }
-
-            // Attempt to restore to PHP session
-            try {
-                const response = await fetch('/docs_factory/utilities/restore_assn_id_session.php', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: `assn_ID=${encodeURIComponent(storedAssn_ID)}`
-                });
-
-                const result = await response.json();
-
-                if (result.success) {
-                    console.log('✅ Association ID restored to session from localStorage:', result.assn_ID);
-                    return result.assn_ID;
-                } else if (result.clearLocalStorage) {
-                    // Security issue - clear localStorage
-                    console.warn('⚠️ Association ID mismatch - clearing localStorage');
-                    localStorage.removeItem('assn_ID');
-                    return null;
-                } else if (result.requiresLogin) {
-                    console.log('ℹ️ User not logged in - cannot restore session');
-                    return null;
-                } else {
-                    console.error('Failed to restore assn_ID to session:', result.error);
-                    return null;
-                }
-            } catch (error) {
-                console.error('Error restoring assn_ID to session:', error);
-                return null;
-            }
+            return (typeof fields !== 'undefined' && fields.assn_ID?.value) ||
+                HOAWorkspaceStorage.getItem('assn_ID') ||
+                window.HOA_WORKSPACE_BOOTSTRAP.association || null;
         }
 
         // Enhanced cleanup function that uses config-based patterns (for future expansion)
@@ -760,22 +748,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
          * @returns {boolean} True if in Author Mode
          */
         function isCurrentlyInAuthorMode() {
-            try {
-                // Check localStorage first (client-side author mode toggle)
-                const localAuthorMode = localStorage.getItem('isAuthorMode') === 'true';
-
-                // Check session state (server-side verification)
-                const sessionAuthorMode = window.HOA_CONFIG?.session?.isAuthorMode === true;
-
-                // Check if user has author_id (required for Author Mode)
-                const hasAuthorId = window.HOA_CONFIG?.session?.authorId && window.HOA_CONFIG.session.authorId !== '';
-
-                // Author mode requires both client-side toggle AND valid author_id
-                return localAuthorMode && hasAuthorId;
-            } catch (e) {
-                console.error('Error in isCurrentlyInAuthorMode():', e);
-                return false;
-            }
+            return isAuthorMode();
         }
 
         /**
@@ -949,8 +922,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 if (authorModeToggle.disabled) {
                     console.log('Author Mode disabled - user is not an author');
                     authorModeToggle.checked = false;
-                    localStorage.removeItem('isAuthorMode');
-                    localStorage.removeItem('authorModeTimestamp');
+                    HOAWorkspaceStorage.removeItem('isAuthorMode');
+                    HOAWorkspaceStorage.removeItem('authorModeTimestamp');
 
                     // Update visual state to normal mode
                     updateAuthorModeVisuals(false);
@@ -958,7 +931,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     await syncAuthorModeWithServer(false);
                 } else {
                     // User is an author, proceed with normal initialization
-                    const isAuthorMode = localStorage.getItem('isAuthorMode') === 'true';
+                    const isAuthorMode = HOAWorkspaceStorage.getItem('isAuthorMode') === 'true';
                     const isLoggedIn = <?php echo isset($_SESSION['login']) ? 'true' : 'false'; ?>;
 
                     // Check if user was in author mode but is no longer logged in
@@ -966,8 +939,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         console.log('Author mode restoration blocked - user not logged in');
 
                         // Clear the author mode preference
-                        localStorage.removeItem('isAuthorMode');
-                        localStorage.removeItem('authorModeTimestamp');
+                        HOAWorkspaceStorage.removeItem('isAuthorMode');
+                        HOAWorkspaceStorage.removeItem('authorModeTimestamp');
 
                         // Force checkbox off
                         authorModeToggle.checked = false;
@@ -1021,7 +994,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             const authorModeToggle = document.getElementById('authorModeToggle');
             if (authorModeToggle) {
                 const checkboxState = authorModeToggle.checked;
-                const storageState = localStorage.getItem('isAuthorMode') === 'true';
+                const storageState = HOAWorkspaceStorage.getItem('isAuthorMode') === 'true';
 
                 if (checkboxState !== storageState) {
                     console.log('Mode sync issue detected, correcting...');
@@ -1046,7 +1019,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
 
             const isAuthorMode = checkbox.checked;
-            const wasAuthorMode = localStorage.getItem('isAuthorMode') === 'true';
+            const wasAuthorMode = HOAWorkspaceStorage.getItem('isAuthorMode') === 'true';
 
             // If switching modes, check for unsaved document first
             if (isAuthorMode !== wasAuthorMode) {
@@ -1177,6 +1150,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // Separate function for mode confirmation dialog
         async function showModeConfirmationDialog(checkbox, isAuthorMode, wasAuthorMode) {
             const modeText = isAuthorMode ? 'Author' : 'Normal';
+            const profileChanges = HOAWorkspace.hasProfileChanges();
             const warningText = isAuthorMode ? "Author Mode enables experts on CID oversight to create specialized templates a user can select from the <em><b>Create Documents</b></em> menu, enabling HOA directors and owners to have HOA handbooks and documents customized for their specific homeowners association from its profile." : "You are returning from Author Mode to Normal Mode.";
 
             // Use showDialog instead of system confirm
@@ -1194,46 +1168,21 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             };
 
             window.confirmModeSwitch = async function() {
-                // User confirmed, proceed with mode switch
                 closeDialog();
-
-                // If switching to Author Mode, ensure templates folder exists
-                if (isAuthorMode) {
-                    createTemplatesFolder();
+                checkbox.disabled = true;
+                try {
+                    await HOAWorkspace.switchMode(isAuthorMode, {
+                        discardProfile: profileChanges
+                    });
+                } catch (error) {
+                    checkbox.checked = wasAuthorMode;
+                    checkbox.disabled = false;
+                    showAlert(error.message, 'Could not change mode', 'error');
+                } finally {
+                    delete window.cancelModeSwitch;
+                    delete window.confirmModeSwitch;
+                    delete window.closeModeDialog;
                 }
-
-                // Save state to localStorage
-                localStorage.setItem('isAuthorMode', isAuthorMode.toString());
-                localStorage.setItem('authorModeTimestamp', new Date().toISOString());
-
-                // Synchronize with server session (await to ensure completion)
-                await syncAuthorModeWithServer(isAuthorMode);
-
-                // Update visuals
-                updateAuthorModeVisuals(isAuthorMode);
-
-                // Apply theme styling based on new mode
-                applyThemeColors(isAuthorMode);
-
-                // Navigate to appropriate page based on new mode
-                if (isAuthorMode) {
-                    // Switching to Author mode - go to "Create Test Profiles"
-                    activateCollapsible("profile");
-                } else {
-                    // Switching to Normal mode - go to "Create Profile"
-                    activateCollapsible("profile");
-                }
-
-                // Notify other components about the mode change
-                notifyAuthorModeChange(isAuthorMode);
-
-                // Validate synchronization
-                validateModeSync();
-
-                // Clean up temporary functions
-                delete window.cancelModeSwitch;
-                delete window.confirmModeSwitch;
-                delete window.closeModeDialog;
             };
 
             // Custom close handler that acts like cancel
@@ -1251,7 +1200,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             showDialog({
                 title: `Switch to ${modeText} mode?`,
-                dialogMsg: `${warningText}<br><br>Continue?`,
+                dialogMsg: `${warningText}<br><br>Switching reloads only this window.` +
+                    (profileChanges ? '<br><br><strong>Your profile has unsaved changes.</strong> Cancel and save the profile first, or explicitly discard those changes to switch.' : '<br><br>Continue?'),
                 modal: true,
                 width: '<?php echo $dlg_width_normal; ?>',
                 buttons: [{
@@ -1260,7 +1210,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         onclick: 'cancelModeSwitch()'
                     },
                     {
-                        text: 'Continue',
+                        text: profileChanges ? 'Discard Profile Changes & Switch' : 'Continue',
                         class: 'btn-primary button-default',
                         onclick: 'confirmModeSwitch()'
                     }
@@ -1288,11 +1238,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             if (authorModeLabel) {
                 if (isAuthorMode) {
-                    authorModeLabel.style.color = '<?php echo $color_dark_dev; ?>'; // Dev color when active
+                    authorModeLabel.style.color = authorModeToggle?.disabled ? '#ccc' : '<?php echo $color_dark_dev; ?>';
                     authorModeLabel.style.fontWeight = 'bold';
                     authorModeLabel.textContent = 'Author Mode';
                 } else {
-                    authorModeLabel.style.color = '<?php echo $color_dark_dev; ?>'; // Dev color when inactive
+                    authorModeLabel.style.color = authorModeToggle?.disabled ? '#ccc' : '<?php echo $color_dark_norm; ?>';
                     authorModeLabel.style.fontWeight = 'normal';
                     authorModeLabel.textContent = 'Author Mode';
                 }
@@ -1301,6 +1251,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // Ensure checkbox is synchronized with actual mode state
             if (authorModeToggle) {
                 authorModeToggle.checked = isAuthorMode;
+                authorModeToggle.style.accentColor = isAuthorMode ?
+                    '<?php echo $color_medium_dev; ?>' :
+                    '<?php echo $color_medium_norm; ?>';
             }
 
             // Apply theme colors to the page
@@ -1380,7 +1333,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
          * Global helper function to check author mode state
          */
         function isAuthorMode() {
-            return localStorage.getItem('isAuthorMode') === 'true';
+            return HOAWorkspaceStorage.getItem('isAuthorMode') === 'true';
         }
 
         /**
@@ -1389,7 +1342,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         function getAuthorModeState() {
             return {
                 isEnabled: isAuthorMode(),
-                timestamp: localStorage.getItem('authorModeTimestamp') || new Date().toISOString()
+                timestamp: HOAWorkspaceStorage.getItem('authorModeTimestamp') || new Date().toISOString()
             };
         }
 
@@ -1422,31 +1375,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 return false;
             }
 
-            // Persist state
-            localStorage.setItem('isAuthorMode', 'true');
-            localStorage.setItem('authorModeTimestamp', new Date().toISOString());
-
-            // Reflect UI
-            if (toggle) {
-                toggle.checked = true;
-            }
-            updateAuthorModeVisuals(true);
-            notifyAuthorModeChange(true);
-
-            // Sync with server session; non-blocking
-            if (typeof syncAuthorModeWithServer === 'function') {
-                try {
-                    await syncAuthorModeWithServer(true);
-                } catch (e) {
-                    console.warn('activateAuthorMode: syncAuthorModeWithServer failed:', e);
-                }
-            }
-
-            // Ensure author templates folder exists (optional safety)
-            if (typeof createTemplatesFolder === 'function') {
-                createTemplatesFolder();
-            }
-
+            if (!isAuthorMode()) await HOAWorkspace.switchMode(true);
             return true;
         }
 
@@ -1454,30 +1383,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
          * Synchronize Author Mode state with server session
          */
         async function syncAuthorModeWithServer(isAuthorMode) {
-            try {
-                const response = await fetch('/docs_factory/utilities/sync_author_mode.php', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                    body: JSON.stringify({
-                        isAuthorMode: isAuthorMode
-                    })
-                });
-
-                const data = await response.json();
-
-                if (data.success) {
-                    console.log('✅ Author Mode synchronized with server:', data.isAuthorMode);
-                    return true;
-                } else {
-                    console.error('❌ Failed to sync Author Mode with server:', data.error);
-                    return false;
-                }
-            } catch (error) {
-                console.error('❌ Error syncing Author Mode with server:', error);
-                return false;
-            }
+            return HOAWorkspace.validate(isAuthorMode);
         }
 
         /**
@@ -1494,7 +1400,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     return;
                 }
 
-                const response = await fetch('../docs_factory/utilities/file_functions.php', {
+                const response = await hoaFetch('../docs_factory/utilities/file_functions.php', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -1713,6 +1619,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         var isDocGenerated = false;
         var formVerifiedAtLeastOnce = false; // Flag to indicate form has been verified at least once
     </script>
+    <?php require __DIR__ . '/educational_org_bootstrap.php'; ?>
 
     <!-- ================================================================
          SECTION 2: HTML STRUCTURE & NAVIGATION
@@ -1801,8 +1708,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         .normal-mode .progress-img.active {
             opacity: 1;
             transform: scale(1.08);
-            filter: drop-shadow(0 2px 8px rgba(0, 51, 102, 0.6)) brightness(1.38) saturate(0.88);
-            /* Active tab: larger scale, strong shadow, two-steps lighter blue fill */
+            filter: drop-shadow(0 2px 8px rgba(0, 51, 102, 0.6)) brightness(1.8) saturate(0.88);
         }
 
         .normal-mode .progress-img.outline {
@@ -1816,8 +1722,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         .author-mode .progress-img.active {
             opacity: 1;
             transform: scale(1.08);
-            filter: hue-rotate(-170deg) saturate(1.02) brightness(1.42) drop-shadow(0 2px 8px rgba(139, 69, 19, 0.6));
-            /* Active tab: larger scale, strong shadow, two-steps lighter author-mode fill */
+            filter: hue-rotate(-170deg) saturate(1.02) brightness(1.8) drop-shadow(0 2px 8px rgba(139, 69, 19, 0.6));
         }
 
         .author-mode .progress-img.outline {
@@ -1881,6 +1786,17 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         .author-mode .btn-theme {
             background-color: <?php echo $color_primary_dev; ?>;
             border-color: <?php echo $color_primary_dev; ?>;
+        }
+
+        .profile-validation-status {
+            clear: both;
+            min-height: 2.25em;
+        }
+
+        @media (max-width: 640px) {
+            .profile-validation-status {
+                min-height: 4em;
+            }
         }
 
         /* Hide Create Document button in Author Mode */
@@ -2469,6 +2385,16 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             line-height: 1.5;
         }
 
+        .template-panel-footer:not([hidden]) {
+            display: flex;
+            flex: 0 0 auto;
+            justify-content: flex-end;
+            gap: 8px;
+            padding: 10px 15px;
+            border-top: 1px solid #ddd;
+            background: white;
+        }
+
         .template-panel-content h4 {
             margin: 0 0 15px 0;
             font-size: 18px;
@@ -2576,6 +2502,24 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         .author-mode .pub-header {
             background-color: <?php echo $color_dark_dev; ?>;
             color: <?php echo $color_text_light; ?>;
+        }
+
+        .normal-mode .pub-container[data-pub-kind="companion"] .pub-header {
+            background-color: <?php echo $color_medium_norm; ?>;
+            color: <?php echo $color_text_light; ?>;
+        }
+
+        .author-mode .pub-container[data-pub-kind="companion"] .pub-header {
+            background-color: <?php echo $color_medium_dev; ?>;
+            color: <?php echo $color_text_light; ?>;
+        }
+
+        .normal-mode #publish_publications_table tr.publication-properties-active>td {
+            background: <?php echo $color_lightest_norm; ?> !important;
+        }
+
+        .author-mode #publish_publications_table tr.publication-properties-active>td {
+            background: <?php echo $color_lightest_dev; ?> !important;
         }
 
         /* Publish Table Background (publish.php) - Dark frame around white table */
@@ -2692,6 +2636,23 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             border-color: var(--btn-default-hover) !important;
         }
 
+        /* Disabled dialog buttons must look unavailable; the rules above would otherwise style them as active. */
+        .dialog-button:disabled,
+        .dialog-button:disabled:hover {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .dialog-button:not(.button-default):disabled:hover {
+            background-color: var(--btn-bg) !important;
+            border-color: var(--btn-text) !important;
+        }
+
+        .dialog-button.button-default:disabled:hover {
+            background-color: var(--btn-default-bg) !important;
+            border-color: var(--btn-default-bg) !important;
+        }
+
         /* Ensure proper display and layout */
         .progress-button {
             display: inline-block;
@@ -2748,7 +2709,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
     </style>
 </head>
 
-<body class="normal-mode" style="z-index: 0">
+<body class="<?php echo getThemeClass(); ?>" style="z-index: 0">
     <!-- Masks the stacked/unstyled tab content that would otherwise be visible while the
          browser is still parsing scripts and Vue/JS decides which activity tab to show. -->
     <div id="initialLoadOverlay" style="position:fixed; top:0; left:0; width:100%; height:100%; background:#ffffff; z-index:100000; display:flex; align-items:center; justify-content:center;">
@@ -2780,7 +2741,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 <img class="img-fluid progress-img disabled" src="/docs_factory/images/progress_create_documents.svg" alt="Create Documents" data-normal-src="/docs_factory/images/progress_create_documents.svg" data-author-src="/docs_factory/images/progress_templates_create.svg" data-normal-alt="Create Documents" data-author-alt="Create Templates" />
             </div>
             <div id="progress_edit_img" class="progress-button">
-                <img class="img-fluid progress-img disabled" src="/docs_factory/images/progress_edit_documents.svg" alt="Edit Documents" data-normal-src="/docs_factory/images/progress_edit_documents.svg" data-author-src="/docs_factory/images/progress_publish.svg" data-normal-alt="Edit Documents" data-author-alt="Publish" />
+                <img class="img-fluid progress-img disabled" src="/docs_factory/images/progress_edit_documents.svg" alt="Edit Documents" data-normal-src="/docs_factory/images/progress_edit_documents.svg" data-author-src="/docs_factory/images/progress_publish_documents.svg" data-normal-alt="Edit Documents" data-author-alt="Publish" />
             </div>
             <div id="progress_publish_img" class="progress-button">
                 <img class="img-fluid progress-img outline" src="/docs_factory/images/progress_publish_documents.svg" alt="Publish" data-normal-src="/docs_factory/images/progress_publish_documents.svg" data-author-src="/docs_factory/images/progress_template_publish.svg" data-normal-alt="Publish Documents" data-author-alt="Publish Template" />
@@ -2797,7 +2758,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         if ($hasAuthorAccess) {
             $tooltipText = "Author Mode is for use by authors developing markdown document templates for use with this app. You are registered as an author.";
             $disabledAttr = "";
-            $labelStyle = "margin-right: 8px; color: " . $color_dark_dev . "; padding-top: 8px; font-size: 0.9em; cursor: pointer;";
+            $labelStyle = "margin-right: 8px; color: " . (hoaIsAuthorMode() ? $color_dark_dev : $color_dark_norm) . "; padding-top: 8px; font-size: 0.9em; cursor: pointer;";
             $checkboxStyle = "transform: scale(1.2); cursor: pointer;";
         } elseif ($isLoggedIn && $hasAuthorId) {
             $tooltipText = "Author Mode is available only to logged-in registered authors. You can register as an author by editing your account information and checking the 'Enable Author Mode' checkbox.";
@@ -2847,6 +2808,54 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         const TEMPLATE_HOAINFO_LONG = <?php echo json_encode($template_hoainfo); ?>;
 
         var formsdata = {}; // Global for profile data
+        let resolveProfileFieldsReady;
+        let rejectProfileFieldsReady;
+        const profileFieldsReady = new Promise((resolve, reject) => {
+            resolveProfileFieldsReady = resolve;
+            rejectProfileFieldsReady = reject;
+        });
+        profileFieldsReady.catch(error => console.error('Profile initialization failed:', error));
+        let activeTestProfileLoad = null;
+        let testProfileLoadVersion = 0;
+        let hydratedTestProfileFilename = null;
+        let normalProfileLoadActive = false;
+        let normalProfileLoadVersion = 0;
+        const profileValidation = HOAProfileValidation.create({
+            snapshot: () => HOAProfileHelp.snapshot(fields, formsdata).values,
+            context: () => [isAuthorMode(), testProfileLoadVersion, normalProfileLoadVersion, normalProfileLoadActive,
+                getCurrentTestProfile()?.filename ?? null, activeTestProfileLoad !== null
+            ],
+            fetch: (...args) => hoaFetch(...args),
+            onChange: state => {
+                const status = document.getElementById('profileValidationStatus');
+                const retry = document.getElementById('profileValidationRetry');
+                if (status) status.textContent = state.status === 'pending' ? 'Checking profile entries…' : state.message;
+                if (retry) retry.hidden = state.status !== 'error';
+                if (state.status !== 'ready') disableGenDocsButton();
+            },
+            onError: error => console.error('Profile validation failed:', error),
+        });
+        HOAProfileHelp.configure({
+            fieldValue: field => expressionFieldValue(field),
+            parse: text => findBalancedExpressions(text),
+            author: () => isAuthorMode(),
+            fetch: (...args) => hoaFetch(...args),
+            updated: () => {
+                const panel = document.getElementById('panelVariablesContent');
+                if (panel) panel.innerHTML = getVariablesTabContent();
+            },
+        });
+        profileFieldsReady.then(() => {
+            app.$watch(() => JSON.stringify([
+                HOAProfileHelp.snapshot(fields, formsdata),
+                typeof selectedTemplateProfile !== 'undefined' && selectedTemplateProfile ?
+                HOAProfileHelp.snapshot(selectedTemplateProfile, formsdata) : null,
+                Object.values(formsdata).flatMap(section => Object.values(section || {})
+                    .filter(field => field && typeof field.hlpMsg === 'string').map(field => field.hlpMsg)),
+            ]), () => HOAProfileHelp.refresh(), {
+                immediate: true
+            });
+        }).catch(error => console.error('Profile help initialization failed:', error));
         document.addEventListener("DOMContentLoaded", function() {
             let attempts = 0;
             const maxAttempts = 10;
@@ -2955,9 +2964,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     </div>
 
                     <div class="btn_profile">
-                        <div id="genDocSpan" class="btn_profile_sup">&nbsp;</div><button id="genDocsButton" class="dialog-button btn_profile" onclick="event.preventDefault(); saveJsonProfile(fields); document.getElementById('progress_create_img').click()" disabled data-toggle="tooltip" data-placement="bottom" title="Click to go to the Document Generation page.">Create Document...</button>
+                        <div id="genDocSpan" class="btn_profile_sup">&nbsp;</div><button id="genDocsButton" class="dialog-button btn_profile" onclick="event.preventDefault(); if (profileValidationIsCurrent()) { saveJsonProfile(fields); document.getElementById('progress_create_img').click(); } else { checkSectionsVerified(false); }" disabled data-toggle="tooltip" data-placement="bottom" title="Click to go to the Document Generation page.">Create Document...</button>
                     </div>
 
+                </div>
+                <div class="profile-validation-status" role="status" aria-live="polite">
+                    <span id="profileValidationStatus"></span>
+                    <button id="profileValidationRetry" type="button" class="btn_small" hidden onclick="checkSectionsVerified(false)">Retry validation</button>
                 </div>
 
                 <!-- Error messages positioned below buttons to avoid layout interference -->
@@ -2979,6 +2992,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                 <div style="clear: both" id="form-fields">
                     <div class="accordion" id="accordion1" role="tablist">
+                        <p style="font-size: .8em;"><em>Information entered onto these forms will be used solely to customize documents you create and your experience on this site. It will never be shared without your express consent.</em></p>
                         <span v-for="(section, n) in formsdata"> <!-- Display  each section, omitting setup section -->
                             <input-section v-if="true" :id="n" :name="n" :section="section" :section_key="section.section_key" ref="theSection">
                             </input-section>
@@ -3056,7 +3070,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
     </div>
 
     <!-- Template Variables Panel - Author Mode Only -->
-    <div id="templatePanel" class="template-panel" aria-hidden="true" role="dialog" aria-label="Variables and Functions">
+    <div id="templatePanel" class="template-panel" aria-hidden="true" role="dialog" aria-label="Variables, Functions, and Styles">
         <div class="template-panel-header" onclick="templateHandleHeaderClick(event)" title="Click heading to close">
             <div class="template-panel-controls" style="display: flex; justify-content: space-between; align-items: center; margin: 0; font-size: 11px;">
                 <div style="color: #666; text-align: left; margin-top: -3px;">Click Heading to Close</div>
@@ -3067,7 +3081,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         <div class="template-panel-content" id="templatePanelContent">
             <!-- Content will be populated by JavaScript -->
         </div>
-        <div class="template-panel-footer">
+        <div id="templatePanelFooter" class="template-panel-footer" hidden>
         </div>
     </div>
 
@@ -3090,16 +3104,17 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
     <script language="JavaScript">
         // ========================== Setup and initialization ==============================
-        if (location.protocol !== 'https:') { // If not https, redirect to https
+        if (location.protocol !== 'https:' &&
+            !(<?php echo getenv('ALLOW_LOCAL_HTTP') === '1' ? 'true' : 'false'; ?> && location.hostname === 'localhost')) {
             location.replace(`https:${location.href.substring(location.protocol.length)}`);
         }
 
         // 🔄 Helper function to check if there's a document that can be restored
         function checkForDocumentRestore() {
             try {
-                const savedPath = sessionStorage.getItem("currentPath");
-                const savedFile = sessionStorage.getItem("currentFile");
-                const savedPathFile = localStorage.getItem("currentPathFile"); // edit.php stores in localStorage
+                const savedPath = HOAWorkspaceStorage.getItem("currentPath");
+                const savedFile = HOAWorkspaceStorage.getItem("currentFile");
+                const savedPathFile = HOAWorkspaceStorage.getItem("currentPathFile"); // edit.php stores in localStorage
 
                 console.log('🔍 Checking for document restoration:', {
                     savedPath: savedPath,
@@ -3137,6 +3152,117 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 return false;
             }
         }
+
+        // Keep plain-field history in the app; exhausted history must never reach Safari's Undo Close Tab.
+        // CodeMirror and Cover Builder still handle their own shortcuts first.
+        (function guardBrowserUndoShortcuts() {
+            const TEXT_ENTRY = 'textarea, input:not([type="range"]):not([type="color"])' +
+                ':not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]):not([type="file"])';
+            const histories = new WeakMap();
+            const restoring = new WeakSet();
+            const fieldFor = event => {
+                const field = event.target?.closest?.(TEXT_ENTRY);
+                return field?.closest('.CodeMirror') ? null : field;
+            };
+            const snapshot = field => ({
+                value: field.value,
+                start: field.selectionStart,
+                end: field.selectionEnd,
+                direction: field.selectionDirection
+            });
+
+            function historyFor(field) {
+                let history = histories.get(field);
+                if (!history || history.current.value !== field.value) {
+                    history = {
+                        current: snapshot(field),
+                        undo: [],
+                        redo: [],
+                        pending: null,
+                        group: null,
+                        editedAt: 0
+                    };
+                    histories.set(field, history);
+                }
+                return history;
+            }
+
+            function restore(field, redo) {
+                const history = historyFor(field);
+                const from = redo ? history.redo : history.undo;
+                if (!from.length || field.readOnly || field.disabled) return false;
+                const to = redo ? history.undo : history.redo;
+                to.push(snapshot(field));
+                const previous = from.pop();
+                field.value = previous.value;
+                if (Number.isInteger(previous.start) && Number.isInteger(previous.end)) {
+                    field.setSelectionRange(previous.start, previous.end, previous.direction);
+                }
+                history.current = snapshot(field);
+                history.pending = null;
+                history.group = null;
+                restoring.add(field);
+                try {
+                    field.dispatchEvent(new InputEvent('input', {
+                        bubbles: true,
+                        inputType: redo ? 'historyRedo' : 'historyUndo'
+                    }));
+                } finally {
+                    restoring.delete(field);
+                }
+                return true;
+            }
+            globalThis.HOAPlainFieldHistory = {
+                restore,
+                canRedo: field => historyFor(field).redo.length > 0,
+                reset: field => {
+                    histories.delete(field);
+                    historyFor(field);
+                }
+            };
+            document.addEventListener('focusin', event => {
+                const field = fieldFor(event);
+                if (field) historyFor(field).group = null;
+            }, true);
+            document.addEventListener('beforeinput', event => {
+                const field = fieldFor(event);
+                if (field && !restoring.has(field)) historyFor(field).pending = snapshot(field);
+            }, true);
+            document.addEventListener('input', event => {
+                const field = fieldFor(event);
+                if (!field || restoring.has(field)) return;
+                const history = histories.get(field);
+                if (!history) {
+                    historyFor(field);
+                    return;
+                }
+                const before = history.pending || history.current;
+                history.pending = null;
+                if (before.value === field.value) return;
+                const now = Date.now();
+                const grouped = ['insertText', 'deleteContentBackward', 'deleteContentForward'].includes(event.inputType) &&
+                    history.group === event.inputType && now - history.editedAt < 1000 &&
+                    before.start === before.end && before.start === history.current.start && before.end === history.current.end;
+                if (!grouped) {
+                    history.undo.push(before);
+                    if (history.undo.length > 50) history.undo.shift();
+                }
+                history.redo = [];
+                history.current = snapshot(field);
+                history.group = event.inputType;
+                history.editedAt = now;
+            });
+            document.addEventListener('keydown', event => {
+                if (event.defaultPrevented || event.isComposing || event.altKey || !(event.metaKey || event.ctrlKey)) return;
+                const key = (event.key || '').toLowerCase();
+                if (key !== 'z' && key !== 'y') return;
+                const field = fieldFor(event);
+                event.preventDefault();
+                if (field) {
+                    restore(field, key === 'y' || event.shiftKey);
+                }
+            });
+        })();
 
         document.addEventListener('DOMContentLoaded', function() { // When document is loaded
             document.addEventListener('keydown', function(event) { // When key is pressed
@@ -3217,56 +3343,25 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // the UI and mode state are initialized to avoid startup timing races.
             (async function autoLoadNormalModeProfileAfterInit() {
                 try {
-                    if (isAuthorMode()) {
-                        profileBreadcrumb('normal.autoload.skip.author_mode');
-                        return;
-                    }
-
-                    // Wait until form metadata has initialized before touching
-                    // formsdata/setup-dependent helpers (loadCookie, etc.).
-                    let waitCount = 0;
-                    while (!(formsdata && formsdata.setup && formsdata.setup.assn_ID) && waitCount < 20) {
-                        await new Promise(resolve => setTimeout(resolve, 100));
-                        waitCount++;
-                    }
-                    if (!(formsdata && formsdata.setup && formsdata.setup.assn_ID)) {
-                        profileBreadcrumb('normal.autoload.skip.formsdata_not_ready', {
-                            waitCount: waitCount
-                        });
-                        updateButtonStates("profile");
-                        return;
-                    }
+                    if (isAuthorMode()) return;
 
                     const assn_ID = loadCookie();
-                    profileBreadcrumb('normal.autoload.cookie_loaded', {
-                        assn_ID: assn_ID || ''
-                    });
                     if (!assn_ID || assn_ID.length < 14) {
-                        profileBreadcrumb('normal.autoload.skip.invalid_assn', {
-                            assn_ID: assn_ID || ''
-                        });
                         updateButtonStates("profile");
                         return;
                     }
 
                     const success = await loadJsonProfile(assn_ID);
-                    profileBreadcrumb('normal.autoload.result', {
-                        assn_ID: assn_ID,
-                        success: !!success
-                    });
                     if (success) {
                         checkSectionsVerified(false);
                         await genVerify(assn_ID);
-                    } else {
+                    } else if (success === false) {
                         isProfileComplete = false;
                         isDocGenerated = false;
                         updateButtonStates(currentActiveActivity || "profile");
                     }
                 } catch (autoLoadErr) {
                     console.error("Normal-mode post-init profile auto-load failed:", autoLoadErr);
-                    profileBreadcrumb('normal.autoload.exception', {
-                        message: autoLoadErr?.message || String(autoLoadErr)
-                    });
                     isProfileComplete = false;
                     isDocGenerated = false;
                     updateButtonStates(currentActiveActivity || "profile");
@@ -3280,26 +3375,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         });
 
         // Author mode change handler for profiler_form.php
-        // Seed with current mode so initial notification for unchanged state
-        // does not trigger reload side effects.
-        let lastHandledAuthorModeState = (typeof isAuthorMode === 'function') ? !!isAuthorMode() : false;
-
         function onAuthorModeChanged(isAuthorMode) {
             console.log('Profiler Form: Author mode changed to', isAuthorMode);
-
-            // Ignore duplicate notifications that re-emit the same state and can
-            // overwrite current form data with an unintended reload.
-            if (lastHandledAuthorModeState === !!isAuthorMode) {
-                profileBreadcrumb('mode.duplicate_event_ignored', {
-                    isAuthorMode: !!isAuthorMode
-                });
-                return;
-            }
-            lastHandledAuthorModeState = !!isAuthorMode;
-
-            profileBreadcrumb('mode.changed', {
-                isAuthorMode: !!isAuthorMode
-            });
 
             if (window.app) {
                 window.app.authorModeActive = !!isAuthorMode;
@@ -3320,19 +3397,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // Clear test profile context when exiting author mode
             if (!isAuthorMode) {
                 clearCurrentTestProfile();
-                profileBreadcrumb('mode.exit_author.clear_test_profile');
 
                 // Optionally reload the user's actual profile
                 const assn_ID = loadCookie();
                 if (assn_ID && assn_ID.length >= 14) {
                     console.log('Reloading user profile after exiting author mode');
-                    profileBreadcrumb('mode.exit_author.reload_normal_profile', {
-                        assn_ID: assn_ID
-                    });
                     loadJsonProfile(assn_ID);
                 }
             } else {
-                profileBreadcrumb('mode.enter_author');
                 // Entering author mode - fields should remain empty for new users
                 // setupTestDataIfNeeded(); // REMOVED: Don't auto-populate test data
             }
@@ -3386,74 +3458,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // Mutates fld_obj.opts and fld_obj.options._columns in place.
         // ============================================================
         function buildSmartSelectFieldOpts(fld_obj, parent_value) {
-            const outerOptions = (fld_obj && fld_obj.options) ? fld_obj.options : {};
-            let optionsToIterate;
-            if (fld_obj && fld_obj.depends_on) {
-                const key = (parent_value == null ? '' : parent_value.toString()).toLowerCase();
-                const narrowed = outerOptions[key];
-                optionsToIterate = (narrowed && typeof narrowed === 'object') ? narrowed : {};
-            } else {
-                optionsToIterate = outerOptions || {};
-            }
-
-            const _select_column = (outerOptions._select_column ?? 0);
-            const convertBraceToTemplateFormat = (str) => str.replace(/\{([^}]+)\}/g, '${$1}');
-
-            let _common_columns = [];
-            let _column = [];
-
-            const option_labels = outerOptions.option_labels ?? [];
-            if (option_labels.length) {
-                for (const o in option_labels) {
-                    const r = eval('`' + convertBraceToTemplateFormat(option_labels[o]) + '`');
-                    _column.push(r);
-                }
-                _common_columns.push(_column);
-            }
-
-            let _columns = [];
-            _column = [];
-            const opts = [];
-            for (const opt in optionsToIterate) {
-                // Skip internal metadata keys so they never appear in the
-                // visible option list (e.g., '_columns').
-                if (opt === '_columns' || opt === '_select_column' || opt === '_record_column') {
-                    continue;
-                }
-                const entry = optionsToIterate[opt];
-                if (typeof entry === 'string' || typeof entry === 'boolean') {
-                    opts.push(entry);
-                } else if (typeof entry === 'object' && entry !== null && opt !== 'option_labels' && opt !== 'auto_fills') {
-                    _column = [opt];
-                    if (entry.option_labels !== undefined) {
-                        for (const o in entry.option_labels) {
-                            const r = eval('`' + convertBraceToTemplateFormat(entry.option_labels[o]) + '`');
-                            _column.push(r);
-                        }
-                        _columns.push(_column);
-                    } else {
-                        _column = _column.concat(_common_columns.flat());
-                        _columns.push(_column);
-                    }
-                    if (_column[_select_column] === undefined || _column[_select_column] === 0) {
-                        opts[opt] = _column[0];
-                    } else {
-                        opts.push(_column[_select_column > _column.length - 1 ? 0 : _select_column]);
-                    }
-                }
-            }
-
-            try {
-                fld_obj.options['_columns'] = _columns;
-            } catch (e) {
-                console.log("Note: 'select_smart' field is not configured for autofill/column-select. " + e);
-            }
-            // Replace the array reference so Vue reactivity picks up the change.
-            fld_obj.opts = opts;
-            return {
-                opts: opts,
-                _columns: _columns
-            };
+            return HOAProfileSmartSelect.buildLegacy(fld_obj, parent_value);
         }
 
         // ============================================================
@@ -3484,1389 +3489,533 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
         }
 
+        // ============================================================
+        // Walk all mounted field components and re-apply any `disable` rule
+        // against its current value. Needed because disable/enable state is
+        // otherwise only recalculated when a user edits the controlling field
+        // (see input-item's applyDisableRules/validate) - it must also be
+        // synced after bulk value assignment (profile load) since that never
+        // fires a change event.
+        // ============================================================
+        function refreshAllFieldDisableStates() {
+            try {
+                if (!window.app || !window.app.$refs || !window.app.$refs["theSection"]) return;
+                for (const sec of window.app.$refs["theSection"]) { // for each section
+                    for (const row of sec.$refs["theRow"] ?? []) { // for each row in section
+                        for (const fld of row.$refs["theInput"] ?? []) { // for each field in row
+                            if (fld.fld && fld.fld.disable && typeof fld.applyDisableRules === 'function') {
+                                fld.applyDisableRules();
+                            }
+                        }
+                    }
+                }
+            } catch (e) {
+                console.warn('refreshAllFieldDisableStates error: ' + e);
+            }
+        }
+
         let request = new XMLHttpRequest(); // Get json file with form fields setup info
         request.open('GET', '../docs_factory/formfields.json', true);
         request.onload = function() { // Load forms info
-            if (request.status >= 200 && request.status < 400) {
-                formsdata = JSON.parse(request.responseText); // Success			
-                // Initialize field values here
-                //var select;
-                if (formsdata.appearance === undefined) {
-                    Object.defineProperty(formsdata, "appearance", { // Add appearance object if not found
-                        value: {},
-                    });
-                }
-                for (section in formsdata) { // Examine each section in form
-                    Object.defineProperty(formsdata[section], "section_key", { // Add section key to section object
-                        value: section
-                    });
-                    sectionNames.push(section); // Store section name
-                    _section_hue = ((formsdata[section].section_appearance.section_hue ?? formsdata[section].section_hue) ?? formsdata.setup.setup.default_appearance.default_section_hue) ?? 1; // Get section hue
-                    Object.defineProperty(formsdata[section], "_section_hue", { // Add section hue to section object
-                        value: _section_hue
-                    });
-                    _section_background_img = (formsdata[section].section_appearance.section_background_img ?? formsdata[section].section_background_img) ?? formsdata.setup.setup.default_appearance?.default_section_background_img; // Get section background
-                    Object.defineProperty(formsdata[section], "_section_background_img", { // Add section background to section object
-                        value: _section_background_img
-                    });
-                    _section_color = (formsdata[section].section_appearance.section_color ?? formsdata[section].section_color) ?? formsdata.setup.setup.default_appearance.default_section_color; // Get section color
-                    Object.defineProperty(formsdata[section], "_section_color", { // Add section color to section object
-                        value: _section_color
-                    });
+            try {
+                if (request.status >= 200 && request.status < 400) {
+                    formsdata = JSON.parse(request.responseText); // Success			
+                    HOAProfileFormInitializer.initialize(formsdata, fields, sectionNames, buildSmartSelectFieldOpts);
+                    window.hoaEdOrgCapture.applyToFields(fields);
+                    numFieldEntries = Object.keys(fields).length; // Get number of field entries
+                    HOAWorkspace.markProfileBaseline();
+                    resolveProfileFieldsReady();
+                    formsdata["setup"]["_section_errors"] = 0; // Mark as validated (no errors) so ignored on form validation
 
-                    let section_rows = []; // Init rows of fields in section
-                    let row_size = 0; // Init row size
-                    row = [];
-                    for (fld in formsdata[section]) { // Examine each field in section
-                        let key = fld; // Get field key as string
-                        let opts = []; // Init options array
-                        let op_label_exists; // Init flag for local option labels existence
-                        let _select_column = (formsdata[section][fld]?.options?._select_column ?? 0); // Get column to display in smart select menu
-                        let var_marker = /[$]\{\d*]/; // Search string for '$n' variable markers', e.g. $1, $2, etc.
-                        if (!(fld.startsWith("section") || fld.startsWith("setup") || fld.startsWith("_"))) { // Process only valid fields
-                            fields[key] = formsdata[section][fld]; // Store key and field object pointer
-                            // For select dropdown input
-                            options = formsdata[section][fld]["options"] ?? []; // Get dropdown options array
-                            options_size = Object.keys(options).length ?? 0; // Get size of options array
-                            formsdata[section][fld]["value"] = formsdata[section][fld]["default_value"] ?? ""; // If found default value, plug into variable
-                            // Get label width and alignment for field object
-                            labelWidth = ((formsdata[section][fld]?.label_width ?? formsdata[section]?.section_appearance?.section_default_label_width) ?? formsdata?.setup?.setup?.default_appearance?.default_label_width) ?? "150px"; // Get label width}
-                            labelAlign = ((formsdata[section][fld]?.label_align ?? formsdata[section]?.section_default_label_align) ?? formsdata?.setup?.setup?.default_appearance?.default_label_align) ?? "left"; // Get label width
-
-                            if (options_size > 0) { // If options object exists
-                                if (formsdata[section][fld]["type"] === "select_smart") { // If field uses our smart select dropdown, assemble selections list
-                                    // Country-aware narrowing: if this field has `depends_on`, find
-                                    // the current parent value (already set as default_value earlier
-                                    // in this same loop, so the parent must be declared BEFORE the
-                                    // dependent in formfields.json) and let the helper narrow the
-                                    // options to that parent's group.
-                                    //
-                                    // Fallback chain: live .value (set on previous iterations) →
-                                    // declared default_value (always present in formfields.json) →
-                                    // ''. The default_value fallback lets dependents (e.g. state_abbr)
-                                    // initialize correctly even when the parent (e.g. country) is
-                                    // declared LATER in the section — preserving conventional address
-                                    // field ordering (street → city → state → zip → country).
-                                    let parentValue = '';
-                                    const parentName = formsdata[section][fld].depends_on;
-                                    if (parentName) {
-                                        const parentFld = formsdata[section][parentName] ?? fields[parentName];
-                                        parentValue = (parentFld && parentFld.value) ?
-                                            parentFld.value :
-                                            (parentFld && parentFld.default_value) ? parentFld.default_value : '';
-                                    }
-                                    const built = buildSmartSelectFieldOpts(formsdata[section][fld], parentValue);
-                                    opts = built.opts;
-                                }
-                                formsdata[section][fld]["opts"] = opts; // Save readied options for select menu
+                    let assn_ID = loadCookie(); // Load association ID from cookie, if it exists
+                    if (assn_ID && !isAuthorMode()) {
+                        loadJsonProfile(assn_ID).then(success => { // Assuming loadJsonProfile is async or returns a Promise
+                            if (success) {
+                                checkSectionsVerified(false); // This will update isProfileComplete if forms are valid
+                                genVerify(assn_ID); // This will update isDocGenerated
+                            } else if (success === false) {
+                                // If profile load failed, ensure states reflect this
+                                isProfileComplete = false; // Or re-evaluate based on empty form
+                                isDocGenerated = false;
+                                updateButtonStates(currentActiveActivity); // Refresh based on failed load
                             }
-                            row_share_width = formsdata[section][fld]["row_share_width"]; // Get share width
-                            formsdata[section]._rows = []; // Initialize rows of fields in section
-
-                            // =============== Assemble field object for storage in rows array
-                            let fld_ar = {
-                                fldname: key,
-                                fld: formsdata[section][fld],
-                                labelWidth: labelWidth,
-                                labelAlign: labelAlign,
-                                row_share_width: row_share_width
-                            }; // Assemble field object
-                            if (formsdata[section][fld]["starts_new_group"] === true && row.length > 0) { // If new row not being started
-                                section_rows[section_rows.length] = row; // Add current row to section rows
-                                row = []; // Reset row
-                                row.push(fld_ar); // Add field and share to row
-                            } else {
-                                row.push(fld_ar); // Add field and share to row
-                            }
-                        }
-                    }
-                    if (row.length > 0) { // Add row to section rows
-                        section_rows[section_rows.length] = row; // Add row to section rows
-                    }
-                    formsdata[section]["_rows"] = section_rows; // Add section rows to layout
-                }
-                numFieldEntries = Object.keys(fields).length; // Get number of field entries
-                formsdata["setup"]["_section_errors"] = 0; // Mark as validated (no errors) so ignored on form validation
-
-                let assn_ID = loadCookie(); // Load association ID from cookie, if it exists
-                if (assn_ID) {
-                    loadJsonProfile(assn_ID).then(success => { // Assuming loadJsonProfile is async or returns a Promise
-                        if (success) {
-                            checkSectionsVerified(false); // This will update isProfileComplete if forms are valid
-                            genVerify(assn_ID); // This will update isDocGenerated
-                        } else {
-                            // If profile load failed, ensure states reflect this
-                            isProfileComplete = false; // Or re-evaluate based on empty form
+                        }).catch(error => {
+                            console.error("Error during initial profile load processing:", error);
+                            isProfileComplete = false;
                             isDocGenerated = false;
-                            updateButtonStates(currentActiveActivity); // Refresh based on failed load
-                        }
-                    }).catch(error => {
-                        console.error("Error during initial profile load processing:", error);
+                            updateButtonStates(currentActiveActivity);
+                        });
+                    } else {
+                        // No cookie, so profile is not complete, no docs generated
                         isProfileComplete = false;
                         isDocGenerated = false;
-                        updateButtonStates(currentActiveActivity);
-                    });
-                } else {
-                    // No cookie, so profile is not complete, no docs generated
-                    isProfileComplete = false;
-                    isDocGenerated = false;
-                    // activateCollapsible("profile") called earlier will handle the initial UI update.
-                    // Or, to be certain:
-                    updateButtonStates("profile");
-                }
+                        // activateCollapsible("profile") called earlier will handle the initial UI update.
+                        // Or, to be certain:
+                        updateButtonStates("profile");
+                    }
 
 
-                // ======================= Vue components ================================================
+                    // ======================= Vue components ================================================
 
-                Vue.component('input-section', { // =========== Component to contain a row of fields. Will be one or more in each section.
-                    data() {
-                        return {
-                            secErrMsgToDisplay: "",
-                            newState: "",
-                            lastSecState: "",
-                            fi: 0,
-                        }
-                    },
-                    props: {
-                        section: Object,
-                        section_key: String,
-                        row: Array,
-                        sectionRefs: Array,
-                    },
-                    computed: {
-                        section_hue: function() {
-                            return this.section._section_hue ?? 0; // Return section hue
+                    HOAProfileFormComponents.registerSection(Vue);
+
+                    HOAProfileFormComponents.registerRow(Vue);
+
+                    HOAProfileFormComponents.registerInput(Vue);
+
+                    HOAProfileFormComponents.registerTooltip(Vue);
+
+                    // ============================================================
+                    // SECTION 5: VUE.JS INSTANCE CREATION
+                    // ============================================================
+                    // 
+                    // Creates the main Vue.js application instance for profile
+                    // forms. This binds all the components defined above to the
+                    // DOM and manages the profile data state.
+                    // ============================================================
+
+                    window.app = new Vue({ // App vue object, for input entry form
+                        el: "#app",
+                        components: {
+                            //InputSection: InputSection,
                         },
-                        section_background_img: function() { // Darker for text
-                            return this.section._section_background_img ?? ""; // Get section background
-                        },
-                        section_color: function() { // Darker for text
-                            return 'hsl(' + this.section_hue + ', 90%, 35%)';
-                        },
-                    },
-                    methods: {
-                        validateSec(silent) { // Validate each field section
-                            this.$root.$emit('bv::hide::tooltip'); // Doesn't seem to work
-                            let counter = 0; // Initialize counter
-                            const rowComponents = (this.$children && this.$children[1] && Array.isArray(this.$children[1].$children)) ? this.$children[1].$children : [];
-                            for (const row of rowComponents) { // for each row in section
-                                const rf = row?.$refs || {}; // Get field refs
-                                const inputRefs = Array.isArray(rf.theInput) ? rf.theInput : (rf.theInput ? [rf.theInput] : []);
-                                this.fi = 0; // Reset field index
-                                while (this.fi < inputRefs.length) { // For each row reference
-                                    const inputCmp = inputRefs[this.fi];
-                                    let result = ["", ""];
-                                    if (inputCmp && typeof inputCmp.validate === 'function') {
-                                        result = inputCmp.validate(silent); // Trigger validation of field
+                        methods: {
+                            profileControlName(fieldName) {
+                                return 'input_' + fieldName;
+                            },
+                            profileControlId(fieldName) {
+                                return 'input_' + fieldName;
+                            },
+                            profileSectionCollapseId(sectionKey) {
+                                return 'accordion-' + sectionKey;
+                            },
+                            profileMarkerId(prefix, key) {
+                                return prefix + key;
+                            },
+                            getProfileComboPortalContainer() {
+                                return document.body;
+                            },
+                            substituteProfileAppearance(component, text) {
+                                return (function(str) {
+                                    let vars = str.match(/\{(.*?)\}/g);
+                                    if (vars !== null) {
+                                        for (let i = 0; i < vars.length; i++) {
+                                            str = str.replace(vars[i], eval("this." + vars[i].match(/\w/g).join("")));
+                                        }
                                     }
-                                    if (result[1].length > 0) { // If error message exists
-                                        counter += 1; // Increment error counter
-                                    }
-                                    ++this.fi; // Increment field index
-                                }
-                            }
-                            this.section._section_errors = counter; // Store number of errors in section object
-                            if (silent) return counter; // If silent validation, return error count without updating display
-
-                            errs = this.section._section_errors; // Get number of errors in section
-                            if (errs > 0) {
-                                this.secErrMsgToDisplay = errs + (errs > 1 ? " issues " : " issue ");
-                            } else {
-                                this.secErrMsgToDisplay = "";
-                            }
-                            this.section.section_errMsg = this.secErrMsgToDisplay; // Store error message in section object
-
-                            this.newState = (errs === 0 ? "ok" : "error");
-                            //if (this.newState == "ok" && this.lastSecState == "error") {
-                            let iconError = "";
-                            if (this.newState == "ok" && this.lastSecState !== "ok") {
-                                iconError = "errorToOk";
-                                //} else if (this.newState === "error" && this.lastSecState === "ok") {
-                            } else if (this.newState === "error" && this.lastSecState !== "error") {
-                                iconError = "okToError";
-                            } else {
-                                iconError = "";
-                            }
-                            this.lastSecState = this.newState; // Store recent state of section
-                            okToError = (iconError === "okToError" ? true : false);
-                            errorToOk = (iconError === "errorToOk" ? true : false);
-                            let useAnim = (iconError === "errorToOk" || iconError === "okToError" ? true : false);
-                            let err_element = document.getElementById("sec_err_icon_" + this.section_key);
-                            let ok_element = document.getElementById("sec_ok_icon_" + this.section_key);
-                            if (useAnim && okToError) {
-                                err_element.classList.add("sec_err_icon_status"); // Show error icon
-                                ok_element.classList.remove("sec_ok_icon_status");
-                            } else if (useAnim && errorToOk || this.newState === "ok") {
-                                err_element.classList.remove("sec_err_icon_status"); // Remove error icon
-                                ok_element.classList.add("sec_ok_icon_status");
-                            }
-                            err_element = document.getElementById("sec_err_msg_" + this.section_key);
-                            if (useAnim && okToError) {
-                                err_element.classList.add("sec_errMsg_status"); // Show error message
-                            } else if (useAnim && errorToOk || this.newState === "ok") {
-                                err_element.classList.remove("sec_errMsg_status"); // Remove error message
-                            }
-                            if (this.newState === "ok") { // If all entries in section are valid
-                                let proofText = evalExpressionsSync("", "Section '" + this.section.section_descrip + "' Proof text in the form configuration file 'formfields.json'", this.section.section_proof ?? "Warning: No proof text has been provided for this section."); // Get proof text
-
+                                    return str;
+                                }).call(component, text);
+                            },
+                            showProfileSectionVerified(section) {
+                                let proofText = evalExpressionsSync("", "Section '" + section.section_descrip + "' Proof text in the form configuration file 'formfields.json'", section.section_proof ?? "Warning: No proof text has been provided for this section.");
                                 showDialog({
                                     modal: false,
                                     title: '✅ Section Verified',
-                                    dialogMsg: "<span style='font-size: 92%'>All required entries in this <em>" + this.section.section_descrip + "</em> section have been completed. Please review the following <em>proof text</em> to ensure it makes sense and, if necessary, revise your entries:<br><hr></span>" +
+                                    dialogMsg: "<span style='font-size: 92%'>All required entries in this <em>" + section.section_descrip + "</em> section have been completed. Please review the following <em>proof text</em> to ensure it makes sense and, if necessary, revise your entries:<br><hr></span>" +
                                         "<h4>Proof text:</h4>" + proofText,
                                     buttons: [{
                                         class: "dialog-button button-default",
                                         text: "Okay",
                                         onClick: "closeDialog(event)"
                                     }]
-                                })
-                                // Show confetti
-                                confetti({ // Celebrate section validation
+                                });
+                                confetti({
                                     particleCount: 15,
                                     spread: 5,
                                     origin: {
                                         y: 0.8
                                     },
-                                    zIndex: 1060 // Display above Bootstrap modals (z-index: 1050)
+                                    zIndex: 1060
                                 });
-                                console.log("Section " + this.section_descrip + " has been validated.");
-                            }
-                            return counter; // Return number of errors
-                        },
-
-                        removeSecStatus() {
-                            let ok_element = document.getElementById("sec_ok_icon_" + this.section_key);
-                            let err_element = document.getElementById("sec_err_icon_" + this.section_key);
-                            ok_element.classList.remove("sec_ok_icon_status"); // Remove any error or ok icon
-                            err_element.classList.remove("sec_err_icon_status");
-                            err_element = document.getElementById("sec_err_msg_" + this.section_key);
-                            err_element.classList.remove("sec_errMsg_status"); // Remove any error message
-                        },
-
-                        getObjName(obj) { // Return object name from object
-                            return Object.values(obj).join("");
-                        },
-                    },
-                    template: `<b-card :id="\'accordion-\' + section_key" no-body class="mb-1">  
-                         <b-card-header header-tag="header" :style="{color: section_color}"  
-                         class="p-1" role="button" v-b-toggle="\'accordion-\' + section_key">  
-                         <h3 :style="{color: section_color, \'margin-left\': \'8px\'}">  
-                         {{section.section_descrip}}  
-
-                         <div style = "float: right">  
-                         <div v-if="section_key !== \'setup\'" :style="{float:\'right\', position: \'relative\', \'z-index\': \'2\', top: \'-4px\'}"><button class="btn_small" :style="{color: section_color}" @click.prevent.stop="validateSec(false)" v-b-tooltip="{delay: {show: 1000, hide: 100}}" title="Click to verify this section information has been correctly entered. Once ALL sections have been checked and verified, you may begin creating documents.">CHECK ENTRIES</button></div>  
-
-                         <span v-if="section_key.substr(0, 3) === \'ar_\'">  
-                         <div :id="\'sec_err_icon_\' + this.section_key" class="sec_err_icon" style="float:right"><img src="/images/symbol_caution.svg" :style="{width: \'100%\'}"></div>  
-
-                         <div :id="\'sec_ok_icon_\' + this.section_key" class="sec_ok_icon" style="float:right"><img src="/images/symbol_checkmark.svg" :style="{width: \'100%\'}"></div>  
-
-                         <div :id="\'sec_err_msg_\' + this.section_key" class="sec_errMsg">{{this.secErrMsgToDisplay}}</div>  
-                         </span>  
-                         </div>  
-
-                         </h3></b-card-header>  
-                         <b-collapse class="collapsed" :id="\'accordion-\' + section_key" :accordion="this.section_key" role="tabpanel" >  
-                         <b-card-body :style="{\'padding-top\': \'0px\'}"><b-card-text>  
-
-                         <input-items-row ref="theRow" @triggerValidateSec="validateSec(false)" @triggerremoveSecStatus="removeSecStatus"  
-                         v-for="(row, row_index) in this.section._rows" :key="row.name"   
-                         :section="section" :section_key="section_key" :section_color="section_color" :section_background_img="section_background_img"  
-                         :row="row" >  
-                         </input-items-row>  
-                         </b-card-text></b-card-body></b-collapse></span></b-card>`
-                })
-
-                Vue.component('input-items-row', { // =========== Define component for row of inputs
-                    data() {
-                        return {
-                            //name: "inputFieldBox",
-                            refX: this.$children[0],
-                            fld: {},
-                            fldname: "",
-                            labelWidth: "",
-                            labelAlign: "",
-                        }
-                    },
-                    props: {
-                        section: Object,
-                        section_key: String,
-                        //section_hue: Number,
-                        section_color: String,
-                        //section_background: String,
-                        row: Array,
-                    },
-                    computed: { // Get values for row appearance
-                        section_hue: function() {
-                            return this.section._section_hue ?? 1; // Return section hue
-                        },
-                        section_background_img: function() {
-                            return this.substituteVars(this.section._section_background_img) ?? ""; // Return section background
-                        },
-                        section_border: function() {
-                            let str = this.section?.section_appearance?.section_border || formsdata.setup?.setup?.default_appearance?.default_section_border || ""; // Get border}
-                            return this.substituteVars(str);
-                        },
-                        section_border_top: function() {
-                            let str = this.section?.section_appearance?.section_border_top || formsdata.setup?.setup?.default_appearance?.default_section_border_top || ""; // Get top border}
-                            return this.substituteVars(str);
-                        },
-                        section_border_right: function() {
-                            let str = this.section?.section_appearance?.section_border_right || formsdata.setup?.setup?.default_appearance?.default_section_border_right || ""; // Get right border}
-                            return this.substituteVars(str);
-                        },
-                        section_border_bottom: function() {
-                            let str = this.section?.section_appearance?.section_border_bottom || formsdata.setup?.setup?.default_appearance?.default_section_border_bottom || ""; // Get bottom border}
-                            return this.substituteVars(str);
-                        },
-                        section_border_left: function() {
-                            let str = this.section?.section_appearance?.section_border_left || formsdata.setup?.setup?.default_appearance?.default_section_border_left || ""; // Get left border}
-                            return this.substituteVars(str);
-                        },
-                    },
-
-                    methods: {
-                        substituteVars(str) { // Substitute variables in string
-                            let vars = str.match(/\{(.*?)\}/g); // Get all variable indicators in expression
-                            if (vars !== null) {
-                                for (i = 0; i < vars.length; i++) { // Replace variables in params with values
-                                    str = str.replace(vars[i], eval("this." + vars[i].match(/\w/g).join("")));
-                                }
-                            }
-                            return str;
-                        },
-
-                        shouldRenderField(item) {
-                            const fld = item?.fld || {};
-                            if (this.$root && this.$root.authorModeActive) {
-                                const uploadTarget = String(fld.upload_target || '').replace(/^\//, '');
-                                if (fld.type === 'file' && uploadTarget === 'governing_docs/') {
-                                    return false;
-                                }
-                            }
-                            return true;
-                        },
-                        hasVisibleFields(row) {
-                            if (!Array.isArray(row)) {
-                                return false;
-                            }
-                            return row.some(item => this.shouldRenderField(item));
-                        },
-
-                        /*                         removeErrMsg(elem) {
-                                                    elem.innerHTML = "";
-                                                    return "";
-                                                },
-                         */
-                        getIconError(iconErrorArray) {
-                            let fldname = iconErrorArray[0]; // Get field name
-                            let iconError = iconErrorArray[1]; // Get icon error status
-                            this.section[fldname].errMsg = iconErrorArray[2]; // Get error message
-                            let okToError = (iconError === "okToError" ? true : false);
-                            let errorToOk = (iconError === "errorToOk" ? true : false);
-                            let useAnim = (iconError === "errorToOk" || iconError === "okToError" ? true : false);
-                            //err_status = ((useAnim && okToError) ? "fld_err_icon_status" : "");
-                            let element = document.getElementById("icon_" + fldname);
-                            if (useAnim && okToError) {
-                                element.classList.add("fld_err_icon_status");
-                            } else if (useAnim && errorToOk) {
-                                element.classList.remove("fld_err_icon_status");
-                            }
-                            element = document.getElementById("errMsgID_" + fldname);
-                            if (useAnim && okToError) {
-                                element.innerHTML = iconErrorArray[2];
-                                element.classList.add("errMsg_status");
-                            } else if (useAnim && errorToOk) {
-                                element.classList.remove("errMsg_status");
-                                element.innerHTML = "";
-                            }
-                            return iconError;
-                        },
-
-                    },
-                    template: // Layout of row with fields                       
-                        `<div v-if="hasVisibleFields(row)" class="container-fluid" :style="{\'background-image\': section_background_img, \'border-top\': section_border_top, \'border-right\': section_border_right, \'border-bottom\': section_border_bottom, \'border-left\': section_border_left, padding: \'5px 25px 8px 25px\'}">  
-
-                        <div class="row" :style="{padding: \'0px 8px\'}">  
-                        <div v-for="(item, i) in row" v-if="shouldRenderField(item)" :key=\'item.name\' :style="{padding: \'5px 10px\'}">
-
-                        <div :style="{clear: \'both\', float: \'left\'}">  
-
-                        <div class="prompt-col" v-if="item.fld.label !== undefined" :style="{width: item.fld.label_width, \'text-align\': item.fld.label_align}"><label for=item.fldname>{{item.fld.label}} </label></div>  
-
-                        <div class="input-col" :id="\'fld_\' + \'item.fldname\'" :style="{\'display\': \'inline-block\'}">  
-
-                        <div class="input_field relative" :style="{\'z-index\': \'1\'}"><input-item ref="theInput" @iconAnim="getIconError" @triggerValidateSec="$emit(\'triggerValidateSec\')" @triggerremoveSecStatus="$emit(\'triggerremoveSecStatus\')" :section=\'section\' :fldname=\'item.fldname\' :fld=\'item.fld\' :type=\'item.fld.type\' :section_color=\'section_color\' :fldLabel=\'item.fld.placeholder\'></input-item></div><div v-if="item.fld.errCheck && item.fld.type != \'checkbox\' && item.fld.type != \'radio\'" class="required_astrsk">*</div>  
-
-                        <div :id="\'icon_\' + item.fldname" v-if="item.fld.errCheck" class="fld_err_icon"><img src="/images/symbol_caution.svg" :style="{width: \'100%\', \'z-index\': \'0\', \'padding-bottom\': \'5px\'}"></div>  
-                        </div>  
-
-                        <div :id="\'errMsgID_\'+ item.fldname" v-if="item.fld.errCheck" class="errMsg"></div>  
-
-                        </div></div></div></div>`
-                })
-
-                Vue.component('input-item', { // =========== Define a new component for input field
-                    data() {
-                        return {
-                            inputValue: "",
-                            comboOpen: false, // combobox panel visibility
-                            comboFilter: '', // text the user is typing in the combobox
-                            comboDirty: false, // true once user types while panel is open
-                            // comboTop/Left/Width removed — panel is a body-level DOM portal
-                        };
-                    },
-                    props: {
-                        section: Object,
-                        row: Array,
-                        fld: Object,
-                        fldname: String,
-                        section_color: String,
-                        fldLabel: String,
-                        lastFldState: String,
-                        newState: String,
-                        emsg: String,
-                        errMsg: String,
-                        function_params: String,
-                        /*                        inputType: {
-                                                   type: String,
-                                                   default: 'text'
-                                               },
-                        */
-                    },
-                    emits: {
-                        iconError: String,
-                    },
-
-                    methods: {
-                        getHelp: function() {
-                            if (this.fld.hlpMsg == undefined) { // Ensure help message exists
-                                this.fld.hlpMsg = "";
-                            }
-                            return evalExpressionsSync(this.fld, "'hlpMsg' help message field text in the form configuration file 'formfields.json'", this.fld.hlpMsg);
-                        },
-
-                        screenAndReformatInput(event) {
-                            let value = event.target.value;
-                            switch (this.fld.type) {
-                                case 'number':
-                                    //value = value.replace(/[^0-9]/g, ''); // Allow only digits
-                                    value = value.replace(/[^0-9.,]/g, ''); // Allow only digits
-                                    break;
-                                case 'tel':
-                                    value = value.replace(/[^0-9\-+() ]/g, ''); // Allow digits, dashes, plus, parentheses, and spaces
-                                    break;
-                                case 'email':
-                                    value = value.replace(/[^a-zA-Z0-9@._-]/g, ''); // Allow alphanumeric characters and email-specific symbols
-                                    break;
-                                case 'url':
-                                    value = value.replace(/[^a-zA-Z0-9:/.?&=_-]/g, ''); // Allow URL-specific characters
-                                    break;
-                                default:
-                                    // For text and other input types, no specific screening
-                                    break;
-                            }
-                            //this.inputValue = value;
-                            this.fld.value = value;
-                        },
-
-                        reformatInput() {
-                            switch (this.fld.type) {
-                                case 'tel':
-                                    // Example: Reformat phone number to (123) 456-7890
-                                    this.fld.value = this.fld.value.replace(
-                                        /^(\d{3})(\d{3})(\d{4})$/,
-                                        '($1) $2-$3'
-                                    );
-                                    break;
-                                case 'email':
-                                    // Example: Convert email to lowercase
-                                    this.fld.value = this.fld.value.toLowerCase();
-                                    break;
-                                case 'url':
-                                    // Example: Ensure URL starts with http:// or https://
-                                    if (
-                                        this.fld.value &&
-                                        !/^https?:\/\//i.test(this.fld.value)
-                                    ) {
-                                        this.fld.value = 'http://' + this.fld.value;
+                                console.log("Section " + section.section_descrip + " has been validated.");
+                            },
+                            getProfileComponentValidation() {
+                                return getCurrentProfileValidation();
+                            },
+                            isProfileComponentValidationCurrent(state) {
+                                return profileValidation.current() === state;
+                            },
+                            recheckProfileAfterSectionValidation() {
+                                checkSectionsVerified(false);
+                            },
+                            recheckProfileAfterFieldValidation() {
+                                if (formVerifiedAtLeastOnce) checkSectionsVerified(false);
+                            },
+                            readProfileFieldHelp(text) {
+                                return HOAProfileHelp.read(text, fields, formsdata);
+                            },
+                            handleProfileFieldEdit(fieldName) {
+                                window.hoaEdOrgCapture?.handleFieldEdit(fields, fieldName);
+                            },
+                            async uploadProfileDocument(component, file) {
+                                const accept = (component.fld.accept || '').toLowerCase();
+                                if (accept.length > 0) {
+                                    const allowed = accept.split(',').map(x => x.trim()).filter(Boolean);
+                                    const lowerName = file.name.toLowerCase();
+                                    const matchesAllowed = allowed.some(ext => lowerName.endsWith(ext));
+                                    if (!matchesAllowed) {
+                                        component.$set(component.fld, 'uploadStatus', 'Unsupported format. Use PDF, DOCX, RTF, or TXT.');
+                                        return;
                                     }
-                                    break;
-                                default:
-                                    // For text and other input types, no specific reformatting
-                                    break;
-                            }
-                            this.validate(false); // Validate field and display any error status and message
-                        },
-
-                        validate: function(silent) {
-                            // Note:  'errMsg' is previous error message.  'emsg' is new error message.
-                            let emsg = ""; // Initialize new error message
-                            let newState = "ok"; // Initialize new state
-                            let lastFldState = ""; // Initialize last field state
-                            let errorCheck = ""; // Initialize error check
-
-                            this.iconError = ""; // Initialize icon error
-                            if (this.fld.errMsg == undefined) { // Ensure error message exists
-                                this.fld.errMsg = "";
-                            }
-                            if (this.fld.errMsg.length > 0) { // Determine previous state
-                                lastFldState = "error";
-                            } else {
-                                lastFldState = "ok";
-                            }
-
-                            this.fld.errCheck = this.fld.errCheck ?? ""; // See if error check exists
-                            if (this.fld.errCheck !== "") { // If error check exists
-                                errorCheck = this.fld.errCheck;
-                                emsg = evalExpressionsSync(this.fld, "'errCheck' field error check string in the form configuration file 'formfields.json'", errorCheck); // No. Validate w/complex expression
-                                newState = (emsg === "" ? "ok" : "error");
-                                if (newState == "ok" && lastFldState == "error") {
-                                    this.iconError = "errorToOk";
-                                    this.section._section_errors -= 1; // Decrement section error count  
-                                } else if (newState == "error" && lastFldState == "ok") {
-                                    this.iconError = "okToError";
-                                    this.section._section_errors += 1; // Increment section error count  
-                                } else {
-                                    this.iconError = "";
-                                }
-                                this.$emit('iconAnim', [this.fldname, this.iconError, emsg]); // Emit icon animation back to parent
-                                if (lastFldState !== newState) { // If state has changed, trigger revision of section error status
-                                    this.$emit('triggerremoveSecStatus'); // Trigger display of section status
-                                }
-                            }
-                            if (newState !== "ok") { // If field has error
-                                disableGenDocsButton(); // Disable button to generate documents until all errors are corrected
-                            } else { // If field valid, is form now completely valid?
-                                if (formVerifiedAtLeastOnce) { // If form has been verified at least once
-                                    let allVerified = true; // Init flag
-                                    for (i = 1; i < sectionNames.length; i++) {
-                                        if (formsdata[sectionNames[i]]._section_errors !== 0) {
-                                            allVerified = false; // Whoops - form still not valid
-                                            break;
-                                        }
-                                    }
-                                    if (allVerified) {
-                                        enableGenDocsButton(); // Renable GenDocs button
-                                    }
-                                }
-                            }
-                            if (newState == "ok" && this.fld.type === "checkbox") { // If only one checkbox
-                                //if (newState == "ok" && (this.fld.type === "checkbox" || this.fld.type === "radio")) { // If only one checkbox
-                                this.fld.value = Object.values(this.fld.options)[0]; // then make value available here
-                            }
-                            // Value validated; as value has changed, see if it enables/disables other fields
-                            if (!!this.fld.disable) {
-                                for (f of this.fld.disable.targets) {
-                                    if (eval(this.fld.disable.condition)) { // If condition exists to disable specified inputs
-                                        for (let f of this.fld.disable.targets) {
-                                            let iname = "input_" + f; // Input name
-                                            let elements = document.getElementsByName(iname);
-                                            if (elements.length > 0) {
-                                                elements[0].setAttribute("disabled", "disabled");
-                                            }
-                                        }
-                                        console.log("Disabled: " + f);
-                                    } else {
-                                        for (let f of this.fld.disable.targets) {
-                                            let iname = "input_" + f; // Input name
-                                            let elements = document.getElementsByName(iname);
-                                            if (elements.length > 0) {
-                                                elements[0].removeAttribute("disabled");
-                                            }
-                                        }
-                                        Logger.debug("Enabled: " + f);
-                                    }
-                                }
-                            }
-                            return [this.iconError, emsg]; // Return error message
-                        },
-
-                        process_smart_select: function() { // Process smart select field entry
-                            const val_selected = this.fld.value; // Get selected value
-                            let validation_result;
-                            let selectionValid = true;
-                            try { // Get columns of alternative values if select_smart dropdown
-                                let opts = this.fld.opts; // Get selected value
-                                _columns = this.fld.options._columns ?? [0]; // Get columns of alternative values
-                                let first_column = this.fld.options._columns[0] ?? 0; // Get first, key column
-                                let _select_column = this.fld.options._select_column ?? 0; // Get column to display in smart select menu
-                                let _record_column = this.fld.options._record_column ?? 0; // Get column to record
-                                var i = 0; // Init counter
-                                if (val_selected !== "") { // If value selected
-                                    //while (val_selected !== _columns[i][_select_column] && i < _columns.length) { // Locate option that includes selected value
-                                    while (val_selected !== _columns[i][_select_column] && i < _columns.length) { // Locate option that includes selected value
-                                        i++; // Increment counter
-                                    }
-                                    if (val_selected === _columns[i][_select_column]) { // Set value to user-selected option
-                                        this.fld.value = _columns[i][_record_column]; // Set value to column for recording
-                                        selectionValid = true;
-                                    } else {
-                                        selectionValid = false;
-                                        console.warn("The selected value " + val_selected + " was not found in the list of options (options_list) for the field " + this.fldname + ". (Did you forget to include it?)");
-                                    }
-                                }
-                            } catch (e) {
-                                selectionValid = false;
-                                //console.warn("The 'select_smart' dropdown input for the '" + this.fldname + "' field is not correctly configured for use with 'autofill' or 'column-select' feature). Check to ensure 'option_labels' and 'auto_fills' are correct. — " + e);
-                            }
-                            validation_result = this.validate(false); // Validate this field
-                            if (validation_result[1].length > 0) { // If error message exists
-                                return validation_result; // Return and reject validation result
-                            }
-                            if (selectionValid) { // If option label selected is valid
-                                let key = _columns[i][0]; // Get key for selected value
-                                // When this field has `depends_on`, options are grouped by parent
-                                // value: options[parentValue][key].auto_fills. Otherwise flat:
-                                // options[key].auto_fills.
-                                let optionEntry;
-                                if (this.fld.depends_on) {
-                                    const parentFld = fields[this.fld.depends_on];
-                                    const parentValue = (parentFld && parentFld.value) ?
-                                        parentFld.value :
-                                        (parentFld && parentFld.default_value) ? parentFld.default_value : '';
-                                    const parentKey = parentValue.toString().toLowerCase();
-                                    const group = this.fld.options[parentKey];
-                                    optionEntry = (group && typeof group === 'object') ? group[key] : undefined;
-                                } else {
-                                    optionEntry = this.fld.options[key];
-                                }
-                                let autofills = (optionEntry && optionEntry.auto_fills) ? optionEntry.auto_fills : []; // Get autofills array
-                                if (autofills.length > 0) { // If autofills
-                                    try {
-                                        for (autofill of autofills) { // For each autofill in field
-                                            let sel_num = autofill.source_column ?? -1; // Get source column
-                                            try {
-                                                //source = (this.fld.options._columns[i][sel_num] ?? opts[0]) ?? ""; // Get autofill source  
-                                                source = (this.fld.options._columns[i][sel_num]); // Get autofill source  
-                                            } catch (e) {
-                                                source = this.fld.options._columns[i][0]; // Autofill from first option
-                                            }
-                                            let dest = autofill.dest_field ?? ""; // Get destination field
-                                            let overwrite = autofill.overwrite; // Get overwrte flag
-
-                                            if (fields[dest] !== undefined && sel_num !== -1) { // If destination field exists and source found
-                                                if (fields[dest].value === "" || overwrite) { // If destination field empty or overwrite flag set
-                                                    try {
-                                                        fields[dest].value = source; // Overwrite destination with source
-                                                    } catch (e) {
-                                                        console.warn("Cannot autofill field " + dest + " with value " + source + "."); // Warn if cannot autofill
-                                                    }
-                                                }
-                                            }
-                                            let element = document.getElementById("icon_" + dest); // Remove any error icon on destination
-                                            element.classList.remove("fld_err_icon_status");
-                                            element = document.getElementById("errMsgID_" + dest); // Remove any error message on destination
-                                            element.classList.remove("errMsg_status");
-                                            element.innerHTML = "";
-                                        }
-                                    } catch (e) {}
-                                }
-                            }
-                            // If any other field declares `depends_on === this.fldname`, refresh
-                            // its option list now (parent value just changed) and clear it if its
-                            // current value isn't valid in the new option set.
-                            try {
-                                for (const otherKey in fields) {
-                                    const other = fields[otherKey];
-                                    if (!other || other.depends_on !== this.fldname || other.type !== 'select_smart') continue;
-                                    buildSmartSelectFieldOpts(other, this.fld.value);
-                                    if (other.value) {
-                                        const recCol = (other.options && other.options._record_column) ?? 0;
-                                        const cols = (other.options && other.options._columns) ?? [];
-                                        const stillValid = cols.some(c => c[recCol] === other.value);
-                                        if (!stillValid) other.value = '';
-                                    }
-                                }
-                            } catch (e) {
-                                console.warn("Error refreshing dependents of '" + this.fldname + "': " + e);
-                            }
-                            console.log("Smart select field " + this.fldname + " processed.");
-                            return validation_result; // Return validation result
-                        },
-
-                        // ── Custom combobox helpers for select_smart ─────────────────────────
-                        // The dropdown is rendered as a raw DOM div appended directly to
-                        // document.body, so it is completely outside the form's stacking
-                        // context — the same effective scheme as the native <datalist> it
-                        // replaces. No z-index changes are needed inside the form at all.
-
-                        comboFilteredOpts: function() {
-                            if (!this.comboDirty) {
-                                return this.fld.opts || [];
-                            }
-                            const q = (this.comboFilter || '').toLowerCase();
-                            const opts = this.fld.opts || [];
-                            if (!q) return opts;
-                            return opts.filter(o => String(o).toLowerCase().includes(q));
-                        },
-
-                        onComboFocus: function() {
-                            this.comboFilter = this.fld.value || '';
-                            this.comboDirty = false;
-                            this.comboOpen = true;
-                            this._comboCreatePortal();
-                        },
-
-                        onComboInput: function(event) {
-                            this.comboFilter = event.target.value;
-                            this.comboDirty = true;
-                            this.fld.value = event.target.value; // Allow free-text values
-                            this.comboOpen = true;
-                            this._comboRefreshPortal();
-                        },
-
-                        onComboKeydown: function(event) {
-                            if (event.key === 'Escape') {
-                                this.comboOpen = false;
-                                this.comboFilter = '';
-                                this.comboDirty = false;
-                                this._comboDestroyPortal();
-                                return;
-                            }
-                            if (event.key === 'Enter') {
-                                event.preventDefault();
-                                this.comboOpen = false;
-                                this._comboDestroyPortal();
-                                this.process_smart_select();
-                                this.comboFilter = '';
-                                this.comboDirty = false;
-                            }
-                        },
-
-                        onComboBlur: function() {
-                            setTimeout(() => {
-                                // Commit typed text (including custom values not in options).
-                                if (this.comboDirty) {
-                                    this.fld.value = this.comboFilter;
-                                }
-                                this.comboOpen = false;
-                                this.comboDirty = false;
-                                this.process_smart_select();
-                                this.comboFilter = '';
-                                this._comboDestroyPortal();
-                            }, 180);
-                        },
-
-                        selectComboOption: function(opt) {
-                            this.fld.value = opt;
-                            this.comboOpen = false;
-                            this.comboFilter = '';
-                            this._comboDestroyPortal();
-                            this.process_smart_select();
-                        },
-
-                        _comboCreatePortal: function() {
-                            this._comboDestroyPortal();
-                            const input = document.getElementById('input_' + this.fldname);
-                            if (!input) return;
-                            const rect = input.getBoundingClientRect();
-                            const panel = document.createElement('div');
-                            panel.setAttribute('data-combo-portal', this.fldname);
-                            Object.assign(panel.style, {
-                                position: 'fixed',
-                                top: rect.bottom + 'px',
-                                left: rect.left + 'px',
-                                width: rect.width + 'px',
-                                background: '#fff',
-                                border: '1px solid #bbb',
-                                borderRadius: '4px',
-                                maxHeight: '220px',
-                                overflowY: 'auto',
-                                zIndex: '99999',
-                                boxShadow: '0 3px 8px rgba(0,0,0,.15)',
-                                fontFamily: 'inherit',
-                                fontSize: '1rem'
-                            });
-                            document.body.appendChild(panel);
-                            this._comboPortal = panel;
-                            this._comboRefreshPortal();
-                        },
-
-                        _comboRefreshPortal: function() {
-                            const panel = this._comboPortal;
-                            if (!panel) return;
-                            const opts = this.comboFilteredOpts();
-                            const current = this.fld.value;
-                            const self = this;
-                            panel.innerHTML = '';
-                            if (opts.length === 0) {
-                                const empty = document.createElement('div');
-                                empty.textContent = 'No matching options';
-                                empty.style.cssText = 'padding:8px 10px;color:#999;font-size:0.9em;';
-                                panel.appendChild(empty);
-                                return;
-                            }
-                            opts.forEach(function(opt) {
-                                const div = document.createElement('div');
-                                div.textContent = opt;
-                                div.style.cssText = 'padding:8px 10px;cursor:pointer;font-size:0.97em;';
-                                div.style.background = (opt === current) ? '#e8f2ff' : 'transparent';
-                                div.addEventListener('mouseover', function() {
-                                    div.style.background = '#f0f0f0';
-                                });
-                                div.addEventListener('mouseout', function() {
-                                    div.style.background = (opt === current) ? '#e8f2ff' : 'transparent';
-                                });
-                                div.addEventListener('mousedown', function(e) {
-                                    e.preventDefault();
-                                    self.selectComboOption(opt);
-                                });
-                                panel.appendChild(div);
-                            });
-                        },
-
-                        _comboDestroyPortal: function() {
-                            if (this._comboPortal) {
-                                this._comboPortal.remove();
-                                this._comboPortal = null;
-                            }
-                        },
-
-                        /*                         clean_input: function(data) { // Safeguard input
-                                                    if (data === undefined) {
-                                                        data = "";
-                                                    }
-                                                    if (typeof data === "string") {
-                                                        data = data.trim();
-                                                    }
-                                                    return data;
-                                                },
-                         */
-                        checkThisEmail: function() { // Check for valid e-mail address
-                            let field = this.fld;
-                            let atpos = field.value.indexOf("@", 0);
-                            let dotpos = field.value.lastIndexOf(".");
-                            if (atpos < 1 || dotpos < atpos + 2 || dotpos + 2 >= field.value.length) {
-                                emsg = "Please enter a correct e-mail address.";
-                            } else {
-                                emsg = "";
-                            }
-                            return emsg; // Return error message
-                        },
-
-                        btn_function: function() { // Process button function
-                            let result = eval(this.fld.function); // Execute function
-                            console.log("Button function called");
-                            return true; // Return result
-                        },
-
-                        openFilePicker() {
-                            if (this.$refs.fileInput) {
-                                this.$refs.fileInput.click();
-                            }
-                        },
-
-                        onFileDragOver() {
-                            this.$set(this.fld, 'isDragOver', true);
-                        },
-
-                        onFileDragLeave() {
-                            this.$set(this.fld, 'isDragOver', false);
-                        },
-
-                        async onFileDrop(event) {
-                            this.$set(this.fld, 'isDragOver', false);
-                            const dropped = event.dataTransfer?.files?.[0];
-                            if (dropped) {
-                                await this.uploadSelectedFile(dropped);
-                            }
-                        },
-
-                        async onFileSelected(event) {
-                            const selected = event.target?.files?.[0];
-                            if (selected) {
-                                await this.uploadSelectedFile(selected);
-                            }
-                        },
-
-                        async uploadSelectedFile(file) {
-                            const accept = (this.fld.accept || '').toLowerCase();
-                            if (accept.length > 0) {
-                                const allowed = accept.split(',').map(x => x.trim()).filter(Boolean);
-                                const lowerName = file.name.toLowerCase();
-                                const matchesAllowed = allowed.some(ext => lowerName.endsWith(ext));
-                                if (!matchesAllowed) {
-                                    this.$set(this.fld, 'uploadStatus', 'Unsupported format. Use PDF, DOCX, RTF, or TXT.');
-                                    return;
-                                }
-                            }
-
-                            const assn_ID = (typeof getAssnID === 'function') ? getAssnID() : '';
-                            if (!assn_ID) {
-                                this.$set(this.fld, 'uploadStatus', 'Cannot upload: association ID unavailable. Save profile first.');
-                                return;
-                            }
-
-                            const formData = new FormData();
-                            formData.append('action', 'uploadFile');
-                            formData.append('assn_ID', assn_ID);
-                            formData.append('pathFile', this.fld.upload_target || 'governing_docs/');
-                            formData.append('fileToUpload', file);
-
-                            const fileUtilsUrl = window.HOA_CONFIG?.url_path_file_utils || '../docs_factory/utilities/file_functions.php';
-                            this.$set(this.fld, 'uploading', true);
-                            this.$set(this.fld, 'uploadStatus', 'Uploading...');
-
-                            try {
-                                const response = await fetch(fileUtilsUrl, {
-                                    method: 'POST',
-                                    body: formData
-                                });
-
-                                const result = await response.json();
-                                const target = (this.fld.upload_target || 'governing_docs/').replace(/^\//, '');
-                                this.fld.value = target + file.name;
-                                if (!response.ok) {
-                                    const duplicateExists = response.status === 409 || String(result.error || '').toLowerCase().includes('already exists');
-                                    if (!duplicateExists) {
-                                        throw new Error(result.error || ('Upload failed (' + response.status + ')'));
-                                    }
-                                }
-
-                                this.$set(this.fld, 'uploadStatus', response.ok ? 'Processing...' : 'File exists already. Processing existing file...');
-
-                                const processResult = await this.processGoverningDocumentByPath(this.fld.value, fileUtilsUrl, assn_ID);
-                                if (Array.isArray(processResult.suggestions) && processResult.suggestions.length > 0 && this.$root && typeof this.$root.addGoverningSuggestions === 'function') {
-                                    this.$root.addGoverningSuggestions(processResult.suggestions);
-                                }
-                                if (this.$root && typeof this.$root.persistProfileIfReady === 'function') {
-                                    this.$root.persistProfileIfReady();
-                                }
-                                if (this.$root && typeof this.$root.fetchGoverningDocsRetentionStatus === 'function') {
-                                    this.$root.fetchGoverningDocsRetentionStatus();
-                                }
-
-                                this.$set(this.fld, 'uploading', false);
-                                this.$set(this.fld, 'uploadStatus', 'Analyzed (' + (processResult.characters || 0) + ' chars). Review the form below.');
-                            } catch (error) {
-                                this.$set(this.fld, 'uploading', false);
-                                this.$set(this.fld, 'uploadStatus', error.message || 'Upload failed.');
-                            }
-                        },
-
-                        async processGoverningDocumentByPath(relativePath, fileUtilsUrl, assn_ID) {
-                            const processForm = new FormData();
-                            processForm.append('action', 'processGoverningDocument');
-                            processForm.append('assn_ID', assn_ID);
-                            processForm.append('pathFile', relativePath);
-                            // Pass AIEnhance checkbox state so backend can gate the health check.
-                            const aiEnhance = (typeof window.isCreateAiEnhanceEnabled === 'function') ?
-                                window.isCreateAiEnhanceEnabled() :
-                                false;
-                            processForm.append('ai_enhance_enabled', aiEnhance ? '1' : '0');
-
-                            const processResponse = await fetch(fileUtilsUrl, {
-                                method: 'POST',
-                                body: processForm
-                            });
-
-                            const processResult = await processResponse.json();
-                            if (!processResponse.ok || processResult.error) {
-                                throw new Error(processResult.error || ('Processing failed (' + processResponse.status + ')'));
-                            }
-                            return processResult;
-                        },
-
-                        shouldShowProcessingSpinner(statusText, isUploading) {
-                            if (isUploading === true) return true;
-                            const text = String(statusText || '').toLowerCase();
-                            return text.includes('processing') || text.includes('uploading');
-                        },
-                    },
-
-                    mounted: function() {
-                        // Component mounted - no additional setup needed for select_smart fields.
-                        // (Governing documents are no longer re-analyzed automatically on
-                        // load; AI runs only when a document is uploaded, and results are
-                        // persisted via the profile save.)
-                    },
-
-                    beforeDestroy: function() {
-                        this._comboDestroyPortal(); // clean up any open body-level panel
-                    },
-
-                    template: `<div v-if="fld.type === \'heading\'" :class="fld.style" style="padding-top:16px">{{fld.text}}</div> 
-
-                        <!-- Single-line text input -->
-                        <div class="relative" :class="fld.width" v-else-if="fld.type === \'text\' || fld.type === \'number\' || fld.type === \'tel\' || fld.type === \'email\' || fld.type === \'url\'" style="padding-top:12px">
-                            <tooltip-item :text="getHelp()">
-                                <input :id="\'input_\' + fldname" :name="\'input_\' + fldname" :type="fld.type" v-model="fld.value" @input="screenAndReformatInput" placeholder=" " class="input-base" :class="{ \'has-value\': fld.value && fld.value.trim() !== \'\' }" @change="reformatInput" style="z-index: 1"><label :for="\'input_\' + fldname" class="floating-label">{{fld.placeholder}}</label>
-                            </tooltip-item>
-                        </div> 
-
-                        <!-- Multi-line text input -->
-                        <div class="relative" :class="fld.width" v-else-if="fld.type === \'textarea\'" style="padding-top:12px;">
-                            <tooltip-item :text="getHelp()">
-                                <textarea id="input_textarea" :name="\'input_\' + fldname" v-model="fld.value" placeholder="" class="input-base" @change=this.validate(false) style="z-index: 1; resize: both"></textarea>
-                            </tooltip-item>
-                        </div> 
-
-                        <!-- Custom combobox replacing html-5 datalist.
-                             Dropdown is a raw DOM div appended to document.body (_comboCreatePortal),
-                             so it shares the same effective z-index scheme as the native datalist:
-                             nothing special is needed inside the form itself. -->
-                        <div class="relative" :class="fld.width" v-else-if="fld.type === \'select_smart\'" style="padding-top:12px">
-                            <tooltip-item :text="getHelp()">
-                                <input
-                                    :id="\'input_\' + fldname"
-                                    :name="\'input_\' + fldname"
-                                    :value="comboOpen ? comboFilter : fld.value"
-                                    placeholder=" "
-                                    class="input-base"
-                                    :class="{ \'has-value\': fld.value && fld.value.trim() !== \'\' }"
-                                    @focus="onComboFocus"
-                                    @input="onComboInput"
-                                    @keydown="onComboKeydown"
-                                    @blur="onComboBlur"
-                                    autocomplete="off"
-                                    style="z-index:1"
-                                /><label :for="\'input_\' + fldname" class="floating-label">{{fldLabel}}</label>
-                            </tooltip-item>
-                        </div> 
-
-                        <!-- Checkbox -->
-                        <div v-else-if="fld.type === 'file'" :class="fld.width" style="padding-top:12px">
-                            <tooltip-item :text="getHelp()">
-                                <div
-                                    class="governing-upload-dropzone"
-                                    :style="{
-                                        border: fld.isDragOver ? '2px solid #2f6db3' : '1.5px dashed #9aa8b6',
-                                        borderRadius: '8px',
-                                        padding: '10px 12px',
-                                        background: fld.isDragOver ? '#eef5ff' : '#fbfcfe',
-                                        cursor: 'pointer'
-                                    }"
-                                    @click="openFilePicker"
-                                    @dragover.prevent="onFileDragOver"
-                                    @dragleave.prevent="onFileDragLeave"
-                                    @drop.prevent="onFileDrop"
-                                >
-                                    <input
-                                        ref="fileInput"
-                                        type="file"
-                                        :accept="fld.accept || '.pdf,.docx,.rtf,.txt'"
-                                        style="display:none"
-                                        @change="onFileSelected"
-                                    />
-                                    <div style="font-weight:600; color:#2f3b4a;">{{ fld.placeholder || 'Upload file' }}</div>
-                                    <div style="font-size:0.86em; color:#66798a; margin-top:2px;">Drag/drop or click to browse (PDF, DOCX, RTF, TXT)</div>
-                                    <div v-if="fld.value" style="font-size:0.85em; color:#2f6db3; margin-top:6px;">Current file: {{ fld.value }}</div>
-                                    <div v-if="fld.uploadStatus" style="font-size:0.84em; margin-top:6px; color:#4d5f70; display:flex; align-items:center; gap:6px; min-height:1.6rem;">
-                                        <span>{{ fld.uploadStatus }}</span>
-                                        <span
-                                            v-if="shouldShowProcessingSpinner(fld.uploadStatus, fld.uploading)"
-                                            class="governing-status-spinner"
-                                            role="status"
-                                            aria-label="Processing"
-                                        ></span>
-                                    </div>
-                                </div>
-                            </tooltip-item>
-                        </div>
-
-                        <!-- Checkbox -->
-                        <div v-else-if="fld.type === \'checkbox\'" style="position: relative; top: 14px"><span v-for="(opt,i) in fld.options" :key="opt.name">
-                            <tooltip-item :text="getHelp()">
-                                <input type="checkbox" :name="\'input_\' + fldname" v-model="fld.options[i]" @change=validate(false) style="margin-right:4px" :value="opt"> 
-                                <span v-if="Object.keys(fld.options).length === 1"><label for="option">{{fld.placeholder}}</label></span> 
-                                <span v-else="fld.options.length > 1"><label for="option">{{i}}</label></span> 
-                                &ensp;&ensp;
-                            </tooltip-item>
-                        </span></div> 
-
-                        <!-- Checkbox Horizontal -->
-                        <div v-else-if="fld.type === \'checkbox_h\'" style="position: relative; top: 8px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center;">
-                            <span v-for="(opt,i) in fld.options" :key="opt.name" style="display: inline-flex; align-items: center; white-space: nowrap; padding-bottom:8px;">
-                                <tooltip-item :text="getHelp()">
-                                    <input type="checkbox" :name="\'input_\' + fldname" v-model="fld.options[i]" @change=validate(false) style="margin-right:4px" :value="opt"> 
-                                    <span v-if="Object.keys(fld.options).length === 1"><label for="option" style="margin: 0;">{{fld.placeholder}}</label></span> 
-                                    <span v-else="fld.options.length > 1"><label for="option" style="margin: 0;">{{i}}</label></span>
-                                </tooltip-item>
-                            </span>
-                        </div> 
-
-                        <!-- Radio button -->
-                        <div v-else-if="fld.type === \'radio\'" style="position: relative; top: 14px"><span v-for="(opt,i) in fld.options" :key="opt.name">
-                            <tooltip-item :text="getHelp()">
-                                <input type="radio" v-model="fld.value"  :name="\'input_\' + fldname" style="margin-right:4px" :value="i"  @change=validate(false)><label for="option">{{i}}</label>&ensp;&ensp;
-                            </tooltip-item>
-                        </span></div>
-
-                        <!-- Button -->
-                        <div v-else-if="fld.type === \'button\'"><button class="dialog-button" :style="{color: section_color}" v-on:click.prevent="btn_function">{{fldLabel}}</button></div>`
-
-                })
-
-                Vue.component('tooltip-item', {
-                    props: {
-                        text: String,
-                    },
-                    template: `
-                            <div class="tooltip-container">
-                            <slot></slot>
-                            <span class="tooltip-text">{{ text }}</span>
-                            </div>
-                        `
-                });
-
-                // ============================================================
-                // SECTION 5: VUE.JS INSTANCE CREATION
-                // ============================================================
-                // 
-                // Creates the main Vue.js application instance for profile
-                // forms. This binds all the components defined above to the
-                // DOM and manages the profile data state.
-                // ============================================================
-
-                window.app = new Vue({ // App vue object, for input entry form
-                    el: "#app",
-                    components: {
-                        //InputSection: InputSection,
-                    },
-                    methods: {
-                        // Complete EMPTY profile fields from an AI analysis of the
-                        // user's uploaded governing documents. Never overwrites a
-                        // value already present (user-entered or completed from a
-                        // prior document). Records each completed field so the
-                        // review banner can prompt the user to verify.
-                        addGoverningSuggestions(suggestions) {
-                            if (!Array.isArray(suggestions) || suggestions.length === 0) return;
-                            const minConfidence = Number(this.governingMinConfidence ?? 0.5);
-                            const completedThisCall = [];
-
-                            for (const s of suggestions) {
-                                if (!s || !s.field || typeof fields[s.field] === 'undefined') continue;
-
-                                const targetField = fields[s.field];
-                                const confidence = Number(s.confidence || 0);
-                                const incomingValue = (s.value == null) ? '' : s.value;
-                                const isCheckboxField = (targetField.type === 'checkbox' || targetField.type === 'checkbox_h');
-                                const currentValue = (targetField.value == null) ? '' : String(targetField.value);
-                                const hasExistingCheckboxSelection = isCheckboxField && targetField.options && typeof targetField.options === 'object' ?
-                                    Object.values(targetField.options).some(v => !!v) :
-                                    false;
-
-                                // Only complete empty fields; never overwrite existing input.
-                                if (currentValue !== '' || hasExistingCheckboxSelection) continue;
-                                // Respect the confidence floor (empty is safer than wrong).
-                                if (confidence < minConfidence) continue;
-                                if (String(incomingValue) === '') continue;
-
-                                let changed = false;
-                                if (isCheckboxField) {
-                                    const boolValue = (typeof incomingValue === 'boolean') ?
-                                        incomingValue : ['true', 'yes', '1', 'y', 'on', 'checked'].includes(String(incomingValue).trim().toLowerCase());
-
-                                    if (targetField.options && typeof targetField.options === 'object') {
-                                        const optionKeys = Object.keys(targetField.options);
-                                        if (optionKeys.length === 1) {
-                                            targetField.options[optionKeys[0]] = boolValue;
-                                            changed = true;
-                                        } else if (typeof incomingValue === 'string' && optionKeys.includes(incomingValue)) {
-                                            for (const k of optionKeys) targetField.options[k] = false;
-                                            targetField.options[incomingValue] = boolValue;
-                                            changed = true;
-                                        }
-                                    }
-                                    targetField.value = boolValue;
-                                    changed = changed || boolValue === true;
-                                } else {
-                                    targetField.value = s.value;
-                                    changed = true;
-                                }
-
-                                if (changed) {
-                                    completedThisCall.push(s.field);
-                                }
-
-                                const label = targetField.placeholder || targetField.label || s.field;
-                                if (!this.aiCompletedFields.some(f => f.field === s.field)) {
-                                    this.aiCompletedFields.push({
-                                        field: s.field,
-                                        label
-                                    });
-                                }
-                            }
-
-                            // Second pass: replay the form's native auto-fills for each
-                            // field we just completed. Programmatic value assignment does
-                            // NOT trigger the auto-fills that a user's dropdown selection
-                            // would (e.g., state_abbr -> full state name, which the unique
-                            // association ID depends on). Done after all AI values are set
-                            // so parent fields (e.g., country) are available to dependents.
-                            for (const name of completedThisCall) {
-                                this.applyFieldAutoFills(name);
-                            }
-                        },
-
-                        // Apply the form's native auto-fills for a single select_smart
-                        // field whose value was just set programmatically (e.g., by AI).
-                        // Mirrors the auto-fill behavior of the InputSection's
-                        // process_smart_select, reusing buildSmartSelectFieldOpts to build
-                        // the option column matrix, so completing a field also populates
-                        // its declared dependent fields. Only fills empty destinations
-                        // unless the auto_fill sets overwrite. Returns the fields filled.
-                        applyFieldAutoFills(fieldName) {
-                            const fld = fields[fieldName];
-                            if (!fld || fld.type !== 'select_smart' || !fld.options) return [];
-                            const value = (fld.value == null) ? '' : String(fld.value);
-                            if (value === '') return [];
-
-                            // Resolve parent value (for depends_on grouping) and (re)build
-                            // the column matrix the auto-fills draw their sources from.
-                            let parentValue = '';
-                            if (fld.depends_on) {
-                                const parent = fields[fld.depends_on];
-                                parentValue = parent ? (parent.value || parent.default_value || '') : '';
-                            }
-                            if (typeof buildSmartSelectFieldOpts === 'function') {
-                                try {
-                                    buildSmartSelectFieldOpts(fld, parentValue);
-                                } catch (e) {}
-                            }
-                            const cols = (fld.options && fld.options._columns) ? fld.options._columns : [];
-                            const recordCol = (fld.options && fld.options._record_column) ?? 0;
-
-                            // Locate the column row for the current recorded value.
-                            let rowIndex = -1;
-                            for (let r = 0; r < cols.length; r++) {
-                                if (cols[r][recordCol] === value || cols[r][0] === value) {
-                                    rowIndex = r;
-                                    break;
-                                }
-                            }
-                            if (rowIndex === -1) return [];
-                            const key = cols[rowIndex][0];
-
-                            // Read this option's auto_fills (handle depends_on grouping).
-                            let optionEntry;
-                            if (fld.depends_on) {
-                                const group = fld.options[String(parentValue).toLowerCase()];
-                                optionEntry = (group && typeof group === 'object') ? group[key] : undefined;
-                            } else {
-                                optionEntry = fld.options[key];
-                            }
-                            const autofills = (optionEntry && Array.isArray(optionEntry.auto_fills)) ? optionEntry.auto_fills : [];
-
-                            const filled = [];
-                            for (const af of autofills) {
-                                const dest = af.dest_field ?? '';
-                                const overwrite = !!af.overwrite;
-                                if (dest === '' || typeof fields[dest] === 'undefined') continue;
-                                const source = cols[rowIndex][af.source_column];
-                                if (source === undefined) continue;
-                                const destCurrent = (fields[dest].value == null) ? '' : String(fields[dest].value);
-                                if (destCurrent === '' || overwrite) {
-                                    fields[dest].value = source;
-                                    filled.push({
-                                        field: dest,
-                                        value: source
-                                    });
-                                }
-                            }
-                            return filled;
-                        },
-
-
-                        // After AI completes empty fields from an uploaded document,
-                        // persist the profile automatically IF it is already saveable
-                        // (a unique association ID can be formed from address + zip +
-                        // formal name + state). Governing documents such as CC&Rs
-                        // rarely contain a street address or ZIP, so this is often
-                        // deferred until the user completes the remaining fields and
-                        // saves — the review banner guides them to do exactly that.
-                        persistProfileIfReady() {
-                            if (!this.aiCompletedFields || this.aiCompletedFields.length === 0) return;
-                            // Author mode uses named test profiles (with prompts); skip.
-                            if (typeof isAuthorMode === 'function' && isAuthorMode()) return;
-                            const id = (typeof create_assn_ID === 'function') ? create_assn_ID() : '';
-                            if (!id || id.length < 14) return; // Not enough info yet to form a unique ID.
-                            if (typeof saveJsonProfile === 'function') saveJsonProfile(fields);
-                        },
-
-                        async fetchGoverningDocsRetentionStatus() {
-                            try {
-                                if (typeof isAuthorMode === 'function' && isAuthorMode()) {
-                                    this.governingRetentionWarning = '';
-                                    return;
                                 }
 
                                 const assn_ID = (typeof getAssnID === 'function') ? getAssnID() : '';
                                 if (!assn_ID) {
-                                    this.governingRetentionWarning = '';
+                                    component.$set(component.fld, 'uploadStatus', 'Cannot upload: association ID unavailable. Save profile first.');
                                     return;
                                 }
 
                                 const formData = new FormData();
-                                formData.append('action', 'getGoverningDocsStatus');
+                                formData.append('action', 'uploadFile');
                                 formData.append('assn_ID', assn_ID);
-                                formData.append('pathFile', 'governing_docs/');
+                                formData.append('pathFile', component.fld.upload_target || 'governing_docs/');
+                                formData.append('fileToUpload', file);
 
                                 const fileUtilsUrl = window.HOA_CONFIG?.url_path_file_utils || '../docs_factory/utilities/file_functions.php';
-                                const response = await fetch(fileUtilsUrl, {
+                                component.$set(component.fld, 'uploading', true);
+                                component.$set(component.fld, 'uploadStatus', 'Uploading...');
+
+                                try {
+                                    const response = await hoaFetch(fileUtilsUrl, {
+                                        method: 'POST',
+                                        body: formData
+                                    });
+
+                                    const result = await response.json();
+                                    const target = (component.fld.upload_target || 'governing_docs/').replace(/^\//, '');
+                                    component.fld.value = target + file.name;
+                                    if (!response.ok) {
+                                        const duplicateExists = response.status === 409 || String(result.error || '').toLowerCase().includes('already exists');
+                                        if (!duplicateExists) {
+                                            throw new Error(result.error || ('Upload failed (' + response.status + ')'));
+                                        }
+                                    }
+
+                                    component.$set(component.fld, 'uploadStatus', response.ok ? 'Processing...' : 'File exists already. Processing existing file...');
+
+                                    const processResult = await this.processProfileGoverningDocumentByPath(component.fld.value, fileUtilsUrl, assn_ID);
+                                    if (Array.isArray(processResult.suggestions) && processResult.suggestions.length > 0 && typeof this.addGoverningSuggestions === 'function') {
+                                        this.addGoverningSuggestions(processResult.suggestions);
+                                    }
+                                    if (typeof this.persistProfileIfReady === 'function') {
+                                        this.persistProfileIfReady();
+                                    }
+                                    if (typeof this.fetchGoverningDocsRetentionStatus === 'function') {
+                                        this.fetchGoverningDocsRetentionStatus();
+                                    }
+
+                                    component.$set(component.fld, 'uploading', false);
+                                    component.$set(component.fld, 'uploadStatus', 'Analyzed (' + (processResult.characters || 0) + ' chars). Review the form below.');
+                                } catch (error) {
+                                    component.$set(component.fld, 'uploading', false);
+                                    component.$set(component.fld, 'uploadStatus', error.message || 'Upload failed.');
+                                }
+                            },
+
+                            async processProfileGoverningDocumentByPath(relativePath, fileUtilsUrl, assn_ID) {
+                                const processForm = new FormData();
+                                processForm.append('action', 'processGoverningDocument');
+                                processForm.append('assn_ID', assn_ID);
+                                processForm.append('pathFile', relativePath);
+                                // Pass AIEnhance checkbox state so backend can gate the health check.
+                                const aiEnhance = (typeof window.isCreateAiEnhanceEnabled === 'function') ?
+                                    window.isCreateAiEnhanceEnabled() :
+                                    false;
+                                processForm.append('ai_enhance_enabled', aiEnhance ? '1' : '0');
+
+                                const processResponse = await hoaFetch(fileUtilsUrl, {
                                     method: 'POST',
-                                    body: formData
+                                    body: processForm
                                 });
-                                const result = await response.json();
-                                if (!response.ok || !result || result.success === false) {
-                                    return;
+
+                                const processResult = await processResponse.json();
+                                if (!processResponse.ok || processResult.error) {
+                                    throw new Error(processResult.error || ('Processing failed (' + processResponse.status + ')'));
+                                }
+                                return processResult;
+                            },
+
+                            executeProfileButtonAction(component) {
+                                return (function() {
+                                    let result = eval(this.fld.function);
+                                    return result;
+                                }).call(component);
+                            },
+                            buildProfileSmartSelectOptions(field, parentValue) {
+                                return buildSmartSelectFieldOpts(field, parentValue);
+                            },
+                            reportProfileSmartSelectRefreshError(component, error) {
+                                console.warn("Error refreshing dependents of '" + component.fldname + "': " + error);
+                            },
+                            logProfileDebug(message) {
+                                Logger.debug(message);
+                            },
+                            evaluateProfileDisableCondition(component, rule, disableRules) {
+                                return (function(rule, disableRules) {
+                                    return eval(rule.condition);
+                                }).call(component, rule, disableRules);
+                            },
+                            // Complete EMPTY profile fields from an AI analysis of the
+                            // user's uploaded governing documents. Never overwrites a
+                            // value already present (user-entered or completed from a
+                            // prior document). Records each completed field so the
+                            // review banner can prompt the user to verify.
+                            addGoverningSuggestions(suggestions) {
+                                if (!Array.isArray(suggestions) || suggestions.length === 0) return;
+                                const minConfidence = Number(this.governingMinConfidence ?? 0.5);
+                                const completedThisCall = [];
+
+                                for (const s of suggestions) {
+                                    if (!s || !s.field || typeof fields[s.field] === 'undefined') continue;
+
+                                    const targetField = fields[s.field];
+                                    const confidence = Number(s.confidence || 0);
+                                    const incomingValue = (s.value == null) ? '' : s.value;
+                                    const isCheckboxField = (targetField.type === 'checkbox' || targetField.type === 'checkbox_h');
+                                    const currentValue = (targetField.value == null) ? '' : String(targetField.value);
+                                    const hasExistingCheckboxSelection = isCheckboxField && targetField.options && typeof targetField.options === 'object' ?
+                                        Object.values(targetField.options).some(v => !!v) :
+                                        false;
+
+                                    // Only complete empty fields; never overwrite existing input.
+                                    if (currentValue !== '' || hasExistingCheckboxSelection) continue;
+                                    // Respect the confidence floor (empty is safer than wrong).
+                                    if (confidence < minConfidence) continue;
+                                    if (String(incomingValue) === '') continue;
+
+                                    let changed = false;
+                                    if (isCheckboxField) {
+                                        const boolValue = (typeof incomingValue === 'boolean') ?
+                                            incomingValue : ['true', 'yes', '1', 'y', 'on', 'checked'].includes(String(incomingValue).trim().toLowerCase());
+
+                                        if (targetField.options && typeof targetField.options === 'object') {
+                                            const optionKeys = Object.keys(targetField.options);
+                                            if (optionKeys.length === 1) {
+                                                targetField.options[optionKeys[0]] = boolValue;
+                                                changed = true;
+                                            } else if (typeof incomingValue === 'string' && optionKeys.includes(incomingValue)) {
+                                                for (const k of optionKeys) targetField.options[k] = false;
+                                                targetField.options[incomingValue] = boolValue;
+                                                changed = true;
+                                            }
+                                        }
+                                        targetField.value = boolValue;
+                                        changed = changed || boolValue === true;
+                                    } else {
+                                        targetField.value = s.value;
+                                        changed = true;
+                                    }
+
+                                    if (changed) {
+                                        completedThisCall.push(s.field);
+                                    }
+
+                                    const label = targetField.placeholder || targetField.label || s.field;
+                                    if (!this.aiCompletedFields.some(f => f.field === s.field)) {
+                                        this.aiCompletedFields.push({
+                                            field: s.field,
+                                            label
+                                        });
+                                    }
                                 }
 
-                                this.governingRetentionWarning = result.requires_reupload ? (result.warning_message || '') : '';
-                            } catch (error) {
-                                // Non-blocking UI enhancement; ignore transient failures.
+                                // Second pass: replay the form's native auto-fills for each
+                                // field we just completed. Programmatic value assignment does
+                                // NOT trigger the auto-fills that a user's dropdown selection
+                                // would (e.g., state_abbr -> full state name, which the unique
+                                // association ID depends on). Done after all AI values are set
+                                // so parent fields (e.g., country) are available to dependents.
+                                for (const name of completedThisCall) {
+                                    this.applyFieldAutoFills(name);
+                                }
+                            },
+
+                            // Apply the form's native auto-fills for a single select_smart
+                            // field whose value was just set programmatically (e.g., by AI).
+                            // Mirrors the auto-fill behavior of the InputSection's
+                            // process_smart_select, reusing buildSmartSelectFieldOpts to build
+                            // the option column matrix, so completing a field also populates
+                            // its declared dependent fields. Only fills empty destinations
+                            // unless the auto_fill sets overwrite. Returns the fields filled.
+                            applyFieldAutoFills(fieldName) {
+                                const fld = fields[fieldName];
+                                if (!fld || fld.type !== 'select_smart' || !fld.options) return [];
+                                const value = (fld.value == null) ? '' : String(fld.value);
+                                if (value === '') return [];
+
+                                // Resolve parent value (for depends_on grouping) and (re)build
+                                // the column matrix the auto-fills draw their sources from.
+                                let parentValue = '';
+                                if (fld.depends_on) {
+                                    const parent = fields[fld.depends_on];
+                                    parentValue = parent ? (parent.value || parent.default_value || '') : '';
+                                }
+                                if (typeof buildSmartSelectFieldOpts === 'function') {
+                                    try {
+                                        buildSmartSelectFieldOpts(fld, parentValue);
+                                    } catch (e) {}
+                                }
+                                const cols = (fld.options && fld.options._columns) ? fld.options._columns : [];
+                                const recordCol = (fld.options && fld.options._record_column) ?? 0;
+
+                                // Locate the column row for the current recorded value.
+                                let rowIndex = -1;
+                                for (let r = 0; r < cols.length; r++) {
+                                    if (cols[r][recordCol] === value || cols[r][0] === value) {
+                                        rowIndex = r;
+                                        break;
+                                    }
+                                }
+                                if (rowIndex === -1) return [];
+                                const key = cols[rowIndex][0];
+
+                                // Read this option's auto_fills (handle depends_on grouping).
+                                let optionEntry;
+                                if (fld.depends_on) {
+                                    const group = fld.options[String(parentValue).toLowerCase()];
+                                    optionEntry = (group && typeof group === 'object') ? group[key] : undefined;
+                                } else {
+                                    optionEntry = fld.options[key];
+                                }
+                                const autofills = (optionEntry && Array.isArray(optionEntry.auto_fills)) ? optionEntry.auto_fills : [];
+
+                                const filled = [];
+                                for (const af of autofills) {
+                                    const dest = af.dest_field ?? '';
+                                    const overwrite = !!af.overwrite;
+                                    if (dest === '' || typeof fields[dest] === 'undefined') continue;
+                                    const source = cols[rowIndex][af.source_column];
+                                    if (source === undefined) continue;
+                                    const destCurrent = (fields[dest].value == null) ? '' : String(fields[dest].value);
+                                    if (destCurrent === '' || overwrite) {
+                                        fields[dest].value = source;
+                                        filled.push({
+                                            field: dest,
+                                            value: source
+                                        });
+                                    }
+                                }
+                                return filled;
+                            },
+
+
+                            // After AI completes empty fields from an uploaded document,
+                            // persist the profile automatically IF it is already saveable
+                            // (a unique association ID can be formed from address + zip +
+                            // formal name + state). Governing documents such as CC&Rs
+                            // rarely contain a street address or ZIP, so this is often
+                            // deferred until the user completes the remaining fields and
+                            // saves — the review banner guides them to do exactly that.
+                            persistProfileIfReady() {
+                                if (!this.aiCompletedFields || this.aiCompletedFields.length === 0) return;
+                                // Author mode uses named test profiles (with prompts); skip.
+                                if (typeof isAuthorMode === 'function' && isAuthorMode()) return;
+                                const id = (typeof create_assn_ID === 'function') ? create_assn_ID() : '';
+                                if (!id || id.length < 14) return; // Not enough info yet to form a unique ID.
+                                if (typeof saveJsonProfile === 'function') saveJsonProfile(fields);
+                            },
+
+                            async fetchGoverningDocsRetentionStatus() {
+                                try {
+                                    if (typeof isAuthorMode === 'function' && isAuthorMode()) {
+                                        this.governingRetentionWarning = '';
+                                        return;
+                                    }
+
+                                    const assn_ID = (typeof getAssnID === 'function') ? getAssnID() : '';
+                                    if (!assn_ID) {
+                                        this.governingRetentionWarning = '';
+                                        return;
+                                    }
+
+                                    const formData = new FormData();
+                                    formData.append('action', 'getGoverningDocsStatus');
+                                    formData.append('assn_ID', assn_ID);
+                                    formData.append('pathFile', 'governing_docs/');
+
+                                    const fileUtilsUrl = window.HOA_CONFIG?.url_path_file_utils || '../docs_factory/utilities/file_functions.php';
+                                    const response = await hoaFetch(fileUtilsUrl, {
+                                        method: 'POST',
+                                        body: formData
+                                    });
+                                    const result = await response.json();
+                                    if (!response.ok || !result || result.success === false) {
+                                        return;
+                                    }
+
+                                    this.governingRetentionWarning = result.requires_reupload ? (result.warning_message || '') : '';
+                                } catch (error) {
+                                    // Non-blocking UI enhancement; ignore transient failures.
+                                }
                             }
+                        },
+
+                        data: {
+                            formsdata: formsdata, // Make forms data available to Vue instance
+                            fields: fields, // Make fields available to Vue instance
+                            // Fields completed from an AI analysis of uploaded governing
+                            // documents (drives the review banner), plus AI-fill config.
+                            aiCompletedFields: [],
+                            authorModeActive: (typeof isAuthorMode === 'function') ? isAuthorMode() : false,
+                            governingMinConfidence: Number(window.HOA_CONFIG?.governingSuggestions?.min_confidence ?? 0.5),
+                            governingBannerMessage: window.HOA_CONFIG.governingSuggestions.banner_message,
+                            governingRetentionWarning: '',
+                            default_label_width: "",
+                            lastSaved: null, // Record time of profile save
+                            lastSavedDate: null,
+                            lastSavedTime: null,
+                            //layout: layout // Make layout available to Vue instance
+                        },
+                        mounted: function() {
+                            // Setup panel should start hidden; authorized users can toggle it with Ctrl-Shift-P.
+                            showAccordionTab("setup", false);
+                            this.fetchGoverningDocsRetentionStatus();
+                            this.$watch(
+                                () => JSON.stringify(Object.entries(this.fields).map(([name, field]) => [
+                                    name, field.value,
+                                    field.type === 'checkbox' || field.type === 'checkbox_h' ? field.options : null
+                                ]).concat([
+                                    ['authorMode', this.authorModeActive]
+                                ])),
+                                () => {
+                                    profileValidation.current();
+                                    if (formVerifiedAtLeastOnce) checkSectionsVerified(false);
+                                }
+                            );
+                            // Cover the default/no-profile-loaded case; profile loads refresh this separately.
+                            this.$nextTick(() => refreshAllFieldDisableStates());
                         }
-                    },
+                    })
 
-                    data: {
-                        formsdata: formsdata, // Make forms data available to Vue instance
-                        fields: fields, // Make fields available to Vue instance
-                        // Fields completed from an AI analysis of uploaded governing
-                        // documents (drives the review banner), plus AI-fill config.
-                        aiCompletedFields: [],
-                        authorModeActive: (typeof isAuthorMode === 'function') ? isAuthorMode() : false,
-                        governingMinConfidence: Number(window.HOA_CONFIG?.governingSuggestions?.min_confidence ?? 0.5),
-                        governingBannerMessage: window.HOA_CONFIG.governingSuggestions.banner_message,
-                        governingRetentionWarning: '',
-                        default_label_width: "",
-                        lastSaved: null, // Record time of profile save
-                        lastSavedDate: null,
-                        lastSavedTime: null,
-                        //layout: layout // Make layout available to Vue instance
-                    },
-                    mounted: function() {
-                        // Setup panel should start hidden; authorized users can toggle it with Ctrl-Shift-P.
-                        showAccordionTab("setup", false);
-                        this.fetchGoverningDocsRetentionStatus();
-                    }
-                })
+                    // ============================================================
+                    // SECTION 6: ADDITIONAL JAVASCRIPT & INITIALIZATION
+                    // ============================================================
+                    //
+                    // This section contains additional JavaScript functions,
+                    // DOM initialization, event listeners, and final setup
+                    // that runs after all components are loaded.
+                    //
+                    // INCLUDES:
+                    // - Extended JavaScript utilities
+                    // - DOM initialization and event handlers  
+                    // - Bootstrap tooltip setup
+                    // - Author mode initialization
+                    // - Final cleanup and error handling
+                    // ============================================================
 
-                // ============================================================
-                // SECTION 6: ADDITIONAL JAVASCRIPT & INITIALIZATION
-                // ============================================================
-                //
-                // This section contains additional JavaScript functions,
-                // DOM initialization, event listeners, and final setup
-                // that runs after all components are loaded.
-                //
-                // INCLUDES:
-                // - Extended JavaScript utilities
-                // - DOM initialization and event handlers  
-                // - Bootstrap tooltip setup
-                // - Author mode initialization
-                // - Final cleanup and error handling
-                // ============================================================
-
-            } else {
-                // Reached target server but returned  error
-                console.warn.log("Failed to detect form fields information file.")
+                } else {
+                    // Reached target server but returned  error
+                    rejectProfileFieldsReady(new Error('Cannot load profile field configuration (HTTP ' + request.status + '). Reload the application.'));
+                }
+            } catch (error) {
+                rejectProfileFieldsReady(error);
+                console.error('Cannot initialize profile fields:', error);
+                showAlert('Cannot initialize profile fields: ' + error.message);
             }
         }
         request.send(); // Send request to load formfields.json
         request.onerror = function() {
-            console.warn.log("Unable to read form fields information"); // Log error if unable to read form fields information
+            rejectProfileFieldsReady(new Error('Cannot read profile field configuration. Reload the application.'));
         }
 
 
@@ -5170,7 +4319,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         function getInfoPanelContent(activity, isAuthorMode) {
             // Add Author mode detection if not passed as parameter
             if (isAuthorMode === undefined) {
-                isAuthorMode = document.body.classList.contains('author-mode') || localStorage.getItem('isAuthorMode') === 'true';
+                isAuthorMode = document.body.classList.contains('author-mode') || HOAWorkspaceStorage.getItem('isAuthorMode') === 'true';
             }
 
             // Map activities to content based mode
@@ -5183,8 +4332,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         <span class="material-symbols-outlined" style="font-size: 44px; color: var(--icon-color);">quick_reference</span>
                     </div>
                     <h4>Create your association's profile by completing the forms below</h4>
-                    <p>Once you have completed all five sections below and verified each by clicking its <em>Check Entries</em> button, you may proceed to the <em>Create Document</em> section, which contains a menu of documents you may have customized for your community association.</p>
-                    <p style="font-size: 12px; color: #999;">(Information entered here will be used <em>exclusively</em> to generate your documents. It will never be sold or disclosed to any other party.)</p>
+                    <p>Once you have completed all five sections below and verified each by clicking its <em>Check Entries</em> button, you can proceed to the <em>Create Document</em> section, which contains a menu of documents you may have customized for your community association.</p>
+                    <p style="font-size: 12px; color: #999;">(Information entered onto these forms will be used solely to customize documents you create and your experience on this site. It will never be shared without your express consent.)</p>
                 `
                     },
                     author: {
@@ -5264,6 +4413,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                    <p>Use this section to test how your document templates render with different association profiles, essential to verify compatibility with different association types and data configurations. You can preview the results to ensure your templates work correctly across various HOA scenarios.</p>
                     <p>Once your templates have been tested and refined, you can proceed to package them for sharing with users via their <em>Create Documents</em> page.</p>
                     <h4>Package your template and submit for publishing</h4>
+                    <p><strong>Test Publish</strong> only renders test files; it does not add a template to the catalog. After validating HTML and PDF, use <strong>Publish…</strong> to package and submit. <strong>Unpublish…</strong> works independently of test validation: publish an update without withdrawing first, temporarily withdraw or restore the chosen entry, or remove the entire distributed package. Package removal preserves your originals, member documents, and publishing history.</p>
+                    <p>Use <strong>← Return to Publish</strong> at the top of either destination to return to the same selection and page state.</p>
                     <p>Package your completed templates with publication metadata and make them available in the template library for other users. You can</p>
                     <ul>
                         <li>Add template descriptions publiication metadata</li>
@@ -5356,11 +4507,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             // 🔄 Load publication metadata if we have a template context
             // Check multiple sources for template/publication name
-            let templateName = sessionStorage.getItem('sel_pub_name'); // From edit.php template selection
+            let templateName = HOAWorkspaceStorage.getItem('sel_pub_name'); // From edit.php template selection
 
             // If not found, check currentPathFile (from Test & Debug workflow)
             if (!templateName || templateName.trim() === '') {
-                const currentPathFile = localStorage.getItem('currentPathFile'); // edit.php stores in localStorage
+                const currentPathFile = HOAWorkspaceStorage.getItem('currentPathFile'); // edit.php stores in localStorage
                 if (currentPathFile && currentPathFile.trim() !== '') {
                     const normalizedPath = String(currentPathFile).replace(/^\/+/, '').trim();
                     const pathParts = normalizedPath.split('/').filter(Boolean);
@@ -5397,7 +4548,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
 
             // Set panel content
-            title.textContent = 'Variables / Functions';
+            title.textContent = 'Variables / Functions / Styles';
             content.innerHTML = getTemplateVariablesContent();
 
             // Show the panel
@@ -5411,7 +4562,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     panelContent.style.setProperty('padding', '0', 'important');
                     panelContent.style.setProperty('display', 'flex', 'important');
                     panelContent.style.setProperty('flex-direction', 'column', 'important');
-                    panelContent.style.setProperty('height', '100%', 'important');
+                    panelContent.style.setProperty('flex', '1 1 0', 'important');
+                    panelContent.style.setProperty('min-height', '0', 'important');
                     panelContent.style.setProperty('overflow', 'hidden', 'important');
                 }
 
@@ -5424,7 +4576,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }, 0);
 
             // Restore the last selected tab (default to 'variables' if none saved)
-            const lastTab = localStorage.getItem('templateHelperLastTab') || 'variables';
+            const lastTab = HOAWorkspaceStorage.getItem('templateHelperLastTab') || 'variables';
             // Use setTimeout to ensure DOM elements are ready
             setTimeout(() => {
                 showPanelTab(lastTab);
@@ -5482,6 +4634,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             content += '<div style="flex: 0 0 auto; display: flex; border-bottom: 2px solid <?php echo $color_dev; ?>; margin-bottom: 0; background: white; z-index: 10;">';
             content += '<button id="panelVariablesTab" style="flex: 1; padding: 10px 16px; border: none; background: <?php echo $color_dev; ?>; color: white; cursor: pointer; font-weight: bold;" onclick="showPanelTab(\'variables\')">Variables</button>';
             content += '<button id="panelFunctionsTab" style="flex: 1; padding: 10px 16px; border: none; background: #f0f0f0; color: #666; cursor: pointer;" onclick="showPanelTab(\'functions\')">Functions</button>';
+            content += '<button id="panelStylesTab" style="flex: 1; padding: 10px 16px; border: none; background: #f0f0f0; color: #666; cursor: pointer;" onclick="showPanelTab(\'styles\')">Styles</button>';
             content += '</div>';
 
             // Tab content containers - this scrolls (flex: 1 1 auto means takes remaining space)
@@ -5496,6 +4649,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             content += '<div id="panelFunctionsContent" style="display: none;">';
             content += getFunctionsTabContent();
             content += '</div>'; // End functions content
+            content += '<div id="panelStylesContent" style="display: none;"></div>';
 
             content += '</div>'; // End scrollable content area
             content += '</div>'; // End main container
@@ -5564,11 +4718,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                     // Safely handle values for preview
                     let previewValue = '';
-                    if (variable.value) {
+                    if (variable.value !== '' && variable.value !== null && variable.value !== undefined) {
                         if (typeof variable.value === 'string') {
                             previewValue = variable.value.substring(0, 25) + (variable.value.length > 25 ? '...' : '');
                         } else {
-                            previewValue = String(variable.value).substring(0, 25);
+                            const text = typeof variable.value === 'object' ? JSON.stringify(variable.value) : String(variable.value);
+                            previewValue = text.substring(0, 25) + (text.length > 25 ? '...' : '');
                         }
                     }
 
@@ -5578,8 +4733,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     content += `
                         <div class="variable-item" onclick="insertTemplateVariable('{${variable.key.replace(/^\{/, '').replace(/\}$/, '')}}')">
                             <div class="variable-name">${displayKey}</div>
-                            <div class="variable-desc">${description}</div>
-                            <div class="variable-value">Current: ${previewValue || 'no value'}</div>
+                            <div class="variable-desc">${escapeHtml(description)}</div>
+                            <div class="variable-value">Current: ${escapeHtml(previewValue) || 'no value'}</div>
                         </div>
                     `;
                 }
@@ -5605,14 +4760,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 // Extract just the function name for display (remove braces and parameters)
                 const displayName = functionSignature.replace(/^\{/, '').replace(/\}$/, '');
 
-                // Special handling for include() function - opens file picker
-                const isIncludeFunction = functionSignature.includes('include(');
+                // Include statements open a file picker; the chosen statement is inserted with the chosen file
+                const includeFunction = (functionSignature.match(/^\{(include|includeOnce|require|requireOnce)\(/) || [])[1];
 
                 // Escape quotes in function signature for safe onclick attribute
                 const escapedSignature = functionSignature.replace(/'/g, "\\'").replace(/"/g, '&quot;');
 
-                const clickHandler = isIncludeFunction ?
-                    `insertIncludeWithFilePicker()` :
+                const clickHandler = includeFunction ?
+                    `insertIncludeWithFilePicker('${includeFunction}')` :
                     `insertTemplateVariable('${escapedSignature}')`;
 
                 content += `
@@ -5633,31 +4788,41 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         window.showPanelTab = function(tabName) {
             const variablesTab = document.getElementById('panelVariablesTab');
             const functionsTab = document.getElementById('panelFunctionsTab');
+            const stylesTab = document.getElementById('panelStylesTab');
             const variablesContent = document.getElementById('panelVariablesContent');
             const functionsContent = document.getElementById('panelFunctionsContent');
+            const stylesContent = document.getElementById('panelStylesContent');
+            const footer = document.getElementById('templatePanelFooter');
 
-            if (tabName === 'variables') {
-                variablesTab.style.background = '<?php echo $color_dev; ?>';
-                variablesTab.style.color = 'white';
-                variablesTab.style.fontWeight = 'bold';
-                functionsTab.style.background = '#f0f0f0';
-                functionsTab.style.color = '#666';
-                functionsTab.style.fontWeight = 'normal';
-                variablesContent.style.display = 'block';
-                functionsContent.style.display = 'none';
-            } else if (tabName === 'functions') {
-                functionsTab.style.background = '<?php echo $color_dev; ?>';
-                functionsTab.style.color = 'white';
-                functionsTab.style.fontWeight = 'bold';
-                variablesTab.style.background = '#f0f0f0';
-                variablesTab.style.color = '#666';
-                variablesTab.style.fontWeight = 'normal';
-                variablesContent.style.display = 'none';
-                functionsContent.style.display = 'block';
+            if (!['variables', 'functions', 'styles'].includes(tabName)) tabName = 'variables';
+            footer.replaceChildren();
+            footer.hidden = true;
+            for (const [name, tab, content] of [
+                    ['variables', variablesTab, variablesContent],
+                    ['functions', functionsTab, functionsContent],
+                    ['styles', stylesTab, stylesContent]
+                ]) {
+                const active = name === tabName;
+                tab.style.background = active ? '<?php echo $color_dev; ?>' : '#f0f0f0';
+                tab.style.color = active ? 'white' : '#666';
+                tab.style.fontWeight = active ? 'bold' : 'normal';
+                content.style.display = active ? 'block' : 'none';
+            }
+            if (tabName === 'styles') {
+                const editor = document.getElementById('fixTextarea') ? null :
+                    (window.templatePanelEditorContext?.codemirror ||
+                        (typeof theEditor !== 'undefined' ? theEditor?.codemirror : null));
+                const editorFile = HOAWorkspaceStorage.getItem('currentPathFile');
+                HOATemplateStyleHelper.mount(stylesContent, editor, () =>
+                    isAuthorMode() && HOAWorkspaceStorage.getItem('currentPathFile') === editorFile &&
+                    !document.getElementById('fixTextarea') &&
+                    (window.templatePanelEditorContext?.codemirror ||
+                        (typeof theEditor !== 'undefined' ? theEditor?.codemirror : null)) === editor,
+                    footer, closeTemplatePanel);
             }
 
             // Remember the selected tab in localStorage
-            localStorage.setItem('templateHelperLastTab', tabName);
+            HOAWorkspaceStorage.setItem('templateHelperLastTab', tabName);
         };
 
 
@@ -5740,135 +4905,95 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             closeTemplatePanel();
         }
 
-        // Special function for include() that opens file picker
-        function insertIncludeWithFilePicker() {
-            console.log('Opening file picker for include() function');
-
-            // Close the template panel first
+        // Include statements open a file picker; the selected statement is inserted with the selected file.
+        // In author mode, files may come from the template or from the shared content library.
+        function insertIncludeWithFilePicker(includeFunction = 'include') {
             closeTemplatePanel();
-
-            // Open file browser in include file selection mode
-            if (typeof openFileBrowser === 'function') {
-                const assn_ID = getAuthorID(); // Use author ID for template files
-                const currentPath = getCurrentTemplateDirectory() || ''; // Start at current template directory
-
-                // Use the standard file browser in 'include_file_selection' mode
-                openFileBrowser(assn_ID, currentPath, null, 'include_file_selection');
-            } else {
-                console.warn('openFileBrowser not available - falling back to template insertion');
-                // Fallback if file browser isn't available - just insert template
-                insertTemplateVariable('{include("filename.md")}');
+            window._includePickerFunction = includeFunction;
+            if (typeof openFileBrowser !== 'function') {
+                insertTemplateVariable(`{${includeFunction}("filename.md")}`);
+                return;
             }
+            const currentDir = getCurrentTemplateDirectory();
+            if (document.body.classList.contains('author-mode') && window.HOASharedContent) {
+                showDialog({
+                    modal: true,
+                    title: `Insert ${includeFunction}()`,
+                    dialogMsg: window.HOASharedContent.sourceDescription,
+                    buttons: [{
+                            text: 'Cancel',
+                            class: 'btn btn-secondary btn-md',
+                            onclick: 'closeDialog()'
+                        },
+                        {
+                            text: 'Shared Files',
+                            class: 'dialog-button',
+                            onclick: "openIncludeFilePicker('library')"
+                        },
+                        {
+                            text: 'This template',
+                            class: 'dialog-button button-default',
+                            onclick: "openIncludeFilePicker('template')"
+                        }
+                    ]
+                });
+                return;
+            }
+            openFileBrowser(getAuthorID(), currentDir, null, 'include_file_selection');
+        }
+
+        function openIncludeFilePicker(source) {
+            closeDialog();
+            const currentDir = getCurrentTemplateDirectory();
+            const area = currentDir.startsWith('templates/') ? 'templates/' : '';
+            const startPath = source === 'library' ? area + 'common_content' :
+                (area + currentDir.replace(/^templates\//, '').split('/')[0]);
+            openFileBrowser(getAuthorID(), startPath, null, 'include_file_selection');
         }
 
         // Helper function to get current template directory
         function getCurrentTemplateDirectory() {
-            // Try to get from localStorage (set when file is opened in edit.php)
-            const currentPathFile = localStorage.getItem('currentPathFile');
-            console.log('getCurrentTemplateDirectory: currentPathFile =', currentPathFile);
-
+            const currentPathFile = HOAWorkspaceStorage.getItem('currentPathFile');
             if (currentPathFile && currentPathFile.includes('/')) {
-                // Extract directory path (everything before the last slash)
-                const currentDir = currentPathFile.substring(0, currentPathFile.lastIndexOf('/'));
-                console.log('getCurrentTemplateDirectory: returning directory =', currentDir);
-                return currentDir;
+                return currentPathFile.substring(0, currentPathFile.lastIndexOf('/'));
             }
-            // Default to empty string - file browser base path already includes authorfiles/[author_ID]/templates/
-            console.log('getCurrentTemplateDirectory: no current file with path, returning empty string');
+            // The file browser base path already includes the templates or documents area
             return '';
         }
 
-        // Callback function used by edit.php when a file is selected in 'include_file_selection' mode
-        window.onIncludeFileSelected = function(selectedFilePath) {
-            console.log('Include file selected:', selectedFilePath);
-
-            // Calculate relative path from current file to selected file
-            const currentFile = localStorage.getItem('currentPathFile') || ''; // Use localStorage, not sessionStorage
-            let relativePath = selectedFilePath;
-
-            console.log('Current file from localStorage:', currentFile);
-            console.log('Selected file path:', selectedFilePath);
-
-            if (currentFile) {
-                // Get directory of current file
-                const currentDir = currentFile.substring(0, currentFile.lastIndexOf('/'));
-                console.log('Current file directory:', currentDir);
-
-                // Calculate relative path
-                relativePath = calculateRelativePath(currentDir, selectedFilePath);
-                console.log('Calculated relative path:', relativePath);
-            } else {
-                console.warn('No current file in localStorage, using selected path as-is');
-            }
-
-            // Insert the include statement into the editor
-            const includeStatement = `{include("${relativePath}")}`;
-            insertTemplateVariable(includeStatement);
-
-            console.log(`Inserted: ${includeStatement}`);
-        };
-
-        // Calculate relative path from one directory to a file path
-        function calculateRelativePath(fromDir, toFilePath) {
-            console.log('calculateRelativePath called:');
-            console.log('  fromDir:', fromDir);
-            console.log('  toFilePath:', toFilePath);
-
-            // Normalize paths - remove leading/trailing slashes
-            fromDir = fromDir.replace(/^\/+|\/+$/g, '');
-            toFilePath = toFilePath.replace(/^\/+|\/+$/g, '');
-
-            console.log('  After normalization:');
-            console.log('    fromDir:', fromDir);
-            console.log('    toFilePath:', toFilePath);
-
-            // Split paths into segments
-            const fromSegments = fromDir.split('/').filter(s => s.length > 0);
-            const toSegments = toFilePath.split('/').filter(s => s.length > 0);
-
-            console.log('  fromSegments:', fromSegments);
-            console.log('  toSegments:', toSegments);
-
-            // Find common base path
-            let commonLength = 0;
-            const minLength = Math.min(fromSegments.length, toSegments.length);
-            for (let i = 0; i < minLength; i++) {
-                if (fromSegments[i] === toSegments[i]) {
-                    commonLength++;
+        // Callback used by edit.php when a file is selected in 'include_file_selection' mode.
+        // Includes resolve from the template's root folder, wherever the including file is.
+        window.onIncludeFileSelected = async function(selectedFilePath) {
+            const includeFunction = window._includePickerFunction || 'include';
+            window._includePickerFunction = null;
+            const strip = (path) => String(path || '').replace(/^\/+/, '').replace(/^(?:(?:templates|documents)\/)+/, '');
+            const selected = strip(selectedFilePath).split('/');
+            const currentFile = strip(HOAWorkspaceStorage.getItem('currentPathFile') || '');
+            const currentFolder = currentFile.includes('/') ? currentFile.split('/')[0] : '';
+            const shared = window.HOASharedContent;
+            let reference;
+            try {
+                if (document.body.classList.contains('author-mode') && shared?.isLibraryFolder(selected[0])) {
+                    reference = await shared.referenceForLibraryFile(selected.join('/'));
+                } else if (!currentFolder) {
+                    reference = selected.join('/');
+                } else if (shared?.isLibraryFolder(currentFolder)) {
+                    throw new Error('A file in common_content can include only other files in common_content, so it works in every template that uses it.');
+                } else if (selected[0] !== currentFolder) {
+                    throw new Error('A template can include only its own files and files in common_content. To use this file in several templates, move it to common_content.');
                 } else {
-                    break;
+                    reference = selected.slice(1).join('/');
                 }
+            } catch (error) {
+                showAlert({
+                    title: `Insert ${includeFunction}()`,
+                    message: error.message,
+                    type: 'warning'
+                });
+                return;
             }
-
-            console.log('  Common segments:', commonLength);
-
-            // Calculate how many levels up we need to go
-            const levelsUp = fromSegments.length - commonLength;
-
-            console.log('  Levels up:', levelsUp);
-
-            // Build relative path
-            const upPath = Array(levelsUp).fill('..').join('/');
-            const downPath = toSegments.slice(commonLength).join('/');
-
-            console.log('  upPath:', upPath);
-            console.log('  downPath:', downPath);
-
-            let result;
-            if (levelsUp === 0) {
-                // Same directory or subdirectory
-                result = downPath;
-            } else if (downPath.length === 0) {
-                // Going up only
-                result = upPath;
-            } else {
-                // Going up then down
-                result = upPath + '/' + downPath;
-            }
-
-            console.log('  Final relative path:', result);
-            return result;
-        }
+            insertTemplateVariable(`{${includeFunction}("${reference}")}`);
+        };
 
         // Update peek tab positions based on info tab's actual position
         function updatePeekTabPositions() {
@@ -6175,25 +5300,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         'Currently viewing: Publish' :
                         'Publish';
                 } else {
-                    // Normal Mode behavior
-                    if (isDocGenerated) {
-                        publishTooltip = activeButtonPosition === 'publish' ?
-                            'Currently viewing: Publish your documents to PDF, Word and HTML.' :
-                            'Click to publish your documents to PDF, Word and HTML.';
-                    } else {
-                        publishTooltip = 'No documents generated yet - generate a document first to have content to publish';
-                    }
+                    publishTooltip = activeButtonPosition === 'publish' ?
+                        'Currently viewing: Publish your documents to PDF, Word and HTML.' :
+                        'Click to view and publish your documents.';
                 }
 
                 const publishSvg = publishImgEl.querySelector('.progress-img');
                 if (publishSvg) {
-                    // In normal mode, dim only when no doc is generated; otherwise use outline/active
-                    let state = 'outline';
-                    if (activeButtonPosition === 'publish') {
-                        state = 'active';
-                    } else if (!isAuthor && !isDocGenerated) {
-                        state = 'disabled';
-                    }
+                    const state = activeButtonPosition === 'publish' ? 'active' : 'outline';
 
                     // Remove all state classes
                     publishSvg.classList.remove('active', 'outline', 'disabled');
@@ -6348,11 +5462,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
 
             if (activity === 'publish' && typeof onPublishTabActivated === 'function') {
-                onPublishTabActivated();
+                await onPublishTabActivated();
+            }
+            if (activity === 'create' && typeof loadPublications === 'function') {
+                await loadPublications();
             }
 
             // Initialize Package & Publish tab when activated
-            if (activity === 'package-publish' && typeof onPackagePublishTabActivated === 'function') {
+            if (activity === 'package-publish' && !window.HOAAuthorPublication?.withdrawing && typeof onPackagePublishTabActivated === 'function') {
                 onPackagePublishTabActivated();
             }
         }
@@ -6379,8 +5496,25 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         // ================ Determine status of Profile, Document Generation, Document Editing and Document Publishing/Download
 
-        function checkSectionsVerified(celebrate) { // Check if all sections have been verified
-            if (sectionsVerify(true)) { // Check silently to see if all sections have been verified
+        async function getCurrentProfileValidation() {
+            await profileFieldsReady;
+            if (normalProfileLoadActive || activeTestProfileLoad) return {
+                status: 'stale'
+            };
+            const state = profileValidation.current();
+            return state.status === 'ready' ? state : profileValidation.validate();
+        }
+
+        function profileValidationIsCurrent() {
+            if (normalProfileLoadActive || activeTestProfileLoad || !window.app?.$refs?.theSection?.length) return false;
+            const state = profileValidation.current();
+            return state.status === 'ready' && sectionsVerify(true, state.results);
+        }
+
+        async function checkSectionsVerified(celebrate) { // Check if all sections have been verified
+            const state = await getCurrentProfileValidation();
+            if (state.status !== 'ready' || profileValidation.current() !== state) return false;
+            if (sectionsVerify(true, state.results)) { // Check silently to see if all sections have been verified
                 enableGenDocsButton(); // Enable button to generate documents
                 if (!!celebrate) {
                     confetti({ // All verified. Celebrate!
@@ -6395,22 +5529,21 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             } else {
                 disableGenDocsButton(); // Disable button to generate documents
             }
+            return isProfileComplete;
         }
 
-        function sectionsVerify(silent) { // Check if all sections are verified
-            if (!window.app || !window.app.$refs || !Array.isArray(window.app.$refs["theSection"])) {
+        function sectionsVerify(silent, results) { // Check if all sections are verified
+            const sections = window.app?.$refs?.theSection;
+            if (!Array.isArray(sections) || sections.length !== sectionNames.length ||
+                sections.some((section, index) => section.section_key !== sectionNames[index])) {
+                console.error('Profile validation cannot verify the rendered sections.');
                 return false;
             }
             let allVerified = true; // Assume all sections have been verified
-            for (let i = 1; i < window.app.$refs["theSection"].length; i++) { // For each section (except setup)
-                const sec = window.app.$refs["theSection"][i]; // Get section
-                if (!sec || typeof sec.validateSec !== 'function') {
-                    allVerified = false;
-                    break;
-                }
-                if (sec.validateSec(silent)) { // If section has errors
+            for (let i = 1; i < sections.length; i++) { // For each section (except setup)
+                let sec = sections[i]; // Get section
+                if (sec.applySectionValidation(results, silent)) { // If section has errors
                     allVerified = false; // Set flag
-                    break; // Exit loop
                 }
             }
             return allVerified;
@@ -6441,6 +5574,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         }
 
         function enableGenDocsButton() {
+            if (!profileValidationIsCurrent()) {
+                disableGenDocsButton();
+                return;
+            }
             isProfileComplete = true;
             formVerifiedAtLeastOnce = true; // Indicates form has been verified at least once
 
@@ -7318,8 +6455,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     total: 0,
                     methodCounts: {},
                     failed: 0,
-                    insertTotal: 0,
-                    insertMethodCounts: {},
+                    adaptiveTopicTotal: 0,
+                    adaptiveTopicMethodCounts: {},
                     legalExistsTotal: 0,
                     legalExistsMethodCounts: {},
                     legalVersionTotal: 0,
@@ -7337,9 +6474,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 stats.failed += 1;
             }
 
-            if (/^insert\s*\(/i.test(expr)) {
-                stats.insertTotal += 1;
-                stats.insertMethodCounts[m] = (stats.insertMethodCounts[m] || 0) + 1;
+            // "insert(" is the deprecated predecessor of adaptiveTopic() - matched too in case
+            // any legacy content still calls it.
+            if (/^(?:adaptiveTopic|insert)\s*\(/i.test(expr)) {
+                stats.adaptiveTopicTotal += 1;
+                stats.adaptiveTopicMethodCounts[m] = (stats.adaptiveTopicMethodCounts[m] || 0) + 1;
             }
             if (/^legalExists\s*\(/i.test(expr)) {
                 stats.legalExistsTotal += 1;
@@ -7351,29 +6490,29 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
         }
 
-        async function appendClientInsertTrace(expression, method, success, value, errorMsg = '', serverInsertTrace = null, forceRefreshEffective = null) {
+        async function appendClientAdaptiveTopicTrace(expression, method, success, value, errorMsg = '', serverAdaptiveTopicTrace = null, forceRefreshEffective = null) {
             try {
                 const expr = String(expression || '').trim();
-                if (!/^insert\s*\(/i.test(expr)) {
+                if (!/^(?:adaptiveTopic|insert)\s*\(/i.test(expr)) {
                     return;
                 }
 
                 const genCtx = (window && window._createDocGenerationContext) ? window._createDocGenerationContext : {};
 
                 // Always feed the attorney summary accumulator regardless of trace verbosity setting.
-                if (serverInsertTrace && typeof serverInsertTrace === 'object') {
-                    if (!Array.isArray(window._insertAttorneySummary)) {
-                        window._insertAttorneySummary = [];
+                if (serverAdaptiveTopicTrace && typeof serverAdaptiveTopicTrace === 'object') {
+                    if (!Array.isArray(window._adaptiveTopicAttorneySummary)) {
+                        window._adaptiveTopicAttorneySummary = [];
                     }
-                    window._insertAttorneySummary.push({
-                        topic_key: serverInsertTrace.topic_key || expr,
-                        jurisdiction_key: serverInsertTrace.jurisdiction_key || '',
-                        overlay_source: serverInsertTrace.overlay_source || '',
-                        overlay_applied: !!serverInsertTrace.overlay_applied,
-                        changed_output: !!serverInsertTrace.changed_output,
-                        additions_count: Number(serverInsertTrace.additions_count || 0),
-                        conflicts_count: Number(serverInsertTrace.conflicts_count || 0),
-                        skip_reason: serverInsertTrace.skip_reason || ''
+                    window._adaptiveTopicAttorneySummary.push({
+                        topic_key: serverAdaptiveTopicTrace.topic_key || expr,
+                        jurisdiction_key: serverAdaptiveTopicTrace.jurisdiction_key || '',
+                        overlay_source: serverAdaptiveTopicTrace.overlay_source || '',
+                        overlay_applied: !!serverAdaptiveTopicTrace.overlay_applied,
+                        changed_output: !!serverAdaptiveTopicTrace.changed_output,
+                        additions_count: Number(serverAdaptiveTopicTrace.additions_count || 0),
+                        conflicts_count: Number(serverAdaptiveTopicTrace.conflicts_count || 0),
+                        skip_reason: serverAdaptiveTopicTrace.skip_reason || ''
                     });
                 }
 
@@ -7394,7 +6533,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 traceData.append('generated_doc_folder', folder);
                 traceData.append('generation_run_id', runId);
                 traceData.append('mode', String(genCtx.mode || 'normal_create_document'));
-                traceData.append('trace_stage', 'client_insert_eval');
+                traceData.append('trace_stage', 'client_context_topic_eval');
                 traceData.append('trace_payload', JSON.stringify({
                     expression: expr,
                     method,
@@ -7406,53 +6545,51 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     force_overlay_refresh: !!genCtx.force_overlay_refresh,
                     force_overlay_refresh_effective: forceRefreshEffective === null ? null : !!forceRefreshEffective,
                     disable_ai_overlay: !!genCtx.disable_ai_overlay,
-                    server_insert_trace: serverInsertTrace || null
+                    server_context_topic_trace: serverAdaptiveTopicTrace || null
                 }));
 
-                await fetch("<?php echo $url_path_file_utils ?>", {
+                await hoaFetch("<?php echo $url_path_file_utils ?>", {
                     method: 'POST',
                     body: traceData
                 });
             } catch (traceError) {
-                console.warn('appendClientInsertTrace failed:', traceError);
+                console.warn('appendClientAdaptiveTopicTrace failed:', traceError);
             }
         }
 
         async function evaluateExpression(expression, templateData, context = {}) {
+            function simpleSymfonyError(message) {
+                const cleaned = String(message)
+                    .replace(/<[^>]*>/g, '')
+                    .replace(/❌|💡|📍|🔍/g, '')
+                    .replace(/Expression Error|Missing Character|Exact location in your expression:/gi, '')
+                    .replace(/Check your expression[^.]*\./gi, '')
+                    .replace(/around position \d+[^.]*\./gi, '')
+                    .replace(/for expression `[^`]*`/gi, '')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+                const sentences = cleaned.split(/[.!?]/).filter(s => s.trim().length > 20);
+                return sentences[0] ? sentences[0].trim() + '.' : cleaned;
+            }
             try {
                 // First, try Symfony for superior author-friendly error messages
                 const symphonyResult = await callSymfonyProcessor(expression, templateData, context);
 
-                // 🔄 CRITICAL: For let() expressions, ALSO call JavaScript version to update fields object
-                // Symfony evaluation happens in separate PHP instance per AJAX call (no state persistence)
-                // JavaScript let() updates the global fields object which persists across expressions
+                // Persist Symfony's assignment without re-evaluating numeric strings in JavaScript.
                 if (expression.trim().startsWith('let(')) {
-                    try {
-                        evaluateWithJavaScript(expression, templateData);
-                        Logger.debug(`🔄 let() expression also executed in JavaScript to update fields object`);
-
-                        // 🔧 CRITICAL FIX: Update templateData with new variable from let()
-                        // Extract variable name from let("varName", value) expression
-                        const letMatch = expression.match(/let\s*\(\s*["']([^"']+)["']/);
-                        if (letMatch && letMatch[1]) {
-                            const varName = letMatch[1];
-                            // Check window.fields AFTER JavaScript evaluation created it
-                            if (window.fields && window.fields[varName] !== undefined) {
-                                const varValue = (window.fields[varName] && typeof window.fields[varName] === 'object' && 'value' in window.fields[varName]) ?
-                                    window.fields[varName].value :
-                                    window.fields[varName];
-                                templateData[varName] = varValue;
-                                // Also update the full template data cache
-                                if (window._fullTemplateData) {
-                                    window._fullTemplateData[varName] = varValue;
-                                }
-                                Logger.debug(`✅ Updated templateData with let() variable: ${varName} = ${varValue}`);
-                            } else {
-                                console.warn(`⚠️ let() variable ${varName} not found in window.fields after evaluation`);
-                            }
-                        }
-                    } catch (jsError) {
-                        console.warn(`⚠️ JavaScript let() failed, but Symfony succeeded:`, jsError);
+                    const letMatch = expression.match(/^let\s*\(\s*["']([^"']+)["']/);
+                    const varName = letMatch?.[1];
+                    if (!varName || !Object.prototype.hasOwnProperty.call(window._symphonyRuntimeVars || {}, varName)) {
+                        throw new Error('Symfony did not return the assigned runtime variable.');
+                    }
+                    const varValue = window._symphonyRuntimeVars[varName];
+                    window.fields = window.fields || {};
+                    window.fields[varName] = {
+                        value: varValue
+                    };
+                    templateData[varName] = varValue;
+                    if (window._fullTemplateData) {
+                        window._fullTemplateData[varName] = varValue;
                     }
                 }
 
@@ -7460,7 +6597,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 const serverTrace = Array.isArray(symphonyResult.insertTraceBuffer) && symphonyResult.insertTraceBuffer.length > 0 ?
                     symphonyResult.insertTraceBuffer[symphonyResult.insertTraceBuffer.length - 1] :
                     null;
-                appendClientInsertTrace(expression, 'symfony', true, symphonyResult.result, '', serverTrace, !!symphonyResult.forceOverlayRefreshUsed);
+                appendClientAdaptiveTopicTrace(expression, 'symfony', true, symphonyResult.result, '', serverTrace, !!symphonyResult.forceOverlayRefreshUsed);
 
                 return {
                     success: true,
@@ -7474,14 +6611,31 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     error: null
                 };
             } catch (symphonyError) {
-                // Symfony failed - try JavaScript fallback before returning error
-                Logger.debug(`⚠️ Symfony failed for "${expression}", trying JavaScript fallback...`);
+                if (!symphonyError?.serviceUnavailable) {
+                    const detail = symphonyError?.authorFriendlyError;
+                    const message = detail ? (simpleSymfonyError(detail) || 'Symfony rejected the expression.') :
+                        String(symphonyError?.message || symphonyError?.error || 'Symfony evaluation failed.');
+                    recordExpressionEvalStat(expression, 'symfony-error', false);
+                    appendClientAdaptiveTopicTrace(expression, 'symfony-error', false, null, message);
+                    return {
+                        success: false,
+                        value: null,
+                        expression: expression,
+                        method: 'symfony-error',
+                        error: message,
+                        ...(detail ? {
+                            authorFriendlyError: detail
+                        } : {})
+                    };
+                }
+
+                console.warn('Symfony service unavailable; using JavaScript expression fallback:', symphonyError.error || symphonyError.message);
 
                 try {
                     const jsResult = evaluateWithJavaScript(expression, templateData);
                     Logger.debug(`✅ JavaScript fallback succeeded for "${expression}"`);
                     recordExpressionEvalStat(expression, 'javascript-fallback', true);
-                    appendClientInsertTrace(expression, 'javascript-fallback', true, jsResult);
+                    appendClientAdaptiveTopicTrace(expression, 'javascript-fallback', true, jsResult);
                     return {
                         success: true,
                         value: jsResult,
@@ -7496,48 +6650,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 } catch (jsError) {
                     console.log(`❌ JavaScript fallback also failed for "${expression}"`);
 
-                    // Both failed - return Symfony's author-friendly error if available
-                    if (symphonyError.authorFriendlyError) {
-                        // 🧹 CLEAN THE COMPLEX SYMFONY FORMATTING to extract just the simple message
-                        function extractSimpleErrorMessage(complexMessage) {
-                            // Remove all HTML tags, icons, and technical formatting
-                            let cleaned = complexMessage
-                                .replace(/<[^>]*>/g, '') // Remove HTML tags
-                                .replace(/❌|💡|📍|🔍/g, '') // Remove icons
-                                .replace(/Expression Error|Missing Character|Exact location in your expression:/gi, '') // Remove technical headers
-                                .replace(/Check your expression[^.]*\./gi, '') // Remove technical instructions
-                                .replace(/around position \d+[^.]*\./gi, '') // Remove position references
-                                .replace(/for expression `[^`]*`/gi, '') // Remove expression references
-                                .replace(/\s+/g, ' ') // Normalize whitespace
-                                .trim();
-
-                            // Extract the main descriptive sentence (usually the first substantial sentence)
-                            const sentences = cleaned.split(/[.!?]/).filter(s => s.trim().length > 20);
-                            return sentences[0] ? sentences[0].trim() + '.' : cleaned;
-                        }
-
-                        const cleanMessage = extractSimpleErrorMessage(symphonyError.authorFriendlyError);
-                        console.log(`🧹 CLEANED MESSAGE: "${cleanMessage}" from complex: "${symphonyError.authorFriendlyError.substring(0, 100)}..."`);
-
-                        recordExpressionEvalStat(expression, 'both-failed', false);
-                        appendClientInsertTrace(expression, 'both-failed', false, null, cleanMessage);
-
-                        return {
-                            success: false,
-                            value: null,
-                            expression: expression,
-                            method: 'both-failed',
-                            error: cleanMessage, // Use cleaned message for basic display
-                            authorFriendlyError: symphonyError.authorFriendlyError // ✅ PRESERVE: Original detailed error for pattern analysis
-                        };
-                    }
-
-                    // No author-friendly error from Symfony, use JavaScript error
-                    const rawError = `Expression evaluation failed: ${jsError.message}`;
+                    const rawError = `Symfony service unavailable: ${symphonyError.error || symphonyError.message || 'connection failed'}. JavaScript fallback failed: ${jsError.message}`;
                     const translatedError = await translateErrorMessage(rawError, expression);
 
                     recordExpressionEvalStat(expression, 'both-failed', false);
-                    appendClientInsertTrace(expression, 'both-failed', false, null, translatedError);
+                    appendClientAdaptiveTopicTrace(expression, 'both-failed', false, null, translatedError);
 
                     return {
                         success: false,
@@ -7553,7 +6670,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // Translate JavaScript error messages using PHP pattern translation system
         async function translateErrorMessage(rawError, expression) {
             try {
-                const response = await $.ajax({
+                const response = await hoaAjax({
                     url: '<?php echo $url_symfony_processor; ?>',
                     type: 'POST',
                     dataType: 'json',
@@ -7572,40 +6689,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
 
             return rawError; // Fallback to original message
-        }
-
-        function updateOccurrenceCacheBadge(stats) {
-            const badgeId = 'occurrenceCacheBadge';
-            let badge = document.getElementById(badgeId);
-
-            if (!stats) {
-                if (badge) {
-                    badge.style.display = 'none';
-                }
-                return;
-            }
-
-            if (!badge) {
-                badge = document.createElement('div');
-                badge.id = badgeId;
-                badge.style.position = 'fixed';
-                badge.style.right = '18px';
-                badge.style.bottom = '18px';
-                badge.style.zIndex = '99999';
-                badge.style.padding = '8px 12px';
-                badge.style.borderRadius = '999px';
-                badge.style.background = 'rgba(33, 37, 41, 0.92)';
-                badge.style.color = '#fff';
-                badge.style.fontSize = '12px';
-                badge.style.fontWeight = '600';
-                badge.style.boxShadow = '0 6px 18px rgba(0,0,0,0.2)';
-                badge.style.pointerEvents = 'none';
-                badge.style.display = 'none';
-                document.body.appendChild(badge);
-            }
-
-            badge.textContent = `Occurrence cache: ${Number(stats.hits || 0)} hit(s), ${Number(stats.misses || 0)} miss(es)`;
-            badge.style.display = 'block';
         }
 
         // Make expressions quote-tolerant for simple field references
@@ -7632,6 +6715,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             return processedExpression;
         }
 
+        function expressionFieldValue(field) {
+            return window.HOAProfileExpressionValues.fieldValue(field);
+        }
+
         // Helper function to call Symfony processor
         // rawContent bypasses single-expression wrapping so a batch of expressions can be sent in one request.
         async function callSymfonyProcessor(expression, templateData, context, rawContent = null) {
@@ -7655,21 +6742,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         continue; // Skip - this is a runtime var, not profile data
                     }
 
-                    if (dataToUse[key] && typeof dataToUse[key] === 'object' && 'value' in dataToUse[key]) {
-                        // Check if this is a CHECKBOX field with options (not select/radio)
-                        if (dataToUse[key].type === 'checkbox' && dataToUse[key].options && typeof dataToUse[key].options === 'object') {
-                            // For checkbox fields, pass the options object (not the value)
-                            flattenedData[key] = dataToUse[key].options;
-                        } else {
-                            // For regular fields (including select, radio, text, etc.), pass the value
-                            flattenedData[key] = dataToUse[key].value;
-                        }
-                    } else if (dataToUse[key] && typeof dataToUse[key] === 'object' && dataToUse[key] !== null) {
-                        // Preserve nested objects as-is (like board.president, meeting.date, etc.)
-                        flattenedData[key] = dataToUse[key];
-                    } else {
-                        flattenedData[key] = dataToUse[key];
-                    }
+                    flattenedData[key] = expressionFieldValue(dataToUse[key]);
                 }
 
                 if (skippedRuntimeVars > 0) {
@@ -7702,10 +6775,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 const generatedFolderFallback = (typeof window.sel_pub_generated_folder !== 'undefined' && window.sel_pub_generated_folder) ?
                     String(window.sel_pub_generated_folder) :
                     '';
-                // Controlled live refresh budget: only first N contextTopic() calls in a run
+                // Controlled live refresh budget: only first N adaptiveTopic() calls in a run
                 // bypass cache to keep UI responsive while refreshing stale entries.
                 const exprTrimmed = String(expression || '').trim();
-                const isInsertExpr = /^contextTopic\s*\(/i.test(exprTrimmed);
+                const isInsertExpr = /^adaptiveTopic\s*\(/i.test(exprTrimmed);
                 if (window._overlayRefreshRemaining === undefined || window._overlayRefreshRemaining === null) {
                     const rawBudget = Number(generationContext.overlay_refresh_budget || 0);
                     window._overlayRefreshRemaining = rawBudget < 0 ? Number.POSITIVE_INFINITY : rawBudget;
@@ -7732,15 +6805,21 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     legal_optimization: legalOptEnabled
                 });
 
-                $.ajax({
+                const serializeValues = values => JSON.stringify(values, (key, value) => {
+                    if (typeof value === 'number' && !Number.isFinite(value)) {
+                        throw new Error(`Non-finite value cannot be sent to Symfony: ${key}.`);
+                    }
+                    return value;
+                });
+                const ajax = hoaAjax({
                     url: symfonyUrl,
                     type: 'POST',
                     dataType: 'json',
                     data: {
                         action: 'processTemplate',
                         content: rawContent !== null ? rawContent : `{${expression}}`, // Wrap in braces for processing
-                        variables: flattenedData, // Send flattened data
-                        runtimeVariables: window._symphonyRuntimeVars || {}, // Send accumulated runtime variables
+                        variables_json: serializeValues(flattenedData),
+                        runtimeVariables_json: serializeValues(Object.assign({}, window._symphonyRuntimeVars || {})),
                         context: contextWithLegal,
                         // Flat fallbacks for robust PHP parsing when nested context
                         // arrives incomplete through URL-encoded form transport.
@@ -7755,28 +6834,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     success: function(response) {
                         Logger.debug(`🔍 Symfony Response:`, response);
 
-                        // Update runtime variables if Symfony returned them
-                        if (response.runtimeVariables) {
-                            window._symphonyRuntimeVars = response.runtimeVariables;
-                            Logger.debug(`📥 Updated runtime variables from Symfony:`, Object.keys(window._symphonyRuntimeVars));
-
-                            // ✅ Merge runtime variables into window.fields for JavaScript evaluation
-                            // NOW SAFE: Runtime vars are filtered out when building flattenedData for Symfony
-                            // So they won't create a feedback loop, but JavaScript still has access
-                            if (!window.fields) {
-                                window.fields = {};
-                            }
-                            for (const varName in response.runtimeVariables) {
-                                // Only merge if this variable is NOT already in fields (prevents re-merging 277 times!)
-                                if (!(varName in window.fields)) {
-                                    window.fields[varName] = {
-                                        value: response.runtimeVariables[varName]
-                                    };
-                                    Logger.debug(`  ✅ Merged NEW runtime var into fields: ${varName} = ${response.runtimeVariables[varName]}`);
-                                }
-                            }
-                        }
-
                         if (response.occurrenceCacheStats) {
                             Logger.debug(`🧮 Occurrence cache stats: ${response.occurrenceCacheStats.hits || 0} hit(s), ${response.occurrenceCacheStats.misses || 0} miss(es)`);
                         }
@@ -7787,6 +6844,19 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 console.warn(`⚠️ Symfony response missing processedContent:`, response);
                                 reject(new Error('Symfony response missing processedContent'));
                                 return;
+                            }
+
+                            if (response.runtimeVariables) {
+                                window._symphonyRuntimeVars = response.runtimeVariables;
+                                Logger.debug(`📥 Updated runtime variables from Symfony:`, Object.keys(window._symphonyRuntimeVars));
+                                if (!window.fields) window.fields = {};
+                                for (const varName in response.runtimeVariables) {
+                                    if (!(varName in window.fields)) {
+                                        window.fields[varName] = {
+                                            value: response.runtimeVariables[varName]
+                                        };
+                                    }
+                                }
                             }
 
                             resolve({
@@ -7843,10 +6913,16 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     },
                     error: function(xhr, status, error) {
                         reject({
-                            error: `Symfony AJAX error: ${error}`
+                            error: xhr?.responseJSON?.error || `Symfony AJAX error: ${error || status || 'request failed'}`,
+                            serviceUnavailable: !xhr?.responseJSON?.usingSymfony &&
+                                ((xhr?.status === 0 && (status === 'error' || status === 'timeout')) || [502, 503, 504].includes(xhr?.status))
                         });
                     }
                 });
+                Promise.resolve(ajax).catch(error => reject({
+                    error: error?.message || 'Symfony request could not be started.',
+                    serviceUnavailable: false
+                }));
             });
         }
 
@@ -7855,20 +6931,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             const currentDataForEvaluation = {};
 
             for (const key in templateData) {
-                if (templateData[key] && typeof templateData[key] === 'object' && 'value' in templateData[key]) {
-                    currentDataForEvaluation[key] = templateData[key].value;
-                } else {
-                    currentDataForEvaluation[key] = templateData[key];
-                }
+                currentDataForEvaluation[key] = expressionFieldValue(templateData[key]);
             }
 
             if (window.fields) {
                 for (const key in window.fields) {
-                    if (window.fields[key] && typeof window.fields[key] === 'object' && 'value' in window.fields[key]) {
-                        currentDataForEvaluation[key] = window.fields[key].value;
-                    } else if (window.fields[key] !== undefined) {
-                        currentDataForEvaluation[key] = window.fields[key];
-                    }
+                    if (window.fields[key] !== undefined) currentDataForEvaluation[key] = expressionFieldValue(window.fields[key]);
                 }
             }
 
@@ -7892,7 +6960,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             if (!text || storedExpr.hasSyntaxError || storedExpr.isLetExpression) {
                 return false;
             }
-            if (/^(let|contextTopic|insert|include|includeOnce|require|requireOnce)\s*\(/i.test(text)) {
+            if (/^(let|adaptiveTopic|insert|include|includeOnce|require|requireOnce)\s*\(/i.test(text)) {
                 return false;
             }
             // The PHP matcher stops at the first closing brace, so nested braces stay unbatched.
@@ -7960,6 +7028,21 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // Helper function for JavaScript evaluation fallback
         function evaluateWithJavaScript(expression, templateData) {
             const evalId = Date.now() + Math.random();
+            const evaluationData = {};
+            for (const [key, value] of Object.entries(templateData)) {
+                const field = typeof fields !== 'undefined' && fields ? fields[key] : undefined;
+                let normalized = value;
+                if (field?.type === 'number' && typeof value === 'string') {
+                    const candidate = value.replace(/^[ \t\n\r\0\x0b]+|[ \t\n\r\0\x0b]+$/g, '').replace(/[,$%]/g, '');
+                    if (/^-?\d+(?:\.\d+)?$/.test(candidate)) {
+                        normalized = Number(candidate);
+                        if (!Number.isFinite(normalized) || Math.abs(normalized) > Number.MAX_SAFE_INTEGER) {
+                            throw new Error('Numeric value for ' + key + ' cannot be represented safely in JavaScript.');
+                        }
+                    }
+                }
+                evaluationData[key] = normalized;
+            }
 
             // 🔧 CRITICAL FIX: Strip outer {} braces if present
             // Expression might come wrapped from evalExpressions: "{expression}"
@@ -7971,19 +7054,19 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
 
             // Apply quote tolerance preprocessing
-            unwrappedExpression = makeQuoteTolerant(unwrappedExpression, templateData);
+            unwrappedExpression = makeQuoteTolerant(unwrappedExpression, evaluationData);
 
             // 🛡️ FORMATTER-PROOF: Build variable declarations separately to avoid template literal corruption
             // Create const declarations for all profile fields (e.g., "const city = data.city;")
-            const variableDeclarations = Object.keys(templateData)
+            const variableDeclarations = Object.keys(evaluationData)
                 .filter(key => {
-                    const value = templateData[key];
+                    const value = evaluationData[key];
                     // Exclude variables already destructured in the function
                     if (key === 'association' || key === 'board' || key === 'meeting') {
                         return false;
                     }
-                    // Include if it's a primitive value (string, number, boolean) or a simple object
-                    return value !== null && value !== undefined && /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(key);
+                    // Preserve explicit null as well as primitive and object values.
+                    return value !== undefined && /^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(key);
                 })
                 .map(key => 'const ' + key + ' = data.' + key + ';')
                 .join('\n                ');
@@ -8027,7 +7110,26 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 
                 // Math functions - Common mathematical operations
                 function round(num, precision = 0) {
-                    return Math.round(num * Math.pow(10, precision)) / Math.pow(10, precision);
+                    const number = Number(num);
+                    const places = Math.trunc(Number(precision));
+                    if (!Number.isFinite(number) || !Number.isFinite(places)) {
+                        throw new Error('round() requires finite numeric arguments.');
+                    }
+                    if (number === 0) return number;
+                    const [mantissa, exponent = '0'] = Math.abs(number).toString().split('e');
+                    const decimal = mantissa.indexOf('.');
+                    const digits = mantissa.replace('.', '');
+                    const scale = Number(exponent) - (decimal < 0 ? 0 : mantissa.length - decimal - 1);
+                    const discarded = -places - scale;
+                    if (discarded <= 0) return number;
+                    if (discarded > digits.length) return number < 0 ? -0 : 0;
+                    const divisor = 10n ** BigInt(discarded);
+                    const integer = BigInt(digits);
+                    let rounded = integer / divisor;
+                    if (integer % divisor * 2n >= divisor) rounded += 1n;
+                    if (rounded === 0n) return number < 0 ? -0 : 0;
+                    const result = Number((number < 0 ? '-' : '') + rounded.toString() + 'e' + String(-places));
+                    return Number.isFinite(result) ? result : number;
                 }
                 
                 function floor(num) {
@@ -8058,25 +7160,29 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                  * Supports nesting: ifThen(test1, ifThen(test2, "A", "B"), "C")
                  */
                 function ifThen(condition, trueValue, falseValue = '') {
-                    return condition ? trueValue : falseValue;
+                    return valueExists(condition) ? trueValue : falseValue;
                 }
 
                 /**
-                 * ifThenElse() - Chained conditional logic with optional final else value
-                 * Usage: ifThenElse(cond1, val1, cond2, val2, ..., elseValue)
+                 * firstMatch() - First matching condition/value pair, with optional fallback
+                 * Usage: firstMatch(cond1, val1, cond2, val2, ..., fallback)
                  */
-                function ifThenElse(...args) {
+                function firstMatch(...args) {
                     if (!args || args.length < 2) {
                         return '';
                     }
                     const hasElse = (args.length % 2) === 1;
                     const pairLimit = hasElse ? args.length - 1 : args.length;
                     for (let i = 0; i < pairLimit; i += 2) {
-                        if (args[i]) {
+                        if (valueExists(args[i])) {
                             return args[i + 1];
                         }
                     }
                     return hasElse ? args[args.length - 1] : '';
+                }
+
+                function ifThenElse(...args) {
+                    return firstMatch(...args);
                 }
                 
                 /**
@@ -8148,10 +7254,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                     // Synchronous XHR to the already-wired Symfony processor.
                     // Sends a minimal single-expression template such as:
-                    // {contextTopic("topic/key")}
+                    // {adaptiveTopic("topic/key")}
                     try {
                         const xhr = new XMLHttpRequest();
-                        xhr.open('POST', '<?php echo $url_symfony_processor; ?>', false); // false = synchronous
+                        hoaOpenRequest(xhr, 'POST', '<?php echo $url_symfony_processor; ?>', false);
                         xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
                         let expr = type + '("' + topicKey.replace(/"/g, '\\"') + '"';
                         if (arg1) {
@@ -8190,8 +7296,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     return '';
                 }
 
-                function contextTopic(topicKey) {
-                    return _resolveLegal('contextTopic', topicKey);
+                function adaptiveTopic(topicKey) {
+                    return _resolveLegal('adaptiveTopic', topicKey);
                 }
 
                 function legalExists(topicKey) {
@@ -8247,10 +7353,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             return "[No items selected]";
                         }
                     }
+                    if (obj === null || typeof obj !== 'object') throw new TypeError('objJoined requires a checkbox options map or field name.');
                     
                     // Collect selected items
                     const selected = [];
-                    for (const key in obj) {
+                    for (const key of Object.keys(obj)) {
                         if (obj[key] === true) {
                             selected.push(key);
                         }
@@ -8292,29 +7399,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     return index !== -1 ? index + 1 : null;
                 }
                 
-                // Validation functions for form errCheck
-                function requireFieldLength(fieldValue, minsize, emsg = "This field is required.") {
-                    const value = fieldValue || "";
-                    return String(value).length >= minsize ? "" : emsg;
-                }
-                
-                function requireFieldMin(fieldValue, minval, emsg = "This value must be at least " + minval + ".") {
-                    const value = fieldValue || "";
-                    const numValue = Number(value);
-                    return (value && !isNaN(numValue) && numValue >= minval) ? "" : emsg;
-                }
-                
-                function requireFieldRange(fieldValue, minval, maxval, emsg = "This value must be between " + minval + " and " + maxval + ".") {
-                    const value = fieldValue || "";
-                    const numValue = Number(value);
-                    return (value && !isNaN(numValue) && numValue >= minval && numValue <= maxval) ? "" : emsg;
-                }
-                
                 return ${unwrappedExpression};
             `);
 
             try {
-                const result = evalFunction(templateData);
+                const result = evalFunction(evaluationData);
 
                 // 🚨 CRITICAL: Check for undefined results that indicate missing variables
                 if (result === undefined) {
@@ -8343,7 +7432,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             if (typeof hoaProfileApp !== 'undefined' && hoaProfileApp.fields) {
                 for (const fieldName in hoaProfileApp.fields) {
                     const field = hoaProfileApp.fields[fieldName];
-                    profileData[fieldName] = field.value || '';
+                    profileData[fieldName] = expressionFieldValue(field);
                 }
             }
 
@@ -8358,7 +7447,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         // 🎯 SYNCHRONOUS WRAPPER for backward compatibility
         // Used in Vue.js contexts where async/await is not easily supported
-        function evalExpressionsSync(fld, itemBeingChecked, text) {
+        function evalExpressionsSync(fld, itemBeingChecked, text, options = {}) {
             // Only log in developer mode to avoid console noise for normal users
             if (typeof isDeveloperMode !== 'undefined' && isDeveloperMode) {
                 Logger.debug('⚠️ Using synchronous wrapper - falling back to JavaScript evaluation only');
@@ -8376,18 +7465,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // For checkbox fields, preserve the options object
             const dataForEvaluation = {};
             for (const key in templateData) {
-                if (templateData[key] && typeof templateData[key] === 'object' && 'value' in templateData[key]) {
-                    // Check if this is a CHECKBOX field with options (not select/radio)
-                    if (templateData[key].type === 'checkbox' && templateData[key].options && typeof templateData[key].options === 'object') {
-                        // For checkbox fields, pass the options object (not the value)
-                        dataForEvaluation[key] = templateData[key].options;
-                    } else {
-                        // For regular fields (including select, radio, text, etc.), pass the value
-                        dataForEvaluation[key] = templateData[key].value;
-                    }
-                } else {
-                    dataForEvaluation[key] = templateData[key];
-                }
+                dataForEvaluation[key] = expressionFieldValue(templateData[key]);
             }
 
             // Replace expressions
@@ -8398,10 +7476,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     if (window.HOA_CONFIG?.verbose) {
                         Logger.debug(`🔍 Expression "${expression}" evaluated to:`, value, `(type: ${typeof value})`);
                     }
-                    return value !== null && value !== undefined ? String(value) : match;
+                    if (value !== null && value !== undefined) return String(value);
+                    if (!options.help) return match;
+                    throw new Error('Help expression returned no value.');
                 } catch (error) {
-                    console.warn(`Sync evaluation failed for "${Logger.truncate(expression)}":`, error);
-                    return match; // Keep original expression on error
+                    console.warn(`Sync evaluation failed for "${Logger.truncate(expression)}" in ${itemBeingChecked}:`, error);
+                    if (!options.help) return match;
+                    return isAuthorMode() ? `[Help unavailable: {${expression}}]` : '[Help unavailable]';
                 }
             });
 
@@ -8413,15 +7494,85 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             return result;
         }
 
-        // Helper function to escape HTML in notification (defined first so it's available)
+        // Shared HTML escaping for every page this entry point loads (edit.php, publish.php, ...); define it only here.
         function escapeHtml(text) {
             const div = document.createElement('div');
             div.textContent = text;
             return div.innerHTML;
         }
 
+        // Depth (1-6) of the nearest ATX heading before offset in fullText, or 0 if none.
+        // adaptiveTopic() is always evaluated as an isolated single-expression server call (see
+        // callSymfonyProcessor), so this must be computed here and sent as context.heading_level_in_effect;
+        // the server has no surrounding document text to detect it from. Mirrors PHP's
+        // TemplateExpressionHandler::headingLevelBeforeOffset().
+        function headingLevelBeforeOffset(fullText, offset) {
+            if (!fullText || !(offset > 0)) return 0;
+            let level = 0;
+            let running = 0;
+            let inFence = false;
+            const lines = String(fullText).split(/\r\n|\n|\r/);
+            for (const line of lines) {
+                if (running >= offset) break;
+                const trimmed = line.replace(/^\s+/, '');
+                if (trimmed.startsWith('```') || trimmed.startsWith('~~~')) {
+                    inFence = !inFence;
+                } else if (!inFence) {
+                    const m = trimmed.match(/^(#{1,6})\s+\S/);
+                    if (m) level = m[1].length;
+                }
+                running += line.length + 1;
+            }
+            return level;
+        }
+
         // 🔔 NOTE: showUnclosedExpressionNotification() is now defined in edit.php
         // (profiler_form.php loads edit.php, so the function is globally available)
+
+        function maskFencedCodeForScanning(content) {
+            const lines = content.split(/(\r\n|\n|\r)/);
+            let fence = null;
+            for (let i = 0; i < lines.length; i += 2) {
+                let body = lines[i];
+                if (fence) {
+                    for (let q = 0; q < fence.quotes; q++) {
+                        const quote = body.match(/^ {0,3}>[ \t]?/);
+                        if (!quote) {
+                            fence = null;
+                            break;
+                        }
+                        body = body.slice(quote[0].length);
+                    }
+                    if (fence && body.trim() && body.match(/^ */)[0].length < fence.indent) {
+                        fence = null;
+                    }
+                    if (fence) {
+                        const closing = body.match(/^( *)(`{3,}|~{3,})(.*)$/);
+                        if (closing && closing[1].length >= fence.indent &&
+                            closing[1].length <= fence.indent + 3 &&
+                            closing[2][0] === fence.marker[0] &&
+                            closing[2].length >= fence.marker.length && !closing[3].trim()) {
+                            for (let j = fence.start; j <= i; j += 2) {
+                                lines[j] = lines[j].replace(/./g, ' ');
+                            }
+                            fence = null;
+                        }
+                        continue;
+                    }
+                }
+                const opening = lines[i].match(/^((?: {0,3}>[ \t]?)*)( *)(?:([-+*]|\d{1,9}[.)])([ \t]+))?(`{3,}|~{3,})(.*)$/);
+                if (opening && !(opening[5][0] === '`' && opening[6].includes('`'))) {
+                    const indent = opening[2].length;
+                    fence = {
+                        start: i,
+                        marker: opening[5],
+                        quotes: (opening[1].match(/>/g) || []).length,
+                        indent: opening[3] ? indent + opening[3].length + opening[4].length : (indent >= 4 ? indent : 0)
+                    };
+                }
+            }
+            return lines.join('');
+        }
 
         // 🎯 MAIN EVALUATION FUNCTION (Unified Option A+ Hybrid)
         // Uses unified evaluation that prioritizes Symfony for superior error messages
@@ -8464,6 +7615,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     }
 
                     const processingMsg = `<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> ${message}</span>`;
+                    if (statusCtx && !statusCtx.isAuthorModeTestPublish && typeof updateErrorMessage === 'function') {
+                        updateErrorMessage(processingMsg);
+                        return;
+                    }
                     if (topStatus) {
                         topStatus.style.display = '';
                         topStatus.innerHTML = processingMsg;
@@ -8603,7 +7758,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             const innerQuick = quickClose > startIndex ?
                                 text.substring(startIndex + 1, quickClose).trim() :
                                 '';
-                            const optionToken = '(?:[a-zA-Z_][\\w.-]*\\s*=\\s*[^\\s]+|\\.[a-zA-Z_][\\w-]*|#[a-zA-Z_][\\w-]*)';
+                            const optionToken = '(?:[a-zA-Z_][\\w.-]*\\s*=\\s*[^\\s]+|\\.[a-zA-Z_][\\w-]*|#[a-zA-Z_][\\w-]*|close_frame|pdf_anchor_strict)';
                             const looksLikeMarkdownOptions = innerQuick.length > 0 &&
                                 new RegExp(`^${optionToken}(\\s+${optionToken})*$`).test(innerQuick);
 
@@ -8650,10 +7805,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                             const matchLen = matchText.length;
                             const styleBody = styleMatch[1] || '';
 
-                            const allowedKeys = new Set(['align', 'size', 'weight', 'style', 'font', 'color', 'lineheight', 'offset']);
+                            const allowedKeys = new Set(['align', 'size', 'weight', 'style', 'font', 'color', 'lineheight', 'offset', 'pstyle', 'dropcap.color', 'dropcap.font']);
                             const isFormatOverride = (k) => /^(html|pdf|docx)\.(align|size|weight|style|font|color|lineheight|offset)$/.test(k);
                             const problems = [];
-                            const rawParts = styleBody.split(/;|\s+/).map(p => p.trim()).filter(p => p.length > 0);
+                            const rawParts = styleBody.match(/(?:[^\s;"']+|"[^"]*"|'[^']*')+/g) || [];
                             rawParts.forEach(part => {
                                 if (!part.includes('=')) {
                                     problems.push(`Missing '=' in "${part}"`);
@@ -8661,7 +7816,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                                 }
                                 const kv = part.split('=');
                                 const key = (kv[0] || '').trim();
-                                const val = (kv.slice(1).join('=') || '').trim();
+                                const val = (kv.slice(1).join('=') || '').trim().replace(/^(["'])(.*)\1$/, '$2');
                                 if (!key) {
                                     problems.push('Empty style key');
                                     return;
@@ -8745,8 +7900,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                                 // Markdown/Pandoc option tokens can be key=value and/or class/id shorthand.
                                 // Examples: width=50px height=1px .inline-icon #my-id
-                                const optionToken = '(?:[a-zA-Z_][\\w.-]*\\s*=\\s*[^\\s]+|\\.[a-zA-Z_][\\w-]*|#[a-zA-Z_][\\w-]*)';
-                                return new RegExp(`^${optionToken}(\\s+${optionToken})*$`).test(expressionTrim);
+                                const optionToken = '(?:[a-zA-Z_][\\w.-]*\\s*=\\s*[^\\s]+|\\.[a-zA-Z_][\\w-]*|#[a-zA-Z_][\\w-]*|close_frame|pdf_anchor_strict)';
+                                return /[=.#]/.test(expressionTrim) &&
+                                    new RegExp(`^${optionToken}(\\s+${optionToken})*$`).test(expressionTrim);
                             })();
 
                             if (isStandaloneMarkdownOptions) {
@@ -9251,11 +8407,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // Convert fields object to simple key-value pairs for evaluation
             const dataForEvaluation = {};
             for (const key in templateData) {
-                if (templateData[key] && typeof templateData[key] === 'object' && 'value' in templateData[key]) {
-                    dataForEvaluation[key] = templateData[key].value;
-                } else {
-                    dataForEvaluation[key] = templateData[key];
-                }
+                dataForEvaluation[key] = expressionFieldValue(templateData[key]);
             }
 
             // Process expressions with unified evaluation system
@@ -9266,37 +8418,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 try {
                     // 🔧 CRITICAL FIX: Rebuild dataForEvaluation from window.fields to include 
                     // variables created by previous let() expressions in this evaluation
-                    const currentDataForEvaluation = {};
-
-                    // First, add original templateData
-                    for (const key in templateData) {
-                        if (templateData[key] && typeof templateData[key] === 'object' && 'value' in templateData[key]) {
-                            currentDataForEvaluation[key] = templateData[key].value;
-                        } else {
-                            currentDataForEvaluation[key] = templateData[key];
-                        }
-                    }
-
-                    // Then overlay any new variables from window.fields (created by previous let() calls)
-                    if (window.fields) {
-                        for (const key in window.fields) {
-                            if (window.fields[key] && typeof window.fields[key] === 'object' && 'value' in window.fields[key]) {
-                                currentDataForEvaluation[key] = window.fields[key].value;
-                            } else if (window.fields[key] !== undefined) {
-                                currentDataForEvaluation[key] = window.fields[key];
-                            }
-                        }
-                    }
-
-                    // Finally, overlay Symfony runtime variables (created by previous Symfony let() calls)
-                    if (window._symphonyRuntimeVars) {
-                        for (const key in window._symphonyRuntimeVars) {
-                            currentDataForEvaluation[key] = window._symphonyRuntimeVars[key];
-                        }
-                    }
+                    const currentDataForEvaluation = buildCurrentEvaluationData(templateData);
 
                     // Get current template directory for include() path resolution
-                    const currentPathFile = localStorage.getItem("currentPathFile") || "";
+                    const currentPathFile = HOAWorkspaceStorage.getItem("currentPathFile") || "";
                     let templateDir = currentPathFile ? currentPathFile.substring(0, currentPathFile.lastIndexOf('/')) : "";
                     const templatesIndex = templateDir.indexOf('templates/');
                     if (templatesIndex !== -1) {
@@ -9412,8 +8537,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             const expressionsToProcess = sortedNonLetExpressions.slice(0, MAX_EXPRESSIONS_TO_PROCESS);
             Logger.debug(`🔍 Will process ${expressionsToProcess.length} expressions (limit: ${MAX_EXPRESSIONS_TO_PROCESS})`);
 
-            const totalInsertExpressions = expressionsToProcess.filter(expr => /^\s*insert\s*\(/i.test(String(expr.innerExpression || ''))).length;
-            let processedInsertExpressions = 0;
+            // "insert(" is the deprecated predecessor of adaptiveTopic() - no current template
+            // calls it, but old author drafts or saved output may still contain one, so both
+            // are counted together for progress purposes.
+            const isTrackedTopicExpression = expr => /^\s*(?:adaptiveTopic|insert)\s*\(/i.test(String(expr?.innerExpression || ''));
+            const totalAdaptiveTopicExpressions = expressionsToProcess.filter(isTrackedTopicExpression).length;
+            let processedAdaptiveTopicExpressions = 0;
 
             if (sortedNonLetExpressions.length > MAX_EXPRESSIONS_TO_PROCESS) {
                 // Not a failure: the uncapped multi-pass stage below resolves the remainder.
@@ -9421,7 +8550,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
 
             // Resolved once per run rather than per expression; used for include() path resolution.
-            const currentPathFile = localStorage.getItem("currentPathFile") || ""; // edit.php stores in localStorage
+            const currentPathFile = HOAWorkspaceStorage.getItem("currentPathFile") || ""; // edit.php stores in localStorage
             let templateDir = currentPathFile ? currentPathFile.substring(0, currentPathFile.lastIndexOf('/')) : "";
             const templatesIndex = templateDir.indexOf('templates/');
             if (templatesIndex !== -1) {
@@ -9439,16 +8568,17 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             for (let i = 0; i < expressionsToProcess.length; i++) {
                 const storedExpr = expressionsToProcess[i]; // From evalExpressionsArray
 
-                const isInsertExpression = /^\s*insert\s*\(/i.test(String(storedExpr.innerExpression || ''));
-                if (isInsertExpression) {
-                    processedInsertExpressions++;
+                const isAdaptiveTopicExpression = isTrackedTopicExpression(storedExpr);
+                if (isAdaptiveTopicExpression) {
+                    processedAdaptiveTopicExpressions++;
                     try {
-                        const statusCtx = window._genStatusContext || null;
-                        const statusText = `Processing jurisdiction insert [${processedInsertExpressions}/${Math.max(1, totalInsertExpressions)}]...`;
+                        const topicKeyMatch = /^\s*(?:adaptiveTopic|insert)\s*\(\s*["']([^"']+)["']/i.exec(String(storedExpr.innerExpression || ''));
+                        const topicSuffix = topicKeyMatch ? `: ${topicKeyMatch[1]}` : '';
+                        const statusText = `Processing legal content topic [${processedAdaptiveTopicExpressions}/${Math.max(1, totalAdaptiveTopicExpressions)}]${topicSuffix}...`;
                         updateGenerationProgressStatus(statusText);
                     } catch (statusErr) {
                         // Non-fatal: progress UI should never block evaluation.
-                        console.warn('Could not update insert progress status:', statusErr);
+                        console.warn('Could not update context topic progress status:', statusErr);
                     }
                 }
 
@@ -9507,10 +8637,15 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     // Rebuilt per expression because let() can introduce variables mid-run.
                     const currentDataForEvaluation = buildCurrentEvaluationData(templateData);
 
-                    const batchedResult = batchResults.get(expressionBatchKey(storedExpr));
-                    const evalResult = batchedResult || await evaluateExpression(storedExpr.innerExpression, currentDataForEvaluation, {
+                    const evalContext = {
                         templateDir
-                    });
+                    };
+                    if (/^\s*adaptiveTopic\s*\(/i.test(String(storedExpr.innerExpression || ''))) {
+                        evalContext.heading_level_in_effect = headingLevelBeforeOffset(text, storedExpr.startIndex);
+                    }
+
+                    const batchedResult = batchResults.get(expressionBatchKey(storedExpr));
+                    const evalResult = batchedResult || await evaluateExpression(storedExpr.innerExpression, currentDataForEvaluation, evalContext);
 
                     // Update the stored expression with results
                     const arrayIndex = window.evalExpressionsArray.findIndex(stored =>
@@ -9872,7 +9007,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             {
                 const statusCtx = window._genStatusContext || null;
                 Logger.debug(`Expression finalization complete.`);
-                updateGenerationProgressStatus('');
+                updateGenerationProgressStatus(statusCtx && !statusCtx.isAuthorModeTestPublish ?
+                    'Assembling components and evaluating expressions...' :
+                    '');
             }
 
             // Reset evaluation timer so subsequent runs start fresh instead of accumulating elapsed time
@@ -9885,97 +9022,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         // Extract all expressions using balanced brace parsing (handles nested expressions)
         function findBalancedExpressions(content) {
-            const expressions = [];
-            let pos = 0;
-
-            const optionToken = '(?:[a-zA-Z_][\\w.-]*\\s*=\\s*[^\\s]+|\\.[a-zA-Z_][\\w-]*|#[a-zA-Z_][\\w-]*)';
-            const markdownOptionsPattern = new RegExp(`^${optionToken}(\\s+${optionToken})*$`);
-
-            while (pos < content.length) {
-                // Find the start of an expression - look for simple { pattern, not ${
-                const startPos = content.indexOf('{', pos);
-                if (startPos === -1) break;
-
-                // Find the matching closing brace
-                let braceCount = 0;
-                let endPos = startPos + 1; // Start after {
-                let inString = false;
-                let stringChar = null;
-
-                while (endPos < content.length) {
-                    const char = content[endPos];
-                    const prevChar = endPos > 0 ? content[endPos - 1] : '';
-
-                    // Handle string literals (ignore braces inside strings)
-                    if ((char === '"' || char === "'") && prevChar !== '\\') {
-                        if (!inString) {
-                            inString = true;
-                            stringChar = char;
-                        } else if (char === stringChar) {
-                            inString = false;
-                            stringChar = null;
-                        }
-                    }
-
-                    // Only count braces when not inside strings
-                    if (!inString) {
-                        if (char === '{') {
-                            braceCount++;
-                        } else if (char === '}') {
-                            if (braceCount === 0) {
-                                // Found the matching closing brace
-                                break;
-                            }
-                            braceCount--;
-                        }
-                    }
-
-                    endPos++;
-                }
-
-                if (endPos < content.length) {
-                    // Successfully found a complete expression
-                    const fullMatch = content.substring(startPos, endPos + 1);
-                    const innerExpression = content.substring(startPos + 1, endPos); // Skip only one { character
-                    const innerTrim = innerExpression.trim();
-
-                    // Skip markdown/pandoc attribute blocks so they remain literal text.
-                    const prevChar = startPos > 0 ? content[startPos - 1] : '';
-                    const looksLikeMarkdownOptions = innerTrim.length > 0 && markdownOptionsPattern.test(innerTrim);
-                    const startsLikePandocAttribute = innerTrim.startsWith('#') || innerTrim.startsWith('.');
-
-                    if (startsLikePandocAttribute || looksLikeMarkdownOptions ||
-                        ((prevChar === ')' || prevChar === ']') && looksLikeMarkdownOptions)) {
-                        pos = endPos + 1;
-                        continue;
-                    }
-
-                    expressions.push({
-                        fullMatch: fullMatch,
-                        innerExpression: innerExpression,
-                        startIndex: startPos,
-                        endIndex: endPos + 1
-                    });
-
-                    pos = endPos + 1;
-                } else {
-                    // Incomplete expression (missing closing brace)
-                    const fullMatch = content.substring(startPos);
-                    const innerExpression = content.substring(startPos + 1); // Skip only one { character
-
-                    expressions.push({
-                        fullMatch: fullMatch,
-                        innerExpression: innerExpression,
-                        startIndex: startPos,
-                        endIndex: content.length,
-                        isIncomplete: true
-                    });
-
-                    break; // No more complete expressions possible
-                }
-            }
-
-            return expressions;
+            return window.HOATemplateBalancedExpressions.find(content);
         }
 
         // Build fix queue from evaluation results using unified evaluation system
@@ -10027,7 +9074,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         hits: 0,
                         misses: 0
                     };
-                    updateOccurrenceCacheBadge(window.templateDebugger.occurrenceCacheStats);
                     Logger.debug(`✅ Updated templateDebugger.originalContent with evaluated text (${result.evaluatedText.length} chars, let() expressions removed)`);
                 }
 
@@ -11873,16 +10919,17 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         const _functions = [
             ['{ifThen(condition, "Text_if_true", "Text_if_false")}', 'Conditional text. If condition evaluates to true, returns first text; if false, returns second text. The third parameter is optional (defaults to empty string). E.g., {ifThen(state_abbr == "CA", "the Davis-Stirling Act", "our state regulations governing residential common interest developments")} or simply {ifThen(has_pool, "Pool maintenance is required")} for true-only conditions.'],
-            ['{ifThenElse(cond1, "value1", cond2, "value2", ..., "else_value")}', 'Use condition/value pairs in left-to-right order. Returns the value paired with the first true condition. If no condition is true, returns the optional final else value (or empty string if omitted). E.g., {ifThenElse(state_abbr == "CA", "the Davis-Stirling Act", state_abbr == "FL", "Florida statutes", "our state regulations")}.'],
+            ['{firstMatch(cond1, "value1", cond2, "value2", ..., "fallback")}', 'Choose among several alternatives. Tests condition/value pairs from left to right and returns the value for the first true condition; later matches do not override it. If none match, returns the optional final fallback (or empty text if omitted). Put more specific conditions first. E.g., {firstMatch(state_abbr == "CA", "the Davis-Stirling Act", state_abbr == "FL", "Florida statutes", "our state regulations")}. Use ifThen() for a single condition. This is the preferred name for ifThenElse().'],
+            ['{ifThenElse(cond1, "value1", cond2, "value2", ..., "else_value")}', 'Backward-compatible alias of firstMatch(), with identical arguments and results. Existing templates do not need changes. For new expressions, prefer firstMatch(): it returns the value for the first true condition, or the optional final fallback (empty text if omitted).'],
             ['{include("filename")}', 'Includes the contents of a file at this location. Always includes even if duplicate. Silent if file not found. E.g., include("myfile.md")'],
             ['{includeOnce("filename")}', 'Includes the contents of a file only once per evaluation. If already included, skips silently. Silent if file not found. Useful for shared value definitions. E.g., includeOnce("shared_values.md")'],
             ['{require("filename")}', 'Includes the contents of a file at this location. Always includes even if duplicate. Shows ERROR if file not found. E.g., require("required_section.md")'],
             ['{requireOnce("filename")}', 'Includes the contents of a file only once per evaluation. If already included, skips silently. Shows ERROR if file not found. Best for critical dependencies. E.g., requireOnce("essential_values.md")'],
-            ['{contextTopic("topic/subtopic")}', 'Inserts a legal Context Entry resolved by topic/subtopic. Single parameter only. E.g., {contextTopic("disclosures/annual_disclosure")}.'],
+            ['{adaptiveTopic("topic/subtopic")}', 'Inserts a legal Adaptive Topic resolved by topic/subtopic. Single parameter only. E.g., {adaptiveTopic("disclosures/annual_disclosure")}.'],
             ['{let("variable_name", value)}', 'Creates a runtime variable for use in subsequent expressions. Returns empty string (no inline output). E.g., {let("total_dues_income", num_homes * dues_monthly * 12)} creates variable for use as {total_dues_income}.'],
-            ['{requireFieldLength(fieldname, minimum_length, "error message")}', 'Validation function that returns an error message if the field value is shorter than the minimum length. Returns empty string if valid. Used in errCheck field. Pass the field value directly (no quotes). E.g., {requireFieldLength(city, 2, "Please enter the city name.")}'],
-            ['{requireFieldMin(fieldname, minimum_value, "error message")}', 'Validation function that returns an error message if the numeric field value is below the minimum. Returns empty string if valid. Used in errCheck field. Pass the field value directly (no quotes). E.g., {requireFieldMin(num_directors, 3, "A minimum of 3 directors is required.")}'],
-            ['{requireFieldRange(fieldname, min_value, max_value, "error message")}', 'Validation function that returns an error message if the numeric field value is outside the range. Returns empty string if valid. Used in errCheck field. Pass the field value directly (no quotes). E.g., {requireFieldRange(num_homes, 2, 10000, "Not within required range.")}'],
+            ['{requireFieldLength(fieldname, minimum_length, "error message")}', 'Validation function that counts Unicode code points, including whitespace, and returns an error message if the field value is shorter than the minimum. Returns empty string if valid. Pass the field value directly (no quotes). E.g., {requireFieldLength(city, 2, "Please enter the city name.")}'],
+            ['{requireFieldMin(fieldname, minimum_value, "error message")}', 'Returns an error for a blank, invalid, non-finite, or below-minimum number; zero is valid when the minimum permits it. Pass the field value directly (no quotes). E.g., {requireFieldMin(num_directors, 3, "A minimum of 3 directors is required.")}'],
+            ['{requireFieldRange(fieldname, min_value, max_value, "error message")}', 'Returns an error for a blank, invalid, non-finite, or out-of-range number; zero is valid when the range permits it. Pass the field value directly (no quotes). E.g., {requireFieldRange(num_homes, 2, 10000, "Not within required range.")}'],
             ['{commafy(number)}', 'Formats a number with thousand separators. E.g., {commafy(1170000)} displays as "1,170,000". Useful for financial values.'],
             ['{upperCase(text)}', 'Converts text to uppercase. E.g., {upperCase(assn_name)}'],
             ['{lowerCase(text)}', 'Converts text to lowercase. E.g., {lowerCase(assn_name)}'],
@@ -11900,7 +10947,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             ['{valueExists(variable_name)}', "Returns true if a field has a legitimate value. Pass the field value directly (no quotes)."],
             ['{lengthOf(variable_name)}', 'Returns the length of a field\'s value. Pass the field value directly (no quotes).'],
             ['{hasText(address1, "Cherry Lane")}', "Returns true if a field contains a specific string. Pass the field value directly as first parameter."],
-            ['{objJoined(fields.fieldname.options, ", ")}', 'Joins selected checkbox options with a divider string. Pass the checkbox field\'s options object and optional divider (defaults to ", "). E.g., {objJoined(fields.restricted_commons.options, ", ")} returns "patios, garages" if those checkboxes are selected.'],
+            ['{digitCount(mg_phone)}', 'Counts ASCII digits in a value, ignoring spaces and punctuation. Useful for validating formatted phone numbers.'],
+            ['{textCharacterCount(mg_name)}', 'Counts Unicode characters after removing surrounding whitespace.'],
+            ['{left(count, text)}', 'Returns the first count Unicode characters of text, preserving spaces. Count comes first and must be a nonnegative whole number. Zero returns empty text; a count longer than the text returns all of it. E.g., {left(3, "Redwood")} returns "Red".'],
+            ['{right(count, text)}', 'Returns the last count Unicode characters of text, preserving spaces. Count comes first and must be a nonnegative whole number. Zero returns empty text; a count longer than the text returns all of it. E.g., {right(2, "00" + (new Date().getFullYear() - 1))} displays the previous calendar year as two digits. Parenthesize arithmetic before joining it to text.'],
+            ['{objJoined(fieldname, ", ")}', 'Joins selected options from a multi-option checkbox field with an optional divider (defaults to ", "). For example, {objJoined(restricted_commons, ", ")} can return "patios, garages". Single-option checkbox fields are true or false.'],
             ['{pluralize(number, "any word")}', 'If number is 1, returns "word". If not, returns "words". E.g., if we have 2 tennis courts, the expression \'We have {pluralize(tennis_courts, "tennis court")\' would yield, \'We have tennis courts\''],
             ['{conditionalPlural(fieldname, format, "any word", "post")}', 'If number of items in field is greater than 1, adds "s" to string. If "format" number is not 0, includes number of items before string. If "format" number is 2, the number of items is spelled out. Adds "post" string if it exists. E.g., \'We have {conditionalPlural("num_homes", 2, "home", ". ")}\' If the number of homes is 21, the result would be \"We have twenty-one homes. \")'],
             ['{yearsSince(year)}', 'Returns the number of years between the year specified and the present. E.g., if your association was created 15 years ago, \'{assn_name} has been in operation for {yearsSince("yr_assn")} years.\' might be rendered as \'Redwood Acres has been in operation for 15 years.\''],
@@ -11922,12 +10973,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // See detailed instructions in comment block above _functions array
         // ============================================================================
 
-        function valueExists(value) { // SIMPLIFIED FALLBACK: Check if value exists directly
-            try {
-                return !!value; // Return true if value is truthy
-            } catch (e) {
-                return false; // Fallback to false on error
-            }
+        function valueExists(value) {
+            if (value === null || value === undefined || value === false || value === 0 || value === '' || value === '0') return false;
+            if (Array.isArray(value)) return value.length > 0;
+            if (typeof value === 'object') return Object.keys(value).length > 0;
+            return true;
         }
 
         function valueOf(fldname) { // Get value of field
@@ -12000,25 +11050,79 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             return true;
         }
 
+        async function evaluatePublicationMetadataFields(yamlObj, yamlPath = '') {
+            if (yamlPath) {
+                await HOATemplateSettingsPreview.resolveRuntime(yamlPath);
+            } else if (yamlObj?.template_settings) {
+                throw new Error('A publication YAML path is required to resolve template settings.');
+            } else {
+                HOATemplateSettingsPreview.clearRuntime();
+            }
+            if (!syncPublicationMetadataFieldsFromYaml(yamlObj)) {
+                throw new Error('Profile fields are not available for publication metadata evaluation.');
+            }
+            const resolved = {};
+            for (const key of ['title', 'subtitle', 'description', 'author', 'author_prefix',
+                    'author_suffix', 'author_position', 'author_organization', 'author_complete', 'date'
+                ]) {
+                const raw = String(fields[`pub_${key}`].value ?? '');
+                let value = '';
+                let offset = 0;
+                for (const expression of findBalancedExpressions(raw)) {
+                    if (expression.isIncomplete) {
+                        throw new Error(`Publication ${key}: incomplete expression ${expression.fullMatch}`);
+                    }
+                    // Evaluate individual expressions, never the document/include pipeline.
+                    const data = {};
+                    for (const [name, field] of Object.entries(fields)) {
+                        data[name] = expressionFieldValue(field);
+                    }
+                    const result = await evaluateExpression(expression.innerExpression, data);
+                    if (!result.success) {
+                        throw new Error(`Publication ${key}: ${result.error || 'Expression evaluation failed'}`);
+                    }
+                    value += raw.slice(offset, expression.startIndex) + String(result.value ?? '');
+                    offset = expression.endIndex;
+                }
+                resolved[key] = value + raw.slice(offset);
+                fields[`pub_${key}`].value = resolved[key];
+            }
+            return resolved;
+        }
+
+        async function syncPublicationMetadataForDelivery(yamlObj, yamlPath = '') {
+            if (yamlObj.customized === false || yamlObj.customize === false) {
+                HOATemplateSettingsPreview.clearRuntime();
+                if (!syncPublicationMetadataFieldsFromYaml(yamlObj)) {
+                    throw new Error('Profile fields are not available for publication metadata.');
+                }
+            } else {
+                await evaluatePublicationMetadataFields(yamlObj, yamlPath);
+            }
+        }
+
         // Load publication metadata from YAML file and merge into fields object
-        async function loadPublicationMetadata(publicationName) {
+        async function loadPublicationMetadata(publicationName, entryPath = '') {
             console.log('📄 Loading publication metadata for:', publicationName);
 
             try {
                 const assn_ID = fields.assn_ID.value;
                 const yamlFileName = `${publicationName}_YAML.yaml`;
-                const yamlPathToFetch = `${publicationName}/${yamlFileName}`;
+                const yamlPathToFetch = entryPath && typeof resolveYamlPathForMarkdown === 'function' ?
+                    resolveYamlPathForMarkdown(entryPath.replace(/^(?:templates|documents)\//, '')) :
+                    `${publicationName}/${yamlFileName}`;
 
                 // Fetch YAML data from server
                 const formData = new FormData();
                 formData.append('assn_ID', assn_ID);
                 formData.append('action', 'getYamlData');
                 formData.append('yamlFileRelativePath', yamlPathToFetch);
+                if (entryPath) formData.append('publicationEntryPath', entryPath);
                 formData.append('publicationTitle', publicationName);
                 formData.append('publicationSubtitle', '');
                 formData.append('publicationAuthor', '');
 
-                const response = await fetch("<?php echo $url_path_file_utils; ?>", {
+                const response = await hoaFetch("<?php echo $url_path_file_utils; ?>", {
                     method: 'POST',
                     body: formData
                 });
@@ -12049,59 +11153,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     }
                     cleaned = cleaned.trim();
 
-                    // Parse the cleaned content
-                    try {
-                        parsedYaml = jsyaml.load(cleaned, {
-                            schema: jsyaml.CORE_SCHEMA
-                        }) || {};
-                    } catch (parseError) {
-                        console.error('❌ YAML parsing failed:', parseError);
-                        parsedYaml = {};
-                    }
+                    parsedYaml = jsyaml.load(cleaned, {
+                        schema: jsyaml.CORE_SCHEMA
+                    }) || {};
                 }
 
                 // Merge publication metadata into fields object with pub_ prefix
-                if (typeof parsedYaml === 'object') {
-                    // 🔄 EVALUATE EXPRESSIONS: Publication metadata may contain template expressions
-                    // that need to be evaluated (e.g., title: "{assn_name} Directors Handbook")
-                    const evaluateMetadataValue = async (value) => {
-                        // 🚨 CRITICAL FIX: Disable metadata evaluation - causes infinite loop
-                        // The evalExpressions call processes includes which recursively calls evalExpressions
-                        // For Test & Debug, raw metadata values are sufficient - they'll be available
-                        // as fields.pub_title etc. for use in documents
-                        return value; // Return raw value without evaluation
-
-                        /* DISABLED - Causes infinite loop:
-                        if (typeof value === 'string' && value.includes('{') && value.includes('}')) {
-                            // [old code disabled]
-                        }
-                        return value;
-                        */
-                    };
-
-                    // Evaluate all metadata values that might contain expressions
-                    const title = await evaluateMetadataValue(parsedYaml.title || '');
-                    const subtitle = await evaluateMetadataValue(parsedYaml.subtitle || '');
-                    const description = await evaluateMetadataValue(parsedYaml.description || '');
-                    const author = await evaluateMetadataValue(parsedYaml.author || '');
-                    const authorPrefix = await evaluateMetadataValue(parsedYaml.author_prefix || '');
-                    const authorSuffix = await evaluateMetadataValue(parsedYaml.author_suffix || '');
-                    const authorPosition = await evaluateMetadataValue(parsedYaml.author_position || '');
-                    const authorOrganization = await evaluateMetadataValue(parsedYaml.author_organization || '');
-                    const authorComplete = await evaluateMetadataValue(parsedYaml.author_complete || '');
-
-                    syncPublicationMetadataFieldsFromYaml({
-                        ...parsedYaml,
-                        title,
-                        subtitle,
-                        description,
-                        author,
-                        author_prefix: authorPrefix,
-                        author_suffix: authorSuffix,
-                        author_position: authorPosition,
-                        author_organization: authorOrganization,
-                        author_complete: authorComplete
-                    });
+                if (parsedYaml && typeof parsedYaml === 'object' && !Array.isArray(parsedYaml)) {
+                    await syncPublicationMetadataForDelivery(parsedYaml, result.yaml_relative_path || yamlPathToFetch);
 
                     console.log('✅ Publication metadata loaded:', {
                         title: fields.pub_title.value,
@@ -12124,6 +11183,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         // Initialize default publication metadata (for when no YAML file exists yet)
         function initializeDefaultPublicationMetadata() {
+            window.HOATemplateSettingsPreview?.clearRuntime();
             syncPublicationMetadataFieldsFromYaml({});
 
             console.log('📋 Default publication metadata initialized');
@@ -12170,97 +11230,104 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
         }
 
-        function lengthOf(value) { // SIMPLIFIED FALLBACK: Get length of value directly
-            try {
-                return String(value).length;
-            } catch (e) {
-                return 0; // Fallback to 0 on error
-            }
+        function lengthOf(value) {
+            const text = value == null || value === false ? '' : value === true ? '1' :
+                typeof value === 'object' ? 'Array' : String(value);
+            return new TextEncoder().encode(text).length;
         }
 
-        function requireFieldLength(fieldValue, minsize, emsg) { // Check if field value is at least this long
-            if (emsg === undefined) {
-                emsg = "This field is required.";
+        function requireFieldLength(fieldValue, minsize, emsg = "This field is required.") {
+            if (fieldValue !== null && !['string', 'number', 'boolean'].includes(typeof fieldValue)) {
+                throw new TypeError('requireFieldLength requires a scalar value.');
             }
-            // Field value is passed directly (not field name)
-            const value = fieldValue || "";
-            if (value.length >= minsize) { // If value exists and is of minimum size
-                return ""; // Return no error message
-            } else {
-                return emsg; // Return error message
-            }
+            return countUnicodeCodePoints(String(fieldValue || "")) >= minsize ? "" : emsg;
         }
 
-        function requireFieldMin(fieldValue, minval, emsg) { // Check if numeric field value is at least this value
-            if (emsg === undefined) {
-                emsg = "This value must be at least " + minval + ".";
+        function parseRequiredNumericValue(value) {
+            if (typeof value === 'string') {
+                value = value.replace(/^[ \t\n\r\0\x0b]+|[ \t\n\r\0\x0b]+$/g, '');
+                if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(value)) return null;
+                value = Number(value);
             }
-            // Field value is passed directly (not field name)
-            const value = fieldValue || "";
-            const numValue = Number(value);
-            if (value && !isNaN(numValue) && numValue >= minval) { // If value exists and is of minimum size
-                return ""; // Return no error message
-            } else {
-                return emsg; // Return error message
-            }
+            return typeof value === 'number' && Number.isFinite(value) ? value : null;
         }
 
-        function requireFieldRange(fieldValue, minval, maxval, emsg) { // Check if numeric field value is within limits
-            if (emsg === undefined) {
-                emsg = "This value must be between " + minval + " and " + maxval + ".";
-            }
-            // Field value is passed directly (not field name)
-            const value = fieldValue || "";
-            const numValue = Number(value);
-            if (value && !isNaN(numValue) && numValue >= minval && numValue <= maxval) { // If value exists and is within range
-                return ""; // Return no error message
-            } else {
-                return emsg; // Return error message
-            }
+        function requireFieldMin(fieldValue, minval, emsg = "This value must be at least " + minval + ".") {
+            const value = parseRequiredNumericValue(fieldValue);
+            return value !== null && value >= minval ? "" : emsg;
         }
 
-        function objJoined(fieldNameOrObj, divider) { // Join selected checkbox items in object list that have a value of true
-            divider = divider || ', '; // Default divider
-            let result = ""; // Initialize result
-            let obj = fieldNameOrObj; // Assume it's already an object
+        function requireFieldRange(fieldValue, minval, maxval, emsg = "This value must be between " + minval + " and " + maxval + ".") {
+            const value = parseRequiredNumericValue(fieldValue);
+            return value !== null && value >= minval && value <= maxval ? "" : emsg;
+        }
 
-            // If it's a string (field name), look up the field's options
+        function objJoined(fieldNameOrObj, divider = ', ') {
+            let obj = fieldNameOrObj;
             if (typeof fieldNameOrObj === 'string') {
-                try {
-                    const field = fields[fieldNameOrObj];
-                    if (field && field.options) {
-                        obj = field.options;
-                    } else {
-                        console.warn(`objJoined: Field "${fieldNameOrObj}" not found or has no options`);
-                        return "[No items selected]";
-                    }
-                } catch (e) {
-                    console.error(`objJoined: Error accessing field "${fieldNameOrObj}":`, e);
-                    return "[Error accessing field]";
-                }
+                const field = typeof fields !== 'undefined' ? fields[fieldNameOrObj] : undefined;
+                if (!field || !field.options) return "[No items selected]";
+                obj = field.options;
             }
-
-            // Iterate through object and collect selected items
-            for (let key in obj) {
-                if (obj[key] === true) { // If checkbox is checked
-                    result += key + divider; // Join object name with divider
-                }
-            }
-
-            if (result === "") {
-                return "[Nothing selected from list of items]";
-            }
-
-            // Remove trailing divider
-            return result.substring(0, result.length - divider.length);
+            if (obj === null || typeof obj !== 'object') throw new TypeError('objJoined requires a checkbox options map or field name.');
+            const selected = Object.keys(obj).filter(key => obj[key] === true);
+            return selected.length ? selected.join(divider) : "[Nothing selected from list of items]";
         }
 
-        function hasText(haystack, needle) { // SIMPLIFIED FALLBACK: Check if value contains search string
-            try {
-                return String(haystack).toLowerCase().includes(String(needle).toLowerCase());
-            } catch (e) {
-                return false; // Fallback to false on error
+        function hasText(haystack, needle) {
+            const phpText = value => value == null || value === false ? '' : value === true ? '1' :
+                typeof value === 'object' ? 'Array' : String(value);
+            const asciiLower = value => phpText(value).replace(/[A-Z]/g, char => char.toLowerCase());
+            return asciiLower(haystack).includes(asciiLower(needle));
+        }
+
+        function digitCount(value) {
+            if (value !== null && !['string', 'number', 'boolean'].includes(typeof value)) {
+                throw new TypeError('digitCount requires a scalar value.');
             }
+            const text = value == null || value === false ? '' : value === true ? '1' : String(value);
+            return (text.match(/[0-9]/g) || []).length;
+        }
+
+        function countUnicodeCodePoints(text) {
+            const characters = Array.from(text);
+            if (characters.some(character => {
+                    const code = character.codePointAt(0);
+                    return code >= 0xD800 && code <= 0xDFFF;
+                })) {
+                throw new TypeError('Character counting requires valid Unicode text.');
+            }
+            return characters.length;
+        }
+
+        function textCharacterCount(value) {
+            if (value !== null && !['string', 'number', 'boolean'].includes(typeof value)) {
+                throw new TypeError('textCharacterCount requires a scalar value.');
+            }
+            const text = value == null || value === false ? '' : value === true ? '1' : String(value);
+            return countUnicodeCodePoints(text.trim());
+        }
+
+        function templateTextEdge(count, value, side) {
+            if (!Number.isSafeInteger(count) || count < 0) {
+                throw new TypeError(`${side} requires a nonnegative whole-number count.`);
+            }
+            if (value !== null && !['string', 'number', 'boolean'].includes(typeof value)) {
+                throw new TypeError(`${side} requires a scalar text value.`);
+            }
+            const text = value == null || value === false ? '' : value === true ? '1' : String(value);
+            countUnicodeCodePoints(text);
+            if (count === 0) return '';
+            const characters = Array.from(text);
+            return (side === 'right' ? characters.slice(-count) : characters.slice(0, count)).join('');
+        }
+
+        function left(count, text) {
+            return templateTextEdge(count, text, 'left');
+        }
+
+        function right(count, text) {
+            return templateTextEdge(count, text, 'right');
         }
 
         function insertFile(file) { // Insert template file into document
@@ -12351,10 +11418,20 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             console.log('🔄 Include registry reset');
         }
 
+        function markPublicationSource(content, sourcePath) {
+            return '\n\n<!--hoa-source:start:' + encodeURIComponent(sourcePath) + '-->\n\n' +
+                content + '\n\n<!--hoa-source:end-->\n\n';
+        }
+
         async function getFile(file) {
+            // Included/required template files are fetched by direct URL, so the browser's HTTP
+            // cache can otherwise serve pre-edit content during Generate/Test Publish.
+            const bustedFile = file + (file.includes('?') ? '&' : '?') + 'cb=' + Date.now();
             let filePromise = new Promise(function(resolve, reject) {
                 let req = new XMLHttpRequest();
-                req.open('GET', file);
+                req.open('GET', bustedFile);
+                req.setRequestHeader('Cache-Control', 'no-cache, no-store, max-age=0');
+                req.setRequestHeader('Pragma', 'no-cache');
                 req.timeout = 2000; // timeout in milliseconds
                 req.onload = function() {
                     if (req.status == 200) {
@@ -12419,11 +11496,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         }
 
         function yearsSince(year) {
-            if (typeof(year) === "string") {
-                yr = Number(fields[year].value);
-            } else {
-                yr = Number(year);
-            }
+            // A field name ("yr_assn") reads that field; a value ("2030", as profile values arrive) is used as is.
+            const yr = (typeof year === "string" && fields[year]) ? Number(fields[year].value) : Number(year);
             const currentYear = new Date().getFullYear();
             return currentYear - yr;
         }
@@ -12544,6 +11618,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
 
             console.log('Using data source:', isUsingTestProfile ? 'selectedTemplateProfile' : 'fields object');
+            const variableValues = HOAProfileHelp.snapshot(dataSource, formsdata).values;
 
             // Always use formsdata for section organization, but get current values from appropriate data source
             // Iterate through sections in order
@@ -12563,34 +11638,16 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     // Include fields that have either placeholder OR label (radio buttons have labels, not placeholders)
                     if (field && (field.placeholder || field.label)) {
                         // Get current value from appropriate data source
-                        let currentValue = '';
-                        if (isUsingTestProfile) {
-                            // For test profile, handle nested object structure
-                            const profileData = dataSource[fieldKey];
-                            if (profileData && typeof profileData === 'object') {
-                                // If it's an object, try to get the 'value' property
-                                currentValue = profileData.value || profileData.default_value || '';
-                            } else {
-                                // If it's a simple value, use it directly
-                                currentValue = profileData || '';
-                            }
-                        } else {
-                            // For fields object, use the standard structure
-                            if (typeof fields !== 'undefined' && fields[fieldKey]) {
-                                currentValue = fields[fieldKey].value || '';
-                            } else {
-                                currentValue = field.value || field.default_value || '';
-                            }
-                        }
+                        const currentValue = variableValues[fieldKey] ?? '';
 
                         // Evaluate hlpMsg expressions before using as tooltip
                         let evaluatedHelpMsg = '';
                         if (field.hlpMsg) {
                             try {
-                                evaluatedHelpMsg = evalExpressionsSync(field, "'hlpMsg' help message field text", field.hlpMsg);
+                                evaluatedHelpMsg = HOAProfileHelp.read(field.hlpMsg, dataSource, formsdata);
                             } catch (e) {
                                 console.warn('Error evaluating hlpMsg for field ' + fieldKey + ':', e);
-                                evaluatedHelpMsg = field.hlpMsg; // Use original if evaluation fails
+                                evaluatedHelpMsg = '[Help unavailable]';
                             }
                         }
 
@@ -12722,7 +11779,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // This is not currently used. It was intended to save the form fields back to the server, but it is not implemented.
         /*         function saveFormFields(formsdata) {
                     var request = new XMLHttpRequest();
-                    request.open('POST', '<?php echo ($path_utilities) ?>save_config_file.php', true);
+                    hoaOpenRequest(request, 'POST', '<?php echo ($path_utilities) ?>save_config_file.php');
                     request.setRequestHeader('Content-Type', 'application/json;charset=UTF-8');
                     request.onload = function() {
                         if (request.status >= 200 && request.status < 400) {
@@ -12739,22 +11796,56 @@ $templateExpressionHandler = new TemplateExpressionHandler();
          */
         //=============== Code to calculate unique association identifier
         // 1st 14-digits of string composed of (5-digit zip + 3-digit address + first 20 chars of (formal name + state) with no spaces or punctuation. From that, the first 4 digits of a calculated checksum is added (to prevent 'guessing' another association's id) and inserted after the 5-digit zip.
-        function create_assn_ID() {
+        // Returns '' until the required fields are filled. Has no side effects.
+        function computeAssnIdFromFields() {
             try {
                 if (fields.zip.value.length >= 5 && fields.address1.value.length >= 3 && fields.formal_name.value.length >= 6 && fields.state.value.length >= 3) { // Ensure fields are filled
-                    //
                     let id = fields.zip.value.substr(0, 5) + fields.address1.value.substr(0, 3) + fields.formal_name.value.substr(0, 20) + fields.state.value;
                     id = id.match(/\w/g).join("").substr(0, 14).toUpperCase(); // Remove whitespace and Limit to 14 characters
                     let chksm = (generateChecksum(id) * 9).toString().substr(0, 4); // Get checksum digits
-                    id = id.substr(0, 5) + chksm + id.substr(5, 99); // Insert 3-digit checksum after 5-digit zip
-                    formsdata.setup.assn_ID.value = id; // Update association ID in form fields
-                    saveCookie(); // Save association ID in cookie
-                    return id;
+                    return id.substr(0, 5) + chksm + id.substr(5, 99); // Insert checksum after 5-digit zip
                 }
             } catch (e) {
                 console.warn("Error getting fields to calculate unique assn id: " + e);
+            }
+            return "";
+        }
+
+        // Normal mode: compute the association ID, show it, and remember it (cookie) for the next visit.
+        function create_assn_ID() {
+            const id = computeAssnIdFromFields();
+            if (!id) {
                 return "";
             }
+            formsdata.setup.assn_ID.value = id; // Update association ID in form fields
+            saveCookie(); // Save association ID in cookie
+            return id;
+        }
+
+        //=============== Test profile association ID
+        // A test profile is identified by its file name, Profile_<assn_ID>.json, which Test Publish
+        // already uses as the association ID. A profile created by editing another one can still
+        // carry the original's assn_ID, so loading and saving take the ID from the file name. Test
+        // profiles never call create_assn_ID(): that would overwrite the normal-mode cookie.
+        function testProfileAssnIdFromFilename(filename) {
+            const match = String(filename || '').match(/^Profile_([A-Za-z0-9]+)\.json$/);
+            return match ? match[1] : '';
+        }
+
+        // fallbackToFields: when the file name holds no ID, use the ID computed from the profile's
+        // own address and name (used when saving).
+        function applyTestProfileAssnId(filename, fallbackToFields = false) {
+            if (typeof fields === 'undefined' || !fields || !fields.assn_ID) {
+                return;
+            }
+            const id = testProfileAssnIdFromFilename(filename) || (fallbackToFields ? computeAssnIdFromFields() : '');
+            if (!id || fields.assn_ID.value === id) {
+                return;
+            }
+            if (fields.assn_ID.value) {
+                console.warn(`Test profile ${filename} has association ID "${fields.assn_ID.value}"; using "${id}". Saving the profile records the correction.`);
+            }
+            fields.assn_ID.value = id;
         }
 
         //=============== Code to calculate unique author identifier
@@ -12802,7 +11893,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // Helper function to get user info from server
         async function getUserInfo() {
             try {
-                const response = await fetch('../docs_factory/utilities/file_functions.php', {
+                const response = await hoaFetch('../docs_factory/utilities/file_functions.php', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded',
@@ -12825,6 +11916,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         // ================ Save the association ID into a cookie so can automatically reload on next visit
         function saveCookie() {
             const value = formsdata.setup.assn_ID.value; // Retrieve the value from formsdata.setup.assn_ID.value
+            HOAWorkspaceStorage.setItem('assn_ID', value);
+            if (isAuthorMode()) return;
             // Define the cookie name and expiration date
             const cookieName = "assn_ID";
             const expirationDays = 2 * 365; // Cookie will expire in 2 years
@@ -12835,9 +11928,12 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         }
 
         function loadCookie() {
-            const canAssignToFormsData = !!(formsdata && formsdata.setup && formsdata.setup.assn_ID);
-
-            // First try to load from cookie
+            const saved = HOAWorkspaceStorage.getItem('assn_ID');
+            if (saved) {
+                formsdata.setup.assn_ID.value = saved;
+                return saved;
+            }
+            if (isAuthorMode()) return null;
             const cookieName = "assn_ID="; // Indicate the cookie name
             const decodedCookie = decodeURIComponent(document.cookie);
             const cookieArray = decodedCookie.split(';'); // Split the cookie string into an array
@@ -12845,68 +11941,27 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 let cookie = cookieArray[i].trim();
                 if (cookie.indexOf(cookieName) === 0) { // Find the cookie with the specified name
                     const value = cookie.substring(cookieName.length, cookie.length);
-                    if (canAssignToFormsData) {
-                        formsdata.setup.assn_ID.value = value;
-                    }
+                    formsdata.setup.assn_ID.value = value;
                     console.log('loadCookie: Loaded assn_ID from cookie:', value);
-                    // Restore to PHP session in case it expired
-                    restoreAssnIdToSession(value);
+                    HOAWorkspaceStorage.setItem('assn_ID', value);
                     return value;
                 }
-            }
-
-            // If cookie not found, try localStorage as fallback (more persistent)
-            const localStorageValue = localStorage.getItem('assn_ID');
-            if (localStorageValue) {
-                if (canAssignToFormsData) {
-                    formsdata.setup.assn_ID.value = localStorageValue;
-                }
-                // Also restore the cookie for consistency
-                setCookie('assn_ID', localStorageValue, 3650);
-                console.log('loadCookie: Loaded assn_ID from localStorage (cookie was deleted):', localStorageValue);
-                // Restore to PHP session
-                restoreAssnIdToSession(localStorageValue);
-                return localStorageValue;
             }
 
             return null; // Return null if neither cookie nor localStorage has the value
         }
 
-        /**
-         * Restore assn_ID to PHP session
-         * Syncs client-side localStorage/cookie value back to server-side session
-         */
-        async function restoreAssnIdToSession(assn_ID) {
-            if (!assn_ID) return;
-
-            try {
-                const response = await fetch('/docs_factory/utilities/restore_assn_id_session.php', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/x-www-form-urlencoded',
-                    },
-                    body: 'assn_ID=' + encodeURIComponent(assn_ID)
-                });
-
-                const result = await response.json();
-                if (result.success) {
-                    console.log('✅ Session restored: assn_ID synced to PHP session');
-                } else if (result.requiresLogin) {
-                    console.log('ℹ️ Session restoration skipped: User not logged in');
-                } else {
-                    console.warn('⚠️ Session restoration failed:', result.error);
-                }
-            } catch (error) {
-                console.log('ℹ️ Session restoration request failed (may be normal):', error.message);
-            }
-        }
-
-        function updateLastSavedDisplay(dateInput = new Date()) {
+        // Shows when the profile on screen was last saved: the file's time on load, now on
+        // save, blank for a profile not yet saved. (edit.php has its own editor label.)
+        function updateProfileLastSaved(dateInput) {
             const saveInfoDiv = document.getElementById('lastSavedSpan');
             if (!saveInfoDiv) return;
 
-            const dateValue = dateInput instanceof Date ? dateInput : new Date(dateInput);
-            if (Number.isNaN(dateValue.getTime())) return;
+            const dateValue = dateInput instanceof Date ? dateInput : new Date(dateInput ?? NaN);
+            if (dateInput == null || Number.isNaN(dateValue.getTime())) {
+                saveInfoDiv.innerHTML = '&nbsp;';
+                return;
+            }
 
             const localTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
             const formatter = new Intl.DateTimeFormat(undefined, {
@@ -12923,7 +11978,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         }
 
         function showProfileSaveSuccess(errorDiv, message, color) {
-            updateLastSavedDisplay(new Date());
+            updateProfileLastSaved(new Date());
 
             if (!errorDiv) return;
 
@@ -12977,7 +12032,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 console.log('saveUserProfile: JsonData length:', JsonData.length);
 
                 let request = new XMLHttpRequest();
-                request.open('POST', '<?php echo $url_save_json_profile; ?>', true);
+                hoaOpenRequest(request, 'POST', '<?php echo $url_save_json_profile; ?>');
                 request.setRequestHeader('Content-Type', 'application/json;charset=UTF-8');
                 request.onload = function() {
                     console.log('saveUserProfile: Request completed with status:', request.status);
@@ -12991,10 +12046,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                             // Store assn_ID in both cookie and localStorage for maximum persistence
                             setCookie('assn_ID', assn_ID, 3650); // Store for 10 years (effectively permanent)
-                            localStorage.setItem('assn_ID', assn_ID);
+                            HOAWorkspaceStorage.setItem('assn_ID', assn_ID);
                             console.log('saveUserProfile: Stored assn_ID in cookie and localStorage:', assn_ID);
 
                             showProfileSaveSuccess(errorDiv, 'Profile saved successfully!', 'green');
+                            HOAWorkspace.markProfileBaseline(JSON.parse(JsonData));
                         } catch (e) {
                             msg = "Error parsing server response.";
                             console.error('saveUserProfile: JSON parse error:', e);
@@ -13111,6 +12167,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
 
             try {
+                applyTestProfileAssnId(filename, true);
+
                 // Add app version to fields
                 Object.defineProperty(fields, "app_version", {
                     value: "<?php echo $app_version; ?>"
@@ -13124,11 +12182,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 formData.append('assn_ID', assn_ID);
                 formData.append('filename', filename);
                 formData.append('profileData', JsonData);
-                // Force backend into Author Mode for test profile storage.
-                formData.append('isAuthorMode', 'true');
-                formData.append('forceAuthorMode', 'true');
 
-                const response = await fetch('<?php echo $url_path_file_utils; ?>', {
+                const response = await hoaFetch('<?php echo $url_path_file_utils; ?>', {
                     method: 'POST',
                     body: formData
                 });
@@ -13144,6 +12199,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     setCurrentTestProfile(filename, false);
 
                     showProfileSaveSuccess(errorDiv, 'Test profile saved successfully!', 'orange');
+                    HOAWorkspace.markProfileBaseline(JSON.parse(JsonData));
 
                     console.log('saveTestProfile: Test profile saved successfully:', filename);
 
@@ -13159,17 +12215,15 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         //=============== Code to load user-entered form fields from saved json file
         async function loadJsonProfile(assn_ID) {
+            normalProfileLoadActive = true;
+            const version = ++normalProfileLoadVersion;
+            let loaded = false;
+            profileValidation.invalidate();
             const data = new URLSearchParams();
             data.append("assn_ID", assn_ID);
-            const traceId = 'normal-' + Date.now();
-            profileBreadcrumb('normal.load.start', {
-                traceId: traceId,
-                assn_ID: assn_ID,
-                url: '<?php echo $url_load_json_profile ?>'
-            });
 
             try {
-                const response = await fetch('<?php echo $url_load_json_profile ?>', {
+                const response = await hoaFetch('<?php echo $url_load_json_profile ?>', {
                     method: 'POST',
                     body: data,
                     headers: {
@@ -13177,15 +12231,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     }
                 });
 
-                const responseText = await response.text();
-                profileBreadcrumb('normal.load.response', {
-                    traceId: traceId,
-                    status: response.status,
-                    ok: response.ok,
-                    bytes: responseText.length,
-                    preview: responseText.substring(0, 160)
-                });
-
+                if (version !== normalProfileLoadVersion) return null;
                 if (!response.ok) {
                     // Show error in the dialog's error message area
                     const errorDisplay = document.getElementById('loadMsg_red');
@@ -13196,16 +12242,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     throw new Error("Profile not found.");
                 }
 
-                let profileData = null;
-                try {
-                    profileData = JSON.parse(responseText);
-                } catch (jsonErr) {
-                    profileBreadcrumb('normal.load.parse_error', {
-                        traceId: traceId,
-                        message: jsonErr?.message || String(jsonErr)
-                    });
-                    throw new Error('Profile response was not valid JSON.');
-                }
+                const profileData = await response.json();
+                if (version !== normalProfileLoadVersion) return null;
+                const savedAt = Number(response.headers.get('X-Profile-Saved-At'));
 
                 // Profile loaded successfully - NOW close the dialog
                 const loadDialog = document.getElementById('modal_dialog') ?? document.getElementById('nonModal_dialog');
@@ -13220,6 +12259,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 // parent of a `depends_on` dropdown). Re-build each dependent's options
                 // and clear stale selections so the UI matches the loaded data.
                 refreshAllDependentSelectFields();
+                // Loaded values (e.g. assn_type) may control other fields' disabled
+                // state; a bulk value assignment never fires the change event that
+                // normally triggers this, so refresh it explicitly.
+                refreshAllFieldDisableStates();
                 for (const key in fields) {
                     if (fields.hasOwnProperty(key) && profileData.hasOwnProperty(key)) {
                         // This direct assignment might be enough if Vue reacts to changes in fields[key].value
@@ -13230,21 +12273,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
                 // Store the loaded assn_ID in cookie and localStorage for persistence
                 setCookie('assn_ID', assn_ID, 3650); // Store for 10 years (effectively permanent)
-                localStorage.setItem('assn_ID', assn_ID);
+                HOAWorkspaceStorage.setItem('assn_ID', assn_ID);
                 console.log('loadJsonProfile: Stored assn_ID in cookie and localStorage:', assn_ID);
 
                 let loadInfoDiv = document.getElementById('lastLoadedSpan');
                 if (loadInfoDiv && fields.formal_name) { // Check if elements/data exist
                     loadInfoDiv.innerHTML = fields.formal_name.value;
                 }
-
-                profileBreadcrumb('normal.load.success', {
-                    traceId: traceId,
-                    assn_ID: assn_ID,
-                    formal_name: fields?.formal_name?.value || ''
-                });
-
-                checkSectionsVerified(false); // Check if all sections verified
+                updateProfileLastSaved(savedAt > 0 ? new Date(savedAt * 1000) : null);
 
                 // --- Clear any previous error messages ---
                 const errorDisplay = document.getElementById('loadMsg_red');
@@ -13252,20 +12288,23 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
 
                 console.log("Profile loaded successfully for " + assn_ID);
+                HOAWorkspace.markProfileBaseline();
+                loaded = true;
                 return true; // Indicate success
 
             } catch (error) {
+                if (version !== normalProfileLoadVersion) return null;
                 console.error('Could not load Profile:', error);
-                profileBreadcrumb('normal.load.failure', {
-                    traceId: traceId,
-                    assn_ID: assn_ID,
-                    message: error?.message || String(error)
-                });
 
                 // Error message already displayed in dialog's loadMsg_red element
                 // Dialog remains open so user can try again or cancel
 
                 return false; // Indicate failure
+            } finally {
+                if (version === normalProfileLoadVersion) {
+                    normalProfileLoadActive = false;
+                    if (loaded) checkSectionsVerified(false);
+                }
             }
         }
 
@@ -13288,17 +12327,26 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         function assignFields(data) { // Assign field values from loaded json file
             console.log('assignFields: Starting to assign fields from loaded data');
+            for (const [key, field] of Object.entries(fields)) {
+                if ((field.type === 'checkbox' || field.type === 'checkbox_h') &&
+                    field.options && (!data[key]?.options || typeof data[key].options !== 'object')) {
+                    if (Object.prototype.hasOwnProperty.call(data, key)) {
+                        console.warn(`Profile checkbox "${key}" has no valid options; clearing its selections.`);
+                    }
+                    for (const option of Object.keys(field.options)) field.options[option] = false;
+                    if (Object.keys(field.options).length === 1) field.value = false;
+                }
+            }
             for (const key in data) {
                 console.log('assignFields: Processing field:', key);
                 if (data.hasOwnProperty(key) && fields.hasOwnProperty(key)) { // If field from profile exists in form
-                    if (fields[key].type === 'checkbox') { // If field is a checkbox
-                        if (data[key]["options"] !== undefined) { // If field has options
-                            for (op in data[key]["options"]) { // For each option
-                                if (data[key]["options"].hasOwnProperty(op) && fields[key]["options"].hasOwnProperty(op)) { // If option exists in form
-                                    fields[key]["options"][op] = data[key]["options"][op] ?? ""; // Load option
-                                    fields[key].value = data[key]["options"][op] ?? ""; // Load value for single checkbox
-                                }
+                    if (fields[key].type === 'checkbox' || fields[key].type === 'checkbox_h') {
+                        if (data[key]?.options && fields[key].options) {
+                            for (const op of Object.keys(fields[key].options)) {
+                                fields[key].options[op] = data[key].options[op] === true;
                             }
+                            if (Object.keys(fields[key].options).length === 1)
+                                fields[key].value = expressionFieldValue(fields[key]);
                         }
                     } else {
                         // Check if data[key] has a value property, otherwise use the data[key] directly
@@ -13315,13 +12363,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
             console.log('assignFields: Completed field assignment');
 
-            // Auto-apply captured educational org params if fields are empty
-            if (window.hoaEdOrgCapture && typeof window.hoaEdOrgCapture.applyToFields === 'function') {
-                try {
-                    window.hoaEdOrgCapture.applyToFields(fields);
-                } catch (err) {
-                    console.warn('assignFields: ed-org apply failed', err);
-                }
+            window.hoaEdOrgCapture.applyToFields(fields, data);
+            if (typeof loadPublications === 'function') {
+                loadPublications();
             }
         }
 
@@ -13411,22 +12455,13 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         async function getTestProfiles(assn_ID) {
             console.log('getTestProfiles: Function called with assn_ID:', assn_ID);
-            const traceId = 'author-list-' + Date.now();
-            profileBreadcrumb('author.list.start', {
-                traceId: traceId,
-                assn_ID: assn_ID
-            });
             const formData = new FormData();
             formData.append('action', 'getProfileList');
             formData.append('assn_ID', assn_ID);
-            // Always pass explicit mode flags to avoid relying on session timing.
-            // This prevents accidental fallback to normal-mode profile directories.
-            formData.append('isAuthorMode', 'true');
-            formData.append('forceAuthorMode', 'true');
 
             try {
                 console.log('getTestProfiles: Making fetch request to:', '<?php echo $url_path_file_utils; ?>');
-                const response = await fetch('<?php echo $url_path_file_utils; ?>', {
+                const response = await hoaFetch('<?php echo $url_path_file_utils; ?>', {
                     method: 'POST',
                     body: formData
                 });
@@ -13434,53 +12469,23 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 console.log('getTestProfiles: Response status:', response.status);
                 console.log('getTestProfiles: Response ok:', response.ok);
 
-                const responseText = await response.text();
-                profileBreadcrumb('author.list.response', {
-                    traceId: traceId,
-                    status: response.status,
-                    ok: response.ok,
-                    bytes: responseText.length,
-                    preview: responseText.substring(0, 160)
-                });
-
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
 
-                let result = null;
-                try {
-                    result = JSON.parse(responseText);
-                } catch (jsonErr) {
-                    profileBreadcrumb('author.list.parse_error', {
-                        traceId: traceId,
-                        message: jsonErr?.message || String(jsonErr)
-                    });
-                    throw new Error('Profile list response was not valid JSON.');
-                }
+                const result = await response.json();
                 console.log('getTestProfiles: Response result:', result);
 
                 if (result.success) {
-                    profileBreadcrumb('author.list.success', {
-                        traceId: traceId,
-                        count: (result.profiles || []).length
-                    });
                     console.log('getTestProfiles: Success, returning profiles:', result.profiles);
                     return result.profiles || [];
                 } else {
-                    profileBreadcrumb('author.list.backend_error', {
-                        traceId: traceId,
-                        message: result.message || ''
-                    });
                     console.error('getTestProfiles: Error from server:', result.message);
-                    return [];
+                    throw new Error(result.message || 'Cannot load test profile list.');
                 }
             } catch (error) {
                 console.error('getTestProfiles: Fetch error:', error);
-                profileBreadcrumb('author.list.failure', {
-                    traceId: traceId,
-                    message: error?.message || String(error)
-                });
-                return [];
+                throw error;
             }
         }
 
@@ -13501,6 +12506,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             // Clear current form to start fresh
             clearFormForNewTestProfile();
+            updateProfileLastSaved(null);
 
             // Set test profile context
             setCurrentTestProfile(newProfileName + '.json', true);
@@ -13540,86 +12546,73 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             loadTestProfile(selectedProfile);
         }
 
-        async function loadTestProfile(filename, showError = true) {
+        function loadTestProfile(filename, showError = true) {
+            if (activeTestProfileLoad?.filename === filename) return activeTestProfileLoad.promise;
+            const version = ++testProfileLoadVersion;
+            profileValidation.invalidate();
+            const promise = loadTestProfileIntoFields(filename, showError, version);
+            activeTestProfileLoad = {
+                filename,
+                promise
+            };
+            promise.then(() => {
+                if (activeTestProfileLoad?.promise === promise) {
+                    activeTestProfileLoad = null;
+                    checkSectionsVerified(false);
+                }
+            }, () => {
+                if (activeTestProfileLoad?.promise === promise) activeTestProfileLoad = null;
+            });
+            return promise;
+        }
+
+        async function ensureAuthorProfileReady() {
+            await profileFieldsReady;
+            while (activeTestProfileLoad) await activeTestProfileLoad.promise;
+            if (getCurrentTestProfile()?.isNew) return;
+            const filename = HOAWorkspaceStorage.getItem('lastSelectedTestProfile') ||
+                getCurrentTestProfile()?.filename;
+            if (filename && hydratedTestProfileFilename !== filename) {
+                await loadTestProfile(filename);
+            }
+        }
+
+        async function loadTestProfileIntoFields(filename, showError, version) {
             try {
+                await profileFieldsReady;
                 const assn_ID = resolveProfileAssociationId();
-                const traceId = 'author-load-' + Date.now();
-                profileBreadcrumb('author.load.start', {
-                    traceId: traceId,
-                    filename: filename,
-                    assn_ID: assn_ID,
-                    showError: !!showError
-                });
 
                 const formData = new FormData();
                 formData.append('action', 'loadProfile');
                 formData.append('assn_ID', assn_ID);
                 formData.append('filename', filename);
-                // Force backend into Author Mode for test profile retrieval.
-                formData.append('isAuthorMode', 'true');
-                formData.append('forceAuthorMode', 'true');
 
-                const response = await fetch('<?php echo $url_path_file_utils; ?>', {
+                const response = await hoaFetch('<?php echo $url_path_file_utils; ?>', {
                     method: 'POST',
                     body: formData
-                });
-
-                const responseText = await response.text();
-                profileBreadcrumb('author.load.response', {
-                    traceId: traceId,
-                    status: response.status,
-                    ok: response.ok,
-                    bytes: responseText.length,
-                    preview: responseText.substring(0, 160)
                 });
 
                 if (!response.ok) {
                     throw new Error(`HTTP error! status: ${response.status}`);
                 }
 
-                let result = null;
-                try {
-                    result = JSON.parse(responseText);
-                } catch (jsonErr) {
-                    profileBreadcrumb('author.load.parse_error', {
-                        traceId: traceId,
-                        message: jsonErr?.message || String(jsonErr)
-                    });
-                    throw new Error('Test profile response was not valid JSON.');
+                const result = await response.json();
+                if (version !== testProfileLoadVersion) return null;
+                if (result.success && (!result.profileData || typeof result.profileData !== 'object' || Array.isArray(result.profileData))) {
+                    throw new Error('The server returned invalid test profile data.');
                 }
 
                 if (result.success) {
                     // Close dialog first
                     closeDialog();
 
-                    // Derive test profile identity from filename when present.
-                    // Example: Profile_940437866123REDWOO.json -> 940437866123REDWOO
-                    const filenameMatch = String(filename || '').match(/^Profile_([A-Za-z0-9]+)(?:\s+backup)?\.json$/i);
-                    const filenameAssnID = filenameMatch ? filenameMatch[1].toUpperCase() : '';
-
                     // Assign the loaded profile data to form fields
                     assignFields(result.profileData);
-
-                    // If payload carries a stale assn_ID, keep UI context aligned to
-                    // the selected test-profile identity from filename.
-                    if (filenameAssnID) {
-                        const payloadAssnID = String(fields?.assn_ID?.value || '').toUpperCase();
-                        if (payloadAssnID !== filenameAssnID) {
-                            profileBreadcrumb('author.load.assn_id_mismatch', {
-                                traceId: traceId,
-                                filename: filename,
-                                filenameAssnID: filenameAssnID,
-                                payloadAssnID: payloadAssnID
-                            });
-                        }
-
-                        if (fields && fields.assn_ID) {
-                            fields.assn_ID.value = filenameAssnID;
-                        }
-                        if (formsdata && formsdata.setup && formsdata.setup.assn_ID) {
-                            formsdata.setup.assn_ID.value = filenameAssnID;
-                        }
-                    }
+                    applyTestProfileAssnId(filename);
+                    // Loaded values (e.g. assn_type) may control other fields' disabled
+                    // state; a bulk value assignment never fires the change event that
+                    // normally triggers this, so refresh it explicitly.
+                    refreshAllFieldDisableStates();
 
                     // Force Vue to update and display the new data
                     if (window.app && window.app.$forceUpdate) {
@@ -13631,6 +12624,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     if (loadInfoDiv && fields.formal_name) {
                         loadInfoDiv.innerHTML = fields.formal_name.value || '';
                     }
+                    updateProfileLastSaved(result.savedAt ? new Date(result.savedAt * 1000) : null);
 
                     // Set test profile context
                     setCurrentTestProfile(filename, false);
@@ -13642,13 +12636,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     updateProfileSelectorDisplay();
 
                     // Profile loaded successfully - label will show this
+                    HOAWorkspace.markProfileBaseline();
+                    hydratedTestProfileFilename = filename;
+                    HOAWorkspaceStorage.setItem('lastSelectedTestProfile', filename);
                     Logger.verbose('✅ Test profile loaded successfully:', filename);
-                    profileBreadcrumb('author.load.success', {
-                        traceId: traceId,
-                        filename: filename,
-                        filenameAssnID: filenameAssnID || '',
-                        formal_name: fields?.formal_name?.value || ''
-                    });
+                    return result.profileData;
 
                 } else {
                     throw new Error(result.message || 'Failed to load profile');
@@ -13656,10 +12648,6 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
             } catch (error) {
                 console.error('Error loading test profile:', error);
-                profileBreadcrumb('author.load.failure', {
-                    filename: filename,
-                    message: error?.message || String(error)
-                });
                 // Only show error alert if explicitly requested AND this is a user-initiated action
                 // Don't show for automatic/background loads that might recover
                 if (showError) {
@@ -13671,10 +12659,15 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         }
 
         function clearFormForNewTestProfile() {
+            testProfileLoadVersion++;
+            activeTestProfileLoad = null;
+            hydratedTestProfileFilename = null;
+            profileValidation.invalidate();
+            HOAWorkspaceStorage.removeItem('lastSelectedTestProfile');
             // Clear all form fields except system fields
             for (const key in fields) {
                 if (fields.hasOwnProperty(key) && !key.startsWith('_') && key !== 'app_version') {
-                    if (fields[key].type === 'checkbox') {
+                    if (fields[key].type === 'checkbox' || fields[key].type === 'checkbox_h') {
                         if (fields[key].options) {
                             for (const option in fields[key].options) {
                                 if (fields[key].options.hasOwnProperty(option)) {
@@ -13687,6 +12680,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                         fields[key].value = '';
                     }
                 }
+            }
+
+            window.hoaEdOrgCapture.applyToFields(fields);
+            if (typeof loadPublications === 'function') {
+                loadPublications();
             }
 
             // Force Vue to update
@@ -13822,14 +12820,14 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             };
 
             // Store in localStorage for persistence across sessions
-            localStorage.setItem('currentTestProfile', JSON.stringify(window.currentTestProfile));
+            HOAWorkspaceStorage.setItem('currentTestProfile', JSON.stringify(window.currentTestProfile));
 
             console.log('Current test profile set:', window.currentTestProfile);
         }
 
         function getCurrentTestProfile() {
             // Try to get from localStorage first
-            const stored = localStorage.getItem('currentTestProfile');
+            const stored = HOAWorkspaceStorage.getItem('currentTestProfile');
             if (stored) {
                 try {
                     window.currentTestProfile = JSON.parse(stored);
@@ -13846,8 +12844,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 isNew: false,
                 isTestProfile: false
             };
-            sessionStorage.removeItem('currentTestProfile');
-            localStorage.removeItem('currentTestProfile'); // Clear from localStorage too
+            HOAWorkspaceStorage.removeItem('currentTestProfile');
+            HOAWorkspaceStorage.removeItem('currentTestProfile'); // Clear from localStorage too
         }
 
         //=============== Global Profile Selector Bar ===============
@@ -13907,18 +12905,16 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                 if (e.target.value) {
                     console.log('Global selector: Loading profile:', e.target.value);
                     // Save to localStorage for persistence
-                    localStorage.setItem('lastSelectedTestProfile', e.target.value);
+                    HOAWorkspaceStorage.setItem('lastSelectedTestProfile', e.target.value);
                     console.log('💾 Saved test profile to localStorage:', e.target.value);
                     try {
-                        // Don't show error alert - if there's a transient error, profile may still load
-                        await loadTestProfile(e.target.value, false);
+                        await loadTestProfile(e.target.value);
                     } catch (error) {
-                        // Silently handle - error already logged
-                        Logger.debug('Profile selector: Load failed, but profile may recover:', error.message);
+                        console.error('Profile selector load failed:', error);
                     }
                 } else {
                     // Clear localStorage when deselected
-                    localStorage.removeItem('lastSelectedTestProfile');
+                    HOAWorkspaceStorage.removeItem('lastSelectedTestProfile');
                     console.log('🗑️ Cleared test profile from localStorage');
                 }
             });
@@ -13949,17 +12945,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             // formsdata.setup.assn_ID and writes cookie/localStorage as a side effect.
             // In author mode, that can overwrite the user's normal-mode profile ID.
             const fromCookie = (typeof loadCookie === 'function') ? (loadCookie() || '') : '';
-            const fromLocalStorage = localStorage.getItem('assn_ID') || '';
+            const fromLocalStorage = HOAWorkspaceStorage.getItem('assn_ID') || '';
 
             // In author mode, backend uses author_id from session and only requires non-empty assn_ID.
-            const resolved = fromFields || fromCookie || fromLocalStorage || '1';
-            profileBreadcrumb('resolve.assn_id', {
-                fromFields: fromFields,
-                fromCookie: fromCookie,
-                fromLocalStorage: fromLocalStorage,
-                resolved: resolved
-            });
-            return resolved;
+            return fromFields || fromCookie || fromLocalStorage || '1';
         }
 
         async function populateGlobalProfileSelector() {
@@ -13972,6 +12961,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             console.log('🔍 Populating global profile selector...');
 
             try {
+                await profileFieldsReady;
                 // In author mode, server uses author_id from session, not assn_ID
                 // We just need to pass a non-empty string to satisfy server validation
                 const assn_ID_from_fields = (typeof fields !== 'undefined' && fields && fields.assn_ID) ? fields.assn_ID.value : '';
@@ -13992,7 +12982,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     window._profileSelectorRetryCount = 0;
 
                     // Check for last selected profile from localStorage
-                    const lastSelectedProfile = localStorage.getItem('lastSelectedTestProfile');
+                    const lastSelectedProfile = HOAWorkspaceStorage.getItem('lastSelectedTestProfile');
 
                     profiles.forEach(profile => {
                         const option = document.createElement('option');
@@ -14012,20 +13002,11 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     if (lastSelectedProfile && dropdown.value === lastSelectedProfile) {
                         console.log('📥 Auto-loading profile from localStorage:', lastSelectedProfile);
                         try {
-                            await loadTestProfile(lastSelectedProfile, false);
+                            await ensureAuthorProfileReady();
                             // DON'T call updateProfileSelectorDisplay() - it will override our selection
                             return; // Exit early to skip the updateProfileSelectorDisplay call below
                         } catch (autoLoadErr) {
-                            // Startup timing can race initial profile hydration; retry once shortly after init.
-                            console.warn('Auto-load profile failed on first attempt, retrying once:', autoLoadErr?.message || autoLoadErr);
-                            setTimeout(async () => {
-                                try {
-                                    await loadTestProfile(lastSelectedProfile, false);
-                                } catch (retryErr) {
-                                    console.warn('Auto-load profile retry failed:', retryErr?.message || retryErr);
-                                    updateProfileSelectorDisplay();
-                                }
-                            }, 450);
+                            console.error('Cannot restore selected test profile:', autoLoadErr);
                             return;
                         }
                     }
@@ -14039,17 +13020,8 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             } catch (error) {
                 console.error('Error populating global profile selector:', error);
 
-                // Startup/login can race field/session hydration. Retry briefly before showing hard failure.
-                const retryCount = window._profileSelectorRetryCount || 0;
-                if (isAuthorMode() && retryCount < 2) {
-                    window._profileSelectorRetryCount = retryCount + 1;
-                    console.warn(`Retrying global profile selector load (${window._profileSelectorRetryCount}/2)...`);
-                    setTimeout(() => populateGlobalProfileSelector(), 500);
-                    return;
-                }
-
-                window._profileSelectorRetryCount = 0;
                 dropdown.innerHTML = '<option value="">Error loading profiles</option>';
+                showAlert('Cannot load test profile list: ' + error.message);
             }
         }
 
@@ -14355,7 +13327,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
         }
 
         //=============== Create printable report of Profile data
-        function createReport() {
+        async function createReport() {
             // Use safe access for fields during initialization
             if (!fields || !fields.formal_name || !fields.assn_ID) {
                 console.warn('createReport: Fields not ready during initialization');
@@ -14363,21 +13335,24 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
             let formal_name = fields.formal_name.value;
             let assn_ID = fields.assn_ID.value;
-            // Create set of help messages evaluated with current field values
-            for (sec of window.app.$refs["theSection"]) { // for each section
-                for (row of sec.$refs["theRow"]) { // for each row in section
-                    for (fld of row.$refs["theInput"]) { // for each field in row
-                        let hlpMsg = fld.fld.hlpMsg ?? ""; // Get help message
-                        if (hlpMsg !== "") {
-                            hlpMsg = evalExpressionsSync(fld, false, "'hlpMsg' help message field text in the form configuration file 'formfields.json'", hlpMsg); // Evaluate any expressions in help message
-                        }
-                        Object.defineProperty(fields[fld.fldname], "evaluatedHlpMsg", { // Add evaluated help msg to section object
-                            value: hlpMsg
-                        })
-                    }
-                }
-            }
             let printWindow = window.open('', '_blank');
+            if (!printWindow) {
+                showAlert('Could not open the profile report. Allow pop-up windows and try again.');
+                return;
+            }
+            printWindow.document.write('<p>Loading profile help...</p>');
+            const reportFields = structuredClone(fields);
+            const reportForms = structuredClone(formsdata);
+            let reportHelp;
+            try {
+                reportHelp = await HOAProfileHelp.ready(reportFields, reportForms);
+            } catch (error) {
+                console.error('Cannot prepare profile report help:', error);
+                printWindow.close();
+                showAlert('Cannot prepare the profile report: ' + error.message);
+                return;
+            }
+            if (printWindow.closed) return;
             let htmlContent = `
                 <html>
                 <head>
@@ -14482,10 +13457,10 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     </style>
                 </head>
                 <body>
-                    <repTitle>Profile for ${formal_name}, ${fields.city.value}, ${fields.state.value}</repTitle>
-                    <contact>https://www.proaccess.com</contact><br>
+                    <repTitle>Profile for ${formal_name}, ${reportFields.city.value}, ${reportFields.state.value}</repTitle>
+                    <contact>https://www.hoakit.org</contact><br>
                     <repSubtitle>Association ID: ${assn_ID}</repSubtitle>
-                    <explanation>Information in this profile will never be sold or disclosed for any purpose other than generation of documents customized for this homeowners association.&nbsp;&nbsp;<span style="font-size: 6pt">proaccess.com</span></span></explanation>
+                    <explanation>Information entered onto these forms will be used solely to customize documents you create and your experience on this site. It will never be shared without your express consent.&nbsp;&nbsp;<span style="font-size: 6pt">hoakit.org</span></span></explanation>
                     <br><br><hr>
                     <table>
                         <thead>
@@ -14499,35 +13474,36 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             `;
 
             // Iterate over the fields object and add rows to the table
-            for (section in formsdata) {
+            for (const section in reportForms) {
                 if (section !== "setup") {
                     htmlContent += `
                                 <tr style="text-transform: uppercase; font-size: 80%; border-top: 1px solid black; background-color: #eee; margin-top: 15px; padding-top: 15px">
-                                    <th colspan="4">${formsdata[section]["section_descrip"]}</th>
+                                    <th colspan="4">${reportForms[section]["section_descrip"]}</th>
                                 </tr>
                             `;
-                    for (fld in formsdata[section]) {
+                    for (const fld in reportForms[section]) {
                         if (!(fld.startsWith("section") || fld.startsWith("setup") || fld.startsWith("heading") || fld.startsWith("_"))) { // Process only valid fields
-                            let label = formsdata[section][fld].placeholder ?? formsdata[section][fld].label; // Get field label
+                            let label = reportForms[section][fld].placeholder ?? reportForms[section][fld].label; // Get field label
                             let key = fld; // Get field name
-                            value = ""; // Initialize value
-                            if (fields[fld].type === "checkbox" && Object.entries(fields[fld].options).length > 1) { // If multiple checkboxes, accumulate values
+                            let value = ""; // Initialize value
+                            if ((reportFields[fld].type === "checkbox" || reportFields[fld].type === "checkbox_h") && Object.entries(reportFields[fld].options).length > 1) { // If multiple checkboxes, accumulate values
                                 key += "_ +";
-                                for (opt in fields[fld].options) {
+                                for (const opt in reportFields[fld].options) {
                                     key += "<br>&emsp;" + opt.replaceAll(" ", "_"); // Get subfield name(s)
-                                    value += "<br>" + fields[fld].options[opt].toString(); // Get field value(s) as string
+                                    value += "<br>" + reportFields[fld].options[opt].toString(); // Get field value(s) as string
                                 }
                                 //}
                             } else {
-                                value = fields[fld].value; // Get field value
+                                value = expressionFieldValue(reportFields[fld]); // Get field value
                             }
+                            const help = reportHelp(reportForms[section][fld].hlpMsg ?? '');
                             // Assemble the table row
                             htmlContent += `
                                     <tr>
                                         <td>${label}</td>
                                         <td>${key}</td>
                                         <td>${value}</td>
-                                        <td>${fields[fld].evaluatedHlpMsg}</td>
+                                        <td>${escapeHtml(help)}</td>
                                     </tr>
                                 `;
                         }
@@ -14708,6 +13684,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
             }
 
             document.body.appendChild(dlg);
+            dlg._onClose = params.onClose;
 
             // Give the dialog focus so buttons are immediately responsive
             // Use setTimeout to ensure DOM is fully updated
@@ -14775,6 +13752,9 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     modalBody.style.setProperty('flex', '1', 'important');
                     modalBody.style.setProperty('overflow-y', 'auto', 'important');
                     modalBody.style.setProperty('padding', '0', 'important');
+                    // The body fills the fixed-height dialog; lift the general .modal-body height cap.
+                    modalBody.style.setProperty('max-height', 'none', 'important');
+                    modalBody.style.setProperty('min-height', '0', 'important');
                 }
             }
 
@@ -15001,12 +13981,16 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     await initializeAuthorMode();
 
                     // Initialize theme colors for global access
-                    const isAuthorMode = localStorage.getItem('isAuthorMode') === 'true';
+                    const isAuthorMode = HOAWorkspaceStorage.getItem('isAuthorMode') === 'true';
                     applyThemeColors(isAuthorMode);
 
                     console.log('initializeAuthorMode completed successfully');
+                    if (window.HOALocalHousekeeping) {
+                        await window.HOALocalHousekeeping.check();
+                    }
                 } catch (error) {
                     console.error('Error in initializeAuthorMode:', error);
+                    showAlert(error.message, 'Workspace initialization failed', 'error');
                 }
             }, 100);
 
@@ -15078,7 +14062,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
                     toggleContainer.style.display = 'block';
 
                     // Set initial state from localStorage
-                    const useSymfony = localStorage.getItem('useSymfonyProcessing') === 'true';
+                    const useSymfony = HOAWorkspaceStorage.getItem('useSymfonyProcessing') === 'true';
                     const checkbox = document.getElementById('symfonyProcessingToggle');
                     if (checkbox) {
                         checkbox.checked = useSymfony;
@@ -15089,7 +14073,7 @@ $templateExpressionHandler = new TemplateExpressionHandler();
 
         // 🚀 Toggle Symfony processing mode
         function toggleSymfonyProcessing(enabled) {
-            localStorage.setItem('useSymfonyProcessing', enabled.toString());
+            HOAWorkspaceStorage.setItem('useSymfonyProcessing', enabled.toString());
 
             // Show notification
             const mode = enabled ? 'Symfony ExpressionLanguage' : 'JavaScript eval()';

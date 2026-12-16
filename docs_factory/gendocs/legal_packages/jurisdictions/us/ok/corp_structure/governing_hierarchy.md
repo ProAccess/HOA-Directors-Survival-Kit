@@ -1,0 +1,3 @@
+Our governing documents follow a hierarchy: federal and Oklahoma law first, then our recorded {docs_name}, then {ifThen(incorporated, "our articles of incorporation, then ")}our bylaws, and finally our rules. A lower-ranked provision cannot override a higher one.
+
+{ifThen(hasText(lowerCase(assn_type), "condo"), "Under Okla. Stat. tit. 60, § 508, owners must comply strictly with the bylaws, the rules adopted under them, and the declaration's covenants, and the board may sue to enforce them. ")}We cannot fix a {docs_abbrev} problem by adopting a rule. If a desired restriction conflicts with our {docs_name}, the remedy is an amendment approved by the required owner vote. Rules fill gaps. They do not rewrite recorded covenants.

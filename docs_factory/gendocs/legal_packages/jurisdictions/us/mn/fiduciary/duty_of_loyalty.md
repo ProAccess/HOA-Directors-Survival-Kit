@@ -1,0 +1,9 @@
+The duty of loyalty is simple to state and easy to breach inadvertently: put the association's interests ahead of our own. It binds every director, even one whose motives are beyond question.
+
+Conflicts arise more often than boards expect. A director's company may bid on our work, a relative may seek a contract, a director may have a claim against the association, or a proposed rule may affect a director's {dwelling_type} differently.
+
+{ifThenElse(incorporated, "As a nonprofit corporation, we follow Minn. Stat. § 317A.255. It covers transactions with a director, a director's family member (spouse, parent, child, sibling, or their spouses), or an organization where either is a director, officer, or legal representative or holds a material financial interest. Such a transaction is protected from challenge if it was fair and reasonable to the association when approved. It is also protected if the material facts were fully disclosed and a majority of directors in office approved it in good faith, with the interested director neither voting nor counted toward quorum.", "Minn. Stat. § 317A.255 governs nonprofit corporations, but its procedure is sound practice for us. The interested director fully discloses the material facts, and the disinterested directors approve the transaction in good faith. The interested director neither votes nor counts toward quorum.")}
+
+Record each disclosure, abstention, and vote in the minutes.
+
+Confidential information learned as a director, such as member finances, executive session discussion, and legal advice, is not ours to use or repeat. Association funds, property, and staff time serve association purposes only.

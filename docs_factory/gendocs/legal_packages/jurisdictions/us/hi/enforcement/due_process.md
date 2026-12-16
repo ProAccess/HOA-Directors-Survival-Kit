@@ -1,0 +1,9 @@
+Before we fine a member, suspend a privilege, or charge for damage, that member is entitled to fair process: notice of what is alleged and proposed, a real opportunity to respond, and a decision made under a consistent written procedure.
+
+{ifThenElse(hasText(lowerCase(assn_type), "condo"), "As a Hawaii condominium, we are governed by Haw. Rev. Stat. § 514B-104(a)(11), which permits only reasonable fines for violations of the declaration, bylaws, or rules. If our bylaws contain a fining procedure, we follow it. If they are silent, the board must first adopt a resolution establishing one that states the basis for the fine and allows an appeal to the board with notice and an opportunity to be heard. Once a fine is paid, the owner may pursue dispute resolution under §§ 514B-161 or 514B-162 or request an administrative hearing through any available Department of Commerce and Consumer Affairs pilot program. Our written decision should note those options.", "Hawaii's condominium statute, Haw. Rev. Stat. § 514B-104(a)(11), permits only reasonable fines, imposed under a written procedure that states the basis for the fine and allows an appeal to the board with notice and an opportunity to be heard. That statute does not govern us directly, but it is a sound model to follow.")}
+
+Our notice should state the specific conduct alleged, the provision violated, the action under consideration, and the hearing's date, time, and place. We should send it early enough for the member to prepare. Ten days or more is sound practice.
+
+At the hearing, let the member speak and present evidence. Decide based on what is actually before the board, not on recollection or prior complaints. Communicate the decision in writing, and record it while protecting the member's privacy.
+
+Comparable violations should produce comparable outcomes, and any departure should have a documented reason. Our {docs_abbrev} may require more than the statute, so we read the two together.

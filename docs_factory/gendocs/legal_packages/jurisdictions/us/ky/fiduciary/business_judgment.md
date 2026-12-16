@@ -1,0 +1,9 @@
+The business judgment rule protects directors who decide carefully, not casually. {ifThenElse(incorporated, "As a Kentucky nonprofit corporation, our board is bound by KRS 273.215:", "KRS 273.215 governs Kentucky nonprofit corporation directors, and following it is sound practice for our unincorporated association:")} each director must act in good faith, on an informed basis, and in a manner the director honestly believes is in the association's best interests.
+
+"Informed" means making the inquiry an ordinarily prudent person in a similar position would make. Directors may rely on officers, employees, legal counsel, accountants, other experts, and board committees they honestly believe are competent. That reliance does not count as good faith when a director knows something that makes it unwarranted.
+
+The protection rewards process, not outcome. A board that reviews the reserve study, obtains competent bids, asks questions, and records its reasoning is well positioned even if the roof fails early. A hallway decision leaves no record to point to.
+
+Under the statute, a director's action or inaction supports damages or an injunction only if the director breached these duties. For monetary damages, the breach must also be willful misconduct or wanton or reckless disregard for human rights, safety, or property. The person suing must prove this by clear and convincing evidence. Ignoring a known safety hazard can cross that line.
+
+The working rule for us: before a consequential vote, ask what a careful board would want to know and obtain it. Disclose any conflicts, stay within our {docs_abbrev}, and record what we relied on.

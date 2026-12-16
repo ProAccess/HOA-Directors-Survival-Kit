@@ -1,0 +1,11 @@
+Quorum is the minimum share of voting power that must be represented before members can act. It applies to director elections and to every other owner vote, whether at the annual meeting or a special meeting. Business conducted without a quorum is open to challenge as invalid.
+
+{ifThenElse(hasText(assn_type, "ondo"), "Iowa Code § 499B.15(3) requires our bylaws to state what percentage of owners constitutes a quorum. If the bylaws set no other percentage, a quorum is a majority of apartment owners.", ifThenElse(incorporated, "Iowa Code § 504.713 sets a default quorum of ten percent of the votes entitled to be cast on a matter, unless our articles or bylaws set a higher or lower figure.", "Our quorum comes from our governing documents and bylaws. As a benchmark, Iowa's nonprofit corporation law (Iowa Code § 504.713) uses ten percent of the votes entitled to be cast on a matter."))} Before each meeting, confirm the exact figure and whether proxies and written or electronic ballots count toward it, so the count at the door matches the rule we will rely on.
+
+{ifThenElse(incorporated, "The meeting notice matters too. Under § 504.713(4), unless at least one-third of the voting power is present in person or by proxy, an annual or regular meeting may vote only on matters described in the notice. List the director election and every other planned vote in the notice so a lightly attended meeting can still act on them.", "As a best practice, list the director election and every other planned vote in the meeting notice so members know what will be decided and a lightly attended meeting does not invite challenge.")}
+
+{ifThenElse(incorporated, "If turnout regularly falls short, we can change the threshold by bylaw amendment. Under § 504.713(2) and (3), either the members or the board may lower the quorum unless our bylaws prohibit the board from doing so. Only the members may raise it.", "If turnout regularly falls short, consider amending the quorum through the amendment procedure in our bylaws.")}
+
+Plan for falling short. Know our bylaws' adjournment and reconvening procedure, including any notice it requires, before the meeting rather than improvising in front of the membership.
+
+Record in the minutes the votes represented in person and by proxy and the quorum figure applied. If a decision is later challenged, that entry often settles it.

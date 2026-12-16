@@ -1,5 +1,5 @@
 {
-    "template_id": "hoa_directors_survival_kit",
+    "template_id": "directors_handbook",
     "template_label": "Directors Handbook",
     "template_description": "",
     "primary_publication": "directors-handbook",
@@ -17,7 +17,9 @@
             "version": "1.0.0",
             "last_published": null,
             "created": "2026-07-03T22:02:52+00:00",
-            "created_by": "1"
+            "created_by": "1",
+            "special_label": "",
+            "special_description": ""
         }
     ]
 }

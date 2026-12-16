@@ -1,0 +1,5 @@
+{formal_name}, known to us as {assn_name}, is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. We are {ifThenElse(incorporated, "incorporated, so our articles, bylaws, and state corporation law guide us", "not incorporated, so our governing documents guide us")}. {ifThen(hasText(assn_type, "condo"), "Tenn. Code Ann. § 66-27-401 requires a condominium association to be organized by the first unit's conveyance, as a profit or nonprofit corporation or limited liability company. Only a non-master condominium of four or fewer units may remain unincorporated. Membership consists exclusively of unit owners. The board should confirm our entity status complies. ")}
+
+As best practice, our {num_directors} directors act only as a board, in properly noticed meetings. They act with care, loyalty, and good faith, putting the association's interests ahead of personal preferences.
+
+We {ifThen(incorporated, "file required annual reports, maintain a registered agent, ")}keep accurate minutes of every board and membership meeting, hold funds in accounts titled to the association, and sign contracts in the association's name.

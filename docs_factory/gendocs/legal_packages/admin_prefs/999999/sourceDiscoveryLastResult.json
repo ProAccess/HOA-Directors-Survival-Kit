@@ -1,0 +1,31 @@
+{
+    "value": {
+        "saved_at": "2026-09-03T17:46:51+00:00",
+        "data": {
+            "summary": {
+                "admitted": 2,
+                "needs_review": 1,
+                "blocked": 0,
+                "no_authority_found": 0
+            },
+            "outcomes": [
+                {
+                    "jurisdiction": "us/ca",
+                    "topic_key": "meetings/notice_requirement",
+                    "status": "needs_review",
+                    "citation": "Cal. Civ. Code 4920",
+                    "url": "https://example.com",
+                    "confidence": 0.6
+                }
+            ],
+            "layer": "system"
+        },
+        "jurisdictions": [
+            "us/ca"
+        ],
+        "topic_keys": [
+            "meetings/notice_requirement"
+        ]
+    },
+    "updated_at": "2026-09-03T17:46:51+00:00"
+}

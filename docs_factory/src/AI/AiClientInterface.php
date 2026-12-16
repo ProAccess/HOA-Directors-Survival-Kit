@@ -16,5 +16,11 @@ interface AiClientInterface
 
     public function createMessage(array $messages, string $system = '', int $maxTokens = 512, ?float $temperature = null): array;
 
+    /**
+     * Same as createMessage() but with server-side tools (e.g. web search) attached,
+     * resolving any provider-side pause/continue cycle before returning.
+     */
+    public function createMessageWithTools(array $messages, string $system, int $maxTokens, array $tools, int $maxContinuations = 4): array;
+
     public function resolveEffectiveModel(): string;
 }

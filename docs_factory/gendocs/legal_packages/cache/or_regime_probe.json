@@ -1,0 +1,261 @@
+{
+    "generated_at": "2026-09-14T12:49:13-07:00",
+    "jurisdiction": "us/or",
+    "set": "regime",
+    "axis": "regime",
+    "model": "claude-sonnet-5",
+    "results": [
+        {
+            "topic_key": "architectural/approval_authority",
+            "leg": "baseline",
+            "leg_label": "Unqualified (current behaviour)",
+            "axis": "regime",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 94.580 (Declaration; recordation; contents)",
+            "notes": "ORS 94.580 lists the required/permitted contents of a planned community declaration. Among the provisions a declaration may include are 'the requirement for architectural controls, including but not limited to fencing, landscaping or choice of exterior colors and materials of structures to be placed on the common property or on a lot' and 'the requirement of review of any plans of any structure to be placed on the common property or a lot.' This is the enabling statutory basis under the Oregon Planned Community Act for a declaration to establish architectural control/approval authority (e.g., via an ARC), but the statute itself does not mandate architectural review, create a specific committee, or set procedural standards for approval/denial \u2014 it merely authorizes the declaration to impose such controls if the declarant chooses. No other section of ORS Chapter 94 imposes a freestanding architectural-approval-authority requirement; the operative authority ultimately derives from the recorded declaration/CC&Rs as permitted by this section.",
+            "url": "https://oregon.public.law/statutes/ors_94.580",
+            "confidence": 0.78,
+            "governs_topic": "partial",
+            "regimes": [
+                "94"
+            ],
+            "sections": [
+                "94.580"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "94"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 45172,
+            "output_tokens": 1378,
+            "elapsed_secs": 319.7
+        },
+        {
+            "topic_key": "architectural/approval_authority",
+            "leg": "planned_community",
+            "leg_label": "Planned community",
+            "axis": "regime",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 94.580 (Declaration; recordation; contents)",
+            "notes": "ORS 94.580 lists the required contents of a planned community's declaration, including provisions restricting an owner's rights with respect to a lot, specifically 'the requirement for architectural controls, including but not limited to fencing, landscaping or choice of exterior colors and materials of structures to be placed on the common property or on a lot' and 'the requirement of review of any plans of any structure to be placed on the common property or a lot.' This is the ORS chapter 94 provision that establishes the statutory basis for an association's architectural approval authority, but the statute itself does not create a freestanding architectural review process \u2014 it requires that any such authority be established and defined within the declaration itself, so the statute governs the topic only by requiring/authorizing the declaration to grant approval authority rather than directly specifying an approval procedure or committee. No other ORS chapter 94 section (e.g., 94.630, the general 'Powers of association' section) more specifically or directly addresses architectural approval authority.",
+            "url": "https://oregon.public.law/statutes/ors_94.580",
+            "confidence": 0.72,
+            "governs_topic": "partial",
+            "regimes": [
+                "94"
+            ],
+            "sections": [
+                "94.580"
+            ],
+            "expected_regimes": [
+                "94"
+            ],
+            "stray_regimes": [],
+            "on_target": true,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 41731,
+            "output_tokens": 948,
+            "elapsed_secs": 17.9
+        },
+        {
+            "topic_key": "architectural/approval_authority",
+            "leg": "condominium",
+            "leg_label": "Condominium",
+            "axis": "regime",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 100.405 - Association of unit owners; powers; granting of interest in common elements; dispute resolution",
+            "notes": "ORS Chapter 100 (the Oregon Condominium Act) does not contain a dedicated statute establishing an 'architectural review committee' or requiring prior written approval for exterior/unit alterations, unlike some other states' condominium/HOA acts. The closest and most directly applicable provision is ORS 100.405, which is the general enabling statute for the 'association of unit owners' and enumerates its corporate powers, including the power to regulate the use, maintenance, repair, and appearance of the common elements and units. This section functions as the statutory root of authority from which a board's architectural approval power (typically detailed in the declaration/bylaws rather than the statute itself) derives, but it does not itself set out an architectural-approval procedure, standards, or timelines. Other sections in the chapter (e.g., 100.480, boundary-relocation provisions) touch on related but narrower topics (document access, unit boundary changes) and are less directly on point. No section of ORS chapter 100 was found that specifically governs 'architectural approval authority' as a distinct topic the way some other states' statutes do.",
+            "url": "https://oregon.public.law/statutes/ors_100.405",
+            "confidence": 0.45,
+            "governs_topic": "partial",
+            "regimes": [
+                "100"
+            ],
+            "sections": [
+                "100.405"
+            ],
+            "expected_regimes": [
+                "100"
+            ],
+            "stray_regimes": [],
+            "on_target": true,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 44865,
+            "output_tokens": 1495,
+            "elapsed_secs": 40.1
+        },
+        {
+            "topic_key": "assessments/regular_assessment_procedures",
+            "leg": "baseline",
+            "leg_label": "Unqualified (current behaviour)",
+            "axis": "regime",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 94.704 \u2013 Assessment and payment of common expenses (Oregon Planned Community Act)",
+            "notes": "ORS 94.704 is the core Planned Community Act provision establishing that (after the declarant's initial obligation ends) the board of directors assesses all common expenses against lots according to the allocations stated in the declaration, and governs assessment mechanics such as interest on delinquent assessments and board authority to compromise overdue amounts. It does not, however, impose any statutory percentage cap on annual assessment increases or a required owner ratification/veto vote on the budget; those matters are left to the declaration/bylaws. Oregon (unlike UCIOA states) has no general statutory member-vote trigger for adopting or rejecting the annual budget for planned communities, so this section addresses assessment authority/process but not increase-limit or budget-ratification-vote requirements, hence 'partial' rather than full coverage of the topic.",
+            "url": "https://oregon.public.law/statutes/ors_94.704",
+            "confidence": 0.72,
+            "governs_topic": "partial",
+            "regimes": [
+                "94"
+            ],
+            "sections": [
+                "94.704"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "94"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 45131,
+            "output_tokens": 1674,
+            "elapsed_secs": 29.1
+        },
+        {
+            "topic_key": "assessments/regular_assessment_procedures",
+            "leg": "planned_community",
+            "leg_label": "Planned community",
+            "axis": "regime",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 94.645 \u2014 Adoption of annual budget",
+            "notes": "ORS Chapter 94 (Oregon Planned Community Act) governs planned communities (not condominiums, which fall under ORS ch. 100). The chapter's index confirms a dedicated section, <cite index=\"23-4\">ORS 94.645 \u2014 Adoption of annual budget</cite>, sitting alongside related provisions such as <cite index=\"23-4\">ORS 94.630 \u2014 Powers of association</cite> and <cite index=\"23-4\">ORS 94.635 \u2014 Association bylaws</cite>. Under the association's general powers, the board may <cite index=\"19-1\">Adopt and amend budgets for revenues, expenditures and reserves, and collect assessments from owners for common expenses and the reserve account established under ORS 94.595</cite>, and bylaws must address <cite index=\"22-1\">The manner of collecting assessments from the owners</cite>. ORS 94.645 is the section specifically titled 'Adoption of annual budget,' making it the most directly applicable provision for regular assessment/budget procedures, though full text of 94.645 itself (covering ratification votes and any increase caps) could not be retrieved verbatim in this search session, so confidence is moderate rather than certain. Note: ORS 94.704 (Assessment and payment of common expenses) and ORS 94.630 (Powers of association) are closely related but are broader/declarant-payment-focused or general-powers provisions rather than the specific annual-budget-process section.",
+            "url": "https://oregon.public.law/statutes/ors_94.645",
+            "confidence": 0.7,
+            "governs_topic": "yes",
+            "regimes": [
+                "94"
+            ],
+            "sections": [
+                "94.645"
+            ],
+            "expected_regimes": [
+                "94"
+            ],
+            "stray_regimes": [],
+            "on_target": true,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 44889,
+            "output_tokens": 1559,
+            "elapsed_secs": 21.1
+        },
+        {
+            "topic_key": "assessments/regular_assessment_procedures",
+            "leg": "condominium",
+            "leg_label": "Condominium",
+            "axis": "regime",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 100.483 - Annual budget; distribution of budget summary to owners",
+            "notes": "ORS 100.483 requires the condominium association's board of directors to adopt a budget at least annually and provides for distribution of a budget summary to unit owners; the statute establishes the core annual regular-assessment budgeting authority and process under the Oregon Condominium Act. However, unlike UCIOA-model states, Oregon's condominium statute does not impose a percentage cap on assessment increases nor a mandatory owner ratification/veto vote on the adopted budget \u2014 Oregon is not a Uniform Common Interest Ownership Act state and owner budget ratification does not apply. Thus this section governs the assessment-adoption process but only partially covers the broader topic (no increase-percentage limit or member-vote trigger exists in ORS chapter 100).",
+            "url": "https://oregon.public.law/statutes/ors_100.483",
+            "confidence": 0.85,
+            "governs_topic": "partial",
+            "regimes": [
+                "100"
+            ],
+            "sections": [
+                "100.483"
+            ],
+            "expected_regimes": [
+                "100"
+            ],
+            "stray_regimes": [],
+            "on_target": true,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 47914,
+            "output_tokens": 932,
+            "elapsed_secs": 22
+        },
+        {
+            "topic_key": "election/candidate_eligibility",
+            "leg": "baseline",
+            "leg_label": "Unqualified (current behaviour)",
+            "axis": "regime",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 94.639 - Criteria for board of directors membership",
+            "notes": "ORS 94.639 provides the core eligibility criterion for HOA (planned community) board candidates in Oregon: 'Each member of the board of directors must be an individual and, except as provided in subsections (2) and (3) of this section, an owner or co-owner of a lot in the planned community.' It also exempts declarant-appointed directors from the ownership requirement and addresses documentation for entity/trustee representatives. This section is applied to Class I/II planned communities as well via ORS 94.572, which lists 94.639 among applicable provisions. The statute does not appear (from the retrieved text) to address felony convictions or director term limits, so it only partially covers the full 'candidate qualification and disqualification' topic \u2014 it governs the ownership-based eligibility criterion but not other possible disqualification grounds (e.g., criminal history), which may instead be left to each association's bylaws/declaration.",
+            "url": "https://oregon.public.law/statutes/ors_94.639",
+            "confidence": 0.75,
+            "governs_topic": "partial",
+            "regimes": [
+                "94"
+            ],
+            "sections": [
+                "94.639"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "94"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 49845,
+            "output_tokens": 819,
+            "elapsed_secs": 23.2
+        },
+        {
+            "topic_key": "election/candidate_eligibility",
+            "leg": "planned_community",
+            "leg_label": "Planned community",
+            "axis": "regime",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 94.639 - Criteria for board of directors membership",
+            "notes": "ORS 94.639 sets eligibility criteria for planned community board membership: directors generally must be an individual who is an owner or co-owner of a lot, with exceptions for declarant-appointed directors, and for representatives/officers/agents of entity owners or fiduciaries (executors, trustees, guardians, etc.) who can serve upon providing satisfactory documentation to the board. This is the ORS chapter 94 (Planned Community Act) provision governing who is qualified to serve as a director. It addresses ownership-based eligibility and entity/fiduciary representation, but does not address other possible disqualification grounds (e.g., felony convictions, delinquency, or term limits), so it only partially covers the full 'candidate qualification and disqualification' topic as described.",
+            "url": "https://oregon.public.law/statutes/ors_94.639",
+            "confidence": 0.75,
+            "governs_topic": "partial",
+            "regimes": [
+                "94"
+            ],
+            "sections": [
+                "94.639"
+            ],
+            "expected_regimes": [
+                "94"
+            ],
+            "stray_regimes": [],
+            "on_target": true,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 17643,
+            "output_tokens": 666,
+            "elapsed_secs": 21
+        },
+        {
+            "topic_key": "election/candidate_eligibility",
+            "leg": "condominium",
+            "leg_label": "Condominium",
+            "axis": "regime",
+            "model_answered": "claude-sonnet-5",
+            "citation": "ORS 100.416 - Criteria for board of directors membership",
+            "notes": "ORS 100.416 sets the core eligibility criteria for condominium board membership in Oregon: each director must generally be an individual who is an owner or co-owner of a unit, with specific exceptions for declarant-appointed directors, representatives of corporate/LLC/partnership unit owners, trustees, and court-appointed fiduciaries who must provide documentation of their qualifying status before election. This addresses basic candidate eligibility but does not address other common disqualification grounds seen in some other states (e.g., felony convictions, delinquent assessments, term limits), so coverage of the full 'candidate qualification and disqualification' topic is partial. ORS 94.639 is the parallel provision for planned communities under chapter 94, which was excluded per instructions.",
+            "url": "https://oregon.public.law/statutes/ors_100.416",
+            "confidence": 0.85,
+            "governs_topic": "partial",
+            "regimes": [
+                "100"
+            ],
+            "sections": [
+                "100.416"
+            ],
+            "expected_regimes": [
+                "100"
+            ],
+            "stray_regimes": [],
+            "on_target": true,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 44244,
+            "output_tokens": 1020,
+            "elapsed_secs": 31.6
+        }
+    ]
+}

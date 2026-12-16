@@ -1,0 +1,17 @@
+An election is only as defensible as the ballot procedure behind it. Ours should state in writing how ballots are issued, who is eligible to vote, how a ballot is returned, how voter identity is verified without exposing the vote itself, how challenges are decided, when and where counting occurs, and how long ballots are kept.
+
+In New Jersey, N.J.S.A. 45:22A-45.2 sets the framework. We must hold executive board elections under our {docs_abbrev}, bylaws, and validly adopted board rules, but only to the extent they do not conflict with the statute. If our documents set no interval, elections must be held at least every two years.
+
+The statute also regulates proxies and absentee ballots. Any proxy we use must carry a prominent notice stating three things: using the proxy is voluntary, the owner may revoke it any time before the proxy holder votes, and absentee ballots are available. We may not use proxies in a board election unless we also offer absentee ballots.
+
+{ifThenElse(num_homes >= 50, "Because we have 50 or more units, N.J.S.A. 45:22A-45.2(c) adds open-election rules. We may not bar a person holding a valid power of attorney or proxy from voting. Where our bylaws allow tenant participation, we may not bar a voting-eligible tenant from casting a unit's vote. At least 30 days before the meeting notice is mailed, we must notify every member in writing of the right to nominate themselves or another member in good standing. Subject to limited statutory exceptions, we may not refuse a nomination by a member in good standing made before ballots or proxies are mailed.", "Because we have fewer than 50 units, N.J.S.A. 45:22A-45.2(b) requires our election system to include five elements. These are election notice, the ability to nominate and vote for any member in good standing, an opportunity to review candidacy qualifications, ready access to information on when and how to vote, and the counting of ballots and verification of voter eligibility. All of these must be carried out in a non-fraudulent manner.")}
+
+Our documents add another layer. They may address who is eligible to vote, including whether delinquent owners lose voting rights. They may also set how many votes each {dwelling_type} carries and what quorum the election requires. Read the statute and our documents together before printing a single ballot.
+
+Sound practice is to protect ballot secrecy with a double-envelope system. The voter seals the marked ballot in an unmarked inner envelope, then places it inside a signed outer envelope. That lets inspectors verify eligibility without seeing how anyone voted.
+
+We should also adopt the procedure by board resolution well before the notice goes out. Appoint neutral inspectors who are not candidates or candidates' household members. Publish deadlines and delivery methods in the notice, count in open session, and record the tally in the minutes.
+
+The common failures are avoidable: ballots that reveal the voter, closed-door counting, materials discarded too soon, and inconsistent treatment of late, unsigned, or disputed returns. Decide those cases in advance and apply the same rule to every ballot.
+
+Retain ballots, envelopes, proxies, voter lists, and tally sheets as association records for at least the period our documents require, and longer if a challenge is pending. Election rules change often, so confirm the current requirements for {state_abbr} with counsel or our manager before each annual meeting notice is mailed.

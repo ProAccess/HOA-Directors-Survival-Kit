@@ -1,0 +1,34 @@
+{
+    "records": [
+        {
+            "record_id": "evidence:election/quorum:deferred:0",
+            "record_stage": "evidence",
+            "context_key": "",
+            "source_index": 0,
+            "entity": {
+                "topic_key": "election/quorum"
+            },
+            "decision": "deferred"
+        }
+    ],
+    "draft_plan": {
+        "planned": 0,
+        "skipped_current": 1,
+        "skipped_no_source": 34,
+        "drafted": 0,
+        "only_missing": true
+    },
+    "jurisdiction": "test/draftskip",
+    "level": "system",
+    "category": "election",
+    "status": "running",
+    "record_count": 1,
+    "completed_count": 0,
+    "total_count": 35,
+    "current_activity": {
+        "stage": "evidence",
+        "topic_key": "election/timeline",
+        "category": "election"
+    },
+    "updated_at": "2026-10-14T15:43:22-07:00"
+}

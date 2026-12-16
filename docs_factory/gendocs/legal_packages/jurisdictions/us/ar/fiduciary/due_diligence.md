@@ -1,0 +1,7 @@
+Due diligence is the work before the vote: identify what we do not know, get it from a competent source, and weigh realistic alternatives.
+
+Scale the effort to the stakes. A roof replacement, insurance placement, or construction-defect claim warrants competitive proposals, a written scope, and, for technical or legal questions, a qualified opinion. Routine landscaping does not.
+
+{ifThenElse(incorporated, "Under Ark. Code Ann. §§ 4-33-830 and 4-33-842, directors and officers may rely", "Although Ark. Code Ann. §§ 4-33-830 and 4-33-842 govern incorporated associations, we follow their standard: directors and officers may rely")} on information and reports from officers or employees they reasonably believe reliable and competent. They may also rely on counsel, accountants, engineers, or reserve analysts for matters within their professional competence. Directors may also rely on board committees they reasonably believe merit confidence. Reliance is not in good faith when we know something that makes it unwarranted, so we never ignore contrary information.
+
+Minutes showing the information before us, the alternatives weighed, and the reasons for our choice turn diligence into protection. Confirm any bidding requirements in our {docs_abbrev}.

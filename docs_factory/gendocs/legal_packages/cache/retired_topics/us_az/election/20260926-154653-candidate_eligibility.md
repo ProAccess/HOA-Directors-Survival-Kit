@@ -1,0 +1,7 @@
+Publish candidate qualifications before nominations open, and apply them uniformly. Qualifications adopted or reinterpreted after the names are known invite the accusation that the board is managing the outcome, which is corrosive even when untrue.
+
+Eligibility comes from our {docs_abbrev} and bylaws, which may require that a candidate be an owner of record, be current on assessments, or limit the board to one director per {dwelling_type}. Read any such qualification together with the Arizona statutes that govern association elections and voting, because our documents cannot be enforced in a way that conflicts with those statutes. When the language in our documents is ambiguous, resolve the ambiguity in favor of letting the owner run and letting the members decide.
+
+Handle disqualification carefully. Notify the candidate in writing, identify the specific provision relied on, and give a real opportunity to cure where cure is possible, such as paying a delinquent balance before ballots are prepared. Record the decision, its basis, and the date in the minutes.
+
+Before rejecting any nomination, confirm the current statutory requirements and consult counsel if the call is close. Removing a name from the ballot is among the most litigated acts a board can take, and an election conducted with a wrongly excluded candidate can be challenged after the fact — a far costlier outcome than a contested race we simply run fairly.

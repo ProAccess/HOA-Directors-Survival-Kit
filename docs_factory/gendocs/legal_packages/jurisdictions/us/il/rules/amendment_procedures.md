@@ -1,0 +1,15 @@
+Adopting, amending, or repealing an operating rule is a defined process, and skipping a step is the most common reason a rule proves unenforceable when someone finally challenges it. The same notice-comment-vote sequence applies whether we are creating a rule, revising one, or striking one from the books.
+
+*Confirm authority first.* Our {docs_abbrev} and bylaws determine which subjects the board may regulate by rule. A rule addressing a subject reserved to the recorded {docs_abbrev} cannot be adopted by board action, no matter how the vote goes. That change requires an amendment with the owner approval our documents specify. A valid rule must also be consistent with our governing documents and applicable law, be reasonably related to a legitimate association purpose, and be applied uniformly to similarly situated owners. {ifThen(hasText(assn_type, "condo"), "Because ours is a condominium, the Illinois Condominium Property Act may supply additional requirements, so confirm them with counsel. ")}
+
+*Be careful with sensitive subjects.* As a best practice, have counsel review any proposed rule touching speech, signage, flags, religious displays, or assembly before the board votes. Federal and state protections in these areas change, and a rule that overreaches invites a dispute.
+
+*Follow the adoption procedure.* Act only at a properly noticed board meeting. The Illinois Common Interest Community Association Act requires the board to notify members of every board meeting at least 48 hours in advance. Notice may go by a prescribed delivery method or be posted in conspicuous common-area locations. As a best practice, circulate the proposed rule text well before the vote, invite written comment, and set aside time for owner comment at the meeting.
+
+Adoption is not necessarily final on the night of the vote. Under the Act, 20% of the membership may call a special membership meeting. A special meeting requires notice 10 to 30 days in advance, and 20% of the membership is a quorum unless our community instruments set a lower figure. Owners unhappy with a new rule could use that route, so build support before the vote.
+
+*Handle the mechanics.* {ifThenElse(incorporated, "As an incorporated association, we", "We")} should confirm a board quorum, take a recorded vote, and record the rule's exact text, the vote tally, and the effective date in the minutes. A rule that lives only in an email blast or a newsletter is difficult to defend.
+
+*Then make the rule usable.* State the effective date, apply the rule prospectively rather than to past conduct, and deliver the adopted rule to all owners. Under the Act, rules governing the use of units or common areas bind tenants and are treated as part of every lease. Ask owners who lease to pass changes along to their tenants. The Act also requires the board to make our rules available to prospective purchasers on request at resale. For that reason, maintain one current, consolidated rule set rather than a stack of amendments.
+
+Keep the full adoption record together: the proposed text, the notices sent, the comments received, and the vote.

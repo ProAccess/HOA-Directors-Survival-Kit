@@ -14,8 +14,7 @@ This document tests various types of template expressions to verify error detect
 
 ## Error Cases (Should be flagged)
 
-### 1. Legacy IF Syntax (Old format - should error)
-{IF {assn_type}= "Planned Development" "This is legacy syntax" ""}
+### 1. Legacy IF Syntax (Old format - should error){IF {assn_type}= "Planned Development" "This is legacy syntax" ""}
 
 ### 2. Undefined Variable
 {this_variable_does_not_exist}

@@ -1,0 +1,9 @@
+The duty of loyalty is simple to state and easy to breach inadvertently: put the association's interests ahead of our own. It applies to every director, however good their motives.
+
+Conflicts arise more often than boards expect. A director has an interest to disclose when the director's company bids on our work, a relative seeks a contract, the director has a claim against the association or is delinquent while the board sets collection policy, or a proposed rule affects the director's home differently.
+
+Disclose first, then abstain from discussion and voting wherever impartiality could reasonably be questioned. Record both in the minutes.
+
+{ifThenElse(incorporated, "Under N.J.S.A. 15A:6-8, a transaction with an interested director cannot be voided solely because of that interest if two conditions are met. First, it must be fair and reasonable to the association when approved. Second, after disclosure, it must be approved by a majority of the disinterested directors (even if fewer than a quorum), by unanimous written consent including at least one disinterested director, or by the members.", "Although N.J.S.A. 15A:6-8 governs nonprofit corporations, its standard is sound practice for us: approve an interested transaction only after full disclosure, only if it is fair and reasonable to the association, and only by a majority of the disinterested directors.")}
+
+Confidential information learned as a director is not ours to use or repeat. Association funds, property, and staff time serve association purposes only. Check our governing documents for any stricter conflict-of-interest procedure.

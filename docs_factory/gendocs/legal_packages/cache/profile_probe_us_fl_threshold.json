@@ -1,0 +1,283 @@
+{
+    "generated_at": "2026-09-13T11:47:54-07:00",
+    "jurisdiction": "us/fl",
+    "set": "threshold",
+    "axis": "threshold",
+    "model": "claude-sonnet-5",
+    "results": [
+        {
+            "topic_key": "disclosures/general_disclosures",
+            "leg": "baseline",
+            "leg_label": "Unqualified (current behaviour)",
+            "axis": "threshold",
+            "model_answered": "claude-sonnet-5",
+            "citation": "Fla. Stat. \u00a7 720.303 (Association powers and duties; meetings of board; official records; budgets; financial reporting)",
+            "notes": "Florida Statutes \u00a7720.303 is the central HOA governance statute that imposes the state's general disclosure duties. Subsection (4) requires associations to maintain and make available official records including financial and accounting records, contracts, meeting minutes, and membership rosters. Subsection (5) sets the deadline for responding to a member's written records request: <cite index=\"10-1\">the official records must be maintained within this state for at least 7 years and be made available to a parcel owner for inspection or photocopying within 45 miles of the community or within the county in which the association is located within 10 business days after receipt by the board or its designee of a written request from the parcel owner.</cite> Subsection (7) sets the annual financial-reporting deadline: <cite index=\"2-3\">Within 90 days after the end of the fiscal year, or annually on the date provided in the bylaws, the association shall prepare and complete, or contract with a third party for the preparation and completion of, a financial report for the preceding fiscal year.</cite> The tier of report required (cash receipts/expenditures report, compiled, reviewed, or audited statement) depends on annual revenue, as summarized by secondary sources discussing \u00a7720.303(7). This section does not include point-of-sale/resale disclosures, which are covered elsewhere in Chapter 720.",
+            "url": "https://www.flsenate.gov/laws/statutes/2025/720.303",
+            "confidence": 0.9,
+            "regimes": [
+                "720"
+            ],
+            "sections": [
+                "720.303"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "720"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 19968,
+            "output_tokens": 877,
+            "elapsed_secs": 13.7
+        },
+        {
+            "topic_key": "disclosures/general_disclosures",
+            "leg": "small_low",
+            "leg_label": "24 parcels, $90k revenue",
+            "axis": "threshold",
+            "model_answered": "claude-sonnet-5",
+            "citation": "Fla. Stat. \u00a7 720.303(7)(b)1. (2025)",
+            "notes": "Fla. Stat. \u00a7 720.303(7) governs annual financial reporting/disclosure to HOA members. Subsection (7) requires that within 90 days after fiscal year end the association prepare a financial report, and within 21 days after completion (but no later than 120 days after fiscal year end) provide each member a copy or written notice of availability at no charge. The level of report required is tiered by total annual revenue: subsection (7)(b)1 specifically provides that 'An association with total annual revenues of less than $150,000 shall prepare a report of cash receipts and expenditures' (see indices 10-5, 11-5, 13-2). With $90,000 in annual revenue, this association falls squarely under the sub-$150,000 tier, so (7)(b)1 is the specific disclosure/reporting rule that governs it (as opposed to the compiled/reviewed/audited statement tiers in (7)(a) that apply at $150,000+ revenue). Prior versions of the statute also contained a parallel exemption allowing associations with fewer than 50 parcels to use the cash receipts/expenditures report regardless of revenue, reinforcing that this 24-parcel association falls under the simplified reporting standard either way. The broader subsection (5) time limits (10 business days for records requests) and (6) budget notice requirements are related but the most directly on-point provision for the 'annual financial report to members' disclosure obligation at this revenue level is (7)(b)1.",
+            "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.303",
+            "confidence": 0.9,
+            "regimes": [
+                "720"
+            ],
+            "sections": [
+                "720.303(7)(b)"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "720"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 23022,
+            "output_tokens": 1204,
+            "elapsed_secs": 15.9
+        },
+        {
+            "topic_key": "disclosures/general_disclosures",
+            "leg": "small_high",
+            "leg_label": "24 parcels, $900k revenue",
+            "axis": "threshold",
+            "model_answered": "claude-sonnet-5",
+            "citation": "Fla. Stat. \u00a7 720.303(7) (2025)",
+            "notes": "Fla. Stat. \u00a7 720.303(7) governs the association's annual financial reporting disclosure obligations to members, including the timing (within 90 days after fiscal year end, or per bylaws) and the revenue-based tiers dictating the level of scrutiny required. The statute provides: 'An association with total annual revenues of $500,000 or more shall prepare audited financial statements.' Since the association here has $900,000 in total annual revenues (above the $500,000 threshold), it falls into the top tier requiring a full audited financial statement rather than a compilation, review, or simple cash receipts/expenditures report \u2014 the tiers being $150,000-$300,000 (compiled), $300,000-$500,000 (reviewed), and $500,000+ (audited), with under $150,000 requiring only a report of cash receipts and expenditures. Section 720.303 also contains the association's broader disclosure duties (budget delivery/notice under (6), member inspection of official records under (5), and financial report delivery deadlines under (7): members must receive a copy or notice of availability within 21 days after completion of the report and no later than 120 days after fiscal year end). No parcel-count-based exemption applies to this specific $900,000-revenue association under the statute as retrieved; the governing threshold is purely revenue-based per (7)(a). The 24-parcel count does not independently alter the applicable disclosure section for financial reporting.",
+            "url": "https://www.flsenate.gov/laws/statutes/2025/720.303",
+            "confidence": 0.9,
+            "regimes": [
+                "720"
+            ],
+            "sections": [
+                "720.303(7)"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "720"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 22775,
+            "output_tokens": 997,
+            "elapsed_secs": 13.1
+        },
+        {
+            "topic_key": "disclosures/general_disclosures",
+            "leg": "large_low",
+            "leg_label": "600 parcels, $120k revenue",
+            "axis": "threshold",
+            "model_answered": "claude-sonnet-5",
+            "citation": "Fla. Stat. \u00a7 720.303(7) (2025)",
+            "notes": "Fla. Stat. \u00a7 720.303(7) is the general disclosure/financial-reporting provision for Chapter 720 homeowners' associations. It requires the association to prepare, within 90 days after fiscal year-end (or on the date set in the bylaws), an annual financial report and to provide each member either a copy or written notice that a copy is available on request at no charge (see 2003-era text, index 1, and the 2025 statute at index 6). The statute sets revenue-based tiers for the level of report required: associations with total annual revenues under $150,000 (as here, $120,000) need only prepare a 'report of cash receipts and expenditures, cash basis' rather than compiled, reviewed, or audited statements \u2014 sources summarizing the current tiers (indices 9, 13, 17) confirm the <150,000 tier requires only a cash receipts/expenditures report. A separate parcel-count exception exists: associations with 1,000 or more parcels must obtain audited statements regardless of revenue (index 18), but that threshold does not apply here since the association has 600 parcels. Thus 720.303(7)'s <$150,000-revenue tier (cash receipts/expenditures report) governs this 600-parcel, $120,000-revenue association. Section 720.303 as a whole (esp. subsections (4)-(5) on official records/inspection and (7) on financial reporting) is the primary source of general HOA disclosure obligations under Chapter 720; resale-specific disclosures under \u00a7720.401 are excluded per the task scope.",
+            "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.303",
+            "confidence": 0.9,
+            "regimes": [
+                "720"
+            ],
+            "sections": [
+                "720.303(7)"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "720"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 21092,
+            "output_tokens": 987,
+            "elapsed_secs": 13.5
+        },
+        {
+            "topic_key": "disclosures/general_disclosures",
+            "leg": "large_high",
+            "leg_label": "600 parcels, $2.4M revenue",
+            "axis": "threshold",
+            "model_answered": "claude-sonnet-5",
+            "citation": "Fla. Stat. \u00a7 720.303(7)(a)3 (2025) \u2014 An association with total annual revenues of $500,000 or more shall prepare audited financial statements.",
+            "notes": "This HOA has 600 parcels and $2,400,000 in total annual revenue. Under Fla. Stat. \u00a7 720.303(7), the level of required financial reporting is tiered by revenue (and, separately, by parcel count of 1,000 or more). Because annual revenue is $500,000 or more, the association falls squarely within the audited-financial-statement tier under \u00a7 720.303(7)(a)3, regardless of the parcel-count rule in \u00a7 720.303(7)(a)4 (which applies only at 1,000+ parcels and is not triggered here). Section 720.303 also sets the broader disclosure framework for HOAs \u2014 including delivery of the annual financial report to members (or notice of its availability) within 21 days after completion but no later than 120 days after fiscal year end, official records inspection rights, and required budget/insurance/meeting disclosures \u2014 making it the single most directly applicable statute for general HOA disclosure obligations in Florida for an association of this size and revenue.",
+            "url": "https://m.flsenate.gov/statutes/720.303",
+            "confidence": 0.9,
+            "regimes": [
+                "000",
+                "500",
+                "720"
+            ],
+            "sections": [
+                "000",
+                "500",
+                "720.303(7)(a)"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "000",
+                "500",
+                "720"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 23011,
+            "output_tokens": 901,
+            "elapsed_secs": 17.2
+        },
+        {
+            "topic_key": "reserves/study_requirement",
+            "leg": "baseline",
+            "leg_label": "Unqualified (current behaviour)",
+            "axis": "threshold",
+            "model_answered": "claude-sonnet-5",
+            "citation": "Fla. Stat. \u00a7 720.303(6) (2025)",
+            "notes": "Florida's Homeowners' Association Act (Chapter 720) does NOT impose a mandatory reserve-study frequency or scope requirement on HOAs \u2014 that stricter mandate (the 'Structural Integrity Reserve Study,' repeated at least every 10 years) applies only to condominiums and cooperatives under Fla. Stat. \u00a7 718.112(2)(g) (and the parallel Chapter 719 cooperative provision), which by their terms exclude Chapter 720 associations. For HOAs, reserves are voluntary unless established by the developer, governing documents, or membership vote; once 'statutory' reserves exist, \u00a7 720.303(6) is the section that governs how those reserve accounts must be calculated (using a formula based on each asset's estimated useful life and replacement cost), disclosed in the budget, funded/waived by member vote, and spent \u2014 but it does not itself require a periodic professional 'reserve study' with a specified frequency, inspection scope, or preparer qualifications. Because no true 'study requirement' section exists for Ch. 720 HOAs, \u00a7 720.303(6) is reported as the closest and most directly applicable governing provision; confidence is moderated to reflect that this section regulates reserve accounts generally rather than mandating a reserve study per se.",
+            "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.303",
+            "confidence": 0.55,
+            "regimes": [
+                "720"
+            ],
+            "sections": [
+                "720.303(6)"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "720"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 48826,
+            "output_tokens": 1321,
+            "elapsed_secs": 17.3
+        },
+        {
+            "topic_key": "reserves/study_requirement",
+            "leg": "small_low",
+            "leg_label": "24 parcels, $90k revenue",
+            "axis": "threshold",
+            "model_answered": "claude-sonnet-5",
+            "citation": "Fla. Stat. \u00a7 720.303(6) (2025)",
+            "notes": "Chapter 720 (Florida Homeowners' Associations Act) contains no mandatory reserve-study requirement or parcel-count/revenue threshold analogous to the condominium SIRS rule. Reserve studies are not required at all for Ch. 720 HOAs regardless of size; the applicable statute is 720.303(6), which governs reserve account establishment, funding calculation (based on estimated remaining useful life and replacement cost of components), and waiver procedures IF an association's reserves have been established by the developer or by a majority membership vote. Multiple sources confirm 'Florida law does not mandate reserve studies for HOAs' and 'HOAs governed by Chapter 720 are exempt' from the structural integrity reserve study (SIRS) requirement in \u00a7 718.112(2)(g), which applies only to condominiums/cooperatives with buildings three or more habitable stories, not to HOAs by parcel count or revenue. Because there is no parcel-count or revenue-based exemption/threshold specific to this topic in Chapter 720, 720.303(6) is the closest and most directly applicable codified provision governing reserve funding/study-related disclosures for a 24-parcel, $90,000-revenue Florida HOA.",
+            "url": "https://www.flsenate.gov/Laws/Statutes/2025/720.303",
+            "confidence": 0.75,
+            "regimes": [
+                "720"
+            ],
+            "sections": [
+                "720.303(6)"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "720"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 47861,
+            "output_tokens": 1275,
+            "elapsed_secs": 16.5
+        },
+        {
+            "topic_key": "reserves/study_requirement",
+            "leg": "small_high",
+            "leg_label": "24 parcels, $900k revenue",
+            "axis": "threshold",
+            "model_answered": "claude-sonnet-5",
+            "citation": "",
+            "notes": "Florida Chapter 720 (Homeowners' Association Act) contains no statute mandating a reserve study (frequency, scope, or inspection cadence) for HOAs of any parcel count or revenue level. Multiple sources confirm: 'Florida law does not mandate reserve studies for HOAs' and 'There is no statutory requirement that an HOA hire a reserve study' (propfusion.com). Another source states plainly: 'In Florida, there is no statutory mandate under statues 718, 719, 720 ... that necessitates a reserve study' (stonebldg.com). A specialized HOA-reserve resource likewise concludes there is 'No statutory study cycle for Ch. 720 HOAs' (effortlesshoa.com). The mandatory Structural Integrity Reserve Study (SIRS) requirement with a 10-year cycle applies only to condominium/cooperative buildings three or more habitable stories under Fla. Stat. \u00a7718.112(2)(g) and \u00a7553.899 \u2014 not to homeowners' associations under Chapter 720, and it is not triggered by parcel count or revenue thresholds. The only related HOA provision is Fla. Stat. \u00a7720.303(6), which governs how already-established reserve accounts must be calculated, disclosed in the budget, and used, and how members may waive/reduce them by vote \u2014 but it does not require conducting a reserve study or set any inspection frequency or scope. Since the specific topic (mandatory reserve study frequency/scope) has no governing statute for Florida HOAs, source_found is reported as 'no.' If the requester intends the related reserve-funding disclosure statute instead, that is Fla. Stat. \u00a7720.303(6) (https://www.flsenate.gov/Laws/Statutes/2025/720.303).",
+            "url": "",
+            "confidence": 0.9,
+            "regimes": [],
+            "sections": [],
+            "expected_regimes": [],
+            "stray_regimes": [],
+            "on_target": null,
+            "verified": null,
+            "search_error": "",
+            "input_tokens": 45971,
+            "output_tokens": 1416,
+            "elapsed_secs": 18.6
+        },
+        {
+            "topic_key": "reserves/study_requirement",
+            "leg": "large_low",
+            "leg_label": "600 parcels, $120k revenue",
+            "axis": "threshold",
+            "model_answered": "claude-sonnet-5",
+            "citation": "Fla. Stat. \u00a7 720.303(6) (2024)",
+            "notes": "Florida Chapter 720 (Homeowners' Associations Act) contains no statutory mandate for a periodic 'reserve study' for HOAs, regardless of parcel count or revenue. The applicable governing provision is Fla. Stat. \u00a7 720.303(6), which sets rules for how reserve accounts (once established by the developer or by a majority membership vote) must be budgeted, disclosed, and used, and allows annual member votes to waive or reduce reserve funding. This is distinct from the mandatory 'Structural Integrity Reserve Study' (SIRS) regime, which applies only to condominiums/cooperatives under Chapter 718/719 for buildings three or more stories tall and explicitly does not apply to Chapter 720 homeowners' associations. No parcel-count or revenue-based threshold triggers a reserve-study requirement under Chapter 720; a 600-parcel/$120,000-revenue HOA is treated the same as any other Chapter 720 association \u2014 reserves and any related study are optional unless established by the developer or approved by a majority vote of the total voting interests.",
+            "url": "https://www.flsenate.gov/laws/statutes/2024/720.303",
+            "confidence": 0.85,
+            "regimes": [
+                "720"
+            ],
+            "sections": [
+                "720.303(6)"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "720"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 21479,
+            "output_tokens": 965,
+            "elapsed_secs": 14.8
+        },
+        {
+            "topic_key": "reserves/study_requirement",
+            "leg": "large_high",
+            "leg_label": "600 parcels, $2.4M revenue",
+            "axis": "threshold",
+            "model_answered": "claude-sonnet-5",
+            "citation": "Fla. Stat. \u00a7 720.303(6) (2025) \u2014 Florida Homeowners' Association Act; the Act does not mandate a reserve study for HOAs of any size (contrast with Fla. Stat. \u00a7 718.112(2) SIRS requirements for condominiums under Chapter 718). Section 720.303(6) is the governing provision once reserve accounts are established (by developer, governing documents, or member vote), setting rules for reserve account budgeting, disclosure, and use \u2014 but it does not impose a mandatory periodic reserve-study requirement or a parcel-count/revenue threshold triggering one for HOAs.",
+            "notes": "Florida law does NOT require a reserve study for HOAs under Chapter 720, regardless of parcel count or revenue. This differs from Chapter 718 condominiums, which have a Structural Integrity Reserve Study (SIRS) mandate for buildings three stories or higher (Fla. Stat. 718.112). Section 720.303(6) is the closest governing provision \u2014 it regulates reserve accounts once they are established (developer-created, required by governing documents, or member-voted), covering funding, disclosure, and permissible use, but it does not itself require a periodic 'reserve study.' No exemption/threshold analysis applies because no mandatory study exists in the first place for HOAs of any size under current Florida law.",
+            "url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0720/Sections/0720.303.html",
+            "confidence": 0.75,
+            "regimes": [
+                "718",
+                "720"
+            ],
+            "sections": [
+                "718",
+                "718.112(2)",
+                "720.303(6)"
+            ],
+            "expected_regimes": [],
+            "stray_regimes": [
+                "718",
+                "720"
+            ],
+            "on_target": null,
+            "verified": true,
+            "search_error": "",
+            "input_tokens": 44335,
+            "output_tokens": 1648,
+            "elapsed_secs": 26.1
+        }
+    ]
+}

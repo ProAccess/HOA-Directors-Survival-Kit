@@ -1,0 +1,12 @@
+A special assessment is a significant event for our members, and the board should treat it as one. The notice should state the purpose, the total amount, how each owner's share was calculated, the payment schedule, the authority for the levy, and whether owners have a say in approving it.
+
+*Do the threshold analysis first.* Before announcing anything, the board should find out whether it can levy the amount on its own or whether owners must have an opportunity to ratify it. Two sources control:
+
+- *Connecticut law.* Conn. Gen. Stat. § 47-261e governs both budgets and special assessments. Its budget procedure shows how owner ratification works in Connecticut. The board adopts a proposal and sends every owner a summary within 30 days. It then sets a meeting or ballot vote 10 to 60 days later. The proposal takes effect unless a majority of *all* unit owners (or a larger number set by our declaration) votes to reject it. A missing quorum does not change the result. Before proceeding, the board should review the current full text of the section's special assessment provisions. Check whether they apply this ratification process, whether they set a threshold below which the board may act alone, and what procedure applies in an emergency.
+- *Our {docs_abbrev}.* Our declaration may set a different rejection threshold or its own dollar or percentage limits on assessments. It may also require an owner vote in situations where the statute would not.
+
+Record the analysis in the minutes. Where our documents and the statute differ, follow the more restrictive requirement unless counsel advises otherwise.
+
+*Explain why reserves are not covering it.* Every proposed budget summary we send owners must state the amount of our reserves and how they are calculated and funded. Members will naturally compare the assessment against those figures. A clear answer does more to preserve confidence than procedural correctness alone. The reason might be an unanticipated failure, an uninsured loss, or a shortfall the board has already begun correcting.
+
+*Keep the supporting material.* Save the bids, engineering reports, insurance correspondence, the threshold analysis, and the board's deliberations. If the assessment is later challenged, that file is our defense.

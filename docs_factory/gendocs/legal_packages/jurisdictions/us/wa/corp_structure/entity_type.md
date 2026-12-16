@@ -1,0 +1,5 @@
+{formal_name}, known to us as {assn_name}, is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. Under RCW 64.90.400(3), a Washington unit owners association must have a board and be organized as a for-profit or nonprofit corporation or a limited liability company. {ifThenElse(incorporated, "We are incorporated, so our governing documents and Washington's entity statutes shape how we operate. Where those statutes conflict with chapter 64.90 RCW, chapter 64.90 controls (RCW 64.90.400(4)).", "Our records do not show that we are incorporated, so the board should promptly confirm our entity status with counsel and complete any required filing.")}
+
+Our {num_directors} directors act only as a board, in properly noticed meetings, and place the association's interests above personal preferences.
+
+As best practice, we {ifThen(incorporated, "file required annual reports, maintain a registered agent, ")}keep accurate minutes, hold funds in accounts titled to the association, and sign contracts in the association's name.

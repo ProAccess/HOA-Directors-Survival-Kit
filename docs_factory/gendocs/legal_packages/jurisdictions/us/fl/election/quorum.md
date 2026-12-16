@@ -1,0 +1,13 @@
+Quorum is the minimum owner participation required before our membership can act. At the annual meeting, we track two things: quorum for general member business, and the participation needed for a valid director election.
+
+{ifThenElse(hasText(assn_type, "ondominium"), "For general member business, quorum is a majority of the total voting interests unless our bylaws set a lower number (Fla. Stat. § 718.112(2)(b)). Limited and general proxies count toward quorum. However, no proxy may be used to elect directors. Owners elect directors by written ballot or voting machine.", ifThenElse(hasText(assn_type, "ooperative"), "For general member business, quorum is a majority of the total voting interests unless our bylaws set a lower number (Fla. Stat. § 719.106(1)(b)).", "For general member business, quorum is 30 percent of the total voting interests unless our bylaws set a lower number. Once quorum is reached, member decisions generally require a majority of the voting interests present in person or by proxy (Fla. Stat. § 720.306(1)(a))."))}
+
+{ifThenElse(hasText(assn_type, "ondominium"), "Director elections are measured differently. An election is valid only if at least 20 percent of eligible voters cast a ballot (Fla. Stat. § 718.112(2)(d)). A meeting can therefore produce a valid election and still lack quorum for other business, or the reverse. We announce and record each result separately.", ifThenElse(hasText(assn_type, "ooperative"), "Director elections follow the procedures in Fla. Stat. § 719.106(1) and our bylaws. The election result and quorum for other business can come out differently, so we announce and record each separately.", "Chapter 720 does not set a separate turnout floor for director elections. Elections follow the procedures in our governing documents, and directors are elected by a plurality of the votes cast (Fla. Stat. § 720.306(9)). We confirm and announce quorum before the meeting proceeds to ballots."))}
+
+When an owner's voting rights are suspended for delinquency, Florida law removes those suspended voting interests from the total used to calculate quorum and voting thresholds. Before the meeting, the secretary or manager confirms the eligible-voter roster with suspensions applied, so we use the correct denominator.
+
+Practical steps for our board:
+- Fix the number of eligible voting interests and the quorum number before notices go out.
+- Check in members, proxies, and ballots at the door, and keep a running tally.
+- Announce whether quorum exists before business begins.
+- Record in the minutes the total eligible voting interests, the number present in person and by proxy, and the number of election ballots received.

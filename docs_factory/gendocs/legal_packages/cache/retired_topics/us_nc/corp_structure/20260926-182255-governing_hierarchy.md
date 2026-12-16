@@ -1,0 +1,3 @@
+Our governing framework is a hierarchy of authority, applied in this order of precedence: North Carolina law first, then our recorded {docs_name}, then {ifThen(incorporated, "our articles of incorporation, then ")}our bylaws, and finally our operating rules. A provision lower on that list cannot override one above it.
+
+In practice, we cannot solve a {docs_abbrev} problem by adopting a rule. State law bars the board from amending the declaration on its own (G.S. {ifThenElse(hasText(assn_type, "condo"), "47C-3-103(b)", "47F-3-103(b)")}). If a restriction we want conflicts with our {docs_name}, the remedy is an amendment approved by the owner vote our documents require. Rules fill gaps and add procedural detail. They do not rewrite recorded covenants.

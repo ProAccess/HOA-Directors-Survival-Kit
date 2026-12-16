@@ -1,0 +1,12 @@
+{
+    "enforcement/fine_schedule": {
+        "sources_signature": "5d4c2b1c6e9b639bcb7a7829a9ea0d09536b6e5f4adb1427f684b2f20ef82ff1",
+        "approved_at": "2026-10-09T20:29:54-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    }
+}

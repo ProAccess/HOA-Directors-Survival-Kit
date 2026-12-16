@@ -1,0 +1,11 @@
+Virtual and hybrid meetings are workable in Colorado if they meet the same CCIOA requirements as in-person meetings. {ifThenElse(incorporated, "Because we are a nonprofit corporation, C.R.S. § 7-127-108 allows members to participate in, or the entire meeting to be conducted through, any means of communication that lets all participants hear each other, unless our bylaws provide otherwise. A member participating this way is deemed present in person.", "C.R.S. § 7-127-108 authorizes remote member participation only for nonprofit corporations, so as an unincorporated association, our authority must come from our {docs_abbrev} and bylaws.")} Confirm that our {docs_abbrev} and bylaws do not prohibit either format. Also check what they say about remote director participation, since § 7-127-108 addresses members only.
+
+Notice rules don't change. Under C.R.S. § 38-33.3-308(1), notice of owner meetings must be hand-delivered or mailed 10 to 50 days in advance and posted conspicuously where practicable. It must state the time, place, and agenda items. We must also email notice to owners who request it (§ 38-33.3-308(2)(b)).
+
+For a virtual meeting, treat the link or dial-in number and access instructions as the "place." For a hybrid meeting, give both the physical location and the electronic access information.
+
+Under § 38-33.3-308(2.5), owners may speak on an issue before the board votes on it, so remote attendees need a real way to be heard. Assign someone other than the chair to monitor the electronic channel. Decide in advance how participants will be identified, how quorum will be confirmed, how votes will be taken and recorded in the minutes, and what happens if the connection drops.
+
+Executive session remains limited to the matters listed in § 38-33.3-308(4). Hold it on a separate channel owners cannot access.
+
+Finally, decide deliberately whether to record meetings. Recordings create retention and privacy obligations, so announce the decision at the start of each meeting and apply it consistently.

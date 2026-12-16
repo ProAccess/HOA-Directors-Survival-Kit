@@ -1,0 +1,24 @@
+Oregon law ties our recurring disclosure duties closely to how we keep and share association records. Under ORS {ifThenElse(hasText(lowerCase(assn_type), "condo"), "100.480", "94.670")}, our association must keep its records within Oregon for at least the retention period set in ORS 65.771 or other applicable law, subject to limited exceptions listed in the statute. {ifThenElse(yearsSince(yr_assn) > 2, "", "These include the documents, information, and records the declarant (developer) delivered to us at turnover. ")}The same section also covers our annual financial statement, review of that statement by a certified public accountant (CPA), and each owner's right to examine our records.
+
+To meet these obligations, the board should:
+
+- Keep all association records in Oregon and retain each record for its required period{ifThenElse(hasText(lowerCase(assn_type), "condo"), "", ". Keep proxies and ballots for one year after the vote is determined, and keep any documents described in ORS 94.616(3)(o) permanently")}.
+- {ifThenElse(hasText(lowerCase(assn_type), "condo"), "As a best practice, deposit", "Deposit")} all assessments in a separate Oregon bank account in the association's name, and pay all association expenses from that account.
+- {ifThenElse(hasText(lowerCase(assn_type), "condo"), "Prepare an annual financial statement and deliver it to owners as ORS 100.480 requires. Confirm the current deadline and content with counsel before each fiscal year-end", "Within 90 days after fiscal year-end, prepare an annual financial statement consisting of a balance sheet and an income and expense statement. Distribute a copy to every owner and to any lot mortgagee who requests one in writing")}.
+- Arrange a CPA review when the statute requires it. {ifThenElse(hasText(lowerCase(assn_type), "condo"), "Confirm the current review thresholds and deadlines with counsel before each fiscal year-end", "If our annual assessments exceed $75,000, an independent CPA licensed in Oregon must review the statement within 180 days after year-end. The owners may waive that review for a given year by an affirmative vote of at least 60 percent of the owners")}{ifThenElse(hasText(lowerCase(assn_type), "condo"), "", ifThenElse(yearsSince(yr_assn) > 2, "", ", not counting the declarant's votes for lots it owns"))}.{ifThenElse(hasText(lowerCase(assn_type), "condo"), "", " If assessments are $75,000 or less, ORS 94.670(5) can still require a review. This applies to communities created on or after January 1, 2004, and to those described in ORS 94.572. The review must be completed within 180 days after we receive a petition signed by a majority of owners.")}
+- {ifThenElse(hasText(lowerCase(assn_type), "condo"), "Respond promptly to an owner's written request for a statement of amounts owed", "Within 10 business days after an owner's written request, provide a written statement of unpaid amounts. It must cover regular and special assessments, fines and other charges, accrued interest, and late charges. It must also give the interest rate on overdue assessments and the late-charge rate or fixed amount. This duty does not apply while a lawsuit we filed against that owner is pending")}.
+- {ifThenElse(hasText(lowerCase(assn_type), "condo"), "Make our records available for owner examination following the timelines and procedures in ORS 100.480", "Make our records reasonably available for examination by any owner or lot mortgagee who asks in good faith for a proper purpose. On written request, make them available for copying as well, subject to the statute's limited exceptions")}.
+- Log each request, what was provided, and when.
+
+{ifThen(hasText(lowerCase(assn_type), "condo"), "Because ours is a condominium, the board should also confirm with counsel or the Oregon Real Estate Agency which annual filings apply to us. As a best practice, keep the Agency's records of our officers and designated agent current. A designated agent is the person authorized to receive legal papers on our behalf.")}
+
+As a best practice, many boards also send members an annual package. Where Oregon law separately requires any of these items, counsel can confirm the required content and deadline. A typical package includes:
+
+- The operating budget for the coming year, compared with the prior year.
+- A reserve summary showing balances, contributions, and funding adequacy.
+- An insurance summary listing carriers, limits, and deductibles.
+- Our assessment collection policy and fine schedule.
+- Our dispute resolution procedures.
+- Members' notice and electronic-delivery options.
+
+Whatever we send or file, the board should keep a copy in the association's records along with the date and method of delivery.

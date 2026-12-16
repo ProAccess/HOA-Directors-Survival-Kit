@@ -1,0 +1,5 @@
+{formal_name}—known to us as {assn_name}—is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}. We are {ifThenElse(incorporated, "incorporated as a nonprofit corporation, so our articles, bylaws and Nevada nonprofit corporation law supplement", "an unincorporated association, so our governing documents supplement")} NRS Chapter 116, Nevada's Common-Interest Ownership Act, which governs us either way and prevails over conflicting business-entity law.
+
+Our {num_directors} directors serve as the executive board and act only as a board, at meetings noticed and open to owners under NRS 116.3108, 116.31083 and 116.31085, exercising the fiduciary care NRS 116.3103 requires: the association's interests come before personal preference.
+
+Housekeeping that keeps the entity credible: {ifThen(incorporated, "file required corporate reports and keep a registered agent on record, ")}keep minutes of every board and members' meeting, hold funds in accounts titled to the association, distribute the budget and reserve study as NRS 116.31151 and 116.31152 require, and sign contracts in the association's name.

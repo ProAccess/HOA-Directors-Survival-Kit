@@ -1,0 +1,5 @@
+{formal_name}, known to us as {assn_name}, is a {assn_type} of {num_homes} {pluralize(dwelling_type)} in {state_abbr}, {country}, and is {ifThenElse(incorporated, "incorporated as a nonprofit corporation", "not incorporated")}. Our governing documents and applicable state law shape how we operate.{ifThen(hasText(assn_type, "condo"), " Under M.G.L. c. 183A, § 10, each owner's percentage interest in our organization of unit owners equals that owner's share of the common areas and facilities. That interest stays tied to the unit and transfers with it automatically, even if a deed doesn't mention it.")}
+
+As a matter of sound practice, our {num_directors} directors act only as a board, in properly noticed meetings. Each director exercises care, loyalty, and good faith, putting the association's interests ahead of personal preferences.
+
+We keep entity records orderly. We {ifThen(incorporated, "file required annual reports, keep our registered agent current, ")}keep accurate minutes of board and membership meetings, hold funds in accounts titled to the association, and sign contracts in the association's name, never an individual's.

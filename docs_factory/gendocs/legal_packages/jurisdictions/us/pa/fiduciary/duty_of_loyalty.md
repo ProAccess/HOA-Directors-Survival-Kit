@@ -1,0 +1,9 @@
+Pennsylvania law places our officers and board members in a fiduciary relation to the association. Each must act in good faith and in a manner they reasonably believe serves the association's best interests ({ifThenElse(hasText(lowerCase(assn_type), "condo"), "68 Pa.C.S. § 3303(a)", ifThenElse(hasText(lowerCase(assn_type), "coop"), "68 Pa.C.S. § 4303(a)", "68 Pa.C.S. § 5303(a)"))}). Loyalty means the association's interests come before our own, even for a director whose motives are beyond question.
+
+Conflicts arise more often than boards expect. Examples include a director whose company bids on our work, whose relative wants a contract, who has a claim against the association, or whose {dwelling_type} a proposed rule affects differently. Each such interest should be disclosed promptly.
+
+{ifThenElse(incorporated, "Under 15 Pa.C.S. § 5728, a contract with an interested director or officer is not void or voidable for that reason alone if any of these is true: the material facts are disclosed and a majority of the disinterested directors approve it, even if they are fewer than a quorum; the voting members, knowing the facts, approve it in good faith; or it is fair to the association when approved. Interested directors may still count toward a quorum. Our bylaws may impose stricter rules.", "Although 15 Pa.C.S. § 5728 governs nonprofit corporations, its approach is sound practice for us: disclose the material facts and let the disinterested directors decide.")}
+
+As a best practice, the interested director should abstain from discussion and vote. The minutes should record the disclosure, the abstention, and the vote.
+
+Confidential information learned as a director is not ours to use or repeat. That includes member finances, executive session discussion, and legal advice. Association funds, property, and staff time serve association purposes only.

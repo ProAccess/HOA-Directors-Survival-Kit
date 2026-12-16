@@ -1,0 +1,5 @@
+{ifThenElse(incorporated, "Because we are incorporated, Neb. Rev. Stat. § 21-1986 sets our directors' standard of care.", "Although Neb. Rev. Stat. § 21-1986 governs nonprofit corporations and we are not incorporated, it is a sound benchmark for our board.")} Each director, including when serving on a committee, must act in good faith, with the care an *ordinarily prudent person in a like position* would exercise under similar circumstances, and in a manner the director reasonably believes is in the association's best interests.
+
+In practice, we read materials before meetings, ask the questions we are unsure about, understand our budget and reserves well enough to spot an unaffordable proposal, and attend consistently.
+
+The standard does not demand expertise. Directors may rely on officers, board committees, attorneys, and accountants they reasonably believe are competent. Reliance is not in good faith, however, when a director knows something that makes it unwarranted.{ifThen(incorporated, " A director who meets this standard is not liable for actions taken or not taken as a director.")}

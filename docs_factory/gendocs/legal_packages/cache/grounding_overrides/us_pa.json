@@ -1,0 +1,12 @@
+{
+    "election/candidate_eligibility": {
+        "sources_signature": "cd6b231cde0c2c5237693376694bb08379e92dabbc26184ff8973d2b9e46ef5a",
+        "approved_at": "2026-10-10T11:51:50-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    }
+}

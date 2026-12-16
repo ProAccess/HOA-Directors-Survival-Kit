@@ -1,0 +1,32 @@
+{
+    "election/ballot_requirements": {
+        "sources_signature": "c2e936d72366e6fe0734a9aa8b0d339336f7ebd1abb63fcd3b245179e288f7b8",
+        "approved_at": "2026-10-05T12:27:53-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    },
+    "assessments/regular_assessment_procedures": {
+        "sources_signature": "557b86ece8cb621a30778d36b053748e91c286c207e8a67a3e4157f0ae229f79",
+        "approved_at": "2026-10-05T12:28:19-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    },
+    "fiduciary/due_diligence": {
+        "sources_signature": "890e3cfb4fdd32f4c590966c19e5a87518a428a6244c192aa775fb20a580256a",
+        "approved_at": "2026-10-05T12:33:52-07:00",
+        "approved_by": {
+            "uid": 1,
+            "email": "georgemarkle@icloud.com",
+            "role": "author"
+        },
+        "note": "Accepted via review despite any source-grounding warning(s) present."
+    }
+}

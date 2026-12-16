@@ -110,6 +110,9 @@
   },
   "suggestions": {
     "common_typos": {
+      "left": ["Left", "LEFT"],
+      "right": ["Right", "RIGHT"],
+      "firstMatch": ["firstmatch", "first_match", "FirstMatch"],
       "assn_name": ["asn_name", "assoc_name", "association_name"],
       "yearsSince": ["years_since", "yearSince", "yearsFrom"],
       "numberToWords": ["number_to_words", "numToWords", "toWords"],
@@ -122,6 +125,62 @@
     }
   },
   "error_patterns": {
+    "conditional_plural_value": {
+      "pattern": "conditionalPlural requires a scalar count or field name",
+      "message": "conditionalPlural needs a numeric count, a field name, or a field value, not an options list or object.",
+      "category": "general",
+      "severity": "error",
+      "type": "evaluation_error"
+    },
+    "template_arithmetic_value": {
+      "pattern": "Arithmetic operands must be numbers",
+      "message": "A value used in this calculation is not numeric. Check the profile values and function results used by the expression.",
+      "category": "general",
+      "severity": "error",
+      "type": "evaluation_error"
+    },
+    "template_arithmetic_finite": {
+      "pattern": "Arithmetic result must be finite",
+      "message": "This calculation exceeds the supported numeric range. Check the values used by the expression.",
+      "category": "general",
+      "severity": "error",
+      "type": "evaluation_error"
+    },
+    "unclosed_template_expression": {
+      "pattern": "Unclosed template expression",
+      "message": "A template expression is missing its closing brace. Check the expression, including any expressions inside quoted text.",
+      "category": "syntax",
+      "severity": "error",
+      "type": "unmatched_punctuation"
+    },
+    "character_count_invalid_text": {
+      "pattern": "Character counting requires valid UTF-8 text",
+      "message": "The value contains invalid text. Correct or replace the affected characters before validating.",
+      "category": "general",
+      "severity": "error",
+      "type": "evaluation_error"
+    },
+    "require_field_length_value": {
+      "pattern": "requireFieldLength requires a scalar value",
+      "message": "requireFieldLength needs a text, numeric, boolean, or empty value, not a list or object.",
+      "category": "general",
+      "severity": "error",
+      "type": "evaluation_error"
+    },
+    "text_character_count_value": {
+      "pattern": "textCharacterCount requires",
+      "message": "textCharacterCount needs a valid text, numeric, boolean, or empty value, not a list or object.",
+      "category": "general",
+      "severity": "error",
+      "type": "evaluation_error"
+    },
+    "digit_count_value": {
+      "pattern": "digitCount requires a scalar value",
+      "message": "digitCount needs a text, numeric, boolean, or empty value. Pass the field value, not a list or object.",
+      "category": "general",
+      "severity": "error",
+      "type": "evaluation_error"
+    },
     "parameter_pattern": {
       "pattern": "Expected a parameter pattern",
       "message": "❌ Function call has incorrect format\n💡 Check parentheses and quotes in function parameters\n🔍 Functions need proper syntax: functionName(\"parameter\")",
