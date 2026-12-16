@@ -386,6 +386,8 @@ $highlighting-macros$
 $endif$
 $if(tables)$
 \usepackage{longtable,booktabs,array}
+% Pandoc uses this counter name for uncaptioned longtables.
+\newcounter{none}
 $if(multirow)$
 \usepackage{multirow}
 $endif$
