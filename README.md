@@ -51,11 +51,11 @@ provide legal advice.
 
 ## Guides
 
-| Audience | Guide template | PDF |
-|----|----|----|
-| Homeowners, directors, and managers | [Users Guide](docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/Users%20Guide.md) | [PDF](docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/Users%20Guide.pdf) |
-| Template authors | [Authors Guide](docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/Authors%20Guide.md) | [PDF](docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/Authors%20Guide.pdf) |
-| Administrators and operators | [Administrators Guide](docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/Administrators%20Guide.md) | [PDF](docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/Administrators%20Guide.pdf) |
+| Audience | Published PDF |
+|----|----|
+| Homeowners, directors, and managers | [PDF](docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/Users%20Guide.pdf) |
+| Template authors | [PDF](docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/Authors%20Guide.pdf) |
+| Administrators and operators | [PDF](docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/Administrators%20Guide.pdf) |
 
 The guide templates assemble the [guide
 chapters](docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/).
