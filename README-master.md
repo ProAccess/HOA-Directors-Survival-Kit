@@ -1,6 +1,6 @@
 # HOA Directors’ Survival Kit
 
-<a id="fig_1"></a><figure><img src="images/kit%20case%20and%20binders.png" align="right" width="50.0%"><img src="./images-md/1-px.png" width="14.4" height="0.0px" align="right"></figure>
+<a id="fig_1"></a><figure><img src="images/kit%20case%20and%20binders.png" align="right" width="50.0%"></figure>
 
 The HOA Directors’ Survival Kit helps volunteer directors and managers
 create practical governance documents tailored to their association.
