@@ -2670,7 +2670,8 @@ And don't forget the birthday. A balloon and a silly hat go a long way.
 
 Below is a form that has been used successfully by other homeowners associations in the screening process for a new Association Manager. After obtaining the names of client HOAs from our candidate management companies, contact directors from those associations and use this form to rate the {ifThen(!hasText(mg_type, "self"), mg_ref, "manager")}s.
 
----
+<hr>
+\newpage
 
 ### Prospective Association Management Rating Survey
 
@@ -2751,7 +2752,7 @@ Interviewer's overall impressions of responder and response:
 
 This document was the product of countless hours of meetings, research, writing and review by people with many years of experience in common interest management, including some of your neighbors.
 
-Written by George Markle, [include names of additional contributors from your community here].
+Authored by George Markle. [include additional contributors from your community here].
 
 <hr />
 

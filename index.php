@@ -146,7 +146,7 @@ include_once("./docs_factory/config.php"); // Inlude globals;
                         modify them all you like to further optimize them for your association&#8212; forever!
                         Include material you&#8216;ve already developed, like rules, architectural guidelines,
                         policies, or modify the included examples to get you started. You're also encouraged to purchase binders and tabs for organizing these and existing documents, such as
-                        your (CC&amp;R&#8216;s), Bylaws, etc.</p>
+                        your (CC&amp;Rs), Bylaws, etc.</p>
                 </div>
             </div>
         </div>

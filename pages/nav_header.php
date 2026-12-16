@@ -85,9 +85,8 @@ try {
             <ul class="navbar-nav mr-auto">
                 <li class="nav-item"> <a class="nav-link" href="/index.php">Home</a> </li>
                 <!-- <li class="nav-item"> <a class="nav-link" href="/pages/pdfexamples.php">Example Documents</a> </li> -->
-                <li class="nav-item"> <a class="nav-link" href="/pages/profiler_form.php">Create Documents</a> </li>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" id="documentation-nav" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Documentation</a>
+                    <a class="nav-link dropdown-toggle" href="#" id="documentation-nav" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">How-To</a>
                     <div class="dropdown-menu" aria-labelledby="documentation-nav">
                         <?php foreach (documentationGuides() as $guideKey => $guide): ?>
                             <?php if (!empty($documentationPermissions[$guide['access']])): ?>
@@ -99,10 +98,12 @@ try {
                         <?php endif; ?>
                     </div>
                 </li>
+                <li class="nav-item"> <a class="nav-link" href="/pages/profiler_form.php">Create Documents</a> </li>
                 <li class="nav-item"> <a id="contact-nav-link" class="nav-link" href="/pages/contact.php?return_url=<?php echo htmlspecialchars(rawurlencode($_SERVER['REQUEST_URI'] ?? '/index.php'), ENT_QUOTES, 'UTF-8'); ?>">Contact</a> </li>
                 <script>
-                    (function () {
+                    (function() {
                         const link = document.getElementById('contact-nav-link');
+
                         function updateContext() {
                             if (!window.hoaRequestUrl) return;
                             const url = new URL(link.href);

@@ -1,16 +1,18 @@
 ## Start Here: From Profile to First Document
 
+Direct your web browser to https://HOAkit.org.
+
 The HOA Directors Survival Kit helps you to create a tool every HOA needs but few have — an expertly crafted Directors' Handbook customized to your association's specific needs, with guidance shaped by your state's statutes and your association's governing documents. And being in Microsoft Word® format, you'll be able to edit it as your circumstances, rules and state laws evolve.
 
 This *Users Guide* is generally for directors and managers using the web app in *Normal Mode* to create their customized documents. An *Authors Guide* is available for attorneys, accountants, managers and other HOA professionals and industry experts to craft their own customizable templates in *Author Mode.* These can be added to the catalog for directors and managers to create document from.
 
 ![The process is enabled through these four tabs.](images-md/First screen labeled.png){width=100% position=center cap_position=above cap_h_position=center cap_text_align=center}
-Here you will follow a simple path: 
-- prepare your association profile, entering information onto a 5-part form.
-- select a template from a menu.
-- create a document from it, customized from your association profile.
-- review and edit the document in the app's editor.
--  publish it in Microsoft Word format you can further edit. HTML web and pdf formats also are available.
+Here you will follow a simple path:
+
+1. prepare your association profile, entering information onto a 5-part form.
+2. select a template from a menu, create a document from it, customized from your association profile.
+3. review and edit the document in the app's editor.
+4.  publish it in Microsoft Word format you can further edit. HTML web and pdf formats also are available.
 
 ### Before you begin
 

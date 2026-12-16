@@ -1708,8 +1708,7 @@ if ($localHousekeepingEnabled) {
         .normal-mode .progress-img.active {
             opacity: 1;
             transform: scale(1.08);
-            filter: drop-shadow(0 2px 8px rgba(0, 51, 102, 0.6)) brightness(1.38) saturate(0.88);
-            /* Active tab: larger scale, strong shadow, two-steps lighter blue fill */
+            filter: drop-shadow(0 2px 8px rgba(0, 51, 102, 0.6)) brightness(1.8) saturate(0.88);
         }
 
         .normal-mode .progress-img.outline {
@@ -1723,8 +1722,7 @@ if ($localHousekeepingEnabled) {
         .author-mode .progress-img.active {
             opacity: 1;
             transform: scale(1.08);
-            filter: hue-rotate(-170deg) saturate(1.02) brightness(1.42) drop-shadow(0 2px 8px rgba(139, 69, 19, 0.6));
-            /* Active tab: larger scale, strong shadow, two-steps lighter author-mode fill */
+            filter: hue-rotate(-170deg) saturate(1.02) brightness(1.8) drop-shadow(0 2px 8px rgba(139, 69, 19, 0.6));
         }
 
         .author-mode .progress-img.outline {
