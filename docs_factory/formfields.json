@@ -3140,7 +3140,7 @@
       "options": {
         "by_hoa": false
       },
-      "hlpMsg": "Normally, in a Homeowners Association (or Planned Development), each homeowner is responsible for maintaining landscaping on their own property. This checkbox should be selected only if your association is a Homeowners Association but also is responsible for maintaining yards and landscaping of the homeowners' properties."
+      "hlpMsg": "{ifThen(hasText(assn_type, \"condo\"), \"Not applicable for this association type.\", \"Normally, in a Homeowners Association (or Planned Development), each homeowner is responsible for maintaining landscaping on their own property. This checkbox should be selected only if your association is a Homeowners Association but also is responsible for maintaining yards and landscaping of the homeowners' properties.\")}"
     },
     "restricted_commons": {
       "starts_new_group": true,
