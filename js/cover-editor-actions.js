@@ -279,7 +279,7 @@
             return value === key || value === `${key}:` || value === `{${key}}` || value === `{${key}_complete}`;
         }
 
-        const coverPublicationFields = ['title', 'subtitle', 'date', 'byline', 'author', 'position'];
+        const coverPublicationFields = ['title', 'subtitle', 'firm', 'date', 'byline', 'author', 'position'];
 
         function coverTemplatePlaceholder(el) {
             if (el.templatePlaceholder != null) return el.templatePlaceholder;
@@ -1243,6 +1243,7 @@
             const evaluate = options.evaluateText || evaluateCoverExpression;
             const rawTitle = String(values?.title ?? (getElementValue('modal_yamlTitle') || fullYamlObjectForModal?.cover?.title || '')).trim();
             const rawSubtitle = String(values?.subtitle ?? (getElementValue('modal_yamlSubtitle') || fullYamlObjectForModal?.cover?.subtitle || '')).trim();
+            const rawFirm = String(values?.firm ?? getElementValue('modal_yamlFirm')).trim();
             const rawDate = String(values?.date ?? (getElementValue('modal_yamlDate') || fullYamlObjectForModal?.cover?.date || '')).trim();
             const rawByline = String(values?.byline ?? (
                 getElementValue('modal_yamlAuthorPreview') ||
@@ -1253,9 +1254,10 @@
             )).trim();
             const rawAuthor = String(values?.author ?? (getElementValue('modal_yamlAuthor') || fullYamlObjectForModal?.author || '')).trim();
             const rawPosition = String(values?.position ?? (getElementValue('modal_yamlAuthorPosition') || fullYamlObjectForModal?.author_position || '')).trim();
-            const [title, subtitle, date, byline, author, position] = await Promise.all([
+            const [title, subtitle, firm, date, byline, author, position] = await Promise.all([
                 evaluate(rawTitle),
                 evaluate(rawSubtitle),
+                evaluate(rawFirm),
                 evaluate(rawDate),
                 evaluate(rawByline),
                 evaluate(rawAuthor),
@@ -1265,6 +1267,7 @@
             const map = {
                 title,
                 subtitle,
+                firm,
                 date,
                 byline,
                 author,
@@ -1281,7 +1284,7 @@
                         const field = coverFieldKey(node.getAttribute('data-name') || node.getAttribute('id'));
                         const key = Object.keys(map).find(key => field === key || coverPlaceholderMatch(raw, key));
                         const text = key ? map[key] : await evaluate(raw);
-                        if ((!text && !options.allowEmpty) || text === raw) return;
+                        if ((!text && !options.allowEmpty && key !== 'firm') || text === raw) return;
                         if (!node.hasAttribute('data-cover-template-node')) {
                             node.setAttribute('data-cover-template-node', new XMLSerializer().serializeToString(node));
                         }
@@ -1324,7 +1327,7 @@
                 if (!(el.text || '').trim() && el.originalText != null) el.text = el.originalText;
                 const key = el.field || coverFieldKey(el.displayId || el.id);
                 const mapped = map[key];
-                if (mapped || (options.allowEmpty && Object.prototype.hasOwnProperty.call(map, key))) {
+                if (mapped || ((options.allowEmpty || key === 'firm') && Object.prototype.hasOwnProperty.call(map, key))) {
                     // Line breaks typed into the Text box survive while the wording still matches the value.
                     const words = text => (text || '').replace(/\s+/g, ' ').trim();
                     if (words(el.text) !== words(mapped)) el.text = mapped;

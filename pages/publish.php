@@ -4223,6 +4223,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             const values = {
                 title: Object.hasOwn(runtimeYaml, 'title') ? resolvedMetadata.title : (cover.title || ''),
                 subtitle: Object.hasOwn(runtimeYaml, 'subtitle') ? resolvedMetadata.subtitle : (cover.subtitle || ''),
+                firm: runtimeYaml.firm ?? '',
                 date: Object.hasOwn(runtimeYaml, 'date') ? resolvedMetadata.date : (cover.date || ''),
                 author: resolvedMetadata.author || '',
                 position: resolvedMetadata.author_position || '',
@@ -10976,7 +10977,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 }
 
                 // Update cover text when dialog fields change; a changed cover needs saving again.
-                const textFields = ['modal_yamlTitle', 'modal_yamlSubtitle', 'modal_yamlDate', 'modal_yamlDescription',
+                const textFields = ['modal_yamlTitle', 'modal_yamlSubtitle', 'modal_yamlFirm', 'modal_yamlDate', 'modal_yamlDescription',
                     'modal_yamlAuthor', 'modal_yamlAuthorPosition', 'modal_yamlAuthorPrefix',
                     'modal_yamlAuthorSuffix', 'modal_yamlAuthorOrganization'
                 ];
@@ -11249,6 +11250,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             if (authorProperties) {
                 yamlData.title = getElementValue('modal_yamlTitle').trim();
                 yamlData.subtitle = getElementValue('modal_yamlSubtitle').trim();
+                yamlData.firm = getElementValue('modal_yamlFirm').trim();
                 yamlData.description = getElementValue('modal_yamlDescription').trim();
                 yamlData.author = getElementValue('modal_yamlAuthor').trim();
                 yamlData.author_prefix = getElementValue('modal_yamlAuthorPrefix').trim();
@@ -11844,6 +11846,14 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     </div>
                 </div>
                 
+                <div style="margin-bottom: 15px;">
+                    <label for="modal_yamlFirm" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Firm:</label>
+                    <input type="text" id="modal_yamlFirm"
+                           style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;"
+                           data-toggle="tooltip" data-placement="top"
+                           title="Firm or organization shown in Firm fields on the cover">
+                </div>
+
                 <div style="margin-bottom: 15px;">
                     <label for="modal_yamlDescription" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Description:</label>
                     <textarea id="modal_yamlDescription" rows="3"
@@ -12876,6 +12886,10 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             {
                 yamlKey: 'subtitle',
                 modalId: 'modal_yamlSubtitle'
+            },
+            {
+                yamlKey: 'firm',
+                modalId: 'modal_yamlFirm'
             },
             {
                 yamlKey: 'description',
@@ -16389,6 +16403,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             const formData = {
                 title: document.getElementById('modal_yamlTitle')?.value || '',
                 subtitle: document.getElementById('modal_yamlSubtitle')?.value || '',
+                firm: document.getElementById('modal_yamlFirm')?.value || '',
                 description: document.getElementById('modal_yamlDescription')?.value || '',
                 author: '',
                 authorPrefix: '',
@@ -16527,6 +16542,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         if (!next.authorSuffix && fallback.suffix) next.authorSuffix = fallback.suffix;
         if (!next.authorPosition && fallback.position) next.authorPosition = fallback.position;
         if (!next.authorOrganization && fallback.organization) next.authorOrganization = fallback.organization;
+        if (next.firm == null && getCurrentModeForStorage() === 'author') next.firm = fallback.organization;
         if (!next.authorByline && fallback.author) next.authorByline = fallback.author;
         if (!next.authorComplete && fallback.author) next.authorComplete = fallback.author;
         if (!next.byline && fallback.author) next.byline = fallback.author;
@@ -16570,7 +16586,9 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 
                 if (userData.organization) {
                     document.getElementById('modal_yamlAuthorOrganization').value = userData.organization;
+                    document.getElementById('modal_yamlFirm').value = userData.organization;
                     currentDataWithDefaults.author_organization = userData.organization;
+                    currentDataWithDefaults.firm = userData.organization;
                 }
 
                 // Set current date in spelled-out format (e.g., "November 18, 2025")
@@ -16672,6 +16690,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     const extractedData = {
                         title: getYamlValue(yamlObj, selectedFormatKey, 'title', ''),
                         subtitle: getYamlValue(yamlObj, selectedFormatKey, 'subtitle', ''),
+                        firm: getYamlValue(yamlObj, selectedFormatKey, 'firm', null),
                         description: getYamlValue(yamlObj, selectedFormatKey, 'description', ''),
                         author: getYamlValue(yamlObj, selectedFormatKey, 'author', ''),
                         authorPrefix: getYamlValue(yamlObj, selectedFormatKey, 'author_prefix', ''),
@@ -16867,6 +16886,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             // 🎯 UPDATE: Merge user changes into the full structure, preserving output: and other sections
             fullYamlObj.title = yamlData.title || '';
             fullYamlObj.subtitle = yamlData.subtitle || '';
+            if (yamlData.firm != null) fullYamlObj.firm = yamlData.firm;
             fullYamlObj.description = yamlData.description || '';
             // Author/byline fields
             const authorVal = yamlData.author ?? yamlData.authorName ?? fullYamlObj.author ?? '';
