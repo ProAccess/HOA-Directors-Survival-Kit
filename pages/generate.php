@@ -602,7 +602,7 @@
 
     function buildCompositionFinalizeStatus(markup, progress = null) {
         if (window._createDocGenerationContext?.composition_deferred_ai_optimization ||
-            !window._createDocGenerationContext?.create_ai_enhance_enabled) {
+            !window._createDocGenerationContext?.composition_ai_enabled) {
             return {
                 headline: 'Assembling components and evaluating expressions...',
                 detail: '',
@@ -619,8 +619,7 @@
         return `Elapsed: ${elapsedSecs}s`;
     }
 
-    // Publish-row variant: the row is a single line. Topic/subtopic and window detail
-    // are available in the composition report instead (viewable via the admin-only button).
+    // Publish-row variant: topic and window detail are available in the composition report.
     function buildPublishRowAiStatus(progress) {
         return 'AI analysis/optimization in progress...';
     }
@@ -660,7 +659,7 @@
         let status = buildCompositionFinalizeStatus(markup, lastProgress);
         const publishRowActive = typeof window._publishStartTimedStatus === 'function' &&
             !window._createDocGenerationContext?.composition_deferred_ai_optimization &&
-            window._createDocGenerationContext?.create_ai_enhance_enabled;
+            window._createDocGenerationContext?.composition_ai_enabled;
         if (publishRowActive) {
             window._publishStartTimedStatus(buildPublishRowAiStatus(lastProgress));
         }
@@ -1299,6 +1298,7 @@
     }
     async function genDoc2(current_template_folder_path, template_file_content, docWindow_param, authorModeOptions = null) {
 
+        window._compositionResult = null;
         const buildLocalRunStamp = () => {
             const d = new Date();
             const pad = (n) => String(n).padStart(2, '0');
@@ -1327,6 +1327,8 @@
         const aiEnhanceEnabled = customizePublication && ((typeof authorModeOptions?.aiEnhanceEnabled === 'boolean') ?
             authorModeOptions.aiEnhanceEnabled :
             ((typeof window.isCreateAiEnhanceEnabled === 'function') ? !!window.isCreateAiEnhanceEnabled() : false));
+        const governingOverlayActive = customizePublication && (isAuthorModeTestPublish ?
+            authorModeOptions?.governingIntegrationEnabled === true : aiEnhanceEnabled);
         const generationRunId = `${buildLocalRunStamp()}-${Math.random().toString(36).slice(2, 8)}`;
         const derivedFolderFromPath = (() => {
             const m = String(current_template_folder_path || '').match(/\/documents\/([^/]+)\/?$/);
@@ -1340,12 +1342,14 @@
                 .filter(Boolean)
                 .pop() || '';
         })();
-        const generatedFolderForRun = sel_pub_generated_folder || derivedFolderFromPath || authorTemplateFolderForRun || '';
+        const generatedFolderForRun = isAuthorModeTestPublish ?
+            authorTemplateFolderForRun : (sel_pub_generated_folder || derivedFolderFromPath || '');
         let governingHealthSummary = null;
         window._createDocGenerationContext = {
             assn_id: assnIdForGeneration,
             generated_doc_folder: generatedFolderForRun,
-            create_ai_enhance_enabled: aiEnhanceEnabled,
+            create_ai_enhance_enabled: governingOverlayActive,
+            composition_ai_enabled: aiEnhanceEnabled,
             is_author_mode_test_publish: !!isAuthorModeTestPublish,
             generation_run_id: generationRunId,
             mode: isAuthorModeTestPublish ? 'author_test_publish' : 'normal_create_document',
@@ -1365,7 +1369,6 @@
             composition_rewrite_enabled: <?php echo !empty($composition_tuning['rewrite_enabled']) ? 'true' : 'false'; ?>,
             composition_dry_run: <?php echo !empty($composition_tuning['dry_run']) ? 'true' : 'false'; ?>
         };
-        const governingOverlayActive = aiEnhanceEnabled && !isAuthorModeTestPublish;
 
         // Ensure publication metadata variables are available during expression evaluation.
         // Some include files rely on {pub_title}; if metadata is not loaded yet,
@@ -1426,14 +1429,19 @@
         // We extract all available topics rather than scanning for {adaptiveTopic(...)} calls,
         // because adaptiveTopic() calls may be inside included files which haven't been resolved yet.
         if (governingOverlayActive && assnIdForGeneration) {
-            const renderExtractionStatus = (message) => {
-                const btn = `<button type="button" class="btn btn-sm btn-outline-secondary" style="margin-left: 10px; padding: 2px 8px; font-size: 12px;" onclick="window.cancelGovdocExtraction && window.cancelGovdocExtraction()">Skip AI extraction</button>`;
-                updateErrorMessage(`<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> ${message}</span>${btn}`);
+            const renderExtractionStatus = (message, canStop = true) => {
+                const btn = canStop ? `<button type="button" class="btn btn-sm btn-outline-secondary" style="display: block; margin-top: 6px; padding: 2px 8px; font-size: 12px;" onclick="window.cancelGovdocExtraction && window.cancelGovdocExtraction()">Stop extraction</button>` : '';
+                if (isAuthorModeTestPublish && typeof authorModeOptions?.onGoverningProgress === 'function') {
+                    authorModeOptions.onGoverningProgress(escapeHtml(message), btn);
+                } else {
+                    updateErrorMessage(`<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> ${escapeHtml(message)}</span>${btn}`);
+                }
             };
 
             renderExtractionStatus('Analyzing governing-documents... Checking AI availability');
 
             let progressPollHandle = null;
+            let progressPollingActive = false;
             let progressStartedAt = Date.now();
             const prepAbortController = new AbortController();
             let cancelRequestedByUser = false;
@@ -1441,7 +1449,7 @@
             window.cancelGovdocExtraction = async () => {
                 if (cancelRequestedByUser) return;
                 cancelRequestedByUser = true;
-                renderExtractionStatus('Analyzing governing-documents... Stop requested. Finishing current topic, then continuing generation with cached/default content.');
+                renderExtractionStatus('Analyzing governing-documents... Stop requested. The current AI request may finish; continuing with cached or standard content.', false);
                 try {
                     const cancelData = new FormData();
                     cancelData.append('action', 'cancelGovdocExtraction');
@@ -1475,12 +1483,14 @@
                     preflight = null;
                 }
 
-                if (!preflight || preflight.success !== true || preflight.available !== true) {
+                if (cancelRequestedByUser) {
+                    canRunExtraction = false;
+                } else if (!preflight || preflight.success !== true || preflight.available !== true) {
                     canRunExtraction = false;
                     const provider = (preflight && preflight.provider) ? preflight.provider : 'AI provider';
                     const reason = (preflight && preflight.reason) ? preflight.reason : 'availability check failed';
                     const latency = (preflight && Number.isFinite(Number(preflight.latency_ms))) ? ` (${Number(preflight.latency_ms)}ms)` : '';
-                    renderExtractionStatus(`Analyzing governing-documents... Skipping extraction because ${provider} is unavailable: ${reason}${latency}`);
+                    renderExtractionStatus(`Analyzing governing-documents... Extraction not started because ${provider} is unavailable: ${reason}${latency}`, false);
                 } else {
                     const provider = preflight.provider || 'AI provider';
                     const latency = Number.isFinite(Number(preflight.latency_ms)) ? ` (${Number(preflight.latency_ms)}ms)` : '';
@@ -1492,6 +1502,7 @@
                 } else {
                     const startExtractionProgressPolling = () => {
                         const pollOnce = async () => {
+                            if (!progressPollingActive || cancelRequestedByUser) return;
                             try {
                                 const progressData = new FormData();
                                 progressData.append('action', 'getGovdocExtractionProgress');
@@ -1504,6 +1515,7 @@
 
                                 if (!progressResp.ok) return;
                                 const progressJson = await progressResp.json();
+                                if (!progressPollingActive || cancelRequestedByUser) return;
                                 if (!progressJson || !progressJson.success || !progressJson.available || !progressJson.progress) return;
 
                                 const p = progressJson.progress;
@@ -1546,10 +1558,12 @@
                             }
                         };
 
+                        progressPollingActive = true;
                         progressPollHandle = setInterval(pollOnce, 1000);
                     };
 
                     const stopExtractionProgressPolling = () => {
+                        progressPollingActive = false;
                         if (progressPollHandle) {
                             clearInterval(progressPollHandle);
                             progressPollHandle = null;
@@ -1613,28 +1627,32 @@
                             `Customizations ready (${parts.join(', ')}) in ${duration}s` :
                             'No modifications found.';
 
-                        renderExtractionStatus(`Analyzing governing-documents: ${summaryMsg}`);
+                        renderExtractionStatus(`Analyzing governing-documents: ${summaryMsg}`, false);
                     }
                 }
             } catch (prepErr) {
+                progressPollingActive = false;
                 if (progressPollHandle) {
                     clearInterval(progressPollHandle);
                     progressPollHandle = null;
                 }
                 if (prepErr && prepErr.name === 'AbortError' && cancelRequestedByUser) {
-                    renderExtractionStatus('Analyzing governing-documents... Extraction skipped by user. Continuing generation with cached/default content.');
+                    renderExtractionStatus('Analyzing governing-documents... Stop requested; continuing with cached or standard content.', false);
                 } else {
                     console.error('🔧 prepareGovdocModifiedTopics error:', prepErr);
-                    renderExtractionStatus('Analyzing governing-documents complete.');
+                    renderExtractionStatus('Governing-document extraction failed; continuing document generation.', false);
                 }
             } finally {
                 delete window.cancelGovdocExtraction;
+                if (isAuthorModeTestPublish && typeof authorModeOptions?.onGoverningProgress === 'function') {
+                    authorModeOptions.onGoverningProgress('Assembling components and evaluating expressions...');
+                }
             }
         }
 
         // Guarantee report artifact visibility for this run, even when no
         // adaptiveTopic() overlays execute.
-        if (governingOverlayActive && assnIdForGeneration && generatedFolderForRun) {
+        if (governingOverlayActive && !isAuthorModeTestPublish && assnIdForGeneration && generatedFolderForRun) {
             try {
                 const stubData = new FormData();
                 stubData.append('action', 'createGenerationReportStub');
@@ -2012,7 +2030,10 @@
                 window_count: finalizeResult.window_count,
                 flagged_count: finalizeResult.flagged_count,
                 report_path: finalizeResult.report_path,
-                // Relative to userfiles/<assn>/documents/ so openFile can fetch it via file_functions.php.
+                report_content: finalizeResult.report_content || '',
+                report_is_author_mode: !!isAuthorModeTestPublish,
+                report_document_name: sel_pub_name || generatedFolderForRun,
+                // Relative to the active association's documents directory.
                 report_relpath: finalizeResult.report_path ?
                     `${generatedFolderForRun}/reports/${String(finalizeResult.report_path).split('/').pop()}` : '',
                 // Test Publish may resolve to a test-profile assn_id different from fields.assn_ID.value.
@@ -2523,7 +2544,7 @@
 
         // Report-first diagnostics: summarize what happened in the include +
         // expression phase, including insert/legal token detection.
-        if (governingOverlayActive && assnIdForGeneration && generatedFolderForRun) {
+        if (governingOverlayActive && !isAuthorModeTestPublish && assnIdForGeneration && generatedFolderForRun) {
             try {
                 showProcessingMessage('Finalizing document and transferring to Editor for your examination and editing.');
 

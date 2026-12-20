@@ -7,6 +7,7 @@ const root = path.join(__dirname, '../..');
 const profiler = fs.readFileSync(path.join(root, 'pages/profiler_form.php'), 'utf8');
 const generate = fs.readFileSync(path.join(root, 'pages/generate.php'), 'utf8');
 const edit = fs.readFileSync(path.join(root, 'pages/edit.php'), 'utf8');
+const publish = fs.readFileSync(path.join(root, 'pages/publish.php'), 'utf8');
 const section = (source, startMarker, endMarker) => {
     const start = source.indexOf(startMarker);
     const end = source.indexOf(endMarker, start);
@@ -69,7 +70,7 @@ async function run() {
     let tick, finishRequest;
     const messages = [], rowMessages = [];
     const scope = {
-        window: { _createDocGenerationContext: { create_ai_enhance_enabled: true },
+        window: { _createDocGenerationContext: { composition_ai_enabled: true },
             _publishStartTimedStatus: message => rowMessages.push(message) },
         buildCompositionFinalizeStatus: () => ({ headline: 'working', detail: '' }),
         buildCompositionFinalizeElapsed: seconds => `${seconds}s`,
@@ -128,6 +129,29 @@ async function run() {
     assert.match(statusNodes.pubGenErrMsg.innerHTML, /Elapsed: 0s/, 'a new document gets a fresh timer');
     progressScope.clearProcessingState();
 
+    const timedStatusCode = section(publish, '        let statusTimerHandle = null;',
+        '        window._publishStartTimedStatus = startTimedStatus;');
+    let publishTick;
+    const publishMessages = [];
+    const publishScope = {
+        templateRowId: 'row', Date: { now: () => now },
+        showProcessingStatusInTemplateRow: (_id, message) => publishMessages.push(message),
+        setInterval: callback => { publishTick = callback; return 1; },
+        clearInterval() {}
+    };
+    vm.runInNewContext(`${timedStatusCode.replace(/<\?php[\s\S]*?\?>/g, '')}
+        this.setStatus = startTimedStatus; this.stopStatus = stopTimedStatus;`, publishScope);
+    publishScope.setStatus('Extracting...', '<button>Stop extraction</button>');
+    assert.match(publishMessages.at(-1), /Extracting\.\.\. \(0s\)<button>Stop extraction<\/button>/);
+    now += 2000;
+    publishTick();
+    assert.match(publishMessages.at(-1), /Extracting\.\.\. \(2s\)<button>Stop extraction<\/button>/);
+    publishScope.setStatus('Assembling...');
+    publishTick();
+    assert.match(publishMessages.at(-1), /Assembling\.\.\. \(2s\)/);
+    assert.doesNotMatch(publishMessages.at(-1), /button/, 'old action is cleared on phase change');
+    publishScope.stopStatus();
+
     const statusRouteNodes = {
         pubGenErrMsg: { innerHTML: '', style: {} },
         pubGenErrMsgTop: { innerHTML: '', style: {} }
@@ -183,6 +207,12 @@ async function run() {
     assert.equal(evaluations, 0);
     assert.equal(includes, 0);
     assert.equal(generationScope.window._createDocGenerationContext.create_ai_enhance_enabled, false);
+    const authorFolderResult = await generationScope.genDoc2('/templates/Correct_Guide/', literal, null, {
+        isAuthorMode: true, validationMode: true, customize: false
+    });
+    assert.equal(authorFolderResult.success, true);
+    assert.equal(generationScope.window._createDocGenerationContext.generated_doc_folder, 'Correct_Guide',
+        'Test Publish uses its template folder, not a previously selected normal document folder');
     const normalResult = await generationScope.genDoc2('/documents/', literal, null, {});
     assert.equal(normalResult.success, true);
     assert.equal(saved, literal, 'normal creation saves the original Markdown with literal codes');
@@ -219,6 +249,219 @@ async function run() {
         'pre-validation leaves fenced includes untouched');
     assert.ok(evaluatedInputs[beforePreValidation].includes('__INCLUDE_PLACEHOLDER_0__'),
         'pre-validation protects the actual include');
+
+    const governingRequests = [];
+    const governingProgress = [];
+    Object.assign(generationScope, {
+        FormData, AbortController, setInterval, clearInterval,
+        escapeHtml: text => String(text).replace(/</g, '&lt;'),
+        hoaFetch: async (_url, {body}) => {
+            governingRequests.push({action: body.get('action'), id: body.get('assn_ID')});
+            return {ok: true, json: async () => body.get('action') === 'checkAiProviderHealth' ?
+                {success: true, available: true} : {success: true, changed: [], cached: [], errors: []}};
+        }
+    });
+    const authorOptions = {
+        isAuthorMode: true, validationMode: true, skipPreValidation: true,
+        selectedProfile: {filename: 'Profile_940437866123REDWOO.json'},
+        onGoverningProgress: (message, action = '') => governingProgress.push({message, action})
+    };
+    for (const statute of [false, true]) {
+        for (const governing of [false, true]) {
+            governingRequests.length = 0;
+            const result = await generationScope.genDoc2('/templates/', 'Plain text', null,
+                {...authorOptions, aiEnhanceEnabled: statute, governingIntegrationEnabled: governing});
+            assert.equal(result.success, true);
+            assert.equal(generationScope.window._createDocGenerationContext.create_ai_enhance_enabled, governing);
+            assert.equal(generationScope.window._createDocGenerationContext.composition_ai_enabled, statute);
+            assert.deepEqual(governingRequests, governing ? [
+                {action: 'checkAiProviderHealth', id: '940437866123REDWOO'},
+                {action: 'prepareGovdocModifiedTopics', id: '940437866123REDWOO'}
+            ] : [], 'Governing extraction follows its own checkbox for the selected test profile.');
+        }
+    }
+    const activeStatus = governingProgress.find(status => status.message.includes('starting extraction'));
+    assert.ok(activeStatus);
+    assert.doesNotMatch(activeStatus.message, /button|skip/i);
+    assert.match(activeStatus.action, /<button[^>]*>Stop extraction<\/button>/);
+    assert.match(activeStatus.action, /display: block/);
+    const completedStatus = governingProgress.find(status => status.message.includes('No modifications found'));
+    assert.equal(completedStatus.action, '', 'the stop action is removed after extraction completes');
+    assert.match(governingProgress.at(-1).message, /Assembling components/);
+    assert.ok(governingProgress.every(status => !/extraction skipped/i.test(status.message)));
+
+    governingProgress.length = 0;
+    let extractionStarted;
+    const started = new Promise(resolve => { extractionStarted = resolve; });
+    generationScope.hoaFetch = async (_url, {body, signal}) => {
+        const action = body.get('action');
+        if (action === 'checkAiProviderHealth') {
+            return {ok: true, json: async () => ({success: true, available: true})};
+        }
+        if (action === 'cancelGovdocExtraction') return {ok: true};
+        assert.equal(action, 'prepareGovdocModifiedTopics');
+        extractionStarted();
+        return new Promise((_resolve, reject) => {
+            signal.addEventListener('abort', () => {
+                const error = new Error('aborted');
+                error.name = 'AbortError';
+                reject(error);
+            });
+        });
+    };
+    const cancelledRun = generationScope.genDoc2('/templates/', 'Plain text', null,
+        {...authorOptions, governingIntegrationEnabled: true});
+    await started;
+    await generationScope.window.cancelGovdocExtraction();
+    assert.equal((await cancelledRun).success, true);
+    const stopStatus = governingProgress.find(status => status.message.includes('Stop requested'));
+    assert.ok(stopStatus);
+    assert.equal(stopStatus.action, '', 'stop action is removed once requested');
+    assert.match(stopStatus.message, /current AI request may finish/i);
+    assert.ok(governingProgress.every(status => !/extraction skipped/i.test(status.message)));
+
+    governingProgress.length = 0;
+    assert.equal(generationScope.window.cancelGovdocExtraction, undefined);
+    let finishPreflight;
+    const preflightStarted = new Promise(resolve => {
+        generationScope.hoaFetch = async (_url, {body}) => {
+            const action = body.get('action');
+            if (action === 'cancelGovdocExtraction') return {ok: true};
+            assert.equal(action, 'checkAiProviderHealth', 'a stopped preflight must not start extraction');
+            resolve();
+            return new Promise(finish => { finishPreflight = finish; });
+        };
+    });
+    const stoppedPreflight = generationScope.genDoc2('/templates/', 'Plain text', null,
+        {...authorOptions, governingIntegrationEnabled: true});
+    await preflightStarted;
+    await generationScope.window.cancelGovdocExtraction();
+    assert.match(governingProgress.at(-1).message, /Stop requested/);
+    finishPreflight({ok: true, json: async () => ({success: true, available: true})});
+    assert.equal((await stoppedPreflight).success, true);
+    assert.ok(!governingProgress.some(status => status.message.includes('starting extraction')),
+        `a late preflight response cannot restart a stopped extraction: ${JSON.stringify(governingProgress)}`);
+
+    governingProgress.length = 0;
+    let poll, finishProgress, finishExtraction, extractionReady;
+    const extractionReadyPromise = new Promise(resolve => { extractionReady = resolve; });
+    generationScope.setInterval = callback => { poll = callback; return 42; };
+    generationScope.clearInterval = () => {};
+    generationScope.hoaFetch = async (_url, {body}) => {
+        const action = body.get('action');
+        if (action === 'checkAiProviderHealth') {
+            return {ok: true, json: async () => ({success: true, available: true})};
+        }
+        if (action === 'getGovdocExtractionProgress') {
+            return new Promise(resolve => { finishProgress = resolve; });
+        }
+        assert.equal(action, 'prepareGovdocModifiedTopics');
+        extractionReady();
+        return new Promise(resolve => { finishExtraction = resolve; });
+    };
+    const completedRun = generationScope.genDoc2('/templates/', 'Plain text', null,
+        {...authorOptions, governingIntegrationEnabled: true});
+    await extractionReadyPromise;
+    const latePoll = poll();
+    finishExtraction({ok: true, json: async () => ({success: true, changed: [], errors: []})});
+    assert.equal((await completedRun).success, true);
+    finishProgress({ok: true, json: async () => ({
+        success: true, available: true, progress: {phase: 'starting'}
+    })});
+    await latePoll;
+    assert.match(governingProgress.at(-1).message, /Assembling components/,
+        'a late poll cannot restore the stop action after extraction finishes');
+
+    const applyReportCode = section(generate, '        const applyCompositionFinalizeResult = (finalizeResult) => {',
+        '        const finalizeCompositionEntries = async () => {');
+    const reportResultScope = {
+        window: {}, textMarkup: '', textDisplay: '', generatedFolderForRun: 'Directors_Handbook',
+        assnIdForGeneration: 'association', isAuthorModeTestPublish: false,
+        sel_pub_name: 'Directors Handbook', genErrors: [], genErrNum: 0,
+        console: { log() {}, warn() {} }
+    };
+    vm.runInNewContext(`${applyReportCode}\nthis.applyResult = applyCompositionFinalizeResult;`, reportResultScope);
+    reportResultScope.applyResult({
+        markdown: 'body', substituted: 1, unresolved: [], window_count: 1, flagged_count: 0,
+        report_path: '/safe/Report_Composition-run.md', report_content: '# Optimization report'
+    });
+    assert.equal(reportResultScope.window._compositionResult.report_content, '# Optimization report');
+    assert.equal(reportResultScope.window._compositionResult.report_is_author_mode, false);
+    assert.equal(reportResultScope.window._compositionResult.report_document_name, 'Directors Handbook');
+    assert.equal(reportResultScope.window._compositionResult.report_relpath,
+        'Directors_Handbook/reports/Report_Composition-run.md');
+
+    const reportViewer = section(publish, '    async function viewOptimizationReport(pubName) {',
+        '    /**\n     * Publish a template');
+    let reportDialog, reportAlert, reportRequest, revokedUrl, reportAuthorMode = false;
+    let selectedReportProfile = {filename: 'Profile_940437866123REDWOO.json'};
+    const reportScope = {
+        window: { _compositionResult: {
+            report_content: '# Report\n<review>',
+            report_is_author_mode: false,
+            report_document_name: 'Directors Handbook',
+            report_relpath: 'Guide/reports/Report_Composition-run.md',
+            report_assn_id: 'test-association'
+        } },
+        CURRENT_USER_IS_ADMIN: false, FormData, Blob,
+        isCurrentlyInAuthorMode: () => reportAuthorMode,
+        getSelectedTestProfile: () => selectedReportProfile,
+        extractAssociationIdFromProfileFilename: filename => filename.replace(/^Profile_/, '').replace(/\.json$/, ''),
+        escapeHtml: text => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'),
+        URL: { createObjectURL: () => 'blob:report', revokeObjectURL: url => { revokedUrl = url; } },
+        showDialog: options => { reportDialog = options; },
+        showAlert: options => { reportAlert = options; },
+        fields: { assn_ID: { value: 'different-association' } },
+        FILE_UTILS_URL: '/files',
+        hoaFetch: async (_url, request) => {
+            reportRequest = request.body;
+            return {ok: true, json: async () => ({
+                content: '# Author report', error: null, filename: 'Report_Composition-latest.md'
+            })};
+        },
+        console
+    };
+    vm.runInNewContext(reportViewer, reportScope);
+    await reportScope.viewOptimizationReport();
+    assert.equal(reportRequest, undefined, 'normal reports do not open the admin-only report reader');
+    assert.match(reportDialog.title, /Directors Handbook/);
+    assert.match(reportDialog.dialogMsg, /download="Report_Composition-run\.md"/);
+    assert.match(reportDialog.dialogMsg, /&lt;review&gt;/);
+    reportDialog.onClose();
+    assert.equal(revokedUrl, 'blob:report');
+    reportDialog = undefined;
+    reportScope.window._compositionResult.report_is_author_mode = true;
+    await reportScope.viewOptimizationReport();
+    assert.equal(reportDialog, undefined, 'normal mode cannot display an author test report');
+    assert.equal(reportAlert.title, 'No Optimization Report Yet');
+    reportAuthorMode = true;
+    reportScope.CURRENT_USER_IS_ADMIN = true;
+    reportScope.window._compositionResult = null;
+    await reportScope.viewOptimizationReport('Test Guide');
+    assert.equal(reportRequest.get('assn_ID'), '940437866123REDWOO');
+    assert.equal(reportRequest.get('template_folder'), 'Test Guide');
+    assert.equal(reportRequest.get('latest_optimization_report'), '1');
+    assert.match(reportDialog.dialogMsg, /# Author report/);
+    assert.match(reportDialog.dialogMsg, /download="Report_Composition-latest\.md"/);
+    reportRequest = undefined;
+    selectedReportProfile = null;
+    await reportScope.viewOptimizationReport('Test Guide');
+    assert.equal(reportAlert.title, 'Select a Test Profile');
+    assert.equal(reportRequest, undefined, 'a report lookup requires a selected test profile');
+    selectedReportProfile = {filename: 'Profile_940437866123REDWOO.json'};
+    reportScope.hoaFetch = async () => ({
+        ok: false, status: 404, json: async () => ({error: 'No report'})
+    });
+    await reportScope.viewOptimizationReport('Test Guide');
+    assert.equal(reportAlert.title, 'No Optimization Report Found');
+    reportDialog = undefined;
+    reportScope.hoaFetch = async () => {
+        selectedReportProfile = {filename: 'Profile_940437614505CPLAKE.json'};
+        return {ok: true, json: async () => ({content: '# Previous profile report'})};
+    };
+    await reportScope.viewOptimizationReport('Test Guide');
+    assert.equal(reportDialog, undefined, 'a report is not shown after switching test profiles');
+    assert.equal(reportAlert.title, 'Test Profile Changed');
 
     const debugLoop = section(edit, '                while ((matches = regex.exec(maskFencedCodeForScanning(currentTextContent)))',
         '                if (includesProcessed) {');

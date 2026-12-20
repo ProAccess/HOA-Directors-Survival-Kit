@@ -1044,17 +1044,13 @@ class TemplateExpressionHandler
         if (!$enabled) {
             $isNormalCreate = (($this->generationContext['mode'] ?? '') === 'normal_create_document');
             $hasRunId = !empty($this->generationContext['generation_run_id']);
-            if ($isNormalCreate && $hasRunId) {
+            if (!array_key_exists('create_ai_enhance_enabled', $this->generationContext) && $isNormalCreate && $hasRunId) {
                 $enabled = true;
                 $this->generationContext['create_ai_enhance_enabled'] = true;
             }
         }
         if (!$enabled) {
             return ['enabled' => false, 'reason' => 'create_ai_enhance_enabled false'];
-        }
-
-        if ($this->toBool($this->generationContext['is_author_mode_test_publish'] ?? false)) {
-            return ['enabled' => false, 'reason' => 'author mode test/publish run'];
         }
 
         $assnId = trim((string)($this->generationContext['assn_id'] ?? ''));

@@ -197,14 +197,20 @@ class CompositionScreener
         $md .= "This document is assembled from many separate pieces of legal content, each written to stand on its own. ";
         $md .= "When two pieces land close together and say something similar, that reads as repetitive to the homeowner. ";
         $md .= "This report shows where that happened and, if AI optimization was turned on, what was done about it.\n\n";
-        if (!empty($harmonization['enabled'])) {
+        if (empty($harmonization)) {
+            $md .= "This report does not include an AI optimization result.\n\n";
+        } elseif (!empty($harmonization['deferred'])) {
+            $md .= "AI optimization was deferred and had not run when this report was generated.\n\n";
+        } elseif (!empty($harmonization['enabled'])) {
             if (!empty($harmonization['rewritten_entries'])) {
-                $md .= "AI optimization ran and combined the repetitive sections it found so the passage reads as one smooth discussion.\n\n";
+                $md .= "AI optimization rewrote some sections. Review the results and any groups left unchanged.\n\n";
+            } elseif (!empty($harmonization['skipped_windows']) || !empty($harmonization['failed_windows'])) {
+                $md .= "AI optimization did not rewrite any sections. See the groups left unchanged below for details.\n\n";
             } else {
-                $md .= "AI optimization ran, but did not find anything worth rewriting.\n\n";
+                $md .= "AI optimization did not rewrite any sections.\n\n";
             }
         } else {
-            $md .= "AI optimization was turned off for this run, so nothing was rewritten.\n\n";
+            $md .= "AI optimization did not run for this report, so this step did not rewrite any sections.\n\n";
         }
 
         $md .= "## Content placed in the document\n\n";
@@ -219,7 +225,7 @@ class CompositionScreener
         $md .= "## Repetition check\n\n";
         $md .= "The system groups nearby pieces of content together and checks each group for repeated wording, repeated sentences, or repeated legal citations.\n\n";
         $md .= '- Groups checked: ' . (int)($screening['window_count'] ?? 0) . "\n";
-        $md .= '- Groups found repetitive: ' . (int)($screening['flagged_count'] ?? 0) . "\n\n";
+        $md .= '- Groups found repetitive in the final text: ' . (int)($screening['flagged_count'] ?? 0) . "\n\n";
 
         $windows = (array)($screening['windows'] ?? []);
         $flagged = array_values(array_filter($windows, static fn($w) => !empty($w['flagged'])));
@@ -227,8 +233,8 @@ class CompositionScreener
         if (!empty($harmonization)) {
             $md .= "## AI optimization\n\n";
             $md .= '- Turned on for this run: ' . (!empty($harmonization['enabled']) ? 'yes' : 'no') . "\n";
-            $md .= '- Legal optimization checkbox was checked: ' . (!empty($harmonization['ai_enhance_enabled']) ? 'yes' : 'no') . "\n";
-            $md .= '- Test-only preview (nothing saved): ' . (!empty($harmonization['dry_run']) ? 'yes' : 'no') . "\n";
+            $md .= '- AI optimization requested: ' . (!empty($harmonization['ai_enhance_enabled']) ? 'yes' : 'no') . "\n";
+            $md .= '- Test-only setting active: ' . (!empty($harmonization['dry_run']) ? 'yes' : 'no') . "\n";
             if (isset($harmonization['pre_flagged_count']) || isset($harmonization['post_flagged_count'])) {
                 $md .= '- Repetitive groups before → after optimization: '
                     . (int)($harmonization['pre_flagged_count'] ?? 0)
@@ -237,11 +243,11 @@ class CompositionScreener
                     . "\n";
             }
             $md .= "\n";
-            $md .= "Every repetitive group found above is sent to the AI to be rewritten as one continuous passage instead of several overlapping ones.\n\n";
+            $md .= "When enabled, AI optimization may rewrite selected groups. Some groups may be left unchanged or excluded by configured limits.\n\n";
 
-            $md .= '- Repetitive groups sent to the AI: ' . (int)($harmonization['windows_examined'] ?? 0) . "\n";
-            $md .= '- Groups the AI successfully rewrote: ' . (int)($harmonization['harmonized_windows'] ?? 0) . "\n";
-            $md .= '- Groups left unchanged (rewrite failed or was skipped): ' . (int)($harmonization['failed_windows'] ?? 0) . "\n";
+            $md .= '- Repetitive groups selected for optimization: ' . (int)($harmonization['windows_examined'] ?? 0) . "\n";
+            $md .= '- Groups with successful AI results (including unchanged): ' . (int)($harmonization['harmonized_windows'] ?? 0) . "\n";
+            $md .= '- Groups where optimization failed: ' . (int)($harmonization['failed_windows'] ?? 0) . "\n";
             $md .= '- Individual sections rewritten: ' . (int)($harmonization['rewritten_entries'] ?? 0) . "\n";
 
             $rewriteDetails = is_array($harmonization['rewritten_entry_details'] ?? null)
@@ -262,7 +268,7 @@ class CompositionScreener
 
             $skipped = is_array($harmonization['skipped_windows'] ?? null) ? $harmonization['skipped_windows'] : [];
             if (!empty($skipped)) {
-                $md .= "### Sections the AI could not optimize\n\n";
+                $md .= "### Groups left unchanged\n\n";
                 foreach ($skipped as $skip) {
                     $md .= '- ' . (string)($skip['window_id'] ?? '') . ': ' . (string)($skip['reason'] ?? '') . "\n";
                 }
@@ -308,7 +314,7 @@ class CompositionScreener
         }
 
         if (empty($flagged)) {
-            $md .= "No repetitive sections were found in this document.\n\n";
+            $md .= "No repetitive groups were flagged in the material checked.\n\n";
         } else {
             $md .= "### Repetitive sections found\n\n";
             foreach ($flagged as $window) {

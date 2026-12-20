@@ -1,0 +1,34 @@
+{
+    "assn_id": "940437866123REDWOO",
+    "govdoc_fingerprints": {
+        "Redwood Acres Bylaws.docx": "38ab5ab9576677b95b8d3cced084c24dcbfbf9df3f19836c49ad560706489bde",
+        "Redwood Acres CC&Rs.docx": "74ea3ca416d932a122126710c8376c111639d0676eaace6483d904dc4880c047"
+    },
+    "extracted_topics": [
+        "assessments/regular_assessment_procedures",
+        "assessments/general_and_notices",
+        "assessments/special_assessment_procedures",
+        "fiduciary/liability_exposure",
+        "corp_structure/entity_type",
+        "architectural/approval_authority",
+        "architectural/appeal_rights",
+        "rules/enforcement_consistency",
+        "election/ballot_requirements",
+        "meetings/minutes_requirement",
+        "enforcement/fine_schedule",
+        "enforcement/due_process",
+        "reserves/funding_standard",
+        "reserves/study_requirement",
+        "reserves/disclosures"
+    ],
+    "conflicts": {
+        "assessments/regular_assessment_procedures": [
+            {
+                "source": "CC&Rs Article IV",
+                "text": "without the assent, by vote or written consent, of members possessing a majority of the voting power of the Association",
+                "reason": "Civil Code § 5605(b) requires approval by a majority of a quorum at a member meeting or election, and § 5100 requires a secret-ballot election for assessments. Approval by written consent is not permitted."
+            }
+        ]
+    },
+    "last_extraction": "2026-12-20T14:25:47-08:00"
+}

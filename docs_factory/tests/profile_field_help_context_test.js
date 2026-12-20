@@ -39,6 +39,18 @@ draft.fld = {};
 assert.equal(context.fieldMethods.getHelp.call(draft), 'draft help');
 assert.equal(draft.fld.hlpMsg, '');
 assert.equal(received[1], '');
+const governingFields = JSON.parse(fs.readFileSync(path.join(__dirname, '../formfields.json'), 'utf8')).ar_GovDocs_fields;
+for (const name of ['ccr_upload', 'bylaws_upload']) {
+    const field = governingFields[name];
+    const instance = {$root: {authorModeActive: false, readProfileFieldHelp: text => text}, fld: field};
+    assert.match(context.fieldMethods.getHelp.call(instance), /12 months/);
+    instance.$root.authorModeActive = true;
+    assert.match(context.fieldMethods.getHelp.call(instance), /not automatically removed based on age/);
+}
+draft.$root.authorModeActive = true;
+draft.fld = {hlpMsg: 'General help'};
+assert.equal(context.fieldMethods.getHelp.call(draft), 'draft help');
+assert.equal(received.at(-1), 'General help');
 draft.$root.readProfileFieldHelp = () => { throw new Error('Draft help unavailable'); };
 assert.throws(() => context.fieldMethods.getHelp.call(draft), /Draft help unavailable/);
 console.log('PASS profile field help delegates to its own root and preserves live service');

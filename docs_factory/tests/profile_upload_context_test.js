@@ -14,6 +14,8 @@ function extract(start, end) {
 const requests = [];
 const queue = [];
 let associationId = 'association';
+let authorMode = false;
+let currentProfile = {filename: 'Profile_940437866123REDWOO.json', isNew: false};
 class FormDataStub {
     constructor() { this.values = {}; }
     append(key, value) { this.values[key] = value; }
@@ -21,6 +23,11 @@ class FormDataStub {
 const context = vm.createContext({
     FormData: FormDataStub,
     getAssnID: () => associationId,
+    isAuthorMode: () => authorMode,
+    getCurrentTestProfile: () => currentProfile,
+    testProfileLoadVersion: 0,
+    normalProfileLoadVersion: 0,
+    fields: {assn_ID: {value: '940437866123REDWOO'}},
     window: {HOA_CONFIG: {url_path_file_utils: '/files'}, isCreateAiEnhanceEnabled: () => true},
     hoaFetch: async (url, options) => {
         requests.push({url, values: options.body.values});
@@ -30,7 +37,8 @@ const context = vm.createContext({
 });
 context.field = loadProfileInput(context).methods;
 vm.runInContext('var root = {' + extract('                        async uploadProfileDocument(component, file)',
-    '                        executeProfileButtonAction(') + '};', context);
+    '                        executeProfileButtonAction(') +
+    extract('                            governingProfileAssociationId()', '                            async fetchGoverningDocsRetentionStatus()') + '};', context);
 
 function response(ok, status, data) {
     return {ok, status, json: async () => data};
@@ -111,6 +119,26 @@ async function run() {
     assert.equal(live.fld.uploading, false);
     assert.equal(live.fld.uploadStatus, 'Processing error');
     assert.equal(liveEvents.length, 5);
+    authorMode = true;
+    currentProfile.isNew = true;
+    await live.onFileSelected({target: {files: [first]}});
+    assert.match(live.fld.uploadStatus, /Save the profile first/);
+    assert.equal(requests.length, 7);
+    currentProfile.isNew = false;
+    queue.push(response(true, 200, {}), response(true, 200, {characters: 12, suggestions: []}));
+    await live.onFileSelected({target: {files: [first]}});
+    assert.equal(requests[7].values.assn_ID, '940437866123REDWOO');
+    assert.equal(requests[8].values.assn_ID, '940437866123REDWOO');
+    assert.equal(live.fld.uploadStatus, 'Analyzed (12 chars). Review the form below.');
+    const previousValue = live.fld.value;
+    queue.push({ok: true, status: 200, json: async () => {
+        currentProfile = {filename: 'other-test-profile.json', isNew: false};
+        return {};
+    }});
+    await live.onFileSelected({target: {files: [{name: 'other.pdf'}]}});
+    assert.equal(requests.length, 10, 'A profile change must not start analysis for the newly selected profile.');
+    assert.equal(live.fld.value, previousValue);
+    assert.equal(live.fld.uploadStatus, 'Uploading...', 'A stale upload must not update the new profile.');
     console.log('PASS profile uploads use root policies and preserve live upload behavior');
 }
 run().catch(error => { console.error(error); process.exitCode = 1; });

@@ -3380,11 +3380,7 @@ if ($localHousekeepingEnabled) {
 
             if (window.app) {
                 window.app.authorModeActive = !!isAuthorMode;
-                if (!isAuthorMode) {
-                    window.app.fetchGoverningDocsRetentionStatus && window.app.fetchGoverningDocsRetentionStatus();
-                } else {
-                    window.app.governingRetentionWarning = '';
-                }
+                window.app.fetchGoverningDocsRetentionStatus && window.app.fetchGoverningDocsRetentionStatus();
                 window.app.$forceUpdate && window.app.$forceUpdate();
             }
 
@@ -3659,11 +3655,21 @@ if ($localHousekeepingEnabled) {
                                     }
                                 }
 
-                                const assn_ID = (typeof getAssnID === 'function') ? getAssnID() : '';
+                                const assn_ID = this.governingProfileAssociationId();
                                 if (!assn_ID) {
-                                    component.$set(component.fld, 'uploadStatus', 'Cannot upload: association ID unavailable. Save profile first.');
+                                    component.$set(component.fld, 'uploadStatus', 'Cannot upload: association ID unavailable. Save the profile first.');
                                     return;
                                 }
+                                const authorMode = typeof isAuthorMode === 'function' && isAuthorMode();
+                                const profileName = authorMode ? getCurrentTestProfile()?.filename : '';
+                                const profileVersion = authorMode ? testProfileLoadVersion : normalProfileLoadVersion;
+                                const uploadToken = {};
+                                component._governingUploadToken = uploadToken;
+                                const profileStillCurrent = () => this.governingProfileAssociationId() === assn_ID &&
+                                    (typeof isAuthorMode === 'function' && isAuthorMode()) === authorMode &&
+                                    (authorMode ? testProfileLoadVersion : normalProfileLoadVersion) === profileVersion &&
+                                    (!authorMode || getCurrentTestProfile()?.filename === profileName) &&
+                                    component._governingUploadToken === uploadToken;
 
                                 const formData = new FormData();
                                 formData.append('action', 'uploadFile');
@@ -3682,6 +3688,7 @@ if ($localHousekeepingEnabled) {
                                     });
 
                                     const result = await response.json();
+                                    if (!profileStillCurrent()) return;
                                     const target = (component.fld.upload_target || 'governing_docs/').replace(/^\//, '');
                                     component.fld.value = target + file.name;
                                     if (!response.ok) {
@@ -3694,6 +3701,7 @@ if ($localHousekeepingEnabled) {
                                     component.$set(component.fld, 'uploadStatus', response.ok ? 'Processing...' : 'File exists already. Processing existing file...');
 
                                     const processResult = await this.processProfileGoverningDocumentByPath(component.fld.value, fileUtilsUrl, assn_ID);
+                                    if (!profileStillCurrent()) return;
                                     if (Array.isArray(processResult.suggestions) && processResult.suggestions.length > 0 && typeof this.addGoverningSuggestions === 'function') {
                                         this.addGoverningSuggestions(processResult.suggestions);
                                     }
@@ -3707,6 +3715,7 @@ if ($localHousekeepingEnabled) {
                                     component.$set(component.fld, 'uploading', false);
                                     component.$set(component.fld, 'uploadStatus', 'Analyzed (' + (processResult.characters || 0) + ' chars). Review the form below.');
                                 } catch (error) {
+                                    if (!profileStillCurrent()) return;
                                     component.$set(component.fld, 'uploading', false);
                                     component.$set(component.fld, 'uploadStatus', error.message || 'Upload failed.');
                                 }
@@ -3915,18 +3924,26 @@ if ($localHousekeepingEnabled) {
                                 if (typeof saveJsonProfile === 'function') saveJsonProfile(fields);
                             },
 
+                            governingProfileAssociationId() {
+                                if (typeof isAuthorMode === 'function' && isAuthorMode()) {
+                                    const profile = getCurrentTestProfile();
+                                    const id = String(fields?.assn_ID?.value || '');
+                                    return profile?.filename && !profile.isNew && /^[A-Za-z0-9]{14,128}$/.test(id) ? id : '';
+                                }
+                                return (typeof getAssnID === 'function') ? getAssnID() : '';
+                            },
+
                             async fetchGoverningDocsRetentionStatus() {
                                 try {
-                                    if (typeof isAuthorMode === 'function' && isAuthorMode()) {
-                                        this.governingRetentionWarning = '';
-                                        return;
-                                    }
-
-                                    const assn_ID = (typeof getAssnID === 'function') ? getAssnID() : '';
+                                    const assn_ID = this.governingProfileAssociationId();
                                     if (!assn_ID) {
                                         this.governingRetentionWarning = '';
                                         return;
                                     }
+                                    const authorMode = typeof isAuthorMode === 'function' && isAuthorMode();
+                                    const profileName = authorMode ? getCurrentTestProfile()?.filename : '';
+                                    const profileVersion = authorMode ? testProfileLoadVersion : normalProfileLoadVersion;
+                                    this.governingRetentionWarning = '';
 
                                     const formData = new FormData();
                                     formData.append('action', 'getGoverningDocsStatus');
@@ -3940,12 +3957,17 @@ if ($localHousekeepingEnabled) {
                                     });
                                     const result = await response.json();
                                     if (!response.ok || !result || result.success === false) {
+                                        console.warn('Unable to check governing-document retention:', result?.error || response.status);
                                         return;
                                     }
 
+                                    if (assn_ID !== this.governingProfileAssociationId() ||
+                                        (typeof isAuthorMode === 'function' && isAuthorMode()) !== authorMode ||
+                                        (authorMode ? testProfileLoadVersion : normalProfileLoadVersion) !== profileVersion ||
+                                        (authorMode && getCurrentTestProfile()?.filename !== profileName)) return;
                                     this.governingRetentionWarning = result.requires_reupload ? (result.warning_message || '') : '';
                                 } catch (error) {
-                                    // Non-blocking UI enhancement; ignore transient failures.
+                                    console.warn('Unable to check governing-document retention:', error);
                                 }
                             }
                         },
@@ -12197,6 +12219,7 @@ if ($localHousekeepingEnabled) {
                 if (result.success) {
                     // Update current profile state
                     setCurrentTestProfile(filename, false);
+                    window.app?.fetchGoverningDocsRetentionStatus();
 
                     showProfileSaveSuccess(errorDiv, 'Test profile saved successfully!', 'orange');
                     HOAWorkspace.markProfileBaseline(JSON.parse(JsonData));
@@ -12328,6 +12351,11 @@ if ($localHousekeepingEnabled) {
         function assignFields(data) { // Assign field values from loaded json file
             console.log('assignFields: Starting to assign fields from loaded data');
             for (const [key, field] of Object.entries(fields)) {
+                if (field.type === 'file') {
+                    if ('uploading' in field) field.uploading = false;
+                    if ('uploadStatus' in field) field.uploadStatus = '';
+                    if ('isDragOver' in field) field.isDragOver = false;
+                }
                 if ((field.type === 'checkbox' || field.type === 'checkbox_h') &&
                     field.options && (!data[key]?.options || typeof data[key].options !== 'object')) {
                     if (Object.prototype.hasOwnProperty.call(data, key)) {
@@ -12628,6 +12656,7 @@ if ($localHousekeepingEnabled) {
 
                     // Set test profile context
                     setCurrentTestProfile(filename, false);
+                    window.app?.fetchGoverningDocsRetentionStatus();
 
                     // Update UI
                     updateProfileContextIndicators();
@@ -12663,6 +12692,7 @@ if ($localHousekeepingEnabled) {
             activeTestProfileLoad = null;
             hydratedTestProfileFilename = null;
             profileValidation.invalidate();
+            if (window.app) window.app.governingRetentionWarning = '';
             HOAWorkspaceStorage.removeItem('lastSelectedTestProfile');
             // Clear all form fields except system fields
             for (const key in fields) {
@@ -12678,6 +12708,11 @@ if ($localHousekeepingEnabled) {
                         fields[key].value = false;
                     } else {
                         fields[key].value = '';
+                    }
+                    if (fields[key].type === 'file') {
+                        if ('uploading' in fields[key]) fields[key].uploading = false;
+                        if ('uploadStatus' in fields[key]) fields[key].uploadStatus = '';
+                        if ('isDragOver' in fields[key]) fields[key].isDragOver = false;
                     }
                 }
             }
