@@ -7,8 +7,8 @@ create practical governance documents tailored to their association.
 Rather than offering only a conventional, passive guidance book, it
 combines reusable templates, association information, state
 jurisdiction-specific guidance, and AI assistance to generate custom
-documents that can be reviewed and edited as circumstances change
-throughout the lifetime of the HOA.
+documents in Word® format that can be reviewed and edited as
+circumstances change throughout the lifetime of the HOA.
 
 Visit [HOAkit.org](https://hoakit.org/) to use the application.
 

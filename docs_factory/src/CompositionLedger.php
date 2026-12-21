@@ -271,7 +271,10 @@ class CompositionLedger
     {
         global $path_userfiles;
 
-        return rtrim((string)$path_userfiles, '/') . '/' . $this->assnId
+        $root = function_exists('hoaIsAuthorMode') && \hoaIsAuthorMode()
+            ? \getGoverningDataRoot($this->assnId)
+            : rtrim((string)$path_userfiles, '/') . '/' . $this->assnId;
+        return $root
             . '/documents/' . $this->docFolder . '/.composition/';
     }
 

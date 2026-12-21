@@ -50,7 +50,7 @@ function compositionWriteArtifacts(
     string $docFolder,
     string $runId
 ): array {
-    global $path_userfiles, $composition_retention;
+    global $composition_retention;
 
     $ledger->pruneExpired(
         (int)($composition_retention['working_files_days'] ?? 30),
@@ -63,7 +63,7 @@ function compositionWriteArtifacts(
     );
 
     $safeRun = preg_replace('/[^A-Za-z0-9\-_.]/', '_', $runId !== '' ? $runId : date('Ymd-His'));
-    $reportsDir = rtrim((string)$path_userfiles, '/') . '/' . $assnId
+    $reportsDir = getGoverningDataRoot($assnId)
         . '/documents/' . trim($docFolder, '/') . '/reports/';
 
     if (!is_dir($reportsDir) && !@mkdir($reportsDir, 0777, true) && !is_dir($reportsDir)) {
@@ -71,7 +71,11 @@ function compositionWriteArtifacts(
     }
 
     $reportPath = $reportsDir . 'Report_Composition-' . $safeRun . '.md';
-    @file_put_contents($reportPath, $screener->renderReport($prescan, $screening));
+    $reportContent = $screener->renderReport($prescan, $screening);
+    if (@file_put_contents($reportPath, $reportContent) === false) {
+        error_log('Unable to write composition report: ' . $reportPath);
+        $reportPath = '';
+    }
 
     $rewriteReportPath = '';
     $harm = is_array($screening['harmonization'] ?? null) ? $screening['harmonization'] : [];
@@ -112,6 +116,7 @@ function compositionWriteArtifacts(
 
     return [
         'composition_report_path' => $reportPath,
+        'composition_report_content' => $reportContent,
         'rewrite_report_path' => $rewriteReportPath,
     ];
 }
@@ -127,10 +132,8 @@ function compositionToBool($value): bool
 
 function compositionProgressPath(string $assnId, string $docFolder, string $runId): string
 {
-    global $path_userfiles;
-
     $safeRun = preg_replace('/[^A-Za-z0-9\-_.]/', '_', trim($runId) !== '' ? trim($runId) : 'run');
-    return rtrim((string)$path_userfiles, '/') . '/' . trim($assnId)
+    return getGoverningDataRoot(trim($assnId))
         . '/documents/' . trim($docFolder, '/') . '/.composition/progress_' . $safeRun . '.json';
 }
 
@@ -399,6 +402,7 @@ function compositionOptimizeSavedRun(string $assnId, string $docFolder, string $
         'flagged_count' => $screening['flagged_count'] ?? 0,
         'harmonization' => $harmonization,
         'report_path' => (string)($artifactPaths['composition_report_path'] ?? ''),
+        'report_content' => (string)($artifactPaths['composition_report_content'] ?? ''),
         'rewrite_report_path' => (string)($artifactPaths['rewrite_report_path'] ?? ''),
         'optimized_markdown_path' => $ledger->optimizedMarkdownPath(),
         'debug_diff_path' => $debugDiffPath,
@@ -552,11 +556,14 @@ try {
             error_log('⚖️ SYMFONY PROCESSOR: LegalPackageResolver wired (author=' . ($authorIdForLegal ?? 'none') . ')');
 
             // Tier 0: Wire user's governing-document-customized entries when AIEnhance is on.
-            if (!empty($context['create_ai_enhance_enabled']) && !empty($context['assn_id'])) {
+            if ($toBool($context['create_ai_enhance_enabled'] ?? false) && !empty($context['assn_id'])) {
                 try {
-                    $assnRoot = rtrim((string)$path_userfiles, '/') . '/' . $context['assn_id'];
+                    $assnRoot = getGoverningDataRoot((string)$context['assn_id']);
                     $govdocModifiedService = new \HOAKit\GovdocModifiedService($context['assn_id'], $assnRoot);
-                    $handler->setGovdocModifiedService($govdocModifiedService);
+                    if (!hoaIsAuthorMode() || ($govdocModifiedService->computeGovdocFingerprints() !== [] &&
+                            !$govdocModifiedService->needsInvalidation())) {
+                        $handler->setGovdocModifiedService($govdocModifiedService);
+                    }
                 } catch (\Exception $govEx) {
                     error_log('⚠️ SYMFONY PROCESSOR: Failed to wire GovdocModifiedService: ' . $govEx->getMessage());
                 }
@@ -840,6 +847,7 @@ try {
                 'prescan_path' => $ledger->prescanPath(),
                 'screening_path' => $ledger->screeningPath(),
                 'report_path' => (string)($artifactPaths['composition_report_path'] ?? ''),
+                'report_content' => (string)($artifactPaths['composition_report_content'] ?? ''),
                 'rewrite_report_path' => (string)($artifactPaths['rewrite_report_path'] ?? ''),
                 'stats' => $prescan['stats'] ?? [],
                 'window_count' => $screening['window_count'] ?? 0,

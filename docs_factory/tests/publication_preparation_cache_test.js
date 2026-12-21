@@ -14,6 +14,7 @@ function section(start, end) {
 const records = new Map();
 const rebuild = { checked: false };
 const legal = { checked: true };
+const governing = { checked: false };
 const errorArea = { innerHTML: '' };
 const format = { value: 'pdf' };
 const row = { dataset: { customized: 'true' }, querySelector: () => format };
@@ -46,7 +47,8 @@ const context = vm.createContext({
     HOAPreviewWindow: { reserve: () => ({ show: () => true, closePending() {} }) },
     document: {
         getElementById: id => id.startsWith('rebuildPreparation_') ? rebuild :
-            id.startsWith('legalOpt_') ? legal : id === 'publish_pubGenErrMsg' ? errorArea : null,
+            id.startsWith('legalOpt_') ? legal : id.startsWith('governingIntegration_') ? governing :
+                id === 'publish_pubGenErrMsg' ? errorArea : null,
         querySelector: () => row,
         querySelectorAll: () => [],
     },
@@ -71,8 +73,9 @@ const context = vm.createContext({
     },
     extractTemplateFolderPath: () => '/Test',
     resetIncludedFiles() {},
-    genDoc2: async () => {
+    genDoc2: async (_path, _content, _window, options) => {
         generationCalls++;
+        context.lastGenerationOptions = options;
         context.fields.budget_base_example = { value: generationCalls * 100 };
         context.fields.month_fiscal_end = { value: 'December' };
         vm.runInContext('let("operating_share", 0.67)', context);
@@ -81,6 +84,9 @@ const context = vm.createContext({
     },
     validateSelectedTemplate: async () => {
         validationCalls++;
+        assert.equal(context._createDocGenerationContext.create_ai_enhance_enabled, false,
+            'validation cannot inherit governing AI from an earlier run');
+        assert.equal(context._createDocGenerationContext.disable_ai_overlay, true);
         return { isValid: true, errors: [], processedContent: 'Validated source' };
     },
     convertProcessedTemplate: async (content, publication) => {
@@ -126,7 +132,10 @@ vm.runInContext(section('    async function pubDoc(', '    /**\n     * Template 
 vm.runInContext(section('    async function testPublishTemplate(', '    async function findTemplateOutputFileInfo('), context);
 
 async function run() {
+    const previousGenerationContext = {create_ai_enhance_enabled: true, assn_id: 'previous'};
+    context._createDocGenerationContext = previousGenerationContext;
     await context.testPublishTemplate('Test', 'source.md', true);
+    assert.equal(context._createDocGenerationContext, previousGenerationContext, 'validation restores the previous context');
     assert.equal(generationCalls, 1);
     assert.equal(validationCalls, 1);
     assert.deepEqual(Array.from(validations.at(-1).dependencies),
@@ -183,11 +192,19 @@ async function run() {
     assert.equal(generationCalls, 3, 'changed unsaved profile rebuilds');
     await context.testPublishTemplate('Test', 'source.md', false);
     assert.equal(generationCalls, 4, 'AI choice rebuilds');
+    governing.checked = true;
+    await context.testPublishTemplate('Test', 'source.md', false);
+    assert.equal(generationCalls, 5, 'governing choice rebuilds instead of reusing unintegrated content');
+    assert.equal(context.lastGenerationOptions.governingIntegrationEnabled, true);
+    assert.equal(context.lastGenerationOptions.aiEnhanceEnabled, false);
+    await context.testPublishTemplate('Test', 'source.md', false);
+    assert.equal(generationCalls, 5, 'unchanged governing choice reuses prepared content');
+    governing.checked = false;
     await context.testPublishTemplate('Test', 'variant.md', false);
-    assert.equal(generationCalls, 5, 'variant has an independent cache slot');
+    assert.equal(generationCalls, 6, 'variant has an independent cache slot');
     rebuild.checked = true;
     await context.testPublishTemplate('Test', 'variant.md', false);
-    assert.equal(generationCalls, 6, 'explicit rebuild bypasses both assembly and validation reuse');
+    assert.equal(generationCalls, 7, 'explicit rebuild bypasses both assembly and validation reuse');
     rebuild.checked = false;
 
     failGeneration = true;

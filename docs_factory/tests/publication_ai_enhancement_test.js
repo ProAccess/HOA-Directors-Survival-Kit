@@ -48,9 +48,15 @@ async function run() {
         disabled: false,
         closest: () => ({ classList: { toggle: (name, hidden) => { optimization.hidden = hidden; } } })
     };
+    const integration = {
+        checked: true,
+        disabled: false,
+        closest: () => ({ classList: { toggle: (name, hidden) => { integration.hidden = hidden; } } })
+    };
     const row = {
         dataset: { pubName: 'Guide', selectedMdFile: 'Guide/Main.md' },
-        querySelector: selector => selector === '.legal-optimization-checkbox' ? optimization : null,
+        querySelector: selector => selector === '.legal-optimization-checkbox' ? optimization :
+            selector === '.governing-integration-checkbox' ? integration : null,
         querySelectorAll: () => []
     };
     for (const [yaml, disabled] of [
@@ -63,6 +69,8 @@ async function run() {
         context.applyPublicationAvailableFormats(row, yaml);
         assert.equal(optimization.disabled, disabled);
         assert.equal(optimization.hidden, disabled, 'Publish hides disallowed optimization after save or variant load');
+        assert.equal(integration.disabled, disabled);
+        assert.equal(integration.hidden, disabled);
         if (disabled) assert.equal(optimization.checked, false);
     }
     const preferences = new Map();
@@ -78,6 +86,15 @@ async function run() {
     context.bindPublicationVariantSelectionHandlers();
     context.applyPublicationAvailableFormats(row, { allow_ai_enhancement: true });
     assert.equal(optimization.checked, true, 'a new variant keeps the existing checked default');
+    assert.equal(integration.checked, false, 'governing integration starts unchecked');
+    const integrationEvent = { target: { closest: selector => selector === '.governing-integration-checkbox' ? {
+        checked: integration.checked, disabled: integration.disabled, closest: () => row
+    } : null } };
+    integration.checked = true;
+    await change(integrationEvent);
+    integration.checked = false;
+    context.restoreGoverningIntegrationPreference(row);
+    assert.equal(integration.checked, true, 'governing choice survives a rebuilt checkbox');
     const event = { target: { closest: selector => selector === '.legal-optimization-checkbox' ? {
         checked: optimization.checked, disabled: false, closest: () => row
     } : null } };
@@ -92,6 +109,7 @@ async function run() {
     row.dataset.selectedMdFile = 'Guide/Other.md';
     context.applyPublicationAvailableFormats(row, { allow_ai_enhancement: true });
     assert.equal(optimization.checked, true, 'another variant has an independent default');
+    assert.equal(integration.checked, false, 'another variant starts with governing integration off');
     await change(event);
     context.applyPublicationAvailableFormats(row, { allow_ai_enhancement: false });
     assert.equal(optimization.checked, false);
@@ -100,6 +118,11 @@ async function run() {
     row.dataset.selectedMdFile = 'Guide/Main.md';
     context.applyPublicationAvailableFormats(row, { allow_ai_enhancement: true });
     assert.equal(optimization.checked, false, 'switching back restores the first variant');
+    assert.equal(integration.checked, true, 'the governing choice is independent of state optimization');
+    context.applyPublicationAvailableFormats(row, { allow_ai_enhancement: false });
+    assert.equal(integration.checked, false, 'disallowed AI cannot use governing integration');
+    context.applyPublicationAvailableFormats(row, { allow_ai_enhancement: true });
+    assert.equal(integration.checked, true, 'temporarily disallowing AI preserves the governing preference');
     context.getCurrentModeForStorage = () => 'normal';
     context.restoreLegalOptimizationPreference(row);
     assert.equal(optimization.checked, true, 'operating modes do not share preferences');
@@ -107,9 +130,15 @@ async function run() {
     preferences.set(context.getLegalOptimizationStorageKey(row), 'invalid');
     assert.throws(() => context.restoreLegalOptimizationPreference(row), /invalid/);
     preferences.delete(context.getLegalOptimizationStorageKey(row));
+    preferences.set(context.getGoverningIntegrationStorageKey(row), 'invalid');
+    assert.throws(() => context.restoreGoverningIntegrationPreference(row), /invalid/);
+    preferences.delete(context.getGoverningIntegrationStorageKey(row));
     const testPublishChoice = section(publish, '        const legalOptimizationEnabled =', "        console.log('🔧 Test Publish checkbox state:");
     const generationChoice = section(publish, '                const legalOptimizationEnabledForGeneration =', "                console.log('🔧 Legal optimization handoff:");
     const conversionChoice = section(publish, '            const legalOptEnabled =', "            convertFormData.append('legal_optimization'");
+    context.document = { getElementById: () => null };
+    context.templateId = 'Guide';
+    context.templateIdForLegal = 'Guide';
     for (const disabled of [true, false]) {
         optimization.disabled = disabled;
         optimization.checked = true;

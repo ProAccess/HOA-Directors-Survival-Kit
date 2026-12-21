@@ -25,6 +25,8 @@ assert.match(registrations[0].options.template, /<input-items-row/);
 assert.equal(registrations[1].name, 'input-items-row');
 assert.equal(typeof registrations[1].options.methods.getIconError, 'function');
 assert.match(registrations[1].options.template, /<input-item /);
+assert.doesNotMatch(registrations[1].options.template, /shouldRenderField|hasVisibleFields/,
+    'Governing-document file fields are rendered in both modes.');
 assert.equal(registrations[2].name, 'input-item');
 assert.equal(typeof registrations[2].options.methods.validate, 'function');
 assert.match(registrations[2].options.template, /<tooltip-item/);

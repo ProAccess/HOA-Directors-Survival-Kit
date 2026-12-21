@@ -179,6 +179,7 @@ async function run() {
     let changeProfileDuringCover = false;
     let expectedCoverTitle = 'Current Association Directors Handbook';
     let expectedProfile = 'Current Association';
+    let expectedFirm = '{assn_name} Firm';
     context.window.location = { origin: 'https://local.test' };
     context.URL = URL;
     context.TextDecoder = TextDecoder;
@@ -195,6 +196,7 @@ async function run() {
     context.HOACreateCoverEditorActions = () => ({
         async prepareRuntimeCoverPatches(_svg, values, evaluateText) {
             assert.equal(values.title, expectedCoverTitle);
+            assert.equal(values.firm, expectedFirm);
             assert.equal(await evaluateText('{assn_name}'), expectedProfile);
             if (changeProfileDuringCover) fields.assn_name.value = 'Changed while publishing';
             return [{ path: [0, 0], text_svg: '<text>fixture</text>' }];
@@ -207,7 +209,7 @@ async function run() {
         return { ok: true, arrayBuffer: async () => bytes.buffer };
     };
     yamlSource = yaml.dump({
-        ...metadata, cover_enabled: true,
+        ...metadata, firm: '{assn_name} Firm', cover_enabled: true,
         cover: { output_svg: 'https://old.test/docs_factory/authorfiles/1/cover_templates/Front.svg' },
         cover_back_enabled: true, cover_pages: [{ id: 'back', output_svg: 'cover/Back.svg' }]
     });
@@ -225,6 +227,7 @@ async function run() {
     assert.equal(preparedRequest.get('isolatedPublish'), null, 'proof retains its stable output path');
     assert.ok(proof.runtimeCoverPatches.front.sha256, 'proof prepares the same current-profile cover patches');
     assert.equal(withCovers.runtimeCoverPatches.front.patches.length, 1);
+    expectedFirm = '';
     yamlSource = yaml.dump({
         ...metadata, cover_enabled: true, cover: { output_svg: 'cover/Front.svg' }
     });

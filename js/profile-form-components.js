@@ -195,23 +195,6 @@
                     return this.$root.substituteProfileAppearance(this, str);
                 },
 
-                shouldRenderField(item) {
-                    const fld = item?.fld || {};
-                    if (this.$root && this.$root.authorModeActive) {
-                        const uploadTarget = String(fld.upload_target || '').replace(/^\//, '');
-                        if (fld.type === 'file' && uploadTarget === 'governing_docs/') {
-                            return false;
-                        }
-                    }
-                    return true;
-                },
-                hasVisibleFields(row) {
-                    if (!Array.isArray(row)) {
-                        return false;
-                    }
-                    return row.some(item => this.shouldRenderField(item));
-                },
-
                 /*                         removeErrMsg(elem) {
                                             elem.innerHTML = "";
                                             return "";
@@ -244,10 +227,10 @@
 
             },
             template: // Layout of row with fields
-                        `<div v-if="hasVisibleFields(row)" class="container-fluid" :style="{\'background-image\': section_background_img, \'border-top\': section_border_top, \'border-right\': section_border_right, \'border-bottom\': section_border_bottom, \'border-left\': section_border_left, padding: \'5px 25px 8px 25px\'}">
+                        `<div class="container-fluid" :style="{\'background-image\': section_background_img, \'border-top\': section_border_top, \'border-right\': section_border_right, \'border-bottom\': section_border_bottom, \'border-left\': section_border_left, padding: \'5px 25px 8px 25px\'}">
 
                         <div class="row" :style="{padding: \'0px 8px\'}">
-                        <div v-for="(item, i) in row" v-if="shouldRenderField(item)" :key=\'item.name\' :style="{padding: \'5px 10px\'}">
+                        <div v-for="(item, i) in row" :key=\'item.name\' :style="{padding: \'5px 10px\'}">
 
                         <div :style="{clear: \'both\', float: \'left\'}">
 
@@ -318,7 +301,9 @@
                     if (this.fld.hlpMsg == undefined) { // Ensure help message exists
                         this.fld.hlpMsg = "";
                     }
-                    return this.$root.readProfileFieldHelp(this.fld.hlpMsg);
+                    const help = this.$root.authorModeActive && this.fld.hlpMsg_author !== undefined
+                        ? this.fld.hlpMsg_author : this.fld.hlpMsg;
+                    return this.$root.readProfileFieldHelp(help);
                 },
 
                 screenAndReformatInput(event) {

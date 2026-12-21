@@ -1690,6 +1690,23 @@ function getFileOperationBasePath($user_id)
     }
 }
 
+/**
+ * Storage for governing-document inputs and derived test-publish data.
+ */
+function getGoverningDataRoot(string $assnId): string
+{
+    global $path_userfiles, $path_authorfiles;
+
+    if (!hoaIsAuthorMode()) {
+        return rtrim((string)$path_userfiles, '/') . '/' . $assnId;
+    }
+
+    if (!preg_match('/^[A-Za-z0-9]{14,128}$/D', $assnId) || empty($_SESSION['author_id'])) {
+        throw new InvalidArgumentException('A saved test profile with a valid association ID is required.');
+    }
+    return rtrim((string)$path_authorfiles, '/') . '/' . $_SESSION['author_id'] . '/test_profile_inputs/' . $assnId;
+}
+
 // For testing pre-publish validation checks. Normally false (0); set to true to force a fresh validation run on every request.
 $validation_timing_enabled_raw = strtolower(trim((string)(getenv('VALIDATION_TIMING_ENABLED') ?: '0')));
 $validation_timing_enabled = $debug || in_array($validation_timing_enabled_raw, ['1', 'true', 'yes', 'on'], true);

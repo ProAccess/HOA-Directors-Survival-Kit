@@ -31,7 +31,7 @@ async function runGenerationProgressLayoutTests() {
                 positions.push(image.right);
             }
             if (Math.max(...positions) - Math.min(...positions) > 1) throw new Error(`${id}: spinner moved.`);
-            status.innerHTML += '<button>Skip AI extraction</button>';
+            status.innerHTML += '<button>Stop extraction</button>';
             const button = status.querySelector('button').getBoundingClientRect();
             const image = status.querySelector('img').getBoundingClientRect();
             if (button.right > image.left && button.left < image.right &&
