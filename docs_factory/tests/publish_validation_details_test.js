@@ -297,3 +297,89 @@ async function testValidationRestoration() {
     console.log('PASS restored validation, edited dependencies, full row badges, and cached Publish table');
 }
 testValidationRestoration().catch(error => { console.error(error); process.exitCode = 1; });
+
+async function testEmptyMarkdownBadges() {
+    const records = new Set();
+    const makeBadge = (file, empty) => ({
+        dataset: {emptyMarkdown: String(empty)},
+        innerHTML: '',
+        getAttribute(name) {
+            if (name === 'data-file-path') return file;
+            if (name === 'data-empty-markdown') return this.dataset.emptyMarkdown;
+            return null;
+        }
+    });
+    const empty = makeBadge('Guide/Guide.md', true);
+    const other = makeBadge('Guide/other.md', false);
+    const heading = {innerHTML: ''};
+    let badges = [empty];
+    const row = {style: '', querySelectorAll: () => badges};
+    let onSave;
+    let size = 0;
+    const context = vm.createContext({
+        console: {log() {}, warn() {}, error() {}},
+        window: {},
+        fields: {assn_ID: {value: '1'}},
+        document: {
+            querySelector(selector) {
+                if (selector.startsWith('.template-validation-badge')) return heading;
+                if (selector.startsWith('tr[')) return row;
+                if (selector.includes('Guide/Guide.md')) return empty;
+                if (selector.includes('Guide/other.md')) return other;
+                return null;
+            },
+            querySelectorAll: () => badges,
+            addEventListener: (_event, handler) => { onSave = handler; }
+        },
+        isTemplateValidated: file => records.has(file),
+        normalizeValidationPath: value => value,
+        invalidateTemplate: async file => { records.delete(file); },
+        invalidateTemplateCache() {},
+        getFileList: async () => ({files: [{name: 'Guide.md', type: 'file', size}]})
+    });
+    const start = publish.indexOf('    function getTemplateValidationState(');
+    const end = publish.indexOf('    /**\n     * Targeted refresh for a specific template path', start);
+    assert.ok(start >= 0 && end > start);
+    vm.runInContext(publish.slice(start, end), context);
+    assert.equal(context.getTemplateValidationState('Guide', [{name: 'Guide.md', isEmpty: true}]), 'empty');
+    context.updateTemplateValidationBadge('Guide');
+    context.updateFileValidationBadge('Guide/Guide.md', true);
+    assert.match(heading.innerHTML, /NO MARKDOWN TO VALIDATE/);
+    assert.match(empty.innerHTML, /No Markdown to validate/);
+    assert.equal(records.size, 0, 'An empty file is not recorded as verified.');
+
+    badges = [empty, other];
+    context.updateTemplateValidationBadge('Guide');
+    assert.match(heading.innerHTML, /NEEDS VALIDATION/, 'Empty files do not mask unvalidated content.');
+    records.add('Guide/other.md');
+    context.updateTemplateValidationBadge('Guide');
+    assert.match(heading.innerHTML, /ALL VALIDATED/, 'Empty files do not prevent other content from passing.');
+    assert.equal(context.getTemplateValidationState('Guide', [
+        {name: 'other.md', isEmpty: false}, {name: 'unverified.md', isEmpty: false}
+    ]), 'partial');
+    assert.equal(context.getTemplateValidationState('Guide', [{name: 'unknown.md'}]), 'unvalidated',
+        'Unknown file size must not be treated as empty.');
+
+    context.refreshSpecificTemplateValidation = async file => {
+        context.updateFileValidationBadge(file, true);
+        context.updateTemplateValidationBadge('Guide');
+    };
+    const saveStart = publish.indexOf("    document.addEventListener('hoakit:file-saved'");
+    const saveEnd = publish.indexOf('    /**\n     * Template Validation Functions', saveStart);
+    assert.ok(saveStart >= 0 && saveEnd > saveStart);
+    vm.runInContext(publish.slice(saveStart, saveEnd), context);
+    badges = [empty];
+    size = 12;
+    await onSave({detail: {pathFile: 'Guide/Guide.md'}});
+    assert.equal(empty.dataset.emptyMarkdown, 'false');
+    assert.match(heading.innerHTML, /NEEDS VALIDATION/, 'Saving content removes the empty exemption.');
+    assert.match(empty.innerHTML, /⚠/);
+    size = 0;
+    await onSave({detail: {pathFile: 'Guide/Guide.md'}});
+    assert.match(heading.innerHTML, /NO MARKDOWN TO VALIDATE/, 'Saving an empty file restores the neutral label.');
+    context.getFileList = async () => ({error: 'Unavailable'});
+    await onSave({detail: {pathFile: 'Guide/Guide.md'}});
+    assert.match(heading.innerHTML, /NEEDS VALIDATION/, 'A failed size refresh does not claim an exemption.');
+    console.log('PASS empty Markdown badges, mixed validation states, editor saves, and size lookup failure');
+}
+testEmptyMarkdownBadges().catch(error => { console.error(error); process.exitCode = 1; });
