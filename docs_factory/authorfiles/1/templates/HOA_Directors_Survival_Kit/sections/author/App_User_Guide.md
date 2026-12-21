@@ -124,6 +124,20 @@ For this reason, treat profile entry as controlled authoring work, not data entr
 3. Regenerate or preview representative documents after significant profile updates.
 4. Re-check any template output sections that rely on conditional expressions.
 
+### Governing Documents In Test Profiles
+
+Save a test profile before uploading its CC&Rs or Bylaws in **Governing Documents**. Drag a file onto its field or click the field to browse. The app analyzes the upload and suggests profile entries for your review. Save the test profile again to keep the entries.
+
+Test documents and their analysis are kept separate from Normal-mode association files, even when the profiles have the same association ID. Test profiles with the same association ID share the same test documents. Test documents are not automatically removed based on age.
+
+For Test Publish, **CC&Rs/Bylaws integration** uses the test documents to customize Adaptive Topics and may incur AI costs. It starts unchecked, remembers your choice for each publication, and may reuse unchanged results. Leave it unchecked to test without governing-document integration.
+
+While governing-document extraction is running, **Stop extraction** appears below its progress message. Selecting it requests a stop; the current AI request may still finish.
+
+Administrators can select a test profile and use a template's **Optimization Report** button to review or download its latest saved report for that profile. Opening a saved report does not run AI again.
+
+**State statute integration** controls processing of jurisdiction-specific legal zones. Adaptive Topics may still include jurisdiction content when it is unchecked. Review the result before publishing.
+
 ### Common Profile Mistakes
 
 1. Entering placeholder values and forgetting to replace them before publication.
@@ -198,6 +212,11 @@ publishing or opening its properties. The app remembers your choice for that
 publication and association in this browser, separately for Normal and Author
 mode. If the saved variant is no longer available, the app selects the primary
 variant instead.
+
+In Author Mode, a zero-byte Markdown file is labeled **No Markdown to validate**
+rather than marked as needing validation. Other Markdown files retain their usual
+validation rules. The label does not verify a cover or an uploaded download;
+review the output and complete the applicable packaging checks.
 
 ---
 

@@ -95,7 +95,7 @@ include_once("./docs_factory/config.php"); // Inlude globals;
                         <p class="product-photo-caption box-photo-notice">Everything you need for creating your customized HOA document Word files is online here. You provide your own binders, tabs and materials. And... uh, no, the case is not included.</p>
                     </div>
                 </div>
-                <div class="col-md-5 col-lg-4" style="align-self: center">
+                <div class="col-md-5 col-lg-4" style="align-self: center; padding-left: 30px">
                     <h4>
                         <p style="color:#777; font-weight: bold">AI makes it possible —</p>
                         <p style="color:#777">Homeowners association handbooks customized for your association from information you provide, your state laws and your association's CC&Rs and Bylaws. Fully-editable in Microsoft Word®.</p>

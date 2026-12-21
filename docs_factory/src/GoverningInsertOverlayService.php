@@ -381,7 +381,10 @@ class GoverningInsertOverlayService
     {
         global $path_userfiles;
 
-        $dir = rtrim((string)$path_userfiles, '/') . '/' . $assnId . '/governing_docs/';
+        $root = function_exists('hoaIsAuthorMode') && \hoaIsAuthorMode()
+            ? \getGoverningDataRoot($assnId)
+            : rtrim((string)$path_userfiles, '/') . '/' . $assnId;
+        $dir = $root . '/governing_docs/';
         if (!is_dir($dir)) {
             return [];
         }
@@ -586,7 +589,10 @@ class GoverningInsertOverlayService
     private function cachePath(string $assnId): string
     {
         global $path_userfiles;
-        return rtrim((string)$path_userfiles, '/') . '/' . $assnId . '/governing_docs/' . self::CACHE_FILE;
+        $root = function_exists('hoaIsAuthorMode') && \hoaIsAuthorMode()
+            ? \getGoverningDataRoot($assnId)
+            : rtrim((string)$path_userfiles, '/') . '/' . $assnId;
+        return $root . '/governing_docs/' . self::CACHE_FILE;
     }
 
     private function appendConflictReport(
@@ -611,7 +617,10 @@ class GoverningInsertOverlayService
             $runId = date('Ymd-His');
         }
 
-        $reportsDir = rtrim((string)$path_userfiles, '/') . '/' . $assnId . '/documents/' . $docFolder . '/reports/';
+        $root = function_exists('hoaIsAuthorMode') && \hoaIsAuthorMode()
+            ? \getGoverningDataRoot($assnId)
+            : rtrim((string)$path_userfiles, '/') . '/' . $assnId;
+        $reportsDir = $root . '/documents/' . $docFolder . '/reports/';
         if (!is_dir($reportsDir) && !@mkdir($reportsDir, 0777, true)) {
             return;
         }

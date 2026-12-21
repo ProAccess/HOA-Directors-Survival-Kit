@@ -1,6 +1,6 @@
 # Cover Builder: Designing Cover Artwork
 
-The Cover section of Publication Properties includes the **Cover Builder**, an editor that turns an SVG design into artwork that fills itself in from the publication's Title, Subtitle, Date, Byline, Author, and Position. A well-prepared design adapts to every association's profile without anyone touching the artwork again.
+The Cover section of Publication Properties includes the **Cover Builder**, an editor that turns an SVG design into artwork that fills itself in from the publication's Title, Subtitle, Firm, Date, Byline, Author, and Position. A well-prepared design adapts to every association's profile without anyone touching the artwork again.
 
 This section explains how to prepare that artwork. **Adobe Illustrator** (or a similar vector design app) is a great place to compose the design and follow the layer and naming rules below. However, Illustrator may not include required text formatting information in its SVG exports. Therefore, after exporting to SVG, open the design SVG file in the Cover Builder, check each editable text field and adjust its attributes like alignment, leading, etc., and save it as a template before distributing it.
 
@@ -32,7 +32,7 @@ A few behaviors follow from this:
 
 * The Elements list shows items topmost first, matching Illustrator's Layers panel.
 * A group inside `hoakit-overlays` stays one element. Its contents, positions, and colors are preserved exactly, and it moves and resizes as a single piece.
-* Text fields named Title, Subtitle, Date, Byline, Author, or Position receive their values from Publication Properties.
+* Text fields named Title, Subtitle, Firm, Date, Byline, Author, or Position receive their values from Publication Properties.
 * Rectangles whose names end in `-container` define text areas. They never print and never appear in the Elements list.
 
 Older templates with text and matching container rectangles directly at the SVG root also use those rectangles for layout. The rectangles are omitted from the editor's element list and the exported cover artwork.
@@ -91,7 +91,7 @@ These names have special meanings:
 | Name                                                                    | Meaning                                                                                   |
 | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
 | `hoakit-overlays`                                                     | The editable layer                                                                        |
-| `Title`, `Subtitle`, `Date`, `Byline`, `Author`, `Position` | Text fields filled from Publication Properties. A number may follow, such as `Title-2`. |
+| `Title`, `Subtitle`, `Firm`, `Date`, `Byline`, `Author`, `Position` | Text fields filled from Publication Properties. A number may follow, such as `Title-2`. |
 | *field name*`-container`                                            | The text area for that field, such as `Subtitle-1-container`                            |
 | `photo-1`                                                             | The replaceable photo (see **Photos** below)                                        |
 
@@ -103,6 +103,7 @@ Each text field's value comes from Publication Properties:
 | ---------- | --------------------- |
 | Title      | Title                 |
 | Subtitle   | Subtitle              |
+| Firm       | Firm                  |
 | Date       | Date                  |
 | Byline     | Author byline         |
 | Author     | Author name only      |
@@ -122,7 +123,7 @@ Because the artwork itself never changes, the same design works for every associ
 Two cautions:
 
 * **Don't type template expressions (brace notation) into artwork text.** Keep variables and expressions in Publication Properties.
-* **Avoid the words Title, Subtitle, Date, Byline, Author, or Position as decorative text inside a group.** Inside a group, text that consists of just a field name is treated as that field and replaced.
+* **Avoid the words Title, Subtitle, Firm, Date, Byline, Author, or Position as decorative text inside a group.** Inside a group, text that consists of just a field name is treated as that field and replaced.
 
 ### Choosing How Text Fits
 
@@ -229,7 +230,7 @@ and font-size changes as described above.
 Cover text falls into two kinds, and each has its own rule.
 
 * **Fixed lettering** never changes, such as the name on a binder spine. Convert it to outlines in Illustrator (**Type > Create Outlines**). Outlined lettering reproduces exactly, with no font required.
-* **Field text** (Title, Subtitle, Date, Byline, Author, and Position) must remain live text. **Set it in one of the cover fonts below.**
+* **Field text** (Title, Subtitle, Firm, Date, Byline, Author, and Position) must remain live text. **Set it in one of the cover fonts below.**
 * **Rotated or condensed live text** keeps its rotation and horizontal scale from Illustrator, such as spine lettering turned 90° and set at 70% width. It appears in the Cover Builder and the published cover exactly where the SVG places it. Keep condensed live text inside `hoakit-overlays` (or outline it): the PDF converter spaces horizontally scaled background text too widely, and only text in `hoakit-overlays` is corrected for this.
 
 **Positioning live lettering.** The Cover Builder and the publishing server space letters with the font's built-in spacing, which matches Illustrator when **Kerning** is **Auto** and **Tracking** is **0** in the Character panel. Export with **Decimal** set to **4** (see the export settings below) to preserve text and photo scaling. To center lettering between guides, turn on **Align To Glyph Bounds** in the Align panel's options; it centers the visible letters rather than the text's full line height. Outlined lettering avoids these concerns.
@@ -343,7 +344,7 @@ Change Photo swaps the image while keeping the frame. Embed images in the SVG (s
   * **Font Family**, **Font Size**, **Font Weight**, and **Font Style** set the typeface.
   * **Leading** is the distance between lines. Leave it empty for automatic leading (1.2 × the font size).
   * **Align** positions lines within the text box: left, center, or right.
-  * **Text** shows the content. For Title, Subtitle, Date, and Byline, change the wording in Publication Properties; the Cover Builder fills it in. To fix an awkward line break, press Return in the Text box where a line should end. Your breaks are kept, and saved with the cover, until the field's wording changes in Publication Properties.
+  * **Text** shows the content. For Title, Subtitle, Firm, Date, and Byline, change the wording in Publication Properties; the Cover Builder fills it in. To fix an awkward line break, press Return in the Text box where a line should end. Your breaks are kept, and saved with the cover, until the field's wording changes in Publication Properties.
 * **Case buttons.** **Aa** (Capital Case) capitalizes the first letter of each word, and **AA** (Upper Case) shows all capitals. Other letters keep their case, so acronyms such as HOA stay intact. Case is a setting on the text box, not a change to the wording, so it keeps applying when the Title or Subtitle changes in Publication Properties. Click the highlighted button again to turn it off.
 * **Container alignment buttons.** For a text field with a container, three buttons beside the Text label move the text box to the container's left edge, center, or right edge. To change where lines break, narrow the field's **Width**, then click the center button to re-center the box over its container.
 * **Keyboard.** Undo with ⌘Z (Ctrl+Z on Windows). Redo with ⇧⌘Z or ⌘Y (Ctrl+Y). Delete or Backspace removes the selected element.

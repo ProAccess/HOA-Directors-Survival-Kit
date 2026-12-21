@@ -130,6 +130,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = $_POST['action'] ?? '';
     $assn_ID = $_POST['assn_ID'] ?? '';
+    if ($assn_ID === '' && in_array($action, ['cancelGovdocExtraction', 'getGovdocExtractionProgress'], true)) {
+        $assn_ID = $_GET['assn_ID'] ?? '';
+    }
     $pub_ID = $_POST['pub_ID'] ?? '';
     $content = $_POST['content'] ?? '';
     $pathFile = $_POST['pathFile'] ?? 'untitled';   // Posted filename includes local path, (to be added to $rel_pages_base_dir)
@@ -147,6 +150,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $targetPathFile = str_replace($area_segment, "", $targetPathFile); // Remove any leading area segment from the path
     }
     $rel_pages_base_dir = getFileOperationBasePath($assn_ID); // Mode-aware base directory
+    $governingRequest = in_array($action, [
+        'processGoverningDocument', 'getGoverningDocsStatus', 'prepareGovdocModifiedTopics',
+        'cancelGovdocExtraction', 'getGovdocExtractionProgress',
+        'runGoverningDocumentHealthCheck', 'getGoverningDocumentHealthSummary',
+    ], true) || ($action === 'uploadFile' && trim(str_replace('\\', '/', (string)$pathFile), '/') === 'governing_docs');
+    if (hoaIsAuthorMode() && $governingRequest) {
+        try {
+            $rel_pages_base_dir = getGoverningDataRoot((string)$assn_ID) . '/documents/';
+        } catch (InvalidArgumentException $error) {
+            http_response_code(400);
+            header('Content-Type: application/json');
+            echo json_encode(['success' => false, 'error' => $error->getMessage()]);
+            exit;
+        }
+    }
     $user_publications_path = $rel_pages_base_dir; // Same as rel_pages_base_dir
     require_once __DIR__ . '/publication_retirement.php';
     $GLOBALS['catalog_file_request_read_only'] = in_array($action, [
@@ -970,10 +988,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit; // Stop script after handling action
 
     } elseif ($action === 'readDocumentReport') {
-        // Composition/AI-optimization reports always live under userfiles/<assn>/documents/,
-        // regardless of whether the requesting session is currently in Author mode, so this
-        // action deliberately ignores getFileOperationBasePath()'s author/normal mode switch.
-        global $path_userfiles;
         header('Content-Type: application/json');
 
         if (!isset($_SESSION['user_type']) || (int)$_SESSION['user_type'] !== USER_TYPE_ADMIN) {
@@ -982,8 +996,83 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
 
+        try {
+            $reportsBaseDir = getGoverningDataRoot((string)$assn_ID) . '/documents/';
+        } catch (InvalidArgumentException $error) {
+            http_response_code(400);
+            echo json_encode(['error' => $error->getMessage()]);
+            exit;
+        }
+        if (($_POST['latest_optimization_report'] ?? '') === '1') {
+            $templateFolder = (string)($_POST['template_folder'] ?? '');
+            if (
+                !hoaIsAuthorMode() || $templateFolder === '' || $templateFolder === '.' || $templateFolder === '..'
+                || str_contains($templateFolder, '/') || str_contains($templateFolder, '\\') || str_contains($templateFolder, "\0")
+            ) {
+                http_response_code(400);
+                echo json_encode(['error' => 'A valid author template folder is required.']);
+                exit;
+            }
+
+            $templateDir = $reportsBaseDir . $templateFolder;
+            $reportDirPath = $templateDir . '/reports';
+            $realBaseDir = realpath($reportsBaseDir);
+            $reportsDir = realpath($reportDirPath);
+            if ($realBaseDir === false || $reportsDir === false) {
+                http_response_code(404);
+                echo json_encode(['error' => 'No optimization report was found for this template and test profile.']);
+                exit;
+            }
+            if (is_link($templateDir) || is_link($reportDirPath)
+                || !str_starts_with($reportsDir, $realBaseDir . DIRECTORY_SEPARATOR)) {
+                http_response_code(403);
+                echo json_encode(['error' => 'Access Denied: Path is outside allowed directory.']);
+                exit;
+            }
+
+            $entries = @scandir($reportsDir);
+            if ($entries === false) {
+                http_response_code(500);
+                echo json_encode(['error' => 'Could not list optimization reports.']);
+                exit;
+            }
+            $latestName = '';
+            $latestTime = null;
+            foreach ($entries as $entry) {
+                if (!preg_match('/^Report_Composition-[A-Za-z0-9._-]+\.md$/D', $entry)) {
+                    continue;
+                }
+                $candidate = $reportsDir . DIRECTORY_SEPARATOR . $entry;
+                if (is_link($candidate) || !is_file($candidate)) {
+                    continue;
+                }
+                $modified = @filemtime($candidate);
+                if ($modified === false) {
+                    http_response_code(500);
+                    echo json_encode(['error' => 'Could not determine the latest optimization report.']);
+                    exit;
+                }
+                if ($latestTime === null || $modified > $latestTime || ($modified === $latestTime && strcmp($entry, $latestName) > 0)) {
+                    $latestTime = $modified;
+                    $latestName = $entry;
+                }
+            }
+            if ($latestName === '') {
+                http_response_code(404);
+                echo json_encode(['error' => 'No optimization report was found for this template and test profile.']);
+                exit;
+            }
+            $content = @file_get_contents($reportsDir . DIRECTORY_SEPARATOR . $latestName);
+            if ($content === false) {
+                http_response_code(500);
+                echo json_encode(['error' => 'Failed to read the optimization report.']);
+                exit;
+            }
+            echo json_encode(['content' => $content, 'error' => null, 'filename' => $latestName]);
+            exit;
+        }
+
         $pathFile = validatePath($pathFile);
-        $reportsBaseDir = rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/documents/';
         $filePath = $reportsBaseDir . $pathFile;
 
         $realBaseDir = realpath($reportsBaseDir);
@@ -1400,7 +1489,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
 
-        $cancelDir = rtrim((string)$path_userfiles, '/') . '/' . $cancelAssnId . '/Govdoc_Modified';
+        $cancelDir = rtrim(getAssociationStorageRootFromDocumentsBase($rel_pages_base_dir), '/') . '/Govdoc_Modified';
         if (!is_dir($cancelDir)) {
             @mkdir($cancelDir, 0777, true);
         }
@@ -1527,7 +1616,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
 
-        $progressPath = rtrim((string)$path_userfiles, '/') . '/' . $progressAssnId . '/Govdoc_Modified/extraction_progress.json';
+        $progressPath = rtrim(getAssociationStorageRootFromDocumentsBase($rel_pages_base_dir), '/') . '/Govdoc_Modified/extraction_progress.json';
         if (!is_file($progressPath)) {
             echo json_encode(['success' => true, 'available' => false]);
             exit;
@@ -2057,7 +2146,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
 
-        $assnRoot = rtrim((string)$path_userfiles, '/') . '/' . $assn_ID;
+        $assnRoot = rtrim(getAssociationStorageRootFromDocumentsBase($rel_pages_base_dir), '/');
         $progressDir = $assnRoot . '/Govdoc_Modified';
         $progressPath = $progressDir . '/extraction_progress.json';
         $cancelPath = $progressDir . '/extraction_cancel.flag';
@@ -2137,11 +2226,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $jurisdictionKey = 'global/default';
         if (!empty($assn_ID)) {
             // Try multiple profile filename patterns
-            $profilePaths = [
-                rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/Profile_' . $assn_ID . '.json',
-                rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/profile.json',
-                rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/Profile.json',
-            ];
+            $profilePaths = hoaIsAuthorMode()
+                ? [rtrim((string)$path_authorfiles, '/') . '/' . $authorIdForLegal . '/test_profiles/Profile_' . $assn_ID . '.json']
+                : [
+                    rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/Profile_' . $assn_ID . '.json',
+                    rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/profile.json',
+                    rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/Profile.json',
+                ];
             $profileFound = null;
             foreach ($profilePaths as $profilePath) {
                 if (is_file($profilePath)) {
@@ -2628,7 +2719,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Co-locate extraction processing diagnostics with other generation reports.
         $extractionReportPath = '';
         if ($generatedDocFolder !== '') {
-            $reportsDir = rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/documents/' . $generatedDocFolder . '/reports/';
+            $reportsDir = $assnRoot . '/documents/' . $generatedDocFolder . '/reports/';
             if (is_dir($reportsDir) || @mkdir($reportsDir, 0777, true)) {
                 $safeRun = preg_replace('/[^A-Za-z0-9\-_.]/', '_', $generationRunId !== '' ? $generationRunId : date('Ymd-His'));
                 $extractionReportPath = $reportsDir . 'Report_Extraction-' . $safeRun . '.md';
@@ -5153,6 +5244,10 @@ function getCurrentAuthorID()
 function getGoverningDocsRetentionMonths(): int
 {
     global $governing_suggestions_config;
+
+    if (hoaIsAuthorMode()) {
+        return 0;
+    }
 
     $months = (int)($governing_suggestions_config['retention_months'] ?? 0);
     return max(0, $months);
@@ -7833,13 +7928,13 @@ function getPublicationPreparationSnapshot(string $assn_ID, string $entry, array
     $authorMode = hoaIsAuthorMode();
     $authorId = $_SESSION['author_id'] ?? $assn_ID;
     $base = getFileOperationBasePath($assn_ID);
+    $governingRoot = $authorMode ? getGoverningDataRoot($profileId) : rtrim((string)$path_userfiles, '/') . '/' . $profileId;
     $roots = [
         'publication' => ['path' => $authorMode ? $base : dirname($base . $entry), 'kind' => $authorMode ? 'templates' : 'document'],
         'shared_templates' => ['path' => getPubAuthorTemplatesPath(OUR_AUTHOR_ID), 'kind' => 'templates'],
         'profile' => ['path' => $path_userfiles . $profileId . '/Profile_' . $profileId . '.json', 'kind' => 'inputs'],
-        'governing_documents' => ['path' => $path_userfiles . $profileId . '/governing_docs', 'kind' => 'inputs'],
-        'legacy_governing_documents' => ['path' => $path_userfiles . $profileId . '/documents/governing_docs', 'kind' => 'inputs'],
-        'governing_topics' => ['path' => $path_userfiles . $profileId . '/Govdoc_Modified', 'kind' => 'inputs'],
+        'governing_documents' => ['path' => $governingRoot . '/governing_docs', 'kind' => 'inputs'],
+        'legacy_governing_documents' => ['path' => $governingRoot . '/documents/governing_docs', 'kind' => 'inputs'],
         'legal_packages' => ['path' => $path_gendocs_abs . 'legal_packages', 'kind' => 'inputs'],
         'author_legal_packages' => ['path' => getAuthorfilesLegalPackagesPath($authorMode ? $authorId : OUR_AUTHOR_ID), 'kind' => 'inputs'],
         'pages' => ['path' => APP_ROOT . '/pages', 'kind' => 'code'],
@@ -7850,6 +7945,11 @@ function getPublicationPreparationSnapshot(string $assn_ID, string $entry, array
         'profile_schema' => ['path' => APP_ROOT . '/docs_factory/formfields.json', 'kind' => 'code'],
         'render_header' => ['path' => $path_gendocs_abs . 'R_header.yaml', 'kind' => 'code'],
     ];
+    // Author test extraction creates derived topics during assembly; the source
+    // documents, profile, legal packages, and models already fingerprint them.
+    if (!$authorMode) {
+        $roots['governing_topics'] = ['path' => $governingRoot . '/Govdoc_Modified', 'kind' => 'inputs'];
+    }
     $context['mode'] = $authorMode ? 'author' : 'normal';
     $context['entry'] = $entry;
     $context['day'] = date('Y-m-d');

@@ -37,6 +37,8 @@ Over the next four-to-six minutes, the app creates a document customized for you
 
 Open the document in **Edit Documents**. Here you can edit your document as you wish. 
 
+When available, **Optimization Report** shows how the most recently created document was assembled and optimized. Download the report before reloading the page if you want to share it with your attorney. It describes the generated draft, not later edits.
+
 Confirm that names, dates, roles, and other association details are correct. Check that the document reflects the board's current decisions and remove or revise anything that does not apply.
 
 Some material may serve as *place-holder* text, such as rules, example financials, etc. There, you should substitute actual association material.

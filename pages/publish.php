@@ -116,6 +116,20 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         optimization.checked = !optimization.disabled && saved !== 'false';
     }
 
+    function getGoverningIntegrationStorageKey(row) {
+        return getLegalOptimizationStorageKey(row).replace(/^legalOptimization_/, 'governingIntegration_');
+    }
+
+    function restoreGoverningIntegrationPreference(row) {
+        const integration = row.querySelector('.governing-integration-checkbox');
+        if (!integration) return;
+        const saved = HOAWorkspaceStorage.getItem(getGoverningIntegrationStorageKey(row));
+        if (saved !== null && saved !== 'true' && saved !== 'false') {
+            throw new Error('The saved CC&Rs/Bylaws integration setting is invalid.');
+        }
+        integration.checked = !integration.disabled && saved === 'true';
+    }
+
     function applyPublicationAvailableFormats(row, yamlData) {
         if (yamlData.customize != null && typeof yamlData.customize !== 'boolean') {
             throw new Error('Customize must be checked or unchecked.');
@@ -132,6 +146,13 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             restoreLegalOptimizationPreference(row);
             optimization.closest('.author-mode-text').classList.toggle('publication-fixed-optimization',
                 optimization.disabled);
+        }
+        const integration = row.querySelector('.governing-integration-checkbox');
+        if (integration) {
+            integration.disabled = yamlData.customized === false || yamlData.customize === false || yamlData.allow_ai_enhancement === false;
+            restoreGoverningIntegrationPreference(row);
+            integration.closest('.author-mode-text').classList.toggle('publication-fixed-optimization',
+                integration.disabled);
         }
         const items = Array.from(row.querySelectorAll('.format-dropdown-menu [data-format]'));
         const formats = items.map(item => item.getAttribute('data-format'));
@@ -949,6 +970,10 @@ if (empty($_SESSION['author_catalog_csrf'])) {
     <style>
         #publish_publications_table .publication-fixed-optimization {
             display: none !important;
+        }
+
+        .author-mode #publish_publications_table .publication-ai-option:not(.publication-fixed-optimization) {
+            display: flex !important;
         }
 
         .tooltip.publication-properties-tooltip {
@@ -2548,7 +2573,10 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                             console.log('📋 Restored cached template table');
 
                             restoreCachedPublicationVariants(assn_ID);
-                            document.querySelectorAll('#publish_publications_table tr[data-pub-name]').forEach(restoreLegalOptimizationPreference);
+                            document.querySelectorAll('#publish_publications_table tr[data-pub-name]').forEach(row => {
+                                restoreLegalOptimizationPreference(row);
+                                restoreGoverningIntegrationPreference(row);
+                            });
                             // Restore saved format preferences for all templates
                             await restoreFormatPreferences(assn_ID);
                             if (isAuthorMode) await refreshTemplateValidationIndicators();
@@ -2858,6 +2886,19 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         if (!table || table.dataset.variantHandlersBound === '1') return;
 
         table.addEventListener('change', async (e) => {
+            const integration = e.target.closest('.governing-integration-checkbox');
+            if (integration) {
+                try {
+                    if (!integration.disabled) {
+                        HOAWorkspaceStorage.setItem(getGoverningIntegrationStorageKey(integration.closest('tr[data-pub-name]')),
+                            String(integration.checked));
+                    }
+                } catch (error) {
+                    console.error('Could not remember CC&Rs/Bylaws integration:', error);
+                    showAlert('CC&Rs/Bylaws integration', error.message);
+                }
+                return;
+            }
             const optimization = e.target.closest('.legal-optimization-checkbox');
             if (optimization) {
                 try {
@@ -2867,7 +2908,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     }
                 } catch (error) {
                     console.error('Could not remember legal optimization:', error);
-                    showAlert('Legal optimization', error.message);
+                    showAlert('State statute integration', error.message);
                 }
                 return;
             }
@@ -3157,58 +3198,12 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                         // This determines row background color and overall template status
                         const currentMode = getCurrentModeForStorage();
                         if (currentMode === 'author') {
-                            // Check if ANY file in this template is validated
-                            let hasValidatedFiles = false;
-                            let hasUnvalidatedFiles = false;
-
-                            for (const mdFile of mdFiles) {
-                                const filePath = pubName + "/" + mdFile.name;
-                                const fileIsValidated = isTemplateValidated(filePath);
-                                if (fileIsValidated) {
-                                    hasValidatedFiles = true;
-                                } else {
-                                    hasUnvalidatedFiles = true;
-                                }
-                            }
-
-                            // Template-level badge based on overall status
-                            if (hasValidatedFiles && !hasUnvalidatedFiles) {
-                                // All files validated
-                                validationBadge = `<span style="
-                                    background: #28a745; 
-                                    color: white; 
-                                    padding: 2px 6px; 
-                                    border-radius: 3px; 
-                                    font-size: 11px; 
-                                    margin-left: 8px;
-                                    font-weight: normal;
-                                ">✓ ALL VALIDATED</span>`;
-                                rowBackgroundColor = 'background: linear-gradient(90deg, #f8fff8 0%, #ffffff 100%);';
-                            } else if (hasValidatedFiles && hasUnvalidatedFiles) {
-                                // Some files validated
-                                validationBadge = `<span style="
-                                    background: #007bff; 
-                                    color: white; 
-                                    padding: 2px 6px; 
-                                    border-radius: 3px; 
-                                    font-size: 11px; 
-                                    margin-left: 8px;
-                                    font-weight: normal;
-                                ">◐ PARTIALLY VALIDATED</span>`;
-                                rowBackgroundColor = 'background: linear-gradient(90deg, #fff5f0 0%, #ffffff 100%);';
-                            } else {
-                                // No files validated
-                                validationBadge = `<span style="
-                                    background: #ffc107; 
-                                    color: #856404; 
-                                    padding: 2px 6px; 
-                                    border-radius: 3px; 
-                                    font-size: 11px; 
-                                    margin-left: 8px;
-                                    font-weight: normal;
-                                ">⚠ NEEDS VALIDATION</span>`;
-                                rowBackgroundColor = 'background: linear-gradient(90deg, #fffdf0 0%, #ffffff 100%);';
-                            }
+                            const validationState = getTemplateValidationState(pubName, mdFiles.map(file => ({
+                                name: file.name,
+                                isEmpty: file.size === 0
+                            })));
+                            validationBadge = renderTemplateValidationBadge(validationState);
+                            rowBackgroundColor = getTemplateValidationBackground(validationState);
                         }
                     }
                 }
@@ -3336,11 +3331,13 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                         const isIncludedFile = includedFilesSet.has(mdFile.name);
                         const isPrimaryTemplate = primaryTemplateFile && mdFile.name === primaryTemplateFile.name; // The main template file
 
-                        if (currentModeForFile === 'author' && (isIncludedFile || isPrimaryTemplate)) {
-                            // Show badges for primary template AND files that are included
-                            const fileIsValidated = isTemplateValidated(filePath);
+                        if (currentModeForFile === 'author' && (isIncludedFile || isPrimaryTemplate || mdFile.size === 0)) {
+                            const fileIsEmpty = mdFile.size === 0;
+                            const fileIsValidated = !fileIsEmpty && isTemplateValidated(filePath);
 
-                            if (fileIsValidated) {
+                            if (fileIsEmpty) {
+                                fileValidationBadge = renderEmptyMarkdownValidationBadge();
+                            } else if (fileIsValidated) {
                                 fileValidationBadge = `<span style="
                                     background: #28a745; 
                                     color: white; 
@@ -3364,10 +3361,10 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                                 ">⚠</span>`;
                             }
                         }
-                        // Note: Files NOT in the template chain get no badge at all
+                        // Nonempty files outside the template chain get no badge.
 
                         // The span containing the text will now naturally wrap and align due to flexbox
-                        publicationCellHTML += `<span style="flex-grow: 1;">${mdFile.name} (${fileSizeFormatted}, ${formattedDate})<span class="file-validation-badge" data-file-path="${filePath}">${fileValidationBadge}</span></span>`;
+                        publicationCellHTML += `<span style="flex-grow: 1;">${mdFile.name} (${fileSizeFormatted}, ${formattedDate})<span class="file-validation-badge" data-file-path="${filePath}" data-empty-markdown="${mdFile.size === 0}">${fileValidationBadge}</span></span>`;
                         publicationCellHTML += `</div>`;
                     });
                 } else {
@@ -3422,9 +3419,13 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                                 <label for="rebuildPreparation_${templateId}" style="margin: 0; font-size: 12px; cursor: pointer;"
                                        title="Rerun publication preparation instead of reusing unchanged content. Existing customization and AI tools keep their own cache rules. Each format is always rendered anew.">Rebuild prepared document</label>
                             </div>
-                            <div class="author-mode-text" style="margin: 0 0 6px 0; display: flex; align-items: center; gap: 6px;">
-                                <input type="checkbox" class="legal-optimization-checkbox" id="legalOpt_${templateId}" style="cursor: pointer; transform: scale(1.1);" data-toggle="tooltip" data-placement="top" title="When checked, optimizes language for a specific jurisdiction before publishing. Uncheck for faster test output without jurisdiction optimization. Your last choice is remembered for this publication.">
-                                <label for="legalOpt_${templateId}" style="margin: 0; font-size: 12px; cursor: pointer; color: #555;" data-toggle="tooltip" data-placement="top" title="When checked, optimizes language for a specific jurisdiction before publishing. Uncheck for faster test output without jurisdiction optimization.">Legal optimization</label>
+                            <div class="author-mode-text publication-ai-option" style="margin: 0 0 6px 0; align-items: center; gap: 6px;">
+                                <input type="checkbox" class="legal-optimization-checkbox" id="legalOpt_${templateId}" style="cursor: pointer; transform: scale(1.1); flex: 0 0 auto;" data-toggle="tooltip" data-placement="top" title="Processes jurisdiction-specific legal zones. Adaptive Topics may still include jurisdiction content when unchecked. Your last choice is remembered for this publication.">
+                                <label for="legalOpt_${templateId}" style="margin: 0; font-size: 12px; cursor: pointer; color: #555;" data-toggle="tooltip" data-placement="top" title="Processes jurisdiction-specific legal zones. Adaptive Topics may still include jurisdiction content when unchecked.">State statute integration</label>
+                            </div>
+                            <div class="author-mode-text publication-ai-option" style="margin: 0 0 6px 0; align-items: center; gap: 6px;">
+                                <input type="checkbox" class="governing-integration-checkbox" id="governingIntegration_${templateId}" style="cursor: pointer; transform: scale(1.1); flex: 0 0 auto;" data-toggle="tooltip" data-placement="top" title="Use the selected test profile's CC&Rs and Bylaws to customize Adaptive Topics. This may incur AI costs; unchanged results may be cached. Your last choice is remembered for this publication.">
+                                <label for="governingIntegration_${templateId}" style="margin: 0; font-size: 12px; cursor: pointer; color: #555;">CC&Rs/Bylaws integration</label>
                             </div>
                             <button class="dialog-button button-default" style="padding: 8px; font-size: 13px; width: 100%; box-sizing: border-box; margin: 0 0 8px 0; display: block;" 
                                     onclick="testPublishTemplate('${pubName}', getSelectedRootMdFileForTemplate('${pubName}', '${rootMdFile}'), this.closest('td').querySelector('.legal-optimization-checkbox')?.checked).catch(e => console.error('Error in testPublishTemplate:', e));"
@@ -3508,7 +3509,10 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             // Initialize format dropdowns with tooltips and events
             initFormatDropdowns();
             bindPublicationVariantSelectionHandlers();
-            document.querySelectorAll('#publish_publications_table tr[data-pub-name]').forEach(restoreLegalOptimizationPreference);
+            document.querySelectorAll('#publish_publications_table tr[data-pub-name]').forEach(row => {
+                restoreLegalOptimizationPreference(row);
+                restoreGoverningIntegrationPreference(row);
+            });
 
             // Template row buttons don't require selection restoration - each button works independently
 
@@ -4046,7 +4050,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             window.FORCE_BYPASS_CACHE === true || !!window.HOA_CONFIG?.validationForceFresh;
     }
 
-    function capturePublicationPreparationState(aiEnabled) {
+    function capturePublicationPreparationState(aiEnabled, governingIntegrationEnabled = false) {
         const authorMode = getCurrentModeForStorage() === 'author';
         const profile = getSelectedTestProfile();
         if (typeof formsdata !== 'object' || formsdata === null) {
@@ -4082,6 +4086,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 profileFilename: profile?.filename || '',
                 fields: profileValues,
                 aiEnabled,
+                governingIntegrationEnabled,
                 configuration: window.HOA_CONFIG || {}
             },
             fileOperationID: authorMode ? getAuthorID() : fields.assn_ID.value,
@@ -4090,7 +4095,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
     }
 
     function assertPublicationPreparationState(previousState) {
-        const currentState = capturePublicationPreparationState(previousState.context.aiEnabled);
+        const currentState = capturePublicationPreparationState(previousState.context.aiEnabled, previousState.context.governingIntegrationEnabled);
         if (previousState.authorMode !== currentState.authorMode ||
                 previousState.fileOperationID !== currentState.fileOperationID ||
                 JSON.stringify(previousState.context) !== JSON.stringify(currentState.context)) {
@@ -4105,14 +4110,15 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         ));
     }
 
-    async function requestPublicationAssemblyCache(markdownFile, aiEnabled, previousState = null, processedContent = null) {
+    async function requestPublicationAssemblyCache(markdownFile, aiEnabled, previousState = null, processedContent = null, governingIntegrationEnabled = false) {
         if (previousState) {
             assertPublicationPreparationState(previousState);
-            if (previousState.context.aiEnabled !== aiEnabled) {
+            if (previousState.context.aiEnabled !== aiEnabled ||
+                    previousState.context.governingIntegrationEnabled !== governingIntegrationEnabled) {
                 throw new Error('The profile or preparation settings changed during publishing. Publish again with the current settings.');
             }
         }
-        const state = previousState || capturePublicationPreparationState(aiEnabled);
+        const state = previousState || capturePublicationPreparationState(aiEnabled, governingIntegrationEnabled);
         const fd = new FormData();
         fd.append('action', 'publicationPreparationCache');
         fd.append('assn_ID', state.fileOperationID);
@@ -4223,6 +4229,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             const values = {
                 title: Object.hasOwn(runtimeYaml, 'title') ? resolvedMetadata.title : (cover.title || ''),
                 subtitle: Object.hasOwn(runtimeYaml, 'subtitle') ? resolvedMetadata.subtitle : (cover.subtitle || ''),
+                firm: runtimeYaml.firm ?? '',
                 date: Object.hasOwn(runtimeYaml, 'date') ? resolvedMetadata.date : (cover.date || ''),
                 author: resolvedMetadata.author || '',
                 position: resolvedMetadata.author_position || '',
@@ -4968,6 +4975,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         let statusTimerHandle = null;
         let statusStartedAt = null;
         let statusBaseMessage = '';
+        let statusActionHtml = '';
         const updatePubDocStatus = (message) => {
             if (!templateRowId) return;
             showProcessingStatusInTemplateRow(
@@ -4983,15 +4991,17 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             }
             statusStartedAt = null;
             statusBaseMessage = '';
+            statusActionHtml = '';
         };
-        const startTimedStatus = (baseMessage) => {
+        const startTimedStatus = (baseMessage, actionHtml = '') => {
             statusBaseMessage = baseMessage;
+            statusActionHtml = actionHtml;
             if (statusStartedAt === null) {
                 statusStartedAt = Date.now();
             }
             const updateElapsedStatus = () => {
                 const elapsedSecs = Math.max(0, Math.floor((Date.now() - statusStartedAt) / 1000));
-                updatePubDocStatus(`${statusBaseMessage} (${elapsedSecs}s)`);
+                updatePubDocStatus(`${statusBaseMessage} (${elapsedSecs}s)${statusActionHtml}`);
             };
             updateElapsedStatus();
             if (statusTimerHandle) {
@@ -5064,6 +5074,9 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 const legalOptimizationEnabledForGeneration = !legalOptCheckboxForGeneration?.disabled && (typeof aiOptimizationEnabled === 'boolean' ?
                     aiOptimizationEnabled :
                     !!legalOptCheckboxForGeneration && legalOptCheckboxForGeneration.checked);
+                const governingIntegrationCheckbox = document.getElementById(`governingIntegration_${templateIdForLegal}`);
+                const governingIntegrationEnabled = !!governingIntegrationCheckbox &&
+                    !governingIntegrationCheckbox.disabled && governingIntegrationCheckbox.checked;
                 console.log('🔧 Legal optimization handoff:', {
                     templateName,
                     templateRowId,
@@ -5076,7 +5089,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 
                 try {
                     const assemblyCache = await requestPublicationAssemblyCache(
-                        selectedPublication.markdownFile, legalOptimizationEnabledForGeneration, preparationState
+                        selectedPublication.markdownFile, legalOptimizationEnabledForGeneration, preparationState, null, governingIntegrationEnabled
                     );
                     // Load template content (or use pre-processed content from validation)
                     let templateContent;
@@ -5120,6 +5133,8 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                             publicationEntryPath: selectedPublication.markdownFile,
                             selectedProfile: selectedProfile,
                             aiEnhanceEnabled: legalOptimizationEnabledForGeneration,
+                            governingIntegrationEnabled: governingIntegrationEnabled,
+                            onGoverningProgress: startTimedStatus,
                             validationMode: true, // Always do validation first
                             skipPreValidation: !!preProcessedContent // Avoid duplicate base-template validation when already validated above
                         });
@@ -5170,7 +5185,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                         if (!assemblyCache.cacheHit && !emptyBody) {
                             await requestPublicationAssemblyCache(
                                 selectedPublication.markdownFile, legalOptimizationEnabledForGeneration,
-                                assemblyCache, genResult.processedContent
+                                assemblyCache, genResult.processedContent, governingIntegrationEnabled
                             );
                         }
                         // Template validation passed
@@ -5749,6 +5764,44 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 
     // 🎯 TARGETED UPDATE FUNCTIONS - More efficient than full table reload
 
+    function getTemplateValidationState(templateName, mdFiles) {
+        let hasValidatedFiles = false;
+        let hasUnvalidatedFiles = false;
+        for (const mdFile of mdFiles) {
+            if (mdFile.isEmpty) continue;
+            if (isTemplateValidated(templateName + "/" + mdFile.name)) {
+                hasValidatedFiles = true;
+            } else {
+                hasUnvalidatedFiles = true;
+            }
+        }
+        if (!hasValidatedFiles && !hasUnvalidatedFiles) return 'empty';
+        if (hasValidatedFiles && hasUnvalidatedFiles) return 'partial';
+        return hasValidatedFiles ? 'validated' : 'unvalidated';
+    }
+
+    function renderTemplateValidationBadge(state) {
+        const styles = {
+            empty: ['#e9ecef', '#495057', 'NO MARKDOWN TO VALIDATE'],
+            validated: ['#28a745', 'white', '✓ ALL VALIDATED'],
+            partial: ['#007bff', 'white', '◐ PARTIALLY VALIDATED'],
+            unvalidated: ['#ffc107', '#856404', '⚠ NEEDS VALIDATION']
+        };
+        const [background, color, label] = styles[state];
+        return `<span style="background: ${background}; color: ${color}; padding: 2px 6px; border-radius: 3px; font-size: 11px; margin-left: 8px; font-weight: normal;">${label}</span>`;
+    }
+
+    function getTemplateValidationBackground(state) {
+        if (state === 'validated') return 'background: linear-gradient(90deg, #f8fff8 0%, #ffffff 100%);';
+        if (state === 'partial') return 'background: linear-gradient(90deg, #fff5f0 0%, #ffffff 100%);';
+        if (state === 'unvalidated') return 'background: linear-gradient(90deg, #fffdf0 0%, #ffffff 100%);';
+        return '';
+    }
+
+    function renderEmptyMarkdownValidationBadge() {
+        return `<span title="Empty Markdown file; no Markdown to validate" style="color: #666; font-size: 10px; margin-left: 6px;">No Markdown to validate</span>`;
+    }
+
     /**
      * Update template-level validation badge without full table rebuild
      */
@@ -5760,76 +5813,19 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         }
 
         // Calculate validation status for this template
-        const mdFiles = getTemplateFiles(templateName); // We'll need to implement this helper
+        const mdFiles = getTemplateFiles(templateName);
         if (!mdFiles || mdFiles.length === 0) {
             badgeElement.innerHTML = ''; // No files, no badge
             return true;
         }
 
-        let hasValidatedFiles = false;
-        let hasUnvalidatedFiles = false;
-
-        for (const mdFile of mdFiles) {
-            const filePath = templateName + "/" + mdFile.name;
-            const fileIsValidated = isTemplateValidated(filePath);
-            if (fileIsValidated) {
-                hasValidatedFiles = true;
-            } else {
-                hasUnvalidatedFiles = true;
-            }
-        }
-
-        // Generate badge HTML based on validation status
-        let badgeHTML = '';
-        if (hasValidatedFiles && !hasUnvalidatedFiles) {
-            // All files validated
-            badgeHTML = `<span style="
-                background: #28a745; 
-                color: white; 
-                padding: 2px 6px; 
-                border-radius: 3px; 
-                font-size: 11px; 
-                margin-left: 8px;
-                font-weight: normal;
-            ">✓ ALL VALIDATED</span>`;
-        } else if (hasValidatedFiles && hasUnvalidatedFiles) {
-            // Some files validated
-            badgeHTML = `<span style="
-                background: #007bff; 
-                color: white; 
-                padding: 2px 6px; 
-                border-radius: 3px; 
-                font-size: 11px; 
-                margin-left: 8px;
-                font-weight: normal;
-            ">◐ PARTIALLY VALIDATED</span>`;
-        } else {
-            // No files validated
-            badgeHTML = `<span style="
-                background: #ffc107; 
-                color: #856404; 
-                padding: 2px 6px; 
-                border-radius: 3px; 
-                font-size: 11px; 
-                margin-left: 8px;
-                font-weight: normal;
-            ">⚠ NEEDS VALIDATION</span>`;
-        }
-
-        badgeElement.innerHTML = badgeHTML;
+        const state = getTemplateValidationState(templateName, mdFiles);
+        badgeElement.innerHTML = renderTemplateValidationBadge(state);
 
         // Also update row background color
         const templateRow = document.querySelector(`tr[data-pub-name="${templateName}"]`);
         if (templateRow) {
-            let rowBackgroundColor = '';
-            if (hasValidatedFiles && !hasUnvalidatedFiles) {
-                rowBackgroundColor = 'background: linear-gradient(90deg, #f8fff8 0%, #ffffff 100%);';
-            } else if (hasValidatedFiles && hasUnvalidatedFiles) {
-                rowBackgroundColor = 'background: linear-gradient(90deg, #fff5f0 0%, #ffffff 100%);';
-            } else {
-                rowBackgroundColor = 'background: linear-gradient(90deg, #fffdf0 0%, #ffffff 100%);';
-            }
-            templateRow.style = `border-bottom: 5px solid #183F71; ${rowBackgroundColor}`;
+            templateRow.style = `border-bottom: 5px solid #183F71; ${getTemplateValidationBackground(state)}`;
         }
 
         console.log(`🎯 Updated template validation badge: ${templateName}`);
@@ -5844,6 +5840,11 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         if (!badgeElement) {
             console.warn(`🔍 File validation badge not found for: ${filePath}`);
             return false;
+        }
+
+        if (badgeElement.getAttribute('data-empty-markdown') === 'true') {
+            badgeElement.innerHTML = renderEmptyMarkdownValidationBadge();
+            return true;
         }
 
         const isValid = isTemplateValidated(filePath);
@@ -5891,7 +5892,8 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         if (!templateRow) return null;
 
         return Array.from(templateRow.querySelectorAll('.file-validation-badge[data-file-path]'), badge => ({
-            name: badge.getAttribute('data-file-path').slice(templateName.length + 1)
+            name: badge.getAttribute('data-file-path').slice(templateName.length + 1),
+            isEmpty: badge.getAttribute('data-empty-markdown') === 'true'
         }));
     }
 
@@ -5987,12 +5989,37 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             const normalizedPath = normalizeValidationPath(rawPath);
             if (!normalizedPath) return;
 
+            const badge = Array.from(document.querySelectorAll('.file-validation-badge[data-file-path]'))
+                .find(element => element.getAttribute('data-file-path') === normalizedPath);
+            let sizeVersion;
+            if (badge) {
+                sizeVersion = String((Number(badge.dataset.emptyMarkdownVersion) || 0) + 1);
+                badge.dataset.emptyMarkdownVersion = sizeVersion;
+                badge.dataset.emptyMarkdown = 'false';
+            }
             console.log(`🔄 Save event received; invalidating validation state for: ${normalizedPath}`);
             if (typeof invalidateTemplate === 'function') {
                 await invalidateTemplate(normalizedPath);
             }
             if (typeof invalidateTemplateCache === 'function') {
                 invalidateTemplateCache();
+            }
+            if (badge) {
+                await refreshSpecificTemplateValidation(normalizedPath);
+                const parts = normalizedPath.split('/');
+                const filename = parts.pop();
+                const result = await getFileList(fields.assn_ID.value, parts.join('/'));
+                if (!result || result.error || !Array.isArray(result.files)) {
+                    throw new Error(result?.error || 'Could not refresh the saved Markdown file size.');
+                }
+                const file = result.files.find(entry => entry.type === 'file' && entry.name === filename);
+                if (!file || typeof file.size !== 'number') {
+                    throw new Error('Could not find the saved Markdown file size.');
+                }
+                if (badge.dataset.emptyMarkdownVersion === sizeVersion) {
+                    badge.dataset.emptyMarkdown = String(file.size === 0);
+                    await refreshSpecificTemplateValidation(normalizedPath);
+                }
             }
         } catch (syncErr) {
             console.warn('⚠️ Could not synchronize validation state after save event:', syncErr);
@@ -10976,7 +11003,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 }
 
                 // Update cover text when dialog fields change; a changed cover needs saving again.
-                const textFields = ['modal_yamlTitle', 'modal_yamlSubtitle', 'modal_yamlDate', 'modal_yamlDescription',
+                const textFields = ['modal_yamlTitle', 'modal_yamlSubtitle', 'modal_yamlFirm', 'modal_yamlDate', 'modal_yamlDescription',
                     'modal_yamlAuthor', 'modal_yamlAuthorPosition', 'modal_yamlAuthorPrefix',
                     'modal_yamlAuthorSuffix', 'modal_yamlAuthorOrganization'
                 ];
@@ -11249,6 +11276,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             if (authorProperties) {
                 yamlData.title = getElementValue('modal_yamlTitle').trim();
                 yamlData.subtitle = getElementValue('modal_yamlSubtitle').trim();
+                yamlData.firm = getElementValue('modal_yamlFirm').trim();
                 yamlData.description = getElementValue('modal_yamlDescription').trim();
                 yamlData.author = getElementValue('modal_yamlAuthor').trim();
                 yamlData.author_prefix = getElementValue('modal_yamlAuthorPrefix').trim();
@@ -11844,6 +11872,14 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     </div>
                 </div>
                 
+                <div style="margin-bottom: 15px;">
+                    <label for="modal_yamlFirm" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Firm:</label>
+                    <input type="text" id="modal_yamlFirm"
+                           style="width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px;"
+                           data-toggle="tooltip" data-placement="top"
+                           title="Firm or organization shown in Firm fields on the cover">
+                </div>
+
                 <div style="margin-bottom: 15px;">
                     <label for="modal_yamlDescription" style="display: block; font-weight: bold; margin-bottom: 5px; font-size: 0.8em;">Description:</label>
                     <textarea id="modal_yamlDescription" rows="3"
@@ -12876,6 +12912,10 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             {
                 yamlKey: 'subtitle',
                 modalId: 'modal_yamlSubtitle'
+            },
+            {
+                yamlKey: 'firm',
+                modalId: 'modal_yamlFirm'
             },
             {
                 yamlKey: 'description',
@@ -16389,6 +16429,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             const formData = {
                 title: document.getElementById('modal_yamlTitle')?.value || '',
                 subtitle: document.getElementById('modal_yamlSubtitle')?.value || '',
+                firm: document.getElementById('modal_yamlFirm')?.value || '',
                 description: document.getElementById('modal_yamlDescription')?.value || '',
                 author: '',
                 authorPrefix: '',
@@ -16527,6 +16568,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         if (!next.authorSuffix && fallback.suffix) next.authorSuffix = fallback.suffix;
         if (!next.authorPosition && fallback.position) next.authorPosition = fallback.position;
         if (!next.authorOrganization && fallback.organization) next.authorOrganization = fallback.organization;
+        if (next.firm == null && getCurrentModeForStorage() === 'author') next.firm = fallback.organization;
         if (!next.authorByline && fallback.author) next.authorByline = fallback.author;
         if (!next.authorComplete && fallback.author) next.authorComplete = fallback.author;
         if (!next.byline && fallback.author) next.byline = fallback.author;
@@ -16570,7 +16612,9 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 
                 if (userData.organization) {
                     document.getElementById('modal_yamlAuthorOrganization').value = userData.organization;
+                    document.getElementById('modal_yamlFirm').value = userData.organization;
                     currentDataWithDefaults.author_organization = userData.organization;
+                    currentDataWithDefaults.firm = userData.organization;
                 }
 
                 // Set current date in spelled-out format (e.g., "November 18, 2025")
@@ -16672,6 +16716,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     const extractedData = {
                         title: getYamlValue(yamlObj, selectedFormatKey, 'title', ''),
                         subtitle: getYamlValue(yamlObj, selectedFormatKey, 'subtitle', ''),
+                        firm: getYamlValue(yamlObj, selectedFormatKey, 'firm', null),
                         description: getYamlValue(yamlObj, selectedFormatKey, 'description', ''),
                         author: getYamlValue(yamlObj, selectedFormatKey, 'author', ''),
                         authorPrefix: getYamlValue(yamlObj, selectedFormatKey, 'author_prefix', ''),
@@ -16867,6 +16912,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             // 🎯 UPDATE: Merge user changes into the full structure, preserving output: and other sections
             fullYamlObj.title = yamlData.title || '';
             fullYamlObj.subtitle = yamlData.subtitle || '';
+            if (yamlData.firm != null) fullYamlObj.firm = yamlData.firm;
             fullYamlObj.description = yamlData.description || '';
             // Author/byline fields
             const authorVal = yamlData.author ?? yamlData.authorName ?? fullYamlObj.author ?? '';
@@ -17050,53 +17096,85 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         }
     }
 
-    /**
-     * Displays the composition/AI optimization report from the most recent Test Publish run
-     * (window._compositionResult, populated by generate.php's applyCompositionFinalizeResult).
-     */
+    /** Displays the latest report for an author template or the current normal-mode creation. */
     async function viewOptimizationReport(pubName) {
-        if (!CURRENT_USER_IS_ADMIN) {
+        const isAuthorMode = isCurrentlyInAuthorMode();
+        if (isAuthorMode && !CURRENT_USER_IS_ADMIN) {
             return;
         }
         const compositionResult = window._compositionResult || null;
         const reportRelPath = compositionResult?.report_relpath || '';
 
-        if (!reportRelPath) {
+        if (!isAuthorMode && (!compositionResult ||
+            compositionResult.report_is_author_mode !== false || !compositionResult.report_content)) {
             showAlert({
                 title: 'No Optimization Report Yet',
-                message: 'Run Test Publish for this template first, then use this button to view its composition/AI optimization report.'
+                message: 'Create a document with Adaptive Topics first. Its report is available here until this page is reloaded.'
             });
             return;
         }
 
         try {
-            // Test Publish may run against a test-profile assn_id different from fields.assn_ID.value.
-            const assn_ID = compositionResult.report_assn_id || fields.assn_ID.value;
-            const formData = new FormData();
-            formData.append('action', 'readDocumentReport');
-            formData.append('assn_ID', assn_ID);
-            formData.append('pathFile', reportRelPath);
+            let content = compositionResult?.report_content;
+            let reportFilename = reportRelPath.split('/').pop() || 'Optimization_Report.md';
+            if (isAuthorMode) {
+                const profile = getSelectedTestProfile();
+                const assn_ID = profile && extractAssociationIdFromProfileFilename(profile.filename);
+                if (!assn_ID) {
+                    showAlert({
+                        title: 'Select a Test Profile',
+                        message: 'Select the test profile used for Test Publish to view its optimization report.'
+                    });
+                    return;
+                }
+                const formData = new FormData();
+                formData.append('action', 'readDocumentReport');
+                formData.append('assn_ID', assn_ID);
+                formData.append('latest_optimization_report', '1');
+                formData.append('template_folder', pubName);
 
-            const response = await hoaFetch(FILE_UTILS_URL, {
-                method: 'POST',
-                body: formData
-            });
-            const result = await response.json();
+                const response = await hoaFetch(FILE_UTILS_URL, {
+                    method: 'POST',
+                    body: formData
+                });
+                const result = await response.json();
 
-            if (result.error || typeof result.content !== 'string') {
-                throw new Error(result.error || 'Report content was empty.');
+                if (!isCurrentlyInAuthorMode() || getSelectedTestProfile()?.filename !== profile.filename) {
+                    showAlert({
+                        title: 'Test Profile Changed',
+                        message: 'Select the test profile again to view its optimization report.'
+                    });
+                    return;
+                }
+                if (response.status === 404) {
+                    showAlert({
+                        title: 'No Optimization Report Found',
+                        message: 'No saved optimization report was found for this template and selected test profile.'
+                    });
+                    return;
+                }
+                if (!response.ok || result.error || typeof result.content !== 'string') {
+                    throw new Error(result.error || 'Report content was empty.');
+                }
+                content = result.content;
+                reportFilename = result.filename || reportFilename;
             }
 
-            const escapedContent = result.content
+            const escapedContent = content
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
+            const reportUrl = URL.createObjectURL(new Blob([content], {type: 'text/markdown;charset=utf-8'}));
+            const reportName = isAuthorMode ? pubName : (compositionResult.report_document_name || 'Document');
+            const downloadName = reportFilename
+                .replace(/[^a-zA-Z0-9._-]/g, '_');
 
             showDialog({
                 modal: true,
-                title: `Optimization Report — ${pubName}`,
-                dialogMsg: `<pre style="white-space: pre-wrap; word-break: break-word; max-height: 65vh; overflow-y: auto; font-size: 12px;">${escapedContent}</pre>`,
+                title: `Optimization Report — ${escapeHtml(reportName)}`,
+                dialogMsg: `<p><a href="${reportUrl}" download="${downloadName}">Download report (.md)</a></p><pre style="white-space: pre-wrap; word-break: break-word; max-height: 65vh; overflow-y: auto; font-size: 12px;">${escapedContent}</pre>`,
                 width: 'min(92vw, 900px)',
+                onClose: () => URL.revokeObjectURL(reportUrl),
                 buttons: [{
                     text: 'Close',
                     class: 'btn btn-secondary',
@@ -17128,6 +17206,9 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         const legalOptimizationEnabled = !legalOptimizationCheckbox?.disabled && (typeof legalOptimizationEnabledOverride === 'boolean' ?
             legalOptimizationEnabledOverride :
             !!legalOptimizationCheckbox && legalOptimizationCheckbox.checked);
+        const governingIntegrationCheckbox = document.getElementById(`governingIntegration_${templateId}`);
+        const governingIntegrationEnabled = !!governingIntegrationCheckbox &&
+            !governingIntegrationCheckbox.disabled && governingIntegrationCheckbox.checked;
         console.log('🔧 Test Publish checkbox state:', {
             templateName,
             templateId,
@@ -17278,7 +17359,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             let validationResult = null; // Declare outside if block for broader scope
 
             const preparedAssembly = isAuthorMode ?
-                await requestPublicationAssemblyCache(selectedMdFile, legalOptimizationEnabled) :
+                await requestPublicationAssemblyCache(selectedMdFile, legalOptimizationEnabled, null, null, governingIntegrationEnabled) :
                 null;
             if (isAuthorMode && !preparedAssembly.cacheHit) {
                 showProcessingStatusInTemplateRow(templateId,
@@ -17296,6 +17377,13 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     bypassCache: forceFreshValidation
                 });
                 window._currentValidationTemplateId = templateId;
+                const previousGenerationContext = window._createDocGenerationContext;
+                window._createDocGenerationContext = {
+                    mode: 'author_test_publish',
+                    is_author_mode_test_publish: true,
+                    create_ai_enhance_enabled: false,
+                    disable_ai_overlay: true
+                };
                 try {
                     validationResult = await validateSelectedTemplate({
                         publicationName: templateName,
@@ -17305,6 +17393,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                         skipValidationStateUpdates: true
                     });
                 } finally {
+                    window._createDocGenerationContext = previousGenerationContext;
                     window._currentValidationTemplateId = null;
                 }
 

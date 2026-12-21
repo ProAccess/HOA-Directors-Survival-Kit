@@ -98,8 +98,10 @@ text may extend above the box, so check for overlap with decoration. Unchecking
 returns to top-anchored lettering; checking again captures the new position.
 The artwork suffix instead starts from the baseline placed in the SVG.
 
-Title, Subtitle, Date, Byline, Author, and Position receive values from
-Publication Properties. Keep profile expressions in those properties, not
+Title, Subtitle, Firm, Date, Byline, Author, and Position receive values from
+Publication Properties. Firm initially uses the author's account organization
+when no Firm has been saved; an author can change or clear it for a publication.
+Keep profile expressions in those properties, not
 in the artwork. Clear the Text override to restore the linked property on the
 next load, or the original wording for unlinked text. Save the cleared override
 to retain the reset when reopening the cover.

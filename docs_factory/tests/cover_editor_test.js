@@ -1671,6 +1671,23 @@ console.log('PASS independent action closures, DOM ownership, zoom, history, asp
         ['Jane Director', 'Board President', 'Jane Director, Board President']);
     assert.deepEqual(front.actions.coverElementsForTemplate(front.state.elements).map(el => el.text),
         ['Author', 'Position', 'Byline'], 'new publication fields restore reusable placeholders');
+    const getValue = context.getElementValue;
+    let firmValue = 'Example Firm';
+    context.getElementValue = id => id === 'modal_yamlFirm' ? firmValue : getValue(id);
+    const firmElement = { id: 'Firm-accent-dark', type: 'text', text: 'Firm' };
+    await front.actions.applyCoverTextFromDialog({ elements: [firmElement] });
+    assert.equal(firmElement.text, 'Example Firm', 'Firm is populated from Publication Properties');
+    assert.equal(front.actions.coverElementsForTemplate([firmElement])[0].text, 'Firm',
+        'reusable artwork retains the Firm placeholder');
+    firmValue = '';
+    await front.actions.applyCoverTextFromDialog({ elements: [firmElement] });
+    assert.equal(firmElement.text, '', 'clearing Firm clears the linked cover field');
+    await front.actions.applyCoverTextFromDialog({
+        elements: [firmElement], values: { firm: '{assn_name} Firm' },
+        evaluateText: async text => text.replace('{assn_name}', 'Example'), allowEmpty: true
+    });
+    assert.equal(firmElement.text, 'Example Firm', 'runtime Firm values evaluate expressions');
+    context.getElementValue = getValue;
     front.state.selectedId = 'author';
     front.state.selectedIds = ['author'];
     front.actions.updateCoverElementField('text', 'An override');

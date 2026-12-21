@@ -19,23 +19,32 @@ const context = vm.createContext({
     } },
     resolveYamlPathForMarkdown: () => 'Handbook/Handbook_YAML.yaml',
     getSelectedYamlPathForTemplate: () => 'Handbook/Handbook_YAML.yaml',
+    getLastPublicationSelection: () => null,
+    window: {},
     document: { querySelector: () => ({
         dataset: {},
         querySelector: () => ({ value: format }),
     }) },
-    hoaFetch: async () => ({
+    hoaFetch: async (_url, options) => ({
         ok: true,
-        json: async () => ({ success: true, data: stored }),
+        json: async () => {
+            if (options.body.get('action') === 'saveYamlString') {
+                stored = options.body.get('yamlContentString');
+            }
+            return { success: true, data: stored };
+        },
     }),
 });
 function load(start, end) {
     const from = source.indexOf(start);
     const to = source.indexOf(end, from);
     assert.ok(from >= 0 && to > from);
-    vm.runInContext(source.slice(from, to), context);
+    vm.runInContext(source.slice(from, to).replace(/<\?php[\s\S]*?\?>/g, ''), context);
 }
 load('function getYamlValue(', 'async function loadYamlPropertiesToForm(');
 load('async function loadYamlData(', 'async function saveIndividualYamlField(');
+load('async function ensurePublicationPropertiesAuthorDefaults(', '    /**\n     * Autofill publication properties');
+load('async function saveAllYamlData(', '    /**\n     * Get user registration data');
 
 async function run() {
     const original = {
@@ -79,6 +88,28 @@ async function run() {
     context.savePublicationTocSetting(noOutput, false);
     assert.equal(noOutput.toc, false);
     assert.equal(noOutput.output, undefined, 'no unnecessary output configuration is created');
+    context.getCurrentUserPublicationInfo = async () => ({ organization: 'Account Firm' });
+    context.getCurrentModeForStorage = () => 'author';
+    stored = yaml.dump({ title: 'Handbook' });
+    let data = await context.loadYamlData('test', 'Handbook');
+    assert.equal((await context.ensurePublicationPropertiesAuthorDefaults(data)).firm, 'Account Firm');
+    stored = yaml.dump({ title: 'Handbook', firm: '' });
+    data = await context.loadYamlData('test', 'Handbook');
+    assert.equal((await context.ensurePublicationPropertiesAuthorDefaults(data)).firm, '', 'a cleared Firm remains cleared');
+    stored = yaml.dump({ title: 'Handbook', firm: 'Saved Firm' });
+    data = await context.loadYamlData('test', 'Handbook');
+    assert.equal((await context.ensurePublicationPropertiesAuthorDefaults(data)).firm, 'Saved Firm');
+    for (const firm of ['Updated Firm', '']) {
+        await context.saveAllYamlData('test', 'Handbook', { title: 'Handbook', firm });
+        data = await context.loadYamlData('test', 'Handbook');
+        assert.equal((await context.ensurePublicationPropertiesAuthorDefaults(data)).firm, firm,
+            'Firm survives YAML save and reopen, including an explicit blank');
+    }
+    context.getCurrentModeForStorage = () => 'normal';
+    stored = yaml.dump({ title: 'Handbook' });
+    data = await context.loadYamlData('test', 'Handbook');
+    assert.equal((await context.ensurePublicationPropertiesAuthorDefaults(data)).firm, null,
+        'a normal user account does not supply the author firm');
 
     // Both modal save paths must use the same precedence-aware writer.
     assert.match(source, /savePublicationTocSetting\(yamlData, getCheckboxValue\('modal_yamlToc'\)\)/);
