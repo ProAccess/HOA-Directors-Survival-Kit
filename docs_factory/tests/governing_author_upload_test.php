@@ -78,8 +78,8 @@ try {
         usleep(50000);
     }
     checkGoverningUpload($ready, 'Test server did not start.');
-    $id = '940437866123REDWOO';
-    $other = '940437614505CPLAKE';
+    $id = '123456789012TESTAA';
+    $other = '123456789013TESTBB';
     $upload = ['action' => 'uploadFile', 'assn_ID' => $id, 'pathFile' => 'governing_docs/'];
     checkGoverningUpload(!empty(postGoverningUpload($address, 'author', $upload, 'Test profile source.')['success']),
         'Author upload failed.');

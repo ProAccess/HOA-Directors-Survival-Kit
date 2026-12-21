@@ -15,7 +15,7 @@ const requests = [];
 const queue = [];
 let associationId = 'association';
 let authorMode = false;
-let currentProfile = {filename: 'Profile_940437866123REDWOO.json', isNew: false};
+let currentProfile = {filename: 'Profile_123456789012TESTAA.json', isNew: false};
 class FormDataStub {
     constructor() { this.values = {}; }
     append(key, value) { this.values[key] = value; }
@@ -27,7 +27,7 @@ const context = vm.createContext({
     getCurrentTestProfile: () => currentProfile,
     testProfileLoadVersion: 0,
     normalProfileLoadVersion: 0,
-    fields: {assn_ID: {value: '940437866123REDWOO'}},
+    fields: {assn_ID: {value: '123456789012TESTAA'}},
     window: {HOA_CONFIG: {url_path_file_utils: '/files'}, isCreateAiEnhanceEnabled: () => true},
     hoaFetch: async (url, options) => {
         requests.push({url, values: options.body.values});
@@ -127,8 +127,8 @@ async function run() {
     currentProfile.isNew = false;
     queue.push(response(true, 200, {}), response(true, 200, {characters: 12, suggestions: []}));
     await live.onFileSelected({target: {files: [first]}});
-    assert.equal(requests[7].values.assn_ID, '940437866123REDWOO');
-    assert.equal(requests[8].values.assn_ID, '940437866123REDWOO');
+    assert.equal(requests[7].values.assn_ID, '123456789012TESTAA');
+    assert.equal(requests[8].values.assn_ID, '123456789012TESTAA');
     assert.equal(live.fld.uploadStatus, 'Analyzed (12 chars). Review the form below.');
     const previousValue = live.fld.value;
     queue.push({ok: true, status: 200, json: async () => {

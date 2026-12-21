@@ -213,6 +213,11 @@ publication and association in this browser, separately for Normal and Author
 mode. If the saved variant is no longer available, the app selects the primary
 variant instead.
 
+In Author Mode, a zero-byte Markdown file is labeled **No Markdown to validate**
+rather than marked as needing validation. Other Markdown files retain their usual
+validation rules. The label does not verify a cover or an uploaded download;
+review the output and complete the applicable packaging checks.
+
 ---
 
 #### 6a. Choosing an Output Format

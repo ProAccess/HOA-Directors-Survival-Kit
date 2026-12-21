@@ -9,7 +9,7 @@ require_once __DIR__ . '/../../vendor/autoload.php';
 $sandbox = sys_get_temp_dir() . '/hoa-governing-author-' . bin2hex(random_bytes(8));
 $path_userfiles = $sandbox . '/userfiles/';
 $path_authorfiles = $sandbox . '/authorfiles/';
-$id = '940437866123REDWOO';
+$id = '123456789012TESTAA';
 $authorRoot = $path_authorfiles . '47/test_profile_inputs/' . $id;
 $normalRoot = $path_userfiles . $id;
 $checks = 0;

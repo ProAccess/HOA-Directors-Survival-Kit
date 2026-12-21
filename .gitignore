@@ -112,6 +112,9 @@ docs_factory/userfiles/
 docs_factory/authorfiles/*
 !docs_factory/authorfiles/1/
 
+# Author-mode test documents, derived topics, and reports are private runtime data.
+docs_factory/authorfiles/*/test_profile_inputs/
+
 # Publications data directories
 docs_factory/publications/
 

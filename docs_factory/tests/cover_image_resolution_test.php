@@ -17,10 +17,19 @@ $factory = $root . '/docs_factory/';
 $resolve = function ($href) use ($factory) {
     return resolve_local_image($href, true, '1', null, 'https://proaccess:8890/docs_factory/',
         'authorfiles/', 'userfiles/', $factory . 'authorfiles/', $factory . 'userfiles/',
-        $factory . 'gendocs/', $factory . 'publications/cover_templates/',
+        $factory . 'gendocs/', $factory . 'authorfiles/1/cover_templates/',
         'https://proaccess:8890/docs_factory/publications/cover_templates/');
 };
-$photo = $factory . 'publications/cover_templates/gazebo on lake-2400.jpg';
+foreach (['Binder cover inserts.svg', 'Cover-Directors Handbook.svg', 'Users guide.svg', 'cover-example-1.svg'] as $name) {
+    $cover = new DOMDocument();
+    checkCoverImage($cover->load($factory . 'authorfiles/1/cover_templates/' . $name), "$name is valid SVG");
+    foreach ($cover->getElementsByTagName('image') as $image) {
+        $href = $image->getAttribute('href') ?: $image->getAttributeNS('http://www.w3.org/1999/xlink', 'href');
+        checkCoverImage(str_starts_with($href, '/docs_factory/') && is_file($resolve($href) ?: ''),
+            "$name image uses a resolvable local path");
+    }
+}
+$photo = $factory . 'authorfiles/1/cover_templates/gazebo on lake-2400.jpg';
 $url = 'https://proaccess:8890/docs_factory/publications/cover_templates/gazebo%20on%20lake-2400.jpg';
 checkCoverImage($resolve($url) === $photo, 'Encoded global photo URL resolves to the actual image');
 checkCoverImage($resolve($url . '?v=1') === $photo, 'Cache query does not affect image resolution');

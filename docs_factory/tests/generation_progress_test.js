@@ -263,7 +263,7 @@ async function run() {
     });
     const authorOptions = {
         isAuthorMode: true, validationMode: true, skipPreValidation: true,
-        selectedProfile: {filename: 'Profile_940437866123REDWOO.json'},
+        selectedProfile: {filename: 'Profile_123456789012TESTAA.json'},
         onGoverningProgress: (message, action = '') => governingProgress.push({message, action})
     };
     for (const statute of [false, true]) {
@@ -275,8 +275,8 @@ async function run() {
             assert.equal(generationScope.window._createDocGenerationContext.create_ai_enhance_enabled, governing);
             assert.equal(generationScope.window._createDocGenerationContext.composition_ai_enabled, statute);
             assert.deepEqual(governingRequests, governing ? [
-                {action: 'checkAiProviderHealth', id: '940437866123REDWOO'},
-                {action: 'prepareGovdocModifiedTopics', id: '940437866123REDWOO'}
+                {action: 'checkAiProviderHealth', id: '123456789012TESTAA'},
+                {action: 'prepareGovdocModifiedTopics', id: '123456789012TESTAA'}
             ] : [], 'Governing extraction follows its own checkbox for the selected test profile.');
         }
     }
@@ -394,7 +394,7 @@ async function run() {
     const reportViewer = section(publish, '    async function viewOptimizationReport(pubName) {',
         '    /**\n     * Publish a template');
     let reportDialog, reportAlert, reportRequest, revokedUrl, reportAuthorMode = false;
-    let selectedReportProfile = {filename: 'Profile_940437866123REDWOO.json'};
+    let selectedReportProfile = {filename: 'Profile_123456789012TESTAA.json'};
     const reportScope = {
         window: { _compositionResult: {
             report_content: '# Report\n<review>',
@@ -438,7 +438,7 @@ async function run() {
     reportScope.CURRENT_USER_IS_ADMIN = true;
     reportScope.window._compositionResult = null;
     await reportScope.viewOptimizationReport('Test Guide');
-    assert.equal(reportRequest.get('assn_ID'), '940437866123REDWOO');
+    assert.equal(reportRequest.get('assn_ID'), '123456789012TESTAA');
     assert.equal(reportRequest.get('template_folder'), 'Test Guide');
     assert.equal(reportRequest.get('latest_optimization_report'), '1');
     assert.match(reportDialog.dialogMsg, /# Author report/);
@@ -448,7 +448,7 @@ async function run() {
     await reportScope.viewOptimizationReport('Test Guide');
     assert.equal(reportAlert.title, 'Select a Test Profile');
     assert.equal(reportRequest, undefined, 'a report lookup requires a selected test profile');
-    selectedReportProfile = {filename: 'Profile_940437866123REDWOO.json'};
+    selectedReportProfile = {filename: 'Profile_123456789012TESTAA.json'};
     reportScope.hoaFetch = async () => ({
         ok: false, status: 404, json: async () => ({error: 'No report'})
     });
@@ -456,7 +456,7 @@ async function run() {
     assert.equal(reportAlert.title, 'No Optimization Report Found');
     reportDialog = undefined;
     reportScope.hoaFetch = async () => {
-        selectedReportProfile = {filename: 'Profile_940437614505CPLAKE.json'};
+        selectedReportProfile = {filename: 'Profile_123456789013TESTBB.json'};
         return {ok: true, json: async () => ({content: '# Previous profile report'})};
     };
     await reportScope.viewOptimizationReport('Test Guide');

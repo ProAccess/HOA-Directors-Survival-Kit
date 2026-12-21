@@ -3198,58 +3198,12 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                         // This determines row background color and overall template status
                         const currentMode = getCurrentModeForStorage();
                         if (currentMode === 'author') {
-                            // Check if ANY file in this template is validated
-                            let hasValidatedFiles = false;
-                            let hasUnvalidatedFiles = false;
-
-                            for (const mdFile of mdFiles) {
-                                const filePath = pubName + "/" + mdFile.name;
-                                const fileIsValidated = isTemplateValidated(filePath);
-                                if (fileIsValidated) {
-                                    hasValidatedFiles = true;
-                                } else {
-                                    hasUnvalidatedFiles = true;
-                                }
-                            }
-
-                            // Template-level badge based on overall status
-                            if (hasValidatedFiles && !hasUnvalidatedFiles) {
-                                // All files validated
-                                validationBadge = `<span style="
-                                    background: #28a745; 
-                                    color: white; 
-                                    padding: 2px 6px; 
-                                    border-radius: 3px; 
-                                    font-size: 11px; 
-                                    margin-left: 8px;
-                                    font-weight: normal;
-                                ">✓ ALL VALIDATED</span>`;
-                                rowBackgroundColor = 'background: linear-gradient(90deg, #f8fff8 0%, #ffffff 100%);';
-                            } else if (hasValidatedFiles && hasUnvalidatedFiles) {
-                                // Some files validated
-                                validationBadge = `<span style="
-                                    background: #007bff; 
-                                    color: white; 
-                                    padding: 2px 6px; 
-                                    border-radius: 3px; 
-                                    font-size: 11px; 
-                                    margin-left: 8px;
-                                    font-weight: normal;
-                                ">◐ PARTIALLY VALIDATED</span>`;
-                                rowBackgroundColor = 'background: linear-gradient(90deg, #fff5f0 0%, #ffffff 100%);';
-                            } else {
-                                // No files validated
-                                validationBadge = `<span style="
-                                    background: #ffc107; 
-                                    color: #856404; 
-                                    padding: 2px 6px; 
-                                    border-radius: 3px; 
-                                    font-size: 11px; 
-                                    margin-left: 8px;
-                                    font-weight: normal;
-                                ">⚠ NEEDS VALIDATION</span>`;
-                                rowBackgroundColor = 'background: linear-gradient(90deg, #fffdf0 0%, #ffffff 100%);';
-                            }
+                            const validationState = getTemplateValidationState(pubName, mdFiles.map(file => ({
+                                name: file.name,
+                                isEmpty: file.size === 0
+                            })));
+                            validationBadge = renderTemplateValidationBadge(validationState);
+                            rowBackgroundColor = getTemplateValidationBackground(validationState);
                         }
                     }
                 }
@@ -3377,11 +3331,13 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                         const isIncludedFile = includedFilesSet.has(mdFile.name);
                         const isPrimaryTemplate = primaryTemplateFile && mdFile.name === primaryTemplateFile.name; // The main template file
 
-                        if (currentModeForFile === 'author' && (isIncludedFile || isPrimaryTemplate)) {
-                            // Show badges for primary template AND files that are included
-                            const fileIsValidated = isTemplateValidated(filePath);
+                        if (currentModeForFile === 'author' && (isIncludedFile || isPrimaryTemplate || mdFile.size === 0)) {
+                            const fileIsEmpty = mdFile.size === 0;
+                            const fileIsValidated = !fileIsEmpty && isTemplateValidated(filePath);
 
-                            if (fileIsValidated) {
+                            if (fileIsEmpty) {
+                                fileValidationBadge = renderEmptyMarkdownValidationBadge();
+                            } else if (fileIsValidated) {
                                 fileValidationBadge = `<span style="
                                     background: #28a745; 
                                     color: white; 
@@ -3405,10 +3361,10 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                                 ">⚠</span>`;
                             }
                         }
-                        // Note: Files NOT in the template chain get no badge at all
+                        // Nonempty files outside the template chain get no badge.
 
                         // The span containing the text will now naturally wrap and align due to flexbox
-                        publicationCellHTML += `<span style="flex-grow: 1;">${mdFile.name} (${fileSizeFormatted}, ${formattedDate})<span class="file-validation-badge" data-file-path="${filePath}">${fileValidationBadge}</span></span>`;
+                        publicationCellHTML += `<span style="flex-grow: 1;">${mdFile.name} (${fileSizeFormatted}, ${formattedDate})<span class="file-validation-badge" data-file-path="${filePath}" data-empty-markdown="${mdFile.size === 0}">${fileValidationBadge}</span></span>`;
                         publicationCellHTML += `</div>`;
                     });
                 } else {
@@ -5808,6 +5764,44 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 
     // 🎯 TARGETED UPDATE FUNCTIONS - More efficient than full table reload
 
+    function getTemplateValidationState(templateName, mdFiles) {
+        let hasValidatedFiles = false;
+        let hasUnvalidatedFiles = false;
+        for (const mdFile of mdFiles) {
+            if (mdFile.isEmpty) continue;
+            if (isTemplateValidated(templateName + "/" + mdFile.name)) {
+                hasValidatedFiles = true;
+            } else {
+                hasUnvalidatedFiles = true;
+            }
+        }
+        if (!hasValidatedFiles && !hasUnvalidatedFiles) return 'empty';
+        if (hasValidatedFiles && hasUnvalidatedFiles) return 'partial';
+        return hasValidatedFiles ? 'validated' : 'unvalidated';
+    }
+
+    function renderTemplateValidationBadge(state) {
+        const styles = {
+            empty: ['#e9ecef', '#495057', 'NO MARKDOWN TO VALIDATE'],
+            validated: ['#28a745', 'white', '✓ ALL VALIDATED'],
+            partial: ['#007bff', 'white', '◐ PARTIALLY VALIDATED'],
+            unvalidated: ['#ffc107', '#856404', '⚠ NEEDS VALIDATION']
+        };
+        const [background, color, label] = styles[state];
+        return `<span style="background: ${background}; color: ${color}; padding: 2px 6px; border-radius: 3px; font-size: 11px; margin-left: 8px; font-weight: normal;">${label}</span>`;
+    }
+
+    function getTemplateValidationBackground(state) {
+        if (state === 'validated') return 'background: linear-gradient(90deg, #f8fff8 0%, #ffffff 100%);';
+        if (state === 'partial') return 'background: linear-gradient(90deg, #fff5f0 0%, #ffffff 100%);';
+        if (state === 'unvalidated') return 'background: linear-gradient(90deg, #fffdf0 0%, #ffffff 100%);';
+        return '';
+    }
+
+    function renderEmptyMarkdownValidationBadge() {
+        return `<span title="Empty Markdown file; no Markdown to validate" style="color: #666; font-size: 10px; margin-left: 6px;">No Markdown to validate</span>`;
+    }
+
     /**
      * Update template-level validation badge without full table rebuild
      */
@@ -5819,76 +5813,19 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         }
 
         // Calculate validation status for this template
-        const mdFiles = getTemplateFiles(templateName); // We'll need to implement this helper
+        const mdFiles = getTemplateFiles(templateName);
         if (!mdFiles || mdFiles.length === 0) {
             badgeElement.innerHTML = ''; // No files, no badge
             return true;
         }
 
-        let hasValidatedFiles = false;
-        let hasUnvalidatedFiles = false;
-
-        for (const mdFile of mdFiles) {
-            const filePath = templateName + "/" + mdFile.name;
-            const fileIsValidated = isTemplateValidated(filePath);
-            if (fileIsValidated) {
-                hasValidatedFiles = true;
-            } else {
-                hasUnvalidatedFiles = true;
-            }
-        }
-
-        // Generate badge HTML based on validation status
-        let badgeHTML = '';
-        if (hasValidatedFiles && !hasUnvalidatedFiles) {
-            // All files validated
-            badgeHTML = `<span style="
-                background: #28a745; 
-                color: white; 
-                padding: 2px 6px; 
-                border-radius: 3px; 
-                font-size: 11px; 
-                margin-left: 8px;
-                font-weight: normal;
-            ">✓ ALL VALIDATED</span>`;
-        } else if (hasValidatedFiles && hasUnvalidatedFiles) {
-            // Some files validated
-            badgeHTML = `<span style="
-                background: #007bff; 
-                color: white; 
-                padding: 2px 6px; 
-                border-radius: 3px; 
-                font-size: 11px; 
-                margin-left: 8px;
-                font-weight: normal;
-            ">◐ PARTIALLY VALIDATED</span>`;
-        } else {
-            // No files validated
-            badgeHTML = `<span style="
-                background: #ffc107; 
-                color: #856404; 
-                padding: 2px 6px; 
-                border-radius: 3px; 
-                font-size: 11px; 
-                margin-left: 8px;
-                font-weight: normal;
-            ">⚠ NEEDS VALIDATION</span>`;
-        }
-
-        badgeElement.innerHTML = badgeHTML;
+        const state = getTemplateValidationState(templateName, mdFiles);
+        badgeElement.innerHTML = renderTemplateValidationBadge(state);
 
         // Also update row background color
         const templateRow = document.querySelector(`tr[data-pub-name="${templateName}"]`);
         if (templateRow) {
-            let rowBackgroundColor = '';
-            if (hasValidatedFiles && !hasUnvalidatedFiles) {
-                rowBackgroundColor = 'background: linear-gradient(90deg, #f8fff8 0%, #ffffff 100%);';
-            } else if (hasValidatedFiles && hasUnvalidatedFiles) {
-                rowBackgroundColor = 'background: linear-gradient(90deg, #fff5f0 0%, #ffffff 100%);';
-            } else {
-                rowBackgroundColor = 'background: linear-gradient(90deg, #fffdf0 0%, #ffffff 100%);';
-            }
-            templateRow.style = `border-bottom: 5px solid #183F71; ${rowBackgroundColor}`;
+            templateRow.style = `border-bottom: 5px solid #183F71; ${getTemplateValidationBackground(state)}`;
         }
 
         console.log(`🎯 Updated template validation badge: ${templateName}`);
@@ -5903,6 +5840,11 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         if (!badgeElement) {
             console.warn(`🔍 File validation badge not found for: ${filePath}`);
             return false;
+        }
+
+        if (badgeElement.getAttribute('data-empty-markdown') === 'true') {
+            badgeElement.innerHTML = renderEmptyMarkdownValidationBadge();
+            return true;
         }
 
         const isValid = isTemplateValidated(filePath);
@@ -5950,7 +5892,8 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         if (!templateRow) return null;
 
         return Array.from(templateRow.querySelectorAll('.file-validation-badge[data-file-path]'), badge => ({
-            name: badge.getAttribute('data-file-path').slice(templateName.length + 1)
+            name: badge.getAttribute('data-file-path').slice(templateName.length + 1),
+            isEmpty: badge.getAttribute('data-empty-markdown') === 'true'
         }));
     }
 
@@ -6046,12 +5989,37 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             const normalizedPath = normalizeValidationPath(rawPath);
             if (!normalizedPath) return;
 
+            const badge = Array.from(document.querySelectorAll('.file-validation-badge[data-file-path]'))
+                .find(element => element.getAttribute('data-file-path') === normalizedPath);
+            let sizeVersion;
+            if (badge) {
+                sizeVersion = String((Number(badge.dataset.emptyMarkdownVersion) || 0) + 1);
+                badge.dataset.emptyMarkdownVersion = sizeVersion;
+                badge.dataset.emptyMarkdown = 'false';
+            }
             console.log(`🔄 Save event received; invalidating validation state for: ${normalizedPath}`);
             if (typeof invalidateTemplate === 'function') {
                 await invalidateTemplate(normalizedPath);
             }
             if (typeof invalidateTemplateCache === 'function') {
                 invalidateTemplateCache();
+            }
+            if (badge) {
+                await refreshSpecificTemplateValidation(normalizedPath);
+                const parts = normalizedPath.split('/');
+                const filename = parts.pop();
+                const result = await getFileList(fields.assn_ID.value, parts.join('/'));
+                if (!result || result.error || !Array.isArray(result.files)) {
+                    throw new Error(result?.error || 'Could not refresh the saved Markdown file size.');
+                }
+                const file = result.files.find(entry => entry.type === 'file' && entry.name === filename);
+                if (!file || typeof file.size !== 'number') {
+                    throw new Error('Could not find the saved Markdown file size.');
+                }
+                if (badge.dataset.emptyMarkdownVersion === sizeVersion) {
+                    badge.dataset.emptyMarkdown = String(file.size === 0);
+                    await refreshSpecificTemplateValidation(normalizedPath);
+                }
             }
         } catch (syncErr) {
             console.warn('⚠️ Could not synchronize validation state after save event:', syncErr);
