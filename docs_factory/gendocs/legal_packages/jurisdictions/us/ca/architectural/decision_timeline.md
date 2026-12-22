@@ -1,4 +1,4 @@
-State law does not set a fixed deadline for architectural decisions; it requires our procedure to be fair, reasonable, and expeditious, and our governing documents supply the actual timeline — commonly 30 to 60 days after a complete application.
+State law does not fix a number of days for architectural decisions, but it does require us to fix one. Under Civil Code §4765, our governing documents must include a fair, reasonable, and expeditious procedure with prompt deadlines, and it must state the maximum time for responding to an application and to a request for reconsideration by the board. Many associations choose 30 to 60 days after a complete application. If our documents state no maximum, we should adopt one.
 
 Confirm completeness at intake and request missing items promptly in writing; information requests should never be used to stall the clock.
 

@@ -4,12 +4,16 @@
 
 - A pro forma operating budget for the coming fiscal year, showing estimated revenue and expenses on an accrual basis;
 - A summary of our reserves based on the most recent reserve study, presented on a line‑item basis, showing each major component's current estimated replacement cost, remaining life, and useful life, and — as of the end of the fiscal year the study covers — the estimated cash reserves needed, the accumulated cash reserves actually set aside, and the percentage that the amount set aside bears to the amount needed;
+- A summary of the reserve funding plan the board has adopted, with notice that the full reserve study plan is available on request;
 - A statement whether the board has determined to defer or not undertake repair or replacement of any major component with a remaining life of 30 years or less, including the justification for that decision;
 - A statement whether the board anticipates one or more special assessments to repair, replace, or restore any major component or to provide adequate reserves, and if so the estimated amount, commencement date, and duration;
 - A statement of the mechanisms by which the board will fund reserves — assessments, borrowing, use of other assets, deferral of selected repairs or replacements, or alternative mechanisms;
 - A general statement describing the procedures used to calculate and establish reserves for future repair, replacement, or additions to major components;
 - A statement whether we have any outstanding loans with an original term of more than one year, including the payee, interest rate, amount outstanding, annual payment, and when the loan is scheduled to be retired;
-- A summary of our property, general liability, earthquake, flood, and fidelity insurance policies — insurer, type of insurance, policy limits, and deductibles — together with the statutory caution that the summary is not a substitute for reviewing the policies themselves and that members should consult their own insurance broker about their individual coverage needs.
+- A summary of our property, general liability, earthquake, flood, and fidelity insurance policies — insurer, type of insurance, policy limits, and deductibles — together with the statutory caution that the summary is not a substitute for reviewing the policies themselves and that members should consult their own insurance broker about their individual coverage needs;{ifThen(hasText(assn_type, "ondo"), "\n- Separate statements, in the form the statute prescribes, of whether our project is approved by the Federal Housing Administration and by the Department of Veterans Affairs;")}
+- A completed copy of the "Charges For Documents Provided" form described in §4528.
+
+The Assessment and Reserve Funding Disclosure Summary form prepared under §5570 must accompany the report. We must deliver the full report, or a summary that tells members how to obtain the full report at no cost, by individual delivery (§5320).
 
 *Annual Policy Statement — California Civil Code §5310.* We must distribute this statement in the same 30‑to‑90‑day window. It must include:
 

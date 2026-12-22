@@ -1,18 +1,25 @@
-California Civil Code §5105 sets out how our election rules must address who may run for the board. It lets an association adopt reasonable candidate qualifications, but only within the limits the statute allows, and it builds in fairness protections so that no one is kept off the ballot arbitrarily.
+California Civil Code §5105 decides who may run for our board. Some disqualifications are required, a few are allowed, and the rest are off limits.
 
-Under the statute, our election rules may require that a candidate be a member of the association in good standing, and may reasonably restrict candidacy in specific situations the law permits (for example, delinquency in paying assessments, or joint owners running for more than one seat at the same time). The rules may also require that a nominee not be, or have been within a defined period, convicted of a crime that would either prevent the association from purchasing required fidelity bond coverage or terminate existing coverage.
+*Required.* We must disqualify a nominee who is not a member of the association at the time of the nomination, or who has already served the maximum number of terms or sequential terms our association allows. A director who stops being a member may not continue to serve. A legal entity that owns a home may appoint a person to act as its member.
 
-Just as important are the protections the statute requires before anyone is disqualified:
+*Allowed, if our bylaws or election operating rules say so.* We may disqualify a nominee who:
 
-- If our rules allow disqualifying a candidate for a delinquent assessment, the person must first have been offered the opportunity to engage in internal dispute resolution and, if applicable, to pay under a payment plan, before disqualification.
-- A nominee generally may not be disqualified for failing to be a member long enough, unless our governing documents already impose such a requirement.
-- The rules may not create nomination procedures that unreasonably interfere with a member's ability to be nominated. In practice, this means we cannot set up hurdles designed to shrink the candidate pool.
+- is not current in paying regular and special assessments;
+- has been a member for less than one year;
+- would serve at the same time as a co-owner of the same home who is already a director or is properly nominated in the same election; or
+- has a past criminal conviction, disclosed or known to us, that would prevent us from buying the fidelity coverage §5806 requires or would end our existing coverage.
 
-For {assn_name}, the practical takeaways are straightforward. We should:
+If we disqualify a nominee under one of these rules, our election rules must hold sitting directors to the same requirement.
 
-1. Confirm that every qualification and disqualification standard in our election rules actually traces back to what §5105 permits, and remove any that go beyond it.
-2. Apply those standards consistently to every candidate, without exception or favoritism.
-3. Give any potentially disqualified candidate the required notice and opportunity to cure or to use internal dispute resolution before finalizing a decision.
-4. Document each qualification and disqualification decision in writing, with the specific rule relied upon and the facts supporting it.
+*Not allowed.* We may not disqualify a nominee for unpaid fines, collection charges, late charges, or costs levied by a third party. We may not do so for unpaid assessments if the person paid them under protest or is complying with a payment plan. Our nomination procedure may not prevent any member from nominating themselves.
 
-Because election disputes can escalate quickly, and because the rules in this area are detailed and periodically amended, it is wise to have our election rules reviewed against current law before each election cycle. This is general guidance on best practices, not legal advice; where a specific candidate's eligibility is genuinely in question, our board should consult association counsel before acting.
+*Before we disqualify anyone,* we must give the person the opportunity to engage in internal dispute resolution under §5900 and following.
+
+For {assn_name}, the practical steps are straightforward:
+
+1. Trace every qualification in our bylaws and election rules to what §5105 requires or allows, and remove any that go beyond it.
+2. Apply those standards to every nominee, without exception or favoritism.
+3. Offer internal dispute resolution before making a disqualification final.
+4. Document each decision in writing, with the rule relied upon and the facts that support it.
+
+The Legislature amends these rules often, so we should have our election rules reviewed against current law before each election cycle. Where a nominee's eligibility is genuinely in question, consult association counsel before acting.

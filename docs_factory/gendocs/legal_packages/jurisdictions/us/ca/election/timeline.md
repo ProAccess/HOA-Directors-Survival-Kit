@@ -1,7 +1,21 @@
-Election administration should follow a written timeline that maps out each required step: notice of the election and of the procedure for nominating candidates, the nomination window, ballot preparation and distribution, the return deadline, tabulation by an independent inspector of elections at an open meeting, and prompt publication of the certified results.
+Elections run on fixed statutory deadlines, so we should build a written timeline by counting backward from the date ballots will be counted. For an election of directors, the main steps are:
 
-Election documents should be delivered using the method each member has chosen. Under Civil Code section 4040, whenever the law requires an association to give a member "individual delivery" or "individual notice," we must deliver that document using the preferred delivery method the member has specified under section 4041. In plain terms, a member may tell us how they prefer to receive official communications—by mail or by email, for example—and we are obligated to honor that choice. If a member has not provided a valid delivery method, section 4040 directs that we deliver the document by mail or, for members who have consented to electronic delivery, by that method.
+- *Election rules.* We may not amend our election operating rules less than 90 days before an election (Civil Code §5105).
 
-Building these individual-delivery requirements into our written election timeline is a best practice. It helps ensure that nomination notices, ballot packages, and results reach each member reliably and on schedule, and it protects the integrity of the process by creating a clear, documented record of how and when each notice went out.
+- *Nominations.* Give general notice of the procedure and deadline for submitting nominations at least 30 days before that deadline (§5115).
 
-Because member contact information and delivery preferences change over time, we should confirm current preferences before each election cycle and keep our records up to date. Section 4041 requires members to provide their preferred delivery address annually, and it obligates us to solicit that information each year, so folding this task into our pre-election checklist keeps both requirements on track.
+- *Lists.* Let members verify their own information on the candidate registration list and the voter list at least 30 days before ballots are distributed. The inspector must correct reported errors within two business days (§5105).
+
+- *Pre-ballot notice.* At least 30 days before ballots are distributed, give general notice of the date, time, and address for returning ballots; the date, time, and location of the meeting at which they will be counted; and the names of all candidates on the ballot. If our governing documents require a quorum of 20 percent or more, the notice must also explain the reduced quorum that applies at a reconvened meeting (§5115).
+
+- *Ballots.* Mail or deliver the ballot, two preaddressed envelopes, and voting instructions to every member at least 30 days before the voting deadline (§5115). Members must also receive a copy of the election operating rules at least 30 days before the election. Posting the rules online satisfies this if the ballot gives the web address in the form §5105 prescribes.
+
+- *Counting.* The inspector, or the inspector's designee, counts the ballots in public at a properly noticed open meeting. No one may open a ballot before then (§5120).
+
+- *Results.* Report the results promptly to the board, record them in the minutes of the next board meeting, and give members general notice of them within 15 days after the election (§5120).
+
+Taken together, these steps take at least 90 days, and seating candidates by acclamation under §5103 requires a longer notice period. Start early.
+
+If we allow electronic secret ballots, §§5105 and 5115 add notice and opt-out steps with their own deadlines.
+
+General notice is enough for the election notices above, but we must deliver them individually to any member who has asked for individual notice. Because delivery preferences change, §4041 requires us to ask members for them every year. Confirm them before each election.

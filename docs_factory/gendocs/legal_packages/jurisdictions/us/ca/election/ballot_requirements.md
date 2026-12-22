@@ -4,10 +4,15 @@ Civil Code §5105 requires us to adopt election operating rules that protect fai
 
 - Provide equal access to association media, newsletters, and our website: if any candidate or member advocating a point of view is given access during a campaign for purposes reasonably related to the election, all candidates and members advocating a point of view get equal access.
 - Provide access to common area meeting space, if any exists, at no cost to candidates and to members advocating a point of view during a campaign.
-- Specify candidate qualifications and the nomination procedure.
-- Specify voter qualifications, the voting power of each membership, the authenticity and effect of proxies, and the voting period.
+- Specify candidate qualifications and the nomination procedure, which must allow members to nominate themselves.
+- Specify the voting power of each membership, the authenticity and effect of proxies, and the voting period.
 - Specify the method of selecting one or three independent third parties as inspector(s) of elections and authorize the inspector(s) to appoint and oversee assistants.
-- Require retention of election materials — returned ballots, signed voter envelopes, the voter list of names and addresses (and parcel numbers, where applicable), proxies, and the candidate registration list.
+- Require retention of the candidate registration list and the voter list, and allow members to verify their own information on both.
+- Prohibit denying a ballot to anyone who is a member when ballots are distributed. Unpaid assessments, fines, and rule violations are not grounds for withholding a ballot.
+
+The ballot itself must not identify the voter. The member places the unsigned ballot in a sealed envelope, then places that envelope in a second one that the member signs (§5115). The sealed ballots and signed envelopes stay in the custody of the inspector of elections, or at a location the inspector designates, until the votes are counted and the time to challenge the election has expired (§5125).
+
+Our election rules may also allow voting by electronic secret ballot, except in elections on regular or special assessments (§5105).
 
 Adopting or amending these rules is a rule change, so we should follow the Act's notice-and-comment procedure before the board takes final action.
 
