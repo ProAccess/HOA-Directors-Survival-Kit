@@ -136,6 +136,7 @@ const context = {
         return {ok: true, json: async () => JSON.parse(JSON.stringify({success: true, ...response}))};
     }
 };
+context.hoaFetch = context.fetch;
 vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../js/author-publication.js'), 'utf8'), context);
 const api = context.window.HOAAuthorPublication;
 const button = (action) => elements.get('authorWithdrawalDestination').children.find((item) => item.dataset.authorAction === action);
@@ -217,7 +218,7 @@ const click = async (action) => {
     assert.match(publish, /if \(HOAAuthorPublication\.consumeReturn\(\)\)/);
     assert.match(main, /!window\.HOAAuthorPublication\?\.withdrawing/);
     assert.match(publish, /if \(!isTemplateValidated\(selectedMdFile\)\)/);
-    assert.match(publish, /const \[hasHtml, hasPdf\] = await checkTemplateFiles/);
+    assert.match(publish, /const shouldEnable = await checkTemplateFiles/);
     assert.match(publish, /📦 Publish…/);
     assert.match(publish, /'Test Publish' : 'Publish'/, 'genuine test rendering label unchanged');
     assert.match(packagePage, /← Return to Publish/);

@@ -104,7 +104,6 @@ foreach ($publications as $row) {
     // Example outputs are named for the entry file
     $example_base = pathinfo($base_pub_filename, PATHINFO_FILENAME); // e.g., "Directors Handbook"
     $link_example_pdf = $example_base . '.pdf';
-    $link_example_html = $example_base . '.html';
 
     if ($isAuthorMode && !empty($author_id)) {
         // Author Mode: Use authorfiles structure with config.php functions
@@ -203,7 +202,7 @@ foreach ($publications as $row) {
     $entries[] = compact(
         'pub_id', 'pub_title', 'pub_subtitle', 'pub_author', 'position', 'organization',
         'pub_description', 'author_id', 'template_dir_name', 'base_pub_filename',
-        'link_example_pdf', 'link_example_html', 'pub_examples_folder_filesystem',
+        'link_example_pdf', 'pub_examples_folder_filesystem',
         'pub_examples_folder_url', 'template_folder_url', 'generated_doc_folder_base'
     ) + [
         'kind' => (string)($row['pub_kind'] ?? 'publication'),
@@ -325,13 +324,8 @@ function renderPublicationEntry(array $entry, string $url_path_kit_images): void
 
     echo "<div class='pub-examples'>";
     echo "<div class='pub-examples-label'>EXAMPLE</div>";
-    if (strlen($link_example_pdf) > 0 || strlen($link_example_html) > 0) {
-        if (strlen($link_example_pdf) > 0 && file_exists($pub_examples_folder_filesystem . $link_example_pdf)) {
-            echo "<div class='pub-example'><a href='" . htmlspecialchars($pub_examples_folder_url . $link_example_pdf, ENT_QUOTES, 'UTF-8') . "' target='_blank'><img src='" . htmlspecialchars($url_path_kit_images, ENT_QUOTES, 'UTF-8') . "pdf_icon.svg'></a></div>";
-        }
-        if (strlen($link_example_html) > 0 && file_exists($pub_examples_folder_filesystem . $link_example_html)) {
-            echo "<div class='pub-example'><a href='" . htmlspecialchars($pub_examples_folder_url . $link_example_html, ENT_QUOTES, 'UTF-8') . "' target='_blank'><img src='" . htmlspecialchars($url_path_kit_images, ENT_QUOTES, 'UTF-8') . "www-icon.svg'></a></div>";
-        }
+    if (strlen($link_example_pdf) > 0 && file_exists($pub_examples_folder_filesystem . $link_example_pdf)) {
+        echo "<div class='pub-example'><a href='" . htmlspecialchars($pub_examples_folder_url . $link_example_pdf, ENT_QUOTES, 'UTF-8') . "' target='_blank'><img src='" . htmlspecialchars($url_path_kit_images, ENT_QUOTES, 'UTF-8') . "pdf_icon.svg'></a></div>";
     }
     echo "</div>";
 

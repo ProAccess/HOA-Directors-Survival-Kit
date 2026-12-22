@@ -81,17 +81,17 @@ header-includes:
 editor_options:
   markdown:
     wrap: 90
-title: '{assn_name}'
-subtitle: '{ifThen(!hasText(mg_type, "self"), "c/o " + mg_co + " • " + mg_address1 + " • " + ifThen(valueExists(mg_address2), mg_address2 + " • ") + mg_city + ", " + mg_state + " " + mg_zip + " " +  ifThen(valueExists(mg_email), " • " + mg_email) +  ifThen(valueExists(mg_phone), " • " + mg_phone), address1 + " • " + ifThen(valueExists(address2), address2) + " • " + city + ", " + state + " " + zip)}'
+title: '{assn_name} Committees’ Handbook'
+subtitle: An orientation and guide for operating {assn_name} committees
 author: George Markle
 author_id: '1'
-date: November 23, 2026
-description: By creating this once, a customized letterhead graphic will be placed into your cover templates folder, suitable for including on correspondence
+date: November 25, 2026
+description: Newly appointed committee members need onboarding orientation. <em>Just what am I supposed to do?</em> The Committees’ Handbook contains charters for some common community association committees, providing a framework for activities. Existing material can easily be integrated to provide a customized reference committee members. This will become key document infrastructure, that you can edit and augment as your compendium of invaluable institutional knowledge essential for a successful business.
 author_prefix: ''
 author_suffix: ''
-author_position: Director
+author_position: Author
 author_organization: HOA Directors Survival Kit
-author_byline: George Markle, Director, HOA Directors Survival Kit
+author_byline: George Markle, Author, HOA Directors Survival Kit
 author_omit_byline_permission: true
 toc_separate: false
 toc_float: true
@@ -122,13 +122,13 @@ cover:
   author_omit_byline_permission: true
   export_format: jpeg-high
   export_quality: 0.9
-  byline: George Markle, Director, HOA Directors Survival Kit
+  byline: George Markle, Author, HOA Directors Survival Kit
   output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.jpg
   output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.pdf
   output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.svg
   output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.jpg
   output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.png
-cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Letterhead/cover/Letterhead_design_only.svg
+cover_template: https://proaccess:8890/docs_factory/authorfiles/1/templates/Committees_Handbook/cover/cover-example-1.svg
 customize: true
 
 ---

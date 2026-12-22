@@ -238,8 +238,8 @@ try {
     $package = $guide . '1_Guide/';
     checkShared($packaged['success'] && is_file($package . 'common/Disclaimer.md') && is_file($package . 'common/logos/firm.png'),
         'packages include the template\'s common/ copies');
-    checkShared(is_file($package . 'examples/common/logos/firm.png') && !is_file($package . 'examples/common/Disclaimer.md'),
-        'HTML examples receive shared images but not Markdown');
+    checkShared(!file_exists($package . 'examples/common'),
+        'PDF examples do not duplicate shared content resources');
     checkShared(!file_exists($package . 'common/.shared-content.json') && !file_exists($package . 'common_content'),
         'packages exclude the copy record and the library');
     $revision = sharedContentReview($guide)['revision'];

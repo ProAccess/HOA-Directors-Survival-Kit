@@ -19,6 +19,7 @@ class GoverningDocumentHealthService
     private string $assnId;
     private string $docsDir;
     private array $defectCategories;
+    private array $unavailableDocuments = [];
 
     public function __construct(string $assnId, string $docsDir, array $defectCategories = [])
     {
@@ -35,19 +36,26 @@ class GoverningDocumentHealthService
 
     /**
      * Run health check across all governing documents in the directory.
-     * Stores results in a governing_doc_health.json sidecar file.
+     * Optionally stores results in a governing_doc_health.json sidecar file.
      *
      * @return array
      */
-    public function runHealthCheck(): array
+    public function runHealthCheck(bool $save = true, bool $requireCurrentAnalysis = false): array
     {
         if (!is_dir($this->docsDir)) {
             return ['success' => false, 'error' => 'Documents directory not found', 'defects' => []];
         }
 
-        $docs = $this->loadGoverningDocuments();
+        $this->unavailableDocuments = [];
+        $docs = $this->loadGoverningDocuments($requireCurrentAnalysis);
+        if ($save && $requireCurrentAnalysis && $this->unavailableDocuments) {
+            return ['success' => false, 'error' => 'Some governing documents could not be screened.', 'defects' => []];
+        }
         if (empty($docs)) {
-            return ['success' => true, 'defects' => [], 'files_analyzed' => 0, 'note' => 'No governing documents found'];
+            return ['success' => true, 'defects' => [], 'files_analyzed' => 0,
+                'analyzed_documents' => [], 'unavailable_documents' => $this->unavailableDocuments,
+                'generated_at' => date('c'),
+                'note' => 'No governing documents could be analyzed'];
         }
 
         $allDefects = [];
@@ -66,18 +74,22 @@ class GoverningDocumentHealthService
             return $scoreB <=> $scoreA;
         });
 
-        $reportPath = $this->storeSidecarResults([
-            'generated_at' => date('c'),
+        $generatedAt = date('c');
+        $reportPath = $save ? $this->storeSidecarResults([
+            'generated_at' => $generatedAt,
             'assn_id' => $this->assnId,
             'files_analyzed' => count($docs),
             'total_defects_found' => count($allDefects),
             'defects' => $allDefects,
-        ]);
+        ]) : '';
 
         return [
             'success' => true,
             'defects' => $allDefects,
             'files_analyzed' => count($docs),
+            'analyzed_documents' => array_column($docs, 'name'),
+            'unavailable_documents' => $this->unavailableDocuments,
+            'generated_at' => $generatedAt,
             'report_path' => $reportPath,
             'high_severity_count' => count(array_filter($allDefects, fn($d) => ($d['severity'] ?? 'low') === 'high')),
         ];
@@ -149,7 +161,7 @@ class GoverningDocumentHealthService
         return $defects;
     }
 
-    private function loadGoverningDocuments(): array
+    private function loadGoverningDocuments(bool $requireCurrentAnalysis = false): array
     {
         $docs = [];
 
@@ -172,10 +184,17 @@ class GoverningDocumentHealthService
             $baseName = pathinfo($filename, PATHINFO_FILENAME);
             $sidecarPath = $this->docsDir . $baseName . '.analysis.json';
             $text = '';
+            $locatorIndex = [];
 
-            if (is_file($sidecarPath)) {
+            if (is_file($sidecarPath) && (!$requireCurrentAnalysis || (!is_link($entry->getPathname()) && !is_link($sidecarPath)))) {
                 $decoded = json_decode((string)@file_get_contents($sidecarPath), true);
-                if (is_array($decoded)) {
+                $processedAt = is_array($decoded) ? strtotime((string)($decoded['processed_at'] ?? '')) : false;
+                $current = !$requireCurrentAnalysis || (
+                    is_array($decoded) && ($decoded['source_file'] ?? null) === $filename
+                    && isset($decoded['bytes']) && (int)$decoded['bytes'] === $entry->getSize()
+                    && $processedAt !== false && $entry->getMTime() <= $processedAt
+                );
+                if (is_array($decoded) && $current) {
                     [$text, $locatorIndex] = $this->buildTextAndLocatorIndexFromChunks(
                         (array)($decoded['chunks'] ?? []),
                         $filename
@@ -192,6 +211,8 @@ class GoverningDocumentHealthService
                     'text' => $text,
                     'locator_index' => $locatorIndex ?? []
                 ];
+            } elseif ($requireCurrentAnalysis) {
+                $this->unavailableDocuments[] = $filename;
             }
         }
 
@@ -415,7 +436,9 @@ class GoverningDocumentHealthService
     {
         $sidecarPath = $this->docsDir . 'governing_doc_health.json';
         $payload = ['report_version' => self::REPORT_VERSION] + $results;
-        @file_put_contents($sidecarPath, json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
+        if (file_put_contents($sidecarPath, json_encode($payload, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR)) === false) {
+            throw new \RuntimeException('Cannot save governing-document screening results.');
+        }
         return $sidecarPath;
     }
 

@@ -117,7 +117,7 @@ try {
         file_get_contents($root . '/Binder/Customized_Cover Inserts.md') === "Test profile data\n",
         'unrelated source Markdown and original test files remain unchanged');
     checkPackage($zip->getFromName('template-settings.json') === $settingsDefinition, 'ZIP includes the validated settings definition without modification');
-    foreach (['images-md', 'css-md', 'examples/images-md', 'examples/css-md'] as $folder) {
+    foreach (['images-md', 'css-md'] as $folder) {
         checkPackage($zip->getFromName($folder . '/asset.txt') === 'retained resource' &&
             $zip->getFromName($folder . '/Standalone 2.txt') === 'retained numbered resource' &&
             $zip->getFromName($folder . '/assets/resource.txt') === 'resource', "$folder retains required resources");
@@ -175,11 +175,11 @@ try {
     checkPackage(file_get_contents($root . '/received-package/images-md/asset.txt') === 'retained resource',
         'generated ZIP passes the real live-import extractor without relaxing hidden-path validation');
     file_put_contents($package . '/images-md/.DS_Store', 'late Finder metadata');
-    file_put_contents($package . '/examples/images-md/._asset.txt', 'late AppleDouble metadata');
+    file_put_contents($package . '/images-md/._asset.txt', 'late AppleDouble metadata');
     $zipCandidates = [];
     foreach (packagePublishDirectoryIterator($package) as $entry) $zipCandidates[] = $entry->getPathname();
     checkPackage(!in_array($package . '/images-md/.DS_Store', $zipCandidates, true) &&
-        !in_array($package . '/examples/images-md/._asset.txt', $zipCandidates, true),
+        !in_array($package . '/images-md/._asset.txt', $zipCandidates, true),
         'final ZIP iterator also excludes metadata arriving after resources were copied');
 
     mkdir($root . '/Binder/cover');
@@ -277,28 +277,63 @@ try {
     file_put_contents($root . '/Binder/' . $currentResources . '/script.js', 'current dependency');
     file_put_contents($root . '/Binder/' . $staleResources . '/script.js', 'stale dependency');
     file_put_contents($root . '/Binder/Spine.html', '<script src="' . rawurlencode($currentResources) . '/script.js"></script>');
+    file_put_contents($root . '/Binder/Spine.pdf', 'root PDF');
+    mkdir($root . '/Binder/examples');
+    file_put_contents($root . '/Binder/examples/Spine.pdf', 'prebuilt PDF');
+    file_put_contents($root . '/Binder/examples/Spine.docx', 'prebuilt Word download');
+    file_put_contents($root . '/Binder/examples/Spine.html', 'old HTML example');
+    mkdir($root . '/Binder/examples/Spine_html_support');
+    file_put_contents($root . '/Binder/examples/Spine_html_support/script.js', 'old dependency');
     $temporaryPackage = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
     $packageDir = $temporaryPackage['package_info']['package_path'];
     checkPackage($temporaryPackage['success'] && !file_exists($packageDir . '/' . $temporaryOne)
         && !file_exists($packageDir . '/' . $temporaryTwo)
         && !file_exists($packageDir . '/examples/' . substr($temporaryOne, 0, -3) . '.pdf'),
         'active Test Publish inputs and outputs are excluded from the package');
-    checkPackage(is_file($packageDir . '/examples/' . $currentResources . '/script.js')
-        && !file_exists($packageDir . '/examples/' . $staleResources),
-        'only the current HTML example retains its temporary-named resource folder');
+    checkPackage(!file_exists($packageDir . '/examples/Spine.html')
+        && !file_exists($packageDir . '/examples/' . $currentResources)
+        && !file_exists($packageDir . '/examples/' . $staleResources)
+        && !file_exists($packageDir . '/examples/Spine_html_support')
+        && !file_exists($packageDir . '/examples/images-md')
+        && !file_exists($packageDir . '/examples/css-md'),
+        'root and prebuilt HTML examples and their resources are excluded');
+    checkPackage(file_get_contents($packageDir . '/examples/Spine.pdf') === 'prebuilt PDF'
+        && file_get_contents($packageDir . '/examples/Spine.docx') === 'prebuilt Word download',
+        'prebuilt PDF examples and fixed Word downloads remain in the package');
+    $pdfFingerprint = packagePublishSourceFingerprint($root . '/Binder', '1_Binder');
+    file_put_contents($root . '/Binder/Spine.html', '<script src="' . rawurlencode($currentResources) . '/script.js"></script><!-- updated -->');
+    file_put_contents($root . '/Binder/' . $currentResources . '/script.js', 'changed test output dependency');
+    file_put_contents($root . '/Binder/examples/Spine.html', 'changed HTML');
+    file_put_contents($root . '/Binder/examples/Spine_html_support/script.js', 'changed dependency');
+    checkPackage(packagePublishSourceFingerprint($root . '/Binder', '1_Binder') === $pdfFingerprint,
+        'changes to excluded HTML and its assets do not invalidate packaging');
+    file_put_contents($root . '/Binder/examples/Spine.pdf', 'changed PDF');
+    checkPackage(packagePublishSourceFingerprint($root . '/Binder', '1_Binder') !== $pdfFingerprint,
+        'changes to a PDF example invalidate packaging');
+    file_put_contents($root . '/Binder/examples/Spine.pdf', 'prebuilt PDF');
     $htmlTemporary = substr($temporaryOne, 0, -3) . '.html';
     copy($root . '/Binder/Spine.html', $root . '/Binder/' . $htmlTemporary);
     replacePreparedPublishOutput($root . '/Binder', $htmlTemporary, 'Spine.html');
     $readablePackage = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
     $readablePath = $readablePackage['package_info']['package_path'];
     checkPackage($readablePackage['success']
-        && str_contains(file_get_contents($readablePath . '/examples/Spine.html'), 'Spine_html_support/script.js')
-        && file_get_contents($readablePath . '/examples/Spine_html_support/script.js') === 'current dependency',
-        'promoted HTML and its readable support folder are packaged together');
+        && str_contains(file_get_contents($root . '/Binder/Spine.html'), 'Spine_html_support/script.js')
+        && is_file($root . '/Binder/Spine_html_support/script.js')
+        && !file_exists($readablePath . '/examples/Spine.html')
+        && !file_exists($readablePath . '/examples/Spine_html_support'),
+        'HTML Test Publish remains available without including it in the package');
     checkPackage($zip->open($readablePackage['zip_path']) === true
-        && $zip->getFromName('examples/Spine_html_support/script.js') === 'current dependency',
-        'downloadable template ZIP retains readable HTML support assets');
+        && $zip->locateName('examples/Spine.html') === false
+        && $zip->locateName('examples/Spine_html_support/script.js') === false
+        && $zip->getFromName('examples/Spine.pdf') === 'prebuilt PDF'
+        && $zip->getFromName('examples/Spine.docx') === 'prebuilt Word download',
+        'package ZIP excludes HTML assets while retaining PDF and Word downloads');
     $zip->close();
+    unlink($root . '/Binder/examples/Spine.html');
+    unlink($root . '/Binder/examples/Spine_html_support/script.js');
+    rmdir($root . '/Binder/examples/Spine_html_support');
+    unlink($root . '/Binder/examples/Spine.pdf');
+    unlink($root . '/Binder/examples/Spine.docx');
     unlink($root . '/Binder/Spine_html_support/script.js');
     rmdir($root . '/Binder/Spine_html_support');
     unlink($root . '/Binder/' . $currentResources . '/script.js');
@@ -433,11 +468,14 @@ try {
 
     if (!is_dir($root . '/Binder/examples')) mkdir($root . '/Binder/examples');
     file_put_contents($root . '/Binder/examples/Cover Inserts.pdf', 'Ready PDF');
-    file_put_contents($root . '/Binder/Cover_Inserts_YAML.yaml', $yaml . "customized: false\navailable_formats: [pdf]\n");
+    file_put_contents($root . '/Binder/examples/Cover Inserts.docx', 'Ready Word');
+    file_put_contents($root . '/Binder/Cover_Inserts_YAML.yaml', $yaml . "customized: false\navailable_formats: [pdf, docx]\n");
     $fixedResult = packageTemplateForPublication('1', 'Binder', 'Cover Inserts.md');
-    checkPackage($fixedResult['success'], 'fixed publication packages from uploaded PDF without HTML or test render');
+    checkPackage($fixedResult['success'], 'fixed publication packages from uploaded downloads without HTML or test render');
     checkPackage($zip->open($fixedResult['zip_path']) === true, 'fixed package ZIP opens');
-    checkPackage($zip->getFromName('examples/Cover Inserts.pdf') === 'Ready PDF', 'fixed package includes exact uploaded PDF bytes');
+    checkPackage($zip->getFromName('examples/Cover Inserts.pdf') === 'Ready PDF'
+        && $zip->getFromName('examples/Cover Inserts.docx') === 'Ready Word',
+        'fixed package includes exact uploaded PDF and Word bytes');
     $zip->close();
     file_put_contents($root . '/Binder/Spine_YAML.yaml', "title: Spine\ncustomized: false\navailable_formats: [pdf]\n");
     file_put_contents($root . '/Binder/examples/Spine.pdf', 'Ready fixed spine');
