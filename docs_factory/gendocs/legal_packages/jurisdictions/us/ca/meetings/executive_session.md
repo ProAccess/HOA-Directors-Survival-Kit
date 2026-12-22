@@ -1,6 +1,12 @@
 California Civil Code §4935 allows our board to adjourn to, or meet solely in, executive session to consider litigation, matters relating to the formation of contracts with third parties, member discipline, or personnel matters. The board may also meet in executive session with a member, at that member's request, to discuss the member's payment of assessments.
 
-Beyond these permitted subjects, the statute directs the board to use executive session in specific situations. If a member's payment delinquency may become the subject of a lien or foreclosure, the board must meet in executive session to discuss that matter if the member so requests, and the board must meet with the member in executive session before recording a lien if the member requests such a meeting. When the board considers or imposes discipline on a member (see Civil Code §5855), that deliberation must occur in executive session, and the affected member is entitled to attend.
+Beyond these permitted subjects, the statute requires the board to use executive session in three situations:
+
+- *Member discipline, when the member asks.* If the member who is the subject of the discussion requests it, the board must discuss the matter in executive session. The member is entitled to attend. Without such a request, the board may choose either an open or an executive session. Civil Code §5855 sets the notice and hearing steps that apply either way.
+
+- *Payment plans.* The board must meet in executive session to discuss a member's request for a payment plan for overdue assessments (Civil Code §5665).
+
+- *Foreclosure.* The board must decide in executive session whether to foreclose on an assessment lien (Civil Code §5705).
 
 To protect confidentiality and the privacy interests these rules safeguard, discussions properly held in executive session should stay within that session. At the same time, the law requires transparency about the fact that such sessions occurred: any matter discussed in executive session must be generally noted in the minutes of the next meeting that is open to the entire membership.
 
