@@ -654,7 +654,8 @@ class TemplateExpressionHandler
 
             // Tier 0: User's governing-document-customized entry (highest priority)
             if ($this->govdocModifiedService !== null) {
-                $modified = $this->govdocModifiedService->getTopicContent((string)$topicKey);
+                $currentBase = $this->legalResolver?->content((string)$topicKey, $jKey);
+                $modified = $this->govdocModifiedService->getTopicContent((string)$topicKey, $currentBase);
                 if ($modified !== null) {
                     $this->appendInsertTrace([
                         'insert_occurrence' => $this->insertInvocationCounter,

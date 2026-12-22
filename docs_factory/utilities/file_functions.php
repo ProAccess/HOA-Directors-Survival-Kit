@@ -1884,7 +1884,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $started = microtime(true);
         if (!$forceRefresh) {
-            $cached = $service->getTopicContent($topicKey);
+            $cached = $service->getTopicContent($topicKey, (string)$baseContent);
             if ($cached !== null && trim($cached) !== '') {
                 echo json_encode([
                     'success' => true,
@@ -1995,19 +1995,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $assnRoot = rtrim((string)$path_userfiles, '/') . '/' . $assn_ID;
         $service = new \HOAKit\GovdocModifiedService($assn_ID, $assnRoot);
 
-        $cachedMd = $service->getTopicContent($topicKey);
-        if (is_string($cachedMd) && trim($cachedMd) !== '') {
-            echo json_encode([
-                'success' => true,
-                'has_cache' => true,
-                'source' => 'cached',
-                'topic_key' => $topicKey,
-                'content' => $cachedMd,
-                'updated_at' => null,
-            ]);
-            exit;
-        }
-
         $jurisdictionKey = 'global/default';
         $profilePaths = [
             rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/Profile_' . $assn_ID . '.json',
@@ -2057,6 +2044,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $authorLegalBase = $authorIdForLegal ? rtrim(getAuthorfilesLegalPackagesPath($authorIdForLegal), '/') : '';
         $legalResolver = new \HOAKit\LegalPackageResolver($authorLegalBase, APP_ROOT . '/docs_factory/gendocs/legal_packages');
         $baseContent = $legalResolver->content($topicKey, $jurisdictionKey);
+        $cachedMd = $service->getTopicContent($topicKey, (string)$baseContent);
+        if ($cachedMd !== null) {
+            echo json_encode([
+                'success' => true,
+                'has_cache' => true,
+                'source' => 'cached',
+                'topic_key' => $topicKey,
+                'content' => $cachedMd,
+                'updated_at' => null,
+            ]);
+            exit;
+        }
         if (trim((string)$baseContent) === '') {
             echo json_encode(['success' => true, 'has_cache' => false, 'source' => '', 'topic_key' => $topicKey, 'content' => '', 'updated_at' => null]);
             exit;
@@ -2356,7 +2355,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $topicResultCache = $loadTopicResultCache($topicResultCachePath, $legacyTopicTestCachePath);
         $topicResultCacheDirty = false;
 
-        $needing = $service->topicsNeedingExtraction($topicKeys);
+        $needing = $service->topicsNeedingExtraction(
+            $topicKeys,
+            static fn(string $topicKey): string => (string)$legalResolver->content($topicKey, $jurisdictionKey)
+        );
         $cached  = array_values(array_diff($topicKeys, $needing));
 
         $extracted  = [];

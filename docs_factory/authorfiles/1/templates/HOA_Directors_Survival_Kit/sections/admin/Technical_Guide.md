@@ -214,7 +214,9 @@ Each topic can exist as two distinct files:
 
 :::
 
-When an override exists, `adaptiveTopic()` returns it and never reaches the base entry.
+When a current override exists, `adaptiveTopic()` returns it and never reaches the base entry.
+
+An override is current only if it was built from the base entry as it reads now. `GovdocModifiedService` checks this against the base hash saved in `Govdoc_Modified/topic_result_cache.json`. After a base entry is corrected, overrides built from the earlier text are set aside: documents use the corrected base entry at once, and the next AI Enhance run rebuilds only the affected overrides. An override with no matching record is treated the same way.
 
 This asymmetry is the single most important fact for diagnosis. The operator UI displays base entries only, so a corrupted override publishes defective content while the Topics tab still shows correct, complete text. Any investigation of wrong or missing legal content must compare the override against its base rather than inspecting the base alone.
 

@@ -97,7 +97,8 @@ class GovdocModifiedService
     // Topic management
     // -------------------------------------------------------------------------
 
-    public function topicsNeedingExtraction(array $topicKeys): array
+    /** @param ?callable $baseFor topic key => current state text; given it, copies built from older text are included */
+    public function topicsNeedingExtraction(array $topicKeys, ?callable $baseFor = null): array
     {
         $metadata        = $this->loadMetadata();
         $extractedTopics = array_flip((array)($metadata['extracted_topics'] ?? []));
@@ -108,21 +109,48 @@ class GovdocModifiedService
                 continue;
             }
             $path = $this->getTopicFilePath($topicKey);
-            if ($path === null || !is_file($path)) {
+            if ($path === null || !is_file($path)
+                || ($baseFor !== null && $this->getTopicContent($topicKey, (string)$baseFor($topicKey)) === null)) {
                 $needing[] = $topicKey;
             }
         }
         return $needing;
     }
 
-    public function getTopicContent(string $topicKey): ?string
+    /**
+     * The association's customized copy of a topic, or null. Given the current state text, a copy built from
+     * different text is not returned: it would keep publishing the old law after the state topic was corrected.
+     */
+    public function getTopicContent(string $topicKey, ?string $currentBase = null): ?string
     {
         $path = $this->getTopicFilePath($topicKey);
         if ($path === null || !is_file($path)) {
             return null;
         }
         $content = @file_get_contents($path);
-        return ($content !== false && trim($content) !== '') ? $content : null;
+        if ($content === false || trim($content) === '') {
+            return null;
+        }
+        if ($currentBase !== null && trim($currentBase) !== '' && !$this->wasBuiltFrom($topicKey, $content, $currentBase)) {
+            return null;
+        }
+        return $content;
+    }
+
+    private function wasBuiltFrom(string $topicKey, string $content, string $base): bool
+    {
+        $baseHash = hash('sha256', $base);
+        foreach (['topic_result_cache.json', 'topic_test_cache.json'] as $file) {
+            $records = is_file($this->modifiedDir . $file)
+                ? json_decode((string)@file_get_contents($this->modifiedDir . $file), true) : null;
+            foreach (is_array($records) ? $records : [] as $record) {
+                if (is_array($record) && ($record['topic_key'] ?? '') === $topicKey && ($record['base_hash'] ?? '') === $baseHash
+                    && trim((string)($record['content'] ?? '')) === trim($content)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     public function getAllConflicts(): array
