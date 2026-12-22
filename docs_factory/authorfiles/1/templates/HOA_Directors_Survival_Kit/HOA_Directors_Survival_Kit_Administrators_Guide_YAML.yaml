@@ -99,11 +99,11 @@ cover:
   photo_local_path: docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/images-md/meadow.jpg
   photo_id: photo-1
   byline: George Markle, Author, HOA Directors Survival Kit
+  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/Administrators%20guide.png
   output_path: /Users/gbmarkle/Documents/GitHub/HOA-Directors-Survival-Kit/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/Administrators guide.jpg
   output_pdf: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/Administrators%20guide.pdf
   output_svg: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/Administrators%20guide.svg
   output_jpg: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/Administrators%20guide.jpg
-  output_png: https://proaccess:8890/docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/cover/Administrators%20guide.png
 description: A practical guide for administrators and maintainers of the HOA Directors Survival Kit, covering the jurisdiction context engine, source review, system architecture, backups, deployment, and website administration.
 author_prefix: ''
 author_suffix: ''

@@ -1,0 +1,946 @@
+{
+    "schema_version": "prescan-v1",
+    "run_id": "2026-12-20T14-20-04-029-ql04bz",
+    "assn_id": "940437866123REDWOO",
+    "template_id": "",
+    "jurisdiction_key": "us/ca",
+    "generated_at": "2026-12-20T14:29:08-08:00",
+    "document_char_length": 200427,
+    "occurrences": [
+        {
+            "occurrence_index": 1,
+            "sentinel": "<!--ctx:corp_structure/entity_type:2558bf68864a-1-->",
+            "topic_key": "corp_structure/entity_type",
+            "entry_key": "2558bf68864a-1",
+            "content_hash": "2558bf68864a",
+            "resolved_tier": "govdoc_modified",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 1280,
+            "found_in_store": true,
+            "sentinel_char_offset": 11680,
+            "heading_path": [
+                "The environment",
+                "The legal environment",
+                "We are not a *neighborhood club*",
+                "Our governing hierarchy"
+            ],
+            "gap_before_chars": null,
+            "gap_after_chars": 49
+        },
+        {
+            "occurrence_index": 2,
+            "sentinel": "<!--ctx:corp_structure/governing_hierarchy:a481869e3070-1-->",
+            "topic_key": "corp_structure/governing_hierarchy",
+            "entry_key": "a481869e3070-1",
+            "content_hash": "a481869e3070",
+            "resolved_tier": "system_jurisdiction",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 648,
+            "found_in_store": true,
+            "sentinel_char_offset": 11781,
+            "heading_path": [
+                "The environment",
+                "The legal environment",
+                "We're a hybrid of both a *Government* and a *Corporation*{#hybrid keep_with_next=20}"
+            ],
+            "gap_before_chars": 49,
+            "gap_after_chars": 506
+        },
+        {
+            "occurrence_index": 3,
+            "sentinel": "<!--ctx:corp_structure/quasi_government:87bfe2524e89-1-->",
+            "topic_key": "corp_structure/quasi_government",
+            "entry_key": "87bfe2524e89-1",
+            "content_hash": "87bfe2524e89",
+            "resolved_tier": "system_jurisdiction",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 2622,
+            "found_in_store": true,
+            "sentinel_char_offset": 12347,
+            "heading_path": [
+                "The environment",
+                "The legal environment",
+                "You are now a fiduciary"
+            ],
+            "gap_before_chars": 506,
+            "gap_after_chars": 949
+        },
+        {
+            "occurrence_index": 4,
+            "sentinel": "<!--ctx:fiduciary/standard_of_care:0b52eb73e8b9-1-->",
+            "topic_key": "fiduciary/standard_of_care",
+            "entry_key": "0b52eb73e8b9-1",
+            "content_hash": "0b52eb73e8b9",
+            "resolved_tier": "system_jurisdiction",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 1076,
+            "found_in_store": true,
+            "sentinel_char_offset": 13353,
+            "heading_path": [
+                "The environment",
+                "The legal environment",
+                "You are now a fiduciary",
+                "We are obligated to study and investigate: Due diligence"
+            ],
+            "gap_before_chars": 949,
+            "gap_after_chars": 600
+        },
+        {
+            "occurrence_index": 5,
+            "sentinel": "<!--ctx:fiduciary/due_diligence:d7758b7c4078-1-->",
+            "topic_key": "fiduciary/due_diligence",
+            "entry_key": "d7758b7c4078-1",
+            "content_hash": "d7758b7c4078",
+            "resolved_tier": "system_jurisdiction",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 1107,
+            "found_in_store": true,
+            "sentinel_char_offset": 14005,
+            "heading_path": [
+                "The environment",
+                "The legal environment",
+                "You are now a fiduciary",
+                "We must abide by our governing documents and applicable law"
+            ],
+            "gap_before_chars": 600,
+            "gap_after_chars": 1426
+        },
+        {
+            "occurrence_index": 6,
+            "sentinel": "<!--ctx:fiduciary/duty_of_loyalty:d232456f70ec-1-->",
+            "topic_key": "fiduciary/duty_of_loyalty",
+            "entry_key": "d232456f70ec-1",
+            "content_hash": "d232456f70ec",
+            "resolved_tier": "system_jurisdiction",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 1033,
+            "found_in_store": true,
+            "sentinel_char_offset": 15480,
+            "heading_path": [
+                "The environment",
+                "The legal environment",
+                "Legal exposure as a director"
+            ],
+            "gap_before_chars": 1426,
+            "gap_after_chars": 291
+        },
+        {
+            "occurrence_index": 7,
+            "sentinel": "<!--ctx:fiduciary/liability_exposure:8c380078e9ca-1-->",
+            "topic_key": "fiduciary/liability_exposure",
+            "entry_key": "8c380078e9ca-1",
+            "content_hash": "8c380078e9ca",
+            "resolved_tier": "govdoc_modified",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 1831,
+            "found_in_store": true,
+            "sentinel_char_offset": 15822,
+            "heading_path": [
+                "The environment",
+                "The social environment{keep_with_next=8}",
+                "The mini-government dilemma"
+            ],
+            "gap_before_chars": 291,
+            "gap_after_chars": 4
+        },
+        {
+            "occurrence_index": 8,
+            "sentinel": "<!--ctx:fiduciary/business_judgment:a3274ea8ed81-1-->",
+            "topic_key": "fiduciary/business_judgment",
+            "entry_key": "a3274ea8ed81-1",
+            "content_hash": "a3274ea8ed81",
+            "resolved_tier": "system_jurisdiction",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 1659,
+            "found_in_store": true,
+            "sentinel_char_offset": 15880,
+            "heading_path": [
+                "The environment",
+                "The social environment{keep_with_next=8}",
+                "The mini-government dilemma"
+            ],
+            "gap_before_chars": 4,
+            "gap_after_chars": 8844
+        },
+        {
+            "occurrence_index": 9,
+            "sentinel": "<!--ctx:meetings/executive_session:e5bd1934c58e-1-->",
+            "topic_key": "meetings/executive_session",
+            "entry_key": "e5bd1934c58e-1",
+            "content_hash": "e5bd1934c58e",
+            "resolved_tier": "system_jurisdiction",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 2109,
+            "found_in_store": true,
+            "sentinel_char_offset": 24777,
+            "heading_path": [
+                "Getting started",
+                "Board meetings{keep_with_next=6}",
+                "Proper notice is required"
+            ],
+            "gap_before_chars": 8844,
+            "gap_after_chars": 35
+        },
+        {
+            "occurrence_index": 10,
+            "sentinel": "<!--ctx:meetings/member_participation:6e3e62c33d02-1-->",
+            "topic_key": "meetings/member_participation",
+            "entry_key": "6e3e62c33d02-1",
+            "content_hash": "6e3e62c33d02",
+            "resolved_tier": "system_jurisdiction",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 2336,
+            "found_in_store": true,
+            "sentinel_char_offset": 24864,
+            "heading_path": [
+                "Getting started",
+                "Board meetings{keep_with_next=6}",
+                "Hybrid and virtual meetings{#virtual_meetings keep_with_next=30}"
+            ],
+            "gap_before_chars": 35,
+            "gap_after_chars": 32
+        },
+        {
+            "occurrence_index": 11,
+            "sentinel": "<!--ctx:meetings/minutes_requirement:a9d8dbb5e65b-1-->",
+            "topic_key": "meetings/minutes_requirement",
+            "entry_key": "a9d8dbb5e65b-1",
+            "content_hash": "a9d8dbb5e65b",
+            "resolved_tier": "govdoc_modified",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 1670,
+            "found_in_store": true,
+            "sentinel_char_offset": 24951,
+            "heading_path": [
+                "Getting started",
+                "Board meetings{keep_with_next=6}",
+                "Hybrid and virtual meetings{#virtual_meetings keep_with_next=30}"
+            ],
+            "gap_before_chars": 32,
+            "gap_after_chars": 37
+        },
+        {
+            "occurrence_index": 12,
+            "sentinel": "<!--ctx:meetings/notice_requirement:1e3588faf38c-1-->",
+            "topic_key": "meetings/notice_requirement",
+            "entry_key": "1e3588faf38c-1",
+            "content_hash": "1e3588faf38c",
+            "resolved_tier": "system_jurisdiction",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 1591,
+            "found_in_store": true,
+            "sentinel_char_offset": 25042,
+            "heading_path": [
+                "Getting started",
+                "Board meetings{keep_with_next=6}",
+                "Hybrid and virtual meetings{#virtual_meetings keep_with_next=30}"
+            ],
+            "gap_before_chars": 37,
+            "gap_after_chars": 251
+        },
+        {
+            "occurrence_index": 13,
+            "sentinel": "<!--ctx:meetings/virtual_meetings:6b4fbb946edc-1-->",
+            "topic_key": "meetings/virtual_meetings",
+            "entry_key": "6b4fbb946edc-1",
+            "content_hash": "6b4fbb946edc",
+            "resolved_tier": "system_jurisdiction",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 2641,
+            "found_in_store": true,
+            "sentinel_char_offset": 25346,
+            "heading_path": [
+                "Getting started",
+                "Board meetings{keep_with_next=6}",
+                "Recording meetings"
+            ],
+            "gap_before_chars": 251,
+            "gap_after_chars": 47518
+        },
+        {
+            "occurrence_index": 14,
+            "sentinel": "<!--ctx:reserves/study_requirement:afd90e90b2dc-1-->",
+            "topic_key": "reserves/study_requirement",
+            "entry_key": "afd90e90b2dc-1",
+            "content_hash": "afd90e90b2dc",
+            "resolved_tier": "govdoc_modified",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 2573,
+            "found_in_store": true,
+            "sentinel_char_offset": 72915,
+            "heading_path": [
+                "Financial management and reserves{#financial_management}",
+                "Reserves and the reserves study",
+                "Reserve funding summary"
+            ],
+            "gap_before_chars": 47518,
+            "gap_after_chars": 734
+        },
+        {
+            "occurrence_index": 15,
+            "sentinel": "<!--ctx:reserves/funding_standard:4a61315b93fb-1-->",
+            "topic_key": "reserves/funding_standard",
+            "entry_key": "4a61315b93fb-1",
+            "content_hash": "4a61315b93fb",
+            "resolved_tier": "govdoc_modified",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 3017,
+            "found_in_store": true,
+            "sentinel_char_offset": 73701,
+            "heading_path": [
+                "Financial management and reserves{#financial_management}",
+                "Reserves and the reserves study",
+                "Reserve funding summary"
+            ],
+            "gap_before_chars": 734,
+            "gap_after_chars": 3713
+        },
+        {
+            "occurrence_index": 16,
+            "sentinel": "<!--ctx:reserves/disclosures:82b240d5bc6d-1-->",
+            "topic_key": "reserves/disclosures",
+            "entry_key": "82b240d5bc6d-1",
+            "content_hash": "82b240d5bc6d",
+            "resolved_tier": "govdoc_modified",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 2606,
+            "found_in_store": true,
+            "sentinel_char_offset": 77465,
+            "heading_path": [
+                "Financial management and reserves{#financial_management}",
+                "Reading financial statements"
+            ],
+            "gap_before_chars": 3713,
+            "gap_after_chars": 43
+        },
+        {
+            "occurrence_index": 17,
+            "sentinel": "<!--ctx:assessments/general_and_notices:601eba660d57-1-->",
+            "topic_key": "assessments/general_and_notices",
+            "entry_key": "601eba660d57-1",
+            "content_hash": "601eba660d57",
+            "resolved_tier": "govdoc_modified",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 2233,
+            "found_in_store": true,
+            "sentinel_char_offset": 77554,
+            "heading_path": [
+                "Financial management and reserves{#financial_management}",
+                "Reading financial statements"
+            ],
+            "gap_before_chars": 43,
+            "gap_after_chars": 31
+        },
+        {
+            "occurrence_index": 18,
+            "sentinel": "<!--ctx:assessments/regular_assessment_procedures:8c5ddf31a91c-1-->",
+            "topic_key": "assessments/regular_assessment_procedures",
+            "entry_key": "8c5ddf31a91c-1",
+            "content_hash": "8c5ddf31a91c",
+            "resolved_tier": "govdoc_modified",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 2020,
+            "found_in_store": true,
+            "sentinel_char_offset": 77642,
+            "heading_path": [
+                "Financial management and reserves{#financial_management}",
+                "Reading financial statements"
+            ],
+            "gap_before_chars": 31,
+            "gap_after_chars": 474
+        },
+        {
+            "occurrence_index": 19,
+            "sentinel": "<!--ctx:assessments/special_assessment_procedures:4a106e8ff443-1-->",
+            "topic_key": "assessments/special_assessment_procedures",
+            "entry_key": "4a106e8ff443-1",
+            "content_hash": "4a106e8ff443",
+            "resolved_tier": "govdoc_modified",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 2322,
+            "found_in_store": true,
+            "sentinel_char_offset": 78183,
+            "heading_path": [
+                "Financial management and reserves{#financial_management}",
+                "Reading financial statements",
+                "How to read an income statement"
+            ],
+            "gap_before_chars": 474,
+            "gap_after_chars": 7555
+        },
+        {
+            "occurrence_index": 20,
+            "sentinel": "<!--ctx:disclosures/general_disclosures:c6346bcebc97-2-->",
+            "topic_key": "disclosures/general_disclosures",
+            "entry_key": "c6346bcebc97-2",
+            "content_hash": "c6346bcebc97",
+            "resolved_tier": "system_jurisdiction",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 4162,
+            "found_in_store": true,
+            "sentinel_char_offset": 85805,
+            "heading_path": [
+                "Insurance{#insurance}",
+                "Core coverages"
+            ],
+            "gap_before_chars": 7555,
+            "gap_after_chars": 28
+        },
+        {
+            "occurrence_index": 21,
+            "sentinel": "<!--ctx:disclosures/resale_disclosure:510c1f82dc5b-1-->",
+            "topic_key": "disclosures/resale_disclosure",
+            "entry_key": "510c1f82dc5b-1",
+            "content_hash": "510c1f82dc5b",
+            "resolved_tier": "system_jurisdiction",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 2115,
+            "found_in_store": true,
+            "sentinel_char_offset": 85890,
+            "heading_path": [
+                "Insurance{#insurance}",
+                "Core coverages",
+                "Property insurance"
+            ],
+            "gap_before_chars": 28,
+            "gap_after_chars": 17288
+        },
+        {
+            "occurrence_index": 22,
+            "sentinel": "<!--ctx:disclosures/general_disclosures:c6346bcebc97-1-->",
+            "topic_key": "disclosures/general_disclosures",
+            "entry_key": "c6346bcebc97-1",
+            "content_hash": "c6346bcebc97",
+            "resolved_tier": "system_jurisdiction",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 4162,
+            "found_in_store": true,
+            "sentinel_char_offset": 103233,
+            "heading_path": [
+                "Records retention and member access{#records_retention}",
+                "Privacy and data security"
+            ],
+            "gap_before_chars": 17288,
+            "gap_after_chars": 7280
+        },
+        {
+            "occurrence_index": 23,
+            "sentinel": "<!--ctx:election/quorum:a118d3d86430-1-->",
+            "topic_key": "election/quorum",
+            "entry_key": "a118d3d86430-1",
+            "content_hash": "a118d3d86430",
+            "resolved_tier": "system_jurisdiction",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 1734,
+            "found_in_store": true,
+            "sentinel_char_offset": 110570,
+            "heading_path": [
+                "Our Annual Meeting and Elections",
+                "Preparation for our Annual Meeting and Elections",
+                "Election timeline",
+                "At least forty-five days before the meeting"
+            ],
+            "gap_before_chars": 7280,
+            "gap_after_chars": 31
+        },
+        {
+            "occurrence_index": 24,
+            "sentinel": "<!--ctx:election/ballot_requirements:a12f3bac65b0-1-->",
+            "topic_key": "election/ballot_requirements",
+            "entry_key": "a12f3bac65b0-1",
+            "content_hash": "a12f3bac65b0",
+            "resolved_tier": "govdoc_modified",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 2430,
+            "found_in_store": true,
+            "sentinel_char_offset": 110642,
+            "heading_path": [
+                "Our Annual Meeting and Elections",
+                "Preparation for our Annual Meeting and Elections",
+                "Election timeline",
+                "At least forty-five days before the meeting"
+            ],
+            "gap_before_chars": 31,
+            "gap_after_chars": 29
+        },
+        {
+            "occurrence_index": 25,
+            "sentinel": "<!--ctx:election/timeline:da9b32c624e8-1-->",
+            "topic_key": "election/timeline",
+            "entry_key": "da9b32c624e8-1",
+            "content_hash": "da9b32c624e8",
+            "resolved_tier": "system_jurisdiction",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 1792,
+            "found_in_store": true,
+            "sentinel_char_offset": 110725,
+            "heading_path": [
+                "Our Annual Meeting and Elections",
+                "Preparation for our Annual Meeting and Elections",
+                "At least thirty days before the meeting"
+            ],
+            "gap_before_chars": 29,
+            "gap_after_chars": 427
+        },
+        {
+            "occurrence_index": 26,
+            "sentinel": "<!--ctx:election/candidate_eligibility:107b0601483c-1-->",
+            "topic_key": "election/candidate_eligibility",
+            "entry_key": "107b0601483c-1",
+            "content_hash": "107b0601483c",
+            "resolved_tier": "system_jurisdiction",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 2575,
+            "found_in_store": true,
+            "sentinel_char_offset": 111195,
+            "heading_path": [
+                "Our Annual Meeting and Elections",
+                "Preparation for our Annual Meeting and Elections",
+                "At least thirty days before the meeting"
+            ],
+            "gap_before_chars": 427,
+            "gap_after_chars": 20061
+        },
+        {
+            "occurrence_index": 27,
+            "sentinel": "<!--ctx:election/inspector:3b2664dcb4bc-1-->",
+            "topic_key": "election/inspector",
+            "entry_key": "3b2664dcb4bc-1",
+            "content_hash": "3b2664dcb4bc",
+            "resolved_tier": "system_jurisdiction",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 1794,
+            "found_in_store": true,
+            "sentinel_char_offset": 131312,
+            "heading_path": [
+                "Our Annual Meeting and Elections",
+                "The Election Inspector(s){#page_election_inspectors}",
+                "Election Inspector(s) duties"
+            ],
+            "gap_before_chars": 20061,
+            "gap_after_chars": 20961
+        },
+        {
+            "occurrence_index": 28,
+            "sentinel": "<!--ctx:rules/amendment_procedures:a81457b23bc6-1-->",
+            "topic_key": "rules/amendment_procedures",
+            "entry_key": "a81457b23bc6-1",
+            "content_hash": "a81457b23bc6",
+            "resolved_tier": "system_jurisdiction",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 1483,
+            "found_in_store": true,
+            "sentinel_char_offset": 152317,
+            "heading_path": [
+                "Rules creation and enforcement{#rules_enforcement}",
+                "Enforcing rules",
+                "Enforcement must be uniform"
+            ],
+            "gap_before_chars": 20961,
+            "gap_after_chars": 2462
+        },
+        {
+            "occurrence_index": 29,
+            "sentinel": "<!--ctx:rules/enforcement_consistency:53228bb2d421-1-->",
+            "topic_key": "rules/enforcement_consistency",
+            "entry_key": "53228bb2d421-1",
+            "content_hash": "53228bb2d421",
+            "resolved_tier": "govdoc_modified",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 2789,
+            "found_in_store": true,
+            "sentinel_char_offset": 154831,
+            "heading_path": [
+                "Rules creation and enforcement{#rules_enforcement}",
+                "Guidelines for Rules Enforcement — Redwood Acres Homeowners Association",
+                "Enforcement tools"
+            ],
+            "gap_before_chars": 2462,
+            "gap_after_chars": 16917
+        },
+        {
+            "occurrence_index": 30,
+            "sentinel": "<!--ctx:enforcement/due_process:bd0a7b07e83c-1-->",
+            "topic_key": "enforcement/due_process",
+            "entry_key": "bd0a7b07e83c-1",
+            "content_hash": "bd0a7b07e83c",
+            "resolved_tier": "govdoc_modified",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 2182,
+            "found_in_store": true,
+            "sentinel_char_offset": 171803,
+            "heading_path": [
+                "Rules creation and enforcement{#rules_enforcement}",
+                "Guidelines for Rules Enforcement — Redwood Acres Homeowners Association",
+                "Notice of hearing"
+            ],
+            "gap_before_chars": 16917,
+            "gap_after_chars": 5651
+        },
+        {
+            "occurrence_index": 31,
+            "sentinel": "<!--ctx:enforcement/fine_schedule:1196d2949a83-1-->",
+            "topic_key": "enforcement/fine_schedule",
+            "entry_key": "1196d2949a83-1",
+            "content_hash": "1196d2949a83",
+            "resolved_tier": "govdoc_modified",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 2431,
+            "found_in_store": true,
+            "sentinel_char_offset": 177503,
+            "heading_path": [
+                "Architectural review{#architectural_review}",
+                "Decision standards and timeline"
+            ],
+            "gap_before_chars": 5651,
+            "gap_after_chars": 1022
+        },
+        {
+            "occurrence_index": 32,
+            "sentinel": "<!--ctx:architectural/approval_authority:02846ccdccbf-1-->",
+            "topic_key": "architectural/approval_authority",
+            "entry_key": "02846ccdccbf-1",
+            "content_hash": "02846ccdccbf",
+            "resolved_tier": "govdoc_modified",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 1378,
+            "found_in_store": true,
+            "sentinel_char_offset": 178576,
+            "heading_path": [
+                "Architectural review{#architectural_review}",
+                "Appeals and variances"
+            ],
+            "gap_before_chars": 1022,
+            "gap_after_chars": 2011
+        },
+        {
+            "occurrence_index": 33,
+            "sentinel": "<!--ctx:architectural/decision_timeline:a0a0b868cc5a-1-->",
+            "topic_key": "architectural/decision_timeline",
+            "entry_key": "a0a0b868cc5a-1",
+            "content_hash": "a0a0b868cc5a",
+            "resolved_tier": "system_jurisdiction",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 828,
+            "found_in_store": true,
+            "sentinel_char_offset": 180645,
+            "heading_path": [
+                "Architectural review{#architectural_review}",
+                "Keeping standards current"
+            ],
+            "gap_before_chars": 2011,
+            "gap_after_chars": 421
+        },
+        {
+            "occurrence_index": 34,
+            "sentinel": "<!--ctx:architectural/appeal_rights:32c8b3d4a543-1-->",
+            "topic_key": "architectural/appeal_rights",
+            "entry_key": "32c8b3d4a543-1",
+            "content_hash": "32c8b3d4a543",
+            "resolved_tier": "govdoc_modified",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 1079,
+            "found_in_store": true,
+            "sentinel_char_offset": 181123,
+            "heading_path": [
+                "Dispute resolution{#dispute_resolution}"
+            ],
+            "gap_before_chars": 421,
+            "gap_after_chars": 4279
+        },
+        {
+            "occurrence_index": 35,
+            "sentinel": "<!--ctx:enforcement/idrs:f14653eabcf2-1-->",
+            "topic_key": "enforcement/idrs",
+            "entry_key": "f14653eabcf2-1",
+            "content_hash": "f14653eabcf2",
+            "resolved_tier": "system_jurisdiction",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 2593,
+            "found_in_store": true,
+            "sentinel_char_offset": 185455,
+            "heading_path": [
+                "Dispute resolution{#dispute_resolution}",
+                "After the dispute"
+            ],
+            "gap_before_chars": 4279,
+            "gap_after_chars": 676
+        },
+        {
+            "occurrence_index": 36,
+            "sentinel": "<!--ctx:enforcement/adrs:d82f9e5589c8-1-->",
+            "topic_key": "enforcement/adrs",
+            "entry_key": "d82f9e5589c8-1",
+            "content_hash": "d82f9e5589c8",
+            "resolved_tier": "system_jurisdiction",
+            "jurisdiction_key": "us/ca",
+            "content_char_length": 3503,
+            "found_in_store": true,
+            "sentinel_char_offset": 186173,
+            "heading_path": [
+                "Our Community Manager"
+            ],
+            "gap_before_chars": 676,
+            "gap_after_chars": null
+        }
+    ],
+    "topics_summary": [
+        {
+            "topic_key": "architectural/appeal_rights",
+            "occurrences": [
+                34
+            ],
+            "total_chars": 1079
+        },
+        {
+            "topic_key": "architectural/approval_authority",
+            "occurrences": [
+                32
+            ],
+            "total_chars": 1378
+        },
+        {
+            "topic_key": "architectural/decision_timeline",
+            "occurrences": [
+                33
+            ],
+            "total_chars": 828
+        },
+        {
+            "topic_key": "assessments/general_and_notices",
+            "occurrences": [
+                17
+            ],
+            "total_chars": 2233
+        },
+        {
+            "topic_key": "assessments/regular_assessment_procedures",
+            "occurrences": [
+                18
+            ],
+            "total_chars": 2020
+        },
+        {
+            "topic_key": "assessments/special_assessment_procedures",
+            "occurrences": [
+                19
+            ],
+            "total_chars": 2322
+        },
+        {
+            "topic_key": "corp_structure/entity_type",
+            "occurrences": [
+                1
+            ],
+            "total_chars": 1280
+        },
+        {
+            "topic_key": "corp_structure/governing_hierarchy",
+            "occurrences": [
+                2
+            ],
+            "total_chars": 648
+        },
+        {
+            "topic_key": "corp_structure/quasi_government",
+            "occurrences": [
+                3
+            ],
+            "total_chars": 2622
+        },
+        {
+            "topic_key": "disclosures/general_disclosures",
+            "occurrences": [
+                20,
+                22
+            ],
+            "total_chars": 8324
+        },
+        {
+            "topic_key": "disclosures/resale_disclosure",
+            "occurrences": [
+                21
+            ],
+            "total_chars": 2115
+        },
+        {
+            "topic_key": "election/ballot_requirements",
+            "occurrences": [
+                24
+            ],
+            "total_chars": 2430
+        },
+        {
+            "topic_key": "election/candidate_eligibility",
+            "occurrences": [
+                26
+            ],
+            "total_chars": 2575
+        },
+        {
+            "topic_key": "election/inspector",
+            "occurrences": [
+                27
+            ],
+            "total_chars": 1794
+        },
+        {
+            "topic_key": "election/quorum",
+            "occurrences": [
+                23
+            ],
+            "total_chars": 1734
+        },
+        {
+            "topic_key": "election/timeline",
+            "occurrences": [
+                25
+            ],
+            "total_chars": 1792
+        },
+        {
+            "topic_key": "enforcement/adrs",
+            "occurrences": [
+                36
+            ],
+            "total_chars": 3503
+        },
+        {
+            "topic_key": "enforcement/due_process",
+            "occurrences": [
+                30
+            ],
+            "total_chars": 2182
+        },
+        {
+            "topic_key": "enforcement/fine_schedule",
+            "occurrences": [
+                31
+            ],
+            "total_chars": 2431
+        },
+        {
+            "topic_key": "enforcement/idrs",
+            "occurrences": [
+                35
+            ],
+            "total_chars": 2593
+        },
+        {
+            "topic_key": "fiduciary/business_judgment",
+            "occurrences": [
+                8
+            ],
+            "total_chars": 1659
+        },
+        {
+            "topic_key": "fiduciary/due_diligence",
+            "occurrences": [
+                5
+            ],
+            "total_chars": 1107
+        },
+        {
+            "topic_key": "fiduciary/duty_of_loyalty",
+            "occurrences": [
+                6
+            ],
+            "total_chars": 1033
+        },
+        {
+            "topic_key": "fiduciary/liability_exposure",
+            "occurrences": [
+                7
+            ],
+            "total_chars": 1831
+        },
+        {
+            "topic_key": "fiduciary/standard_of_care",
+            "occurrences": [
+                4
+            ],
+            "total_chars": 1076
+        },
+        {
+            "topic_key": "meetings/executive_session",
+            "occurrences": [
+                9
+            ],
+            "total_chars": 2109
+        },
+        {
+            "topic_key": "meetings/member_participation",
+            "occurrences": [
+                10
+            ],
+            "total_chars": 2336
+        },
+        {
+            "topic_key": "meetings/minutes_requirement",
+            "occurrences": [
+                11
+            ],
+            "total_chars": 1670
+        },
+        {
+            "topic_key": "meetings/notice_requirement",
+            "occurrences": [
+                12
+            ],
+            "total_chars": 1591
+        },
+        {
+            "topic_key": "meetings/virtual_meetings",
+            "occurrences": [
+                13
+            ],
+            "total_chars": 2641
+        },
+        {
+            "topic_key": "reserves/disclosures",
+            "occurrences": [
+                16
+            ],
+            "total_chars": 2606
+        },
+        {
+            "topic_key": "reserves/funding_standard",
+            "occurrences": [
+                15
+            ],
+            "total_chars": 3017
+        },
+        {
+            "topic_key": "reserves/study_requirement",
+            "occurrences": [
+                14
+            ],
+            "total_chars": 2573
+        },
+        {
+            "topic_key": "rules/amendment_procedures",
+            "occurrences": [
+                28
+            ],
+            "total_chars": 1483
+        },
+        {
+            "topic_key": "rules/enforcement_consistency",
+            "occurrences": [
+                29
+            ],
+            "total_chars": 2789
+        }
+    ],
+    "stats": {
+        "occurrence_count": 36,
+        "distinct_topics": 35,
+        "repeated_topics": 1,
+        "duplicate_content_placements": 1,
+        "tier_counts": {
+            "govdoc_modified": 15,
+            "system_jurisdiction": 21
+        },
+        "entries_missing_from_store": 0
+    }
+}

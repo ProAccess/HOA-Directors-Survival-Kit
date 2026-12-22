@@ -1,0 +1,986 @@
+{
+    "schema_version": "screening-v1",
+    "generated_at": "2026-12-20T14:42:51-08:00",
+    "tuning": {
+        "prescan_enabled": true,
+        "rewrite_enabled": true,
+        "dry_run": false,
+        "harmonize_same_category_only": true,
+        "harmonize_timeout_secs": 90,
+        "adjacency_char_gap": 1200,
+        "window_max_entries": 4,
+        "window_max_chars": 8000,
+        "similarity_threshold": 0.12,
+        "sentence_dup_threshold": 0.6,
+        "flag_repeated_citations": true,
+        "flag_same_heading_proximity": true,
+        "same_heading_gap_chars": 600,
+        "thresholds_version": "thr-242fdca042",
+        "flag_repeated_phrases": true
+    },
+    "window_count": 10,
+    "flagged_count": 10,
+    "windows": [
+        {
+            "window_id": "w1",
+            "occurrence_indexes": [
+                1,
+                2,
+                3
+            ],
+            "topic_keys": [
+                "corp_structure/entity_type",
+                "corp_structure/governing_hierarchy",
+                "corp_structure/quasi_government"
+            ],
+            "heading_path": [
+                "The environment",
+                "The legal environment",
+                "We are not a *neighborhood club*",
+                "Our governing hierarchy"
+            ],
+            "entry_chars": 4550,
+            "flagged": true,
+            "signals": {
+                "block_similarity": false,
+                "duplicate_sentence": false,
+                "repeated_citation": false,
+                "repeated_legal_phrase": true,
+                "same_heading_proximity": false
+            },
+            "scores": {
+                "max_jaccard": 0.0055,
+                "max_sentence_similarity": 0
+            },
+            "pair_scores": [
+                {
+                    "a": 1,
+                    "b": 2,
+                    "jaccard": 0
+                },
+                {
+                    "a": 1,
+                    "b": 3,
+                    "jaccard": 0.0055
+                },
+                {
+                    "a": 2,
+                    "b": 3,
+                    "jaccard": 0
+                }
+            ],
+            "duplicate_sentences": [],
+            "repeated_citations": [],
+            "repeated_phrases": [
+                "governing documents"
+            ]
+        },
+        {
+            "window_id": "w2",
+            "occurrence_indexes": [
+                4,
+                5
+            ],
+            "topic_keys": [
+                "fiduciary/standard_of_care",
+                "fiduciary/due_diligence"
+            ],
+            "heading_path": [
+                "The environment",
+                "The legal environment",
+                "You are now a fiduciary",
+                "We are obligated to study and investigate: Due diligence"
+            ],
+            "entry_chars": 2183,
+            "flagged": true,
+            "signals": {
+                "block_similarity": false,
+                "duplicate_sentence": false,
+                "repeated_citation": true,
+                "repeated_legal_phrase": false,
+                "same_heading_proximity": false
+            },
+            "scores": {
+                "max_jaccard": 0.0041,
+                "max_sentence_similarity": 0
+            },
+            "pair_scores": [
+                {
+                    "a": 4,
+                    "b": 5,
+                    "jaccard": 0.0041
+                }
+            ],
+            "duplicate_sentences": [],
+            "repeated_citations": [
+                "§7231"
+            ],
+            "repeated_phrases": []
+        },
+        {
+            "window_id": "w3",
+            "occurrence_indexes": [
+                6,
+                7,
+                8
+            ],
+            "topic_keys": [
+                "fiduciary/duty_of_loyalty",
+                "fiduciary/liability_exposure",
+                "fiduciary/business_judgment"
+            ],
+            "heading_path": [
+                "The environment",
+                "The legal environment",
+                "Legal exposure as a director"
+            ],
+            "entry_chars": 4523,
+            "flagged": true,
+            "signals": {
+                "block_similarity": false,
+                "duplicate_sentence": false,
+                "repeated_citation": true,
+                "repeated_legal_phrase": false,
+                "same_heading_proximity": true
+            },
+            "scores": {
+                "max_jaccard": 0,
+                "max_sentence_similarity": 0
+            },
+            "pair_scores": [
+                {
+                    "a": 6,
+                    "b": 7,
+                    "jaccard": 0
+                },
+                {
+                    "a": 6,
+                    "b": 8,
+                    "jaccard": 0
+                },
+                {
+                    "a": 7,
+                    "b": 8,
+                    "jaccard": 0
+                }
+            ],
+            "duplicate_sentences": [],
+            "repeated_citations": [
+                "§7231"
+            ],
+            "repeated_phrases": []
+        },
+        {
+            "window_id": "w4",
+            "occurrence_indexes": [
+                9,
+                10,
+                11,
+                12
+            ],
+            "topic_keys": [
+                "meetings/executive_session",
+                "meetings/member_participation",
+                "meetings/minutes_requirement",
+                "meetings/notice_requirement"
+            ],
+            "heading_path": [
+                "Getting started",
+                "Board meetings{keep_with_next=6}",
+                "Proper notice is required"
+            ],
+            "entry_chars": 7706,
+            "flagged": true,
+            "signals": {
+                "block_similarity": false,
+                "duplicate_sentence": false,
+                "repeated_citation": true,
+                "repeated_legal_phrase": true,
+                "same_heading_proximity": true
+            },
+            "scores": {
+                "max_jaccard": 0,
+                "max_sentence_similarity": 0
+            },
+            "pair_scores": [
+                {
+                    "a": 9,
+                    "b": 10,
+                    "jaccard": 0
+                },
+                {
+                    "a": 9,
+                    "b": 11,
+                    "jaccard": 0
+                },
+                {
+                    "a": 9,
+                    "b": 12,
+                    "jaccard": 0
+                },
+                {
+                    "a": 10,
+                    "b": 11,
+                    "jaccard": 0
+                },
+                {
+                    "a": 10,
+                    "b": 12,
+                    "jaccard": 0
+                },
+                {
+                    "a": 11,
+                    "b": 12,
+                    "jaccard": 0
+                }
+            ],
+            "duplicate_sentences": [],
+            "repeated_citations": [
+                "§5855"
+            ],
+            "repeated_phrases": [
+                "open meeting",
+                "affected member",
+                "board may",
+                "board meeting",
+                "board meetings",
+                "board must",
+                "discipline on a member",
+                "member requests",
+                "next meeting",
+                "right to attend"
+            ]
+        },
+        {
+            "window_id": "w5",
+            "occurrence_indexes": [
+                14,
+                15
+            ],
+            "topic_keys": [
+                "reserves/study_requirement",
+                "reserves/funding_standard"
+            ],
+            "heading_path": [
+                "Financial management and reserves{#financial_management}",
+                "Reserves and the reserves study",
+                "Reserve funding summary"
+            ],
+            "entry_chars": 5590,
+            "flagged": true,
+            "signals": {
+                "block_similarity": false,
+                "duplicate_sentence": false,
+                "repeated_citation": true,
+                "repeated_legal_phrase": true,
+                "same_heading_proximity": false
+            },
+            "scores": {
+                "max_jaccard": 0.0013,
+                "max_sentence_similarity": 0
+            },
+            "pair_scores": [
+                {
+                    "a": 14,
+                    "b": 15,
+                    "jaccard": 0.0013
+                }
+            ],
+            "duplicate_sentences": [],
+            "repeated_citations": [
+                "§4.5",
+                "§5300"
+            ],
+            "repeated_phrases": [
+                "annual budget",
+                "annual budget report",
+                "annual reserve",
+                "annual reserve contribution",
+                "budget report",
+                "reserve contribution",
+                "reserve professional",
+                "reserve study"
+            ]
+        },
+        {
+            "window_id": "w6",
+            "occurrence_indexes": [
+                17,
+                18,
+                19
+            ],
+            "topic_keys": [
+                "assessments/general_and_notices",
+                "assessments/regular_assessment_procedures",
+                "assessments/special_assessment_procedures"
+            ],
+            "heading_path": [
+                "Financial management and reserves{#financial_management}",
+                "Reading financial statements"
+            ],
+            "entry_chars": 6575,
+            "flagged": true,
+            "signals": {
+                "block_similarity": false,
+                "duplicate_sentence": false,
+                "repeated_citation": true,
+                "repeated_legal_phrase": true,
+                "same_heading_proximity": true
+            },
+            "scores": {
+                "max_jaccard": 0,
+                "max_sentence_similarity": 0
+            },
+            "pair_scores": [
+                {
+                    "a": 17,
+                    "b": 18,
+                    "jaccard": 0
+                },
+                {
+                    "a": 17,
+                    "b": 19,
+                    "jaccard": 0
+                },
+                {
+                    "a": 18,
+                    "b": 19,
+                    "jaccard": 0
+                }
+            ],
+            "duplicate_sentences": [],
+            "repeated_citations": [
+                "§4.1",
+                "§5605"
+            ],
+            "repeated_phrases": [
+                "special assessments",
+                "annual budget",
+                "annual budget report",
+                "budget report",
+                "governing documents",
+                "member approval",
+                "member vote",
+                "regular assessments"
+            ]
+        },
+        {
+            "window_id": "w7",
+            "occurrence_indexes": [
+                20,
+                21
+            ],
+            "topic_keys": [
+                "disclosures/general_disclosures",
+                "disclosures/resale_disclosure"
+            ],
+            "heading_path": [
+                "Insurance{#insurance}",
+                "Core coverages"
+            ],
+            "entry_chars": 6277,
+            "flagged": true,
+            "signals": {
+                "block_similarity": false,
+                "duplicate_sentence": false,
+                "repeated_citation": false,
+                "repeated_legal_phrase": true,
+                "same_heading_proximity": false
+            },
+            "scores": {
+                "max_jaccard": 0,
+                "max_sentence_similarity": 0
+            },
+            "pair_scores": [
+                {
+                    "a": 20,
+                    "b": 21,
+                    "jaccard": 0
+                }
+            ],
+            "duplicate_sentences": [],
+            "repeated_citations": [],
+            "repeated_phrases": [
+                "annual budget",
+                "annual budget report",
+                "annual policy",
+                "annual policy statement",
+                "budget report",
+                "policy statement"
+            ]
+        },
+        {
+            "window_id": "w8",
+            "occurrence_indexes": [
+                23,
+                24,
+                25
+            ],
+            "topic_keys": [
+                "election/quorum",
+                "election/ballot_requirements",
+                "election/timeline"
+            ],
+            "heading_path": [
+                "Our Annual Meeting and Elections",
+                "Preparation for our Annual Meeting and Elections",
+                "Election timeline",
+                "At least forty-five days before the meeting"
+            ],
+            "entry_chars": 5956,
+            "flagged": true,
+            "signals": {
+                "block_similarity": false,
+                "duplicate_sentence": false,
+                "repeated_citation": true,
+                "repeated_legal_phrase": true,
+                "same_heading_proximity": true
+            },
+            "scores": {
+                "max_jaccard": 0.0035,
+                "max_sentence_similarity": 0
+            },
+            "pair_scores": [
+                {
+                    "a": 23,
+                    "b": 24,
+                    "jaccard": 0.0035
+                },
+                {
+                    "a": 23,
+                    "b": 25,
+                    "jaccard": 0
+                },
+                {
+                    "a": 24,
+                    "b": 25,
+                    "jaccard": 0.0018
+                }
+            ],
+            "duplicate_sentences": [],
+            "repeated_citations": [
+                "§4040",
+                "§5100"
+            ],
+            "repeated_phrases": [
+                "delivery method",
+                "individual notice",
+                "preferred delivery",
+                "preferred delivery method",
+                "election rules",
+                "governing documents",
+                "individual delivery",
+                "inspector of elections",
+                "member s preferred",
+                "member s preferred delivery",
+                "member s preferred delivery method",
+                "s preferred delivery",
+                "s preferred delivery method",
+                "secret ballot"
+            ]
+        },
+        {
+            "window_id": "w9",
+            "occurrence_indexes": [
+                33,
+                34
+            ],
+            "topic_keys": [
+                "architectural/decision_timeline",
+                "architectural/appeal_rights"
+            ],
+            "heading_path": [
+                "Architectural review{#architectural_review}",
+                "Keeping standards current"
+            ],
+            "entry_chars": 1907,
+            "flagged": true,
+            "signals": {
+                "block_similarity": false,
+                "duplicate_sentence": false,
+                "repeated_citation": false,
+                "repeated_legal_phrase": true,
+                "same_heading_proximity": false
+            },
+            "scores": {
+                "max_jaccard": 0.0071,
+                "max_sentence_similarity": 0
+            },
+            "pair_scores": [
+                {
+                    "a": 33,
+                    "b": 34,
+                    "jaccard": 0.0071
+                }
+            ],
+            "duplicate_sentences": [],
+            "repeated_citations": [],
+            "repeated_phrases": [
+                "governing documents",
+                "meeting unless",
+                "open meeting",
+                "open meeting unless",
+                "reconsideration by the board"
+            ]
+        },
+        {
+            "window_id": "w10",
+            "occurrence_indexes": [
+                35,
+                36
+            ],
+            "topic_keys": [
+                "enforcement/idrs",
+                "enforcement/adrs"
+            ],
+            "heading_path": [
+                "Dispute resolution{#dispute_resolution}",
+                "After the dispute"
+            ],
+            "entry_chars": 6096,
+            "flagged": true,
+            "signals": {
+                "block_similarity": false,
+                "duplicate_sentence": false,
+                "repeated_citation": true,
+                "repeated_legal_phrase": true,
+                "same_heading_proximity": false
+            },
+            "scores": {
+                "max_jaccard": 0.0067,
+                "max_sentence_similarity": 0
+            },
+            "pair_scores": [
+                {
+                    "a": 35,
+                    "b": 36,
+                    "jaccard": 0.0067
+                }
+            ],
+            "duplicate_sentences": [],
+            "repeated_citations": [
+                "§5310",
+                "§5925"
+            ],
+            "repeated_phrases": [
+                "annual policy",
+                "annual policy statement",
+                "annual policy statement must",
+                "dispute a request",
+                "governing documents",
+                "member may",
+                "policy statement",
+                "policy statement must"
+            ]
+        }
+    ],
+    "harmonization": {
+        "enabled": true,
+        "ai_enhance_enabled": true,
+        "rewrite_enabled": true,
+        "dry_run": false,
+        "windows_examined": 10,
+        "harmonized_windows": 10,
+        "failed_windows": 0,
+        "rewritten_entries": 15,
+        "skipped_windows": [],
+        "window_notes": [
+            {
+                "window_id": "w1",
+                "triggers": [
+                    "repeated_citation",
+                    "repeated_legal_phrase"
+                ],
+                "notes": "Replaced the repeated full citations to the Davis-Stirling Act and the Nonprofit Mutual Benefit Corporation Law in Entry 3 with short references back to Entry 1 and trimmed restated setup."
+            },
+            {
+                "window_id": "w2",
+                "triggers": [
+                    "repeated_citation",
+                    "repeated_legal_phrase"
+                ],
+                "notes": "Removed the second entry's restatement of the section 7231 standard of care and reliance protection, keeping only its added details, and corrected a typo in the first entry."
+            },
+            {
+                "window_id": "w3",
+                "triggers": [
+                    "repeated_citation",
+                    "repeated_legal_phrase",
+                    "same_heading_proximity"
+                ],
+                "notes": "Trimmed the liability entry's preview of the Corporations Code §7231 standard, which the next entry explains in full, and replaced its restated conflict-and-recusal guidance with a reference to the duty-of-loyalty habits."
+            },
+            {
+                "window_id": "w4",
+                "triggers": [
+                    "repeated_citation",
+                    "repeated_legal_phrase",
+                    "same_heading_proximity"
+                ],
+                "notes": "Replaced the repeated list of executive-session subjects and §4935 citation in the member-participation entry with a back-reference, and trimmed repeated \"California Civil Code\" lead-ins with a smoother transition into the notice entry."
+            },
+            {
+                "window_id": "w5",
+                "triggers": [
+                    "duplicate_sentence",
+                    "repeated_citation",
+                    "repeated_legal_phrase"
+                ],
+                "notes": "Trimmed the second entry's restatement of the CC&Rs Section 4.5 duty, the annual budget report disclosures, and the business judgment rule already explained in the first entry, keeping only the disclosure items and points unique to it."
+            },
+            {
+                "window_id": "w6",
+                "triggers": [
+                    "repeated_citation",
+                    "repeated_legal_phrase",
+                    "same_heading_proximity"
+                ],
+                "notes": "Shortened repeated Civil Code and § 5605(b) citations, consolidated the duplicate 'follow the more restrictive governing-document rule' explanation, trimmed the repeated record-keeping advice, and added transitions between entries."
+            },
+            {
+                "window_id": "w7",
+                "triggers": [
+                    "repeated_citation",
+                    "repeated_legal_phrase"
+                ],
+                "notes": "Added a connecting transition from the annual disclosures, dropped the repeated §5300 reference for the annual budget report already cited in the preceding entry, and switched bold emphasis to italics."
+            },
+            {
+                "window_id": "w8",
+                "triggers": [
+                    "repeated_citation",
+                    "repeated_legal_phrase",
+                    "same_heading_proximity"
+                ],
+                "notes": "Removed the restated secret-ballot list and duplicate individual-delivery explanation from the ballot entry, and trimmed the repeated full citation and pre-election record-refresh language from the timeline entry."
+            },
+            {
+                "window_id": "w9",
+                "triggers": [
+                    "repeated_legal_phrase"
+                ],
+                "notes": "Trimmed Entry 2's restatement of the good-faith, written-decision, and reconsideration-notice rules already explained in Entry 1, keeping its §4765 citations and the distinct appeal-rights detail."
+            },
+            {
+                "window_id": "w10",
+                "triggers": [
+                    "repeated_citation",
+                    "repeated_legal_phrase"
+                ],
+                "notes": "Replaced the ADR entry's restatement of the IDR distinction, already drawn at the end of the IDR entry, with a short bridge, and shortened the repeated Civil Code and annual-policy-statement framing."
+            }
+        ],
+        "rewritten_entry_details": [
+            {
+                "entry_key": "87bfe2524e89-1",
+                "topic_key": "corp_structure/quasi_government",
+                "occurrence_index": 3,
+                "window_id": "w1",
+                "strategy": "ai_composition_optimization",
+                "notes": "Replaced the repeated full citations to the Davis-Stirling Act and the Nonprofit Mutual Benefit Corporation Law in Entry 3 with short references back to Entry 1 and trimmed restated setup.",
+                "citations_before": [
+                    "§7110",
+                    "§4000",
+                    "§5200",
+                    "§5300",
+                    "§4910",
+                    "§4935"
+                ],
+                "citations_after": [
+                    "§5200",
+                    "§5300",
+                    "§4910",
+                    "§4935"
+                ],
+                "before_text": "Although {assn_name} is {ifThenElse(incorporated, \"a nonprofit mutual benefit *corporation*\", \"an unincorporated association\")}, it is important to understand that the Legislature intended communities like ours to operate much like a *mini-government*. California courts have described community associations as *quasi-governmental* entities — small, democratic bodies that perform some of the functions of a municipal government, complete with expectations of transparency and respect for members' rights. That comparison has limits, though: we are not an actual government, and our authority comes from our governing documents and state law rather than from a city charter.\n\n#### We're an unusual sort of business\n\nThis makes us very different from most *businesses*. The Legislature reinforced that difference through both the Corporations Code (see the Nonprofit Mutual Benefit Corporation Law, beginning at Corporations Code §7110) and the Davis-Stirling Common Interest Development Act (California Civil Code §4000 and following), which together govern how associations like ours must operate.\n\nHere's a practical example. Many businesses tightly control information to protect the company's *image* with shareholders and the public. For a community like ours, that kind of secrecy can cross a legal line. A board that imposes such restrictions may improperly limit members' rights to speak freely on community issues and may run afoul of the openness and record-access requirements built into the Davis-Stirling Act, including the member record inspection rules (Civil Code §5200 and following) and the annual disclosures the board must send to members each year (see Civil Code §§5300 and 5310).\n\n#### Most decisions must be made in an *open* meeting\n\nThe same goes for how the board makes decisions. Under the Open Meeting Act, our board generally must act only at a properly noticed meeting, and the law specifically prohibits directors from taking action on association business by a series of emails or other communications outside a meeting (Civil Code §4910). The Act does allow the board to meet in *executive session* for a limited set of sensitive topics — litigation, contract formation, member discipline, personnel matters, and certain member payment-plan discussions (Civil Code §4935) — but those are narrow exceptions, not a general license for private decision-making.\n\nSo when in doubt, bring the discussion into a noticed, open meeting where our members can observe. It's a requirement ordinary businesses simply don't face, and honoring it protects both the board and the community.",
+                "after_text": "Although {assn_name} is {ifThenElse(incorporated, \"a nonprofit mutual benefit *corporation*\", \"an unincorporated association\")}, the Legislature intended communities like ours to operate much like a *mini-government*. California courts have described community associations as *quasi-governmental* entities: small, democratic bodies that perform some of the functions of a municipal government, complete with expectations of transparency and respect for members' rights. That comparison has limits, though. We are not an actual government, and our authority comes from our governing documents and state law rather than from a city charter.\n\n#### We're an unusual sort of business\n\nThis makes us very different from most *businesses*. The Legislature reinforced that difference through the Nonprofit Mutual Benefit Corporation Law and the Davis-Stirling Act described above, which together govern how associations like ours must operate.\n\nHere's a practical example. Many businesses tightly control information to protect the company's *image* with shareholders and the public. For a community like ours, that kind of secrecy can cross a legal line. A board that imposes such restrictions may improperly limit members' rights to speak freely on community issues. It may also run afoul of Davis-Stirling's openness and record-access requirements, including the member record inspection rules (Civil Code §5200 and following) and the annual disclosures the board must send to members each year (see Civil Code §§5300 and 5310).\n\n#### Most decisions must be made in an *open* meeting\n\nThe same goes for how the board makes decisions. Under the Open Meeting Act, our board generally must act only at a properly noticed meeting, and the law specifically prohibits directors from taking action on association business by a series of emails or other communications outside a meeting (Civil Code §4910). The Act does allow the board to meet in *executive session* for a limited set of sensitive topics: litigation, contract formation, member discipline, personnel matters, and certain member payment-plan discussions (Civil Code §4935). Those are narrow exceptions, not a general license for private decision-making.\n\nSo when in doubt, bring the discussion into a noticed, open meeting where our members can observe. Ordinary businesses simply don't face this requirement, and honoring it protects both the board and the community."
+            },
+            {
+                "entry_key": "0b52eb73e8b9-1",
+                "topic_key": "fiduciary/standard_of_care",
+                "occurrence_index": 4,
+                "window_id": "w2",
+                "strategy": "ai_composition_optimization",
+                "notes": "Removed the second entry's restatement of the section 7231 standard of care and reliance protection, keeping only its added details, and corrected a typo in the first entry.",
+                "citations_before": [
+                    "§7231"
+                ],
+                "citations_after": [
+                    "§7231"
+                ],
+                "before_text": "California Corporations Code section 7231 {ifThenElse(incorporated, \"sets\", \"informs\")} the standard of care for our directors: each director must act *in good faith, in a manner such director believes to be in the best interests of the corporation and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances.*\n\nThe same statute protects a director who meets that standard. Acting in good faith and after reasonable inquiry, a director may rely on information, reports, and financial statements from officers or employees the director reasonably believes reliable and competent; from attorneys, accountants, or other professionals on matters within their competence; and from board committees on which the director does not serve — unless the director knows something that makes reliance unwarranted.\n\nSo before voting on significant matters, we must consider the issue caredfully, ask questions, obtain qualified advice when warranted, and document in the minutes the information we considered.",
+                "after_text": "California Corporations Code section 7231 {ifThenElse(incorporated, \"sets\", \"informs\")} the standard of care for our directors: each director must act *in good faith, in a manner such director believes to be in the best interests of the corporation and with such care, including reasonable inquiry, as an ordinarily prudent person in a like position would use under similar circumstances.*\n\nThe same statute protects a director who meets that standard. Acting in good faith and after reasonable inquiry, a director may rely on information, reports, and financial statements from officers or employees the director reasonably believes reliable and competent; from attorneys, accountants, or other professionals on matters within their competence; and from board committees on which the director does not serve — unless the director knows something that makes reliance unwarranted.\n\nSo before voting on significant matters, we must consider the issue carefully, ask questions, obtain qualified advice when warranted, and document in the minutes the information we considered."
+            },
+            {
+                "entry_key": "d7758b7c4078-1",
+                "topic_key": "fiduciary/due_diligence",
+                "occurrence_index": 5,
+                "window_id": "w2",
+                "strategy": "ai_composition_optimization",
+                "notes": "Removed the second entry's restatement of the section 7231 standard of care and reliance protection, keeping only its added details, and corrected a typo in the first entry.",
+                "citations_before": [
+                    "§7231"
+                ],
+                "citations_after": [
+                    "§7231"
+                ],
+                "before_text": "Before we act, we gather the facts. Corporations Code section 7231 requires each director to act in good faith, in a manner the director believes best for the corporation, and with the care an ordinarily prudent person would use in similar circumstances — including reasonable inquiry when circumstances indicate the need.\n\nThat sections allows directors to satisfy the requirement for reasonable inquiry by relying on information, opinions, reports, or statements from officers, employees, board committees, or professionals such as legal counsel, accountants, engineers, and reserve specialists, when the matter is within that person's competence and the director reasonably believes the source reliable. That protection disappears if a director knows something making the reliance unwarranted.\n\nPractical steps for our board: define the question, obtain a written proposal, bid, or professional opinion, ask follow-up questions about assumptions and alternatives, and record in the minutes what we reviewed and why we relied on it. Under *Lamden*, courts defer to reasoned board decisions, not guesses.",
+                "after_text": "Due diligence is how we meet that standard in practice: before we act, we gather the facts. Section 7231 calls for reasonable inquiry when circumstances indicate the need. The reliance protection described above also covers opinions and statements, and reaches professionals such as engineers and reserve specialists, on matters within their competence.\n\nPractical steps for our board: define the question, obtain a written proposal, bid, or professional opinion, ask follow-up questions about assumptions and alternatives, and record in the minutes what we reviewed and why we relied on it. Under *Lamden*, courts defer to reasoned board decisions, not guesses."
+            },
+            {
+                "entry_key": "8c380078e9ca-1",
+                "topic_key": "fiduciary/liability_exposure",
+                "occurrence_index": 7,
+                "window_id": "w3",
+                "strategy": "ai_composition_optimization",
+                "notes": "Trimmed the liability entry's preview of the Corporations Code §7231 standard, which the next entry explains in full, and replaced its restated conflict-and-recusal guidance with a reference to the duty-of-loyalty habits.",
+                "citations_before": [
+                    "§5800",
+                    "§7231"
+                ],
+                "citations_after": [
+                    "§5800",
+                    "§7231"
+                ],
+                "before_text": "California protects volunteer directors, but the protection is conditional.\n\nUnder Civil Code §5800, a volunteer director or officer of a residential common interest development is generally not personally liable beyond the association's insurance coverage for acts within the scope of their duties, if the director acted in good faith, after reasonable inquiry, and without willful or wanton misconduct.\n\n*That protection depends on our carrying directors-and-officers liability coverage of at least the statutory minimum: with {num_homes} separate interests, our threshold is {ifThenElse(num_homes > 100, \"$1,000,000\", \"$500,000\")}. If coverage lapses or falls below that threshold, the shield can go with it.*\n\n{ifThen(incorporated, \"Corporations Code §7231 adds a companion protection: a director who acts in good faith, in a manner the director believes to be in our best interests, and with reasonable inquiry — including good-faith reliance on competent professionals — is not personally liable merely because a decision turns out badly. \")}Exposure rarely arises from an honest judgment call. It arises from acting outside our authority, ignoring our {docs_abbrev} or a statute, an undisclosed conflict of interest, failing to act on a known safety hazard, selective or retaliatory enforcement, mishandled member records, or letting insurance lapse.\n\nEach year, confirm our D&O policy is in force, meets the §5800 threshold, and note its exclusions. Review the indemnification provisions in our {ifThen(incorporated, \"articles and \")}bylaws. Disclose conflicts and recuse when impartiality could reasonably be questioned. Record the basis for consequential decisions in the minutes. Involve counsel before deciding matters involving litigation, employment, construction defects, or substantial financial commitments.",
+                "after_text": "California protects volunteer directors, but the protection is conditional.\n\nUnder Civil Code §5800, a volunteer director or officer of a residential common interest development is generally not personally liable beyond the association's insurance coverage for acts within the scope of their duties, if the director acted in good faith, after reasonable inquiry, and without willful or wanton misconduct.\n\n*That protection depends on our carrying directors-and-officers liability coverage of at least the statutory minimum: with {num_homes} separate interests, our threshold is {ifThenElse(num_homes > 100, \"$1,000,000\", \"$500,000\")}. If coverage lapses or falls below that threshold, the shield can go with it.*\n\n{ifThen(incorporated, \"Corporations Code §7231, explained next, adds a companion protection for good-faith, reasonably informed decisions. \")}Exposure rarely arises from an honest judgment call. It arises from acting outside our authority, ignoring our {docs_abbrev} or a statute, an undisclosed conflict of interest, failing to act on a known safety hazard, selective or retaliatory enforcement, mishandled member records, or letting insurance lapse.\n\nEach year, confirm our D&O policy is in force, meets the §5800 threshold, and note its exclusions. Review the indemnification provisions in our {ifThen(incorporated, \"articles and \")}bylaws. Follow the disclosure and recusal habits described above. Record the basis for consequential decisions in the minutes. Involve counsel before deciding matters involving litigation, employment, construction defects, or substantial financial commitments."
+            },
+            {
+                "entry_key": "6e3e62c33d02-1",
+                "topic_key": "meetings/member_participation",
+                "occurrence_index": 10,
+                "window_id": "w4",
+                "strategy": "ai_composition_optimization",
+                "notes": "Replaced the repeated list of executive-session subjects and §4935 citation in the member-participation entry with a back-reference, and trimmed repeated \"California Civil Code\" lead-ins with a smoother transition into the notice entry.",
+                "citations_before": [
+                    "§4900",
+                    "§4935"
+                ],
+                "citations_after": [
+                    "§4900"
+                ],
+                "before_text": "At every open meeting of the board, our members have the right to attend and to speak on any item within the board's authority. This is a cornerstone of transparent governance under California's Open Meeting Act (Civil Code §4900 and following).\n\nMembers may address the board on any matter relating to our association, whether or not that item appears on the posted agenda. The board must set aside time during each open meeting for member comment. While the board may listen and take a matter under consideration, keep in mind that the law generally prohibits the board from acting on items that were not placed on the agenda, except in limited circumstances such as a genuine emergency or a brief response to a member's statement or question.\n\nTo keep meetings orderly and fair to everyone, the board may adopt and enforce reasonable time, place, and manner rules for member participation. Common examples include:\n\n- Setting a reasonable time limit per speaker (for instance, two or three minutes each).\n- Establishing an overall time window for the open-forum portion of the meeting.\n- Asking speakers to identify themselves and, where practical, to sign up in advance.\n- Requiring that comments be directed to the board as a whole rather than to individual directors or other attendees.\n\nThese limits must be reasonable and applied evenly. They exist to manage the flow of a meeting, not to silence unpopular views or screen out particular members.\n\nA few practical points worth remembering:\n\n- The right to speak is a right to be heard, not a guarantee that the board will agree or take the action a member requests.\n- Certain sensitive matters — such as litigation, contract formation, member discipline, personnel issues, and payment plans discussed at a member's request — are handled in executive (closed) session and are not part of the open forum (Civil Code §4935).\n- Members who want a particular subject discussed and acted upon should ask, in advance, that it be placed on a future agenda.\n\nFor us, the open forum is more than a legal formality. It is one of the best tools we have for surfacing concerns early, building trust, and making better-informed decisions together. Directors who listen carefully during member participation, even when time is short, tend to lead healthier, more cooperative communities.",
+                "after_text": "At every open meeting of the board, our members have the right to attend and to speak on any item within the board's authority. This is a cornerstone of transparent governance under California's Open Meeting Act (Civil Code §4900 and following).\n\nMembers may address the board on any matter relating to our association, whether or not that item appears on the posted agenda. The board must set aside time during each open meeting for member comment. While the board may listen and take a matter under consideration, keep in mind that the law generally prohibits the board from acting on items that were not placed on the agenda, except in limited circumstances such as a genuine emergency or a brief response to a member's statement or question.\n\nTo keep meetings orderly and fair to everyone, the board may adopt and enforce reasonable time, place, and manner rules for member participation. Common examples include:\n\n- Setting a reasonable time limit per speaker (for instance, two or three minutes each).\n- Establishing an overall time window for the open-forum portion of the meeting.\n- Asking speakers to identify themselves and, where practical, to sign up in advance.\n- Requiring that comments be directed to the board as a whole rather than to individual directors or other attendees.\n\nThese limits must be reasonable and applied evenly. They exist to manage the flow of a meeting, not to silence unpopular views or screen out particular members.\n\nA few practical points worth remembering:\n\n- The right to speak is a right to be heard, not a guarantee that the board will agree or take the action a member requests.\n- The sensitive matters reserved for executive session, described above, are handled in closed session and are not part of the open forum.\n- Members who want a particular subject discussed and acted upon should ask, in advance, that it be placed on a future agenda.\n\nFor us, the open forum is more than a legal formality. It is one of the best tools we have for surfacing concerns early, building trust, and making better-informed decisions together. Directors who listen carefully during member participation, even when time is short, tend to lead healthier, more cooperative communities."
+            },
+            {
+                "entry_key": "a9d8dbb5e65b-1",
+                "topic_key": "meetings/minutes_requirement",
+                "occurrence_index": 11,
+                "window_id": "w4",
+                "strategy": "ai_composition_optimization",
+                "notes": "Replaced the repeated list of executive-session subjects and §4935 citation in the member-participation entry with a back-reference, and trimmed repeated \"California Civil Code\" lead-ins with a smoother transition into the notice entry.",
+                "citations_before": [
+                    "§4950",
+                    "§5310",
+                    "§5200"
+                ],
+                "citations_after": [
+                    "§4950",
+                    "§5310",
+                    "§5200"
+                ],
+                "before_text": "California Civil Code §4950 requires that the minutes, a draft of the minutes, or a summary of the minutes of any board meeting—other than an executive session—be made available to members within 30 days after the meeting. Ours can satisfy this by distributing those minutes or by making them available at a designated location and, if we so choose, posting them on our website, then noting that availability in a subsequent notice or newsletter.\n\nSeparately, the annual policy statement under Civil Code §5310 must tell members how they may obtain minutes of open board meetings. Members also have the broader right to inspect and copy association records, including board meeting minutes, under the record inspection rules in Civil Code §5200 and following.\n\nTo stay on schedule, {assn_name} should adopt a consistent posting or distribution workflow so the 30-day deadline is met after every open meeting. Our Bylaws assign the secretary to record the votes and keep the minutes of all meetings and proceedings of the Board and of the members (Bylaws, Secretary duties, Paragraph C). The secretary, working with the manager where appropriate, should prepare draft minutes promptly, mark them clearly as \"draft\" until the board approves them, and release them through the same channel each cycle. Because draft minutes are expressly permitted, we do not need to wait for formal approval at the next meeting to meet the deadline—we can circulate the draft version and later distribute the approved final.\n\nKeeping this routine predictable protects the board, keeps members informed, and reflects the transparency the open-meeting rules are designed to promote.",
+                "after_text": "Civil Code §4950 requires that the minutes, a draft of the minutes, or a summary of the minutes of any board meeting—other than an executive session—be made available to members within 30 days after the meeting. We can satisfy this by distributing those minutes or by making them available at a designated location and, if we so choose, posting them on our website, then noting that availability in a subsequent notice or newsletter.\n\nSeparately, the annual policy statement under Civil Code §5310 must tell members how they may obtain minutes of open board meetings. Members also have the broader right to inspect and copy association records, including board meeting minutes, under the record inspection rules in Civil Code §5200 and following.\n\nTo stay on schedule, {assn_name} should adopt a consistent posting or distribution workflow so the 30-day deadline is met after every open meeting. Our Bylaws assign the secretary to record the votes and keep the minutes of all meetings and proceedings of the Board and of the members (Bylaws, Secretary duties, Paragraph C). The secretary, working with the manager where appropriate, should prepare draft minutes promptly, mark them clearly as \"draft\" until the board approves them, and release them through the same channel each cycle. Because draft minutes are expressly permitted, we do not need to wait for formal approval at the next meeting to meet the deadline—we can circulate the draft version and later distribute the approved final.\n\nKeeping this routine predictable protects the board, keeps members informed, and reflects the transparency the open-meeting rules are designed to promote."
+            },
+            {
+                "entry_key": "1e3588faf38c-1",
+                "topic_key": "meetings/notice_requirement",
+                "occurrence_index": 12,
+                "window_id": "w4",
+                "strategy": "ai_composition_optimization",
+                "notes": "Replaced the repeated list of executive-session subjects and §4935 citation in the member-participation entry with a back-reference, and trimmed repeated \"California Civil Code\" lead-ins with a smoother transition into the notice entry.",
+                "citations_before": [
+                    "§4920",
+                    "§4923",
+                    "§5855",
+                    "§4040",
+                    "§4045",
+                    "§4041"
+                ],
+                "citations_after": [
+                    "§4920",
+                    "§4923",
+                    "§5855",
+                    "§4040",
+                    "§4045",
+                    "§4041"
+                ],
+                "before_text": "California Civil Code §4920 requires {assn_name} to give notice of the time and place of a board meeting at least four days before the meeting, except as otherwise provided by statute.\n\nFor an emergency meeting under §4923, advance notice is not required.\n\nFor a meeting held solely in executive session, at least two days' notice is required. And if a meeting will be held to consider or impose discipline on a member, or to impose monetary charges to reimburse costs of repairing damage caused by a member (or the member's guest or tenant), §5855 requires that we notify the affected member in writing—by individual delivery under §4040—at least 10 days before the meeting. Where our governing documents require longer notice than any of these statutory minimums, that longer period controls.\n\nNotice of a board meeting must be given by \"general delivery\" (also called \"general notice\") under §4045, and it must include the meeting agenda.\n\nKeep in mind that some communications the law instead calls \"individual delivery\" or \"individual notice,\" and those work differently. Under §4040, when a provision of the Act requires individual delivery, we must honor the delivery method each member has chosen—for example, email or postal mail—as specified under §4041. If a member has not provided a valid delivery method, §4040 directs how we deliver instead.\n\nIn practice, this means our secretary or manager should maintain an up-to-date record of each member's preferred delivery method so that both meeting notices and any required individual notices reach members reliably.",
+                "after_text": "Every board meeting starts with proper notice. Civil Code §4920 requires {assn_name} to give notice of the time and place of a board meeting at least four days before the meeting, except as otherwise provided by statute.\n\nFor an emergency meeting under §4923, advance notice is not required.\n\nFor a meeting held solely in executive session, at least two days' notice is required. And if a meeting will be held to consider or impose discipline on a member, or to impose monetary charges to reimburse costs of repairing damage caused by a member (or the member's guest or tenant), §5855 requires that we notify the affected member in writing—by individual delivery under §4040—at least 10 days before the meeting. Where our governing documents require longer notice than any of these statutory minimums, that longer period controls.\n\nNotice of a board meeting must be given by \"general delivery\" (also called \"general notice\") under §4045, and it must include the meeting agenda.\n\nKeep in mind that some communications the law instead calls \"individual delivery\" or \"individual notice,\" and those work differently. Under §4040, when a provision of the Act requires individual delivery, we must honor the delivery method each member has chosen—for example, email or postal mail—as specified under §4041. If a member has not provided a valid delivery method, §4040 directs how we deliver instead.\n\nIn practice, this means our secretary or manager should maintain an up-to-date record of each member's preferred delivery method so that both meeting notices and any required individual notices reach members reliably."
+            },
+            {
+                "entry_key": "4a61315b93fb-1",
+                "topic_key": "reserves/funding_standard",
+                "occurrence_index": 15,
+                "window_id": "w5",
+                "strategy": "ai_composition_optimization",
+                "notes": "Trimmed the second entry's restatement of the CC&Rs Section 4.5 duty, the annual budget report disclosures, and the business judgment rule already explained in the first entry, keeping only the disclosure items and points unique to it.",
+                "citations_before": [
+                    "§4.5"
+                ],
+                "citations_after": [
+                    "§5300",
+                    "§4.5"
+                ],
+                "before_text": "Reserve contributions should keep our long-term replacement obligations on a defensible funding path and reduce reliance on deferred maintenance or sudden special assessments.\n\nThe starting point is our reserve study. California's annual budget report requirements direct the board to disclose reserve information to members each year, including a summary of the association's reserves, the estimated remaining useful life of major components, the methods used to fund reserves, and whether special assessments may be needed to repair, replace, or restore major components or to provide adequate reserves. Setting contributions with those disclosures in mind keeps our funding decisions grounded in documented assumptions rather than guesswork.\n\nOur CC&Rs make this an annual board duty. As part of the annual assessments for maintenance, the Board *shall annually fix* the amount to be contributed to reserve funds to defray, in whole or in part, the cost or estimated cost of reconstruction, repair, or replacement of improvements (CC&Rs Section 4.5). Tie annual contribution levels to the reserve study's component list, remaining-useful-life estimates, and funding plan, and record the board's reasoning in the minutes. Cutting reserves for short-term political convenience—to hold assessments artificially low in an election year, for example—shifts costs onto future owners and raises the risk of an underfunded system that later forces a large special assessment or a loan.\n\nDirectors who make reserve decisions in good faith, on reasonable inquiry, and in what they believe to be our community's best interests are generally protected under the business-judgment standards that apply to nonprofit corporation directors. California courts have likewise extended deference to board maintenance and repair decisions reached through a reasonable, good-faith process. That protection is strongest when the record shows the board actually consulted the reserve study and considered the relevant financial information—another reason to document the basis for each year's contribution.\n\nA practical funding standard for our community:\n\n- Update the reserve study on a regular cycle and review it before setting each year's budget.\n- Fix the reserve contribution each year as part of the annual assessment, as our CC&Rs require (CC&Rs Section 4.5).\n- Set contributions to move steadily toward the reserve study's recommended funding level rather than deferring the problem.\n- Disclose reserve status honestly in the annual budget report, including any anticipated special assessments.\n- Memorialize the rationale for the contribution amount in board records.\n\nFollowing this approach helps us protect property values, treat current and future owners fairly, and demonstrate that our funding choices rest on sound, well-documented judgment. This is general guidance on best practices, not legal advice; for questions about our specific obligations, consult our association's legal counsel or reserve professional.",
+                "after_text": "Reserve contributions should keep our long-term replacement obligations on a defensible funding path and reduce reliance on deferred maintenance or sudden special assessments.\n\nThe reserve study described above is the starting point. Beyond the reserve items already noted, the annual budget report under §5300 must also disclose the estimated remaining useful life of major components, the methods used to fund reserves, and whether special assessments may be needed to repair, replace, or restore major components or to provide adequate reserves. Setting contributions with those disclosures in mind keeps our funding decisions grounded in documented assumptions rather than guesswork.\n\nWhen the Board fixes the annual reserve contribution as part of the annual maintenance assessments under CC&Rs Section 4.5, it should tie the amount to the reserve study's component list, remaining-useful-life estimates, and funding plan, and record its reasoning in the minutes. Cutting reserves for short-term political convenience (to hold assessments artificially low in an election year, for example) shifts costs onto future owners. It also raises the risk of an underfunded system that later forces a large special assessment or a loan.\n\nThat record also matters for the business judgment protection discussed above. It covers directors who act in good faith, on reasonable inquiry, and in what they believe to be our community's best interests, and it extends to maintenance and repair decisions reached through a reasonable, good-faith process. The protection is strongest when the record shows the board actually consulted the reserve study and considered the relevant financial information.\n\nA practical funding standard for our community:\n\n- Update the reserve study on a regular cycle and review it before setting each year's budget.\n- Fix the reserve contribution each year as part of the annual assessment, as our CC&Rs require.\n- Set contributions to move steadily toward the reserve study's recommended funding level rather than deferring the problem.\n- Disclose reserve status honestly in the annual budget report, including any anticipated special assessments.\n- Memorialize the rationale for the contribution amount in board records.\n\nFollowing this approach helps us protect property values, treat current and future owners fairly, and demonstrate that our funding choices rest on sound, well-documented judgment. This is general guidance on best practices, not legal advice; for questions about our specific obligations, consult our association's legal counsel or reserve professional."
+            },
+            {
+                "entry_key": "8c5ddf31a91c-1",
+                "topic_key": "assessments/regular_assessment_procedures",
+                "occurrence_index": 18,
+                "window_id": "w6",
+                "strategy": "ai_composition_optimization",
+                "notes": "Shortened repeated Civil Code and § 5605(b) citations, consolidated the duplicate 'follow the more restrictive governing-document rule' explanation, trimmed the repeated record-keeping advice, and added transitions between entries.",
+                "citations_before": [
+                    "§5300",
+                    "§5600",
+                    "§5605"
+                ],
+                "citations_after": [
+                    "§5300",
+                    "§5600",
+                    "§5605"
+                ],
+                "before_text": "California Civil Code § 5300 requires that our annual budget report be distributed to all members 30 to 90 days before the end of each fiscal year. Unless our governing documents impose more stringent standards, that report must include, among other things, a pro forma operating budget, a summary of our reserves based on the most recent reserve study, a statement about the reserve funding plan, and related reserve and funding disclosures. Our CC&Rs also require the board to send each owner written notice of the amount of the annual assessment against their unit at least sixty days before each annual assessment period (CC&Rs Article IV).\n\nCalifornia Civil Code § 5600 requires {assn_name} to levy regular and special assessments sufficient to perform our obligations under the governing documents and the Davis-Stirling Act. The same section prohibits imposing or collecting an assessment or fee that exceeds the amount necessary to defray the costs for which it is levied.\n\nRegarding limits on raising regular dues, California Civil Code § 5605(b) provides that, absent a member vote, the board may not increase regular assessments by more than 20% of the regular assessment for the immediately preceding fiscal year. Even that increase is permitted only if it is based on a budget that met the § 5300 distribution requirement. In other words, if we did not properly distribute the annual budget report, we cannot rely on the 20% board-only increase at all. Our CC&Rs likewise bar the board from imposing a regular annual assessment more than 20% greater than the prior fiscal year's without member approval (CC&Rs Article IV). Our own governing documents may set a stricter cap or add procedural steps, so we should follow whichever limit is more restrictive.\n\nIn practice, the board should tie any assessment or dues decision to documented budget and reserve needs, confirm the increase stays within both the statutory cap and any governing-document limit, and keep that basis clear in our meeting records.",
+                "after_text": "Regular assessments start with the annual budget report. Civil Code § 5300 requires that our annual budget report be distributed to all members 30 to 90 days before the end of each fiscal year. Unless our governing documents impose more stringent standards, that report must include, among other things, a pro forma operating budget, a summary of our reserves based on the most recent reserve study, a statement about the reserve funding plan, and related reserve and funding disclosures. Our CC&Rs also require the board to send each owner written notice of the amount of the annual assessment against their unit at least sixty days before each annual assessment period (CC&Rs Article IV).\n\nCivil Code § 5600 requires {assn_name} to levy regular and special assessments sufficient to perform our obligations under the governing documents and the Davis-Stirling Act. The same section prohibits imposing or collecting an assessment or fee that exceeds the amount necessary to defray the costs for which it is levied.\n\nCivil Code § 5605(b) also limits how much we can raise regular dues. Absent a member vote, the board may not increase regular assessments by more than 20% of the regular assessment for the immediately preceding fiscal year. Even that increase is permitted only if it is based on a budget that met the § 5300 distribution requirement. In other words, if we did not properly distribute the annual budget report, we cannot rely on the 20% board-only increase at all. Our CC&Rs likewise bar the board from imposing a regular annual assessment more than 20% greater than the prior fiscal year's without member approval (CC&Rs Article IV). Our own governing documents may set a stricter cap or add procedural steps, so we should follow whichever limit is more restrictive.\n\nIn practice, the board should tie any assessment or dues decision to documented budget and reserve needs, confirm the increase stays within both the statutory cap and any governing-document limit, and record that basis in our minutes as described above."
+            },
+            {
+                "entry_key": "4a106e8ff443-1",
+                "topic_key": "assessments/special_assessment_procedures",
+                "occurrence_index": 19,
+                "window_id": "w6",
+                "strategy": "ai_composition_optimization",
+                "notes": "Shortened repeated Civil Code and § 5605(b) citations, consolidated the duplicate 'follow the more restrictive governing-document rule' explanation, trimmed the repeated record-keeping advice, and added transitions between entries.",
+                "citations_before": [
+                    "§4.1",
+                    "§5605",
+                    "§5610",
+                    "§5100"
+                ],
+                "citations_after": [
+                    "§4.1",
+                    "§5605",
+                    "§5610",
+                    "§5100"
+                ],
+                "before_text": "Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, the basis for calculating the amount, the legal authority for the assessment, required notices, and member approval where our governing documents or applicable law require a vote. Our CC&Rs provide the basic authority, obligating each owner to pay *special assessments for capital improvements*, to be established and collected as provided in the CC&Rs (CC&Rs Article IV, Section 4.1).\n\nUnder California Civil Code § 5605(b), the board generally may not impose a special assessment that, in any fiscal year, exceeds 5% of our budgeted gross expenses for that fiscal year *without* the approval of a majority of a quorum of members voting at a meeting or by written ballot. In other words, special assessments at or below that 5% threshold can usually be levied by board action alone, while those above it require member approval. There are limited emergency exceptions under § 5610 (for example, an extraordinary expense required by court order, one necessary to repair or maintain the common area where a threat to personal safety is discovered, or one that could not reasonably have been foreseen when the budget was prepared), but those exceptions are narrow and should be relied upon only with care.\n\nKeep in mind two important qualifications:\n\n- Any member vote on an assessment that legally requires one must be conducted by secret ballot under the election procedures of Civil Code § 5100 and following, not by a show of hands or informal poll. Section 5100(a) expressly applies these secret-ballot procedures to \"elections regarding assessments legally requiring a vote,\" so this is not merely best practice but a statutory requirement.\n\n- Our own governing documents (the CC&Rs and bylaws) may impose *stricter* limits than state law, such as a lower dollar cap, a higher approval percentage, or additional notice requirements. Where our documents are more restrictive, we must follow the more restrictive rule. Always check both the statute and our governing documents before proceeding.\n\nBecause the interplay between the statutory thresholds, the emergency exceptions, and our governing documents can be tricky, we should consult our attorney before levying any special assessment.",
+                "after_text": "Special assessments should be used only when necessary and should follow a documented process that includes a stated purpose, the basis for calculating the amount, the legal authority for the assessment, required notices, and member approval where our governing documents or applicable law require a vote. Our CC&Rs provide the basic authority, obligating each owner to pay *special assessments for capital improvements*, to be established and collected as provided in the CC&Rs (CC&Rs Article IV, Section 4.1).\n\nThe same § 5605(b) that caps regular increases also limits special assessments: the board generally may not impose a special assessment that, in any fiscal year, exceeds 5% of our budgeted gross expenses for that fiscal year *without* the approval of a majority of a quorum of members voting at a meeting or by written ballot. In other words, special assessments at or below that 5% threshold can usually be levied by board action alone, while those above it require member approval. There are limited emergency exceptions under § 5610 (for example, an extraordinary expense required by court order, one necessary to repair or maintain the common area where a threat to personal safety is discovered, or one that could not reasonably have been foreseen when the budget was prepared), but those exceptions are narrow and should be relied upon only with care.\n\nKeep in mind two important qualifications:\n\n- Any member vote on an assessment that legally requires one must be conducted by secret ballot under the election procedures of Civil Code § 5100 and following, not by a show of hands or informal poll. Section 5100(a) expressly applies these secret-ballot procedures to \"elections regarding assessments legally requiring a vote,\" so this is not merely best practice but a statutory requirement.\n\n- As with regular assessments, our CC&Rs and bylaws may impose *stricter* limits, such as a lower dollar cap, a higher approval percentage, or additional notice requirements. Where they do, the more restrictive rule governs, so we should check both the statute and our governing documents before proceeding.\n\nBecause the interplay between the statutory thresholds, the emergency exceptions, and our governing documents can be tricky, we should consult our attorney before levying any special assessment."
+            },
+            {
+                "entry_key": "510c1f82dc5b-1",
+                "topic_key": "disclosures/resale_disclosure",
+                "occurrence_index": 21,
+                "window_id": "w7",
+                "strategy": "ai_composition_optimization",
+                "notes": "Added a connecting transition from the annual disclosures, dropped the repeated §5300 reference for the annual budget report already cited in the preceding entry, and switched bold emphasis to italics.",
+                "citations_before": [
+                    "§4525",
+                    "§4530",
+                    "§4528",
+                    "§5300"
+                ],
+                "citations_after": [
+                    "§4525",
+                    "§4530",
+                    "§4528"
+                ],
+                "before_text": "When an owner sells, California requires a specific package of association records to reach the buyer, and we are the source for most of it. Civil Code §4525 lists what the seller must provide the prospective purchaser: our {docs_name} and bylaws, our operating rules, the age-restriction statement if one applies, the current annual budget report and annual policy statement, assessment and reserve information, any approved change in assessments not yet in effect, outstanding violation notices affecting the unit, and information about pending claims and litigation.\n\nOur obligation runs on a clock. Under §4530, when an owner or the owner's agent makes a written request, we must deliver the requested documents within **10 days**. We may charge a reasonable fee based on our actual cost to procure, prepare, reproduce, and deliver them, but the amount must be itemized on the statutory form in §4528 and disclosed before we bill it. We cannot fold unrelated charges into that fee, and we cannot withhold the package because the selling owner owes assessments.\n\nThe reserve and assessment lines are where mistakes become expensive, because a buyer relies on them. Report the current regular assessment, any approved increase not yet in effect, any special assessment already levied or approved, and the reserve information drawn from our most recent study — the same figures that appear in our annual budget report under §5300. A resale package that contradicts the annual report is a predictable source of disputes and a difficult one to defend.\n\nPractical steps that keep this clean: designate one person, typically our manager, to receive and fill §4530 requests; keep a dated log of what was sent, to whom, and when; refresh the standing document set whenever the budget report, policy statement, or rules change; and never release a package without confirming the assessment and violation entries against current records. When a request arrives while litigation is pending or a violation on the unit is unresolved, confirm the required disclosure language with association counsel before responding.",
+                "after_text": "Beyond these annual mailings, when an owner sells, California requires a specific package of association records to reach the buyer, and we are the source for most of it. Civil Code §4525 lists what the seller must provide the prospective purchaser: our {docs_name} and bylaws, our operating rules, the age-restriction statement if one applies, the current annual budget report and annual policy statement, assessment and reserve information, any approved change in assessments not yet in effect, outstanding violation notices affecting the unit, and information about pending claims and litigation.\n\nOur obligation runs on a clock. Under §4530, when an owner or the owner's agent makes a written request, we must deliver the requested documents within *10 days*. We may charge a reasonable fee based on our actual cost to procure, prepare, reproduce, and deliver them, but the amount must be itemized on the statutory form in §4528 and disclosed before we bill it. We cannot fold unrelated charges into that fee, and we cannot withhold the package because the selling owner owes assessments.\n\nThe reserve and assessment lines are where mistakes become expensive, because a buyer relies on them. Report the current regular assessment, any approved increase not yet in effect, any special assessment already levied or approved, and the reserve information drawn from our most recent study, using the same figures that appear in our annual budget report. A resale package that contradicts the annual report is a predictable source of disputes and a difficult one to defend.\n\nPractical steps that keep this clean: designate one person, typically our manager, to receive and fill §4530 requests; keep a dated log of what was sent, to whom, and when; refresh the standing document set whenever the budget report, policy statement, or rules change; and never release a package without confirming the assessment and violation entries against current records. When a request arrives while litigation is pending or a violation on the unit is unresolved, confirm the required disclosure language with association counsel before responding."
+            },
+            {
+                "entry_key": "a12f3bac65b0-1",
+                "topic_key": "election/ballot_requirements",
+                "occurrence_index": 24,
+                "window_id": "w8",
+                "strategy": "ai_composition_optimization",
+                "notes": "Removed the restated secret-ballot list and duplicate individual-delivery explanation from the ballot entry, and trimmed the repeated full citation and pre-election record-refresh language from the timeline entry.",
+                "citations_before": [
+                    "§5100",
+                    "§5.2",
+                    "§5105",
+                    "§4040",
+                    "§4041"
+                ],
+                "citations_after": [
+                    "§5100",
+                    "§5.2",
+                    "§5105"
+                ],
+                "before_text": "Under California Civil Code §5100, our elections on assessments that legally require a vote, the election and removal of directors, amendments to our governing documents, and grants of exclusive use of common area must be held by secret ballot, following the procedures in §§5100–5145, regardless of anything contrary in our governing documents. Our Bylaws likewise provide that voting for Directors *shall be by secret written ballot*, and that cumulative voting is used in all elections where two or more Board positions are to be filled (Bylaws Article V, Section 5.2). Our ballots should be designed to accommodate cumulative voting in those elections.\n\nCivil Code §5105 requires us to adopt election operating rules that protect fairness and ballot integrity. Those rules must, among other things:\n\n- Provide equal access to association media, newsletters, and our website: if any candidate or member advocating a point of view is given access during a campaign for purposes reasonably related to the election, all candidates and members advocating a point of view get equal access.\n- Provide access to common area meeting space, if any exists, at no cost to candidates and to members advocating a point of view during a campaign.\n- Specify candidate qualifications and the nomination procedure.\n- Specify voter qualifications, the voting power of each membership, the authenticity and effect of proxies, and the voting period.\n- Specify the method of selecting one or three independent third parties as inspector(s) of elections and authorize the inspector(s) to appoint and oversee assistants.\n- Require retention of election materials: returned ballots, signed voter envelopes, the voter list of names and addresses (and parcel numbers, where applicable), proxies, and the candidate registration list.\n\nAdopting or amending these rules is a rule change, so we should follow the Act's notice-and-comment procedure before the board takes final action.\n\nSeparately, when the Act calls for delivery by *individual delivery* or *individual notice*, as several election notices do, §4040 requires us to use the delivery method each member has designated under §4041, and it supplies a default method when a member has not provided a valid preference.\n\nBefore each election cycle, we should refresh our election rules, our member delivery-preference records, and our notice and ballot templates so they match current law.",
+                "after_text": "The secret-ballot votes listed above must follow the procedures in Civil Code §§5100–5145, regardless of anything contrary in our governing documents. Our Bylaws likewise provide that voting for Directors *shall be by secret written ballot*, and that cumulative voting is used in all elections where two or more Board positions are to be filled (Bylaws Article V, Section 5.2). Our ballots should be designed to accommodate cumulative voting in those elections.\n\nCivil Code §5105 requires us to adopt election operating rules that protect fairness and ballot integrity. Those rules must, among other things:\n\n- Provide equal access to association media, newsletters, and our website: if any candidate or member advocating a point of view is given access during a campaign for purposes reasonably related to the election, all candidates and members advocating a point of view get equal access.\n- Provide access to common area meeting space, if any exists, at no cost to candidates and to members advocating a point of view during a campaign.\n- Specify candidate qualifications and the nomination procedure.\n- Specify voter qualifications, the voting power of each membership, the authenticity and effect of proxies, and the voting period.\n- Specify the method of selecting one or three independent third parties as inspector(s) of elections and authorize the inspector(s) to appoint and oversee assistants.\n- Require retention of election materials: returned ballots, signed voter envelopes, the voter list of names and addresses (and parcel numbers, where applicable), proxies, and the candidate registration list.\n\nAdopting or amending these rules is a rule change, so we should follow the Act's notice-and-comment procedure before the board takes final action.\n\nSeveral election notices also require *individual delivery* or *individual notice*, which follows each member's preferred delivery method, as explained below.\n\nBefore each election cycle, we should refresh our election rules, our member delivery-preference records, and our notice and ballot templates so they match current law."
+            },
+            {
+                "entry_key": "da9b32c624e8-1",
+                "topic_key": "election/timeline",
+                "occurrence_index": 25,
+                "window_id": "w8",
+                "strategy": "ai_composition_optimization",
+                "notes": "Removed the restated secret-ballot list and duplicate individual-delivery explanation from the ballot entry, and trimmed the repeated full citation and pre-election record-refresh language from the timeline entry.",
+                "citations_before": [
+                    "§4040",
+                    "§4041"
+                ],
+                "citations_after": [
+                    "§4040",
+                    "§4041"
+                ],
+                "before_text": "Election administration should follow a written timeline that maps out each required step: notice of the election and of the procedure for nominating candidates, the nomination window, ballot preparation and distribution, the return deadline, tabulation by an independent inspector of elections at an open meeting, and prompt publication of the certified results.\n\nElection documents should be delivered using the method each member has chosen. Under Civil Code section 4040, whenever the law requires an association to give a member \"individual delivery\" or \"individual notice,\" we must deliver that document using the preferred delivery method the member has specified under section 4041. In plain terms, a member may tell us how they prefer to receive official communications—by mail or by email, for example—and we are obligated to honor that choice. If a member has not provided a valid delivery method, section 4040 directs that we deliver the document by mail or, for members who have consented to electronic delivery, by that method.\n\nBuilding these individual-delivery requirements into our written election timeline is a best practice. It helps ensure that nomination notices, ballot packages, and results reach each member reliably and on schedule, and it protects the integrity of the process by creating a clear, documented record of how and when each notice went out.\n\nBecause member contact information and delivery preferences change over time, we should confirm current preferences before each election cycle and keep our records up to date. Section 4041 requires members to provide their preferred delivery address annually, and it obligates us to solicit that information each year, so folding this task into our pre-election checklist keeps both requirements on track.",
+                "after_text": "Election administration should follow a written timeline that maps out each required step: notice of the election and of the procedure for nominating candidates, the nomination window, ballot preparation and distribution, the return deadline, tabulation by an independent inspector of elections at an open meeting, and prompt publication of the certified results.\n\nElection documents should be delivered using the method each member has chosen. Under section 4040, whenever the law requires an association to give a member \"individual delivery\" or \"individual notice,\" we must deliver that document using the preferred delivery method the member has specified under section 4041. In plain terms, a member may tell us how they prefer to receive official communications—by mail or by email, for example—and we are obligated to honor that choice. If a member has not provided a valid delivery method, section 4040 directs that we deliver the document by mail or, for members who have consented to electronic delivery, by that method.\n\nBuilding these individual-delivery requirements into our written election timeline is a best practice. It helps ensure that nomination notices, ballot packages, and results reach each member reliably and on schedule, and it protects the integrity of the process by creating a clear, documented record of how and when each notice went out.\n\nBecause contact information and delivery preferences change over time, section 4041 requires members to provide their preferred delivery address annually and obligates us to solicit that information each year. Folding this task into our pre-election checklist keeps both requirements on track."
+            },
+            {
+                "entry_key": "32c8b3d4a543-1",
+                "topic_key": "architectural/appeal_rights",
+                "occurrence_index": 34,
+                "window_id": "w9",
+                "strategy": "ai_composition_optimization",
+                "notes": "Trimmed Entry 2's restatement of the good-faith, written-decision, and reconsideration-notice rules already explained in Entry 1, keeping its §4765 citations and the distinct appeal-rights detail.",
+                "citations_before": [
+                    "§4765",
+                    "§8.1",
+                    "§5905"
+                ],
+                "citations_after": [
+                    "§4765",
+                    "§8.1",
+                    "§5905"
+                ],
+                "before_text": "Our decision on a proposed change must be made in good faith and may not be unreasonable, arbitrary, or capricious (Civil Code §4765(a)(2)), and it must be consistent with governing law and our governing documents (§4765(a)(3)).\n\nEvery decision must be in writing. If we disapprove, the written decision must explain why and describe the procedure for reconsideration by the Board (§4765(a)(4)).\n\nA disapproved applicant is entitled to reconsideration by the Board at an open meeting, unless the disapproval was made by the Board, or by a body with the same membership as the Board, at a meeting held under the open meeting rules. This right applies to disapprovals by our Architectural Control Committee (CC&Rs Article VIII, Section 8.1; Bylaws Article IX), unless its membership is the same as the Board's. Reconsideration is not internal dispute resolution under §5905 (§4765(a)(5)).\n\nPractically: document our reasons, deliver the written decision promptly, calendar any reconsideration request onto an open meeting agenda, and keep the record with the application file.",
+                "after_text": "The decision standards above come from Civil Code §4765. Acting in good faith means our decision may not be unreasonable, arbitrary, or capricious (§4765(a)(2)), and it must be consistent with governing law and our governing documents (§4765(a)(3)). The requirement that every decision be in writing, with any disapproval explaining why and describing the procedure for reconsideration by the Board, appears in §4765(a)(4).\n\nA disapproved applicant is entitled to reconsideration by the Board at an open meeting, unless the disapproval was made by the Board, or by a body with the same membership as the Board, at a meeting held under the open meeting rules. This right applies to disapprovals by our Architectural Control Committee (CC&Rs Article VIII, Section 8.1; Bylaws Article IX), unless its membership is the same as the Board's. Reconsideration is not internal dispute resolution under §5905 (§4765(a)(5)).\n\nPractically: document our reasons, calendar any reconsideration request onto an open meeting agenda, and keep the record with the application file."
+            },
+            {
+                "entry_key": "d82f9e5589c8-1",
+                "topic_key": "enforcement/adrs",
+                "occurrence_index": 36,
+                "window_id": "w10",
+                "strategy": "ai_composition_optimization",
+                "notes": "Replaced the ADR entry's restatement of the IDR distinction, already drawn at the end of the IDR entry, with a short bridge, and shortened the repeated Civil Code and annual-policy-statement framing.",
+                "citations_before": [
+                    "§5925",
+                    "§5900",
+                    "§116.220",
+                    "§5935",
+                    "§5945",
+                    "§5955",
+                    "§5975",
+                    "§5310",
+                    "§5930"
+                ],
+                "citations_after": [
+                    "§5925",
+                    "§116.220",
+                    "§5935",
+                    "§5945",
+                    "§5955",
+                    "§5975",
+                    "§5310",
+                    "§5930"
+                ],
+                "before_text": "Alternative dispute resolution (\"ADR\") at {assn_name} is governed by California Civil Code §§5925–5965, which impose a *pre-litigation ADR requirement* on certain civil actions between our association and a member. These rules are separate from the internal dispute resolution (\"meet and confer\") procedures of §§5900–5920, which give a member and the board a no-cost way to work a disagreement out in-house before anyone looks outward.\n\n*What \"ADR\" means (§5925).* ADR is mediation, arbitration, conciliation, or another nonjudicial procedure that involves a neutral party in the decision-making process. The form chosen may be binding or nonbinding, with the voluntary consent of the parties.\n\n*Covered claims (§§5925, 5930).* An \"enforcement action\" is a civil action or proceeding — other than a cross-complaint — for enforcement of the Davis-Stirling Act, the Nonprofit Mutual Benefit Corporation Law, or our governing documents. Neither our association nor a member may file such an action in superior court unless the parties have first endeavored to submit the dispute to ADR. The requirement reaches actions solely for declaratory, injunctive, or writ relief, or for that relief together with a claim for monetary damages not exceeding the small claims jurisdictional limits stated in Code of Civil Procedure §§116.220 and 116.221. It does not apply to a small claims action and, except as otherwise provided by law, does not apply to an assessment dispute.\n\n*The Request for Resolution (§5935).* Before filing, the prospective plaintiff serves a written *Request for Resolution* on the other party. It must include a brief description of the dispute, a request for ADR, and a notice that the recipient has 30 days to respond or the request is deemed rejected. If the recipient is a member, a copy of this article (§§5925–5965) must be included. Silence for 30 days counts as rejection. If the request is accepted, ADR must be completed within 90 days after acceptance unless the parties extend that period by written stipulation. The parties select the format and the neutral, and they bear the costs of the ADR.\n\n*Tolling and filing (§§5945, 5950).* Serving a Request for Resolution before the applicable limitations period expires tolls that period during the 30-day response window and, if ADR is accepted, while ADR is conducted. When the enforcement action is filed, the filing party must file a certificate with the initial pleading stating that ADR was completed, that another party did not accept the terms offered for ADR, or that preliminary or temporary injunctive relief is necessary. Omitting the certificate is grounds for a demurrer or motion to strike.\n\n*After filing (§§5955, 5960).* The parties may stipulate to send a filed case to ADR, and the action is stayed while that occurs. Where attorney's fees may be awarded under §5975(c), the court may consider whether a party's refusal to participate in ADR before filing was reasonable.\n\n*Annual notice (§§5310(a)(6), 5965).* We must annually give members a summary of this article that specifically references it, in our annual policy statement, including this statutory language:\n\n\"Failure of a member of the association to comply with the alternative dispute resolution requirements of Section 5930 of the Civil Code may result in the loss of the member's right to sue the association or another member of the association regarding enforcement of the governing documents or the applicable law.\"",
+                "after_text": "Where IDR keeps a disagreement in-house, alternative dispute resolution (\"ADR\") at {assn_name} looks outward. Civil Code §§5925–5965 impose a *pre-litigation ADR requirement* on certain civil actions between our association and a member.\n\n*What \"ADR\" means (§5925).* ADR is mediation, arbitration, conciliation, or another nonjudicial procedure that involves a neutral party in the decision-making process. The form chosen may be binding or nonbinding, with the voluntary consent of the parties.\n\n*Covered claims (§§5925, 5930).* An \"enforcement action\" is a civil action or proceeding, other than a cross-complaint, for enforcement of the Davis-Stirling Act, the Nonprofit Mutual Benefit Corporation Law, or our governing documents. Neither our association nor a member may file such an action in superior court unless the parties have first endeavored to submit the dispute to ADR. The requirement reaches actions solely for declaratory, injunctive, or writ relief, or for that relief together with a claim for monetary damages not exceeding the small claims jurisdictional limits stated in Code of Civil Procedure §§116.220 and 116.221. It does not apply to a small claims action and, except as otherwise provided by law, does not apply to an assessment dispute.\n\n*The Request for Resolution (§5935).* Before filing, the prospective plaintiff serves a written *Request for Resolution* on the other party. It must include a brief description of the dispute, a request for ADR, and a notice that the recipient has 30 days to respond or the request is deemed rejected. If the recipient is a member, a copy of this article (§§5925–5965) must be included. Silence for 30 days counts as rejection. If the request is accepted, ADR must be completed within 90 days after acceptance unless the parties extend that period by written stipulation. The parties select the format and the neutral, and they bear the costs of the ADR.\n\n*Tolling and filing (§§5945, 5950).* Serving a Request for Resolution before the applicable limitations period expires tolls that period during the 30-day response window and, if ADR is accepted, while ADR is conducted. When the enforcement action is filed, the filing party must file a certificate with the initial pleading stating that ADR was completed, that another party did not accept the terms offered for ADR, or that preliminary or temporary injunctive relief is necessary. Omitting the certificate is grounds for a demurrer or motion to strike.\n\n*After filing (§§5955, 5960).* The parties may stipulate to send a filed case to ADR, and the action is stayed while that occurs. Where attorney's fees may be awarded under §5975(c), the court may consider whether a party's refusal to participate in ADR before filing was reasonable.\n\n*Annual notice (§§5310(a)(6), 5965).* Our annual policy statement must also include a summary that specifically references this article, including this statutory language:\n\n\"Failure of a member of the association to comply with the alternative dispute resolution requirements of Section 5930 of the Civil Code may result in the loss of the member's right to sue the association or another member of the association regarding enforcement of the governing documents or the applicable law.\""
+            }
+        ],
+        "pre_flagged_count": 10,
+        "post_flagged_count": 10
+    }
+}

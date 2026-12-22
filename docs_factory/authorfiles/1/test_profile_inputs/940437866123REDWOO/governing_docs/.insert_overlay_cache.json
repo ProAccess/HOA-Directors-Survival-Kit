@@ -1,0 +1,142 @@
+{
+    "865932628e0292ac368d3bca974bcd2cc81094d6914bd37664e137cee3a5a90b": {
+        "created_at": "2026-12-20T14:26:02-08:00",
+        "topic_key": "enforcement/adrs",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "2321ab797c6330d52b6ca0e5e635ff4c47d18200df4b76d7bfcee0179d4e3912": {
+        "created_at": "2026-12-20T14:26:11-08:00",
+        "topic_key": "enforcement/idrs",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "bfef4d63d764c60e38ea5a38c2cfdc5681560361cc8d7f6d72a8d89888f015a1": {
+        "created_at": "2026-12-20T14:26:20-08:00",
+        "topic_key": "architectural/decision_timeline",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "56aa6e0c58d25def55052137050f291276458f7ded89e64c30bdd635270ea6ee": {
+        "created_at": "2026-12-20T14:26:26-08:00",
+        "topic_key": "rules/amendment_procedures",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "44a1e6f05405bc1188b549dee4603bb2e7702e10375c64c59eabc60cdaa5c1c4": {
+        "created_at": "2026-12-20T14:26:36-08:00",
+        "topic_key": "election/inspector",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "dadefd716c5124eff39eb5145d8600d4e922ed7b7881533a1014c51b28eca320": {
+        "created_at": "2026-12-20T14:26:47-08:00",
+        "topic_key": "election/candidate_eligibility",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "f97bee6d30d858e1619f4ed7889c7d234cb6e16baa386ca2ce7d071a74b40cf8": {
+        "created_at": "2026-12-20T14:26:59-08:00",
+        "topic_key": "election/timeline",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "2f96d26201be1bd90f65c665860321e274b75a5a072ce10a7513daa9cf77602a": {
+        "created_at": "2026-12-20T14:27:10-08:00",
+        "topic_key": "election/quorum",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "027b5e19078cb1e5e4f1b4a6b13e954490841bd0ab50ea662c75edb99f726fe3": {
+        "created_at": "2026-12-20T14:27:22-08:00",
+        "topic_key": "disclosures/general_disclosures",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "84375d3ace49e10bb5fed536394158b05c30481746f5f0c47821874f7666b224": {
+        "created_at": "2026-12-20T14:27:33-08:00",
+        "topic_key": "disclosures/resale_disclosure",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "11f5ca61954c4b401b89beb2008044eae58531865921b26704cc0952db4760ea": {
+        "created_at": "2026-12-20T14:27:43-08:00",
+        "topic_key": "meetings/virtual_meetings",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "53e5f1c5c68dafe093494b5b92f107fa9c82d0003a551f62e092bcad24c1acc3": {
+        "created_at": "2026-12-20T14:27:53-08:00",
+        "topic_key": "meetings/notice_requirement",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "525b26d46046f3f79be43a29440d5b382fa0e9e602d17c166dc1b46f315e072e": {
+        "created_at": "2026-12-20T14:28:02-08:00",
+        "topic_key": "meetings/member_participation",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "0d8066de94d5e8aac22b7e994e1a53c62aaa7a9cdf1490e3b692f0d0bc17e3db": {
+        "created_at": "2026-12-20T14:28:13-08:00",
+        "topic_key": "meetings/executive_session",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "e6db9077b3db390717f216fa2122922ab568df1dbce0b235ff27e1190e54021c": {
+        "created_at": "2026-12-20T14:28:21-08:00",
+        "topic_key": "fiduciary/business_judgment",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "a07407ab651111c7fc29b580c26c9531b7793f836af7b7afa0f7b1dad7513c9c": {
+        "created_at": "2026-12-20T14:28:31-08:00",
+        "topic_key": "fiduciary/duty_of_loyalty",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "26ef36a511b5a6652471d780e9d3b54297a060d272d0e63ad2f37861b85e5681": {
+        "created_at": "2026-12-20T14:28:40-08:00",
+        "topic_key": "fiduciary/due_diligence",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "b8e517d5e2ea3fb7619099431d5f4690cc7a003cb73db653adab6af63cd68b4c": {
+        "created_at": "2026-12-20T14:28:49-08:00",
+        "topic_key": "fiduciary/standard_of_care",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "0108d754a45391a7ca1017ef201a706713f32d602faf0b80c28ab06f6d28d06d": {
+        "created_at": "2026-12-20T14:29:02-08:00",
+        "topic_key": "corp_structure/quasi_government",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "c567aeac20310c71dd25890da10b45b93acecc42e54b7c5972c3378a084d3c62": {
+        "created_at": "2026-12-20T14:29:08-08:00",
+        "topic_key": "corp_structure/governing_hierarchy",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    }
+}

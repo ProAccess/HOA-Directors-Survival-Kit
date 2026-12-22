@@ -1,0 +1,167 @@
+{
+    "run_id": "20261220_222004_126b6194",
+    "assn_id": "940437866123REDWOO",
+    "started_at": "2026-12-20T14:20:04-08:00",
+    "finished_at": "2026-12-20T14:25:47-08:00",
+    "jurisdiction_key": "us/ca",
+    "total_topics": 35,
+    "topics_needing_extraction": 35,
+    "cached_topics": 0,
+    "aborted": false,
+    "abort_reason": "",
+    "processing_duration_secs": 342.48,
+    "counts": {
+        "changed": 15,
+        "extracted": 15,
+        "unchanged": 20,
+        "errors": 0,
+        "malformed_json": 0,
+        "skipped": 0,
+        "conflicts": 1
+    },
+    "error_class_counts": {
+        "none": 35
+    },
+    "topics": {
+        "assessments/regular_assessment_procedures": {
+            "status": "changed",
+            "conflicts": 1
+        },
+        "assessments/general_and_notices": {
+            "status": "changed",
+            "conflicts": 0
+        },
+        "assessments/special_assessment_procedures": {
+            "status": "changed",
+            "conflicts": 0
+        },
+        "fiduciary/standard_of_care": {
+            "status": "unchanged",
+            "conflicts": 0
+        },
+        "fiduciary/liability_exposure": {
+            "status": "changed",
+            "conflicts": 0
+        },
+        "fiduciary/business_judgment": {
+            "status": "unchanged",
+            "conflicts": 0
+        },
+        "fiduciary/duty_of_loyalty": {
+            "status": "unchanged",
+            "conflicts": 0
+        },
+        "fiduciary/due_diligence": {
+            "status": "unchanged",
+            "conflicts": 0
+        },
+        "disclosures/general_disclosures": {
+            "status": "unchanged",
+            "conflicts": 0
+        },
+        "disclosures/resale_disclosure": {
+            "status": "unchanged",
+            "conflicts": 0
+        },
+        "corp_structure/entity_type": {
+            "status": "changed",
+            "conflicts": 0
+        },
+        "corp_structure/governing_hierarchy": {
+            "status": "unchanged",
+            "conflicts": 0
+        },
+        "corp_structure/quasi_government": {
+            "status": "unchanged",
+            "conflicts": 0
+        },
+        "architectural/decision_timeline": {
+            "status": "unchanged",
+            "conflicts": 0
+        },
+        "architectural/approval_authority": {
+            "status": "changed",
+            "conflicts": 0
+        },
+        "architectural/appeal_rights": {
+            "status": "changed",
+            "conflicts": 0
+        },
+        "rules/amendment_procedures": {
+            "status": "unchanged",
+            "conflicts": 0
+        },
+        "rules/enforcement_consistency": {
+            "status": "changed",
+            "conflicts": 0
+        },
+        "election/ballot_requirements": {
+            "status": "changed",
+            "conflicts": 0
+        },
+        "election/timeline": {
+            "status": "unchanged",
+            "conflicts": 0
+        },
+        "election/candidate_eligibility": {
+            "status": "unchanged",
+            "conflicts": 0
+        },
+        "election/inspector": {
+            "status": "unchanged",
+            "conflicts": 0
+        },
+        "election/quorum": {
+            "status": "unchanged",
+            "conflicts": 0
+        },
+        "meetings/member_participation": {
+            "status": "unchanged",
+            "conflicts": 0
+        },
+        "meetings/executive_session": {
+            "status": "unchanged",
+            "conflicts": 0
+        },
+        "meetings/notice_requirement": {
+            "status": "unchanged",
+            "conflicts": 0
+        },
+        "meetings/virtual_meetings": {
+            "status": "unchanged",
+            "conflicts": 0
+        },
+        "meetings/minutes_requirement": {
+            "status": "changed",
+            "conflicts": 0
+        },
+        "enforcement/idrs": {
+            "status": "unchanged",
+            "conflicts": 0
+        },
+        "enforcement/fine_schedule": {
+            "status": "changed",
+            "conflicts": 0
+        },
+        "enforcement/due_process": {
+            "status": "changed",
+            "conflicts": 0
+        },
+        "enforcement/adrs": {
+            "status": "unchanged",
+            "conflicts": 0
+        },
+        "reserves/funding_standard": {
+            "status": "changed",
+            "conflicts": 0
+        },
+        "reserves/study_requirement": {
+            "status": "changed",
+            "conflicts": 0
+        },
+        "reserves/disclosures": {
+            "status": "changed",
+            "conflicts": 0
+        }
+    }
+}
