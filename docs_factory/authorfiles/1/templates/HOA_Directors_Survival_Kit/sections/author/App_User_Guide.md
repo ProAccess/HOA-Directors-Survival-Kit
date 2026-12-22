@@ -136,16 +136,15 @@ While governing-document extraction is running, **Stop extraction** appears belo
 
 Administrators can select a test profile and use a template's **Optimization Report** button to review or download its latest saved report for that profile. Opening a saved report does not run AI again.
 
-The **Attorney Report** button presents available saved comparisons between the
-selected test profile's governing documents and state-specific Adaptive Topics.
-Enable **CC&Rs/Bylaws integration** when preparing the document to create those
-comparisons. The report identifies coverage and documents needing processing;
-it cannot reuse comparisons when an uploaded governing document is unavailable
-or changed. California reports also include preliminary pattern screening.
-Older saved results may be marked unverified when their conflict-analysis
-outcome was not recorded. The report does not review the draft or establish
-legal compliance. Opening it does not run AI; have an attorney verify all
-findings and current law.
+The **Attorney Report** button lists possible conflicts between the selected test
+profile's governing documents and state law. For a California profile it compares
+the complete documents with selected statutes. It asks before sending their full
+text to the AI provider, saves the results, and runs again only when the documents,
+the association type, or the statute text changes. For other states it shows saved
+comparisons with Adaptive Topics, which you create by enabling **CC&Rs/Bylaws
+integration** when preparing the document. In both cases every uploaded governing
+document must be processed first. The report does not review the draft or establish
+legal compliance; have an attorney verify all findings and current law.
 
 **State statute integration** controls processing of jurisdiction-specific legal zones. Adaptive Topics may still include jurisdiction content when it is unchecked. Review the result before publishing.
 

@@ -322,6 +322,15 @@ $ai_legal_model = getenv('AI_LEGAL_MODEL') ?: "claude-opus-5";
 // Defaults to the standard model rather than the legal specialist so a 50-state
 // sweep isn't paying Opus rates for what Sonnet/Haiku-tier reasoning already covers.
 $ai_discovery_model = getenv('AI_DISCOVERY_MODEL') ?: $ai_model;
+// Checks an association's whole CC&Rs and Bylaws against statute text for the Attorney Report. The standard model found
+// 44 of 45 planted conflicts and the legal model 45, at under half the cost (docs_factory/utilities/advisory_trial.php).
+$ai_advisory_model = getenv('AI_ADVISORY_MODEL') ?: $ai_model;
+$governing_advisory_policy = [
+    'timeout_secs' => 240,
+    // Paid requests for one association in 24 hours. A full report is one request for each statute group (ten for
+    // California), and results are saved, so this allows about three complete re-checks of changed documents a day.
+    'daily_requests' => (int)(getenv('AI_ADVISORY_DAILY_REQUESTS') ?: 30),
+];
 $ai_model_strategy = strtolower(trim((string)(getenv('AI_MODEL_STRATEGY') ?: 'latest_family')));
 if ($ai_model_strategy !== 'latest_family' && $ai_model_strategy !== 'configured') {
     $ai_model_strategy = 'configured';

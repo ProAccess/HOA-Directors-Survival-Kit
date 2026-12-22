@@ -1,0 +1,184 @@
+{
+  "note": "Ordinary synthetic provisions used to bring trial documents to realistic length.",
+  "subjects": {
+    "part": [
+      "roofs and gutters",
+      "exterior stucco",
+      "fences and party walls",
+      "driveways",
+      "entry gates",
+      "landscaped slopes",
+      "irrigation lines",
+      "retaining walls",
+      "storm drains",
+      "mailbox clusters",
+      "street lights",
+      "walking paths"
+    ],
+    "use": [
+      "signs",
+      "antennas",
+      "recreational vehicles",
+      "home businesses",
+      "holiday lighting",
+      "portable storage units",
+      "basketball standards",
+      "window coverings",
+      "clotheslines",
+      "garage conversions",
+      "drones",
+      "barbecues"
+    ],
+    "cover": [
+      "general liability",
+      "property",
+      "directors and officers",
+      "glass breakage",
+      "workers' compensation",
+      "umbrella liability",
+      "equipment breakdown",
+      "flood",
+      "earthquake",
+      "automobile",
+      "cyber",
+      "ordinance or law"
+    ],
+    "officer": [
+      "President",
+      "Vice President",
+      "Secretary",
+      "Treasurer",
+      "Assistant Secretary",
+      "Assistant Treasurer",
+      "managing agent",
+      "bookkeeper",
+      "committee chair",
+      "inspector of elections",
+      "reserve specialist",
+      "accountant"
+    ]
+  },
+  "ccrs": [
+    [
+      "Maintenance of %s",
+      "part",
+      "The Association shall inspect the %s within the Common Area at least once each year and shall maintain, repair and replace them in a manner consistent with the original construction. The cost is a common expense. If damage to them results from the willful act or negligence of an Owner, or of a guest or tenant of the Owner, the Association may recover the cost of repair from that Owner after the notice and hearing this Declaration requires."
+    ],
+    [
+      "Owner Responsibility for %s",
+      "part",
+      "Each Owner shall keep the %s that serve only that Owner's Lot clean, safe and in good repair. An Owner who fails to do so within thirty days after written request authorizes the Association to enter the Lot at a reasonable hour, on not less than three days' notice except in an emergency affecting safety, to perform the work at the Owner's expense."
+    ],
+    [
+      "Alteration of %s",
+      "part",
+      "No Owner shall alter the %s without prior written approval under the architectural provisions of this Declaration. An application shall include drawings, materials, colors and the name of the contractor. Approval may be conditioned on proof of insurance and on restoration of any affected Common Area to its former condition."
+    ],
+    [
+      "Easement for %s",
+      "part",
+      "There is reserved to the Association an easement over each Lot as reasonably needed to reach, inspect and repair the %s. The easement shall be used so as to interfere as little as practicable with the Owner's enjoyment, and any disturbance of planting or paving shall be put right promptly at the expense of the Association."
+    ],
+    [
+      "Restrictions on %s",
+      "use",
+      "The placement and use of %s on any Lot shall comply with the Rules as to size, location and hours. The Rules shall treat like cases alike and shall not prohibit what the law requires the Association to allow. Items in place when a Rule is adopted may remain for the period stated in the Rule, which shall be at least ninety days."
+    ],
+    [
+      "Nuisance Arising from %s",
+      "use",
+      "No Owner or resident shall permit %s to become a nuisance or to interfere unreasonably with the quiet enjoyment of neighboring Lots. In judging whether interference is unreasonable, regard shall be had to the time of day, how long it lasts, and what is customary in residential neighborhoods of similar density."
+    ],
+    [
+      "Insurance: %s Coverage",
+      "cover",
+      "To the extent reasonably available, the Association shall carry %s insurance in an amount the Board considers prudent after consulting a licensed broker. The policy shall name the Association as insured, shall waive subrogation against Owners where obtainable, and shall require thirty days' written notice before cancellation. The deductible is a common expense unless the loss is caused by an Owner."
+    ],
+    [
+      "Claims Under the %s Policy",
+      "cover",
+      "The Board has authority to adjust losses under the %s policy and to receive the proceeds as trustee for those entitled to them. Proceeds shall be applied first to restoring what was damaged. If they are insufficient, the shortfall may be raised by special assessment within the limits this Declaration and the law allow."
+    ],
+    [
+      "Reserve Component: %s",
+      "part",
+      "The %s are a component of the reserve study. The study shall state their approximate remaining life, the estimated cost of replacing them, and the yearly contribution needed to do so. Money collected for this component shall be kept in a separate reserve account and shall not be spent on ordinary operating expenses, except by a temporary transfer the law allows and the Association repays."
+    ],
+    [
+      "Damage or Destruction of %s",
+      "part",
+      "If fire, wind or another casualty damages the %s, the Association shall obtain at least two written bids and shall begin restoration as soon as practicable. Restoration shall follow the original plans unless Owners holding a majority of the voting power approve a different design. Owners whose access is affected shall be told the expected schedule and any change to it."
+    ],
+    [
+      "Contractors Working on %s",
+      "part",
+      "A contractor engaged to work on the %s shall be licensed and shall furnish certificates of liability and workers' compensation insurance before work begins. Final payment shall be withheld until lien releases are received. Work shall be done between eight in the morning and six in the evening on weekdays, except where safety requires otherwise."
+    ],
+    [
+      "Applications Concerning %s",
+      "use",
+      "An application to install or keep %s shall be submitted on the Association's form. The architectural committee shall answer in writing within thirty days, giving reasons if it declines. An applicant whose request is declined may ask the Board to reconsider the decision at an open meeting. A decision shall be made in good faith and shall not be unreasonable, arbitrary or capricious."
+    ],
+    [
+      "Rules Governing %s",
+      "use",
+      "Rules concerning %s may be adopted or changed only after the text of the proposal and a statement of its purpose have been given to the Members at least twenty-eight days beforehand. The Board shall consider the comments received before deciding. Notice of the Rule as adopted shall follow within fifteen days."
+    ]
+  ],
+  "bylaws": [
+    [
+      "Duties of the %s",
+      "officer",
+      "The %s shall perform the duties usual to that position and any others assigned in writing. A person serving in that position shall turn over all books, records, keys and passwords of the Association within ten days after leaving it. No one shall receive compensation for serving as a director, although reasonable expenses may be reimbursed on presentation of receipts."
+    ],
+    [
+      "Removal or Resignation of the %s",
+      "officer",
+      "The %s may resign at any time by written notice to the Association, effective on receipt unless a later date is stated. A vacancy shall be filled for the unexpired portion of the term in the same manner as the original selection. Removal does not affect any right the person may have under a written contract with the Association."
+    ],
+    [
+      "Records Kept by the %s",
+      "officer",
+      "Records kept by the %s belong to the Association and shall be retained for the periods the law requires. Members may inspect and copy Association records at reasonable times on written request, subject to the redaction of private information and to payment of the direct cost of copying."
+    ],
+    [
+      "Signature of the %s",
+      "officer",
+      "A check or contract that requires the signature of the %s shall also bear the signature of one other authorized person. Transfers from reserve accounts require the signatures of two directors. No signature authority may be delegated to a person who has not been covered by the Association's fidelity insurance."
+    ]
+  ],
+  "fixed": {
+    "ccrs": [
+      [
+        "Annual Assessments",
+        "Assessments are levied against all Lots equally unless this Declaration states another method. Each Owner, by accepting a deed, agrees to pay them. An assessment is delinquent fifteen days after it is due, after which the Association may recover the reasonable cost of collection, a late charge, and interest, each within the limits set by law."
+      ],
+      [
+        "Amendment of Declaration",
+        "This Declaration may be amended by the approval of Owners holding more than fifty percent of the voting power of the Association. An amendment is effective when it has been approved, certified by an officer, and recorded in the county where the property lies."
+      ],
+      [
+        "Severability",
+        "If any provision of this Declaration is held invalid, the remaining provisions continue in effect. In the event of any inconsistency between this Declaration and the law, the law controls."
+      ]
+    ],
+    "bylaws": [
+      [
+        "Annual Meeting of Members",
+        "The annual meeting of the Members shall be held each year on a date in the second quarter fixed by the Board. Notice shall be given to each Member not less than ten nor more than ninety days before the meeting. Any Member may speak at a meeting of the Members within the reasonable time limit established by the Board."
+      ],
+      [
+        "Voting by Members",
+        "Elections of directors shall be by secret written ballot, supervised by an independent inspector of elections. Ballots shall be mailed or delivered to every Member at least thirty days before the deadline for voting. There shall be no voting by a show of hands on any matter for which the law requires a secret ballot."
+      ],
+      [
+        "Committees",
+        "The Board may appoint advisory committees of Members. A committee shall make recommendations only and shall not bind the Association. A committee whose members would make up a quorum of the Board shall not be formed."
+      ],
+      [
+        "Number and Term of Directors",
+        "The Association shall have five directors, each elected for a term of two years. Terms shall be staggered so that no more than three expire in any one year. A majority of the directors then in office is a quorum of the Board."
+      ]
+    ]
+  }
+}

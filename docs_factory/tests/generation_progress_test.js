@@ -470,6 +470,81 @@ async function run() {
     await attorneyScope.viewAttorneyReport('Guide', 'Guide.md');
     assert.equal(attorneyDialog, undefined);
     assert.equal(attorneyAlert.title, 'Selection Changed');
+    // Statute check: complete documents go to the AI provider only after the user agrees, and parts are reviewed one by one.
+    attorneyDocument = 'Guide.md';
+    const advisoryState = {done: new Set(), reviewed: [], reply: null};
+    const advisoryGroup = (key, label) => ({key, label, reviewed_at: advisoryState.done.has(key) ? '2026-12-22T10:00:00' : '',
+        sections: advisoryState.done.has(key) ? {['Code ' + key]: 'conflict'} : {}, not_applicable: []});
+    const advisoryDialogs = [];
+    let advisoryAnswer = 'run';
+    const advisoryScope = {
+        ...attorneyScope, window: {}, AbortController, console: {error() {}},
+        document: {getElementById: () => ({closest: () => 'progress-dialog', set textContent(_text) {}})},
+        showDialog: options => {
+            advisoryDialogs.push(options);
+            if (/Check Your Governing/.test(options.title)) {
+                if (advisoryAnswer !== 'cancel') advisoryScope.window._attorneyAdvisoryChoice = advisoryAnswer;
+                setImmediate(options.onClose);
+            }
+        },
+        closeDialog() {},
+        hoaFetch: async (_url, request) => {
+            if (request.body.get('action') === 'reviewGoverningDocumentsGroup') {
+                const key = request.body.get('statute_group');
+                advisoryState.reviewed.push(key);
+                if (advisoryState.reply) return advisoryState.reply(key);
+                advisoryState.done.add(key);
+                return {ok: true, status: 200, json: async () => ({success: true})};
+            }
+            return {ok: true, json: async () => ({
+                success: true, jurisdiction: 'California', generated_at: '2026-12-22', files_analyzed: 1,
+                analyzed_documents: ['Bylaws <1>.pdf'], unavailable_documents: [], topics_available: 0, topics_compared: [],
+                topics_missing: [], pattern_screening: true,
+                defects: [{severity: 'high', category: 'Same text', document: 'Bylaws.pdf', matched_text: 'closed  to OWNERS'},
+                    {severity: 'low', category: 'Old citation', document: 'Bylaws.pdf', matched_text: 'Section 1356'}],
+                advisory: {can_run: true, provider: 'Provider', groups: [advisoryGroup('a', 'Meetings'), advisoryGroup('b', 'Elections')],
+                    sources: {'Code a': {url: 'https://law.test/a', checked: '2026-12-22'}},
+                    findings: advisoryState.done.size ? [
+                        {document: 'Bylaws.pdf', location: '6.4', quote: 'Meetings are closed to Owners.', priority: 'high',
+                            points: [{section: 'Code a', also_sections: [], explanation: 'Members may attend.', priority: 'high'}]},
+                        {document: 'Bylaws.pdf', location: '', quote: 'A minor point.', priority: 'low',
+                            points: [{section: 'Code a', also_sections: [], explanation: 'Depends.', priority: 'low'}]}] : []}
+            })};
+        }
+    };
+    vm.runInNewContext(attorneyViewer, advisoryScope);
+    advisoryAnswer = 'cancel';
+    attorneyBlob = null;
+    await advisoryScope.viewAttorneyReport('Guide', 'Guide.md');
+    assert.deepEqual([advisoryState.reviewed.length, attorneyBlob], [0, null], 'declining sends nothing and shows nothing');
+    assert.match(advisoryDialogs[0].dialogMsg, /full text of these documents to our AI provider, Provider/);
+    assert.match(advisoryDialogs[0].dialogMsg, /Bylaws &lt;1&gt;\.pdf/);
+    assert.match(advisoryDialogs[0].dialogMsg, /attorney must review/);
+    advisoryAnswer = 'skip';
+    await advisoryScope.viewAttorneyReport('Guide', 'Guide.md');
+    assert.equal(advisoryState.reviewed.length, 0, 'viewing without the check sends nothing');
+    assert.match(await attorneyBlob.text(), /full statute check has not been completed/);
+    advisoryAnswer = 'run';
+    await advisoryScope.viewAttorneyReport('Guide', 'Guide.md');
+    assert.deepEqual(advisoryState.reviewed, ['a', 'b']);
+    const advisoryText = await attorneyBlob.text();
+    assert.ok(advisoryText.indexOf('Members may attend') < advisoryText.indexOf('Appendix A')
+        && advisoryText.indexOf('Depends.') > advisoryText.indexOf('Appendix A'), 'minor findings go to the appendix');
+    assert.match(advisoryText, /This is not legal advice/);
+    assert.doesNotMatch(advisoryText, /Same text/, 'a pattern match on text the check already reported is not repeated');
+    assert.match(advisoryText, /Old citation/);
+    assert.doesNotMatch(advisoryText, /This report is incomplete/);
+    advisoryDialogs.length = 0;
+    await advisoryScope.viewAttorneyReport('Guide', 'Guide.md');
+    assert.equal(advisoryState.reviewed.length, 2, 'a saved check is shown without asking or sending again');
+    assert.doesNotMatch(advisoryDialogs[0].title, /Check Your/);
+    advisoryState.done = new Set(['a']);
+    advisoryState.reviewed = [];
+    advisoryState.reply = () => ({ok: false, status: 429, json: async () => ({success: false, error: 'Daily limit reached.'})});
+    await advisoryScope.viewAttorneyReport('Guide', 'Guide.md');
+    assert.deepEqual(advisoryState.reviewed, ['b'], 'only the unfinished part is requested');
+    assert.match(await attorneyBlob.text(), /This report is incomplete.*Elections.*Daily limit reached/);
+
     assert.doesNotMatch(edit, /onclick="viewOptimizationReport\(\)"/, 'normal editor no longer offers the debugging report');
     assert.match(publish, /Attorney Report/);
 

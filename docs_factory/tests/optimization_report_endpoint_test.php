@@ -1,5 +1,7 @@
 <?php
 
+require_once dirname(__DIR__, 2) . '/vendor/autoload.php';
+
 $sandbox = sys_get_temp_dir() . '/hoa-report-test-' . bin2hex(random_bytes(8));
 $root = dirname(__DIR__, 2);
 mkdir($sandbox, 0700, true);
@@ -267,6 +269,20 @@ try {
     $check($status === 400, 'Normal screening must match the active workspace association.');
     [$status] = $post($attorneyRequest, '?login=0');
     $check($status === 403, 'Attorney reports require a signed-in user.');
+    $reviewRequest = ['action' => 'reviewGoverningDocumentsGroup', 'assn_ID' => $profile, 'statute_group' => 'meetings'];
+    [$status, $result] = $post($attorneyRequest, '?mode=normal');
+    $check(count($result['advisory']['groups'] ?? []) === 10 && $result['advisory']['can_run'] === false && $result['advisory']['findings'] === [],
+        'The California report must list the statute check and refuse to offer it while a document is unprocessed.');
+    [$status] = $post($reviewRequest, '?mode=normal');
+    $check($status === 422, 'An incomplete set of documents must never be sent for review.');
+    [$status, $result] = $post(array_replace($attorneyRequest, ['assn_ID' => $otherProfile]));
+    $check(!isset($result['advisory']), 'A state without released statute text must not offer the check.');
+    [$status] = $post(array_replace($reviewRequest, ['assn_ID' => $otherProfile]));
+    $check($status === 422, 'A state without released statute text must not run the check.');
+    [$status] = $post($reviewRequest, '?login=0');
+    $check($status === 403, 'The statute check requires a signed-in user.');
+    [$status] = $post($reviewRequest, '?mode=normal&association=different');
+    $check($status === 400, 'The statute check must match the active workspace association.');
     $ccrText = file_get_contents("$normalGoverning/CCRs.txt");
     file_put_contents("$normalGoverning/CCRs.analysis.json", json_encode([
         'source_file' => 'CCRs.txt', 'processed_at' => date('c'), 'bytes' => strlen($ccrText),
@@ -275,6 +291,21 @@ try {
     [$status, $result] = $post(['action' => 'runGoverningDocumentHealthCheck', 'assn_ID' => $profile], '?mode=normal');
     $check($status === 200 && ($result['success'] ?? false) && ($result['files_analyzed'] ?? 0) === 2
         && is_file("$normalGoverning/governing_doc_health.json"), 'A complete California health check remains available.');
+    [$status] = $post(array_replace($reviewRequest, ['statute_group' => 'unknown']), '?mode=normal');
+    $check($status === 422, 'An unknown statute group must be rejected.');
+    $law = \HOAKit\GoverningDocumentAdvisoryService::loadStatutes("$root/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/advisory_statutes.json");
+    $loaded = (new \HOAKit\GoverningDocumentHealthService('t', $normalGoverning, [['name' => 'none', 'patterns' => []]]))->currentDocuments()['documents'];
+    $citation = $law['groups']['meetings']['sections'][0]['citation'];
+    $key = (new ReflectionMethod(\HOAKit\GoverningDocumentAdvisoryService::class, 'resultKey'))->invoke(null, $law['groups']['meetings'], $loaded, '');
+    file_put_contents(dirname($normalGoverning) . '/' . \HOAKit\GoverningDocumentAdvisoryService::RESULTS_FILE, json_encode(['groups' => ['meetings' => [
+        'key' => $key, 'reviewed_at' => '2026-12-22T00:00:00+00:00', 'result' => ['success' => true, 'error' => '', 'sections' => [$citation => 'conflict'], 'sections_not_applicable' => [],
+            'findings' => [['section' => $citation, 'also_sections' => [], 'document' => 'Bylaws.txt', 'location' => '', 'quote' => 'The committee may adopt operating rules', 'explanation' => 'Test.', 'priority' => 'high']]],
+    ]]]));
+    [$status, $result] = $post($reviewRequest, '?mode=normal');
+    $check($status === 200 && $result['success'] && $result['from_saved'], 'A saved part must be returned without calling the AI.');
+    [$status, $result] = $post($attorneyRequest, '?mode=normal');
+    $check($result['advisory']['can_run'] && $result['advisory']['findings'][0]['points'][0]['section'] === $citation
+        && count(array_filter(array_column($result['advisory']['groups'], 'reviewed_at'))) === 1, 'The report must show saved findings and which parts remain.');
     file_put_contents("$normalGoverning/Bylaws.txt", 'Changed after extraction.');
     [$status, $result] = $post($attorneyRequest, '?mode=normal');
     $check($status === 200 && ($result['files_analyzed'] ?? -1) === 1

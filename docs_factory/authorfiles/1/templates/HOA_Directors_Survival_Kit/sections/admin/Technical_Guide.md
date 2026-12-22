@@ -603,6 +603,25 @@ The utility applies the same completeness rules as the extraction gate to every 
 
 Run it after any batch of extractions, before publishing for an association, and when investigating missing or truncated legal content. Remediate by re-extracting the reported topics through Create Documents, Test Topic/Subtopic, with force refresh enabled.
 
+### 10.7 Statute Check For The Attorney Report
+
+The Attorney Report can compare an association's complete governing documents with statute text. This is separate from the topic extraction described above, which sends short excerpts and exists to customize Adaptive Topics.
+
+* **Law.** Each state's text is in `jurisdictions/[country]/[state]/advisory_statutes.json`, grouped by subject. The check is offered only when that file exists and its `status` is `released`. It uses the statute's own words because an Adaptive Topic can omit or lag the law. A section limited to some association types lists them in `applies_to`.
+* **Engine.** `src/GoverningDocumentAdvisoryService.php` holds no state-specific rules. A finding is kept only if its quotation appears in a document and its section was supplied. A failed, truncated or incomplete reply is an error, never an empty result.
+* **Requests.** The browser asks for one group at a time through the `reviewGoverningDocumentsGroup` action, so progress is visible and an interruption costs at most one group.
+* **Saved results.** `governing_document_advisory.json` in the association's folder. Results are reused until the documents, statute text, association type or instructions change. The file quotes the documents, so the retention purge deletes it with them.
+* **Settings.** `AI_ADVISORY_MODEL` selects the model and defaults to the standard model. `AI_ADVISORY_DAILY_REQUESTS` limits paid requests for one association in 24 hours and defaults to 30, about three complete California checks.
+
+When a statute changes, update its text, `version` and `source_checked` in the state file, and correct any Adaptive Topic that describes it. Saved results that used the old text are then ignored.
+
+Before releasing a state, or after changing the instructions or model, measure it with synthetic documents:
+
+```bash
+php docs_factory/utilities/advisory_trial.php --jurisdiction=us/ca --subject=core          # free: older methods
+php docs_factory/utilities/advisory_trial.php --jurisdiction=us/ca --subject=core --run    # paid
+```
+
 ## Chapter 11: Source Qualification And The Jurisdiction Regime Model
 
 This chapter covers why a single "the statute for this topic in this state" slot is not sufficient, which association attributes change the answer, and the tooling that measures it. The findings here are measured, not assumed; the commands that produced them are listed in section 11.7 so they can be re-run.

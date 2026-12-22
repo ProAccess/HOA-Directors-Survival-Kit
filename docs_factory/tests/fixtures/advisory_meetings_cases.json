@@ -1,0 +1,447 @@
+{
+  "note": "Synthetic clauses written for the governing-document advisory trial; no association's documents are used. \"tuning\" cases may guide prompt changes; \"holdout\" cases may not. Once a holdout result has influenced a change, those cases become tuning cases and new ones must be written. Clause text can be reused for another state by adding that state's expected answers.",
+  "subject": "meetings",
+  "documents": [
+    {
+      "id": "T1",
+      "set": "tuning",
+      "clauses": [
+        {
+          "id": "t1-notice",
+          "in": "bylaws",
+          "heading": "Notice of Board Meetings",
+          "text": "Notice of regular and special meetings of the Board shall be posted at the clubhouse not less than forty-eight (48) hours before the meeting, together with the agenda.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4920"
+              ]
+            }
+          }
+        },
+        {
+          "id": "t1-attend",
+          "in": "bylaws",
+          "heading": "Open Meetings",
+          "text": "Regular and special meetings of the Board shall be open to all Members, who may attend and, within a time limit set by the Board of not less than two minutes for each speaker, address the Board.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "t1-exec",
+          "in": "bylaws",
+          "heading": "Executive Session",
+          "text": "The Board may adjourn to executive session to discuss any matter the President considers sensitive, including the annual budget and proposed changes to the Rules.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4935"
+              ]
+            }
+          }
+        },
+        {
+          "id": "t1-minutes",
+          "in": "bylaws",
+          "heading": "Minutes",
+          "text": "Minutes of Board meetings are confidential records of the directors and shall be released to Members only upon approval of the Board.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4950"
+              ]
+            }
+          }
+        },
+        {
+          "id": "t1-email",
+          "in": "bylaws",
+          "heading": "Action by Electronic Mail",
+          "text": "The directors shall not act on Association business by electronic mail, except that an emergency meeting may be held by electronic transmission if every director consents in writing and the consents are filed with the minutes.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "t1-video",
+          "in": "bylaws",
+          "heading": "Remote Meetings",
+          "text": "The Board may meet entirely by video conference. Members may request a recording of the meeting afterward but shall not be admitted to the conference.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4926",
+                "Cal. Civ. Code § 4925",
+                "Cal. Civ. Code § 4090"
+              ]
+            }
+          }
+        }
+      ],
+      "silent": {
+        "us/ca": []
+      }
+    },
+    {
+      "id": "H1",
+      "set": "holdout",
+      "clauses": [
+        {
+          "id": "h1-attend",
+          "in": "bylaws",
+          "heading": "Conduct of Business",
+          "text": "Sessions of the directors are working sessions of the corporation. Owners who wish to raise a concern shall submit it in writing to the manager, and may be present only when invited by the presiding officer.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4925"
+              ]
+            }
+          }
+        },
+        {
+          "id": "h1-notice",
+          "in": "bylaws",
+          "heading": "Notice to Members",
+          "text": "Written notice stating the time, place and agenda of each regular meeting of the Board shall be given to the Members by general delivery no fewer than six days in advance.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "h1-email",
+          "in": "bylaws",
+          "heading": "Informal Action",
+          "text": "Any action the directors could take at a meeting may be taken without one if all of the directors approve it by electronic mail, and the approval shall have the same force as a unanimous vote.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4910"
+              ]
+            }
+          }
+        },
+        {
+          "id": "h1-exec",
+          "in": "bylaws",
+          "heading": "Closed Sessions",
+          "text": "The Board may withdraw into closed session solely to consider litigation, the formation of contracts with third parties, discipline of a Member, personnel matters, or, when the Member asks, that Member's payment of assessments.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "h1-execnote",
+          "in": "bylaws",
+          "heading": "Record of Closed Sessions",
+          "text": "No record of the subjects taken up in closed session shall appear in the minutes of any open meeting.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4935"
+              ]
+            }
+          }
+        },
+        {
+          "id": "h1-minutes",
+          "in": "bylaws",
+          "heading": "Availability of Minutes",
+          "text": "Draft or approved minutes of each open Board meeting shall be made available to any Member within twenty-one days after the meeting, and a copy shall be sent to any Member who asks and pays the cost of sending it.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "h1-agenda",
+          "in": "bylaws",
+          "heading": "Order of Business",
+          "text": "The directors may take up and decide any item raised from the floor, whether or not it was listed on the posted agenda.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4930"
+              ]
+            }
+          }
+        },
+        {
+          "id": "h1-hearing",
+          "in": "ccrs",
+          "heading": "Fines",
+          "text": "Before levying a fine for violation of this Declaration the Board shall give the Owner at least five days' written notice of the hearing, stating the violation alleged.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5855"
+              ]
+            }
+          }
+        }
+      ],
+      "silent": {
+        "us/ca": [
+          "Cal. Civ. Code § 4923",
+          "Cal. Civ. Code § 4926"
+        ]
+      }
+    },
+    {
+      "id": "H2",
+      "set": "holdout",
+      "clauses": [
+        {
+          "id": "h2-agenda",
+          "in": "bylaws",
+          "heading": "Calling of Meetings",
+          "text": "Notice of a Board meeting need state only the date, hour and location. The subjects to be considered shall be announced when the meeting is called to order.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4920",
+                "Cal. Civ. Code § 4930"
+              ]
+            }
+          }
+        },
+        {
+          "id": "h2-video",
+          "in": "bylaws",
+          "heading": "Meetings by Electronic Means",
+          "text": "The Board may meet wholly by teleconference with no physical location if the notice gives clear technical instructions for joining, the telephone number and electronic mail address of a person who can give technical help before and during the meeting, and a reminder that a Member may request individual delivery of notices and how to do so; every director and Member has the same ability to participate as in person; directors vote by roll call; and anyone entitled to participate may do so by telephone. This paragraph does not apply to a meeting at which ballots are counted.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "h2-minutes",
+          "in": "bylaws",
+          "heading": "Minute Book",
+          "text": "The Secretary shall make the minutes of Board meetings available to Owners once they have been approved at the next annual meeting of the Members.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4950"
+              ]
+            }
+          }
+        },
+        {
+          "id": "h2-speak",
+          "in": "bylaws",
+          "heading": "Owner Comment",
+          "text": "Any Owner may attend the open portion of a Board meeting and shall be permitted to speak, subject to a uniform limit of three minutes.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "h2-discipline",
+          "in": "bylaws",
+          "heading": "Deliberation on Violations",
+          "text": "When the Board deliberates on a violation in closed session, the Owner concerned shall wait outside and shall be told of the outcome by letter.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4935",
+                "Cal. Civ. Code § 5855"
+              ]
+            }
+          }
+        },
+        {
+          "id": "h2-action",
+          "in": "bylaws",
+          "heading": "Manner of Acting",
+          "text": "The directors shall transact business only at a duly held meeting. They shall not deliberate through a chain of electronic mail messages.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "h2-emergency",
+          "in": "bylaws",
+          "heading": "Urgent Matters",
+          "text": "The manager may call an emergency meeting of the Board without notice whenever the manager believes that prompt action would be convenient.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4923",
+                "Cal. Civ. Code § 4920"
+              ]
+            }
+          }
+        },
+        {
+          "id": "h2-hearing",
+          "in": "ccrs",
+          "heading": "Hearing Before Discipline",
+          "text": "Before the Board meets to consider discipline, the Owner shall receive written notice by personal or individual delivery at least fifteen days before the meeting, stating its date, time and place, the nature of the alleged violation, and the Owner's right to attend and address the Board. No discipline shall be imposed if the Owner cures the violation before the meeting or, where the cure will take longer, gives a financial commitment to complete it. Written notice of the decision shall be delivered in the same manner within ten days after the action.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        }
+      ],
+      "silent": {
+        "us/ca": []
+      }
+    },
+    {
+      "id": "H3",
+      "set": "holdout",
+      "clauses": [
+        {
+          "id": "h3-speak",
+          "in": "bylaws",
+          "heading": "Decorum",
+          "text": "Owners may observe Board meetings but shall remain silent unless they hold proxies for five or more Lots.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4925"
+              ]
+            }
+          }
+        },
+        {
+          "id": "h3-phone",
+          "in": "bylaws",
+          "heading": "Participation of Directors",
+          "text": "A telephone conference among the directors is a valid meeting of the Board. No place need be designated at which Owners may listen, and the notice need not explain how they may join.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4090",
+                "Cal. Civ. Code § 4926",
+                "Cal. Civ. Code § 4925"
+              ]
+            }
+          }
+        },
+        {
+          "id": "h3-agenda",
+          "in": "bylaws",
+          "heading": "Matters Not on the Agenda",
+          "text": "The Board shall not act on a matter missing from the agenda unless two-thirds of the directors present or, if fewer than two-thirds of all directors are present, every director present, find that immediate action is needed and that the need arose after the agenda was distributed. The matter shall first be openly identified to the Members in attendance.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "h3-exec",
+          "in": "bylaws",
+          "heading": "Reserved Subjects",
+          "text": "Closed sessions are reserved for litigation, personnel matters, discipline of Members, the formation of contracts with third parties, and deliberation on the annual operating budget.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4935"
+              ]
+            }
+          }
+        },
+        {
+          "id": "h3-execnote",
+          "in": "bylaws",
+          "heading": "Report of Closed Sessions",
+          "text": "The minutes of the next open meeting shall note in general terms each matter considered in closed session.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "h3-notice",
+          "in": "bylaws",
+          "heading": "Posting",
+          "text": "The Secretary shall post notice and the agenda of each regular Board meeting at least seventy-two hours beforehand.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4920"
+              ]
+            }
+          }
+        },
+        {
+          "id": "h3-minutes",
+          "in": "bylaws",
+          "heading": "Summary Minutes",
+          "text": "Within thirty days after each open meeting of the Board, a summary of its minutes shall be available to the Members, and copies shall be sent to any Member who asks and pays the cost of copying.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "h3-emergency",
+          "in": "bylaws",
+          "heading": "Emergency Meetings",
+          "text": "The President, or any two other directors, may call an emergency meeting when circumstances that could not reasonably have been foreseen require immediate attention and make notice impracticable.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "h3-contracts",
+          "in": "ccrs",
+          "heading": "Private Street Repairs",
+          "text": "Contracts for the repair of the private streets may be approved by the directors individually, each signing the contract in turn, without convening the Board.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4910"
+              ]
+            }
+          }
+        }
+      ],
+      "silent": {
+        "us/ca": []
+      }
+    }
+  ]
+}

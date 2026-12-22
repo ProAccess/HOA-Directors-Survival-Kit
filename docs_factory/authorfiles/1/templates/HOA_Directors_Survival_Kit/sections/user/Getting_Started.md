@@ -49,20 +49,32 @@ To change an image, place the cursor in its Markdown and select the image toolba
 
 Use **Publish** to create your Word® document. Both HTLM (web) and PDF formats also are available. Open the published file and check it as a reader would: confirm the content, page breaks, headings, tables, links, and any images. Fix problems in the editable document and publish it again.
 
-Select **Attorney Report** beside the document to review and download potential
-issues for your attorney. The report uses available saved comparisons between
-your governing documents and Adaptive Topics for the state in your saved
-profile. Create the document with **AI Enhance** enabled to
-prepare those comparisons. The report identifies topics without a current
-comparison and documents that need processing; it cannot reuse comparisons
-when an uploaded governing document is unavailable or changed. California
-reports also include a separate preliminary pattern screening. Older saved
-results may be marked unverified when their conflict-analysis outcome was not
-recorded.
+Select **Attorney Report** beside the document to review and download possible
+conflicts to discuss with your attorney. What it contains depends on your state.
 
-These comparisons are not exhaustive, do not review your draft, and do not
-establish compliance. Have your attorney verify each finding and the current
-law, and review the draft and governing documents together.
+**California.** The report compares your complete CC&Rs and Bylaws with selected
+state statutes. The first time, a message explains that the full text of those
+documents will be sent to our AI provider. Nothing is sent unless you select **Run
+Check**. The check takes about four minutes, so keep the page open. If you select
+**Stop**, the finished parts are kept and you can continue later.
+
+Results are saved. Opening the report again does not repeat the check unless your
+documents, your association type, or the statutes we use have changed. An
+association can run about three complete checks in 24 hours. The most serious
+findings come first, less certain ones are in Appendix A, and Appendix B lists every
+statute that was checked. Every uploaded governing document must be processed before
+the check can run.
+
+**Other states.** The report shows saved comparisons between your governing
+documents and the Adaptive Topics for your state. Create the document with **AI
+Enhance** enabled to prepare them. The report lists topics without a current
+comparison and documents that still need processing. Older results may be marked
+unverified.
+
+The report is not legal advice. AI can miss serious conflicts and can flag
+provisions that are lawful, and an empty report does not mean your documents comply.
+Have your attorney verify each finding against current law, and review the draft and
+governing documents together.
 
 Keep the reviewed version clearly identified so the board can distinguish it from earlier drafts. Follow your association's normal review and approval process and **ensure your attorney has reviewed and approved your document before distributing or relying upon it.**
 

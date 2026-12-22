@@ -47,7 +47,7 @@ final class AiUsageAudit
     public static function start(string $endpoint, string $model, string $feature): int
     {
         if (!in_array($endpoint, ['messages', 'models'], true)) throw new \InvalidArgumentException('Unsupported audit endpoint.');
-        $feature = in_array($feature, ['provider_client', 'provider_probe', 'governing_documents', 'legal_maintenance', 'source_discovery', 'source_reader'], true)
+        $feature = in_array($feature, ['provider_client', 'provider_probe', 'governing_documents', 'governing_advisory', 'legal_maintenance', 'source_discovery', 'source_reader'], true)
             ? $feature : 'provider_client';
         $uid = PHP_SAPI === 'cli' ? null : (int)($_SESSION['uid'] ?? 0);
         $stmt = self::query(
@@ -89,6 +89,7 @@ final class AiUsageAudit
     {
         $features = [
             'GovdocModifiedService.php' => 'governing_documents',
+            'GoverningDocumentAdvisoryService.php' => 'governing_advisory',
             'legal_maint.php' => 'legal_maintenance',
             'source_discovery.php' => 'source_discovery',
             'ai_excerpt.php' => 'source_reader',

@@ -96,6 +96,22 @@ class GoverningDocumentHealthService
     }
 
     /**
+     * Complete text of every governing document whose extraction is current; the rest are named, not skipped silently.
+     *
+     * @return array{documents: array<int,array{name:string,text:string}>, unavailable: string[]}
+     */
+    public function currentDocuments(): array
+    {
+        $this->unavailableDocuments = [];
+        $documents = array_map(
+            static fn(array $doc): array => ['name' => $doc['name'], 'text' => $doc['text']],
+            $this->loadGoverningDocuments(true)
+        );
+        usort($documents, static fn($a, $b) => strcmp($a['name'], $b['name']));
+        return ['documents' => $documents, 'unavailable' => $this->unavailableDocuments];
+    }
+
+    /**
      * Load defect categories from a JSON file.
      */
     public static function loadCategoriesFromFile(string $categoriesPath): array

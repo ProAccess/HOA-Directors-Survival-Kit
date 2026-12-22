@@ -154,6 +154,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'processGoverningDocument', 'getGoverningDocsStatus', 'prepareGovdocModifiedTopics',
         'cancelGovdocExtraction', 'getGovdocExtractionProgress',
         'runGoverningDocumentHealthCheck', 'getGoverningDocumentHealthSummary', 'getAttorneyGoverningReport',
+        'reviewGoverningDocumentsGroup',
     ], true) || ($action === 'uploadFile' && trim(str_replace('\\', '/', (string)$pathFile), '/') === 'governing_docs');
     if (hoaIsAuthorMode() && $governingRequest) {
         try {
@@ -2788,7 +2789,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'extraction_report_path'     => $extractionReportPath,
         ]);
         exit;
-    } elseif ($action === 'getAttorneyGoverningReport' || $action === 'runGoverningDocumentHealthCheck') {
+    } elseif (in_array($action, ['getAttorneyGoverningReport', 'runGoverningDocumentHealthCheck', 'reviewGoverningDocumentsGroup'], true)) {
         header('Content-Type: application/json');
         if (empty($_SESSION['login'])) {
             http_response_code(403);
@@ -2829,6 +2830,59 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($country !== 'us' || $jurisdictionLabel === '') {
             http_response_code(422);
             echo json_encode(['error' => 'Select a valid United States state in the saved profile.']);
+            exit;
+        }
+        $advisoryPath = APP_ROOT . "/docs_factory/gendocs/legal_packages/jurisdictions/{$jurisdiction}/advisory_statutes.json";
+        $advisoryLaw = is_file($advisoryPath) ? \HOAKit\GoverningDocumentAdvisoryService::loadStatutes($advisoryPath) : [];
+        if (($advisoryLaw['status'] ?? '') !== 'released') {
+            $advisoryLaw = [];
+        }
+        $associationType = $profile['assn_type']['value'] ?? $profile['assn_type'] ?? '';
+        $associationType = is_string($associationType) ? trim($associationType) : '';
+        if ($action === 'reviewGoverningDocumentsGroup') {
+            // One statute group for each request: the browser shows progress between them, and a dropped connection
+            // costs at most one group. The session lock is released so the rest of the app stays usable meanwhile.
+            session_write_close();
+            @set_time_limit(0);
+            ignore_user_abort(true);
+            $groupKey = (string)($_POST['statute_group'] ?? '');
+            $group = $advisoryLaw['groups'][$groupKey] ?? null;
+            if (!is_array($group)) {
+                http_response_code(422);
+                echo json_encode(['success' => false, 'error' => 'This check is not available for the selected profile.']);
+                exit;
+            }
+            $associationRoot = rtrim(getAssociationStorageRootFromDocumentsBase($rel_pages_base_dir), '/');
+            if (is_link($associationRoot . '/governing_docs')) {
+                http_response_code(403);
+                echo json_encode(['success' => false, 'error' => 'The governing-document folder cannot be a symbolic link.']);
+                exit;
+            }
+            try {
+                $loaded = (new \HOAKit\GoverningDocumentHealthService((string)$assn_ID, $associationRoot . '/governing_docs', [['name' => 'none', 'patterns' => []]]))->currentDocuments();
+                if ($loaded['unavailable'] || !$loaded['documents']) {
+                    http_response_code(422);
+                    echo json_encode(['success' => false, 'error' => 'Upload and process every governing document before running this check.']);
+                    exit;
+                }
+                $advisory = new \HOAKit\GoverningDocumentAdvisoryService(makeConfiguredAiClient($ai_advisory_model, $governing_advisory_policy['timeout_secs']));
+                $review = $advisory->reviewOnce($associationRoot, $groupKey, $group, $loaded['documents'], $associationType, false, $governing_advisory_policy['daily_requests']);
+            } catch (\Throwable $error) {
+                error_log('Governing-document advisory failed: ' . $error->getMessage());
+                http_response_code(500);
+                echo json_encode(['success' => false, 'error' => 'The check could not be completed.']);
+                exit;
+            }
+            if (!$review['success']) {
+                error_log("Governing-document advisory {$groupKey}: {$review['error']}");
+                http_response_code(empty($review['limit_reached']) ? 502 : 429);
+            }
+            echo json_encode([
+                'success' => $review['success'],
+                'group' => $groupKey,
+                'from_saved' => $review['from_saved'],
+                'error' => $review['success'] ? '' : (empty($review['limit_reached']) ? 'The AI service did not return a usable result.' : $review['error']),
+            ]);
             exit;
         }
         if (!$attorneyReport && $jurisdiction !== 'us/ca') {
@@ -2876,6 +2930,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $result['topics_compared'] = $comparison['topics_compared'];
                 $result['topics_missing'] = $comparison['topics_missing'];
                 $result['pattern_screening'] = $jurisdiction === 'us/ca';
+                if ($advisoryLaw) {
+                    $result['advisory'] = buildAttorneyAdvisory($advisoryLaw, $service, dirname($govDocsDir), $associationType);
+                }
             }
         } catch (\Throwable $error) {
             error_log('Governing-document screening failed: ' . $error->getMessage());
@@ -5511,6 +5568,37 @@ function isGoverningPrimaryDocFilename(string $filename): bool
 }
 
 /**
+ * The saved statute check for the Attorney Report, without calling the AI: which groups have a result that still answers
+ * for these documents and this law, which are missing, and the findings merged by passage.
+ */
+function buildAttorneyAdvisory(array $law, \HOAKit\GoverningDocumentHealthService $health, string $associationRoot, string $associationType): array
+{
+    $loaded = $health->currentDocuments();
+    $advisory = ['can_run' => $loaded['documents'] && !$loaded['unavailable'], 'provider' => ucfirst(getConfiguredAiProvider()),
+        'groups' => [], 'findings' => [], 'sources' => []];
+    $reviews = [];
+    foreach ($law['groups'] as $key => $group) {
+        $saved = $advisory['can_run']
+            ? \HOAKit\GoverningDocumentAdvisoryService::savedResult($associationRoot, $key, $group, $loaded['documents'], $associationType) : null;
+        $advisory['groups'][] = [
+            'key' => $key,
+            'label' => (string)$group['label'],
+            'reviewed_at' => $saved['reviewed_at'] ?? '',
+            'sections' => (object)($saved['sections'] ?? []),
+            'not_applicable' => $saved['sections_not_applicable'] ?? [],
+        ];
+        if ($saved !== null) {
+            $reviews[$key] = $saved;
+        }
+        foreach ($group['sections'] as $section) {
+            $advisory['sources'][$section['citation']] = ['url' => $section['source_url'], 'checked' => $section['source_checked']];
+        }
+    }
+    $advisory['findings'] = \HOAKit\GoverningDocumentAdvisoryService::mergeFindings($reviews, $loaded['documents']);
+    return $advisory;
+}
+
+/**
  * Purge expired governing docs and their .analysis.json sidecars.
  */
 function runGoverningDocsRetentionPurge(string $relPagesBaseDir, string $govDirRelative = 'governing_docs/'): array
@@ -5585,6 +5673,7 @@ function runGoverningDocsRetentionPurge(string $relPagesBaseDir, string $govDirR
     $result['purged_files'] = $purgedFiles;
 
     if ($purgedDocCount > 0) {
+        \HOAKit\GoverningDocumentAdvisoryService::forgetResults(dirname($govDirFullPath));
         $marker = [
             'purged_at' => date('c'),
             'purged_count' => $purgedDocCount,
