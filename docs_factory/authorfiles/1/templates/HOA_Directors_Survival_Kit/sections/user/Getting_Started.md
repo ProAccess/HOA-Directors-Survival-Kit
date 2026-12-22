@@ -29,15 +29,13 @@ Treat the profile as shared source information for all customized documents crea
 
 ### 2. Create a document
 
-Open **Create Documents** and review the available templates. Usually you can click an example icon on the left to view an example for a fictitious HOA.
+Open **Create Documents** and review the available templates. When a PDF example is available, click its icon on the left to view an example for a fictitious HOA.
 
 Over the next four-to-six minutes, the app creates a document customized for your association.
 
 ### 3. Review and edit the document
 
 Open the document in **Edit Documents**. Here you can edit your document as you wish. 
-
-When available, **Optimization Report** shows how the most recently created document was assembled and optimized. Download the report before reloading the page if you want to share it with your attorney. It describes the generated draft, not later edits.
 
 Confirm that names, dates, roles, and other association details are correct. Check that the document reflects the board's current decisions and remove or revise anything that does not apply.
 
@@ -50,6 +48,21 @@ To change an image, place the cursor in its Markdown and select the image toolba
 ### 4. Publish and check the result
 
 Use **Publish** to create your Word® document. Both HTLM (web) and PDF formats also are available. Open the published file and check it as a reader would: confirm the content, page breaks, headings, tables, links, and any images. Fix problems in the editable document and publish it again.
+
+Select **Attorney Report** beside the document to review and download potential
+issues for your attorney. The report uses available saved comparisons between
+your governing documents and Adaptive Topics for the state in your saved
+profile. Create the document with **AI Enhance** enabled to
+prepare those comparisons. The report identifies topics without a current
+comparison and documents that need processing; it cannot reuse comparisons
+when an uploaded governing document is unavailable or changed. California
+reports also include a separate preliminary pattern screening. Older saved
+results may be marked unverified when their conflict-analysis outcome was not
+recorded.
+
+These comparisons are not exhaustive, do not review your draft, and do not
+establish compliance. Have your attorney verify each finding and the current
+law, and review the draft and governing documents together.
 
 Keep the reviewed version clearly identified so the board can distinguish it from earlier drafts. Follow your association's normal review and approval process and **ensure your attorney has reviewed and approved your document before distributing or relying upon it.**
 

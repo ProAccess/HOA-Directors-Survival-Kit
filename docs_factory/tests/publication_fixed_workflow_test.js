@@ -23,7 +23,7 @@ let ready = true;
 let moved = 0;
 const context = vm.createContext({
     console, document: { querySelector: () => row, getElementById: () => button },
-    $: () => ({ attr() {} }), setFormatLabel() {},
+    $: () => ({ attr() { return this; }, tooltip() { return this; } }), setFormatLabel() {},
     requestFixedPublicationReadiness: async () => ({ ready, customized: false, reason: 'Missing PDF' }),
     HOAAuthorPublication: { remember() {} }, savePublicationSelection() {},
     isTemplateValidated() { throw new Error('Fixed publication must not run expression validation.'); },
@@ -76,6 +76,43 @@ async function main() {
     context.applyPublicationAvailableFormats(row, { customized: true });
     assert.equal(render.hidden, false, 'Switching back restores generation controls.');
     assert.equal(fixed.hidden, true);
+    vm.runInContext(section('    async function checkTemplateFiles(', '    /**'), context);
+    context.getModeAwareFileListParams = () => ({ assn_ID: '1', pathFile: 'Guide' });
+    context.getCurrentModeForStorage = () => 'author';
+    context.FormData = FormData;
+    let files = [{ name: 'Guide.pdf', isDir: false }];
+    context.hoaFetch = async () => ({ ok: true, json: async () => ({ files }) });
+    await context.updatePackagePublishButtonState('guide');
+    assert.equal(button.disabled, false, 'PDF alone enables packaging for a customized publication.');
+    files = [{ name: 'Guide.html', isDir: false }];
+    await context.updatePackagePublishButtonState('guide');
+    assert.equal(button.disabled, true, 'HTML alone does not enable packaging.');
+    context.hoaFetch = async () => ({ ok: false, json: async () => ({ error: 'Listing failed' }) });
+    await assert.rejects(context.checkTemplateFiles('Guide', 'Guide'), /Listing failed/);
+    await context.updatePackagePublishButtonState('guide');
+    assert.equal(button.disabled, true, 'A failed file check cannot enable packaging.');
+    vm.runInContext(section('    async function moveToPackagePublish(', '    /**'), context);
+    vm.runInContext(section('    async function generateMissingVersions(', '    /**'), context);
+    const savedMove = context.moveToPackagePublish;
+    let proceeded = 0, missing = 0, generated;
+    context.getLastPublicationSelection = () => ({ publicationName: 'Guide', selectedMdFile: 'Guide/Guide.md' });
+    context.proceedToPackagePublish = () => { proceeded++; };
+    context.showMissingFilesDialog = async () => { missing++; };
+    context.pubDoc = async (...args) => { generated = args; };
+    context.hoaFetch = async () => ({ ok: true, json: async () => ({ files }) });
+    files = [{ name: 'Guide.pdf', isDir: false }];
+    await savedMove();
+    assert.equal(proceeded, 1, 'PDF alone opens the packaging destination.');
+    files = [{ name: 'Guide.html', isDir: false }];
+    await savedMove();
+    assert.equal(missing, 1, 'An HTML-only publication prompts for a PDF.');
+    context.hoaFetch = async () => ({ ok: false, json: async () => ({ error: 'Listing failed' }) });
+    await savedMove();
+    assert.equal(proceeded, 1, 'A file listing error does not enter packaging.');
+    assert.match(context.alertMessage, /Unable to verify the PDF/);
+    await context.generateMissingVersions({ publicationName: 'Guide', selectedMdFile: 'Guide/Guide.md' });
+    assert.equal(generated[2], 'pdf', 'The missing-example workflow generates only PDF.');
+    context.moveToPackagePublish = async () => { moved++; };
     context.applyPublicationAvailableFormats(row, { customized: true, customize: false });
     await context.packageAndPublishTemplate('Guide', 'Guide.md');
     assert.equal(moved, 2, 'Non-customized conversion does not require expression validation.');

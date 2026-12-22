@@ -7,13 +7,14 @@ $router = <<<'PHP'
 <?php
 session_start();
 $_SESSION = [
-    'login' => true, 'is_author' => true, 'author_id' => '47', 'uid' => '47',
+    'login' => ($_GET['login'] ?? '1') === '1', 'is_author' => true, 'author_id' => '47', 'uid' => '47',
     'user_type' => ($_GET['admin'] ?? '1') === '1' ? 1 : 0,
 ];
 session_write_close();
 $_SERVER['HTTP_X_HOA_MODE'] = $_GET['mode'] ?? 'author';
 $_SERVER['HTTP_X_HOA_CONTEXT'] = '1';
 $_SERVER['HTTP_X_HOA_ACCOUNT'] = '47';
+$_SERVER['HTTP_X_HOA_ASSOCIATION'] = $_GET['association'] ?? ($_POST['assn_ID'] ?? '');
 $_SERVER['SCRIPT_FILENAME'] = getenv('HOA_TEST_ROOT') . '/docs_factory/utilities/file_functions.php';
 require getenv('HOA_TEST_ROOT') . '/docs_factory/config.php';
 $path_userfiles = getenv('HOA_TEST_SANDBOX') . '/userfiles/';
@@ -39,6 +40,83 @@ mkdir("$sandbox/authorfiles/47/test_profile_inputs/$profile/documents/Linked", 0
 symlink("$sandbox/outside", "$sandbox/authorfiles/47/test_profile_inputs/$profile/documents/Linked/reports");
 mkdir("$sandbox/authorfiles/47/test_profile_inputs/$profile/documents/OtherGuide", 0700, true);
 symlink($reports, "$sandbox/authorfiles/47/test_profile_inputs/$profile/documents/OtherGuide/reports");
+$profileDir = "$sandbox/authorfiles/47/test_profiles";
+mkdir($profileDir, 0700, true);
+$profileData = ['country' => ['value' => 'us'], 'state_abbr' => ['value' => 'CA']];
+file_put_contents("$profileDir/Profile_$profile.json", json_encode($profileData));
+file_put_contents("$profileDir/Profile_$otherProfile.json", json_encode([
+    'country' => ['value' => 'us'], 'state_abbr' => ['value' => 'FL'],
+]));
+$canadianProfile = '123456789014TESTCC';
+file_put_contents("$profileDir/Profile_$canadianProfile.json", json_encode([
+    'country' => ['value' => 'ca'], 'state_abbr' => ['value' => 'CA'],
+]));
+$emptyProfile = '123456789015TESTDD';
+file_put_contents("$profileDir/Profile_$emptyProfile.json", json_encode([
+    'country' => ['value' => 'us'], 'state_abbr' => ['value' => 'FL'],
+]));
+$governing = "$sandbox/authorfiles/47/test_profile_inputs/$profile/governing_docs";
+$normalGoverning = "$sandbox/userfiles/$profile/governing_docs";
+mkdir($governing, 0700, true);
+mkdir($normalGoverning, 0700, true);
+file_put_contents("$sandbox/userfiles/$profile/Profile_$profile.json", json_encode($profileData));
+foreach ([$governing, $normalGoverning] as $folder) {
+    $text = 'The committee may adopt operating rules for the association.';
+    file_put_contents("$folder/Bylaws.txt", $text);
+    file_put_contents("$folder/Bylaws.analysis.json", json_encode([
+        'source_file' => 'Bylaws.txt', 'processed_at' => date('c'), 'bytes' => strlen($text),
+        'chunks' => [['text' => $text]],
+    ]));
+    file_put_contents("$folder/CCRs.txt", 'No processed extraction exists.');
+}
+$flRoot = "$sandbox/authorfiles/47/test_profile_inputs/$otherProfile";
+$flGoverning = "$flRoot/governing_docs";
+mkdir($flGoverning, 0700, true);
+mkdir("$flRoot/Govdoc_Modified", 0700, true);
+$flText = 'Board meetings require one day of notice.';
+file_put_contents("$flGoverning/Bylaws.txt", $flText);
+file_put_contents("$flGoverning/Bylaws.analysis.json", json_encode([
+    'source_file' => 'Bylaws.txt', 'processed_at' => date('c'), 'bytes' => strlen($flText),
+    'chunks' => [['text' => $flText]],
+]));
+$flTopic = 'meetings/notice_requirement';
+$flLegal = "$sandbox/authorfiles/47/legal_packages/jurisdictions/us/fl";
+mkdir("$flLegal/meetings", 0700, true);
+$flTopicFile = "$flLegal/$flTopic.md";
+file_put_contents($flTopicFile, 'Synthetic Florida guidance.');
+file_put_contents("$flLegal/rules.json", json_encode(['sources' => [
+    ['admission_status' => 'admitted', 'topic_discovery' => [$flTopic => ['admission_status' => 'admitted', 'verification' => [
+        'citation_claimed' => 'Example FL section', 'verified_url' => 'https://example.test/statute',
+        'verified_at' => '2026-01-01', 'sections_not_on_page' => [],
+    ]]]],
+    ['admission_status' => 'rejected', 'topic_discovery' => [$flTopic => ['admission_status' => 'admitted', 'verification' => [
+        'citation_claimed' => 'Rejected citation', 'verified_url' => 'https://example.test/rejected',
+        'verified_at' => '2026-01-01',
+    ]]]],
+]]));
+$flDocHash = hash('sha256', json_encode(['Bylaws.txt' => hash_file('sha256', "$flGoverning/Bylaws.txt")],
+    JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+$flCache = [
+    'topic_key' => $flTopic, 'jurisdiction_key' => 'us/fl',
+    'base_hash' => hash_file('sha256', $flTopicFile), 'govdoc_hash' => $flDocHash,
+    'updated_at' => date('c'),
+    'conflicts' => [['source' => 'Bylaws Section 2', 'text' => $flText,
+        'reason' => 'Compare the notice period with the applicable state requirements.']],
+];
+$flCache['attorney_conflicts'] = $flCache['conflicts'];
+file_put_contents("$flRoot/Govdoc_Modified/topic_result_cache.json", json_encode(['test' => $flCache]));
+$normalFlRoot = "$sandbox/userfiles/$otherProfile";
+mkdir("$normalFlRoot/governing_docs", 0700, true);
+mkdir("$normalFlRoot/Govdoc_Modified", 0700, true);
+file_put_contents("$normalFlRoot/Profile_$otherProfile.json", json_encode([
+    'country' => ['value' => 'us'], 'state_abbr' => ['value' => 'FL'],
+]));
+file_put_contents("$normalFlRoot/governing_docs/Bylaws.txt", $flText);
+file_put_contents("$normalFlRoot/governing_docs/Bylaws.analysis.json", json_encode([
+    'source_file' => 'Bylaws.txt', 'processed_at' => date('c'), 'bytes' => strlen($flText),
+    'chunks' => [['text' => $flText]],
+]));
+file_put_contents("$normalFlRoot/Govdoc_Modified/topic_result_cache.json", json_encode(['test' => $flCache]));
 
 $socket = stream_socket_server('tcp://127.0.0.1:0', $errno, $error);
 if (!$socket) throw new RuntimeException("Cannot allocate test port: $error");
@@ -112,7 +190,97 @@ try {
     [$status, $result] = $post(['action' => 'readDocumentReport', 'assn_ID' => $profile,
         'pathFile' => 'Guide/reports/Report_Composition-older.md']);
     $check($status === 200 && ($result['content'] ?? '') === 'Older report', 'Explicit report reads must still work.');
-    echo "$checks optimization report endpoint checks passed\n";
+    $attorneyRequest = ['action' => 'getAttorneyGoverningReport', 'assn_ID' => $profile];
+    foreach (['author', 'normal'] as $mode) {
+        [$status, $result] = $post($attorneyRequest, '?mode=' . $mode);
+        $check($status === 200 && ($result['jurisdiction'] ?? '') === 'California'
+            && ($result['analyzed_documents'] ?? []) === ['Bylaws.txt']
+            && ($result['unavailable_documents'] ?? []) === ['CCRs.txt']
+            && ($result['defects'][0]['severity'] ?? '') === 'high'
+            && ($result['topics_compared'] ?? null) === []
+            && ($result['pattern_screening'] ?? false)
+            && !isset($result['report_content']), "$mode attorney screening must show findings and unavailable sources only.");
+    }
+    $check(!is_file("$governing/governing_doc_health.json") && !is_file("$normalGoverning/governing_doc_health.json"),
+        'Viewing an attorney report must not overwrite saved health results.');
+    [$status, $result] = $post(array_replace($attorneyRequest, ['assn_ID' => $otherProfile]));
+    $check($status === 200 && ($result['jurisdiction'] ?? '') === 'Florida'
+        && empty($result['pattern_screening']) && ($result['topics_available'] ?? 0) > 0
+        && ($result['topics_compared'][0]['topic'] ?? '') === $flTopic
+        && ($result['topics_compared'][0]['outcome'] ?? '') === 'recorded'
+        && ($result['topics_compared'][0]['authorities'][0]['citation'] ?? '') === 'Example FL section'
+        && count($result['topics_compared'][0]['authorities'] ?? []) === 1
+        && ($result['defects'][0]['matched_text'] ?? '') === $flText
+        && ($result['defects'][0]['severity'] ?? '') === 'unclassified',
+        'A Florida report must show matching state-topic comparisons, not California rules.');
+    [$status, $result] = $post(array_replace($attorneyRequest, ['assn_ID' => $otherProfile]),
+        '?mode=normal&association=' . $otherProfile);
+    $check($status === 200 && ($result['jurisdiction'] ?? '') === 'Florida'
+        && ($result['topics_compared'][0]['outcome'] ?? '') === 'recorded',
+        'The state-specific report must work with a normal-mode association.');
+    $legacyCache = $flCache;
+    unset($legacyCache['attorney_conflicts']);
+    file_put_contents("$flRoot/Govdoc_Modified/topic_result_cache.json", json_encode(['test' => $legacyCache]));
+    [$status, $result] = $post(array_replace($attorneyRequest, ['assn_ID' => $otherProfile]));
+    $check($status === 200 && ($result['topics_compared'][0]['outcome'] ?? '') === 'unverified',
+        'Older cached results must not claim a verified conflict-analysis outcome.');
+    $wrongStateCache = $flCache;
+    $wrongStateCache['jurisdiction_key'] = 'us/ca';
+    file_put_contents("$flRoot/Govdoc_Modified/topic_result_cache.json", json_encode(['test' => $wrongStateCache]));
+    [$status, $result] = $post(array_replace($attorneyRequest, ['assn_ID' => $otherProfile]));
+    $check($status === 200 && ($result['topics_compared'] ?? null) === [] && ($result['defects'] ?? null) === [],
+        'Comparisons from another state must not be reported.');
+    file_put_contents("$flRoot/Govdoc_Modified/topic_result_cache.json", json_encode(['test' => $flCache]));
+    touch("$flGoverning/Bylaws.analysis.json", time() + 10);
+    [$status, $result] = $post(array_replace($attorneyRequest, ['assn_ID' => $otherProfile]));
+    $check($status === 200 && ($result['topics_compared'] ?? null) === [],
+        'A newer extracted document must invalidate an older comparison.');
+    touch("$flGoverning/Bylaws.analysis.json", time());
+    file_put_contents($flTopicFile, 'Changed Florida guidance.');
+    [$status, $result] = $post(array_replace($attorneyRequest, ['assn_ID' => $otherProfile]));
+    $check($status === 200 && ($result['topics_compared'] ?? null) === [],
+        'A changed Adaptive Topic must invalidate the prior comparison.');
+    file_put_contents($flTopicFile, 'Synthetic Florida guidance.');
+    file_put_contents("$flGoverning/CCRs.txt", 'An unprocessed document.');
+    [$status, $result] = $post(array_replace($attorneyRequest, ['assn_ID' => $otherProfile]));
+    $check($status === 200 && ($result['topics_compared'] ?? null) === []
+        && ($result['unavailable_documents'] ?? []) === ['CCRs.txt'],
+        'An unavailable document must prevent reuse of an incomplete comparison.');
+    unlink("$flGoverning/CCRs.txt");
+    file_put_contents("$flGoverning/Bylaws.txt", 'The document has changed.');
+    [$status, $result] = $post(array_replace($attorneyRequest, ['assn_ID' => $otherProfile]));
+    $check($status === 200 && ($result['topics_compared'] ?? null) === []
+        && in_array('Bylaws.txt', $result['unavailable_documents'] ?? [], true),
+        'Changed documents must invalidate saved comparisons.');
+    [$status] = $post(array_replace($attorneyRequest, ['assn_ID' => $canadianProfile]));
+    $check($status === 422, 'California screening rules must not run for a Canadian profile.');
+    [$status, $result] = $post(array_replace($attorneyRequest, ['assn_ID' => $emptyProfile]));
+    $check($status === 200 && ($result['jurisdiction'] ?? '') === 'Florida'
+        && ($result['files_analyzed'] ?? -1) === 0 && ($result['topics_compared'] ?? null) === [],
+        'An association without governing documents must receive an explicitly incomplete report.');
+    [$status] = $post(['action' => 'runGoverningDocumentHealthCheck', 'assn_ID' => $otherProfile]);
+    $check($status === 422, 'The automatic health check must also reject the wrong jurisdiction.');
+    [$status] = $post(['action' => 'runGoverningDocumentHealthCheck', 'assn_ID' => $profile], '?mode=normal');
+    $check($status === 422 && !is_file("$normalGoverning/governing_doc_health.json"),
+        'The automatic health check must not save an incomplete scan.');
+    [$status] = $post($attorneyRequest, '?mode=normal&association=different');
+    $check($status === 400, 'Normal screening must match the active workspace association.');
+    [$status] = $post($attorneyRequest, '?login=0');
+    $check($status === 403, 'Attorney reports require a signed-in user.');
+    $ccrText = file_get_contents("$normalGoverning/CCRs.txt");
+    file_put_contents("$normalGoverning/CCRs.analysis.json", json_encode([
+        'source_file' => 'CCRs.txt', 'processed_at' => date('c'), 'bytes' => strlen($ccrText),
+        'chunks' => [['text' => $ccrText]],
+    ]));
+    [$status, $result] = $post(['action' => 'runGoverningDocumentHealthCheck', 'assn_ID' => $profile], '?mode=normal');
+    $check($status === 200 && ($result['success'] ?? false) && ($result['files_analyzed'] ?? 0) === 2
+        && is_file("$normalGoverning/governing_doc_health.json"), 'A complete California health check remains available.');
+    file_put_contents("$normalGoverning/Bylaws.txt", 'Changed after extraction.');
+    [$status, $result] = $post($attorneyRequest, '?mode=normal');
+    $check($status === 200 && ($result['files_analyzed'] ?? -1) === 1
+        && in_array('Bylaws.txt', $result['unavailable_documents'] ?? [], true),
+        'Stale analysis must be reported as unavailable, not as a clean scan.');
+    echo "$checks optimization and attorney report endpoint checks passed\n";
 } finally {
     proc_terminate($server);
     proc_close($server);

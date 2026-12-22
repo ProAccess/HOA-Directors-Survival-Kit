@@ -1360,7 +1360,7 @@ $publish_config = [
         ],
         'examples_folder' => [             // Files to move into examples/ folder
             'folder_name' => 'examples',   // Target folder name
-            'source_extensions' => ['html', 'pdf'],  // File types to move from root
+            'source_extensions' => ['pdf'],  // PDF examples to copy from the template root
             'purpose' => 'Allow normal users to view example document outputs'
         ],
         'scan_method' => 'non_recursive',  // Scan only root level to avoid package recursion

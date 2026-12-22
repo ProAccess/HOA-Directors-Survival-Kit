@@ -83,6 +83,7 @@ async function run() {
     vm.runInNewContext(ticker, scope);
     const stop = scope.startCompositionFinalizeTicker('', 'id', 'folder', 'run');
     const pending = tick();
+    delete scope.window._publishStartTimedStatus;
     stop();
     finishRequest({ step: 1 });
     await pending;
@@ -134,6 +135,7 @@ async function run() {
     let publishTick;
     const publishMessages = [];
     const publishScope = {
+        window: {},
         templateRowId: 'row', Date: { now: () => now },
         showProcessingStatusInTemplateRow: (_id, message) => publishMessages.push(message),
         setInterval: callback => { publishTick = callback; return 1; },
@@ -150,7 +152,15 @@ async function run() {
     publishTick();
     assert.match(publishMessages.at(-1), /Assembling\.\.\. \(2s\)/);
     assert.doesNotMatch(publishMessages.at(-1), /button/, 'old action is cleared on phase change');
+    const newerPublishStatus = () => {};
+    publishScope.window._publishStartTimedStatus = newerPublishStatus;
     publishScope.stopStatus();
+    assert.equal(publishScope.window._publishStartTimedStatus, newerPublishStatus,
+        'an older publish cannot remove a newer publish callback');
+    const messageCount = publishMessages.length;
+    publishScope.setStatus('Stale callback');
+    publishTick();
+    assert.equal(publishMessages.length, messageCount, 'stopped publish callbacks cannot restart or update the timer');
 
     const statusRouteNodes = {
         pubGenErrMsg: { innerHTML: '', style: {} },
@@ -391,6 +401,78 @@ async function run() {
     assert.equal(reportResultScope.window._compositionResult.report_relpath,
         'Directors_Handbook/reports/Report_Composition-run.md');
 
+    const attorneyViewer = section(publish, '    async function viewAttorneyReport(pubName, selectedDocument) {',
+        '    /** Displays the latest composition report');
+    let attorneyDialog, attorneyAlert, attorneyRequest, attorneyBlob, attorneyAuthorMode = false;
+    let attorneyProfile = {filename: 'Profile_123456789012TESTAA.json'};
+    let attorneyDocument = 'Guide.md';
+    const attorneyScope = {
+        fields: {assn_ID: {value: 'association'}}, FormData, Blob, Date,
+        isCurrentlyInAuthorMode: () => attorneyAuthorMode,
+        getSelectedTestProfile: () => attorneyProfile,
+        extractAssociationIdFromProfileFilename: filename => filename.replace(/^Profile_/, '').replace(/\.json$/, ''),
+        getSelectedRootMdFileForTemplate: () => attorneyDocument,
+        escapeHtml: text => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'),
+        URL: {createObjectURL: blob => { attorneyBlob = blob; return 'blob:attorney'; }, revokeObjectURL() {}},
+        showDialog: options => { attorneyDialog = options; },
+        showAlert: options => { attorneyAlert = options; },
+        FILE_UTILS_URL: '/files', console,
+        hoaFetch: async (_url, request) => {
+            attorneyRequest = request.body;
+            return {ok: true, json: async () => ({
+                success: true, jurisdiction: 'California', generated_at: '2026-01-01', files_analyzed: 1,
+                analyzed_documents: ['Bylaws.txt'], unavailable_documents: ['CCRs.txt'],
+                topics_available: 2, topics_compared: [{topic: 'meetings/notice', date: '2026-01-01', outcome: 'unverified'}],
+                topics_missing: ['election/notice'],
+                pattern_screening: true,
+                defects: [{severity: 'high', category: 'Potential issue', document: 'Bylaws.txt',
+                    statute_reference: 'Reference', matched_text: '<unsafe>'}]
+            })};
+        }
+    };
+    vm.runInNewContext(attorneyViewer, attorneyScope);
+    await attorneyScope.viewAttorneyReport('Guide', 'Guide.md');
+    assert.equal(attorneyRequest.get('action'), 'getAttorneyGoverningReport');
+    assert.equal(attorneyRequest.get('assn_ID'), 'association');
+    const attorneyText = await attorneyBlob.text();
+    assert.match(attorneyText, /\[HIGH\] Potential issue/);
+    assert.match(attorneyText, /Documents without current extracted text: CCRs\.txt/);
+    assert.match(attorneyText, /State-specific Adaptive Topics with saved results: 1 of 2/);
+    assert.match(attorneyText, /outcome unverified/);
+    assert.match(attorneyText, /Topics without a usable saved result: election\/notice/);
+    assert.match(attorneyText, /not a legal opinion/);
+    assert.match(attorneyText, /&lt;unsafe&gt;/);
+    assert.doesNotMatch(attorneyText, /optimization|harmoniz/i);
+    assert.match(attorneyDialog.title, /Attorney Report/);
+    attorneyAuthorMode = true;
+    await attorneyScope.viewAttorneyReport('Guide', 'Guide.md');
+    assert.equal(attorneyRequest.get('assn_ID'), '123456789012TESTAA');
+    assert.match(await attorneyBlob.text(), /author test profile/);
+    attorneyAuthorMode = false;
+    attorneyScope.hoaFetch = async () => ({ok: true, json: async () => ({
+        success: true, jurisdiction: 'California', generated_at: '2026-01-01', files_analyzed: 0, analyzed_documents: [],
+        unavailable_documents: ['Bylaws.txt'], defects: [], topics_available: 1, topics_compared: [],
+        topics_missing: ['election/notice'], pattern_screening: true
+    })});
+    await attorneyScope.viewAttorneyReport('Guide', 'Guide.md');
+    assert.match(await attorneyBlob.text(), /No governing documents could be screened/);
+    assert.match(await attorneyBlob.text(), /No current saved comparisons are available/);
+    attorneyDialog = undefined;
+    attorneyScope.hoaFetch = async () => ({ok: true, json: async () => ({success: true})});
+    await attorneyScope.viewAttorneyReport('Guide', 'Guide.md');
+    assert.equal(attorneyDialog, undefined);
+    assert.equal(attorneyAlert.title, 'Attorney Report Unavailable');
+    attorneyDialog = undefined;
+    attorneyScope.hoaFetch = async () => {
+        attorneyDocument = 'Other.md';
+        return {ok: true, json: async () => ({success: true})};
+    };
+    await attorneyScope.viewAttorneyReport('Guide', 'Guide.md');
+    assert.equal(attorneyDialog, undefined);
+    assert.equal(attorneyAlert.title, 'Selection Changed');
+    assert.doesNotMatch(edit, /onclick="viewOptimizationReport\(\)"/, 'normal editor no longer offers the debugging report');
+    assert.match(publish, /Attorney Report/);
+
     const reportViewer = section(publish, '    async function viewOptimizationReport(pubName) {',
         '    /**\n     * Publish a template');
     let reportDialog, reportAlert, reportRequest, revokedUrl, reportAuthorMode = false;
@@ -423,17 +505,7 @@ async function run() {
     };
     vm.runInNewContext(reportViewer, reportScope);
     await reportScope.viewOptimizationReport();
-    assert.equal(reportRequest, undefined, 'normal reports do not open the admin-only report reader');
-    assert.match(reportDialog.title, /Directors Handbook/);
-    assert.match(reportDialog.dialogMsg, /download="Report_Composition-run\.md"/);
-    assert.match(reportDialog.dialogMsg, /&lt;review&gt;/);
-    reportDialog.onClose();
-    assert.equal(revokedUrl, 'blob:report');
-    reportDialog = undefined;
-    reportScope.window._compositionResult.report_is_author_mode = true;
-    await reportScope.viewOptimizationReport();
-    assert.equal(reportDialog, undefined, 'normal mode cannot display an author test report');
-    assert.equal(reportAlert.title, 'No Optimization Report Yet');
+    assert.equal(reportRequest, undefined, 'normal mode cannot access the optimization viewer');
     reportAuthorMode = true;
     reportScope.CURRENT_USER_IS_ADMIN = true;
     reportScope.window._compositionResult = null;
@@ -443,6 +515,8 @@ async function run() {
     assert.equal(reportRequest.get('latest_optimization_report'), '1');
     assert.match(reportDialog.dialogMsg, /# Author report/);
     assert.match(reportDialog.dialogMsg, /download="Report_Composition-latest\.md"/);
+    reportDialog.onClose();
+    assert.equal(revokedUrl, 'blob:report');
     reportRequest = undefined;
     selectedReportProfile = null;
     await reportScope.viewOptimizationReport('Test Guide');

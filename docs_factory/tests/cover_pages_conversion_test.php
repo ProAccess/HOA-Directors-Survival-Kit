@@ -3,16 +3,17 @@
 // Run the actual conversion endpoint in isolated CLI sessions and publication folders.
 $root = dirname(__DIR__, 2);
 $name = 'cover_pages_validation_' . bin2hex(random_bytes(8));
-$dir = $root . '/docs_factory/authorfiles/1/templates/' . $name;
-$normalRoot = $root . '/docs_factory/userfiles/' . $name;
+$sandbox = sys_get_temp_dir() . '/' . $name;
+$authorRoot = $sandbox . '/authorfiles/';
+$userRoot = $sandbox . '/userfiles/';
+$dir = $authorRoot . '1/templates/' . $name;
+$normalRoot = $userRoot . $name;
 $normalDir = $normalRoot . '/documents/' . $name;
-$sessionDir = sys_get_temp_dir() . '/' . $name;
+$sessionDir = $sandbox . '/sessions';
+$tempDir = $sandbox . '/tmp';
 $legalTopic = 'fixture/' . $name;
 require_once $root . '/vendor/autoload.php';
-mkdir($dir);
-mkdir($dir . '/cover');
-mkdir($dir . '/css-md');
-mkdir($sessionDir);
+if (!mkdir($sandbox, 0700)) throw new RuntimeException('Cannot create conversion test workspace.');
 
 function checkConversion(bool $condition, string $message): void
 {
@@ -24,7 +25,7 @@ function convertFixture(string $format = 'pdf', ?string $rBinary = null, bool $a
     string $input = 'Fixture.Rmd', bool $legalOptimization = false, bool $forceRebuild = false,
     ?array $runtimeCoverPatches = null): array
 {
-    global $root, $name, $sessionDir;
+    global $root, $name, $sessionDir, $authorRoot, $userRoot, $tempDir;
     $post = ['assn_ID' => $authorMode ? '1' : $name, 'markdownFile' => "$name/$input",
         'format' => $format, 'isAuthorMode' => $authorMode ? 'true' : 'false',
         'legal_optimization' => $legalOptimization ? 'true' : 'false',
@@ -37,10 +38,14 @@ function convertFixture(string $format = 'pdf', ?string $rBinary = null, bool $a
         . '$_SESSION = ["login"=>true, "uid"=>1, "author_id"=>"1", "is_author"=>true, "is_author_mode"=>true]; session_write_close();'
         . '$_SERVER["REQUEST_METHOD"]="POST"; $_SERVER["HTTP_HOST"]="proaccess:8890";'
         . '$_POST=' . var_export($post, true) . ';'
-        . 'chdir(' . var_export($root . '/docs_factory/utilities', true) . '); include "convert_md.php";';
+        . 'chdir(' . var_export($root . '/docs_factory/utilities', true) . ');'
+        . 'include "../config.php";'
+        . '$path_authorfiles=' . var_export($authorRoot, true) . ';'
+        . '$path_userfiles=' . var_export($userRoot, true) . ';'
+        . 'include "convert_md.php";';
     $stderr = tmpfile();
-    $env = null;
-    if ($rBinary !== null) $env = array_merge(getenv(), ['R_BIN' => $rBinary]);
+    $env = array_merge(getenv(), ['TMPDIR' => $tempDir]);
+    if ($rBinary !== null) $env['R_BIN'] = $rBinary;
     $process = proc_open([PHP_BINARY, '-r', $bootstrap],
         [0 => ['pipe', 'r'], 1 => ['pipe', 'w'], 2 => $stderr], $pipes, $root, $env);
     if (!is_resource($process)) throw new RuntimeException('Cannot start converter.');
@@ -106,6 +111,12 @@ function checkWordPalette(ZipArchive $zip, string $dark, string $medium): void
 }
 
 try {
+    foreach ([$dir . '/cover', $dir . '/css-md', $sessionDir, $tempDir] as $folder) {
+        if (!mkdir($folder, 0700, true)) throw new RuntimeException('Cannot create test directory: ' . $folder);
+    }
+    if (!symlink($root . '/docs_factory/gendocs', $sandbox . '/gendocs')) {
+        throw new RuntimeException('Cannot link conversion test resources.');
+    }
     foreach (['front' => 'FRONT GRAPHIC', 'back' => 'BACK GRAPHIC'] as $side => $label) {
         file_put_contents("$dir/cover/$side.svg",
             '<svg xmlns="http://www.w3.org/2000/svg" width="612pt" height="792pt" viewBox="0 0 612 792">'
@@ -275,7 +286,8 @@ try {
     checkConversion(!$failed['success'], 'body render failure is reported rather than serving an old output');
     checkConversion(file_get_contents("$dir/Fixture.pdf") === $before, 'body render failure preserves the previous published PDF');
     $result = convertFixture();
-    checkConversion($result['success'], 'actual R/LaTeX body plus two graphic pages succeeds: ' . $result['message']);
+    checkConversion($result['success'], 'actual R/LaTeX body plus two graphic pages succeeds: '
+        . $result['message'] . ($result['success'] ? '' : "\n" . implode("\n", $result['debug_output'] ?? [])));
     checkConversion(pdfPages("$dir/Fixture.pdf") === 3, 'actual body conversion produces Front Back Body with exactly three pages');
     $text = shell_exec('pdftotext ' . escapeshellarg("$dir/Fixture.pdf") . ' -');
     checkConversion(strpos($text, 'FRONT GRAPHIC') < strpos($text, 'BACK GRAPHIC')
@@ -341,29 +353,14 @@ try {
         if (is_file($zonePath)) unlink($zonePath);
         unlink($metaPath);
     }
-    $preparationDir = \HOAKit\PublicationPreparationCache::directoryForStorageRoot(
-        $root . '/docs_factory/authorfiles/1/templates'
+    $entries = new RecursiveIteratorIterator(
+        new RecursiveDirectoryIterator($sandbox, FilesystemIterator::SKIP_DOTS),
+        RecursiveIteratorIterator::CHILD_FIRST
     );
-    $optimizedRecord = $preparationDir . '/' . hash('sha256', "optimized:$name/Legal Fixture.Rmd") . '.json';
-    if (is_file($optimizedRecord)) unlink($optimizedRecord);
-    foreach ([$dir, $normalDir] as $fixtureDir) {
-        if (!is_dir($fixtureDir)) continue;
-        $entries = new RecursiveIteratorIterator(
-            new RecursiveDirectoryIterator($fixtureDir, FilesystemIterator::SKIP_DOTS),
-            RecursiveIteratorIterator::CHILD_FIRST
-        );
-        foreach ($entries as $entry) {
-            $entry->isDir() && !$entry->isLink() ? rmdir($entry->getPathname()) : unlink($entry->getPathname());
-        }
-        rmdir($fixtureDir);
+    foreach ($entries as $entry) {
+        $removed = $entry->isDir() && !$entry->isLink()
+            ? rmdir($entry->getPathname()) : unlink($entry->getPathname());
+        if (!$removed) throw new RuntimeException('Cannot remove test fixture: ' . $entry->getPathname());
     }
-    foreach (["$normalRoot/documents", $normalRoot] as $folder) {
-        if (!is_dir($folder)) continue;
-        if (is_file("$folder/.DS_Store")) unlink("$folder/.DS_Store");
-        rmdir($folder);
-    }
-    foreach (new DirectoryIterator($sessionDir) as $entry) {
-        if ($entry->isFile()) unlink($entry->getPathname());
-    }
-    rmdir($sessionDir);
+    if (!rmdir($sandbox)) throw new RuntimeException('Cannot remove conversion test workspace: ' . $sandbox);
 }

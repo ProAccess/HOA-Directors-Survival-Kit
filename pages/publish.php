@@ -214,7 +214,6 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             }
             target.append(anchor);
         };
-        if (result.has_html) link('Preview HTML', 'html', false);
         if (result.available_formats.includes('pdf')) link('Preview PDF', 'pdf', false);
         result.available_formats.forEach(format => link('Download ' + (format === 'pdf' ? 'PDF' : 'Word'), format, true));
         return result;
@@ -3433,6 +3432,11 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                                 <span class="author-mode-text">🧪 Test Publish</span>
                                 <span class="normal-mode-text">📄 Publish</span>
                             </button>
+                            <button class="dialog-button" style="padding: 4px; font-size: 12px; width: 100%; box-sizing: border-box; margin: 0 0 8px 0; display: block;"
+                                    onclick="viewAttorneyReport('${pubName}', getSelectedRootMdFileForTemplate('${pubName}', '${rootMdFile}'))"
+                                    title="Screen the selected profile's governing documents for potential issues to discuss with the association's attorney.">
+                                Attorney Report
+                            </button>
                             ${CURRENT_USER_IS_ADMIN ? `
                             <button class="dialog-button author-mode-text" style="padding: 4px; font-size: 12px; width: 100%; box-sizing: border-box; margin: 0 0 8px 0; display: block;"
                                     onclick="viewOptimizationReport('${pubName}')"
@@ -3463,7 +3467,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                                 id="package_${templateId}" disabled
                                 data-toggle="tooltip"
                                 data-placement="bottom"
-                                data-original-title="Once you have successfully Test Published for both the HTML and PDF formats, this button will be enabled">
+                                data-original-title="Once you have successfully Test Published a PDF, this button will be enabled">
                             📦 Publish…
                         </button>
                         <button class="dialog-button button-default author-mode-text author-unpublish" style="padding: 8px; font-size: 13px; flex: 1; min-width: 0; background: #28a745; color: white; box-sizing: border-box; margin: 0; border: 1px solid transparent;" type="button" disabled
@@ -3666,7 +3670,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 
             updatePublishButtonState(); // Update Publish button state after loading publications
 
-            // Check for HTML/PDF files and enable Package & Publish buttons
+            // Check for the PDF example and enable Package & Publish buttons
             await updateAllPackagePublishButtonStates();
 
             // Check for format-specific files and enable Preview/Download buttons
@@ -4976,6 +4980,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         let statusStartedAt = null;
         let statusBaseMessage = '';
         let statusActionHtml = '';
+        let statusActive = true;
         const updatePubDocStatus = (message) => {
             if (!templateRowId) return;
             showProcessingStatusInTemplateRow(
@@ -4985,6 +4990,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             );
         };
         const stopTimedStatus = () => {
+            statusActive = false;
             if (statusTimerHandle) {
                 clearInterval(statusTimerHandle);
                 statusTimerHandle = null;
@@ -4992,14 +4998,19 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             statusStartedAt = null;
             statusBaseMessage = '';
             statusActionHtml = '';
+            if (window._publishStartTimedStatus === startTimedStatus) {
+                delete window._publishStartTimedStatus;
+            }
         };
         const startTimedStatus = (baseMessage, actionHtml = '') => {
+            if (!statusActive) return;
             statusBaseMessage = baseMessage;
             statusActionHtml = actionHtml;
             if (statusStartedAt === null) {
                 statusStartedAt = Date.now();
             }
             const updateElapsedStatus = () => {
+                if (!statusActive) return;
                 const elapsedSecs = Math.max(0, Math.floor((Date.now() - statusStartedAt) / 1000));
                 updatePubDocStatus(`${statusBaseMessage} (${elapsedSecs}s)${statusActionHtml}`);
             };
@@ -5332,6 +5343,8 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 errMsgEl.innerHTML += `<b>Publishing failed: ${escapeHtml(error.message)}</b><br>`;
             }
             throw error;
+        } finally {
+            stopTimedStatus();
         }
     } // End of pubDoc function
 
@@ -9588,7 +9601,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             return;
         }
 
-        // Check for required HTML and PDF files
+        // Check for the required PDF example.
         // Extract template folder name from the markdown file path
         let templateFolder = selectedTemplate.publicationName;
 
@@ -9612,21 +9625,10 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         });
 
         try {
-            const [hasHtml, hasPdf] = await checkTemplateFiles(templateFolder, baseFilename);
-
-            console.log(`📄 File check results: HTML=${hasHtml}, PDF=${hasPdf}`);
-
-            if (!hasHtml && !hasPdf) {
-                // Neither file exists
-                await showMissingFilesDialog('both', templateFolder, baseFilename, selectedTemplate);
-            } else if (!hasHtml) {
-                // Only HTML missing
-                await showMissingFilesDialog('html', templateFolder, baseFilename, selectedTemplate);
-            } else if (!hasPdf) {
-                // Only PDF missing
-                await showMissingFilesDialog('pdf', templateFolder, baseFilename, selectedTemplate);
+            const hasPdf = await checkTemplateFiles(templateFolder, baseFilename);
+            if (!hasPdf) {
+                await showMissingFilesDialog(selectedTemplate);
             } else {
-                // Both files exist - proceed to Package & Publish
                 proceedToPackagePublish();
             }
 
@@ -9638,14 +9640,12 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             }
 
             console.error("Error checking for required files:", error);
-            // On error, ask user if they want to proceed anyway
-            showAlert("Unable to verify required files. The Package & Publish process may fail if HTML and PDF versions haven't been created.", "File Check Warning", "warning");
-            proceedToPackagePublish(); // Allow user to proceed despite error
+            showAlert("Unable to verify the PDF example. Please try again.", "File Check Warning", "warning");
         }
     }
 
     /**
-     * Check if HTML and PDF files exist for a template
+     * Check if the PDF example exists for a template
      */
     async function checkTemplateFiles(templateFolder, baseFilename) {
         const {
@@ -9678,86 +9678,31 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         console.log(`📋 File list result:`, result);
 
         // file_functions.php returns {files: []} on success or {error: "..."} on failure
-        if (result.error || !result.files || !Array.isArray(result.files)) {
-            console.warn(`⚠️ Failed to get file list:`, result.error || 'No files array in response');
-            return [false, false];
+        if (!response.ok || result.error || !Array.isArray(result.files)) {
+            throw new Error(result.error || 'Unable to list template files.');
         }
 
-        const htmlFile = `${baseFilename}.html`;
         const pdfFile = `${baseFilename}.pdf`;
-
-        console.log(`🔍 Looking for files:`, {
-            htmlFile: htmlFile,
-            pdfFile: pdfFile,
-            htmlFileLength: htmlFile.length,
-            pdfFileLength: pdfFile.length
-        });
-
-        const hasHtml = result.files.some(file => {
-            const matches = file.name === htmlFile && !file.isDir;
-            if (file.name.includes('.html')) {
-                console.log(`🔍 HTML file comparison:`, {
-                    fileName: file.name,
-                    fileNameLength: file.name.length,
-                    expectedName: htmlFile,
-                    expectedLength: htmlFile.length,
-                    matches: matches,
-                    isDir: file.isDir
-                });
-            }
-            return matches;
-        });
-
-        const hasPdf = result.files.some(file => {
-            const matches = file.name === pdfFile && !file.isDir;
-            if (file.name.includes('.pdf')) {
-                console.log(`🔍 PDF file comparison:`, {
-                    fileName: file.name,
-                    fileNameLength: file.name.length,
-                    expectedName: pdfFile,
-                    expectedLength: pdfFile.length,
-                    matches: matches,
-                    isDir: file.isDir
-                });
-            }
-            return matches;
-        });
-
-        console.log(`📄 File check results:`, {
-            htmlFile,
-            hasHtml,
-            pdfFile,
-            hasPdf,
-            availableFiles: result.files.map(f => f.name)
-        });
-
-        return [hasHtml, hasPdf];
+        return result.files.some(file => file.name === pdfFile && !file.isDir);
     }
 
     /**
-     * Show dialog when required HTML/PDF files are missing
+     * Show dialog when the required PDF example is missing
      */
-    async function showMissingFilesDialog(missing, templateFolder, baseFilename, selectedTemplate) {
-        let message;
-        if (missing === 'both') {
-            message = `<p>Recent 'html' and 'pdf' versions of this template must be Test Published before packaging and publishing this template. I cannot find either of these files.</p><p>Would you like me to create the missing versions?</p>`;
-        } else if (missing === 'html') {
-            message = `<p>Recent 'html' and 'pdf' versions of this template must be Test Published before packaging and publishing this template. I can only find the PDF version.</p><p>Would you like me to create the missing HTML version?</p>`;
-        } else {
-            message = `<p>Recent 'html' and 'pdf' versions of this template must be Test Published before packaging and publishing this template. I can only find the HTML version.</p><p>Would you like me to create the missing PDF version?</p>`;
-        }
+    async function showMissingFilesDialog(selectedTemplate) {
+        const message = `<p>A PDF version of this template must be Test Published before packaging. Would you like to create it now?</p>`;
 
         return new Promise((resolve, reject) => {
             window.tempGenerateMissing = async function(event) {
                 closeDialog(event);
                 try {
-                    await generateMissingVersions(missing, selectedTemplate);
+                    await generateMissingVersions(selectedTemplate);
                     // Files generated successfully - now proceed to Package & Publish
                     proceedToPackagePublish();
                     resolve();
                 } catch (err) {
                     console.error('Failed to generate missing files:', err);
-                    showAlert(`Failed to generate missing files: ${err.message}`, 'Generation Error', 'error');
+                    showAlert(`Failed to generate the PDF: ${err.message}`, 'Generation Error', 'error');
                     reject(err);
                 } finally {
                     delete window.tempGenerateMissing;
@@ -9774,7 +9719,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 
             showDialog({
                 modal: true,
-                title: 'Missing Required Files',
+                title: 'Missing PDF Example',
                 dialogMsg: message,
                 buttons: [{
                     class: "dialog-button",
@@ -9782,7 +9727,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     onClick: "tempCancelGenerate(event)"
                 }, {
                     class: "dialog-button button-primary",
-                    text: "Yes, Create Missing Files",
+                    text: "Yes, Create PDF",
                     onClick: "tempGenerateMissing(event)"
                 }]
             });
@@ -9790,32 +9735,12 @@ if (empty($_SESSION['author_catalog_csrf'])) {
     }
 
     /**
-     * Generate missing HTML and/or PDF versions
+     * Generate the missing PDF example
      */
-    async function generateMissingVersions(missing, selectedTemplate) {
-        console.log(`📄 Generating missing ${missing} version(s)`);
-
-        const formats = missing === 'both' ? ['html', 'pdf'] : [missing];
-
-        for (const format of formats) {
-            console.log(`🔄 Converting to ${format.toUpperCase()}...`);
-
-            // Update the selected format and save
-            selectedTemplate.formatKey = format;
-            savePublicationSelection(selectedTemplate);
-
-            // Trigger conversion without showing preview
-            try {
-                await pubDoc(selectedTemplate.publicationName, selectedTemplate.selectedMdFile, format);
-                console.log(`✅ ${format.toUpperCase()} conversion completed`);
-            } catch (error) {
-                console.error(`❌ ${format.toUpperCase()} conversion failed:`, error);
-                throw new Error(`Failed to generate ${format.toUpperCase()} version: ${error.message}`);
-            }
-        }
-
-        console.log('✅ All required files generated successfully');
-        // Return successfully - let the caller decide whether to navigate
+    async function generateMissingVersions(selectedTemplate) {
+        selectedTemplate.formatKey = 'pdf';
+        savePublicationSelection(selectedTemplate);
+        await pubDoc(selectedTemplate.publicationName, selectedTemplate.selectedMdFile, 'pdf');
     }
 
     /**
@@ -17096,82 +17021,179 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         }
     }
 
-    /** Displays the latest report for an author template or the current normal-mode creation. */
+    async function viewAttorneyReport(pubName, selectedDocument) {
+        const authorMode = isCurrentlyInAuthorMode();
+        const profile = authorMode ? getSelectedTestProfile() : null;
+        const assnId = authorMode
+            ? (profile && extractAssociationIdFromProfileFilename(profile.filename))
+            : fields?.assn_ID?.value;
+        if (!assnId) {
+            showAlert({ title: 'Select a Profile', message: 'Select and save the profile for this report first.' });
+            return;
+        }
+        try {
+            const data = new FormData();
+            data.append('action', 'getAttorneyGoverningReport');
+            data.append('assn_ID', assnId);
+            const response = await hoaFetch(FILE_UTILS_URL, { method: 'POST', body: data });
+            const result = await response.json();
+            if (isCurrentlyInAuthorMode() !== authorMode
+                || (authorMode ? getSelectedTestProfile()?.filename !== profile.filename : fields?.assn_ID?.value !== assnId)
+                || getSelectedRootMdFileForTemplate(pubName, selectedDocument) !== selectedDocument) {
+                showAlert({ title: 'Selection Changed', message: 'Select the document and profile again to view the report.' });
+                return;
+            }
+            if (!response.ok || !result.success) throw new Error(result.error || 'The screening could not be completed.');
+            if (!Array.isArray(result.analyzed_documents) || !Array.isArray(result.unavailable_documents)
+                || !Array.isArray(result.defects) || result.files_analyzed !== result.analyzed_documents.length
+                || !Array.isArray(result.topics_compared) || !Array.isArray(result.topics_missing)
+                || !Number.isInteger(result.topics_available)
+                || typeof result.pattern_screening !== 'boolean'
+                || typeof result.jurisdiction !== 'string' || !result.jurisdiction
+                || typeof result.generated_at !== 'string' || !result.generated_at) {
+                throw new Error('The screening returned an incomplete report.');
+            }
+            const safe = value => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;').replace(/[\r\n]+/g, ' ').replace(/([\\`*_{}\[\]#])/g, '\\$1');
+            const analyzed = result.analyzed_documents;
+            const unavailable = result.unavailable_documents;
+            const severityOrder = { high: 3, medium: 2, low: 1 };
+            const defects = [...result.defects].sort((a, b) =>
+                (severityOrder[String(b.severity || '').toLowerCase()] || 0)
+                - (severityOrder[String(a.severity || '').toLowerCase()] || 0));
+            const lines = [
+                '# Attorney Report: Potential Governing-Document Issues',
+                '',
+                `- Selected draft: ${safe(selectedDocument || pubName)}`,
+                `- Profile: ${safe(assnId)}${authorMode ? ' (author test profile)' : ''}`,
+                `- Report date: ${safe(result.generated_at)}`,
+                `- Jurisdiction: ${safe(result.jurisdiction)}`,
+                `- Documents with current extracted text: ${analyzed.length ? analyzed.map(safe).join(', ') : 'None'}`,
+                `- Documents without current extracted text: ${unavailable.length ? unavailable.map(safe).join(', ') : 'None identified'}`,
+                `- State-specific Adaptive Topics with saved results: ${result.topics_compared.length} of ${result.topics_available}`,
+                `- Additional California pattern screening: ${result.pattern_screening ? 'Yes' : 'No'}`,
+                '',
+                'This preliminary report is not a legal opinion, a comprehensive statutory comparison, or a review of the selected draft. It does not compare the CC&Rs with the Bylaws. Saved results use AI and state-specific Adaptive Topic guidance, not the full statutes; they may cover only selected passages of the documents and may not evaluate every profile-dependent condition. Older results marked unverified do not establish that the conflict analysis succeeded. The guidance and its cited authorities may have changed. Severity labels on pattern findings reflect preset rules, not verified legal conclusions. Check every source, quotation, finding, and current law with the association attorney.',
+                '',
+                '## State-specific topics with saved results',
+                ''
+            ];
+            if (result.topics_compared.length) {
+                result.topics_compared.forEach(item => {
+                    lines.push(`- ${safe(item.topic)} — ${safe(item.date)} (${item.outcome === 'recorded' ? 'conflict result recorded' : 'outcome unverified'})`);
+                    if (Array.isArray(item.authorities) && item.authorities.length) {
+                        item.authorities.forEach(source => lines.push(
+                            `  - Related source to verify: ${safe(source.citation)}; ${safe(source.url)}; last checked ${safe(source.verified_at)}`));
+                    } else {
+                        lines.push('  - No verified source reference is available in this topic’s metadata.');
+                    }
+                });
+            } else {
+                const preparation = authorMode
+                    ? 'Test Publish with CC&Rs/Bylaws integration enabled'
+                    : 'Create the document with AI Enhance enabled';
+                lines.push(`No current saved comparisons are available. ${preparation} to prepare comparisons; unavailable or changed documents must first be processed again.`);
+            }
+            if (result.topics_missing.length) {
+                lines.push('', `Topics without a usable saved result: ${result.topics_missing.map(safe).join(', ')}`);
+            } else if (!result.topics_available) {
+                lines.push('', 'No state-specific Adaptive Topics are available for this profile.');
+            }
+            lines.push(
+                '',
+                '## Potential issues for attorney review',
+                ''
+            );
+            if (!analyzed.length) {
+                lines.push('No governing documents could be screened. Upload and process the governing documents before relying on this report.');
+            } else if (!defects.length) {
+                lines.push('No potential issues are shown. This does not establish that the documents comply with the law or that all topics were compared.');
+            } else {
+                defects.forEach((defect, index) => {
+                    const severity = ['high', 'medium', 'low'].includes(String(defect.severity || '').toLowerCase())
+                        ? String(defect.severity).toUpperCase() : 'UNCLASSIFIED';
+                    lines.push(`${index + 1}. **[${severity}] ${safe(defect.category || 'Potential issue')}**`,
+                        `   - Document: ${safe(defect.document || 'Unknown')}`,
+                        `   - Governing reference: ${safe(defect.governing_reference || (defect.source_page ? 'Page ' + defect.source_page : 'Not identified'))}`,
+                        `   - Statute reference to verify: ${safe(defect.statute_reference || 'Not identified')}`,
+                        `   - Text to verify: ${safe(defect.matched_text || 'Not available')}`,
+                        `   - Explanation: ${safe(defect.recommendation || 'Ask the attorney to review this item.')}`,
+                        ...(defect.comparison_date ? [`   - Comparison date: ${safe(defect.comparison_date)}`] : []), '');
+                });
+            }
+            const content = lines.join('\n');
+            const reportUrl = URL.createObjectURL(new Blob([content], { type: 'text/markdown;charset=utf-8' }));
+            showDialog({
+                modal: true,
+                title: `Attorney Report — ${escapeHtml(pubName)}`,
+                dialogMsg: `<p><a href="${reportUrl}" download="Attorney_Report.md">Download report (.md)</a></p><pre style="white-space: pre-wrap; word-break: break-word; max-height: 65vh; overflow-y: auto; font-size: 12px;">${escapeHtml(content)}</pre>`,
+                width: 'min(92vw, 900px)',
+                onClose: () => URL.revokeObjectURL(reportUrl),
+                buttons: [{ text: 'Close', class: 'btn btn-secondary', onclick: 'closeDialog(event)' }]
+            });
+        } catch (error) {
+            console.error('Error loading attorney report:', error);
+            showAlert({ title: 'Attorney Report Unavailable', message: error.message });
+        }
+    }
+
+    /** Displays the latest composition report for an author template and selected test profile. */
     async function viewOptimizationReport(pubName) {
         const isAuthorMode = isCurrentlyInAuthorMode();
-        if (isAuthorMode && !CURRENT_USER_IS_ADMIN) {
+        if (!isAuthorMode || !CURRENT_USER_IS_ADMIN) {
             return;
         }
-        const compositionResult = window._compositionResult || null;
-        const reportRelPath = compositionResult?.report_relpath || '';
-
-        if (!isAuthorMode && (!compositionResult ||
-            compositionResult.report_is_author_mode !== false || !compositionResult.report_content)) {
-            showAlert({
-                title: 'No Optimization Report Yet',
-                message: 'Create a document with Adaptive Topics first. Its report is available here until this page is reloaded.'
-            });
-            return;
-        }
-
         try {
-            let content = compositionResult?.report_content;
-            let reportFilename = reportRelPath.split('/').pop() || 'Optimization_Report.md';
-            if (isAuthorMode) {
-                const profile = getSelectedTestProfile();
-                const assn_ID = profile && extractAssociationIdFromProfileFilename(profile.filename);
-                if (!assn_ID) {
-                    showAlert({
-                        title: 'Select a Test Profile',
-                        message: 'Select the test profile used for Test Publish to view its optimization report.'
-                    });
-                    return;
-                }
-                const formData = new FormData();
-                formData.append('action', 'readDocumentReport');
-                formData.append('assn_ID', assn_ID);
-                formData.append('latest_optimization_report', '1');
-                formData.append('template_folder', pubName);
-
-                const response = await hoaFetch(FILE_UTILS_URL, {
-                    method: 'POST',
-                    body: formData
+            const profile = getSelectedTestProfile();
+            const assn_ID = profile && extractAssociationIdFromProfileFilename(profile.filename);
+            if (!assn_ID) {
+                showAlert({
+                    title: 'Select a Test Profile',
+                    message: 'Select the test profile used for Test Publish to view its optimization report.'
                 });
-                const result = await response.json();
-
-                if (!isCurrentlyInAuthorMode() || getSelectedTestProfile()?.filename !== profile.filename) {
-                    showAlert({
-                        title: 'Test Profile Changed',
-                        message: 'Select the test profile again to view its optimization report.'
-                    });
-                    return;
-                }
-                if (response.status === 404) {
-                    showAlert({
-                        title: 'No Optimization Report Found',
-                        message: 'No saved optimization report was found for this template and selected test profile.'
-                    });
-                    return;
-                }
-                if (!response.ok || result.error || typeof result.content !== 'string') {
-                    throw new Error(result.error || 'Report content was empty.');
-                }
-                content = result.content;
-                reportFilename = result.filename || reportFilename;
+                return;
             }
+            const formData = new FormData();
+            formData.append('action', 'readDocumentReport');
+            formData.append('assn_ID', assn_ID);
+            formData.append('latest_optimization_report', '1');
+            formData.append('template_folder', pubName);
 
+            const response = await hoaFetch(FILE_UTILS_URL, {
+                method: 'POST',
+                body: formData
+            });
+            const result = await response.json();
+
+            if (!isCurrentlyInAuthorMode() || getSelectedTestProfile()?.filename !== profile.filename) {
+                showAlert({
+                    title: 'Test Profile Changed',
+                    message: 'Select the test profile again to view its optimization report.'
+                });
+                return;
+            }
+            if (response.status === 404) {
+                showAlert({
+                    title: 'No Optimization Report Found',
+                    message: 'No saved optimization report was found for this template and selected test profile.'
+                });
+                return;
+            }
+            if (!response.ok || result.error || typeof result.content !== 'string') {
+                throw new Error(result.error || 'Report content was empty.');
+            }
+            const content = result.content;
             const escapedContent = content
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;');
             const reportUrl = URL.createObjectURL(new Blob([content], {type: 'text/markdown;charset=utf-8'}));
-            const reportName = isAuthorMode ? pubName : (compositionResult.report_document_name || 'Document');
-            const downloadName = reportFilename
+            const downloadName = (result.filename || 'Optimization_Report.md')
                 .replace(/[^a-zA-Z0-9._-]/g, '_');
 
             showDialog({
                 modal: true,
-                title: `Optimization Report — ${escapeHtml(reportName)}`,
+                title: `Optimization Report — ${escapeHtml(pubName)}`,
                 dialogMsg: `<p><a href="${reportUrl}" download="${downloadName}">Download report (.md)</a></p><pre style="white-space: pre-wrap; word-break: break-word; max-height: 65vh; overflow-y: auto; font-size: 12px;">${escapedContent}</pre>`,
                 width: 'min(92vw, 900px)',
                 onClose: () => URL.revokeObjectURL(reportUrl),
@@ -18219,9 +18241,6 @@ if (empty($_SESSION['author_catalog_csrf'])) {
     }
 
     /**
-     * Update Package & Publish button state based on HTML/PDF file existence
-     */
-    /**
      * Check if a specific format file exists for a template
      * @param {string} templateFolder - Template folder name
      * @param {string} baseFilename - Base filename without extension
@@ -18381,10 +18400,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         const baseFilename = rootMdFile.replace(/\.md$/i, '').split('/').pop();
 
         try {
-            const [hasHtml, hasPdf] = await checkTemplateFiles(templateFolder, baseFilename);
-
-            // Enable button only if both HTML and PDF exist
-            const shouldEnable = hasHtml && hasPdf;
+            const shouldEnable = await checkTemplateFiles(templateFolder, baseFilename);
             packageBtn.disabled = !shouldEnable;
 
             // Update button appearance when disabled
@@ -18399,7 +18415,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             // Update Bootstrap tooltip with standard delay configuration
             const tooltipText = shouldEnable ?
                 'Package this template for publication' :
-                'Once you have successfully Test Published for both HTML and PDF formats, this button will be enabled';
+                'Once you have successfully Test Published a PDF, this button will be enabled';
 
             $(packageBtn).attr('data-original-title', tooltipText).tooltip('dispose').tooltip({
                 trigger: 'hover',
@@ -18409,7 +18425,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 }
             });
 
-            console.log(`📦 Package & Publish button for ${publicationName}: ${shouldEnable ? 'enabled' : 'disabled'} (HTML=${hasHtml}, PDF=${hasPdf})`);
+            console.log(`📦 Package & Publish button for ${publicationName}: ${shouldEnable ? 'enabled' : 'disabled'}`);
         } catch (error) {
             console.error(`Error checking files for ${publicationName}:`, error);
             packageBtn.disabled = true;

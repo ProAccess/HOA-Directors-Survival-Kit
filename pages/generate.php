@@ -657,11 +657,12 @@
         let active = true;
 
         let status = buildCompositionFinalizeStatus(markup, lastProgress);
-        const publishRowActive = typeof window._publishStartTimedStatus === 'function' &&
+        const publishRowStatus = typeof window._publishStartTimedStatus === 'function' &&
             !window._createDocGenerationContext?.composition_deferred_ai_optimization &&
-            window._createDocGenerationContext?.composition_ai_enabled;
-        if (publishRowActive) {
-            window._publishStartTimedStatus(buildPublishRowAiStatus(lastProgress));
+            window._createDocGenerationContext?.composition_ai_enabled
+            ? window._publishStartTimedStatus : null;
+        if (publishRowStatus) {
+            publishRowStatus(buildPublishRowAiStatus(lastProgress));
         }
         showProcessingMessage(
             status.headline,
@@ -676,8 +677,8 @@
                     const progress = await fetchCompositionProgress(assnId, docFolder, runId);
                     if (progress) {
                         lastProgress = progress;
-                        if (active && publishRowActive) {
-                            window._publishStartTimedStatus(buildPublishRowAiStatus(lastProgress));
+                        if (active && publishRowStatus) {
+                            publishRowStatus(buildPublishRowAiStatus(lastProgress));
                         }
                     }
                 } finally {
@@ -697,8 +698,8 @@
         return () => {
             active = false;
             clearInterval(timerId);
-            if (publishRowActive) {
-                window._publishStartTimedStatus('Assembling components and evaluating expressions...');
+            if (publishRowStatus) {
+                publishRowStatus('Assembling components and evaluating expressions...');
             }
         };
     }
@@ -1736,9 +1737,14 @@
                                     'Governing document scan complete: No pattern matches found. Continuing to build and harmonize your document...';
                                 updateErrorMessage(`<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> ${defectMsg}</span>`);
                                 console.log(`Governing doc health check complete: ${healthResult.total_defects} defect(s) found (${healthResult.high_severity_count} high, ${mediumSeverityCount} medium, ${lowSeverityCount} low). Report path: ${healthResult.report_path || '[not returned]'}`);
+                            } else {
+                                const reason = healthResult?.error || 'The governing-document screening could not be completed.';
+                                console.warn('Governing doc health check unavailable:', reason);
+                                updateErrorMessage(`Governing-document screening unavailable: ${escapeHtml(reason)} Continuing document creation.`);
                             }
                         } catch (e) {
                             console.warn('Governing doc health check request failed:', e);
+                            updateErrorMessage('Governing-document screening unavailable. Continuing document creation.');
                         }
                     }
 

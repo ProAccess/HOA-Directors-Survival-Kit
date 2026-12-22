@@ -138,6 +138,26 @@ function packagePublishDirectoryIterator(string $path, int $mode = RecursiveIter
     );
 }
 
+function packagePublishExampleFiles(string $directory): array
+{
+    if (is_link($directory)) throw new RuntimeException('The examples folder cannot be a symbolic link.');
+    if (!is_dir($directory)) return [];
+    $names = scandir($directory);
+    if ($names === false) throw new RuntimeException('Cannot inspect the examples folder.');
+    $files = [];
+    foreach ($names as $name) {
+        if ($name === '.' || $name === '..') continue;
+        $path = $directory . '/' . $name;
+        if (packagePublishShouldSkipCopyEntry($path)) continue;
+        $extension = strtolower(pathinfo($name, PATHINFO_EXTENSION));
+        if (!in_array($extension, ['pdf', 'docx'], true) &&
+            !str_ends_with(strtolower($name), '.example-first-page.jpg')) continue;
+        if (is_link($path)) throw new RuntimeException('An example file cannot be a symbolic link: ' . $name);
+        if (is_file($path)) $files[$name] = $path;
+    }
+    return $files;
+}
+
 /** Hash package inputs and the resulting artifacts without following links. */
 function packagePublishFingerprint(array $paths, array $context = []): string
 {
@@ -174,16 +194,21 @@ function packagePublishSourceFingerprint(string $templatePath, string $packageNa
     $testMarkdown = array_map(static fn(string $entry): string => 'Customized_' . $entry,
         array_column($manifest['publications'], 'entry_file'));
     $rootRules = $rules['include_root_files'] ?? [];
-    $extensions = array_map('strtolower', (array)($rules['examples_folder']['source_extensions'] ?? ['html', 'pdf']));
+    $extensions = array_map('strtolower', (array)($rules['examples_folder']['source_extensions'] ?? ['pdf']));
+    $examplesFolder = $rules['examples_folder']['folder_name'] ?? 'examples';
     $folders = array_merge((array)($rules['include_folders'] ?? ['images-md', 'css-md']),
-        ['cover', SHARED_CONTENT_TEMPLATE_FOLDER, $rules['examples_folder']['folder_name'] ?? 'examples']);
+        ['cover', SHARED_CONTENT_TEMPLATE_FOLDER]);
     $paths = [];
     $items = scandir($templatePath);
     if ($items === false) throw new RuntimeException('Cannot inspect template files.');
     foreach ($items as $name) {
         if ($name === '.' || $name === '..' || $name === $packageName || stripos($name, ' copy') !== false) continue;
         $path = $templatePath . '/' . $name;
-        if (is_dir($path) && (in_array($name, $folders, true) || \HOAKit\HtmlSupportAssets::isSupportFolder($name))) {
+        if ($name === $examplesFolder) {
+            foreach (packagePublishExampleFiles($path) as $example => $file) {
+                $paths[$name . '/' . $example] = $file;
+            }
+        } elseif (is_dir($path) && in_array($name, $folders, true)) {
             $paths[$name] = $path;
         } elseif (is_file($path)) {
             $temporary = (str_starts_with($name, 'temp_') && !str_starts_with($name, 'html_dependencies_')) ||
@@ -195,32 +220,6 @@ function packagePublishSourceFingerprint(string $templatePath, string $packageNa
                 str_ends_with($name, '_YAML.txt') || (in_array($extension, $extensions, true) && !$temporary)) {
                 $paths[$name] = $path;
             }
-        }
-    }
-    $html = null;
-    foreach ($paths as $name => $path) {
-        if (!is_dir($path) || !preg_match('/^temp_hoakit_[a-f0-9]{32}_.+_files$/i', $name)) continue;
-        if ($html === null) {
-            $html = [];
-            $examplePath = $templatePath . '/' . ($rules['examples_folder']['folder_name'] ?? 'examples');
-            $candidates = array_values(array_filter($paths, static fn(string $item): bool =>
-                is_file($item) && strtolower(pathinfo($item, PATHINFO_EXTENSION)) === 'html'));
-            if (is_dir($examplePath)) {
-                $examples = scandir($examplePath);
-                if ($examples === false) throw new RuntimeException('Cannot inspect the examples folder.');
-                foreach ($examples as $example) {
-                    $candidate = $examplePath . '/' . $example;
-                    if (is_file($candidate) && strtolower(pathinfo($example, PATHINFO_EXTENSION)) === 'html') $candidates[] = $candidate;
-                }
-            }
-            foreach ($candidates as $candidate) {
-                $content = file_get_contents($candidate);
-                if ($content === false) throw new RuntimeException('Cannot inspect an HTML example.');
-                $html[] = rawurldecode(html_entity_decode($content, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
-            }
-        }
-        if (!array_filter($html, static fn(string $content): bool => str_contains($content, $name . '/'))) {
-            unset($paths[$name]);
         }
     }
     return packagePublishFingerprint($paths, $rules);
@@ -519,7 +518,7 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
         $examplesConfig = $packagingRules['examples_folder'] ?? [];
         $mdMode = (string)($includeRootFiles['md'] ?? 'all');
         $yamlSuffix = (string)($includeRootFiles['yaml'] ?? '_YAML.yaml');
-        $exampleExtensions = array_map('strtolower', (array)($examplesConfig['source_extensions'] ?? ['html', 'pdf']));
+        $exampleExtensions = array_map('strtolower', (array)($examplesConfig['source_extensions'] ?? ['pdf']));
         $examplesFolderName = (string)($examplesConfig['folder_name'] ?? 'examples');
 
         $includeImagesMd = in_array('images-md', $includeFolders, true);
@@ -672,7 +671,7 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
                     $destination = $package_path . "/" . $item;
                     error_log("Packaging: Including YAML file: " . $item);
                 }
-                // Collect .html and .pdf files for examples folder (exclude temp_ files but include html_dependencies_ and Customized_ files)
+                // Collect PDF outputs for the examples folder.
                 elseif (in_array(strtolower(pathinfo($item, PATHINFO_EXTENSION)), $exampleExtensions, true)) {
                     // Skip temporary files (temp_, _temp patterns, but NOT html_dependencies_ or Customized_ files)
                     if (
@@ -789,194 +788,31 @@ function packageTemplateForPublication($author_id, $template_folder, $markdown_f
         }
 
         // 2.6. Shared content copies travel with the package, keeping the release self-contained.
-        // Examples receive the non-Markdown files that HTML examples display.
         $common_path = $template_path . '/' . SHARED_CONTENT_TEMPLATE_FOLDER;
         foreach (sharedContentFiles($common_path) as $relative_path => $hash) {
-            $shared_destinations = [SHARED_CONTENT_TEMPLATE_FOLDER . '/' . $relative_path];
-            if (strtolower(pathinfo($relative_path, PATHINFO_EXTENSION)) !== 'md') {
-                $shared_destinations[] = $examplesFolderName . '/' . SHARED_CONTENT_TEMPLATE_FOLDER . '/' . $relative_path;
+            $shared_destination = SHARED_CONTENT_TEMPLATE_FOLDER . '/' . $relative_path;
+            $destination = $package_path . '/' . $shared_destination;
+            if (!is_dir(dirname($destination)) && !mkdir(dirname($destination), 0755, true) && !is_dir(dirname($destination))) {
+                throw new RuntimeException('Failed to create package folder for shared content.');
             }
-            foreach ($shared_destinations as $shared_destination) {
-                $destination = $package_path . '/' . $shared_destination;
-                if (!is_dir(dirname($destination)) && !mkdir(dirname($destination), 0755, true) && !is_dir(dirname($destination))) {
-                    throw new RuntimeException('Failed to create package folder for shared content.');
-                }
-                if (!copy($common_path . '/' . $relative_path, $destination) || hash_file('sha256', $destination) !== $hash) {
-                    throw new RuntimeException('Failed to copy shared content file: common/' . $relative_path);
-                }
-                $copied_files[] = $shared_destination;
-                if (str_starts_with($shared_destination, $examplesFolderName . '/')) {
-                    $package_info['examples'][] = $shared_destination;
-                }
+            if (!copy($common_path . '/' . $relative_path, $destination) || hash_file('sha256', $destination) !== $hash) {
+                throw new RuntimeException('Failed to copy shared content file: common/' . $relative_path);
             }
+            $copied_files[] = $shared_destination;
         }
 
-        // 3.0. Preserve any prebuilt examples folder already in the template
-        // This is critical for Create Documents, which expects examples/<pub filename>.pdf and .html
+        // Preserve PDF examples, fixed downloads, and existing PDF thumbnails.
         $template_examples_path = $template_path . '/' . $examplesFolderName;
-        if (is_dir($template_examples_path)) {
-            error_log("Packaging: Preserving existing " . $examplesFolderName . " folder");
+        foreach (packagePublishExampleFiles($template_examples_path) as $name => $source) {
             $package_examples_path = $package_path . '/' . $examplesFolderName;
-            if (!copyDirectoryRecursive($template_examples_path, $package_examples_path)) {
-                error_log("Packaging: Failed to copy existing " . $examplesFolderName . " folder");
-            } else {
-                $examples_iterator = packagePublishDirectoryIterator($package_examples_path, RecursiveIteratorIterator::LEAVES_ONLY);
-                foreach ($examples_iterator as $file) {
-                    if ($file->isFile()) {
-                        $relative_path = substr($file->getRealPath(), strlen($package_examples_path) + 1);
-                        $package_info['examples'][] = $examplesFolderName . '/' . $relative_path;
-                        $copied_files[] = $examplesFolderName . '/' . $relative_path;
-                    }
-                }
+            if (!is_dir($package_examples_path) && !mkdir($package_examples_path, 0755, true) && !is_dir($package_examples_path)) {
+                throw new RuntimeException('Failed to create the package examples folder.');
             }
-        }
-
-        // 3. Handle HTML resource folders (ending in "_files") - move to examples folder
-
-        // First, clean up any existing _files folders in examples directory
-        $examples_path = $package_path . "/examples";
-        if (is_dir($examples_path)) {
-            $existing_examples = scandir($examples_path);
-            foreach ($existing_examples as $existing_item) {
-                if ($existing_item === '.' || $existing_item === '..') continue;
-
-                $existing_item_path = $examples_path . '/' . $existing_item;
-                if (is_dir($existing_item_path) && \HOAKit\HtmlSupportAssets::isSupportFolder($existing_item)) {
-                    error_log("Packaging: Cleaning up existing resource folder in examples: $existing_item");
-                    deleteDirectoryRecursive($existing_item_path);
-                }
+            if (!copy($source, $package_examples_path . '/' . $name)) {
+                throw new RuntimeException('Failed to copy package example: ' . $name);
             }
-        }
-
-        // Now scan and move new resource folders from template root
-        $root_files_scan = scandir($template_path);
-        $exampleHtml = null;
-        foreach ($root_files_scan as $item) {
-            if ($item === '.' || $item === '..') continue;
-
-            $item_path = $template_path . '/' . $item;
-            // Skip backup/duplicate folders containing " copy"
-            if (stripos($item, ' copy') !== false) continue;
-            if (is_dir($item_path) && \HOAKit\HtmlSupportAssets::isSupportFolder($item)) {
-                if (preg_match('/^temp_hoakit_[a-f0-9]{32}_.+_files$/i', $item)) {
-                    if ($exampleHtml === null) {
-                        $exampleHtml = [];
-                        foreach (is_dir($examples_path) ? scandir($examples_path) : [] as $example) {
-                            $htmlPath = $examples_path . '/' . $example;
-                            if (!is_file($htmlPath) || strtolower(pathinfo($example, PATHINFO_EXTENSION)) !== 'html') continue;
-                            $content = file_get_contents($htmlPath);
-                            if ($content === false) throw new RuntimeException('Cannot read packaged HTML example: ' . $example);
-                            $exampleHtml[] = rawurldecode(html_entity_decode($content, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
-                        }
-                    }
-                    if (!array_filter($exampleHtml, static fn(string $html): bool => str_contains($html, $item . '/'))) {
-                        continue;
-                    }
-                }
-                error_log("Packaging: Moving HTML resource folder to examples: $item");
-
-                // Create examples folder if it doesn't exist
-                if (!is_dir($package_path . "/" . $examplesFolderName)) {
-                    mkdir($package_path . "/" . $examplesFolderName, 0755, true);
-                }
-
-                $package_resource_path = $package_path . '/' . $examplesFolderName . '/' . $item;
-
-                // Copy the entire resource folder to examples (don't move - keep originals for preview)
-                if (copyDirectoryRecursive($item_path, $package_resource_path)) {
-                    error_log("Packaging: Successfully copied resource folder: $item -> " . $examplesFolderName . "/$item");
-
-                    // Track the moved folder and its contents
-                    $resource_iterator = packagePublishDirectoryIterator($package_resource_path, RecursiveIteratorIterator::LEAVES_ONLY);
-
-                    foreach ($resource_iterator as $file) {
-                        $relative_path = substr($file->getRealPath(), strlen($package_resource_path) + 1);
-                        $package_info['examples'][] = $examplesFolderName . '/' . $item . '/' . $relative_path;
-                        $copied_files[] = $examplesFolderName . '/' . $item . '/' . $relative_path;
-                    }
-                } else {
-                    throw new RuntimeException('Failed to copy HTML resource folder: ' . $item);
-                }
-            }
-        }
-
-        // 4. Copy images-md folder to examples folder (for HTML files that need images)
-        if ($includeImagesMd && is_dir($images_md_path)) {
-            $examples_images_path = $package_path . '/' . $examplesFolderName . '/images-md';
-            if (!is_dir($examples_images_path)) {
-                if (!is_dir($package_path . "/" . $examplesFolderName)) {
-                    mkdir($package_path . "/" . $examplesFolderName, 0755, true);
-                }
-                mkdir($examples_images_path, 0755, true);
-            }
-
-            // Copy all files from images-md folder to examples/images-md
-            $images_iterator = packagePublishDirectoryIterator($images_md_path);
-
-            foreach ($images_iterator as $file) {
-                $relative_path = substr($file->getRealPath(), strlen($images_md_path) + 1);
-                $destination = $examples_images_path . '/' . $relative_path;
-
-                if ($file->isDir()) {
-                    if (!is_dir($destination)) {
-                        mkdir($destination, 0755, true);
-                    }
-                } elseif ($file->isFile()) {
-                    // Create destination directory if needed
-                    $dest_dir = dirname($destination);
-                    if (!is_dir($dest_dir)) {
-                        mkdir($dest_dir, 0755, true);
-                    }
-
-                    // Copy file
-                    if (copy($file->getRealPath(), $destination)) {
-                        $package_info['examples'][] = $examplesFolderName . '/images-md/' . $relative_path;
-                        $copied_files[] = $examplesFolderName . '/images-md/' . $relative_path;
-                    }
-                }
-            }
-
-            error_log("Packaging: Copied images-md folder to " . $examplesFolderName . " for HTML files");
-        }
-
-        // 4.5. Copy css-md folder to examples folder (for HTML files that need CSS)
-        if ($includeCssMd && is_dir($css_md_path)) {
-            $examples_css_path = $package_path . '/' . $examplesFolderName . '/css-md';
-            if (!is_dir($examples_css_path)) {
-                if (!is_dir($package_path . "/" . $examplesFolderName)) {
-                    mkdir($package_path . "/" . $examplesFolderName, 0755, true);
-                }
-                mkdir($examples_css_path, 0755, true);
-            }
-
-            // Copy all files from css-md folder to examples/css-md
-            $css_iterator = packagePublishDirectoryIterator($css_md_path);
-
-            foreach ($css_iterator as $file) {
-                $relative_path = substr($file->getRealPath(), strlen($css_md_path) + 1);
-                $destination = $examples_css_path . '/' . $relative_path;
-
-                if ($file->isDir()) {
-                    // Create directory
-                    if (!is_dir($destination)) {
-                        mkdir($destination, 0755, true);
-                    }
-                } elseif ($file->isFile()) {
-                    // Create destination directory if needed
-                    $dest_dir = dirname($destination);
-                    if (!is_dir($dest_dir)) {
-                        mkdir($dest_dir, 0755, true);
-                    }
-
-                    // Copy file
-                    if (copy($file->getRealPath(), $destination)) {
-                        $package_info['examples'][] = $examplesFolderName . '/css-md/' . $relative_path;
-                        $copied_files[] = $examplesFolderName . '/css-md/' . $relative_path;
-                    }
-                }
-            }
-
-            error_log("Packaging: Copied css-md folder to " . $examplesFolderName . " for HTML files");
+            $package_info['examples'][] = $examplesFolderName . '/' . $name;
+            $copied_files[] = $examplesFolderName . '/' . $name;
         }
 
         // 5. Include cover folder if present (new cover workflow)

@@ -211,6 +211,7 @@ async function run() {
     revision++;
     const recordsBeforeFailure = JSON.stringify(Array.from(records));
     await assert.rejects(context.pubDoc('Test', 'variant.md', 'pdf', null, 'Test', false), /Generation failed/);
+    assert.equal(context._publishStartTimedStatus, undefined, 'failed publishing releases its row-status callback');
     assert.equal(JSON.stringify(Array.from(records)), recordsBeforeFailure, 'failed generation cannot poison existing cache');
     failGeneration = false;
     const generateNormally = context.genDoc2;
@@ -288,14 +289,24 @@ async function run() {
     assert.ok(!('another_calculated_value' in storedContext.fields) && !('budget_base_example' in storedContext.fields),
         'runtime additions and removals never enter cache input fingerprints');
     context.getCurrentModeForStorage = () => 'normal';
-    context.convertSinglePublication = async () => ({ success: true });
+    let completedPublishStatus;
+    context.convertSinglePublication = async () => {
+        completedPublishStatus = context._publishStartTimedStatus;
+        return { success: true };
+    };
     const previewArguments = [];
     context.addDocumentPreviewForAuthorMode = async (...args) => previewArguments.push(args);
     const reservedWindow = { show() {}, closePending() {} };
     await context.pubDoc('Test', 'source.md', 'pdf', null, 'Test', false, reservedWindow);
     assert.equal(previewArguments[0][4], reservedWindow, 'normal publishing forwards the reserved window');
+    assert.equal(context._publishStartTimedStatus, undefined,
+        'a completed publish cannot leave its row-status callback available to later document creation');
+    const statusCount = statuses.length;
+    completedPublishStatus('Assembling components and evaluating expressions...');
+    assert.equal(statuses.length, statusCount, 'a retained callback cannot restart a completed publication status');
     await context.pubDoc('Test', 'source.md', 'pdf');
     assert.equal(previewArguments[1][4], null, 'packaging conversion does not reserve a preview window');
+    assert.equal(context._publishStartTimedStatus, undefined, 'publishing without a row also releases the callback');
     let conversionAttempted = false;
     const temporaryContext = vm.createContext({
         console, FormData,

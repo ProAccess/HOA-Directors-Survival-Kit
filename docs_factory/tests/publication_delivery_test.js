@@ -91,6 +91,8 @@ try {
         'pub_examples_folder_url' => '/examples/', 'link_example_pdf' => 'Universal Guide.pdf',
         'link_example_html' => '', 'customized' => false, 'available_formats' => ['docx', 'pdf']
     ];
+    file_put_contents("$dir/examples/Universal Guide.html", 'Legacy HTML example');
+    $data['link_example_html'] = 'Universal Guide.html';
     ob_start(); renderPublicationEntry($data, ''); $html = ob_get_clean();
     check(str_contains($html, 'Download:') && str_contains($html, 'Universal%20Guide.docx') &&
         str_contains($html, 'Universal%20Guide.pdf'), 'Fixed card links to both exact example filenames');
@@ -99,7 +101,13 @@ try {
     check(str_contains($html, "class='pub-examples'") && str_contains($html, "class='pub-examples-label'>EXAMPLE")
         && str_contains($html, 'pdf_icon.svg') && str_contains($html, "target='_blank'"),
         'Fixed card retains left-side PDF example preview alongside downloads');
-    check(!str_contains($html, 'www-icon.svg'), 'Missing HTML example is not offered');
+    check(!str_contains($html, 'www-icon.svg') && !str_contains($html, 'Universal Guide.html'),
+        'Existing legacy HTML example is not offered');
+    $data['link_example_pdf'] = 'Missing.pdf';
+    ob_start(); renderPublicationEntry($data, ''); $html = ob_get_clean();
+    check(!str_contains($html, 'pdf_icon.svg') && !str_contains($html, 'www-icon.svg'),
+        'An HTML-only example does not produce a catalog preview link');
+    $data['link_example_pdf'] = 'Universal Guide.pdf';
     $data['available_formats'] = ['pdf'];
     ob_start(); renderPublicationEntry($data, ''); $html = ob_get_clean();
     check(str_contains($html, '>Download PDF</a>') && !str_contains($html, 'Download:')

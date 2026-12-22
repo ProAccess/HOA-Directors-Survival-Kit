@@ -153,7 +153,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $governingRequest = in_array($action, [
         'processGoverningDocument', 'getGoverningDocsStatus', 'prepareGovdocModifiedTopics',
         'cancelGovdocExtraction', 'getGovdocExtractionProgress',
-        'runGoverningDocumentHealthCheck', 'getGoverningDocumentHealthSummary',
+        'runGoverningDocumentHealthCheck', 'getGoverningDocumentHealthSummary', 'getAttorneyGoverningReport',
     ], true) || ($action === 'uploadFile' && trim(str_replace('\\', '/', (string)$pathFile), '/') === 'governing_docs');
     if (hoaIsAuthorMode() && $governingRequest) {
         try {
@@ -168,7 +168,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $user_publications_path = $rel_pages_base_dir; // Same as rel_pages_base_dir
     require_once __DIR__ . '/publication_retirement.php';
     $GLOBALS['catalog_file_request_read_only'] = in_array($action, [
-        'getFileList', 'openFile', 'getPublicationsManifestStatus', 'getPublicationsManifest',
+        'getFileList', 'openFile', 'getPublicationsManifestStatus', 'getPublicationsManifest', 'getAttorneyGoverningReport',
         'getPublicationRegistration', 'readDocumentReport', 'checkFileExists', 'getYamlData',
         'getFileModTime', 'downloadFile', 'downloadAuthorFile', 'openAuthorFileForApp',
         'checkFileSize', 'directoryExists', 'getUserInfo', 'checkPackageExists',
@@ -1950,6 +1950,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'content' => (string)($result['content'] ?? ''),
             'ai_modified' => !empty($result['ai_modified']),
             'conflicts' => (array)($result['conflicts'] ?? []),
+            'attorney_conflicts' => $result['attorney_conflicts'] ?? null,
             'base_hash' => $baseContentHash,
             'govdoc_hash' => $govdocFingerprintHash,
             'model_signature' => $modelSignature,
@@ -2785,35 +2786,123 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'extraction_report_path'     => $extractionReportPath,
         ]);
         exit;
-    } elseif ($action === 'runGoverningDocumentHealthCheck') {
-        // Triggered explicitly at document-generation start when AIEnhance is enabled.
-        // Runs the full-document defect scan and stores results in governing_doc_health.json.
+    } elseif ($action === 'getAttorneyGoverningReport' || $action === 'runGoverningDocumentHealthCheck') {
         header('Content-Type: application/json');
-
-        $govDocsDir = getAssociationStorageRootFromDocumentsBase($rel_pages_base_dir) . 'governing_docs';
-
-        try {
-            $categoriesPath = __DIR__ . '/../src/defect_categories.json';
-            $healthCategories = \HOAKit\GoverningDocumentHealthService::loadCategoriesFromFile($categoriesPath);
-            $healthService = new \HOAKit\GoverningDocumentHealthService(
-                $assn_ID,
-                $govDocsDir,
-                $healthCategories
-            );
-            $healthResult = $healthService->runHealthCheck();
-        } catch (\Throwable $e) {
-            error_log('runGoverningDocumentHealthCheck failed: ' . $e->getMessage());
-            $healthResult = ['success' => false, 'error' => $e->getMessage(), 'defects' => []];
+        if (empty($_SESSION['login'])) {
+            http_response_code(403);
+            echo json_encode(['error' => 'Sign in to view this report.']);
+            exit;
         }
-
-        echo json_encode([
-            'success'             => !empty($healthResult['success']),
-            'files_analyzed'      => (int)($healthResult['files_analyzed'] ?? 0),
-            'total_defects'       => count($healthResult['defects'] ?? []),
-            'high_severity_count' => (int)($healthResult['high_severity_count'] ?? 0),
-            'report_path'         => $healthResult['report_path'] ?? '',
-            'error'               => $healthResult['error'] ?? '',
-        ]);
+        if (!preg_match('/^[A-Za-z0-9_-]{1,128}$/D', (string)$assn_ID)
+            || (!hoaIsAuthorMode() && hoaAssociationID() !== (string)$assn_ID)) {
+            http_response_code(400);
+            echo json_encode(['error' => 'Select the association profile for this report.']);
+            exit;
+        }
+        $profilePath = hoaIsAuthorMode()
+            ? rtrim($path_authorfiles, '/') . '/' . $_SESSION['author_id'] . '/test_profiles/Profile_' . $assn_ID . '.json'
+            : rtrim($path_userfiles, '/') . '/' . $assn_ID . '/Profile_' . $assn_ID . '.json';
+        if (is_link($profilePath) || !is_file($profilePath)) {
+            http_response_code(404);
+            echo json_encode(['error' => 'Save the selected profile before requesting a report.']);
+            exit;
+        }
+        $profileJson = file_get_contents($profilePath);
+        $profile = $profileJson === false ? null : json_decode($profileJson, true);
+        if (!is_array($profile)) {
+            http_response_code(500);
+            echo json_encode(['error' => 'The saved profile could not be read.']);
+            exit;
+        }
+        $country = $profile['country']['value'] ?? $profile['country'] ?? '';
+        $state = $profile['state_abbr']['value'] ?? $profile['state_abbr'] ?? '';
+        $country = is_string($country) ? strtolower(trim($country)) : '';
+        $state = is_string($state) ? strtolower(trim($state)) : '';
+        if (in_array($country, ['', 'usa', 'united states', 'united states of america'], true)) {
+            $country = 'us';
+        }
+        $jurisdiction = \HOAKit\Jurisdictions::keyFromProfile($country, $state);
+        $jurisdictionLabel = \HOAKit\Jurisdictions::subdivisionLabel($country, $state);
+        $attorneyReport = $action === 'getAttorneyGoverningReport';
+        if ($country !== 'us' || $jurisdictionLabel === '') {
+            http_response_code(422);
+            echo json_encode(['error' => 'Select a valid United States state in the saved profile.']);
+            exit;
+        }
+        if (!$attorneyReport && $jurisdiction !== 'us/ca') {
+            http_response_code(422);
+            echo json_encode(['error' => 'The automatic pattern screening is currently available only for California profiles.']);
+            exit;
+        }
+        $categories = [['name' => 'No pattern screening', 'patterns' => []]];
+        if ($jurisdiction === 'us/ca') {
+            $categories = \HOAKit\GoverningDocumentHealthService::loadCategoriesFromFile(__DIR__ . '/../src/defect_categories.json');
+            if (!$categories) {
+                http_response_code(500);
+                echo json_encode(['error' => 'The governing-document screening rules are unavailable.']);
+                exit;
+            }
+        }
+        $govDocsDir = getAssociationStorageRootFromDocumentsBase($rel_pages_base_dir) . 'governing_docs';
+        if (is_link($govDocsDir)) {
+            http_response_code(403);
+            echo json_encode(['error' => 'The governing-document folder cannot be a symbolic link.']);
+            exit;
+        }
+        try {
+            $service = new \HOAKit\GoverningDocumentHealthService((string)$assn_ID, $govDocsDir, $categories);
+            $result = $attorneyReport && !file_exists($govDocsDir)
+                ? ['success' => true, 'defects' => [], 'files_analyzed' => 0,
+                    'analyzed_documents' => [], 'unavailable_documents' => [], 'generated_at' => date('c')]
+                : $service->runHealthCheck(!$attorneyReport, true);
+            if ($attorneyReport && !empty($result['success'])) {
+                $authorLegalBase = !empty($_SESSION['author_id'])
+                    ? getAuthorfilesLegalPackagesPath($_SESSION['author_id']) : '';
+                $adaptiveReport = new \HOAKit\AttorneyAdaptiveTopicReportService(
+                    dirname($govDocsDir),
+                    $authorLegalBase,
+                    APP_ROOT . '/docs_factory/gendocs/legal_packages'
+                );
+                $comparison = $adaptiveReport->report(
+                    (string)$assn_ID,
+                    $jurisdiction,
+                    $result['analyzed_documents'],
+                    $result['unavailable_documents']
+                );
+                $result['defects'] = array_merge($result['defects'], $comparison['defects']);
+                $result['topics_available'] = $comparison['topics_available'];
+                $result['topics_compared'] = $comparison['topics_compared'];
+                $result['topics_missing'] = $comparison['topics_missing'];
+                $result['pattern_screening'] = $jurisdiction === 'us/ca';
+            }
+        } catch (\Throwable $error) {
+            error_log('Governing-document screening failed: ' . $error->getMessage());
+            http_response_code(500);
+            echo json_encode(['error' => 'The governing-document screening could not be completed.']);
+            exit;
+        }
+        if (empty($result['success'])) {
+            http_response_code(422);
+            echo json_encode(['success' => false, 'error' => $result['error'] ?? 'Governing documents are unavailable for this profile.']);
+            exit;
+        }
+        if (!$attorneyReport && !$result['files_analyzed']) {
+            http_response_code(422);
+            echo json_encode(['success' => false, 'error' => 'No governing documents could be screened.']);
+            exit;
+        }
+        if ($attorneyReport) {
+            echo json_encode(['success' => true, 'jurisdiction' => $jurisdictionLabel] + $result);
+        } else {
+            echo json_encode([
+                'success' => true,
+                'files_analyzed' => (int)$result['files_analyzed'],
+                'total_defects' => count($result['defects']),
+                'high_severity_count' => (int)($result['high_severity_count'] ?? 0),
+                'report_path' => $result['report_path'] ?? '',
+                'error' => '',
+            ]);
+        }
         exit;
     } elseif ($action === 'getGoverningDocumentHealthSummary') {
         // Return the stored health check results for a given association.
@@ -4324,7 +4413,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $relativeFolder = substr($templatePath, strlen($base) + 1);
                 $result['examples_url'] = rtrim(getAuthorfilesTemplateBaseUrl($_SESSION['author_id'], ''), '/') . '/' .
                     implode('/', array_map('rawurlencode', explode('/', $relativeFolder))) . '/examples/';
-                $result['has_html'] = is_file($templatePath . '/examples/' . $result['base_name'] . '.html');
             } elseif ($operation === 'status') {
                 $result = getPublicationDownloadFiles($templatePath, basename($entryPath));
             } else {

@@ -155,6 +155,11 @@ class GovdocModifiedService
         if ($rawContent === '') {
             $rawContent = $finalContent;
         }
+        $rawJson = preg_replace('/^```[a-zA-Z0-9_-]*\s*|\s*```\s*$/', '', trim($rawContent));
+        $rawResult = json_decode((string)$rawJson, true);
+        $attorneyConflicts = is_array($rawResult) && isset($rawResult['conflicts'])
+            && is_array($rawResult['conflicts']) && array_is_list($rawResult['conflicts'])
+            ? $rawResult['conflicts'] : null;
 
         if ($this->shouldSaveGovdocAnalysis()) {
             $this->saveTopicAnalysisFile($topicKey, $rawContent);
@@ -200,6 +205,7 @@ class GovdocModifiedService
             'conflicts'    => $conflicts,
             'raw_content'  => $rawContent,
             'ai_modified'  => $aiModified,  // Key flag: only topics with modifications get cached
+            'attorney_conflicts' => $attorneyConflicts,
         ];
     }
 

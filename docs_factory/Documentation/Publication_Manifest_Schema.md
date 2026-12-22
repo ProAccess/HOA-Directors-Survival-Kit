@@ -38,9 +38,10 @@ replacing an existing file. Packaging excludes these temporary files and their
 outputs. For compatibility with older Test Publish files, packaging also
 excludes legacy `Customized_` intermediates and rejects manifests where a
 legacy intermediate name is also a publication entry.
-Temporary-named HTML resource folders are included only when a packaged HTML
-example references them, so its preview works without retaining older runs'
-resources.
+Catalog examples use PDF. Packaging excludes HTML examples and their resource
+folders, while ordinary HTML output and Test Publish remain available. Existing
+packages must be rebuilt and resubmitted to remove their previously packaged
+HTML examples; source Test Publish files are not deleted.
 Publishing prepares a separate Rmd for each run and replaces the final output
 only after that run succeeds. Concurrent runs targeting the same output each
 produce a complete file; the last completed replacement is the one available
@@ -223,7 +224,7 @@ displays that destination stem. The read-only format checkboxes indicate nonempt
 files actually present, checked on opening and again before saving. These use the
 standard themed checkbox appearance without disabled-state fading; mouse and
 keyboard activation cannot toggle their reported availability. A Word-only
-import does not generate a PDF or HTML preview; existing complementary downloads
+import does not generate a PDF preview; existing complementary downloads
 remain available. Empty files, upload errors, unsupported formats, and duplicate
 formats stop the upload before copying. Each replacement is atomic; a later copy failure is reported and
 the successfully copied formats are refreshed so the author can retry.
@@ -233,14 +234,14 @@ publication still requires at least one real download. Copies are made immediate
 so closing properties without saving does not undo file replacements. Save
 Publication Properties and repackage/resubmit to update the public catalog.
 The left-side Examples area is available for both customized and fixed
-publications, showing existing PDF and HTML files, never Word. Fixed
+publications, showing the existing PDF example, never HTML or Word. Fixed
 publications retain their separate PDF/Word Download actions. Catalog
 retirement uses the same existing folder-level workflow for fixed and customized
 publications, including their examples and downloads.
 
 On Publish, fixed publications hide the format selector, preparation rebuild,
 legal optimization, Test Publish, and optimization report controls. Their actions
-instead link to the actual example PDF/HTML previews and uploaded PDF/Word
+instead link to the actual example PDF preview and uploaded PDF/Word
 downloads. Catalog Publish checks the manifest and every fixed entry's declared
 download files; it does not require an HTML test output, expression validation,
 or a test profile. The packaging destination reports Available downloads rather
@@ -454,7 +455,7 @@ the catalog outcome.
 
 The author activity is **Publish**. **Test Publish** remains the name of the test
 rendering control: creating test files does not publish to the catalog. After the
-existing test-validation and HTML/PDF checks pass, **Publish…** opens the packaging
+existing test-validation and PDF check pass, **Publish…** opens the packaging
 destination in the main application. Submit the package there to publish it.
 
 **Unpublish…** is available for a selected catalog entry independently of test

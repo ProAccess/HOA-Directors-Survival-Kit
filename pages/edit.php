@@ -1088,11 +1088,6 @@ if ($inlineSymbolDefault === false) {
                     title="Click to view how your document should appear when published. This may be affected by some of the html Publication Properties you have set in the Publish section."><i class="fa" style="font-size:1.0em; position: relative; top: 1px;">&#xf1ea;&nbsp;</i>Preview</button>
             </div>
 
-            <div class="normal-mode-text" style="float:right; padding-right:10px;">
-                <button class="dialog-button" type="button" onclick="viewOptimizationReport()"
-                    title="View or download the optimization report for the most recently created document.">Optimization Report</button>
-            </div>
-
         </div>
         <div style="clear: both; font-size: 90%; padding-left: 10px; color: <?php echo $color_inactive; ?>; margin-left: 10px;"><span id='showCurrentFile'><?php echo $untitledName ?></span>&nbsp;&nbsp;
             <span id='showLastSaved'></span>
