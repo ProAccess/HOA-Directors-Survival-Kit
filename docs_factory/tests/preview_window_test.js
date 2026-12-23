@@ -57,7 +57,7 @@ async function run() {
     assert.equal(body.child.children[0].textContent, 'Preparing preview...');
     assert.equal(body.child.children[1].src, 'https://example.test/docs_factory/images/processing.gif');
     assert.equal(body.child.children[1].alt, '');
-    assert.match(body.child.style.cssText, /white-space:nowrap/);
+    assert.match(body.child.style.cssText, /white-space:normal/, 'a long expected-time message wraps inside the window');
     assert.equal(reservation.show('https://example.test/preview'), true);
     assert.equal(child.location.href, 'https://example.test/preview');
     reservation.closePending();
@@ -193,6 +193,7 @@ async function run() {
     const overwriteStart = generate.indexOf("                if (!copyResult.success && copyResult.message.includes('already exists')) {");
     const overwriteEnd = generate.indexOf(" else if (!copyResult.success)", overwriteStart);
     assert.ok(overwriteStart >= 0 && overwriteEnd > overwriteStart);
+    const timed = [];
     for (const scenario of ['replace', 'cancel', 'cover-only', 'blocked']) {
         const events = [];
         const existing = { closePending: () => events.push('close-pending') };
@@ -207,6 +208,7 @@ async function run() {
                 return replacement;
             } },
             closeDialog: () => events.push('close-dialog'),
+            HOAProcessingTime: { exclude: ms => { assert.ok(ms >= 0); timed.push(scenario); } },
             updateErrorMessage: () => events.push('status'),
             copyTemplateDirectory: async overwrite => {
                 assert.equal(overwrite, true);
@@ -229,6 +231,7 @@ async function run() {
         assert.deepEqual(events, [...prefix, 'dialog', ...suffix], `${scenario} overwrite lifecycle`);
         if (state) assert.equal(state.window, scenario === 'cancel' ? null : replacement);
     }
+    assert.deepEqual(timed, ['replace', 'cover-only', 'blocked'], 'time spent answering is left out of the processing time');
     assert.match(generate, /previewError[\s\S]*?Your document was created, but its preview could not be prepared/);
     const branchStart = generate.lastIndexOf('                let previewUrl', preparation);
     const branchEnd = generate.indexOf('\n            } else if (filesWithErrors.length', display);
@@ -244,6 +247,7 @@ async function run() {
             previewDocument: async () => { events.push('prepare'); if (scenario === 'failure') throw Error('render failed'); return '/proof'; },
             handoffDocumentToEditor: async () => events.push('handoff'),
             clearProcessingState: () => events.push('clear'),
+            HOAProcessingTime: { current: () => null, end() {} },
             showAlert: () => events.push('warning'),
             showPopupBlockedDialog: () => events.push('blocked')
         };

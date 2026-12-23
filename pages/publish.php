@@ -4980,6 +4980,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         let statusStartedAt = null;
         let statusBaseMessage = '';
         let statusActive = true;
+        let processingRun = null;
         const updatePubDocStatus = (message) => {
             if (!templateRowId) return;
             showProcessingStatusInTemplateRow(
@@ -5009,7 +5010,10 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             const updateElapsedStatus = () => {
                 if (!statusActive) return;
                 const elapsedSecs = Math.max(0, Math.floor((Date.now() - statusStartedAt) / 1000));
-                updatePubDocStatus(`${statusBaseMessage} (${elapsedSecs}s)`);
+                const timeNote = processingRun ? HOAProcessingTime.note(processingRun) : '';
+                const step = `${statusBaseMessage} (${elapsedSecs}s)`;
+                // The preview window copies this as plain text, so the two lines need a space between them.
+                updatePubDocStatus(timeNote ? `<span style="font-weight: 600;">${escapeHtml(timeNote)}</span> <br><span style="font-size: 0.92em;">${step}</span>` : step);
             };
             updateElapsedStatus();
             if (statusTimerHandle) {
@@ -5099,6 +5103,19 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     const assemblyCache = await requestPublicationAssemblyCache(
                         selectedPublication.markdownFile, legalOptimizationEnabledForGeneration, preparationState, null, governingIntegrationEnabled
                     );
+                    processingRun = HOAProcessingTime.begin({
+                        url: FILE_UTILS_URL,
+                        kind: 'publish',
+                        entry: selectedPublication.markdownFile,
+                        format: selectedPublication.format,
+                        state: fields.state_abbr?.value,
+                        options: [
+                            'test',
+                            assemblyCache.cacheHit ? 'reused' : '',
+                            legalOptimizationEnabledForGeneration ? 'law' : '',
+                            governingIntegrationEnabled ? 'documents' : ''
+                        ].filter(Boolean)
+                    });
                     // Load template content (or use pre-processed content from validation)
                     let templateContent;
                     if (assemblyCache.cacheHit) {
@@ -5224,6 +5241,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 
                         if (convertResult.success) {
                             console.log("🎉 Template conversion successful - proceeding with preview setup");
+                            HOAProcessingTime.end(processingRun, true);
                             stopTimedStatus();
                             updatePubDocStatus('Preparing preview...');
                             await addDocumentPreviewForAuthorMode(convertResult, selectedPublication, errMsgEl, isTemplateSpecificCall, previewWindow);
@@ -5275,6 +5293,13 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             errMsgEl.innerHTML = ""; // Clear previous messages
             console.log(`🚀 PUBDOC STEP 3: Processing publication: ${selectedPublication.name}`);
             console.log(`🚀 PUBDOC STEP 3: Is template-specific call: ${isTemplateSpecificCall}`);
+            processingRun = HOAProcessingTime.begin({
+                url: FILE_UTILS_URL,
+                kind: 'publish',
+                entry: selectedPublication.markdownFile,
+                format: selectedPublication.format,
+                state: fields.state_abbr?.value
+            });
             startTimedStatus(`Converting to ${String(selectedPublication.format || '').toUpperCase()}...`);
 
             try {
@@ -5291,6 +5316,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     throw new Error(result.message || `Error publishing ${selectedPublication.name}.`);
                 } else {
                     // SUCCESS: Conversion passed
+                    HOAProcessingTime.end(processingRun, true);
                     const currentMode = getCurrentModeForStorage();
                     if (currentMode === 'author') {
                         // Author mode: Show success message and enable Package & Publish tab, but defer packaging
@@ -5341,6 +5367,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             }
             throw error;
         } finally {
+            HOAProcessingTime.end(processingRun);
             stopTimedStatus();
         }
     } // End of pubDoc function

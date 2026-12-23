@@ -1481,6 +1481,43 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'analysis_file' => basename($analysisFile),
         ]);
         exit;
+    } elseif ($action === 'processingTime') {
+        // What to tell the user about a run that is starting, or how long one that finished took.
+        header('Content-Type: application/json');
+        if (empty($_SESSION['login'])) {
+            http_response_code(403);
+            echo json_encode(['success' => false, 'error' => 'Sign in first.']);
+            exit;
+        }
+        session_write_close();
+        // Create Documents sends the catalog's ID. Publish sends the Markdown file, whose folder records its ID.
+        $timePublication = (string)($_POST['run_publication'] ?? '');
+        $timeEntry = (string)($_POST['run_entry'] ?? '');
+        if ($timeEntry !== '') {
+            $timeEntry = validatePath(str_replace($area_segment, '', $timeEntry));
+            $timePublication = \HOAKit\ProcessingTimes::publicationId(
+                loadPublicationsManifest($rel_pages_base_dir . dirname($timeEntry)) ?? [], basename($timeEntry));
+            if ($timePublication === '') {
+                echo json_encode(['success' => true, 'usual_seconds' => null, 'busy' => \HOAKit\ProcessingTimes::serverIsBusy()]);
+                exit;
+            }
+        }
+        $timeKey = \HOAKit\ProcessingTimes::key((string)($_POST['run_kind'] ?? ''), $timePublication,
+            (string)($_POST['run_format'] ?? ''), (string)($_POST['run_options'] ?? ''), (string)($_POST['run_state'] ?? ''));
+        if ($timeKey === null) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'Unknown kind of run.']);
+            exit;
+        }
+        if (isset($_POST['seconds'])) {
+            \HOAKit\ProcessingTimes::record($timeKey, (float)$_POST['seconds']);
+        }
+        echo json_encode([
+            'success' => true,
+            'usual_seconds' => \HOAKit\ProcessingTimes::usualSeconds($timeKey),
+            'busy' => \HOAKit\ProcessingTimes::serverIsBusy(),
+        ]);
+        exit;
     } elseif ($action === 'checkAiProviderHealth') {
         header('Content-Type: application/json');
 
@@ -2138,7 +2175,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $runId = gmdate('Ymd_His') . '_' . substr(bin2hex(random_bytes(4)), 0, 8);
 
-        $writeExtractionProgress = function (array $progress) use ($progressPath) {
+        // Shown to the user as a countdown; filled in once the work is known.
+        $topicWork = [];
+        $writeExtractionProgress = function (array $progress) use ($progressPath, &$topicWork) {
+            $progress += $topicWork;
             $progress['updated_at'] = date('c');
             @file_put_contents($progressPath, json_encode($progress, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
         };
@@ -2348,6 +2388,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $maxConsecutiveTimeouts = 3;
         $malformedJsonCount = 0;
 
+        $plan = \HOAKit\GovdocModifiedService::planTopicWork(
+            $needing,
+            static fn(string $topicKey): string => (string)$legalResolver->content($topicKey, $jurisdictionKey),
+            $topicResultCache,
+            $jurisdictionKey,
+            $govdocFingerprintHash,
+            $modelSignature,
+            $invalidated
+        );
+        $topicWork = [
+            'ai_topics_total' => count($plan['topics']),
+            'ai_topics_done' => 0,
+            'ai_reason' => $plan['reason'],
+            'ai_seconds_per_topic' => round($service->expectedSecondsPerTopic(), 1),
+        ];
+
         $processingStartTime = microtime(true);
         $needing_count = count($needing);
         $cached_count = count($cached);
@@ -2438,6 +2494,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             $result = $service->extractAndSaveTopic($topicKey, $jurisdictionKey, $baseContent, $govdocTexts);
+            $topicWork['ai_topics_done']++;
             if ($result['success']) {
                 $consecutiveTimeouts = 0;
                 if (!empty($result['conflicts'])) {

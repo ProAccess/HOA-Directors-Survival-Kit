@@ -122,11 +122,25 @@ final class AiCallCalibrator
         return strtolower(trim((string)($response['choices'][0]['finish_reason'] ?? ''))) === 'length';
     }
 
+    /** Mean seconds of successful calls, for telling a user how long a run of them will take; null without enough evidence. */
+    public function averageSeconds(): ?float
+    {
+        $values = $this->values('duration_ms');
+        return count($values) < self::MIN_SAMPLES ? null : array_sum($values) / count($values) / 1000;
+    }
+
     /** Percentile over successful runs; null until there is enough evidence to trust. */
     public function percentile(string $field, float $percentile): ?float
     {
+        $values = $this->values($field);
+        return count($values) < self::MIN_SAMPLES ? null : $this->robustPercentile($values, $percentile);
+    }
+
+    /** @return float[] the field's positive values from successful runs */
+    private function values(string $field): array
+    {
         if (!is_file($this->path)) {
-            return null;
+            return [];
         }
 
         $decoded = json_decode((string)@file_get_contents($this->path), true);
@@ -145,11 +159,7 @@ final class AiCallCalibrator
             }
         }
 
-        if (count($values) < self::MIN_SAMPLES) {
-            return null;
-        }
-
-        return $this->robustPercentile($values, $percentile);
+        return $values;
     }
 
     private function recordSample(array $sample): void

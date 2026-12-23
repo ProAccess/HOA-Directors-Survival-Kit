@@ -86,6 +86,9 @@
             if (hasMessage) {
                 const elapsedSecs = Math.max(0, Math.floor((performance.now() - createDocProgressStartedAt) / 1000));
                 message += `<br><span style="color: var(--icon-color); font-size: 0.95em; margin-left: 32px; display: inline-block;">Elapsed: ${elapsedSecs}s</span>`;
+                // Above the changing step, so the expected time stays put. The spinner must remain the first element.
+                const timeNote = HOAProcessingTime.note();
+                if (timeNote) message = message.replace(/^(\s*<img[^>]*>)?/, `$1<span style="color: var(--icon-color); font-weight: 600;">${escapeHtml(timeNote)}</span><br>`);
             }
         }
 
@@ -453,6 +456,17 @@
         registerAgree(true); // Register agreement
 
         startCreateDocProgressTimer();
+        const processingRun = HOAProcessingTime.begin({
+            url: "<?php echo $url_path_file_utils ?>",
+            kind: 'create',
+            publication: sel_pub_div?.dataset?.publicationKey,
+            format: 'draft',
+            state: fields.state_abbr?.value,
+            options: [
+                typeof window.isCreateAiEnhanceEnabled === 'function' && window.isCreateAiEnhanceEnabled() ? 'ai' : '',
+                sel_pub_div?.dataset?.coverOnly === 'true' ? 'cover' : ''
+            ].filter(Boolean)
+        });
         // Show processing message immediately (using theme color instead of red)
         const processingMsg = '<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> Processing...</span>';
         updateErrorMessage(processingMsg);
@@ -506,6 +520,7 @@
                 updateErrorMessage(`Error creating document: ${error.message}`);
             })
             .finally(() => {
+                HOAProcessingTime.end(processingRun);
                 stopCreateDocProgressTimer();
                 previewState?.window?.closePending();
             });
@@ -1051,11 +1066,13 @@
                     }
 
                     // Show dialog to user
+                    const askedAt = Date.now();
                     await new Promise((resolve, reject) => {
                         // Create a temporary function for the Replace button
                         window.tempReplaceExisting = async function(event) {
                             // Close dialog immediately to provide feedback
                             closeDialog(event);
+                            HOAProcessingTime.exclude(Date.now() - askedAt);
 
                             if (previewState) {
                                 previewState.window = HOAPreviewWindow.reserve({ compact: true });
@@ -1444,7 +1461,6 @@
 
             let progressPollHandle = null;
             let progressPollingActive = false;
-            let progressStartedAt = Date.now();
 
             try {
                 let canRunExtraction = true;
@@ -1495,36 +1511,14 @@
 
                                 const p = progressJson.progress;
                                 if (p.phase === 'processing') {
-                                    const n = Number(p.current_index || 0);
-                                    const total = Number(p.topics_needing_extraction || 0);
-                                    const topic = (p.current_topic || '').toString();
-                                    const changed = Number((p.changed_count ?? p.extracted_count) || 0);
-                                    const unchanged = Number(p.unchanged_count || 0);
-                                    const conflicts = Number(p.conflict_count || 0);
+                                    HOAProcessingTime.customizing(p);
+                                    const total = Number(p.ai_topics_total || 0);
                                     const errors = Number(p.error_count || 0);
-                                    const malformedJson = Number(p.malformed_json_count || 0);
-                                    const cached = Number(p.cached_topics || 0);
-                                    const failedTopicsRaw = Array.isArray(p.failed_topics) ? p.failed_topics : [];
-                                    const failedTopics = failedTopicsRaw
-                                        .map(t => String(t || '').trim())
-                                        .filter(Boolean);
-                                    const elapsedSecs = Math.max(0, Math.floor((Date.now() - progressStartedAt) / 1000));
-                                    let topicWaitSecs = 0;
-                                    if (p.current_topic_started_at) {
-                                        const startedMs = Date.parse(p.current_topic_started_at);
-                                        if (!Number.isNaN(startedMs)) {
-                                            topicWaitSecs = Math.max(0, Math.floor((Date.now() - startedMs) / 1000));
-                                        }
-                                    }
-                                    const topicLabel = topic ? `: ${topic}` : '';
-                                    const waitLabel = topic ? `, waiting on AI ${topicWaitSecs}s` : '';
-                                    const lastError = (p.last_error || '').toString();
-                                    const failedTopicsLabel = failedTopics.length > 0 ?
-                                        ` [${failedTopics.slice(0, 3).join(', ')}${failedTopics.length > 3 ? ` +${failedTopics.length - 3} more` : ''}]` :
-                                        '';
-                                    const shortErr = lastError ? `; last failure: ${lastError.slice(0, 140)}${lastError.length > 140 ? '...' : ''}` : '';
-                                    const totalLabel = createDocProgressStartedAt === null ? `, ${elapsedSecs}s total` : '';
-                                    renderExtractionStatus(`Analyzing governing-documents... Topic ${n}/${total}${topicLabel} (${changed} changed, ${unchanged} unchanged, ${cached} cached, ${conflicts} conflict(s), ${errors} failed topic(s)${failedTopicsLabel}, ${malformedJson} malformed JSON${waitLabel}${totalLabel}${shortErr})`);
+                                    if (p.last_error) console.warn('Topic customization:', p.last_error);
+                                    // "meetings/minutes_requirement" reads as "Meetings: minutes requirement".
+                                    const topic = String(p.current_topic || '').replace(/_/g, ' ').replace(/^(\w)/, first => first.toUpperCase()).replace('/', ': ');
+                                    renderExtractionStatus(!total ? 'Analyzing governing-documents... using saved results' :
+                                        `Topic ${Math.min(total, Number(p.ai_topics_done || 0) + 1)} of ${total}${topic ? ` — ${topic}` : ''}${errors ? ` (${errors} could not be updated)` : ''}`);
                                 } else if (p.phase === 'starting') {
                                     renderExtractionStatus('Analyzing governing-documents... getting ready');
                                 }
@@ -1561,6 +1555,7 @@
                     });
 
                     stopExtractionProgressPolling();
+                    HOAProcessingTime.customizing(null);
 
                     const prepResult = prepResponse.ok ? await prepResponse.json() : null;
 
@@ -1613,6 +1608,7 @@
                 console.error('🔧 prepareGovdocModifiedTopics error:', prepErr);
                 renderExtractionStatus('Governing-document analysis failed. Continuing with saved or standard content.');
             } finally {
+                HOAProcessingTime.customizing(null);
                 if (isAuthorModeTestPublish && typeof authorModeOptions?.onGoverningProgress === 'function') {
                     authorModeOptions.onGoverningProgress('Assembling components and evaluating expressions...');
                 }
@@ -2928,6 +2924,7 @@
 
                 await handoffDocumentToEditor(textMarkup, gen_doc_folder);
 
+                HOAProcessingTime.end(HOAProcessingTime.current(), true);
                 clearProcessingState();
                 if (previewError) {
                     showAlert({

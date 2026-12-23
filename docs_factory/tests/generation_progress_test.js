@@ -15,6 +15,14 @@ const section = (source, startMarker, endMarker) => {
     return source.slice(start, end);
 };
 
+const timingModule = fs.readFileSync(path.join(root, 'js/processing-time.js'), 'utf8');
+const loadTiming = (hoaFetch = async () => ({ ok: false })) => {
+    const window = { hoaFetch };
+    vm.runInNewContext(timingModule, { window, FormData, console: { warn() {} } });
+    return window.HOAProcessingTime;
+};
+const escapeText = text => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
 async function run() {
     const updater = section(profiler, '            function updateGenerationProgressStatus(message) {',
         '            // 🔒 Protect fenced code blocks');
@@ -104,9 +112,9 @@ async function run() {
         setInterval: callback => { progressTick = callback; return 42; },
         clearInterval: id => assert.equal(id, 42),
         document: { getElementById: id => statusNodes[id], querySelectorAll: () => [] },
-        canCreateDocument: true
+        canCreateDocument: true, escapeHtml: escapeText, HOAProcessingTime: loadTiming()
     };
-    vm.runInNewContext(progressHelpers + messageHelper, progressScope);
+    vm.runInNewContext((progressHelpers + messageHelper).replace(/<\?php[\s\S]*?\?>/g, ''), progressScope);
     progressScope.startCreateDocProgressTimer();
     progressScope.showProcessingMessage('Extracting...');
     assert.match(statusNodes.pubGenErrMsg.innerHTML, /Elapsed: 0s/);
@@ -128,6 +136,10 @@ async function run() {
     progressScope.startCreateDocProgressTimer();
     progressScope.showProcessingMessage('Next document...');
     assert.match(statusNodes.pubGenErrMsg.innerHTML, /Elapsed: 0s/, 'a new document gets a fresh timer');
+    progressScope.HOAProcessingTime = { note: () => 'This usually takes about 2 minutes & more.' };
+    progressTick();
+    assert.match(statusNodes.pubGenErrMsg.innerHTML, /^<img[^>]*><span[^>]*>This usually takes about 2 minutes &amp; more\.<\/span><br><span[^>]*> Next document/,
+        'the expected time sits above the current step and leaves the spinner first');
     progressScope.clearProcessingState();
 
     const timedStatusCode = section(publish, '        let statusTimerHandle = null;',
@@ -136,7 +148,7 @@ async function run() {
     const publishMessages = [];
     const publishScope = {
         window: {},
-        templateRowId: 'row', Date: { now: () => now },
+        templateRowId: 'row', Date: { now: () => now }, escapeHtml: escapeText, HOAProcessingTime: loadTiming(),
         showProcessingStatusInTemplateRow: (_id, message) => publishMessages.push(message),
         setInterval: callback => { publishTick = callback; return 1; },
         clearInterval() {}
@@ -185,7 +197,7 @@ async function run() {
     const evaluatedInputs = [];
     const literal = '\n# Codes\n\n{assn_name}\n\n{requireOnce("part.md")}\n\n{3 + 2}\n';
     const generationScope = {
-        window: { HOA_CONFIG: {} },
+        window: { HOA_CONFIG: {} }, HOAProcessingTime: loadTiming(),
         console: { log() {}, warn() {}, error() {} },
         fields: { assn_ID: { value: 'association' } },
         sel_pub_ID: 'ordinary', sel_pub_generated_folder: 'Guide', sel_pub_name: 'Guide',
@@ -316,6 +328,13 @@ async function run() {
     const completedRun = generationScope.genDoc2('/templates/', 'Plain text', null,
         {...authorOptions, governingIntegrationEnabled: true});
     await extractionReadyPromise;
+    const timedRun = generationScope.HOAProcessingTime.begin({url: '/', kind: 'publish', publication: 'Guide', format: 'pdf'});
+    const activePoll = poll();
+    finishProgress({ok: true, json: async () => ({success: true, available: true, progress: {phase: 'processing', current_topic: 'meetings/minutes_requirement',
+        ai_topics_total: 9, ai_topics_done: 2, ai_reason: 'guidance_updated', ai_seconds_per_topic: 9, error_count: 0}})});
+    await activePoll;
+    assert.equal(governingProgress.at(-1).message, 'Topic 3 of 9 — Meetings: minutes requirement');
+    assert.match(generationScope.HOAProcessingTime.note(timedRun), /^State guidance has been updated\. Refreshing 9 topics adds about 2 minutes\./);
     const latePoll = poll();
     finishExtraction({ok: true, json: async () => ({success: true, changed: [], errors: []})});
     assert.equal((await completedRun).success, true);
@@ -324,7 +343,8 @@ async function run() {
     })});
     await latePoll;
     assert.match(governingProgress.at(-1).message, /Assembling components/,
-        'a late poll cannot restore the stop action after extraction finishes');
+        'a late poll cannot restore an earlier step after the topics are finished');
+    assert.equal(generationScope.HOAProcessingTime.note(timedRun), '', 'the countdown ends with the step');
 
     const applyReportCode = section(generate, '        const applyCompositionFinalizeResult = (finalizeResult) => {',
         '        const finalizeCompositionEntries = async () => {');

@@ -38,6 +38,7 @@ const context = vm.createContext({
     FormData, Date, setInterval, clearInterval, setTimeout,
     performance: { now: () => (clock += 1000) },
     FILE_UTILS_URL: '/file-utils',
+    HOAProcessingTime: { begin: () => ({}), note: () => 'This usually takes about 2 minutes.', end() {} },
     fields: {
         assn_ID: { value: 'test-association' }, assn_name: { value: 'Acres' }, pub_title: { value: '' },
         restricted_commons: { value: '', type: 'checkbox_h', options: { patios: false, balconies: false } },

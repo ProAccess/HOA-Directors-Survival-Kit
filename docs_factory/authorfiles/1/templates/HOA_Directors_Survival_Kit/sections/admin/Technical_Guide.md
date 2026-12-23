@@ -603,7 +603,18 @@ The utility applies the same completeness rules as the extraction gate to every 
 
 Run it after any batch of extractions, before publishing for an association, and when investigating missing or truncated legal content. Remediate by re-extracting the reported topics through Create Documents, Test Topic/Subtopic, with force refresh enabled.
 
-### 10.7 Statute Check For The Attorney Report
+### 10.7 Time Estimates For Document Runs
+
+Create Documents and Publish tell the user how long to expect, and why AI customization is needed when it is. `js/processing-time.js` holds the wording and countdown for both pages. Every estimate adds 20 percent and rounds up to whole minutes.
+
+* **AI customization.** `GovdocModifiedService::planTopicWork()` decides which topics need a new AI request, and the reason, before the first request is sent. The estimate starts from this server's average time for a topic, then adjusts to the pace of the current run.
+* **Everything else.** `src/ProcessingTimes.php` keeps the last 12 successful times for each combination of publication, format, options and state. No estimate appears until three runs have been timed. Time spent on AI customization is left out.
+* **Why by state.** The final AI optimization pass smooths passages where state topics sit close together, so it takes longer in a state with 35 topics than in one with 7. HOAs in the same state share these times, so a new HOA can see an estimate on its first document.
+* **Publication ID.** Create Documents takes the ID from the catalog. Publish finds it in the document folder's `_publications.json`, so renaming a folder changes nothing, and publications that share a folder are timed separately. A document with no ID there is not timed and shows no usual time.
+* **Storage.** One file, `processing_times.json`, in the AI state folder. It holds publication IDs, formats, options, states, times and dates, but no HOA names, document names or content. It keeps at most 2,000 combinations. Delete it to start again, for example after moving to a faster server.
+* **Busy server.** When the one-minute load average reaches the number of processors, the message says the server is busy and that run is not recorded. Any cause counts, not only other users. This works only on Linux, so a Mac is never reported as busy.
+
+### 10.8 Statute Check For The Attorney Report
 
 The Attorney Report can compare an association's complete governing documents with statute text. This is separate from the topic extraction described above, which sends short excerpts and exists to customize Adaptive Topics.
 

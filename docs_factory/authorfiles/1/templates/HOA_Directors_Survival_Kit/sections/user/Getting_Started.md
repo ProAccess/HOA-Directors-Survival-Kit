@@ -31,7 +31,11 @@ Treat the profile as shared source information for all customized documents crea
 
 Open **Create Documents** and review the available templates. When a PDF example is available, click its icon on the left to view an example for a fictitious HOA.
 
-Over the next four-to-six minutes, the app creates a document customized for your association.
+The app then creates a document customized for your association. Keep the page open while it works.
+
+The first time, the AI may also need to customize topics to your CC&Rs and Bylaws, which can add several minutes. The status message tells you why the extra time is needed and about how much is left. The results are saved, so later documents are usually faster. The extra step returns only when something it depends on changes, such as your governing documents or our guidance on state law.
+
+At other times, the message may show how long the work usually takes. All times are estimates and include a little extra. If a run goes past its estimate, the message says so, and the app keeps working.
 
 ### 3. Review and edit the document
 

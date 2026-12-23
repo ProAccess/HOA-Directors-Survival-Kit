@@ -976,6 +976,57 @@ class GovdocModifiedService
     }
 
     /** Legacy bucket key (provider|model, no flow suffix) preserves samples collected before the shared calibrator. */
+    /** Measured average for the configured model; ten seconds until enough topics have been timed. */
+    public function expectedSecondsPerTopic(): float
+    {
+        return $this->calibrator()->averageSeconds() ?? 10.0;
+    }
+
+    /**
+     * Which topics will need the AI, and why, decided before the first request so the user can be told what to expect.
+     * The rest already have an answer that still applies.
+     *
+     * @param array    $needing topics without a current customized copy
+     * @param callable $baseFor topic key => current state text
+     * @param array    $results saved results (topic_result_cache.json)
+     * @return array{topics:string[], reason:string} reason: first_time, documents_changed, guidance_updated or other
+     */
+    public static function planTopicWork(array $needing, callable $baseFor, array $results, string $jurisdictionKey, string $documentsHash, string $modelSignature, bool $documentsChanged): array
+    {
+        $earlier = [];
+        foreach ($results as $record) {
+            if (is_array($record) && ($record['jurisdiction_key'] ?? '') === $jurisdictionKey) {
+                $earlier[(string)($record['topic_key'] ?? '')][] = $record;
+            }
+        }
+        [$topics, $documentReason, $guidanceReason] = [[], $documentsChanged, false];
+        foreach ($needing as $topic) {
+            $base = (string)$baseFor($topic);
+            if (trim($base) === '') {
+                continue;
+            }
+            $baseHash = hash('sha256', $base);
+            $records = $earlier[$topic] ?? [];
+            $sameBase = array_filter($records, static fn($r) => ($r['base_hash'] ?? '') === $baseHash);
+            $sameInputs = array_filter($sameBase, static fn($r) => ($r['govdoc_hash'] ?? '') === $documentsHash);
+            foreach ($sameInputs as $record) {
+                if (($record['model_signature'] ?? '') === $modelSignature && empty($record['ai_modified']) && trim((string)($record['content'] ?? '')) !== '') {
+                    continue 2;
+                }
+            }
+            $topics[] = $topic;
+            $guidanceReason = $guidanceReason || ($records && !$sameBase);
+            $documentReason = $documentReason || ($sameBase && !$sameInputs);
+        }
+        $reason = match (true) {
+            $documentReason => 'documents_changed',
+            $earlier === [] => 'first_time',
+            $guidanceReason => 'guidance_updated',
+            default => 'other',
+        };
+        return ['topics' => $topics, 'reason' => $reason];
+    }
+
     private function calibrator(): \HOAKit\AI\AiCallCalibrator
     {
         return new \HOAKit\AI\AiCallCalibrator(

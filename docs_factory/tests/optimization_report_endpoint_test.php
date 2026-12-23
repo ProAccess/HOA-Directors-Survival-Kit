@@ -127,6 +127,7 @@ fclose($socket);
 $env = array_merge($_ENV, [
     'PATH' => getenv('PATH'), 'APP_ENV' => 'production',
     'HOA_TEST_ROOT' => $root, 'HOA_TEST_SANDBOX' => $sandbox,
+    'AI_STATE_DIR' => $sandbox,
 ]);
 $server = proc_open([PHP_BINARY, '-S', $address, $sandbox . '/router.php'],
     [['pipe', 'r'], ['file', $sandbox . '/server.log', 'a'], ['file', $sandbox . '/server.log', 'a']],
@@ -311,6 +312,25 @@ try {
     $check($status === 200 && ($result['files_analyzed'] ?? -1) === 1
         && in_array('Bylaws.txt', $result['unavailable_documents'] ?? [], true),
         'Stale analysis must be reported as unavailable, not as a clean scan.');
+    // The same publication in the author's template and in a user's renamed copy.
+    $manifest = json_encode(['publications' => [['id' => 'sample-guide', 'entry_file' => 'Guide.md']]]);
+    foreach (["$sandbox/authorfiles/47/templates/Guide", dirname($normalGoverning) . '/documents/Our Renamed Copy'] as $folder) {
+        if (!is_dir($folder)) mkdir($folder, 0700, true);
+        file_put_contents("$folder/_publications.json", $manifest);
+    }
+    $timeRequest = ['action' => 'processingTime', 'run_kind' => 'publish', 'run_entry' => 'Guide/Guide.md', 'run_format' => 'pdf', 'run_options' => 'test', 'assn_ID' => $profile];
+    [$status, $result] = $post($timeRequest);
+    $check($status === 200 && array_key_exists('usual_seconds', $result) && $result['usual_seconds'] === null && is_bool($result['busy']), 'An untimed run must report no usual time.');
+    foreach ([30, 30, 30] as $seconds) [$status, $result] = $post($timeRequest + ['seconds' => $seconds]);
+    $check($status === 200 && ($result['busy'] || $result['usual_seconds'] === 36), 'Timed runs must produce an estimate.');
+    [$status, $result] = $post(array_replace($timeRequest, ['run_entry' => 'Our Renamed Copy/Guide.md']), '?mode=normal');
+    $check($status === 200 && ($result['busy'] || $result['usual_seconds'] === 36), 'A renamed copy must share its publication\'s times: ' . json_encode($result));
+    [$status, $result] = $post(array_replace($timeRequest, ['run_entry' => 'Unregistered/Private Name.md', 'seconds' => 30]));
+    $check($status === 200 && $result['usual_seconds'] === null && !str_contains((string)@file_get_contents("$sandbox/processing_times.json"), 'Private'), 'A document without a publication ID must not be recorded.');
+    [$status] = $post(array_replace($timeRequest, ['run_kind' => 'other']));
+    $check($status === 400, 'An unknown kind of run must be rejected.');
+    [$status] = $post($timeRequest, '?login=0');
+    $check($status === 403, 'Processing times require a signed-in user.');
     echo "$checks optimization and attorney report endpoint checks passed\n";
 } finally {
     proc_terminate($server);
