@@ -295,6 +295,7 @@ try {
     [$status, $result] = $post($attorneyRequest, '?mode=normal');
     $check(count($result['advisory']['groups'] ?? []) === 11 && $result['advisory']['can_run'] === false && $result['advisory']['findings'] === [],
         'The California report must list the statute check and refuse to offer it while a document is unprocessed.');
+    $check(array_unique(array_column($result['advisory']['groups'], 'expected_seconds')) === [40], 'Each part must come with an expected time before any has been measured.');
     [$status] = $post($reviewRequest, '?mode=normal');
     $check($status === 422, 'An incomplete set of documents must never be sent for review.');
     [$status, $result] = $post(array_replace($attorneyRequest, ['assn_ID' => $otherProfile]));

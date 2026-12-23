@@ -17077,7 +17077,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             const pending = (result.advisory?.can_run ? result.advisory.groups : []).filter(group => !group.reviewed_at);
             let advisoryProblem = '';
             if (pending.length) {
-                const choice = await requestAttorneyAdvisoryChoice(result, pending.length);
+                const choice = await requestAttorneyAdvisoryChoice(result, pending);
                 if (choice === 'cancel' || selectionChanged()) return;
                 if (choice === 'run') {
                     const outcome = await runAttorneyAdvisory(assnId, pending);
@@ -17117,16 +17117,29 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 title: `Attorney Report — ${escapeHtml(pubName)}`,
                 dialogMsg: `<p><a href="${reportUrl}" download="Attorney_Report.md">Download report (.md)</a></p><pre style="white-space: pre-wrap; word-break: break-word; max-height: 65vh; overflow-y: auto; font-size: 12px;">${escapeHtml(content)}</pre>`,
                 width: 'min(92vw, 900px)',
-                onClose: () => URL.revokeObjectURL(reportUrl),
-                buttons: [{ text: 'Close', class: 'btn btn-secondary', onclick: 'closeDialog(event)' }]
+                onClose: () => {
+                    URL.revokeObjectURL(reportUrl);
+                    HOAReportPrint.prepare(null);
+                },
+                buttons: [
+                    { text: 'Print Report', class: 'btn btn-primary', onclick: 'printAttorneyReport()' },
+                    { text: 'Close', class: 'btn btn-secondary', onclick: 'closeDialog(event)' }
+                ]
             });
+            HOAReportPrint.prepare({ title: `Attorney Report - ${pubName}`, markdown: content });
         } catch (error) {
             console.error('Error loading attorney report:', error);
             showAlert({ title: 'Attorney Report Unavailable', message: error.message });
         }
     }
 
-    /** The report from saved Adaptive Topic comparisons and pattern screening, used where no statute check is available or saved. */
+    function printAttorneyReport() {
+        if (!HOAReportPrint.print()) {
+            showAlert({ title: 'Print Window Blocked', message: 'Allow pop-ups for this site, then select Print Report again.' });
+        }
+    }
+
+    /** The report from saved Adaptive Topic comparisons, used where no statute check is available or saved. */
     function attorneyComparisonLines(result, safe, context) {
         const analyzed = result.analyzed_documents;
         const unavailable = result.unavailable_documents;
@@ -17194,9 +17207,10 @@ if (empty($_SESSION['author_catalog_csrf'])) {
     }
 
     /** Asks before sending complete governing documents to the AI provider. Resolves to 'run', 'skip' or 'cancel'. */
-    function requestAttorneyAdvisoryChoice(report, pendingCount) {
+    function requestAttorneyAdvisoryChoice(report, pending) {
         const documents = report.analyzed_documents.map(name => `<li>${escapeHtml(name)}</li>`).join('');
-        const partial = pendingCount < report.advisory.groups.length;
+        const partial = pending.length < report.advisory.groups.length;
+        const minutes = HOAProcessingTime.duration(pending.reduce((sum, group) => sum + group.expected_seconds, 0));
         return new Promise(resolve => {
             window._attorneyAdvisoryChoice = null;
             showDialog({
@@ -17205,7 +17219,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     <p>This check compares your complete governing documents with ${escapeHtml(report.jurisdiction)} statutes and lists possible conflicts for your attorney.</p>
                     <p><strong>It sends the full text of these documents to our AI provider, ${escapeHtml(report.advisory.provider)}:</strong></p>
                     <ul>${documents}</ul>
-                    <p>${partial ? `${pendingCount} of ${report.advisory.groups.length} parts remain.` : 'It takes about seven minutes.'} Keep this page open while it runs. Results are saved, so the check runs again only if your documents, your association type, or the statutes we use change.</p>
+                    <p>${partial ? `${pending.length} of ${report.advisory.groups.length} parts remain, which takes ${minutes}.` : `It takes ${minutes}.`} Keep this page open while it runs. Results are saved, so the check runs again only if your documents, your association type, or the statutes we use change.</p>
                     <p><strong>The AI can miss serious conflicts and can flag provisions that are lawful.</strong> The results are not legal advice. Your association's attorney must review them before you act on them.</p>`,
                 modal: true,
                 width: 'min(640px, 95vw)',
@@ -17232,7 +17246,16 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         const request = new AbortController();
         showDialog({
             title: 'Checking Your Governing Documents',
-            dialogMsg: '<p id="attorneyAdvisoryProgress" role="status"></p><p>Keep this page open. If you stop, finished parts are kept.</p>',
+            // Only the text changes, so the spinner stays in place and keeps turning.
+            dialogMsg: `
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 1rem;">
+                    <p id="attorneyAdvisoryProgress" role="status" style="margin: 0;"></p>
+                    <span style="flex: none; display: flex; align-items: center; gap: 10px;">
+                        <span id="attorneyAdvisoryTimeLeft"></span>
+                        <img src="<?php echo $url_path_kit_images ?>processing.gif" alt="" width="24" height="24">
+                    </span>
+                </div>
+                <p>Keep this page open. If you stop, finished parts are kept.</p>`,
             modal: true,
             width: 'min(560px, 95vw)',
             onClose: () => {
@@ -17243,10 +17266,20 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             buttons: [{ text: 'Stop', class: 'btn btn-secondary', onclick: 'closeDialog(event)' }]
         });
         const dialog = document.getElementById('attorneyAdvisoryProgress')?.closest('.modal');
+        const expected = groups.map(group => group.expected_seconds);
+        let partStartedAt = Date.now();
+        const showTimeLeft = () => {
+            const timeLeft = document.getElementById('attorneyAdvisoryTimeLeft');
+            if (timeLeft) timeLeft.textContent = HOAProcessingTime.partsLeft(expected, (Date.now() - partStartedAt) / 1000);
+        };
+        const ticker = setInterval(showTimeLeft, 5000);
         try {
             for (const [index, group] of groups.entries()) {
                 if (stopped) break;
                 const progress = document.getElementById('attorneyAdvisoryProgress');
+                if (index) expected.shift();
+                partStartedAt = Date.now();
+                showTimeLeft();
                 if (progress) progress.textContent = `Part ${index + 1} of ${groups.length}: ${group.label}…`;
                 const data = new FormData();
                 data.append('action', 'reviewGoverningDocumentsGroup');
@@ -17273,6 +17306,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             }
         } finally {
             finished = true;
+            clearInterval(ticker);
             if (!stopped && dialog) closeDialog({ target: dialog });
         }
         return { stopped, problem };

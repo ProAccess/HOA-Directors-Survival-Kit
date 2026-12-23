@@ -30,9 +30,12 @@
         const pace = (work.perTopic * 3 + (work.changedAt - work.startedAt) / 1000) / (3 + finished);
         const waiting = (now - work.changedAt) / 1000;
         if (waiting > Math.max(45, pace * 4)) return `${reason} Taking longer than usual, still working.`;
-        const left = Math.max(0, pace * (work.total - work.done) - Math.min(waiting, pace)) * MARGIN;
-        const text = duration(left);
-        return `${reason} ${text.charAt(0).toUpperCase()}${text.slice(1)} left.`;
+        return `${reason} ${remaining(Math.max(0, pace * (work.total - work.done) - Math.min(waiting, pace)) * MARGIN)} left.`;
+    }
+
+    function remaining(seconds) {
+        const text = duration(seconds);
+        return text.charAt(0).toUpperCase() + text.slice(1);
     }
 
     async function ask(run, seconds = null) {
@@ -111,6 +114,15 @@
             }
         },
 
-        current: () => current
+        current: () => current,
+
+        /** "about 7 minutes", from seconds that already include the margin. */
+        duration,
+
+        /** Time left in work done in parts: the seconds expected for the part under way and each later one, and how long this one has run. */
+        partsLeft(expected, elapsed) {
+            if (elapsed > Math.max(60, expected[0] * 2)) return 'Taking longer than usual';
+            return `${remaining(expected.reduce((sum, seconds) => sum + seconds, -Math.min(elapsed, expected[0])))} left`;
+        }
     };
 })(window);

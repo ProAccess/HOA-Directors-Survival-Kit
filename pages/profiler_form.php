@@ -74,6 +74,7 @@ if ($localHousekeepingEnabled) {
     <script src="/js/workspace-context.js?v=<?php echo filemtime(__DIR__ . '/../js/workspace-context.js'); ?>"></script>
     <script src="/js/preview-window.js?v=<?php echo filemtime(__DIR__ . '/../js/preview-window.js'); ?>"></script>
     <script src="/js/processing-time.js?v=<?php echo filemtime(__DIR__ . '/../js/processing-time.js'); ?>"></script>
+    <script src="/js/report-print.js?v=<?php echo filemtime(__DIR__ . '/../js/report-print.js'); ?>"></script>
     <title>Directors' Survival Kit - Create Your HOA's Profile</title>
     <link rel="icon" href="/images/favicon_kit.ico" type="image/x-icon" />
     <title>HOA Directors' Survival Kit</title>

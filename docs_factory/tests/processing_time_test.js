@@ -73,5 +73,9 @@ const work = (total, done, reason = 'first_time') => ({ ai_topics_total: total, 
     assert.equal(times.current(), newer, 'an older run ending does not disturb a newer one');
     await settled();
     assert.ok(requests.every(request => !('seconds' in request)), 'an unsuccessful run is not timed');
+    assert.equal(times.partsLeft([40, 40, 40], 0), 'About 2 minutes left');
+    assert.equal(times.partsLeft([40, 40, 40], 39), 'About 2 minutes left', 'the later parts still count in full');
+    assert.equal(times.partsLeft([40], 55), 'Less than a minute left', 'a part that runs over does not go below zero');
+    assert.equal(times.partsLeft([40, 40], 81), 'Taking longer than usual');
     console.log('PASS processing-time estimates, countdown and records');
 })().catch(error => { console.error(error); process.exit(1); });

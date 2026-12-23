@@ -76,6 +76,9 @@ Enhance** enabled to prepare them. The report lists topics without a current
 comparison and documents that still need processing. Older results may be marked
 unverified.
 
+Select **Print Report** to print the report or, in your browser's print window, save it as
+a PDF for your attorney.
+
 The report is not legal advice. AI can miss serious conflicts and can flag
 provisions that are lawful, and an empty report does not mean your documents comply.
 Have your attorney verify each finding against current law, and review the draft and

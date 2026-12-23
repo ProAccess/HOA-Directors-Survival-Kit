@@ -2862,12 +2862,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     exit;
                 }
                 $advisory = new \HOAKit\GoverningDocumentAdvisoryService(makeConfiguredAiClient($ai_advisory_model, $governing_advisory_policy['timeout_secs']));
+                $reviewStarted = microtime(true);
                 $review = $advisory->reviewOnce($associationRoot, $groupKey, $group, $loaded['documents'], $associationType, false, $governing_advisory_policy['daily_requests']);
             } catch (\Throwable $error) {
                 error_log('Governing-document advisory failed: ' . $error->getMessage());
                 http_response_code(500);
                 echo json_encode(['success' => false, 'error' => 'The check could not be completed.']);
                 exit;
+            }
+            if ($review['success'] && !$review['from_saved']) {
+                \HOAKit\ProcessingTimes::record(\HOAKit\ProcessingTimes::statuteCheckKey($groupKey, $state), microtime(true) - $reviewStarted);
             }
             if (!$review['success']) {
                 error_log("Governing-document advisory {$groupKey}: {$review['error']}");
@@ -2906,7 +2910,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'unavailable_documents' => $loaded['unavailable'],
             ] + $comparison;
             if ($advisoryLaw) {
-                $result['advisory'] = buildAttorneyAdvisory($advisoryLaw, $loaded, dirname($govDocsDir), $associationType);
+                $result['advisory'] = buildAttorneyAdvisory($advisoryLaw, $loaded, dirname($govDocsDir), $associationType, $state);
             }
         } catch (\Throwable $error) {
             error_log('Attorney report failed: ' . $error->getMessage());
@@ -5496,7 +5500,7 @@ function isGoverningPrimaryDocFilename(string $filename): bool
  * The saved statute check for the Attorney Report, without calling the AI: which groups have a result that still answers
  * for these documents and this law, which are missing, and the findings merged by passage.
  */
-function buildAttorneyAdvisory(array $law, array $loaded, string $associationRoot, string $associationType): array
+function buildAttorneyAdvisory(array $law, array $loaded, string $associationRoot, string $associationType, string $state): array
 {
     global $source_discovery_policy;
     $textDue = \HOAKit\LawChangeDates::next((int)strtotime(\HOAKit\GoverningDocumentAdvisoryService::textCheckedOn($law)),
@@ -5512,6 +5516,8 @@ function buildAttorneyAdvisory(array $law, array $loaded, string $associationRoo
         $advisory['groups'][] = [
             'key' => $key,
             'label' => (string)$group['label'],
+            // Until this server has timed a part: about 33 seconds measured, plus the usual margin (2026-12-22).
+            'expected_seconds' => \HOAKit\ProcessingTimes::usualSeconds(\HOAKit\ProcessingTimes::statuteCheckKey($key, $state)) ?? 40,
             'reviewed_at' => $saved['reviewed_at'] ?? '',
             'sections' => (object)($saved['sections'] ?? []),
             'not_applicable' => $saved['sections_not_applicable'] ?? [],

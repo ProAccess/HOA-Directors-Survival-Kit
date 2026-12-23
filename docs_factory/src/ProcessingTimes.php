@@ -37,6 +37,12 @@ final class ProcessingTimes
         return "{$kind}|{$publication}|{$format}|{$options}|{$state}";
     }
 
+    /** One part of the Attorney Report's statute check, timed apart because some parts have far more law to read. */
+    public static function statuteCheckKey(string $group, string $state): string
+    {
+        return "check|{$group}|statutes||" . strtoupper($state);
+    }
+
     /** The ID a folder's manifest gives the publication with this Markdown file, or '' when it has none. */
     public static function publicationId(array $manifest, string $entryFile): string
     {

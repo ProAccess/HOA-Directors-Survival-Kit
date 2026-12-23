@@ -367,7 +367,10 @@ async function run() {
 
     const attorneyViewer = section(publish, '    async function viewAttorneyReport(pubName, selectedDocument) {',
         '    /** Displays the latest composition report');
-    let attorneyDialog, attorneyAlert, attorneyRequest, attorneyBlob, attorneyAuthorMode = false;
+    const timingWindow = {};
+    vm.runInNewContext(fs.readFileSync(path.join(root, 'js/processing-time.js'), 'utf8'), { window: timingWindow });
+    const timing = timingWindow.HOAProcessingTime;
+    let attorneyDialog, attorneyAlert, attorneyPrint, attorneyRequest, attorneyBlob, attorneyAuthorMode = false;
     let attorneyProfile = {filename: 'Profile_123456789012TESTAA.json'};
     let attorneyDocument = 'Guide.md';
     const formatterSource = section(profiler, '        function formatLocalDateTime(value) {', '        /**');
@@ -386,7 +389,7 @@ async function run() {
         URL: {createObjectURL: blob => { attorneyBlob = blob; return 'blob:attorney'; }, revokeObjectURL() {}},
         showDialog: options => { attorneyDialog = options; },
         showAlert: options => { attorneyAlert = options; },
-        FILE_UTILS_URL: '/files', console,
+        FILE_UTILS_URL: '/files', console, HOAReportPrint: {prepare: report => { attorneyPrint = report; }},
         hoaFetch: async (_url, request) => {
             attorneyRequest = request.body;
             return {ok: true, json: async () => ({
@@ -413,6 +416,7 @@ async function run() {
     assert.match(attorneyText, /&lt;unsafe&gt;/);
     assert.doesNotMatch(attorneyText, /optimization|harmoniz/i);
     assert.match(attorneyDialog.title, /Attorney Report/);
+    assert.deepEqual([attorneyPrint.title, attorneyPrint.markdown], ['Attorney Report - Guide', attorneyText], 'the Print button prints the report shown');
     attorneyAuthorMode = true;
     await attorneyScope.viewAttorneyReport('Guide', 'Guide.md');
     assert.equal(attorneyRequest.get('assn_ID'), '123456789012TESTAA');
@@ -442,13 +446,14 @@ async function run() {
     // Statute check: complete documents go to the AI provider only after the user agrees, and parts are reviewed one by one.
     attorneyDocument = 'Guide.md';
     const advisoryState = {done: new Set(), reviewed: [], reply: null};
-    const advisoryGroup = (key, label) => ({key, label, reviewed_at: advisoryState.done.has(key) ? '2026-12-22T10:00:00' : '',
+    const advisoryGroup = (key, label) => ({key, label, expected_seconds: 40, reviewed_at: advisoryState.done.has(key) ? '2026-12-22T10:00:00' : '',
         sections: advisoryState.done.has(key) ? {['Code ' + key]: 'conflict'} : {}, not_applicable: []});
     const advisoryDialogs = [];
+    const advisoryTimes = [];
     let advisoryAnswer = 'run';
     const advisoryScope = {
-        ...attorneyScope, window: {}, AbortController, console: {error() {}},
-        document: {getElementById: () => ({closest: () => 'progress-dialog', set textContent(_text) {}})},
+        ...attorneyScope, window: {}, AbortController, console: {error() {}}, setInterval, clearInterval, HOAProcessingTime: timing,
+        document: {getElementById: id => ({closest: () => 'progress-dialog', set textContent(text) { if (id === 'attorneyAdvisoryTimeLeft') advisoryTimes.push(text); }})},
         showDialog: options => {
             advisoryDialogs.push(options);
             if (/Check Your Governing/.test(options.title)) {
@@ -496,6 +501,8 @@ async function run() {
     advisoryAnswer = 'run';
     await advisoryScope.viewAttorneyReport('Guide', 'Guide.md');
     assert.deepEqual(advisoryState.reviewed, ['a', 'b']);
+    assert.deepEqual(advisoryTimes, ['About 2 minutes left', 'Less than a minute left']);
+    assert.match(advisoryDialogs.find(dialog => /Check Your/.test(dialog.title)).dialogMsg, /It takes about 2 minutes\./);
     const advisoryText = await attorneyBlob.text();
     assert.ok(advisoryText.indexOf('Members may attend') < advisoryText.indexOf('Appendix A')
         && advisoryText.indexOf('Depends.') > advisoryText.indexOf('Appendix A'), 'minor findings go to the appendix');
