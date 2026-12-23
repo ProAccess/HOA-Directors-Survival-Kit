@@ -2507,6 +2507,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'content' => (string)($result['content'] ?? ''),
                     'ai_modified' => !empty($result['ai_modified']),
                     'conflicts' => (array)($result['conflicts'] ?? []),
+                    'attorney_conflicts' => $result['attorney_conflicts'] ?? null,
                     'base_hash' => $baseContentHash,
                     'govdoc_hash' => $govdocFingerprintHash,
                     'model_signature' => $modelSignature,
