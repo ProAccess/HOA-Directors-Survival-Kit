@@ -228,16 +228,13 @@ try {
         $check($status === 200 && ($result['jurisdiction'] ?? '') === 'California'
             && ($result['analyzed_documents'] ?? []) === ['Bylaws.txt']
             && ($result['unavailable_documents'] ?? []) === ['CCRs.txt']
-            && ($result['defects'][0]['severity'] ?? '') === 'high'
+            && ($result['defects'] ?? null) === []
             && ($result['topics_compared'] ?? null) === []
-            && ($result['pattern_screening'] ?? false)
             && !isset($result['report_content']), "$mode attorney screening must show findings and unavailable sources only.");
     }
-    $check(!is_file("$governing/governing_doc_health.json") && !is_file("$normalGoverning/governing_doc_health.json"),
-        'Viewing an attorney report must not overwrite saved health results.');
     [$status, $result] = $post(array_replace($attorneyRequest, ['assn_ID' => $otherProfile]));
     $check($status === 200 && ($result['jurisdiction'] ?? '') === 'Florida'
-        && empty($result['pattern_screening']) && ($result['topics_available'] ?? 0) > 0
+        && ($result['topics_available'] ?? 0) > 0
         && ($result['topics_compared'][0]['topic'] ?? '') === $flTopic
         && ($result['topics_compared'][0]['outcome'] ?? '') === 'recorded'
         && ($result['topics_compared'][0]['authorities'][0]['citation'] ?? '') === 'Example FL section'
@@ -285,23 +282,18 @@ try {
         && in_array('Bylaws.txt', $result['unavailable_documents'] ?? [], true),
         'Changed documents must invalidate saved comparisons.');
     [$status] = $post(array_replace($attorneyRequest, ['assn_ID' => $canadianProfile]));
-    $check($status === 422, 'California screening rules must not run for a Canadian profile.');
+    $check($status === 422, 'The report must not be offered for a Canadian profile.');
     [$status, $result] = $post(array_replace($attorneyRequest, ['assn_ID' => $emptyProfile]));
     $check($status === 200 && ($result['jurisdiction'] ?? '') === 'Florida'
         && ($result['files_analyzed'] ?? -1) === 0 && ($result['topics_compared'] ?? null) === [],
         'An association without governing documents must receive an explicitly incomplete report.');
-    [$status] = $post(['action' => 'runGoverningDocumentHealthCheck', 'assn_ID' => $otherProfile]);
-    $check($status === 422, 'The automatic health check must also reject the wrong jurisdiction.');
-    [$status] = $post(['action' => 'runGoverningDocumentHealthCheck', 'assn_ID' => $profile], '?mode=normal');
-    $check($status === 422 && !is_file("$normalGoverning/governing_doc_health.json"),
-        'The automatic health check must not save an incomplete scan.');
     [$status] = $post($attorneyRequest, '?mode=normal&association=different');
     $check($status === 400, 'Normal screening must match the active workspace association.');
     [$status] = $post($attorneyRequest, '?login=0');
     $check($status === 403, 'Attorney reports require a signed-in user.');
     $reviewRequest = ['action' => 'reviewGoverningDocumentsGroup', 'assn_ID' => $profile, 'statute_group' => 'meetings'];
     [$status, $result] = $post($attorneyRequest, '?mode=normal');
-    $check(count($result['advisory']['groups'] ?? []) === 10 && $result['advisory']['can_run'] === false && $result['advisory']['findings'] === [],
+    $check(count($result['advisory']['groups'] ?? []) === 11 && $result['advisory']['can_run'] === false && $result['advisory']['findings'] === [],
         'The California report must list the statute check and refuse to offer it while a document is unprocessed.');
     [$status] = $post($reviewRequest, '?mode=normal');
     $check($status === 422, 'An incomplete set of documents must never be sent for review.');
@@ -318,13 +310,10 @@ try {
         'source_file' => 'CCRs.txt', 'processed_at' => date('c'), 'bytes' => strlen($ccrText),
         'chunks' => [['text' => $ccrText]],
     ]));
-    [$status, $result] = $post(['action' => 'runGoverningDocumentHealthCheck', 'assn_ID' => $profile], '?mode=normal');
-    $check($status === 200 && ($result['success'] ?? false) && ($result['files_analyzed'] ?? 0) === 2
-        && is_file("$normalGoverning/governing_doc_health.json"), 'A complete California health check remains available.');
     [$status] = $post(array_replace($reviewRequest, ['statute_group' => 'unknown']), '?mode=normal');
     $check($status === 422, 'An unknown statute group must be rejected.');
     $law = \HOAKit\GoverningDocumentAdvisoryService::loadStatutes("$root/docs_factory/gendocs/legal_packages/jurisdictions/us/ca/advisory_statutes.json");
-    $loaded = (new \HOAKit\GoverningDocumentHealthService('t', $normalGoverning, [['name' => 'none', 'patterns' => []]]))->currentDocuments()['documents'];
+    $loaded = (new \HOAKit\GoverningDocumentReader($normalGoverning))->currentDocuments()['documents'];
     $citation = $law['groups']['meetings']['sections'][0]['citation'];
     $key = (new ReflectionMethod(\HOAKit\GoverningDocumentAdvisoryService::class, 'resultKey'))->invoke(null, $law['groups']['meetings'], $loaded, '');
     file_put_contents(dirname($normalGoverning) . '/' . \HOAKit\GoverningDocumentAdvisoryService::RESULTS_FILE, json_encode(['groups' => ['meetings' => [

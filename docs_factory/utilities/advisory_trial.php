@@ -3,9 +3,9 @@
 /**
  * Measures how well GoverningDocumentAdvisoryService finds conflicts planted in full-length synthetic documents.
  *
- *   php docs_factory/utilities/advisory_trial.php --jurisdiction=us/ca                      (free: older methods, same documents)
+ *   php docs_factory/utilities/advisory_trial.php --jurisdiction=us/ca                      (free: what the topic excerpts carry)
  *   php docs_factory/utilities/advisory_trial.php --jurisdiction=us/ca --run                (paid)
- *       [--subject=meetings|core] [--groups=election,rules] [--set=tuning|holdout] [--repeat=1] [--model=ID] [--limit-usd=2] [--out=file.json]
+ *       [--subject=meetings|core|use_restrictions] [--groups=election,rules] [--set=tuning|holdout] [--repeat=1] [--model=ID] [--limit-usd=2] [--out=file.json]
  *   php docs_factory/utilities/advisory_trial.php --jurisdiction=us/ca --run --association=FOLDER --type="Condominium Association"
  *       Reviews the real documents in an association's folder and saves the result there; a repeat costs nothing
  *       unless something changed (--refresh asks again). Sends the complete documents to the AI provider.
@@ -15,9 +15,10 @@
  *                          nine other groups:   Opus 5.6 45/45, 0 false alarms; Sonnet 5.6 44/45, 0 false alarms
  *   statute quoted apart   Sonnet 5.6 only: meetings 14/14, 1 false alarm; nine other groups 45/45, 0 false alarms. Two of
  *                          the 27 parts first failed on shortened section numbers, now accepted, and passed when repeated.
- *   existing patterns 1/59; the topic excerpts carried 26 of the 59 to the AI
- * One real association (85,000 characters, typed, not scanned), all ten groups, current instructions: Sonnet $0.73 and
- * under six minutes; 42 document and 56 statute quotations, all exact. Its findings' legal accuracy has not been reviewed
+ *                          use restrictions: 24/24, 2 low-priority false alarms among 15 lawful look-alikes
+ *   retired keyword patterns 1/83; the topic excerpts carried 32 of the 83 to the AI
+ * One real association (85,000 characters, typed, not scanned), the first ten groups, current instructions: Sonnet $0.73 and
+ * under six minutes, and about one minute more for use restrictions; 42 document and 56 statute quotations, all exact. Its findings' legal accuracy has not been reviewed
  * by an attorney, and scanned documents have not been measured.
  *
  * To try another state, add its jurisdictions/{key}/advisory_statutes.json and its expected answers to
@@ -26,7 +27,7 @@
 
 require_once dirname(__DIR__) . '/src/GoverningDocumentAdvisoryService.php';
 require_once dirname(__DIR__) . '/src/GovdocModifiedService.php';
-require_once dirname(__DIR__) . '/src/GoverningDocumentHealthService.php';
+require_once dirname(__DIR__) . '/src/GoverningDocumentReader.php';
 
 use HOAKit\GoverningDocumentAdvisoryService;
 
@@ -141,35 +142,24 @@ $cases = array_values(array_filter($cases, static fn($c) => $c['set'] === $opts[
 $wanted = array_filter(explode(',', $opts['groups']));
 
 if (!in_array('--run', $argv, true)) {
-    // Both older methods on the same documents, without any AI call. The excerpt figure is the most the
-    // topic comparison could find: it can only judge a clause that reaches it.
-    $patterns = $jurisdiction === 'us/ca'
-        ? json_decode((string)file_get_contents(dirname(__DIR__) . '/src/defect_categories.json'), true, 512, JSON_THROW_ON_ERROR) : [];
+    // Without any AI call: the most the topic comparison could find, since it can only judge a clause that reaches it.
     $service = new HOAKit\GovdocModifiedService('trial', sys_get_temp_dir());
     $excerpt = new ReflectionMethod($service, 'buildFocusedGovdocBlock');
     $base = dirname(__DIR__) . "/gendocs/legal_packages/jurisdictions/{$jurisdiction}/";
     $topics = array_map(static fn($f) => substr($f, strlen($base), -3), glob($base . '*/*.md') ?: []);
-    [$total, $byPattern, $byExcerpt, $patternAlarms] = [0, [], [], 0];
+    [$total, $byExcerpt] = [0, []];
     foreach ($cases as $case) {
         $documents = advisoryTrialDocuments($case, $filler);
         $sent = GoverningDocumentAdvisoryService::normalize(implode(' ', array_map(static fn($t) => $excerpt->invoke($service, $t, $documents, 24000), $topics)));
         printf("%s: %d characters\n", $case['id'], array_sum(array_map(static fn($d) => mb_strlen($d['text']), $documents)));
         foreach ($case['clauses'] as $clause) {
-            $hit = false;
-            foreach ($patterns as $category) {
-                foreach ($category['patterns'] as $pattern) $hit = $hit || preg_match($pattern['regex'], $clause['heading'] . '. ' . $clause['text']) === 1;
-            }
-            if ($clause['expected'][$jurisdiction]['result'] === 'compliant') {
-                $patternAlarms += (int)$hit;
-                continue;
-            }
+            if ($clause['expected'][$jurisdiction]['result'] === 'compliant') continue;
             $total++;
-            if ($hit) $byPattern[] = $clause['id'];
             if (str_contains($sent, GoverningDocumentAdvisoryService::normalize($clause['text']))) $byExcerpt[] = $clause['id'];
         }
     }
-    printf("planted conflicts: %d\nfound by existing patterns: %d (%s); compliant clauses flagged: %d\nreaching the AI through topic excerpts: %d (%s)\n",
-        $total, count($byPattern), implode(', ', $byPattern) ?: 'none', $patternAlarms, count($byExcerpt), implode(', ', $byExcerpt) ?: 'none');
+    printf("planted conflicts: %d\nreaching the AI through topic excerpts: %d (%s)\n",
+        $total, count($byExcerpt), implode(', ', $byExcerpt) ?: 'none');
     exit(0);
 }
 
@@ -186,7 +176,7 @@ $service = new GoverningDocumentAdvisoryService($client);
 fwrite(STDERR, "Model {$client->resolveEffectiveModel()}, limit \${$opts['limit-usd']}\n");
 
 if ($opts['association'] !== '') {
-    $loaded = (new HOAKit\GoverningDocumentHealthService('trial', rtrim($opts['association'], '/') . '/governing_docs', [['name' => 'none', 'patterns' => []]]))->currentDocuments();
+    $loaded = (new HOAKit\GoverningDocumentReader(rtrim($opts['association'], '/') . '/governing_docs'))->currentDocuments();
     if ($loaded['unavailable'] || !$loaded['documents']) {
         fwrite(STDERR, 'No review: documents without current text: ' . (implode(', ', $loaded['unavailable']) ?: 'all') . "\n");
         exit(1);

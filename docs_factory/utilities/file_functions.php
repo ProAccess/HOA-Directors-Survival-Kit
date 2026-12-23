@@ -153,7 +153,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $governingRequest = in_array($action, [
         'processGoverningDocument', 'getGoverningDocsStatus', 'prepareGovdocModifiedTopics',
         'getGovdocExtractionProgress',
-        'runGoverningDocumentHealthCheck', 'getGoverningDocumentHealthSummary', 'getAttorneyGoverningReport',
+        'getAttorneyGoverningReport',
         'reviewGoverningDocumentsGroup',
     ], true) || ($action === 'uploadFile' && trim(str_replace('\\', '/', (string)$pathFile), '/') === 'governing_docs');
     if (hoaIsAuthorMode() && $governingRequest) {
@@ -2786,7 +2786,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'extraction_report_path'     => $extractionReportPath,
         ]);
         exit;
-    } elseif (in_array($action, ['getAttorneyGoverningReport', 'runGoverningDocumentHealthCheck', 'reviewGoverningDocumentsGroup'], true)) {
+    } elseif (in_array($action, ['getAttorneyGoverningReport', 'reviewGoverningDocumentsGroup'], true)) {
         header('Content-Type: application/json');
         if (empty($_SESSION['login'])) {
             http_response_code(403);
@@ -2823,7 +2823,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         $jurisdiction = \HOAKit\Jurisdictions::keyFromProfile($country, $state);
         $jurisdictionLabel = \HOAKit\Jurisdictions::subdivisionLabel($country, $state);
-        $attorneyReport = $action === 'getAttorneyGoverningReport';
         if ($country !== 'us' || $jurisdictionLabel === '') {
             http_response_code(422);
             echo json_encode(['error' => 'Select a valid United States state in the saved profile.']);
@@ -2856,7 +2855,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 exit;
             }
             try {
-                $loaded = (new \HOAKit\GoverningDocumentHealthService((string)$assn_ID, $associationRoot . '/governing_docs', [['name' => 'none', 'patterns' => []]]))->currentDocuments();
+                $loaded = (new \HOAKit\GoverningDocumentReader($associationRoot . '/governing_docs'))->currentDocuments();
                 if ($loaded['unavailable'] || !$loaded['documents']) {
                     http_response_code(422);
                     echo json_encode(['success' => false, 'error' => 'Upload and process every governing document before running this check.']);
@@ -2882,20 +2881,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ]);
             exit;
         }
-        if (!$attorneyReport && $jurisdiction !== 'us/ca') {
-            http_response_code(422);
-            echo json_encode(['error' => 'The automatic pattern screening is currently available only for California profiles.']);
-            exit;
-        }
-        $categories = [['name' => 'No pattern screening', 'patterns' => []]];
-        if ($jurisdiction === 'us/ca') {
-            $categories = \HOAKit\GoverningDocumentHealthService::loadCategoriesFromFile(__DIR__ . '/../src/defect_categories.json');
-            if (!$categories) {
-                http_response_code(500);
-                echo json_encode(['error' => 'The governing-document screening rules are unavailable.']);
-                exit;
-            }
-        }
         $govDocsDir = getAssociationStorageRootFromDocumentsBase($rel_pages_base_dir) . 'governing_docs';
         if (is_link($govDocsDir)) {
             http_response_code(403);
@@ -2903,90 +2888,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
         try {
-            $service = new \HOAKit\GoverningDocumentHealthService((string)$assn_ID, $govDocsDir, $categories);
-            $result = $attorneyReport && !file_exists($govDocsDir)
-                ? ['success' => true, 'defects' => [], 'files_analyzed' => 0,
-                    'analyzed_documents' => [], 'unavailable_documents' => [], 'generated_at' => date('c')]
-                : $service->runHealthCheck(!$attorneyReport, true);
-            if ($attorneyReport && !empty($result['success'])) {
-                $authorLegalBase = !empty($_SESSION['author_id'])
-                    ? getAuthorfilesLegalPackagesPath($_SESSION['author_id']) : '';
-                $adaptiveReport = new \HOAKit\AttorneyAdaptiveTopicReportService(
-                    dirname($govDocsDir),
-                    $authorLegalBase,
-                    APP_ROOT . '/docs_factory/gendocs/legal_packages'
-                );
-                $comparison = $adaptiveReport->report(
-                    (string)$assn_ID,
-                    $jurisdiction,
-                    $result['analyzed_documents'],
-                    $result['unavailable_documents']
-                );
-                $result['defects'] = array_merge($result['defects'], $comparison['defects']);
-                $result['topics_available'] = $comparison['topics_available'];
-                $result['topics_compared'] = $comparison['topics_compared'];
-                $result['topics_missing'] = $comparison['topics_missing'];
-                $result['pattern_screening'] = $jurisdiction === 'us/ca';
-                if ($advisoryLaw) {
-                    $result['advisory'] = buildAttorneyAdvisory($advisoryLaw, $service, dirname($govDocsDir), $associationType);
-                }
+            $loaded = (new \HOAKit\GoverningDocumentReader($govDocsDir))->currentDocuments();
+            $documentNames = array_column($loaded['documents'], 'name');
+            $authorLegalBase = !empty($_SESSION['author_id'])
+                ? getAuthorfilesLegalPackagesPath($_SESSION['author_id']) : '';
+            $comparison = (new \HOAKit\AttorneyAdaptiveTopicReportService(
+                dirname($govDocsDir),
+                $authorLegalBase,
+                APP_ROOT . '/docs_factory/gendocs/legal_packages'
+            ))->report((string)$assn_ID, $jurisdiction, $documentNames, $loaded['unavailable']);
+            $result = [
+                'success' => true,
+                'jurisdiction' => $jurisdictionLabel,
+                'generated_at' => date('c'),
+                'files_analyzed' => count($documentNames),
+                'analyzed_documents' => $documentNames,
+                'unavailable_documents' => $loaded['unavailable'],
+            ] + $comparison;
+            if ($advisoryLaw) {
+                $result['advisory'] = buildAttorneyAdvisory($advisoryLaw, $loaded, dirname($govDocsDir), $associationType);
             }
         } catch (\Throwable $error) {
-            error_log('Governing-document screening failed: ' . $error->getMessage());
+            error_log('Attorney report failed: ' . $error->getMessage());
             http_response_code(500);
-            echo json_encode(['error' => 'The governing-document screening could not be completed.']);
+            echo json_encode(['error' => 'The report could not be prepared.']);
             exit;
         }
-        if (empty($result['success'])) {
-            http_response_code(422);
-            echo json_encode(['success' => false, 'error' => $result['error'] ?? 'Governing documents are unavailable for this profile.']);
-            exit;
-        }
-        if (!$attorneyReport && !$result['files_analyzed']) {
-            http_response_code(422);
-            echo json_encode(['success' => false, 'error' => 'No governing documents could be screened.']);
-            exit;
-        }
-        if ($attorneyReport) {
-            echo json_encode(['success' => true, 'jurisdiction' => $jurisdictionLabel] + $result);
-        } else {
-            echo json_encode([
-                'success' => true,
-                'files_analyzed' => (int)$result['files_analyzed'],
-                'total_defects' => count($result['defects']),
-                'high_severity_count' => (int)($result['high_severity_count'] ?? 0),
-                'report_path' => $result['report_path'] ?? '',
-                'error' => '',
-            ]);
-        }
-        exit;
-    } elseif ($action === 'getGoverningDocumentHealthSummary') {
-        // Return the stored health check results for a given association.
-        header('Content-Type: application/json');
-
-        $govDocsDir = getAssociationStorageRootFromDocumentsBase($rel_pages_base_dir) . 'governing_docs';
-        $healthFile  = $govDocsDir . '/governing_doc_health.json';
-
-        if (!is_file($healthFile)) {
-            echo json_encode(['success' => true, 'available' => false, 'defects' => []]);
-            exit;
-        }
-
-        $decoded = json_decode((string)@file_get_contents($healthFile), true);
-        if (!is_array($decoded)) {
-            echo json_encode(['success' => false, 'error' => 'Could not parse health report.']);
-            exit;
-        }
-
-        echo json_encode([
-            'success'            => true,
-            'available'          => true,
-            'generated_at'       => $decoded['generated_at'] ?? '',
-            'files_analyzed'     => (int)($decoded['files_analyzed'] ?? 0),
-            'total_defects'      => (int)($decoded['total_defects_found'] ?? 0),
-            'high_severity_count' => count(array_filter($decoded['defects'] ?? [], fn($d) => ($d['severity'] ?? '') === 'high')),
-            'defects'            => $decoded['defects'] ?? [],
-        ]);
+        echo json_encode($result);
         exit;
     } elseif ($action === 'getGoverningDocsStatus') {
         header('Content-Type: application/json');
@@ -5568,10 +5496,9 @@ function isGoverningPrimaryDocFilename(string $filename): bool
  * The saved statute check for the Attorney Report, without calling the AI: which groups have a result that still answers
  * for these documents and this law, which are missing, and the findings merged by passage.
  */
-function buildAttorneyAdvisory(array $law, \HOAKit\GoverningDocumentHealthService $health, string $associationRoot, string $associationType): array
+function buildAttorneyAdvisory(array $law, array $loaded, string $associationRoot, string $associationType): array
 {
     global $source_discovery_policy;
-    $loaded = $health->currentDocuments();
     $textDue = \HOAKit\LawChangeDates::next((int)strtotime(\HOAKit\GoverningDocumentAdvisoryService::textCheckedOn($law)),
         (array)($source_discovery_policy['law_change_recheck_dates'] ?? []));
     $advisory = ['can_run' => $loaded['documents'] && !$loaded['unavailable'], 'provider' => ucfirst(getConfiguredAiProvider()),
@@ -5598,7 +5525,7 @@ function buildAttorneyAdvisory(array $law, \HOAKit\GoverningDocumentHealthServic
     }
     $advisory['findings'] = \HOAKit\GoverningDocumentAdvisoryService::mergeFindings($reviews, $loaded['documents']);
     $names = array_column($loaded['documents'], 'name');
-    $advisory['document_labels'] = (object)array_combine($names, array_map([\HOAKit\GoverningDocumentHealthService::class, 'documentLabel'], $names));
+    $advisory['document_labels'] = (object)array_combine($names, array_map([\HOAKit\GoverningDocumentReader::class, 'documentLabel'], $names));
     return $advisory;
 }
 

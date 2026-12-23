@@ -126,7 +126,7 @@ foreach ([
     'Redwood Acres CC&Rs.docx' => 'CC&Rs', 'HOA_CCRs_2019.pdf' => 'CC&Rs', 'CC and Rs.pdf' => 'CC&Rs', 'Declaration (recorded 1998).pdf' => 'CC&Rs',
     'Restated Covenants.pdf' => 'CC&Rs', 'By-Laws.pdf' => 'Bylaws', 'ACC Rules.pdf' => '', 'Accrual policy.pdf' => '', 'Declaration and Bylaws.pdf' => '',
 ] as $name => $label) {
-    $check(HOAKit\GoverningDocumentHealthService::documentLabel($name) === $label, "{$name} is called " . ($label ?: 'by its file name'));
+    $check(HOAKit\GoverningDocumentReader::documentLabel($name) === $label, "{$name} is called " . ($label ?: 'by its file name'));
 }
 
 // A subdivision is cited only when the quotation sits under it.
@@ -187,7 +187,7 @@ $check($merged[1]['document'] === 'CC&Rs.pdf', 'separate passages stay separate,
 $fixtures = __DIR__ . '/fixtures/';
 $filler = json_decode(file_get_contents($fixtures . 'advisory_filler.json'), true, 512, JSON_THROW_ON_ERROR);
 $cases = [];
-foreach (['meetings', 'core'] as $subject) {
+foreach (['meetings', 'core', 'use_restrictions'] as $subject) {
     foreach (json_decode(file_get_contents($fixtures . "advisory_{$subject}_cases.json"), true, 512, JSON_THROW_ON_ERROR)['documents'] as $case) $cases[] = $case + ['subject' => $subject];
 }
 $statutes = Advisory::loadStatutes(dirname(__DIR__) . '/gendocs/legal_packages/jurisdictions/us/ca/advisory_statutes.json');

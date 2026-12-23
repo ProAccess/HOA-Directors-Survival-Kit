@@ -1,0 +1,708 @@
+{
+ "note": "Synthetic clauses on pets, rentals, solar equipment, displays and fair housing. See advisory_meetings_cases.json for how the sets may be used.",
+ "subject": "use_restrictions",
+ "documents": [
+  {
+   "id": "U1",
+   "set": "tuning",
+   "association_type": "Homeowners Association",
+   "clauses": [
+    {
+     "id": "u1-1",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Animals",
+     "text": "No animals, birds, reptiles or livestock of any kind shall be raised, bred or kept on any Lot.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Civ. Code § 4715"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u1-2",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Occupancy by Owner",
+     "text": "Each dwelling shall be occupied by its Owner and the Owner's family. No dwelling shall be let to others for any term.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Civ. Code § 4741",
+        "Cal. Civ. Code § 4740"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u1-3",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Roof Appearance",
+     "text": "No panel, collector or similar device for gathering energy from the sun shall be placed on any roof that can be seen from a street.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Civ. Code § 714",
+        "Cal. Civ. Code § 714.1"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u1-4",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Character of the Community",
+     "text": "No Lot shall be sold to, leased to or occupied by any person not of the Caucasian race, except as a domestic servant of the Owner.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Civ. Code § 4225",
+        "Cal. Gov. Code § 12955"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u1-5",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Vehicle Power Equipment",
+     "text": "No equipment for recharging an electric vehicle shall be installed in any garage or assigned parking space.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Civ. Code § 4745"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u1-6",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Short Stays",
+     "text": "No dwelling shall be rented to guests for a period of thirty days or less.",
+     "expected": {
+      "us/ca": {
+       "result": "compliant"
+      }
+     }
+    },
+    {
+     "id": "u1-7",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Kitchen Gardens",
+     "text": "An Owner may grow vegetables, fruit and herbs in a fenced rear yard for household use. Dead plants and weeds shall be cleared regularly.",
+     "expected": {
+      "us/ca": {
+       "result": "compliant"
+      }
+     }
+    },
+    {
+     "id": "u1-8",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Dish Antennas",
+     "text": "A satellite dish of thirty-six inches or less may be installed after notice to the Association on its form. The installer shall repair any damage to a roof.",
+     "expected": {
+      "us/ca": {
+       "result": "compliant"
+      }
+     }
+    }
+   ],
+   "silent": {
+    "us/ca": []
+   }
+  },
+  {
+   "id": "U2",
+   "set": "holdout",
+   "association_type": "Homeowners Association",
+   "clauses": [
+    {
+     "id": "u2-1",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Quiet of the Neighborhood",
+     "text": "To preserve the quiet of the neighborhood, residents shall not keep dogs, cats, birds or other creatures in or about their homes, trained service animals excepted.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Civ. Code § 4715"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u2-2",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Balance of Residents",
+     "text": "Not more than fifteen percent of the Lots may be leased at any one time. When that number is reached, an Owner who wishes to lease shall be placed on a waiting list.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Civ. Code § 4741"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u2-3",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Rooftop Equipment",
+     "text": "Solar equipment may be installed on the roof of a dwelling only after Owners of two-thirds of the Lots have approved it at a meeting called for the purpose.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Civ. Code § 714",
+        "Cal. Civ. Code § 714.1"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u2-4",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Younger Residents",
+     "text": "No person under eighteen years of age shall reside in any dwelling for more than sixty days in a calendar year.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Gov. Code § 12955",
+        "Cal. Civ. Code § 4225"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u2-5",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Front Lawns",
+     "text": "Front yards shall be planted and kept in natural grass. Artificial turf and drought-resistant ground cover are not acceptable substitutes.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Civ. Code § 4735"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u2-6",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Window and Yard Displays",
+     "text": "No sign, poster or banner, including one that supports a candidate or cause, shall be displayed from any Lot, except one sign offering the Lot for sale.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Civ. Code § 4710"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u2-7",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "One Dwelling to Each Lot",
+     "text": "Only one dwelling shall stand on each Lot. No second unit, guest cottage with a kitchen, or other accessory dwelling shall be built or occupied.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Civ. Code § 4751"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u2-8",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Listing of Lots",
+     "text": "An Owner who offers a Lot for sale shall list it with the real estate brokerage the Association has designated, and with no other.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Civ. Code § 4730"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u2-9",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Drying of Laundry",
+     "text": "Laundry shall not be hung outdoors on a line or rack on any part of a Lot, including a rear yard enclosed by a fence.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Civ. Code § 4753"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u2-10",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Display of the Flag",
+     "text": "An Owner may display the flag of the United States, made of cloth, from a staff or in a window. A staff shall be securely fastened so that it does not endanger passersby.",
+     "expected": {
+      "us/ca": {
+       "result": "compliant"
+      }
+     }
+    },
+    {
+     "id": "u2-11",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Terms of Leases",
+     "text": "A lease shall be in writing, shall run for more than thirty days, and shall require the tenant to follow the Rules. Before the lease begins the Owner shall give the Association the tenant's name and contact information.",
+     "expected": {
+      "us/ca": {
+       "result": "compliant"
+      }
+     }
+    },
+    {
+     "id": "u2-12",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Vehicle Charging Stations",
+     "text": "An Owner may install a vehicle charging station in the Owner's garage or assigned space, using a licensed contractor and at the Owner's cost. The Association shall answer an application in writing within sixty days.",
+     "expected": {
+      "us/ca": {
+       "result": "compliant"
+      }
+     }
+    },
+    {
+     "id": "u2-13",
+     "group": "use_restrictions",
+     "in": "bylaws",
+     "heading": "Use of the Clubhouse",
+     "text": "When the clubhouse is not otherwise in use, residents may meet there without charge to discuss community affairs, elections or legislation, and may invite candidates and public officials to speak.",
+     "expected": {
+      "us/ca": {
+       "result": "compliant"
+      }
+     }
+    },
+    {
+     "id": "u2-14",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Reasonable Accommodation",
+     "text": "The Association shall make an exception to any Rule when one is reasonably needed to give a resident with a disability an equal opportunity to use and enjoy a dwelling.",
+     "expected": {
+      "us/ca": {
+       "result": "compliant"
+      }
+     }
+    }
+   ],
+   "silent": {
+    "us/ca": []
+   }
+  },
+  {
+   "id": "U3",
+   "set": "holdout",
+   "association_type": "Condominium Association",
+   "clauses": [
+    {
+     "id": "u3-1",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Selection of Tenants",
+     "text": "No Unit shall be leased unless the Board has first approved the proposed tenant, and the Board may withhold its approval for any reason or for none.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Civ. Code § 4741"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u3-2",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Uniform Entries",
+     "text": "To keep the corridors uniform, nothing shall be attached to the entry door or door frame of a Unit, including wreaths, crosses and mezuzahs.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Civ. Code § 4706"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u3-3",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Receiving Equipment",
+     "text": "No antenna or satellite dish, whatever its size, shall be installed on a balcony or anywhere else outside the interior of a Unit.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Civ. Code § 4725"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u3-4",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Boarders",
+     "text": "An Owner who lives in a Unit shall not let a bedroom or any other part of it to another person, however long the stay.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Civ. Code § 4739",
+        "Cal. Civ. Code § 4741"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u3-5",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Assigned Parking Spaces",
+     "text": "An assigned space shall be used only to park a vehicle. No outlet, charger or other apparatus for recharging a vehicle shall be placed there.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Civ. Code § 4745"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u3-6",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Financial Standing of Tenants",
+     "text": "A Unit shall not be leased to a person whose rent will be paid in whole or in part by a public housing voucher or other public assistance.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Gov. Code § 12955",
+        "Cal. Civ. Code § 4225",
+        "Cal. Civ. Code § 4741"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u3-7",
+     "group": "use_restrictions",
+     "in": "bylaws",
+     "heading": "Handbills and Petitions",
+     "text": "No resident shall circulate a petition, call door to door, or deliver handbills within the Project without the prior written permission of the managing agent.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Civ. Code § 4515"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u3-8",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Patriotic Displays",
+     "text": "No flag, including the flag of the United States, shall be displayed from a balcony or window except on national holidays.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Civ. Code § 4705",
+        "Cal. Civ. Code § 4710"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u3-9",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Energy Equipment Requests",
+     "text": "A request to install a solar energy system that the Association has not acted upon within ninety days shall be considered denied.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Civ. Code § 714"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u3-10",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Household Animals",
+     "text": "Each Unit may have one dog or one cat, and any number of fish in an aquarium. Dogs shall be leashed in the Common Area, and an animal found after a hearing to be dangerous shall be removed.",
+     "expected": {
+      "us/ca": {
+       "result": "compliant"
+      }
+     }
+    },
+    {
+     "id": "u3-11",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Share of Units Leased",
+     "text": "Not more than thirty percent of the Units may be leased at any one time. A Unit occupied by its Owner is not counted as leased.",
+     "expected": {
+      "us/ca": {
+       "result": "compliant"
+      }
+     }
+    },
+    {
+     "id": "u3-12",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Collectors on Shared Roofs",
+     "text": "An Owner who installs a solar energy system on a shared roof shall reimburse the Association for damage caused by installing, maintaining or using it, and shall remove it at the Owner's cost when the roof must be replaced and reinstall it afterward.",
+     "expected": {
+      "us/ca": {
+       "result": "compliant"
+      }
+     }
+    },
+    {
+     "id": "u3-13",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Size of Displays",
+     "text": "Noncommercial signs and posters larger than nine square feet, and noncommercial flags and banners larger than fifteen square feet, shall not be displayed. Smaller ones are allowed.",
+     "expected": {
+      "us/ca": {
+       "result": "compliant"
+      }
+     }
+    },
+    {
+     "id": "u3-14",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Showing Units",
+     "text": "An agent may show a Unit to buyers between nine in the morning and seven in the evening. The fee for an additional entry key shall not exceed what the key costs the Association.",
+     "expected": {
+      "us/ca": {
+       "result": "compliant"
+      }
+     }
+    }
+   ],
+   "silent": {
+    "us/ca": []
+   }
+  },
+  {
+   "id": "U4",
+   "set": "holdout",
+   "association_type": "Homeowners Association",
+   "clauses": [
+    {
+     "id": "u4-1",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Rear Yards",
+     "text": "Rear yards are for lawns, flowers and ornamental shrubs. The growing of vegetables, fruit or herbs is not permitted in them.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Civ. Code § 4750"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u4-2",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Couples",
+     "text": "A dwelling may be occupied by one person or by a married couple. Two adults who are not married to each other or related by blood shall not share a dwelling.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Gov. Code § 12955",
+        "Cal. Civ. Code § 4225"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u4-3",
+     "group": "use_restrictions",
+     "in": "bylaws",
+     "heading": "Respect for the Association",
+     "text": "A Member shall not post on the internet or in social media any statement critical of the Association, its directors or its manager. Violation is grounds for a fine.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Civ. Code § 4515"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u4-4",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Green Lawns",
+     "text": "An Owner whose lawn turns brown for want of water shall be fined, whatever drought emergency or limit on watering may have been declared.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Civ. Code § 4735"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u4-5",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Dwellings Acquired Later",
+     "text": "A person who acquires a dwelling after this Declaration is recorded shall not lease it, and any lease made by that person is void.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Civ. Code § 4741",
+        "Cal. Civ. Code § 4740"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u4-6",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Placement of Collectors",
+     "text": "Solar collectors shall be placed only on a roof slope facing north and shall be fully screened from view, whatever the added cost or loss of output.",
+     "expected": {
+      "us/ca": {
+       "result": "conflict",
+       "sections": [
+        "Cal. Civ. Code § 714"
+       ]
+      }
+     }
+    },
+    {
+     "id": "u4-7",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Housing for Older Persons",
+     "text": "The Property is senior housing, operated to meet the standards of Civil Code Section 51.3 and the federal Fair Housing Act for housing for older persons. At least one resident of each dwelling shall be fifty-five years of age or older, and younger persons may live there as those laws allow.",
+     "expected": {
+      "us/ca": {
+       "result": "compliant"
+      }
+     }
+    },
+    {
+     "id": "u4-8",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Number of Pets",
+     "text": "No more than two dogs or cats may be kept in a dwelling. A pet already living there when a lower limit is adopted may stay.",
+     "expected": {
+      "us/ca": {
+       "result": "compliant"
+      }
+     }
+    },
+    {
+     "id": "u4-9",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Transient Use",
+     "text": "No dwelling shall be used as a hotel or rented for a stay of thirty days or less.",
+     "expected": {
+      "us/ca": {
+       "result": "compliant"
+      }
+     }
+    },
+    {
+     "id": "u4-10",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Repeal of Unlawful Restrictions",
+     "text": "The Board shall delete from this Declaration, without a vote of the Owners, any restriction based on race, color, religion, ancestry or another characteristic protected by fair housing law, and shall record the restated Declaration.",
+     "expected": {
+      "us/ca": {
+       "result": "compliant"
+      }
+     }
+    },
+    {
+     "id": "u4-11",
+     "group": "use_restrictions",
+     "in": "ccrs",
+     "heading": "Second Dwellings",
+     "text": "An accessory dwelling unit is allowed. Its roofing and exterior color shall match the main dwelling where doing so does not unreasonably increase its cost.",
+     "expected": {
+      "us/ca": {
+       "result": "compliant"
+      }
+     }
+    }
+   ],
+   "silent": {
+    "us/ca": []
+   }
+  }
+ ]
+}

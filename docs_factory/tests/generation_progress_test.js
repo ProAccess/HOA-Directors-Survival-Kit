@@ -394,8 +394,7 @@ async function run() {
                 analyzed_documents: ['Bylaws.txt'], unavailable_documents: ['CCRs.txt'],
                 topics_available: 2, topics_compared: [{topic: 'meetings/notice', date: '2026-01-01', outcome: 'unverified'}],
                 topics_missing: ['election/notice'],
-                pattern_screening: true,
-                defects: [{severity: 'high', category: 'Potential issue', document: 'Bylaws.txt',
+                defects: [{severity: 'unclassified', category: 'Potential issue', document: 'Bylaws.txt',
                     statute_reference: 'Reference', matched_text: '<unsafe>'}]
             })};
         }
@@ -405,7 +404,7 @@ async function run() {
     assert.equal(attorneyRequest.get('action'), 'getAttorneyGoverningReport');
     assert.equal(attorneyRequest.get('assn_ID'), 'association');
     const attorneyText = await attorneyBlob.text();
-    assert.match(attorneyText, /\[HIGH\] Potential issue/);
+    assert.match(attorneyText, /1\. \*\*Potential issue\*\*/);
     assert.match(attorneyText, /Documents without current extracted text: CCRs\.txt/);
     assert.match(attorneyText, /State-specific Adaptive Topics with saved results: 1 of 2/);
     assert.match(attorneyText, /outcome unverified/);
@@ -422,7 +421,7 @@ async function run() {
     attorneyScope.hoaFetch = async () => ({ok: true, json: async () => ({
         success: true, jurisdiction: 'California', generated_at: '2026-01-01', files_analyzed: 0, analyzed_documents: [],
         unavailable_documents: ['Bylaws.txt'], defects: [], topics_available: 1, topics_compared: [],
-        topics_missing: ['election/notice'], pattern_screening: true
+        topics_missing: ['election/notice']
     })});
     await attorneyScope.viewAttorneyReport('Guide', 'Guide.md');
     assert.match(await attorneyBlob.text(), /No governing documents could be screened/);
@@ -469,9 +468,7 @@ async function run() {
             return {ok: true, json: async () => ({
                 success: true, jurisdiction: 'California', generated_at: '2026-12-22', files_analyzed: 1,
                 analyzed_documents: ['Bylaws <1>.pdf'], unavailable_documents: [], topics_available: 0, topics_compared: [],
-                topics_missing: [], pattern_screening: true,
-                defects: [{severity: 'high', category: 'Same text', document: 'Bylaws.pdf', matched_text: 'closed  to OWNERS'},
-                    {severity: 'low', category: 'Old citation', document: 'Bylaws.pdf', matched_text: 'Section 1356'}],
+                topics_missing: [], defects: [],
                 advisory: {can_run: true, provider: 'Provider', law_may_have_changed_on: advisoryState.lawChange || '', document_labels: {'Bylaws.pdf': 'Bylaws'}, groups: [advisoryGroup('a', 'Meetings'), advisoryGroup('b', 'Elections')],
                     sources: {'Code a': {url: 'https://law.test/a', checked: '2026-12-22'}},
                     findings: advisoryState.done.size ? [
@@ -505,12 +502,10 @@ async function run() {
     assert.match(advisoryText, /This is not legal advice/);
     assert.doesNotMatch(advisoryText, /\d{4}-\d{2}-\d{2}/, 'dates are readable');
     advisoryText.split('\n').filter(line => line.includes('“')).forEach(line => assert.match(line,
-        /^   - \*\*(The association’s .+ (say|says|include|includes)|The statute says, .+):\*\* “|^Each line names its source/, 'every quotation names its source: ' + line));
+        /^   - \*\*(The association’s .+ (say|says)|The statute says, .+):\*\* “|^Each line names its source/, 'every quotation names its source: ' + line));
     assert.match(advisoryText, new RegExp(['The association’s Bylaws say:\\*\\* “Meetings are closed to Owners\\.”', 'AI summary of that provision:\\*\\* It closes meetings\\.',
         'The statute says, Code a\\(b\\):\\*\\* “Members may attend\\.”', 'AI comment on the possible conflict:\\*\\* The statute opens them\\.'].map(line => '   - \\*\\*' + line).join('\\n')),
         'each line names the document, the statute or the AI as its source');
-    assert.doesNotMatch(advisoryText, /Same text/, 'a pattern match on text the check already reported is not repeated');
-    assert.match(advisoryText, /Old citation/);
     assert.doesNotMatch(advisoryText, /This report is incomplete|may be out of date/);
     advisoryState.lawChange = '2027-01-01';
     await advisoryScope.viewAttorneyReport('Guide', 'Guide.md');
@@ -638,7 +633,7 @@ async function run() {
         'the shared-content example remains literal in the generated guide');
 
     const leftoverGuard = section(generate, '            const leftoverTokens =',
-        '        // Surface governing-document legal conflicts');
+        '        // Report-first diagnostics:');
     const coverGuide = fs.readFileSync(path.join(root,
         'docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/author/Cover_Builder_Artwork.md'), 'utf8');
     const runLeftoverGuard = textMarkup => {

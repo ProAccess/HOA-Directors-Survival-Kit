@@ -202,15 +202,6 @@ class GovdocModifiedService
             ? (array)$aiResult['conflicts']
             : [];
 
-        // Deterministic guardrails for known conflict patterns so we don't
-        // rely entirely on the model to surface them.
-        $knownConflicts = $this->detectKnownConflictPatterns($govdocTexts, $jurisdictionKey);
-        if (!empty($knownConflicts)) {
-            foreach ($knownConflicts as $knownConflict) {
-                $conflicts[] = $knownConflict;
-            }
-        }
-
         if (!empty($conflicts)) {
             $this->recordTopicConflicts($topicKey, $conflicts);
         }
@@ -1336,67 +1327,6 @@ class GovdocModifiedService
         }
 
         return $text;
-    }
-
-    private function detectKnownConflictPatterns(array $govdocTexts, string $jurisdictionKey): array
-    {
-        $patterns = $this->getGovdocConflictPatterns();
-
-        $found = [];
-        foreach ($govdocTexts as $doc) {
-            $text = (string)($doc['text'] ?? '');
-            if ($text === '') {
-                continue;
-            }
-
-            foreach ($patterns as $pattern) {
-                $hits = 0;
-                foreach ($pattern['needles'] as $needle) {
-                    if (preg_match($needle, $text)) {
-                        $hits++;
-                    }
-                }
-
-                if ($hits >= (int)($pattern['min_hits'] ?? 2)) {
-                    $found[] = [
-                        'source' => (string)$pattern['source'],
-                        'text' => (string)$pattern['text'],
-                        'reason' => $this->resolveGovdocConflictPatternReason($pattern, $jurisdictionKey),
-                    ];
-                }
-            }
-        }
-
-        return $found;
-    }
-
-    private function getGovdocConflictPatterns(): array
-    {
-        if (isset($GLOBALS['govdoc_conflict_patterns']) && is_array($GLOBALS['govdoc_conflict_patterns'])) {
-            return array_values(array_filter($GLOBALS['govdoc_conflict_patterns'], static function ($pattern) {
-                return is_array($pattern) && !empty($pattern['needles']) && !empty($pattern['source']) && (!empty($pattern['reason']) || !empty($pattern['reason_template']));
-            }));
-        }
-
-        return [];
-    }
-
-    private function resolveGovdocConflictPatternReason(array $pattern, string $jurisdictionKey): string
-    {
-        if ($jurisdictionKey !== '' && !empty($pattern['jurisdiction_overrides'][$jurisdictionKey])) {
-            return (string)$pattern['jurisdiction_overrides'][$jurisdictionKey];
-        }
-
-        if (!empty($pattern['reason_template'])) {
-            $reason = (string)$pattern['reason_template'];
-            return str_replace(
-                ['{jurisdiction_key}', '{jurisdiction}'],
-                [$jurisdictionKey !== '' ? $jurisdictionKey : 'the governing jurisdiction', $jurisdictionKey !== '' ? $jurisdictionKey : 'the governing jurisdiction'],
-                $reason
-            );
-        }
-
-        return (string)($pattern['reason'] ?? 'Potential conflict detected.');
     }
 
     /**

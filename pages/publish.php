@@ -17096,7 +17096,6 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 || !Array.isArray(result.defects) || result.files_analyzed !== result.analyzed_documents.length
                 || !Array.isArray(result.topics_compared) || !Array.isArray(result.topics_missing)
                 || !Number.isInteger(result.topics_available)
-                || typeof result.pattern_screening !== 'boolean'
                 || typeof result.jurisdiction !== 'string' || !result.jurisdiction
                 || typeof result.generated_at !== 'string' || !result.generated_at) {
                 throw new Error('The screening returned an incomplete report.');
@@ -17131,10 +17130,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
     function attorneyComparisonLines(result, safe, context) {
         const analyzed = result.analyzed_documents;
         const unavailable = result.unavailable_documents;
-        const severityOrder = { high: 3, medium: 2, low: 1 };
-        const defects = [...result.defects].sort((a, b) =>
-            (severityOrder[String(b.severity || '').toLowerCase()] || 0)
-            - (severityOrder[String(a.severity || '').toLowerCase()] || 0));
+        const defects = result.defects;
         const lines = [
             '# Attorney Report: Potential Governing-Document Issues',
             '',
@@ -17145,9 +17141,8 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             `- Documents with current extracted text: ${analyzed.length ? analyzed.map(safe).join(', ') : 'None'}`,
             `- Documents without current extracted text: ${unavailable.length ? unavailable.map(safe).join(', ') : 'None identified'}`,
             `- State-specific Adaptive Topics with saved results: ${result.topics_compared.length} of ${result.topics_available}`,
-            `- Additional California pattern screening: ${result.pattern_screening ? 'Yes' : 'No'}`,
             '',
-            'This preliminary report is not a legal opinion, a comprehensive statutory comparison, or a review of the selected draft. It does not compare the CC&Rs with the Bylaws. Saved results use AI and state-specific Adaptive Topic guidance, not the full statutes; they may cover only selected passages of the documents and may not evaluate every profile-dependent condition. Older results marked unverified do not establish that the conflict analysis succeeded. The guidance and its cited authorities may have changed. Severity labels on pattern findings reflect preset rules, not verified legal conclusions. Check every source, quotation, finding, and current law with the association attorney.',
+            'This preliminary report is not a legal opinion, a comprehensive statutory comparison, or a review of the selected draft. It does not compare the CC&Rs with the Bylaws. Saved results use AI and state-specific Adaptive Topic guidance, not the full statutes; they may cover only selected passages of the documents and may not evaluate every profile-dependent condition. Older results marked unverified do not establish that the conflict analysis succeeded. The guidance and its cited authorities may have changed. Check every source, quotation, finding, and current law with the association attorney.',
             '',
             ...(result.advisory ? [`**The full statute check has not been completed.** ${result.advisory.can_run
                 ? safe(context.problem || 'Select Attorney Report again to run it.')
@@ -17187,11 +17182,8 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             lines.push('No potential issues are shown. This does not establish that the documents comply with the law or that all topics were compared.');
         } else {
             defects.forEach((defect, index) => {
-                const severity = ['high', 'medium', 'low'].includes(String(defect.severity || '').toLowerCase())
-                    ? String(defect.severity).toUpperCase() : 'UNCLASSIFIED';
-                lines.push(`${index + 1}. **[${severity}] ${safe(defect.category || 'Potential issue')}**`,
+                lines.push(`${index + 1}. **${safe(defect.category || 'Potential issue')}**`,
                     `   - Document: ${safe(defect.document || 'Unknown')}`,
-                    `   - Governing reference: ${safe(defect.governing_reference || (defect.source_page ? 'Page ' + defect.source_page : 'Not identified'))}`,
                     `   - From the association’s document (verify): ${safe(defect.matched_text || 'Not available')}`,
                     `   - Statute to check (not quoted here): ${safe(defect.statute_reference || 'Not identified')}`,
                     `   - Comment, not statute text: ${safe(defect.recommendation || 'Ask the attorney to review this item.')}`,
@@ -17213,7 +17205,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     <p>This check compares your complete governing documents with ${escapeHtml(report.jurisdiction)} statutes and lists possible conflicts for your attorney.</p>
                     <p><strong>It sends the full text of these documents to our AI provider, ${escapeHtml(report.advisory.provider)}:</strong></p>
                     <ul>${documents}</ul>
-                    <p>${partial ? `${pendingCount} of ${report.advisory.groups.length} parts remain.` : 'It takes about six minutes.'} Keep this page open while it runs. Results are saved, so the check runs again only if your documents, your association type, or the statutes we use change.</p>
+                    <p>${partial ? `${pendingCount} of ${report.advisory.groups.length} parts remain.` : 'It takes about seven minutes.'} Keep this page open while it runs. Results are saved, so the check runs again only if your documents, your association type, or the statutes we use change.</p>
                     <p><strong>The AI can miss serious conflicts and can flag provisions that are lawful.</strong> The results are not legal advice. Your association's attorney must review them before you act on them.</p>`,
                 modal: true,
                 width: 'min(640px, 95vw)',
@@ -17293,9 +17285,6 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         const missing = advisory.groups.filter(group => !group.reviewed_at);
         const main = advisory.findings.filter(finding => finding.priority !== 'low');
         const minor = advisory.findings.filter(finding => finding.priority === 'low');
-        const plain = value => String(value || '').toLowerCase().replace(/\s+/g, ' ').trim();
-        const keyword = result.defects.filter(defect => !defect.comparison_date && !advisory.findings.some(finding =>
-            plain(finding.quote).includes(plain(defect.matched_text)) || plain(defect.matched_text).includes(plain(finding.quote))));
         const cite = section => {
             const source = advisory.sources[section];
             return source ? `[${safe(section)}](${source.url})` : safe(section);
@@ -17340,19 +17329,6 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             'Each line names its source. Words in quotation marks come from the association’s own document or from the statute, as labeled, and were matched to that text. Lines labeled “AI” are the AI’s own words, not the document’s or the law’s. Appendix B links to each statute.',
             '',
             ...(main.length ? main.flatMap(entry) : ['None were reported in the parts completed.', '']),
-            ...(keyword.length ? [
-                '## Other possible issues from keyword screening',
-                '',
-                'A separate set of search patterns flagged this wording. The patterns look for phrases, not meaning, so expect some false alarms. Severity labels are preset.',
-                '',
-                ...keyword.flatMap((defect, index) => [
-                    `${index + 1}. **[${safe(String(defect.severity || 'unclassified').toUpperCase())}] ${safe(defect.category || 'Potential issue')}** — ${safe(defect.document || 'Unknown')}`,
-                    `   - **${quoted(defect.document, 'include', 'includes')}:** “${safe(defect.matched_text)}”`,
-                    `   - **Statute to check (not quoted here):** ${safe(defect.statute_reference || 'Not identified')}`,
-                    `   - **Preset note, not statute text:** ${safe(defect.recommendation || 'Ask the attorney to review this item.')}`,
-                    ''
-                ])
-            ] : []),
             '## Appendix A: Lower-priority issues',
             '',
             'These depend on the circumstances, on how unclear wording is read, or on facts the documents do not give.',

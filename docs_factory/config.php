@@ -327,9 +327,9 @@ $ai_discovery_model = getenv('AI_DISCOVERY_MODEL') ?: $ai_model;
 $ai_advisory_model = getenv('AI_ADVISORY_MODEL') ?: $ai_model;
 $governing_advisory_policy = [
     'timeout_secs' => 240,
-    // Paid requests for one association in 24 hours. A full report is one request for each statute group (ten for
+    // Paid requests for one association in 24 hours. A full report is one request for each statute group (eleven for
     // California), and results are saved, so this allows about three complete re-checks of changed documents a day.
-    'daily_requests' => (int)(getenv('AI_ADVISORY_DAILY_REQUESTS') ?: 30),
+    'daily_requests' => (int)(getenv('AI_ADVISORY_DAILY_REQUESTS') ?: 33),
 ];
 $ai_model_strategy = strtolower(trim((string)(getenv('AI_MODEL_STRATEGY') ?: 'latest_family')));
 if ($ai_model_strategy !== 'latest_family' && $ai_model_strategy !== 'configured') {
@@ -895,18 +895,6 @@ $save_govdoc_analysis = in_array($save_govdoc_analysis_raw, ['1', 'true', 'yes',
 $govdoc_run_history_limit = (int)(getenv('GOVDOC_RUN_HISTORY_LIMIT') ?: 100);
 if ($govdoc_run_history_limit < 1) {
     $govdoc_run_history_limit = 1;
-}
-
-// Optional governing-document conflict patterns used by govdoc extraction to
-// catch recurring defects even when AI output is incomplete.
-// Disabled by default until a truly jurisdiction-safe pattern set exists.
-$govdoc_conflict_patterns = [];
-$govdocConflictPatternsPath = __DIR__ . '/src/govdoc_conflict_patterns.json';
-if (is_file($govdocConflictPatternsPath)) {
-    $rawGovdocConflictPatterns = json_decode((string)@file_get_contents($govdocConflictPatternsPath), true);
-    if (is_array($rawGovdocConflictPatterns)) {
-        $govdoc_conflict_patterns = $rawGovdocConflictPatterns;
-    }
 }
 
 // Provider client loader.

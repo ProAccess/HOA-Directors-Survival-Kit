@@ -59,7 +59,7 @@ conflicts to discuss with your attorney. What it contains depends on your state.
 **California.** The report compares your complete CC&Rs and Bylaws with selected
 state statutes. The first time, a message explains that the full text of those
 documents will be sent to our AI provider. Nothing is sent unless you select **Run
-Check**. The check takes about six minutes, so keep the page open. If you select
+Check**. The check takes about eight minutes, and the message shows roughly how much time is left. Keep the page open. If you select
 **Stop**, the finished parts are kept and you can continue later.
 
 Results are saved. Opening the report again does not repeat the check unless your

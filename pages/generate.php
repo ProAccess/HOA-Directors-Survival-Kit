@@ -1362,7 +1362,6 @@
         })();
         const generatedFolderForRun = isAuthorModeTestPublish ?
             authorTemplateFolderForRun : (sel_pub_generated_folder || derivedFolderFromPath || '');
-        let governingHealthSummary = null;
         window._createDocGenerationContext = {
             assn_id: assnIdForGeneration,
             generated_doc_folder: generatedFolderForRun,
@@ -1646,71 +1645,6 @@
                     window._createDocGenerationContext.report_stub_path = stubResult.report_path || '';
                     window._createDocGenerationContext.report_stub_created = !!stubResult.created;
                     console.log('Generation report stub ready:', stubResult.report_path || '(no path returned)');
-
-                    // Run governing document health check now that AIEnhance is active.
-                    // This scans full CC&Rs/Bylaws for outdated/superseded provisions.
-                    if (governingOverlayActive && assnIdForGeneration) {
-                        const statusMsg = 'Scanning governing documents for outdated provisions...';
-                        updateErrorMessage(`<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> ${statusMsg}</span>`);
-                        const healthData = new FormData();
-                        healthData.append('action', 'runGoverningDocumentHealthCheck');
-                        healthData.append('assn_ID', assnIdForGeneration);
-                        try {
-                            const healthResp = await hoaFetch("<?php echo $url_path_file_utils ?>", {
-                                method: 'POST',
-                                body: healthData
-                            });
-                            const healthResult = await healthResp.json();
-
-                            if (healthResult && healthResult.success) {
-                                let mediumSeverityCount = 0;
-                                let lowSeverityCount = 0;
-                                const summaryData = new FormData();
-                                summaryData.append('action', 'getGoverningDocumentHealthSummary');
-                                summaryData.append('assn_ID', assnIdForGeneration);
-
-                                try {
-                                    const summaryResp = await hoaFetch("<?php echo $url_path_file_utils ?>", {
-                                        method: 'POST',
-                                        body: summaryData
-                                    });
-                                    const summaryResult = await summaryResp.json();
-                                    if (summaryResult && summaryResult.success && summaryResult.available) {
-                                        governingHealthSummary = summaryResult;
-                                        const severityCounts = (Array.isArray(summaryResult.defects) ? summaryResult.defects : []).reduce((acc, defect) => {
-                                            const severity = String(defect?.severity || '').toLowerCase();
-                                            if (severity === 'medium') acc.medium += 1;
-                                            if (severity === 'low') acc.low += 1;
-                                            return acc;
-                                        }, {
-                                            medium: 0,
-                                            low: 0
-                                        });
-                                        mediumSeverityCount = severityCounts.medium;
-                                        lowSeverityCount = severityCounts.low;
-                                    }
-                                } catch (summaryErr) {
-                                    console.warn('Governing doc health summary request failed:', summaryErr);
-                                }
-
-                                const reportHint = healthResult.report_path ?
-                                    ' Report will be prepended to new document.' :
-                                    '';
-                                const defectMsg = healthResult.total_defects > 0 ?
-                                    `Governing document scan complete: ${healthResult.total_defects} potential issue(s) found (${healthResult.high_severity_count} high, ${mediumSeverityCount} medium, ${lowSeverityCount} low).${reportHint} Continuing to build and harmonize your document...` :
-                                    'Governing document scan complete: No pattern matches found. Continuing to build and harmonize your document...';
-                                updateErrorMessage(`<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> ${defectMsg}</span>`);
-                                console.log(`Governing doc health check complete: ${healthResult.total_defects} defect(s) found (${healthResult.high_severity_count} high, ${mediumSeverityCount} medium, ${lowSeverityCount} low). Report path: ${healthResult.report_path || '[not returned]'}`);
-                            } else {
-                                const reason = healthResult?.error || 'The governing-document screening could not be completed.';
-                                console.warn('Governing doc health check unavailable:', reason);
-                                updateErrorMessage(`Governing-document screening unavailable: ${escapeHtml(reason)} Continuing document creation.`);
-                            }
-                        } catch (e) {
-                            console.warn('Governing doc health check request failed:', e);
-                            updateErrorMessage('Governing-document screening unavailable. Continuing document creation.');
-                        }
-                    }
 
                     // Force a first trace event directly from generation flow so
                     // report usefulness does not depend on later evaluator paths.
@@ -2398,117 +2332,6 @@
                 console.error(`❌ Composition: ${leftoverTokens.length} unresolved template token(s) remain after substitution`, uniqueTokens);
                 genErrors.push(`${leftoverTokens.length} unresolved template variable(s) remain in the generated document: ${uniqueTokens.slice(0, 5).join(', ')}`);
                 genErrNum++;
-            }
-        }
-
-        // Surface governing-document legal conflicts where attorneys will see them: at the top of the generated markdown.
-        if (!templateTestMode && governingHealthSummary && Number(governingHealthSummary.total_defects || 0) > 0) {
-            const assnName = String(fields?.assn_name?.value || fields?.formal_name?.value || 'the association').trim();
-            const reportDate = String(governingHealthSummary.generated_at || '').trim();
-            const defects = Array.isArray(governingHealthSummary.defects) ? governingHealthSummary.defects : [];
-            const rawTotalDefects = defects.length;
-            const severityRank = {
-                high: 3,
-                medium: 2,
-                low: 1
-            };
-            const dedupedDefectsMap = new Map();
-            defects.forEach(d => {
-                const severityLower = String(d?.severity || 'unknown').toLowerCase();
-                const category = String(d?.category || 'Potential conflict').trim();
-                const documentName = String(d?.document || 'governing document').trim();
-                const governingRef = String(d?.governing_reference || '').trim();
-                const sourcePage = Number.isFinite(Number(d?.source_page)) ? Number(d.source_page) : null;
-                const statute = String(d?.statute_reference || '').trim();
-                const recommendation = String(d?.recommendation || '').trim();
-                const confidence = Number(d?.confidence || 0);
-                const governingRefKey = governingRef || (sourcePage ? `page:${sourcePage}` : '');
-                const key = [severityLower, category, documentName, governingRefKey, statute, recommendation].join('|');
-
-                if (!dedupedDefectsMap.has(key)) {
-                    dedupedDefectsMap.set(key, {
-                        category,
-                        severity: severityLower.toUpperCase(),
-                        severityLower,
-                        documentName,
-                        governingRef,
-                        sourcePage,
-                        statute,
-                        recommendation,
-                        confidence,
-                        mentions: 1,
-                    });
-                } else {
-                    const entry = dedupedDefectsMap.get(key);
-                    entry.mentions += 1;
-                    entry.confidence = Math.max(entry.confidence || 0, confidence);
-                    dedupedDefectsMap.set(key, entry);
-                }
-            });
-
-            const orderedDefects = Array.from(dedupedDefectsMap.values())
-                .map(d => {
-                    return {
-                        category: d.category,
-                        severity: d.severity,
-                        severityLower: d.severityLower,
-                        documentName: d.documentName,
-                        governingRef: d.governingRef,
-                        sourcePage: d.sourcePage,
-                        statute: d.statute,
-                        recommendation: d.recommendation,
-                        confidence: d.confidence,
-                        mentions: d.mentions,
-                    };
-                })
-                .sort((a, b) => {
-                    const rankDiff = (severityRank[b.severityLower] || 0) - (severityRank[a.severityLower] || 0);
-                    if (rankDiff !== 0) return rankDiff;
-                    return (b.confidence || 0) - (a.confidence || 0);
-                });
-
-            const totalDefects = orderedDefects.length;
-            const highDefects = orderedDefects.filter(d => d.severityLower === 'high').length;
-            const mediumDefects = orderedDefects.filter(d => d.severityLower === 'medium').length;
-            const lowDefects = orderedDefects.filter(d => d.severityLower === 'low').length;
-            const mergedDuplicateCount = Math.max(0, rawTotalDefects - totalDefects);
-
-            const defectLines = orderedDefects.map((d, idx) => {
-                const governingPart = d.governingRef ? ` (Governing ref: ${d.governingRef})` : (d.sourcePage ? ` (Governing ref: ${d.documentName}, page ${d.sourcePage})` : '');
-                const statutePart = d.statute ? ` (Statute to check: ${d.statute})` : '';
-                const recommendationPart = d.recommendation ? ` — Preset note, not statute text: ${d.recommendation}` : '';
-                const mentionPart = d.mentions > 1 ? ` (appears ${d.mentions} times)` : '';
-                return `${idx + 1}. **[${d.severity}] ${d.category}** in *${d.documentName}*${governingPart}${statutePart}${mentionPart}${recommendationPart}`;
-            }).join('\n');
-
-            const noLowerSeverityNote = (mediumDefects === 0 && lowDefects === 0) ?
-                'No medium- or low-severity pattern matches were detected in this run.' : '';
-            const generatedAtLine = reportDate ? `\nGenerated: ${formatLocalDateTime(reportDate)}.` : '';
-
-            const advisoryBlock = [
-                '<!-- GOVERNING-DOC-HEALTH-ADVISORY -->',
-                '# ATTENTION — Possible governing documents conflicts detected',
-                '',
-                '**The following should be directed to your association\'s attorney for resolution before publishing or distributing.**',
-                '',
-                `The preliminary governing-document scan for **${assnName}** found **${totalDefects}** unique potential issue(s) from **${rawTotalDefects}** detection(s): **${highDefects} high**, **${mediumDefects} medium**, and **${lowDefects} low**.${mergedDuplicateCount > 0 ? ` (${mergedDuplicateCount} duplicate detection(s) merged.)` : ''} This does not preclude the possibility of additional conflicts. AI is imperfect and only your association's attorney can recommend adjustments and approve your documents suitable for use.`,
-                '',
-                '## Summary Of Potential Conflicts',
-                noLowerSeverityNote,
-                defectLines || '1. Potential conflict(s) detected; see governing document health report for details.',
-                '',
-                '## Attorney Review Required',
-                'Before publication or distribution, have your association attorney review these flagged provisions and confirm required revisions. This notice is informational and not legal advice.',
-                generatedAtLine,
-                '',
-                '---',
-                ''
-            ].join('\n');
-
-            if (!String(textMarkup || '').includes('<!-- GOVERNING-DOC-HEALTH-ADVISORY -->')) {
-                textMarkup = advisoryBlock + String(textMarkup || '');
-                textDisplay = textMarkup;
-                console.log(`⚖️ Prepended governing-document health advisory (${totalDefects} item(s), ${highDefects} high severity).`);
             }
         }
 
