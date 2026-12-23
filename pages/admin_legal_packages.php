@@ -82,19 +82,12 @@ $show_coverage_matrix_tab = false;
 $source_review_schedule_cfg = $source_review_schedule;
 $srAnchorMonth = (int)($source_review_schedule_cfg['anchor_month'] ?? 1);
 $srAnchorDay = (int)($source_review_schedule_cfg['anchor_day'] ?? 1);
-$srWindowStartMonth = (int)($source_review_schedule_cfg['window_start_month'] ?? 10);
-$srWindowStartDay = (int)($source_review_schedule_cfg['window_start_day'] ?? 1);
-$srPostAnchorGraceDays = max(0, (int)($source_review_schedule_cfg['post_anchor_grace_days'] ?? 45));
 
 if ($srAnchorMonth < 1 || $srAnchorMonth > 12) $srAnchorMonth = 1;
-if ($srWindowStartMonth < 1 || $srWindowStartMonth > 12) $srWindowStartMonth = 10;
 $srAnchorDay = max(1, min($srAnchorDay, cal_days_in_month(CAL_GREGORIAN, $srAnchorMonth, 2001)));
-$srWindowStartDay = max(1, min($srWindowStartDay, cal_days_in_month(CAL_GREGORIAN, $srWindowStartMonth, 2001)));
 
 $srAnchorBase = DateTimeImmutable::createFromFormat('Y-n-j', '2001-' . $srAnchorMonth . '-' . $srAnchorDay) ?: new DateTimeImmutable('2001-01-01');
-$srWindowStartBase = DateTimeImmutable::createFromFormat('Y-n-j', '2001-' . $srWindowStartMonth . '-' . $srWindowStartDay) ?: new DateTimeImmutable('2001-10-01');
-$srWindowEndBase = $srAnchorBase->modify('+' . $srPostAnchorGraceDays . ' days');
-$srVerificationWindowText = $srWindowStartBase->format('M j') . ' to ' . $srWindowEndBase->format('M j');
+$srReviewDateText = $srAnchorBase->format('F j');
 
 $endpoint = '/docs_factory/utilities/legal_maint.php';
 $depRepoRoot = realpath(__DIR__ . '/..') ?: '';
@@ -2358,7 +2351,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 <div style="border-style:solid; border-width:.5px; padding: 10px 10px 0px 10px;   margin-bottom:10px">
                     <div style="line-height:1.5;">
                         <p class="text-muted">
-                            <em>Sources</em> are records of the statutes, regulations, court decisions, and official guidance used to customize generated text to applicable governing authority. <em>Verification</em> confirms sources are current and relevant to topics and subtopics. It can be conducted at any time but should be conducted at least once annually near year-end (configured review window: <?php echo htmlspecialchars($srVerificationWindowText, ENT_QUOTES, 'UTF-8'); ?>) so legal updates can be captured before drafting.
+                            <em>Sources</em> are records of the statutes, regulations, court decisions, and official guidance used to customize generated text to applicable governing authority. <em>Verification</em> confirms sources are current and relevant to topics and subtopics. It can be conducted at any time but should be conducted at least once a year, after <?php echo htmlspecialchars($srReviewDateText, ENT_QUOTES, 'UTF-8'); ?>, when most new state laws take effect. A check made before that date doesn't count for the new year. Allow a few weeks, because some states post new text late.
                             (Review and approval happen in the <strong>Topics</strong> tab, where the system generates and edits jurisdiction-aligned language. Language is not approved as legally accurate until a qualified attorney has reviewed and approved it.)
                         </p>
                         <button type="button" class="btn btn-sm btn-outline-secondary mb-2" title="Return to the Sources jurisdiction list." onclick="return _returnToJurisdictionReviewList()">
@@ -4460,7 +4453,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                 const data = await call('getReviewStatus', _reviewStatusFilterParams());
                 _reviewRows = data.rows || [];
                 _serverAdminPrefs = data.admin_prefs || {};
-                renderReviewBanner(data.rows);
+                renderReviewBanner(data.rows, data.statute_checks || []);
                 renderReviewTable(data.rows);
                 populateJurisdictionDropdowns(data.rows);
                 applyControlTooltips(document.getElementById('tab-review'));
@@ -4531,12 +4524,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
         }
 
-        function renderReviewBanner(rows) {
+        function renderReviewBanner(rows, statuteChecks) {
+            const statuteText = statuteChecks.filter(r => r.status !== 'current');
             const overdue = rows.filter(r => r.status === 'overdue');
             const dueSoon = rows.filter(r => r.status === 'due_soon');
             const unknown = rows.filter(r => r.status === 'unknown');
             const banner = document.getElementById('reviewBanner');
-            if (overdue.length === 0 && dueSoon.length === 0 && unknown.length === 0) {
+            if (overdue.length === 0 && dueSoon.length === 0 && unknown.length === 0 && statuteText.length === 0) {
                 banner.innerHTML = '<div class="lp-banner current"><i class="fa fa-check-circle"></i> ' +
                     'All jurisdictions are current.</div>';
                 return;
@@ -4568,6 +4562,13 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                     '</div>' +
                     '</div>';
             }
+            statuteText.forEach(r => {
+                html += '<div class="lp-banner ' + r.status + '"><strong><i class="fa fa-balance-scale"></i> ' +
+                    escapeHtml(r.jurisdiction_label) + ' statute text for the Attorney Report ' +
+                    (r.status === 'overdue' ? 'needs to be rechecked.' : 'is due to be rechecked after ' + escapeHtml(fmtDateText(r.due)) + '.') + '</strong> ' +
+                    'It was last checked ' + escapeHtml(fmtDateText(r.checked)) + '. \'Check Source Health\' does not cover it. ' +
+                    'See \'Statute Check For The Attorney Report\' in the Administrators Guide.</div>';
+            });
             banner.innerHTML = html;
         }
 

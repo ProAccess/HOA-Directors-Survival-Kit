@@ -5570,9 +5570,14 @@ function isGoverningPrimaryDocFilename(string $filename): bool
  */
 function buildAttorneyAdvisory(array $law, \HOAKit\GoverningDocumentHealthService $health, string $associationRoot, string $associationType): array
 {
+    global $source_discovery_policy;
     $loaded = $health->currentDocuments();
+    $textDue = \HOAKit\LawChangeDates::next((int)strtotime(\HOAKit\GoverningDocumentAdvisoryService::textCheckedOn($law)),
+        (array)($source_discovery_policy['law_change_recheck_dates'] ?? []));
     $advisory = ['can_run' => $loaded['documents'] && !$loaded['unavailable'], 'provider' => ucfirst(getConfiguredAiProvider()),
-        'groups' => [], 'findings' => [], 'sources' => []];
+        'groups' => [], 'findings' => [], 'sources' => [],
+        // A date on which laws commonly change has passed since the statute text was checked.
+        'law_may_have_changed_on' => $textDue <= time() ? date('Y-m-d', $textDue) : ''];
     $reviews = [];
     foreach ($law['groups'] as $key => $group) {
         $saved = $advisory['can_run']

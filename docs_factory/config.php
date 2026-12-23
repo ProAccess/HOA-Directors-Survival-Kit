@@ -379,18 +379,13 @@ $legal_check_auto_apply = [
 if (!defined('SOURCE_TOPIC_MIN_CONFIDENCE')) define('SOURCE_TOPIC_MIN_CONFIDENCE', 0.5);
 
 // Source review scheduling policy:
-// - Verification during the configured end-of-year window (default Oct 1 through
-//   shortly after Jan 1) counts for the upcoming Jan 1 cycle.
-// - Verification outside the window keeps the next upcoming Jan 1 due date.
-// This helps prevent a mid-year verification from skipping the year-end legal
-// update cycle.
+// - A state's sources are due for review on each anchor date (default January 1), when most new state laws take effect.
+// - Only verification on or after that date counts for the year. A check made in the fall cannot see text that
+//   publishers post when the law takes effect, so it leaves the review due.
 $source_review_schedule = [
     'auto_set_next_review_due_on_verify' => strtolower(trim((string)(getenv('SOURCE_REVIEW_AUTO_SET_DUE_ON_VERIFY') ?: '1'))) !== '0',
     'anchor_month' => (int)(getenv('SOURCE_REVIEW_ANCHOR_MONTH') ?: 1),
     'anchor_day' => (int)(getenv('SOURCE_REVIEW_ANCHOR_DAY') ?: 1),
-    'window_start_month' => (int)(getenv('SOURCE_REVIEW_WINDOW_START_MONTH') ?: 10),
-    'window_start_day' => (int)(getenv('SOURCE_REVIEW_WINDOW_START_DAY') ?: 1),
-    'post_anchor_grace_days' => (int)(getenv('SOURCE_REVIEW_POST_ANCHOR_GRACE_DAYS') ?: 45),
 ];
 
 if ($source_review_schedule['anchor_month'] < 1 || $source_review_schedule['anchor_month'] > 12) {
@@ -398,15 +393,6 @@ if ($source_review_schedule['anchor_month'] < 1 || $source_review_schedule['anch
 }
 if ($source_review_schedule['anchor_day'] < 1 || $source_review_schedule['anchor_day'] > 31) {
     $source_review_schedule['anchor_day'] = 1;
-}
-if ($source_review_schedule['window_start_month'] < 1 || $source_review_schedule['window_start_month'] > 12) {
-    $source_review_schedule['window_start_month'] = 10;
-}
-if ($source_review_schedule['window_start_day'] < 1 || $source_review_schedule['window_start_day'] > 31) {
-    $source_review_schedule['window_start_day'] = 1;
-}
-if ($source_review_schedule['post_anchor_grace_days'] < 0) {
-    $source_review_schedule['post_anchor_grace_days'] = 0;
 }
 
 // AI source discovery admission policy.

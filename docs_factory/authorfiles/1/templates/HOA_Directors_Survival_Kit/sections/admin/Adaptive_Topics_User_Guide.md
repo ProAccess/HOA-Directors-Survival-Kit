@@ -167,6 +167,12 @@ Once a jurisdiction has sources, three free checks keep them honest over time. A
 
 Run them roughly in that order: the integrity check is instant and free, so there is no reason not to run it first; link screening is the next cheapest; relevance verification is the slowest of the three.
 
+### The Yearly Review
+
+Every state comes due for review on **January 1**, when most new state laws take effect. A check made before that date does not count for the new year, even one made in December, because a state's website may not show the new text yet. States are listed as due soon in December and as overdue from January 2 until they are checked.
+
+Mid-to-late January is a good time for the review, because some states post new text late. Run 'Check Source Health', review the changes it finds, and then update the topics they affect. The statute text used by the Attorney Report is separate and has its own notice; see "Statute Check For The Attorney Report."
+
 ### When A Subject Is Searched Again
 
 A source search remembers its answer for each subject, so you never pay twice for the same question. The preview under "New Search for Official Sources" counts those subjects as recently answered and skips them. How long an answer is kept depends on what could change it:

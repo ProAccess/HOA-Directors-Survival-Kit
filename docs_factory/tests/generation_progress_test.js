@@ -472,7 +472,7 @@ async function run() {
                 topics_missing: [], pattern_screening: true,
                 defects: [{severity: 'high', category: 'Same text', document: 'Bylaws.pdf', matched_text: 'closed  to OWNERS'},
                     {severity: 'low', category: 'Old citation', document: 'Bylaws.pdf', matched_text: 'Section 1356'}],
-                advisory: {can_run: true, provider: 'Provider', document_labels: {'Bylaws.pdf': 'Bylaws'}, groups: [advisoryGroup('a', 'Meetings'), advisoryGroup('b', 'Elections')],
+                advisory: {can_run: true, provider: 'Provider', law_may_have_changed_on: advisoryState.lawChange || '', document_labels: {'Bylaws.pdf': 'Bylaws'}, groups: [advisoryGroup('a', 'Meetings'), advisoryGroup('b', 'Elections')],
                     sources: {'Code a': {url: 'https://law.test/a', checked: '2026-12-22'}},
                     findings: advisoryState.done.size ? [
                         {document: 'Bylaws.pdf', location: '6.4', quote: 'Meetings are closed to Owners.', priority: 'high',
@@ -511,7 +511,11 @@ async function run() {
         'each line names the document, the statute or the AI as its source');
     assert.doesNotMatch(advisoryText, /Same text/, 'a pattern match on text the check already reported is not repeated');
     assert.match(advisoryText, /Old citation/);
-    assert.doesNotMatch(advisoryText, /This report is incomplete/);
+    assert.doesNotMatch(advisoryText, /This report is incomplete|may be out of date/);
+    advisoryState.lawChange = '2027-01-01';
+    await advisoryScope.viewAttorneyReport('Guide', 'Guide.md');
+    assert.match(await attorneyBlob.text(), /may be out of date\.\*\* It was last checked on December 22, 2026\. New laws commonly take effect on January 1, 2027/);
+    advisoryState.lawChange = '';
     advisoryDialogs.length = 0;
     await advisoryScope.viewAttorneyReport('Guide', 'Guide.md');
     assert.equal(advisoryState.reviewed.length, 2, 'a saved check is shown without asking or sending again');

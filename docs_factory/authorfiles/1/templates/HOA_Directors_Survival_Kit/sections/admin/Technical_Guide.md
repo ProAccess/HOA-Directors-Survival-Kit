@@ -624,7 +624,13 @@ The Attorney Report can compare an association's complete governing documents wi
 * **Saved results.** `governing_document_advisory.json` in the association's folder. Results are reused until the documents, statute text, association type or instructions change. The file quotes the documents, so the retention purge deletes it with them.
 * **Settings.** `AI_ADVISORY_MODEL` selects the model and defaults to the standard model. `AI_ADVISORY_DAILY_REQUESTS` limits paid requests for one association in 24 hours and defaults to 30, about three complete California checks.
 
-When a statute changes, update its text, `version` and `source_checked` in the state file, and correct any Adaptive Topic that describes it. Saved results that used the old text are then ignored.
+**Recheck the statute text after every law-change date** (January 1 and July 1 by default; see `law_change_recheck_dates`). 'Check Source Health' does not cover `advisory_statutes.json`. Once a law-change date passes, the Jurisdiction Sources tab shows a notice, and every Attorney Report warns that the text may be out of date, until you do this:
+
+1. Compare each section with the official page at its `source_url`.
+2. If it is unchanged, update only `source_checked`. Associations keep their saved results and do not pay again.
+3. If it changed, update `text`, `version` and `source_checked`, and correct any Adaptive Topic that describes it. Saved results that used the old text are then ignored.
+
+The notice stays until every section has a new `source_checked` date.
 
 Before releasing a state, or after changing the instructions or model, measure it with synthetic documents:
 

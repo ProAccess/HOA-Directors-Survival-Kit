@@ -55,6 +55,16 @@ final class GoverningDocumentAdvisoryService
         return $data;
     }
 
+    /** The date the statute text was last compared with its source: the oldest, when sections differ. */
+    public static function textCheckedOn(array $law): string
+    {
+        $dates = [];
+        foreach ($law['groups'] as $group) {
+            array_push($dates, ...array_column($group['sections'], 'source_checked'));
+        }
+        return min($dates);
+    }
+
     /**
      * review(), but asked only once: the saved result is returned until the documents, the statute text, the
      * association type or the instructions change. A newer AI model alone does not repeat a paid review; pass
@@ -113,8 +123,11 @@ final class GoverningDocumentAdvisoryService
         return ['from_saved' => true, 'reviewed_at' => (string)$saved['reviewed_at']] + $saved['result'];
     }
 
+    /** Only what can change the answer. Recording that the statutes were rechecked and had not changed must not repeat a paid review. */
     private static function resultKey(array $group, array $documents, string $associationType): string
     {
+        $group['sections'] = array_map(static fn(array $section): array => array_intersect_key($section,
+            ['citation' => 1, 'text' => 1, 'applies_to' => 1]), $group['sections'] ?? []);
         return hash('sha256', json_encode([self::instructions(), $group, $documents, $associationType], JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE));
     }
 

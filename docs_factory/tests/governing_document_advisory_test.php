@@ -97,6 +97,10 @@ try {
     $service->reviewOnce($root, 'other', $group, $documents);
     $check($service->reviewOnce($root, 'test', $group, $documents)['from_saved'], 'reviewing another subject keeps the first');
     $calls = $client->calls;
+    $rechecked = $group;
+    foreach ($rechecked['sections'] as &$section) $section = ['source_checked' => '2027-01-20', 'version' => 'Unchanged'] + $section;
+    unset($section);
+    $check($service->reviewOnce($root, 'test', $rechecked, $documents)['from_saved'] && $client->calls === $calls, 'recording that the statutes were rechecked and had not changed does not repeat a paid review');
     $amended = $group;
     $amended['sections'][1]['text'] = 'Minutes are available within 20 days.';
     $edited = $documents;

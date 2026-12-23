@@ -2009,16 +2009,32 @@ function sourceDiscoveryPolicy(): array
  */
 function nextLawChangeRecheck(int $from): string
 {
-    $dates = sourceDiscoveryPolicy()['law_change_recheck_dates'] ?: ['01-01', '07-01'];
-    $year = (int)date('Y', $from);
-    $best = null;
-    foreach ([$year, $year + 1] as $y) {
-        foreach ($dates as $md) {
-            $t = strtotime($y . '-' . $md . ' 00:00:00');
-            if ($t !== false && $t > $from && ($best === null || $t < $best)) $best = $t;
-        }
+    return date('c', \HOAKit\LawChangeDates::next($from, sourceDiscoveryPolicy()['law_change_recheck_dates']));
+}
+
+/**
+ * When the statute text behind each released Attorney Report check is due to be rechecked. Nothing else watches these
+ * files: the source checks read rules.json only.
+ */
+function statuteCheckReviewRows(DateTimeImmutable $today): array
+{
+    $rows = [];
+    foreach (glob(systemBase() . '/jurisdictions/*/*/advisory_statutes.json') ?: [] as $path) {
+        $law = \HOAKit\GoverningDocumentAdvisoryService::loadStatutes($path);
+        if (($law['status'] ?? '') !== 'released') continue;
+        $checked = \HOAKit\GoverningDocumentAdvisoryService::textCheckedOn($law);
+        $due = date('Y-m-d', strtotime(nextLawChangeRecheck((int)strtotime($checked))));
+        $days = (int)$today->diff(new DateTimeImmutable($due))->format('%r%a');
+        $jKey = basename(dirname($path, 2)) . '/' . basename(dirname($path));
+        $rows[] = [
+            'jurisdiction' => $jKey,
+            'jurisdiction_label' => (string)(loadRulesJson($jKey, 'system')['jurisdiction_label'] ?? $jKey),
+            'checked' => $checked,
+            'due' => $due,
+            'status' => $days <= 0 ? 'overdue' : ($days <= 30 ? 'due_soon' : 'current'),
+        ];
     }
-    return date('c', $best ?? ($from + 365 * 86400));
+    return $rows;
 }
 
 function sourceValidationPolicy(): array
@@ -7886,22 +7902,13 @@ function sourceReviewScheduleConfig(): array
     $cfg = is_array($source_review_schedule) ? $source_review_schedule : [];
     $anchorMonth = (int)($cfg['anchor_month'] ?? 1);
     $anchorDay = (int)($cfg['anchor_day'] ?? 1);
-    $windowStartMonth = (int)($cfg['window_start_month'] ?? 10);
-    $windowStartDay = (int)($cfg['window_start_day'] ?? 1);
-    $graceDays = (int)($cfg['post_anchor_grace_days'] ?? 45);
 
     if ($anchorMonth < 1 || $anchorMonth > 12) $anchorMonth = 1;
     if ($anchorDay < 1 || $anchorDay > 31) $anchorDay = 1;
-    if ($windowStartMonth < 1 || $windowStartMonth > 12) $windowStartMonth = 10;
-    if ($windowStartDay < 1 || $windowStartDay > 31) $windowStartDay = 1;
-    if ($graceDays < 0) $graceDays = 0;
 
     return [
         'anchor_month' => $anchorMonth,
         'anchor_day' => $anchorDay,
-        'window_start_month' => $windowStartMonth,
-        'window_start_day' => $windowStartDay,
-        'post_anchor_grace_days' => $graceDays,
     ];
 }
 
@@ -7913,35 +7920,15 @@ function createSafeDate(int $year, int $month, int $day): DateTimeImmutable
     return new DateTimeImmutable(sprintf('%04d-%02d-%02d', $year, $month, $day));
 }
 
+/** The first yearly review date after a verification. One made before that date leaves the review due on it. */
 function computeNextReviewDueDateFromVerification(?DateTimeImmutable $verifiedAt = null): string
 {
     $verifiedAt = $verifiedAt ?: new DateTimeImmutable('now');
     $cfg = sourceReviewScheduleConfig();
-
     $year = (int)$verifiedAt->format('Y');
-    $anchorThisYear = createSafeDate($year, $cfg['anchor_month'], $cfg['anchor_day']);
-    $anchorNextYear = createSafeDate($year + 1, $cfg['anchor_month'], $cfg['anchor_day']);
-
-    $windowForThisYearStart = createSafeDate($year - 1, $cfg['window_start_month'], $cfg['window_start_day']);
-    $windowForThisYearEnd = $anchorThisYear->modify('+' . $cfg['post_anchor_grace_days'] . ' days');
-    $windowForNextYearStart = createSafeDate($year, $cfg['window_start_month'], $cfg['window_start_day']);
-    $windowForNextYearEnd = $anchorNextYear->modify('+' . $cfg['post_anchor_grace_days'] . ' days');
-
-    $countsForAnchorYear = null;
-    if ($verifiedAt >= $windowForThisYearStart && $verifiedAt <= $windowForThisYearEnd) {
-        $countsForAnchorYear = $year;
-    } elseif ($verifiedAt >= $windowForNextYearStart && $verifiedAt <= $windowForNextYearEnd) {
-        $countsForAnchorYear = $year + 1;
-    }
-
-    if ($countsForAnchorYear !== null) {
-        return createSafeDate($countsForAnchorYear + 1, $cfg['anchor_month'], $cfg['anchor_day'])->format('Y-m-d');
-    }
-
-    // Outside the configured verification window, keep next review due at the
-    // next upcoming cycle anchor.
-    $nextAnchor = ($verifiedAt <= $anchorThisYear) ? $anchorThisYear : $anchorNextYear;
-    return $nextAnchor->format('Y-m-d');
+    $anchor = createSafeDate($year, $cfg['anchor_month'], $cfg['anchor_day'])->format('Y-m-d');
+    return $verifiedAt->format('Y-m-d') < $anchor ? $anchor
+        : createSafeDate($year + 1, $cfg['anchor_month'], $cfg['anchor_day'])->format('Y-m-d');
 }
 
 function effectiveRulesLastVerified(array $rules): string
@@ -13907,6 +13894,7 @@ switch ($action) {
             jsonExit([
                 'rows' => $rows,
                 'as_of' => $today->format('Y-m-d'),
+                'statute_checks' => statuteCheckReviewRows($today),
                 // Folded into this already-frequent call so restoring discovery state costs no
                 // extra round trip. sourceDiscoveryScope/Rejected are small (key lists), so the
                 // full value is fine here; the search-results payload can be large (one entry

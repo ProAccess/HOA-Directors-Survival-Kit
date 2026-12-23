@@ -17331,6 +17331,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             `- Statute check: ${done.length} of ${advisory.groups.length} parts completed`,
             `- Statute text last checked: ${safe(formatLocalDateTime(checked))}`,
             '',
+            ...(advisory.law_may_have_changed_on ? [`**The statute text used here may be out of date.** It was last checked on ${safe(formatLocalDateTime(checked))}. New laws commonly take effect on ${safe(formatLocalDateTime(advisory.law_may_have_changed_on))}, after that check. Confirm the current wording of every statute quoted below.`, ''] : []),
             ...(missing.length ? [`**This report is incomplete.** These parts were not checked: ${missing.map(group => safe(group.label)).join('; ')}. ${safe(context.problem)} Select Attorney Report again to continue.`, ''] : []),
             '**This is not legal advice.** An AI compared the governing documents with the selected statutes listed in Appendix B. It can miss serious conflicts, misread provisions, and flag lawful ones. It did not consider other statutes, court decisions, local law, or facts outside the documents, and it did not compare the CC&Rs with the Bylaws or review the selected draft. Priorities are the AI’s estimates. The association’s attorney should verify every quotation, statute, and conclusion against current law before anyone relies on this report. No findings does not mean the documents comply.',
             '',
