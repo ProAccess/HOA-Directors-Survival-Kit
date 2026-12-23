@@ -52,6 +52,18 @@ try {
     file_put_contents($statePath, $old);
     file_put_contents($copyPath, 'Text of unknown origin.');
     $check(!str_contains($render(), 'unknown origin'), 'a copy with no record of the text it was built from is not published');
+
+    // The same file can be read more than once, for example after the PDF reader improves.
+    mkdir($dir . '/assn/governing_docs', 0700, true);
+    file_put_contents($dir . '/assn/governing_docs/Bylaws.pdf', 'scan');
+    $read = static fn(string $text, string $at) => file_put_contents($dir . '/assn/governing_docs/Bylaws.analysis.json', json_encode(['processed_at' => $at, 'chunks' => [['text' => $text]]]));
+    $read('Article 1', '2026-05-01T09:00:00-08:00');
+    $service->invalidate();
+    $check(!is_file($copyPath) && !$service->needsInvalidation(), 'invalidating removes the copies and records what the next ones depend on');
+    $read('Article 1', '2026-06-01T09:00:00-08:00');
+    $check(!$service->needsInvalidation(), 'reading a document again with the same outcome keeps its results');
+    $read('Article 1 and Article 2', '2026-06-02T09:00:00-08:00');
+    $check($service->needsInvalidation(), 'different text from the same file makes its results outdated');
     echo "{$passed} passed, 0 failed\n";
 } finally {
     foreach (new RecursiveIteratorIterator(new RecursiveDirectoryIterator($dir, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST) as $path) {

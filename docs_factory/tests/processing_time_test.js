@@ -38,7 +38,7 @@ const work = (total, done, reason = 'first_time') => ({ ai_topics_total: total, 
     assert.match(times.note(run, 360000 + 200000), /Taking longer than usual, still working\.$/, 'a stalled topic is not shown as nearly done');
     times.customizing(null, 560000);
 
-    for (const [reason, opening] of [['documents_changed', 'Your governing documents have changed. Updating 1 topic adds less than a minute.'],
+    for (const [reason, opening] of [['documents_changed', 'Your governing documents have changed or were read again. Updating 1 topic adds less than a minute.'],
         ['guidance_updated', 'State guidance has been updated. Refreshing 1 topic adds less than a minute.'],
         ['unheard_of', 'Updating 1 topic for your association, which adds less than a minute.']]) {
         times.customizing(work(1, 0, reason), 0);

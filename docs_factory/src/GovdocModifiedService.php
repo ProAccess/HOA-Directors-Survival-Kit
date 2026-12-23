@@ -35,9 +35,14 @@ class GovdocModifiedService
     // Fingerprinting & invalidation
     // -------------------------------------------------------------------------
 
+    /**
+     * What saved results depend on: each document's file, and the text read from it. Reading a file again can produce
+     * different text, and results made from the earlier text are then as outdated as if the file had been replaced.
+     */
     public function computeGovdocFingerprints(): array
     {
         $fingerprints = [];
+        $texts = array_column($this->loadGovdocTexts(), 'text', 'name');
         if (!is_dir($this->govdocsDir)) {
             return $fingerprints;
         }
@@ -52,7 +57,7 @@ class GovdocModifiedService
             }
             $hash = hash_file('sha256', $entry->getPathname());
             if ($hash !== false) {
-                $fingerprints[$filename] = $hash;
+                $fingerprints[$filename] = $hash . '|' . hash('sha256', $texts[$filename] ?? '');
             }
         }
         ksort($fingerprints);

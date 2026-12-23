@@ -2205,7 +2205,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $service  = new \HOAKit\GovdocModifiedService($assn_ID, $assnRoot);
 
-        // Invalidate if governing docs have changed since last extraction.
+        // Invalidate if governing docs, or the text read from them, have changed since last extraction.
         $invalidated = false;
         if ($service->needsInvalidation()) {
             $service->invalidate();

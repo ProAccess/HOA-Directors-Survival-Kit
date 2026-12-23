@@ -18,12 +18,35 @@ $_SERVER['HTTP_X_HOA_CONTEXT'] = '1';
 $_SERVER['HTTP_X_HOA_ACCOUNT'] = '47';
 $_SERVER['HTTP_X_HOA_ASSOCIATION'] = $_GET['association'] ?? ($_POST['assn_ID'] ?? '');
 $_SERVER['SCRIPT_FILENAME'] = getenv('HOA_TEST_ROOT') . '/docs_factory/utilities/file_functions.php';
+require_once getenv('HOA_TEST_ROOT') . '/vendor/autoload.php';
+require getenv('HOA_TEST_SANDBOX') . '/stand_in_ai.php';
 require getenv('HOA_TEST_ROOT') . '/docs_factory/config.php';
 $path_userfiles = getenv('HOA_TEST_SANDBOX') . '/userfiles/';
 $path_authorfiles = getenv('HOA_TEST_SANDBOX') . '/authorfiles/';
 require getenv('HOA_TEST_ROOT') . '/docs_factory/utilities/file_functions.php';
 PHP;
 file_put_contents($sandbox . '/router.php', $router);
+// Takes the real client's name, so no request leaves this machine or reaches the usage log.
+file_put_contents($sandbox . '/stand_in_ai.php', <<<'PHP'
+<?php
+namespace HOAKit\AI;
+final class ProviderAiClient extends AbstractAiClient
+{
+    public function getProviderName(): string { return 'stand-in'; }
+    public function isConfigured(): bool { return true; }
+    public function resolveEffectiveModel(): string { return 'stand-in'; }
+    public function createMessage(array $messages, string $system = '', int $maxTokens = 512, ?float $temperature = null): array
+    {
+        file_put_contents(getenv('HOA_TEST_SANDBOX') . '/ai_calls', '.', FILE_APPEND);
+        return ['ok' => true, 'response' => ['stop_reason' => 'end_turn', 'usage' => ['output_tokens' => 5], 'content' => [['type' => 'text',
+            'text' => json_encode(['status' => 'unchanged', 'entry' => 'Synthetic Florida guidance.', 'conflicts' => []])]]]];
+    }
+    public function createMessageWithTools(array $messages, string $system, int $maxTokens, array $tools, int $maxContinuations = 4): array
+    {
+        return $this->createMessage($messages, $system, $maxTokens);
+    }
+}
+PHP);
 $profile = '123456789012TESTAA';
 $otherProfile = '123456789013TESTBB';
 $reports = "$sandbox/authorfiles/47/test_profile_inputs/$profile/documents/Guide/reports";
@@ -96,7 +119,7 @@ file_put_contents("$flLegal/rules.json", json_encode(['sources' => [
         'verified_at' => '2026-01-01',
     ]]]],
 ]]));
-$flDocHash = hash('sha256', json_encode(['Bylaws.txt' => hash_file('sha256', "$flGoverning/Bylaws.txt")],
+$flDocHash = hash('sha256', json_encode((new \HOAKit\GovdocModifiedService($otherProfile, $flRoot))->computeGovdocFingerprints(),
     JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
 $flCache = [
     'topic_key' => $flTopic, 'jurisdiction_key' => 'us/fl',
@@ -139,6 +162,12 @@ $checks = 0;
 $check = static function (bool $ok, string $message) use (&$checks): void {
     if (!$ok) throw new RuntimeException($message);
     $checks++;
+};
+$readDocument = static function (string $text, int $secondsFromNow) use ($flGoverning, $flText): void {
+    file_put_contents("$flGoverning/Bylaws.analysis.json", json_encode([
+        'source_file' => 'Bylaws.txt', 'processed_at' => date('c', time() + $secondsFromNow), 'bytes' => strlen($flText),
+        'chunks' => [['text' => $text]],
+    ]));
 };
 $post = static function (array $fields, string $query = '') use ($address): array {
     $context = stream_context_create(['http' => [
@@ -234,11 +263,11 @@ try {
     $check($status === 200 && ($result['topics_compared'] ?? null) === [] && ($result['defects'] ?? null) === [],
         'Comparisons from another state must not be reported.');
     file_put_contents("$flRoot/Govdoc_Modified/topic_result_cache.json", json_encode(['test' => $flCache]));
-    touch("$flGoverning/Bylaws.analysis.json", time() + 10);
+    $readDocument('Different text read from the same file.', 0);
     [$status, $result] = $post(array_replace($attorneyRequest, ['assn_ID' => $otherProfile]));
     $check($status === 200 && ($result['topics_compared'] ?? null) === [],
-        'A newer extracted document must invalidate an older comparison.');
-    touch("$flGoverning/Bylaws.analysis.json", time());
+        'Different text read from the same document must invalidate the comparison.');
+    $readDocument($flText, 0);
     file_put_contents($flTopicFile, 'Changed Florida guidance.');
     [$status, $result] = $post(array_replace($attorneyRequest, ['assn_ID' => $otherProfile]));
     $check($status === 200 && ($result['topics_compared'] ?? null) === [],
@@ -312,6 +341,23 @@ try {
     $check($status === 200 && ($result['files_analyzed'] ?? -1) === 1
         && in_array('Bylaws.txt', $result['unavailable_documents'] ?? [], true),
         'Stale analysis must be reported as unavailable, not as a clean scan.');
+    // Preparing topics, then reading the same document again: with the same outcome, and with a better one.
+    file_put_contents("$flGoverning/Bylaws.txt", $flText);
+    $readDocument($flText, 0);
+    unlink("$flRoot/Govdoc_Modified/topic_result_cache.json");
+    $report = static fn(): array => $post(array_replace($attorneyRequest, ['assn_ID' => $otherProfile]))[1]['topics_compared'] ?? [];
+    $prepare = static function () use ($post, $otherProfile, $flTopic, $sandbox): int {
+        [$status, $result] = $post(['action' => 'prepareGovdocModifiedTopics', 'assn_ID' => $otherProfile, 'topic_keys' => json_encode([$flTopic])]);
+        if ($status !== 200 || empty($result['success'])) throw new RuntimeException('Topics were not prepared: ' . json_encode($result));
+        return strlen((string)@file_get_contents("$sandbox/ai_calls"));
+    };
+    $check($prepare() === 1 && ($report()[0]['outcome'] ?? '') === 'recorded', 'Preparing topics must save the explicit conflict result, even when it is empty.');
+    $readDocument($flText, 60);
+    $check(count($report()) === 1 && $prepare() === 1 && count($report()) === 1, 'Reading a document again with the same outcome must keep its comparisons and not pay for them again.');
+    $readDocument($flText . ' Two days for a budget meeting.', 120);
+    $check($report() === [], 'A comparison made from text that has since changed must not be reported.');
+    $check($prepare() === 2 && count($report()) === 1, 'Preparing topics must replace the comparisons the report rejected.');
+    $check($prepare() === 2, 'The replacements must then be reused.');
     // The same publication in the author's template and in a user's renamed copy.
     $manifest = json_encode(['publications' => [['id' => 'sample-guide', 'entry_file' => 'Guide.md']]]);
     foreach (["$sandbox/authorfiles/47/templates/Guide", dirname($normalGoverning) . '/documents/Our Renamed Copy'] as $folder) {

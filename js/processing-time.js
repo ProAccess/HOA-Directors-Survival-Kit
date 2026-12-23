@@ -10,7 +10,7 @@
     const MARGIN = 1.2;
     const REASONS = {
         first_time: (count, adds) => `Customizing ${count} to your CC&Rs and Bylaws, which adds ${adds}. The results are saved, so your next documents will be faster.`,
-        documents_changed: (count, adds) => `Your governing documents have changed. Updating ${count} adds ${adds}.`,
+        documents_changed: (count, adds) => `Your governing documents have changed or were read again. Updating ${count} adds ${adds}.`,
         guidance_updated: (count, adds) => `State guidance has been updated. Refreshing ${count} adds ${adds}.`,
         other: (count, adds) => `Updating ${count} for your association, which adds ${adds}.`
     };
