@@ -285,16 +285,20 @@ class GoverningDocumentHealthService
         return trim((string)preg_replace('/\s+/', ' ', $text));
     }
 
+    /**
+     * What to call a document, judged by its file name: 'CC&Rs' (also filed as a declaration or covenants), 'Bylaws', or
+     * '' when the name suggests neither or both. "ACC Rules" is an architectural committee's rules, not the CC&Rs.
+     */
+    public static function documentLabel(string $documentName): string
+    {
+        $ccrs = preg_match('/(?<![a-z])cc[\s_]*(?:&|and)?[\s_]*rs?(?![a-z])|covenants?|declaration/i', $documentName) === 1;
+        $bylaws = preg_match('/by[\s_-]?laws?/i', $documentName) === 1;
+        return $ccrs === $bylaws ? '' : ($ccrs ? 'CC&Rs' : 'Bylaws');
+    }
+
     private function inferDocumentLabel(string $documentName): string
     {
-        $lower = strtolower($documentName);
-        if (str_contains($lower, 'cc&r') || str_contains($lower, 'ccr')) {
-            return 'CC&Rs';
-        }
-        if (str_contains($lower, 'bylaw')) {
-            return 'Bylaws';
-        }
-        return pathinfo($documentName, PATHINFO_FILENAME);
+        return self::documentLabel($documentName) ?: pathinfo($documentName, PATHINFO_FILENAME);
     }
 
     private function extractSectionHintFromChunk(string $text): string

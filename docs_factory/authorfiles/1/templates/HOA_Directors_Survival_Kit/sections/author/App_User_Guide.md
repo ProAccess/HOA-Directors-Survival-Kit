@@ -132,7 +132,7 @@ Test documents and their analysis are kept separate from Normal-mode association
 
 For Test Publish, **CC&Rs/Bylaws integration** uses the test documents to customize Adaptive Topics and may incur AI costs. It starts unchecked, remembers your choice for each publication, and may reuse unchanged results. Leave it unchecked to test without governing-document integration.
 
-While governing-document extraction is running, **Stop extraction** appears below its progress message. Selecting it requests a stop; the current AI request may still finish.
+The first run for a test profile can take several minutes while the AI customizes each topic. Finished topics are saved, so later runs skip this step unless the governing documents, a state topic, or the AI model setting has changed. If the AI repeatedly fails to respond, the step ends by itself and the document uses saved or standard content for the remaining topics.
 
 Administrators can select a test profile and use a template's **Optimization Report** button to review or download its latest saved report for that profile. Opening a saved report does not run AI again.
 

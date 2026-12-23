@@ -299,7 +299,7 @@ try {
     $key = (new ReflectionMethod(\HOAKit\GoverningDocumentAdvisoryService::class, 'resultKey'))->invoke(null, $law['groups']['meetings'], $loaded, '');
     file_put_contents(dirname($normalGoverning) . '/' . \HOAKit\GoverningDocumentAdvisoryService::RESULTS_FILE, json_encode(['groups' => ['meetings' => [
         'key' => $key, 'reviewed_at' => '2026-12-22T00:00:00+00:00', 'result' => ['success' => true, 'error' => '', 'sections' => [$citation => 'conflict'], 'sections_not_applicable' => [],
-            'findings' => [['section' => $citation, 'also_sections' => [], 'document' => 'Bylaws.txt', 'location' => '', 'quote' => 'The committee may adopt operating rules', 'explanation' => 'Test.', 'priority' => 'high']]],
+            'findings' => [['section' => $citation, 'effect' => 'Test.', 'statute' => [], 'conflict' => 'Test.', 'document' => 'Bylaws.txt', 'location' => '', 'quote' => 'The committee may adopt operating rules', 'priority' => 'high']]],
     ]]]));
     [$status, $result] = $post($reviewRequest, '?mode=normal');
     $check($status === 200 && $result['success'] && $result['from_saved'], 'A saved part must be returned without calling the AI.');

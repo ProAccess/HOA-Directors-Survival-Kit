@@ -130,7 +130,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = $_POST['action'] ?? '';
     $assn_ID = $_POST['assn_ID'] ?? '';
-    if ($assn_ID === '' && in_array($action, ['cancelGovdocExtraction', 'getGovdocExtractionProgress'], true)) {
+    if ($assn_ID === '' && $action === 'getGovdocExtractionProgress') {
         $assn_ID = $_GET['assn_ID'] ?? '';
     }
     $pub_ID = $_POST['pub_ID'] ?? '';
@@ -152,7 +152,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $rel_pages_base_dir = getFileOperationBasePath($assn_ID); // Mode-aware base directory
     $governingRequest = in_array($action, [
         'processGoverningDocument', 'getGoverningDocsStatus', 'prepareGovdocModifiedTopics',
-        'cancelGovdocExtraction', 'getGovdocExtractionProgress',
+        'getGovdocExtractionProgress',
         'runGoverningDocumentHealthCheck', 'getGoverningDocumentHealthSummary', 'getAttorneyGoverningReport',
         'reviewGoverningDocumentsGroup',
     ], true) || ($action === 'uploadFile' && trim(str_replace('\\', '/', (string)$pathFile), '/') === 'governing_docs');
@@ -1481,28 +1481,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'analysis_file' => basename($analysisFile),
         ]);
         exit;
-    } elseif ($action === 'cancelGovdocExtraction') {
-        header('Content-Type: application/json');
-
-        $cancelAssnId = trim((string)($_POST['assn_ID'] ?? $_GET['assn_ID'] ?? $assn_ID));
-        if ($cancelAssnId === '') {
-            echo json_encode(['success' => false, 'error' => 'Missing assn_ID']);
-            exit;
-        }
-
-        $cancelDir = rtrim(getAssociationStorageRootFromDocumentsBase($rel_pages_base_dir), '/') . '/Govdoc_Modified';
-        if (!is_dir($cancelDir)) {
-            @mkdir($cancelDir, 0777, true);
-        }
-        $cancelPath = $cancelDir . '/extraction_cancel.flag';
-        @file_put_contents($cancelPath, date('c'));
-
-        echo json_encode([
-            'success' => true,
-            'cancel_requested' => true,
-            'cancel_path' => $cancelPath,
-        ]);
-        exit;
     } elseif ($action === 'checkAiProviderHealth') {
         header('Content-Type: application/json');
 
@@ -2150,7 +2128,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $assnRoot = rtrim(getAssociationStorageRootFromDocumentsBase($rel_pages_base_dir), '/');
         $progressDir = $assnRoot . '/Govdoc_Modified';
         $progressPath = $progressDir . '/extraction_progress.json';
-        $cancelPath = $progressDir . '/extraction_cancel.flag';
         $historyDir = $progressDir . '/run_history';
         if (!is_dir($progressDir)) {
             @mkdir($progressDir, 0777, true);
@@ -2160,10 +2137,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         $runId = gmdate('Ymd_His') . '_' . substr(bin2hex(random_bytes(4)), 0, 8);
-        // Clear stale cancel requests from previous runs.
-        if (is_file($cancelPath)) {
-            @unlink($cancelPath);
-        }
 
         $writeExtractionProgress = function (array $progress) use ($progressPath) {
             $progress['updated_at'] = date('c');
@@ -2406,39 +2379,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ]);
 
         foreach ($needing as $idx => $topicKey) {
-            if (is_file($cancelPath)) {
-                $aborted = true;
-                $abortReason = 'Cancelled by user';
-                for ($j = $idx; $j < $needing_count; $j++) {
-                    $skippedTopics[] = $needing[$j];
-                }
-                $writeExtractionProgress([
-                    'phase' => 'done',
-                    'done' => true,
-                    'run_id' => $runId,
-                    'assn_id' => $assn_ID,
-                    'message' => 'Extraction cancelled by user.',
-                    'aborted' => true,
-                    'abort_reason' => $abortReason,
-                    'total_topics' => $totalTopicsToProcess,
-                    'topics_needing_extraction' => $needing_count,
-                    'cached_topics' => $cached_count,
-                    'processed_topics' => $idx,
-                    'current_index' => $idx,
-                    'current_topic' => '',
-                    'current_topic_started_at' => '',
-                    'changed_count' => count($extracted),
-                    'extracted_count' => count($extracted),
-                    'malformed_json_count' => $malformedJsonCount,
-                    'error_count' => count($errors),
-                    'skipped_count' => count($skippedTopics),
-                    'last_error' => '',
-                    'started_at' => date('c'),
-                ]);
-                error_log('⏹️ Extraction cancelled by user; skipped ' . count($skippedTopics) . ' remaining topic(s)');
-                break;
-            }
-
             $processedSoFar = $idx + 1;
             error_log("🔍 Extracting topic {$processedSoFar}/{$needing_count}: {$topicKey}");
             $writeExtractionProgress([
@@ -2515,6 +2455,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'model_signature' => $modelSignature,
                     'updated_at' => date('c'),
                 ];
+                // Saved after every topic: an interrupted run must not pay for finished topics again, and a customized copy
+                // counts as current only while its record here exists.
+                $saveTopicResultCache($topicResultCachePath, $topicResultCache);
                 $topicResultCacheDirty = true;
 
                 // Only add to extracted if AI actually modified the content
@@ -2623,7 +2566,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         if ($topicResultCacheDirty) {
-            $saveTopicResultCache($topicResultCachePath, $topicResultCache);
             if (is_file($legacyTopicTestCachePath)) {
                 @unlink($legacyTopicTestCachePath);
             }
@@ -2632,9 +2574,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $processingEndTime = microtime(true);
         $processingDuration = round($processingEndTime - $processingStartTime, 2);
 
-        if (is_file($cancelPath)) {
-            @unlink($cancelPath);
-        }
 
         $writeExtractionProgress([
             'phase' => 'done',
@@ -5595,6 +5534,8 @@ function buildAttorneyAdvisory(array $law, \HOAKit\GoverningDocumentHealthServic
         }
     }
     $advisory['findings'] = \HOAKit\GoverningDocumentAdvisoryService::mergeFindings($reviews, $loaded['documents']);
+    $names = array_column($loaded['documents'], 'name');
+    $advisory['document_labels'] = (object)array_combine($names, array_map([\HOAKit\GoverningDocumentHealthService::class, 'documentLabel'], $names));
     return $advisory;
 }
 

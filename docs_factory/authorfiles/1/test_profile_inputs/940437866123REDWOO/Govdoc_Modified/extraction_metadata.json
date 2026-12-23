@@ -24,11 +24,32 @@
     "conflicts": {
         "assessments/regular_assessment_procedures": [
             {
-                "source": "CC&Rs Article IV",
+                "source": "CC&Rs Article IV (annual assessment increase provision)",
                 "text": "without the assent, by vote or written consent, of members possessing a majority of the voting power of the Association",
-                "reason": "Civil Code § 5605(b) requires approval by a majority of a quorum at a member meeting or election, and § 5100 requires a secret-ballot election for assessments. Approval by written consent is not permitted."
+                "reason": "Civil Code § 5605(b) requires approval by a majority of a quorum (more than 50% of members) for increases over 20%, notwithstanding more restrictive governing-document limits."
+            }
+        ],
+        "rules/enforcement_consistency": [
+            {
+                "source": "CC&Rs, paragraph F, \"Assessments, Liens and Fines\"",
+                "text": "Penalties may include but are not limited to: fines, suspension of voting rights",
+                "reason": "Civil Code §5105 requires election rules to prohibit denying a ballot to anyone who is a member when ballots are distributed, so voting rights cannot be suspended as discipline."
+            }
+        ],
+        "enforcement/fine_schedule": [
+            {
+                "source": "CC&Rs, Paragraph F (Assessments, Liens and Fines)",
+                "text": "may impose fines or take disciplinary action against any owner for failure to pay assessments",
+                "reason": "Civil Code §5650(b) limits charges for delinquent assessments to capped late charges, interest, and reasonable collection costs and attorney's fees; a separate fine for nonpayment would exceed those limits."
+            }
+        ],
+        "enforcement/due_process": [
+            {
+                "source": "CC&Rs, Paragraph F, \"Assessments, Liens and Fines\"",
+                "text": "Penalties may include but are not limited to: fines, suspension of voting rights",
+                "reason": "Civil Code §5105 bars denying a ballot to a member for any reason other than not being a member when ballots are distributed, so voting rights cannot be suspended as discipline, even after a hearing."
             }
         ]
     },
-    "last_extraction": "2026-12-20T14:25:47-08:00"
+    "last_extraction": "2026-12-22T16:53:57-08:00"
 }

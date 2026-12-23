@@ -15,8 +15,10 @@ require_once dirname(__DIR__) . '/utilities/ai_json.php';
  * It compares with the statute's own words rather than an Adaptive Topic, because a topic can omit or
  * lag the law, and it sends whole documents rather than keyword excerpts, which miss buried clauses.
  *
- * The model only proposes. A finding is returned only when its quotation is found in a document and its
- * section is one that was supplied; anything else is set aside in `rejected`. A failed, truncated or
+ * The model only proposes. A finding is returned only when its quotation is found in a document and it quotes
+ * the statute's own words, found in the section it names; anything else is set aside in `rejected`. What the
+ * document says, what the statute says and the model's comments are separate fields, so a report can never
+ * present the model's paraphrase, or the association's own rule, as the law. A failed, truncated or
  * incomplete reply is an error, never an empty list of findings.
  */
 final class GoverningDocumentAdvisoryService
@@ -26,7 +28,8 @@ final class GoverningDocumentAdvisoryService
     public const PRIORITIES = ['high', 'medium', 'low'];
     private const STATUSES = ['conflict', 'consistent', 'silent'];
     private const MIN_QUOTE_CHARS = 20;
-    private const MAX_TOKENS = 8000;
+    private const MAX_STATUTE_QUOTES = 3;
+    private const MAX_TOKENS = 16000;
     /** Kept in the association's own folder, outside governing_docs/ and Govdoc_Modified/, whose contents key the publication cache. */
     public const RESULTS_FILE = 'governing_document_advisory.json';
 
@@ -132,9 +135,29 @@ final class GoverningDocumentAdvisoryService
         }
     }
 
+    /** A summary of the document that brings in the law could be read as the law's wording, or the reverse. */
+    public static function describesOnlyTheDocument(string $comment): bool
+    {
+        return trim($comment) !== '' && !preg_match('/\b(?:statut\w*|civil code|corporations code|(?:the|state|by) law|section \d{3,})\b|§/i', $comment);
+    }
+
+    /**
+     * The comment without any sentence that states a rule but not whose rule it is. A sentence about the conflict itself
+     * ("The conflict arises only if…") states no rule and stays. Empty unless both sources are still named; the two
+     * quotations stand on their own.
+     */
+    public static function attributedComment(string $comment): string
+    {
+        $document = '/\b(?:CC&Rs|bylaws?|declaration|documents?)\b/i';
+        $statute = '/\bstatutes?\b/i';
+        $sentences = preg_split('/(?<=[.!?])\s+(?=[A-Z])/', trim($comment), -1, PREG_SPLIT_NO_EMPTY) ?: [];
+        $kept = implode(' ', array_filter($sentences, static fn($s) => preg_match($document, $s) || preg_match($statute, $s) || preg_match('/\b(?:conflicts?|attorney)\b/i', $s)));
+        return preg_match($document, $kept) && preg_match($statute, $kept) ? $kept : '';
+    }
+
     /**
      * One entry per passage: groups reviewed separately can each report the same provision. Passages overlap when their
-     * quotations do. An entry takes its highest priority; each statute keeps its own explanation.
+     * quotations do. An entry takes its highest priority; each point keeps its own statute quotations and comments.
      *
      * @param array $reviews group key => review() result
      * @return array entries with document, location, quote, priority and `points`
@@ -160,7 +183,10 @@ final class GoverningDocumentAdvisoryService
 
         $merged = [];
         foreach ($found as $finding) {
-            $point = array_intersect_key($finding, array_flip(['section', 'also_sections', 'explanation', 'priority']));
+            $point = array_intersect_key($finding, array_flip(['section', 'effect', 'statute', 'conflict', 'priority']));
+            // Applied here because every report, new or saved, is built from this list.
+            $point['effect'] = self::describesOnlyTheDocument($point['effect']) ? $point['effect'] : '';
+            $point['conflict'] = self::attributedComment($point['conflict']);
             $last = array_key_last($merged);
             if ($last === null || $merged[$last]['document'] !== $finding['document'] || $finding['start'] >= $merged[$last]['end']) {
                 $merged[] = array_intersect_key($finding, array_flip(['document', 'location', 'quote', 'priority', 'start', 'end'])) + ['points' => [$point]];
@@ -248,7 +274,7 @@ final class GoverningDocumentAdvisoryService
         [$findings, $rejected] = $this->verifyFindings($reply['findings'], $sections, $documents);
         $statuses = $this->sectionStatuses($reply['sections'], array_keys($sections), $findings);
         if (in_array('not_answered', $statuses, true)) {
-            return $this->failure('The AI reply did not address every statute section.', $result);
+            return $this->failure('The AI reply did not address: ' . implode(', ', array_keys($statuses, 'not_answered', true)) . '.', $result);
         }
 
         return [
@@ -284,16 +310,19 @@ final class GoverningDocumentAdvisoryService
             'A general statement that the law controls does not cure a specific conflicting provision.',
             '',
             'EACH FINDING',
-            '- One finding per conflicting provision, under the section it most directly conflicts with. Name any others in also_sections.',
-            '- quote: the conflicting words, copied exactly from the document as one continuous passage of 40 words or fewer. No ellipses, no corrections.',
-            '- location: the provision\'s own number or heading as printed, or "" if none.',
-            '- explanation: one or two plain sentences saying what the provision does and what the statute says instead.',
+            'Keep what the document says, what the statute says and your own comments in their separate fields. A reader must never mistake one for another.',
+            '- section: the one section the provision most directly conflicts with. One finding per conflicting provision.',
+            '- quote: the DOCUMENT\'s conflicting words, copied exactly as one continuous passage of 60 words or fewer. Include the words that say when the provision applies, such as a deadline or condition. No ellipses, no corrections.',
+            '- location: the provision\'s own number or heading as printed, without the document\'s name, or "" if none.',
+            '- effect: one plain sentence on what the provision does in practice. Describe only the document. Do not mention the statute or the law.',
+            '- statute: the STATUTE\'s own words that the provision conflicts with, as one to three quotations, the most direct first. The first must come from section. Include each separate requirement the provision directly conflicts with. For each give section, subdivision (such as "(a)(4)", or "" if the section has none) and quote, copied exactly from the statute text supplied as one continuous passage of 60 words or fewer. No ellipses.',
+            '- conflict: one or two plain sentences on why the two conflict. Name the source each time, as "the CC&Rs" (even if the document calls itself a declaration), "the Bylaws" or "the statute". Do not attribute to the statute anything its text does not say.',
             '- priority: "high" only if following the provision in the ordinary case it covers would deny a member right or authorize an act the statute prohibits; "medium" if it misses a statutory number, deadline or required step; "low" if the conflict arises only in some situations, depends on how unclear wording is read, or turns on facts the documents do not give. When unsure between two, choose the lower.',
             '',
             'SECTIONS: give every supplied section exactly one status: "conflict", "consistent" (the documents address its subject without conflict) or "silent".',
             '',
             'Return one JSON object only, with no markdown fences:',
-            '{"findings":[{"section":"","also_sections":[],"quote":"","location":"","explanation":"","priority":"high|medium|low"}],"sections":[{"section":"","status":"conflict|consistent|silent"}]}',
+            '{"findings":[{"section":"","quote":"","location":"","effect":"","statute":[{"section":"","subdivision":"","quote":""}],"conflict":"","priority":"high|medium|low"}],"sections":[{"section":"","status":"conflict|consistent|silent"}]}',
             'Use section values exactly as supplied. Use [] for findings when there are none.',
         ]);
     }
@@ -327,11 +356,13 @@ final class GoverningDocumentAdvisoryService
                 $rejected[] = ['reason' => 'unreadable finding'];
                 continue;
             }
-            $section = trim((string)($item['section'] ?? ''));
+            $section = self::suppliedCitation((string)($item['section'] ?? ''), array_keys($sections));
             $quote = trim((string)($item['quote'] ?? ''));
             $needle = self::normalize($quote);
             $priority = strtolower(trim((string)($item['priority'] ?? '')));
-            $explanation = trim((string)($item['explanation'] ?? ''));
+            $effect = trim((string)($item['effect'] ?? ''));
+            $conflict = trim((string)($item['conflict'] ?? ''));
+            $statute = self::verifiedStatuteQuotes((array)($item['statute'] ?? []), $sections);
 
             // The document is named from where the quotation was found, not from what the model said.
             $source = '';
@@ -345,7 +376,8 @@ final class GoverningDocumentAdvisoryService
                 !isset($sections[$section]) => 'section was not supplied',
                 mb_strlen($needle) < self::MIN_QUOTE_CHARS => 'quotation too short to verify',
                 $source === '' => 'quotation not found in the documents',
-                $explanation === '' => 'no explanation',
+                !in_array($section, array_column($statute, 'section'), true) => 'statute quotation not found in the section',
+                $effect === '' || $conflict === '' => 'no explanation',
                 !in_array($priority, self::PRIORITIES, true) => 'unknown priority',
                 default => '',
             };
@@ -357,14 +389,14 @@ final class GoverningDocumentAdvisoryService
                 continue;
             }
             $seen[$section . '|' . $needle] = true;
-            $also = array_filter((array)($item['also_sections'] ?? []), static fn($s) => is_string($s) && isset($sections[$s]) && $s !== $section);
             $findings[] = [
                 'section' => $section,
-                'also_sections' => array_values(array_unique($also)),
                 'document' => $source,
                 'location' => trim((string)($item['location'] ?? '')),
                 'quote' => $quote,
-                'explanation' => $explanation,
+                'effect' => $effect,
+                'statute' => $statute,
+                'conflict' => $conflict,
                 'priority' => $priority,
             ];
         }
@@ -373,19 +405,98 @@ final class GoverningDocumentAdvisoryService
         return [$findings, $rejected];
     }
 
+    /**
+     * The supplied citation a reply means, or '' if none. The model sometimes shortens "Cal. Civ. Code § 4340" to "4340";
+     * that is accepted when exactly one supplied section has the number. Two codes can share a number, so a tie is refused.
+     */
+    private static function suppliedCitation(string $given, array $citations): string
+    {
+        $given = trim($given);
+        if (in_array($given, $citations, true)) {
+            return $given;
+        }
+        $number = static fn(string $c): string => preg_match('/(\d[\d.:\-]*)(?:\s*\([^()]*\))*\s*$/', $c, $m) ? rtrim($m[1], '.:-') : '';
+        $wanted = $number($given);
+        $matches = $wanted === '' ? [] : array_values(array_filter($citations, static fn($c) => $number($c) === $wanted));
+        return count($matches) === 1 ? $matches[0] : '';
+    }
+
+    /**
+     * The statute quotations that are really in the section each one names. A subdivision label is shortened, or dropped,
+     * when the quotation does not sit under it, so the report never cites the wrong part of a section.
+     */
+    private static function verifiedStatuteQuotes(array $proposed, array $sections): array
+    {
+        $verified = [];
+        foreach ($proposed as $item) {
+            $section = is_array($item) ? self::suppliedCitation((string)($item['section'] ?? ''), array_keys($sections)) : '';
+            $quote = is_array($item) ? trim((string)($item['quote'] ?? '')) : '';
+            $needle = self::normalize($quote);
+            $text = self::normalize($sections[$section] ?? '');
+            $start = $needle === '' ? false : mb_strpos($text, $needle);
+            if ($start === false || mb_strlen($needle) < self::MIN_QUOTE_CHARS || count($verified) >= self::MAX_STATUTE_QUOTES) {
+                continue;
+            }
+            $subdivision = (string)preg_replace('/\s+/', '', (string)($item['subdivision'] ?? ''));
+            // A quotation that runs from (b) into (b)(1) belongs under (b), so a label is shortened before it is given up.
+            while ($subdivision !== '' && !self::isUnderSubdivision($sections[$section], $quote, $subdivision)) {
+                $subdivision = (string)preg_replace('/\([^()]*\)$|^[^(].*$/', '', $subdivision);
+            }
+            $verified[] = [
+                'section' => $section,
+                'subdivision' => $subdivision,
+                'quote' => $quote,
+            ];
+        }
+        return $verified;
+    }
+
+    /** Whether each part of a label such as (a)(4) is the nearest marker of its kind before the quotation. */
+    public static function isUnderSubdivision(string $sectionText, string $quote, string $subdivision): bool
+    {
+        if (!preg_match('/^(?:\([A-Za-z0-9]{1,4}\))+$/D', $subdivision)) {
+            return false;
+        }
+        // Case matters for (a) and (A), so only spacing and typographic marks are evened out here.
+        $even = static fn(string $t): string => trim((string)preg_replace('/\s+/u', ' ', strtr($t, ["\u{2018}" => "'", "\u{2019}" => "'", "\u{201C}" => '"', "\u{201D}" => '"'])));
+        $text = $even($sectionText);
+        $start = stripos($text, $even($quote));
+        if ($start === false) {
+            return false;
+        }
+        // Text such as "subdivision (b) of Section 4920" or "paragraphs (1) and (2)" refers to a marker; it is not one.
+        $before = substr($text, 0, $start) . (string)(preg_match('/^(?:\([A-Za-z0-9]{1,4}\)\s*)+/', substr($text, $start), $m) ? $m[0] : '');
+        $before = (string)preg_replace('/\b(?:subdivisions?|(?:sub)?paragraphs?|clauses?|sections? \d+(?:\.\d+)*)\s*(?:\([A-Za-z0-9]{1,4}\)(?:\s*(?:,|and|or|to|through)+\s*)?)+/i', '', $before);
+        preg_match_all('/\(([A-Za-z0-9]{1,4})\)/', $before, $markers);
+        preg_match_all('/\(([A-Za-z0-9]{1,4})\)/', $subdivision, $label);
+        $position = count($markers[1]);
+        foreach (array_reverse($label[1]) as $part) {
+            $kind = ctype_digit($part) ? 'ctype_digit' : (ctype_upper($part) ? 'ctype_upper' : 'ctype_lower');
+            do {
+                $position--;
+            } while ($position >= 0 && !$kind($markers[1][$position]));
+            if ($position < 0 || $markers[1][$position] !== $part) {
+                return false;
+            }
+        }
+        // Nothing of the label's outermost kind may follow it: (a)(4) is wrong once (b) has begun.
+        $outer = $label[1][0];
+        return !ctype_lower($outer) || !array_filter(array_slice($markers[1], $position + 1), static fn($m) => ctype_lower($m) && strlen($m) === 1 && $m > $outer && !in_array($m, ['i', 'v', 'x'], true));
+    }
+
     /** A section said to conflict but left without a verified finding is reported as `unverified`, not as clean. */
     private function sectionStatuses(array $reported, array $citations, array $findings): array
     {
         $statuses = array_fill_keys($citations, 'not_answered');
         foreach ($reported as $row) {
-            $citation = is_array($row) ? trim((string)($row['section'] ?? '')) : '';
+            $citation = is_array($row) ? self::suppliedCitation((string)($row['section'] ?? ''), $citations) : '';
             $status = is_array($row) ? strtolower(trim((string)($row['status'] ?? ''))) : '';
             if (isset($statuses[$citation]) && in_array($status, self::STATUSES, true)) {
                 $statuses[$citation] = $status === 'conflict' ? 'unverified' : $status;
             }
         }
         foreach ($findings as $finding) {
-            foreach ([$finding['section'], ...$finding['also_sections']] as $citation) {
+            foreach (array_column($finding['statute'], 'section') as $citation) {
                 if ($statuses[$citation] !== 'not_answered') {
                     $statuses[$citation] = 'conflict';
                 }

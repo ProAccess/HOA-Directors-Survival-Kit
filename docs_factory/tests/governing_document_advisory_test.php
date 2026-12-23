@@ -46,14 +46,16 @@ $documents = [
     ['name' => 'CC&Rs.pdf', 'text' => 'Section 1. Fences shall be kept in good repair.'],
     ['name' => 'Bylaws.pdf', 'text' => "Section 9. Meetings of the direc-\ntors are closed to\n  Owners \u{2014} without exception."],
 ];
-$finding = ['section' => 'Code § 1', 'quote' => 'Meetings of the directors are closed to Owners - without exception.', 'location' => 'Section 9', 'explanation' => 'It closes meetings.', 'priority' => 'high'];
+$finding = ['section' => 'Code § 1', 'quote' => 'Meetings of the directors are closed to Owners - without exception.', 'location' => 'Section 9', 'effect' => 'It closes meetings.',
+    'statute' => [['section' => 'Code § 1', 'subdivision' => '', 'quote' => 'Board meetings are open to members.']], 'conflict' => 'The statute opens meetings that the Bylaws close.', 'priority' => 'high'];
 
-$client->response = $reply([$finding, ['quote' => 'Owners shall never attend any meeting.'] + $finding, ['section' => 'Code § 99'] + $finding, ['priority' => 'severe'] + $finding],
+$client->response = $reply([$finding, ['quote' => 'Owners shall never attend any meeting.'] + $finding, ['section' => 'Code § 99'] + $finding, ['priority' => 'severe'] + $finding,
+    ['statute' => [['section' => 'Code § 1', 'subdivision' => '', 'quote' => 'Board meetings are usually open to members.']]] + $finding],
     ['Code § 1' => 'conflict', 'Code § 2' => 'silent']);
 $result = $service->review($group, $documents);
-$check($result['success'] && count($result['findings']) === 1, 'only the finding with a real quotation, supplied section and known priority is kept');
+$check($result['success'] && count($result['findings']) === 1, 'only the finding that quotes both the document and the statute exactly, with a supplied section and known priority, is kept');
 $check($result['findings'][0]['document'] === 'Bylaws.pdf', 'the document named is the one that contains the quotation, across line breaks and hyphenation');
-$check(array_column($result['rejected'], 'reason') === ['quotation not found in the documents', 'section was not supplied', 'unknown priority'], 'each rejected finding records why');
+$check(array_column($result['rejected'], 'reason') === ['quotation not found in the documents', 'section was not supplied', 'unknown priority', 'statute quotation not found in the section'], 'each rejected finding records why');
 $check($result['sections'] === ['Code § 1' => 'conflict', 'Code § 2' => 'silent'], 'silence is reported as silence');
 
 $client->response = $reply([['quote' => 'Owners shall never attend any meeting.'] + $finding], ['Code § 1' => 'conflict', 'Code § 2' => 'consistent']);
@@ -115,17 +117,66 @@ try {
     rmdir($root);
 }
 
+// Associations file the same document under several names.
+foreach ([
+    'Redwood Acres CC&Rs.docx' => 'CC&Rs', 'HOA_CCRs_2019.pdf' => 'CC&Rs', 'CC and Rs.pdf' => 'CC&Rs', 'Declaration (recorded 1998).pdf' => 'CC&Rs',
+    'Restated Covenants.pdf' => 'CC&Rs', 'By-Laws.pdf' => 'Bylaws', 'ACC Rules.pdf' => '', 'Accrual policy.pdf' => '', 'Declaration and Bylaws.pdf' => '',
+] as $name => $label) {
+    $check(HOAKit\GoverningDocumentHealthService::documentLabel($name) === $label, "{$name} is called " . ($label ?: 'by its file name'));
+}
+
+// A subdivision is cited only when the quotation sits under it.
+$law = [];
+foreach (Advisory::loadStatutes(dirname(__DIR__) . '/gendocs/legal_packages/jurisdictions/us/ca/advisory_statutes.json')['groups'] as $statuteGroup) {
+    foreach ($statuteGroup['sections'] as $section) $law[substr($section['citation'], -4)] = $section['text'];
+}
+foreach ([
+    ['4765', 'A decision on a proposed change shall be in writing.', '(a)(4)', true], ['4765', 'A decision on a proposed change shall be in writing.', '(a)(3)', false],
+    ['4765', 'A decision on a proposed change shall be in writing.', '(b)', false], ['4765', 'An association shall annually provide its members', '(a)(5)', false],
+    ['4920', 'Notice of a board meeting shall contain the agenda', '(d)', true], ['4920', 'at least two days prior to the meeting', '(b)(2)', true],
+    ['4926', 'Clear technical instructions on how to participate', '(a)(1)(A)', true], ['5650', 'an annual interest rate not to exceed 12 percent', '(b)(3)', true],
+] as [$section, $quote, $label, $expected]) {
+    $check(Advisory::isUnderSubdivision($law[$section], $quote, $label) === $expected, "{$label} of {$section} is " . ($expected ? 'accepted' : 'refused') . " for: {$quote}");
+}
+
+$client->response = $reply([['section' => 'Code § 3', 'statute' => [['section' => 'Code § 3', 'subdivision' => '(b)(1)', 'quote' => 'A director shall not vote on: (1) that director\'s discipline.'],
+    ['section' => 'Code § 3', 'subdivision' => 'nonsense', 'quote' => 'Directors serve two-year terms.']]] + $finding], ['Code § 3' => 'conflict']);
+$result = $service->review(['label' => 'T', 'sections' => [['citation' => 'Code § 3', 'text' => '(a) Directors serve two-year terms. (b) A director shall not vote on: (1) that director\'s discipline.']]], $documents);
+$check(array_column($result['findings'][0]['statute'], 'subdivision') === ['(b)', ''], 'a label that is too specific is shortened, and an unusable one is dropped');
+
+$twoCodes = ['label' => 'T', 'sections' => [['citation' => 'Civ. Code § 5', 'text' => 'Meetings are open to all members.'], ['citation' => 'Corp. Code § 77.1-20', 'text' => 'Directors serve two-year terms.']]];
+$short = ['section' => '5', 'statute' => [['section' => '§ 5(a)', 'subdivision' => '', 'quote' => 'Meetings are open to all members.']]] + $finding;
+$client->response = $reply([$short], ['5' => 'conflict', '77.1-20' => 'silent']);
+$result = $service->review($twoCodes, $documents);
+$check($result['success'] && $result['findings'][0]['section'] === 'Civ. Code § 5' && $result['sections'] === ['Civ. Code § 5' => 'conflict', 'Corp. Code § 77.1-20' => 'silent'],
+    'a shortened section number is read as the one supplied section it matches');
+$twoCodes['sections'][1]['citation'] = 'Corp. Code § 5';
+$check(!$service->review($twoCodes, $documents)['success'], 'a number shared by two supplied sections is refused, not guessed');
+
 // Groups are reviewed separately, so one passage can be reported several times.
 $clause = 'Meetings of the directors are closed to Owners - without exception.';
 $merged = Advisory::mergeFindings([
-    'a' => ['findings' => [['section' => 'Code § 2', 'also_sections' => [], 'document' => 'Bylaws.pdf', 'location' => '', 'quote' => 'closed to Owners', 'explanation' => 'Minor.', 'priority' => 'low']]],
+    'a' => ['findings' => [['section' => 'Code § 2', 'effect' => 'e', 'statute' => [], 'document' => 'Bylaws.pdf', 'location' => '', 'quote' => 'closed to Owners', 'conflict' => 'Minor.', 'priority' => 'low']]],
     'b' => ['findings' => [
-        ['section' => 'Code § 1', 'also_sections' => [], 'document' => 'Bylaws.pdf', 'location' => 'Section 9', 'quote' => $clause, 'explanation' => 'Closed.', 'priority' => 'high'],
-        ['section' => 'Code § 1', 'also_sections' => [], 'document' => 'CC&Rs.pdf', 'location' => 'Section 1', 'quote' => 'Fences shall be kept in good repair.', 'explanation' => 'Other.', 'priority' => 'medium'],
+        ['section' => 'Code § 1', 'effect' => 'e', 'statute' => [], 'document' => 'Bylaws.pdf', 'location' => 'Section 9', 'quote' => $clause, 'conflict' => 'Closed.', 'priority' => 'high'],
+        ['section' => 'Code § 1', 'effect' => 'e', 'statute' => [], 'document' => 'CC&Rs.pdf', 'location' => 'Section 1', 'quote' => 'Fences shall be kept in good repair.', 'conflict' => 'Other.', 'priority' => 'medium'],
     ]],
 ], $documents);
 $check(count($merged) === 2 && $merged[0]['priority'] === 'high' && $merged[0]['quote'] === $clause && $merged[0]['location'] === 'Section 9'
     && array_column($merged[0]['points'], 'section') === ['Code § 1', 'Code § 2'], 'overlapping passages become one entry with the highest priority, the fullest quotation and every statute');
+$sourced = 'The Bylaws allow 48 hours. The statute requires four days.';
+foreach ([
+    [$sourced, $sourced],
+    ["{$sourced} The conflict arises only for special meetings.", "{$sourced} The conflict arises only for special meetings."],
+    ["{$sourced} Notice must be mailed.", $sourced],
+    ['If the committee does not act within 90 days, the application is treated as disapproved. The statute requires a written decision.', ''],
+    ['The statute requires four days.', ''], ['', ''],
+] as [$comment, $expected]) {
+    $check(Advisory::attributedComment($comment) === $expected, "a comment never states a rule without its source: \"{$comment}\"");
+}
+$check(Advisory::describesOnlyTheDocument('Silence for 90 days counts as a denial.') && !Advisory::describesOnlyTheDocument('It allows denial by silence, though the statute requires a written decision.'),
+    'a summary of the document that brings in the law is left out');
+$check($merged[0]['points'][0]['conflict'] === '', 'the check applies to every finding a report is built from');
 $check($merged[1]['document'] === 'CC&Rs.pdf', 'separate passages stay separate, most serious first');
 
 // The trial must exercise the real difficulty: whole documents reach the model, clauses are planted once, and answers name real sections.
@@ -149,7 +200,7 @@ foreach ($cases as $case) foreach (advisoryTrialGroups($case, $case['subject']) 
         if (substr_count($text, $clause['text']) !== 1) throw new RuntimeException("{$clause['id']} must be planted exactly once");
         $sections = $clause['expected']['us/ca']['sections'] ?? [];
         $cited = [...$cited, ...$sections];
-        if ($sections) $perfect[] = ['section' => $sections[0], 'also_sections' => [], 'quote' => $clause['text'], 'priority' => 'high', 'explanation' => ''];
+        if ($sections) $perfect[] = ['section' => $sections[0], 'statute' => [['section' => $sections[0]]], 'quote' => $clause['text'], 'priority' => 'high', 'conflict' => ''];
     }
     $check(!array_diff($cited, $known), "{$label} expects only sections that are supplied");
     $score = advisoryTrialScore($case, 'us/ca', ['findings' => $perfect, 'sections' => array_fill_keys($known, 'silent')], $name);

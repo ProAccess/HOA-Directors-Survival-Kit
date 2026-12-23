@@ -55,14 +55,15 @@ conflicts to discuss with your attorney. What it contains depends on your state.
 **California.** The report compares your complete CC&Rs and Bylaws with selected
 state statutes. The first time, a message explains that the full text of those
 documents will be sent to our AI provider. Nothing is sent unless you select **Run
-Check**. The check takes about four minutes, so keep the page open. If you select
+Check**. The check takes about six minutes, so keep the page open. If you select
 **Stop**, the finished parts are kept and you can continue later.
 
 Results are saved. Opening the report again does not repeat the check unless your
 documents, your association type, or the statutes we use have changed. An
 association can run about three complete checks in 24 hours. The most serious
 findings come first, less certain ones are in Appendix A, and Appendix B lists every
-statute that was checked. Every uploaded governing document must be processed before
+statute that was checked. Each line names its source: your document's exact words,
+the statute's exact words, or the AI's own summary or comment. Every uploaded governing document must be processed before
 the check can run.
 
 **Other states.** The report shows saved comparisons between your governing

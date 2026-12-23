@@ -143,15 +143,14 @@ async function run() {
     };
     vm.runInNewContext(`${timedStatusCode.replace(/<\?php[\s\S]*?\?>/g, '')}
         this.setStatus = startTimedStatus; this.stopStatus = stopTimedStatus;`, publishScope);
-    publishScope.setStatus('Extracting...', '<button>Stop extraction</button>');
-    assert.match(publishMessages.at(-1), /Extracting\.\.\. \(0s\)<button>Stop extraction<\/button>/);
+    publishScope.setStatus('Analyzing...');
+    assert.match(publishMessages.at(-1), /Analyzing\.\.\. \(0s\)/);
     now += 2000;
     publishTick();
-    assert.match(publishMessages.at(-1), /Extracting\.\.\. \(2s\)<button>Stop extraction<\/button>/);
+    assert.match(publishMessages.at(-1), /Analyzing\.\.\. \(2s\)/);
     publishScope.setStatus('Assembling...');
     publishTick();
     assert.match(publishMessages.at(-1), /Assembling\.\.\. \(2s\)/);
-    assert.doesNotMatch(publishMessages.at(-1), /button/, 'old action is cleared on phase change');
     const newerPublishStatus = () => {};
     publishScope.window._publishStartTimedStatus = newerPublishStatus;
     publishScope.stopStatus();
@@ -290,67 +289,12 @@ async function run() {
             ] : [], 'Governing extraction follows its own checkbox for the selected test profile.');
         }
     }
-    const activeStatus = governingProgress.find(status => status.message.includes('starting extraction'));
-    assert.ok(activeStatus);
-    assert.doesNotMatch(activeStatus.message, /button|skip/i);
-    assert.match(activeStatus.action, /<button[^>]*>Stop extraction<\/button>/);
-    assert.match(activeStatus.action, /display: block/);
-    const completedStatus = governingProgress.find(status => status.message.includes('No modifications found'));
-    assert.equal(completedStatus.action, '', 'the stop action is removed after extraction completes');
+    assert.ok(governingProgress.some(status => status.message === 'Analyzing governing-documents... accessing AI'));
+    assert.ok(governingProgress.every(status => !status.action && !/button|extract|reachable|anthropic|\d+ms/i.test(status.message)),
+        'progress uses plain words and offers no way to leave topics half finished');
+    assert.ok(governingProgress.some(status => status.message.includes('No modifications found')));
     assert.match(governingProgress.at(-1).message, /Assembling components/);
-    assert.ok(governingProgress.every(status => !/extraction skipped/i.test(status.message)));
-
-    governingProgress.length = 0;
-    let extractionStarted;
-    const started = new Promise(resolve => { extractionStarted = resolve; });
-    generationScope.hoaFetch = async (_url, {body, signal}) => {
-        const action = body.get('action');
-        if (action === 'checkAiProviderHealth') {
-            return {ok: true, json: async () => ({success: true, available: true})};
-        }
-        if (action === 'cancelGovdocExtraction') return {ok: true};
-        assert.equal(action, 'prepareGovdocModifiedTopics');
-        extractionStarted();
-        return new Promise((_resolve, reject) => {
-            signal.addEventListener('abort', () => {
-                const error = new Error('aborted');
-                error.name = 'AbortError';
-                reject(error);
-            });
-        });
-    };
-    const cancelledRun = generationScope.genDoc2('/templates/', 'Plain text', null,
-        {...authorOptions, governingIntegrationEnabled: true});
-    await started;
-    await generationScope.window.cancelGovdocExtraction();
-    assert.equal((await cancelledRun).success, true);
-    const stopStatus = governingProgress.find(status => status.message.includes('Stop requested'));
-    assert.ok(stopStatus);
-    assert.equal(stopStatus.action, '', 'stop action is removed once requested');
-    assert.match(stopStatus.message, /current AI request may finish/i);
-    assert.ok(governingProgress.every(status => !/extraction skipped/i.test(status.message)));
-
-    governingProgress.length = 0;
     assert.equal(generationScope.window.cancelGovdocExtraction, undefined);
-    let finishPreflight;
-    const preflightStarted = new Promise(resolve => {
-        generationScope.hoaFetch = async (_url, {body}) => {
-            const action = body.get('action');
-            if (action === 'cancelGovdocExtraction') return {ok: true};
-            assert.equal(action, 'checkAiProviderHealth', 'a stopped preflight must not start extraction');
-            resolve();
-            return new Promise(finish => { finishPreflight = finish; });
-        };
-    });
-    const stoppedPreflight = generationScope.genDoc2('/templates/', 'Plain text', null,
-        {...authorOptions, governingIntegrationEnabled: true});
-    await preflightStarted;
-    await generationScope.window.cancelGovdocExtraction();
-    assert.match(governingProgress.at(-1).message, /Stop requested/);
-    finishPreflight({ok: true, json: async () => ({success: true, available: true})});
-    assert.equal((await stoppedPreflight).success, true);
-    assert.ok(!governingProgress.some(status => status.message.includes('starting extraction')),
-        `a late preflight response cannot restart a stopped extraction: ${JSON.stringify(governingProgress)}`);
 
     governingProgress.length = 0;
     let poll, finishProgress, finishExtraction, extractionReady;
@@ -406,7 +350,13 @@ async function run() {
     let attorneyDialog, attorneyAlert, attorneyRequest, attorneyBlob, attorneyAuthorMode = false;
     let attorneyProfile = {filename: 'Profile_123456789012TESTAA.json'};
     let attorneyDocument = 'Guide.md';
+    const formatterSource = section(profiler, '        function formatLocalDateTime(value) {', '        /**');
+    const formatLocalDateTime = vm.runInNewContext(`${formatterSource}; formatLocalDateTime`);
+    assert.match(formatLocalDateTime('2026-12-22T16:20:52-08:00'), /^December 2[23], 2026 at \d{1,2}:20\s[AP]M \S+$/);
+    assert.equal(formatLocalDateTime('2026-12-22'), 'December 22, 2026', 'a date without a time is not shifted by the time zone');
+    assert.deepEqual(['', null, 'Not recorded', '55.1-1816'].map(formatLocalDateTime), ['', '', 'Not recorded', '55.1-1816']);
     const attorneyScope = {
+        formatLocalDateTime,
         fields: {assn_ID: {value: 'association'}}, FormData, Blob, Date,
         isCurrentlyInAuthorMode: () => attorneyAuthorMode,
         getSelectedTestProfile: () => attorneyProfile,
@@ -502,13 +452,15 @@ async function run() {
                 topics_missing: [], pattern_screening: true,
                 defects: [{severity: 'high', category: 'Same text', document: 'Bylaws.pdf', matched_text: 'closed  to OWNERS'},
                     {severity: 'low', category: 'Old citation', document: 'Bylaws.pdf', matched_text: 'Section 1356'}],
-                advisory: {can_run: true, provider: 'Provider', groups: [advisoryGroup('a', 'Meetings'), advisoryGroup('b', 'Elections')],
+                advisory: {can_run: true, provider: 'Provider', document_labels: {'Bylaws.pdf': 'Bylaws'}, groups: [advisoryGroup('a', 'Meetings'), advisoryGroup('b', 'Elections')],
                     sources: {'Code a': {url: 'https://law.test/a', checked: '2026-12-22'}},
                     findings: advisoryState.done.size ? [
                         {document: 'Bylaws.pdf', location: '6.4', quote: 'Meetings are closed to Owners.', priority: 'high',
-                            points: [{section: 'Code a', also_sections: [], explanation: 'Members may attend.', priority: 'high'}]},
+                            points: [{section: 'Code a', effect: 'It closes meetings.', conflict: 'The statute opens them.', priority: 'high',
+                                statute: [{section: 'Code a', subdivision: '(b)', quote: 'Members may attend.'}]}]},
                         {document: 'Bylaws.pdf', location: '', quote: 'A minor point.', priority: 'low',
-                            points: [{section: 'Code a', also_sections: [], explanation: 'Depends.', priority: 'low'}]}] : []}
+                            points: [{section: 'Code a', effect: 'Minor.', conflict: 'Depends.', priority: 'low',
+                                statute: [{section: 'Code a', subdivision: '', quote: 'Another rule.'}]}]}] : []}
             })};
         }
     };
@@ -531,6 +483,12 @@ async function run() {
     assert.ok(advisoryText.indexOf('Members may attend') < advisoryText.indexOf('Appendix A')
         && advisoryText.indexOf('Depends.') > advisoryText.indexOf('Appendix A'), 'minor findings go to the appendix');
     assert.match(advisoryText, /This is not legal advice/);
+    assert.doesNotMatch(advisoryText, /\d{4}-\d{2}-\d{2}/, 'dates are readable');
+    advisoryText.split('\n').filter(line => line.includes('“')).forEach(line => assert.match(line,
+        /^   - \*\*(The association’s .+ (say|says|include|includes)|The statute says, .+):\*\* “|^Each line names its source/, 'every quotation names its source: ' + line));
+    assert.match(advisoryText, new RegExp(['The association’s Bylaws say:\\*\\* “Meetings are closed to Owners\\.”', 'AI summary of that provision:\\*\\* It closes meetings\\.',
+        'The statute says, Code a\\(b\\):\\*\\* “Members may attend\\.”', 'AI comment on the possible conflict:\\*\\* The statute opens them\\.'].map(line => '   - \\*\\*' + line).join('\\n')),
+        'each line names the document, the statute or the AI as its source');
     assert.doesNotMatch(advisoryText, /Same text/, 'a pattern match on text the check already reported is not repeated');
     assert.match(advisoryText, /Old citation/);
     assert.doesNotMatch(advisoryText, /This report is incomplete/);

@@ -752,6 +752,19 @@ if ($localHousekeepingEnabled) {
         }
 
         /**
+         * A saved timestamp in the reader's own time zone, for example "December 22, 2026 at 4:20 PM PST".
+         * A date without a time stays that calendar date. Text that is not a date is returned unchanged.
+         */
+        function formatLocalDateTime(value) {
+            const text = String(value ?? '').trim();
+            const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(text);
+            const date = new Date(text);
+            if (!/^\d{4}-\d{2}-\d{2}/.test(text) || Number.isNaN(date.getTime())) return text;
+            const day = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', ...(dateOnly ? { timeZone: 'UTC' } : {}) });
+            return dateOnly ? day : `${day} at ${date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' })}`;
+        }
+
+        /**
          * Global alert function - centralized modal alerts for the entire application
          * Replaces browser alert() with professional modal dialogs
          * Available to all files loaded by profiler_form.php (config.php, generate.php, edit.php, publish.php)

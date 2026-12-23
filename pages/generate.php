@@ -425,7 +425,7 @@
             if (json.has_cache) {
                 output.value = String(json.content || '');
                 const source = String(json.source || 'cache');
-                const when = json.updated_at ? `, updated ${json.updated_at}` : '';
+                const when = json.updated_at ? `, updated ${formatLocalDateTime(json.updated_at)}` : '';
                 setTopicTestMessage(`Loaded cached preview from ${source}${when}.`, 'info');
             } else {
                 output.value = '';
@@ -1430,12 +1430,13 @@
         // We extract all available topics rather than scanning for {adaptiveTopic(...)} calls,
         // because adaptiveTopic() calls may be inside included files which haven't been resolved yet.
         if (governingOverlayActive && assnIdForGeneration) {
-            const renderExtractionStatus = (message, canStop = true) => {
-                const btn = canStop ? `<button type="button" class="btn btn-sm btn-outline-secondary" style="display: block; margin-top: 6px; padding: 2px 8px; font-size: 12px;" onclick="window.cancelGovdocExtraction && window.cancelGovdocExtraction()">Stop extraction</button>` : '';
+            // There is deliberately no way to stop this step: a document built from a partly finished set would mix customized
+            // and standard topics without saying so. Finished topics are saved, and repeated AI timeouts end the step by themselves.
+            const renderExtractionStatus = message => {
                 if (isAuthorModeTestPublish && typeof authorModeOptions?.onGoverningProgress === 'function') {
-                    authorModeOptions.onGoverningProgress(escapeHtml(message), btn);
+                    authorModeOptions.onGoverningProgress(escapeHtml(message));
                 } else {
-                    updateErrorMessage(`<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> ${escapeHtml(message)}</span>${btn}`);
+                    updateErrorMessage(`<img src="<?php echo $url_path_kit_images ?>processing.gif" width="24px" style="margin-right: 8px; vertical-align: middle;"><span style="color: var(--icon-color);"> ${escapeHtml(message)}</span>`);
                 }
             };
 
@@ -1444,27 +1445,6 @@
             let progressPollHandle = null;
             let progressPollingActive = false;
             let progressStartedAt = Date.now();
-            const prepAbortController = new AbortController();
-            let cancelRequestedByUser = false;
-
-            window.cancelGovdocExtraction = async () => {
-                if (cancelRequestedByUser) return;
-                cancelRequestedByUser = true;
-                renderExtractionStatus('Analyzing governing-documents... Stop requested. The current AI request may finish; continuing with cached or standard content.', false);
-                try {
-                    const cancelData = new FormData();
-                    cancelData.append('action', 'cancelGovdocExtraction');
-                    cancelData.append('assn_ID', assnIdForGeneration);
-                    // Fire-and-forget cancellation request.
-                    hoaFetch("<?php echo $url_path_file_utils ?>", {
-                        method: 'POST',
-                        body: cancelData
-                    }).catch(() => {});
-                } catch (cancelErr) {
-                    // Non-fatal.
-                }
-                prepAbortController.abort();
-            };
 
             try {
                 let canRunExtraction = true;
@@ -1484,18 +1464,12 @@
                     preflight = null;
                 }
 
-                if (cancelRequestedByUser) {
+                if (!preflight || preflight.success !== true || preflight.available !== true) {
                     canRunExtraction = false;
-                } else if (!preflight || preflight.success !== true || preflight.available !== true) {
-                    canRunExtraction = false;
-                    const provider = (preflight && preflight.provider) ? preflight.provider : 'AI provider';
                     const reason = (preflight && preflight.reason) ? preflight.reason : 'availability check failed';
-                    const latency = (preflight && Number.isFinite(Number(preflight.latency_ms))) ? ` (${Number(preflight.latency_ms)}ms)` : '';
-                    renderExtractionStatus(`Analyzing governing-documents... Extraction not started because ${provider} is unavailable: ${reason}${latency}`, false);
+                    renderExtractionStatus(`Analyzing governing-documents... AI unavailable: ${reason}. Continuing with saved or standard content.`);
                 } else {
-                    const provider = preflight.provider || 'AI provider';
-                    const latency = Number.isFinite(Number(preflight.latency_ms)) ? ` (${Number(preflight.latency_ms)}ms)` : '';
-                    renderExtractionStatus(`Analyzing governing-documents... ${provider} reachable${latency}, starting extraction`);
+                    renderExtractionStatus('Analyzing governing-documents... accessing AI');
                 }
 
                 if (!canRunExtraction) {
@@ -1503,7 +1477,7 @@
                 } else {
                     const startExtractionProgressPolling = () => {
                         const pollOnce = async () => {
-                            if (!progressPollingActive || cancelRequestedByUser) return;
+                            if (!progressPollingActive) return;
                             try {
                                 const progressData = new FormData();
                                 progressData.append('action', 'getGovdocExtractionProgress');
@@ -1516,7 +1490,7 @@
 
                                 if (!progressResp.ok) return;
                                 const progressJson = await progressResp.json();
-                                if (!progressPollingActive || cancelRequestedByUser) return;
+                                if (!progressPollingActive) return;
                                 if (!progressJson || !progressJson.success || !progressJson.available || !progressJson.progress) return;
 
                                 const p = progressJson.progress;
@@ -1552,7 +1526,7 @@
                                     const totalLabel = createDocProgressStartedAt === null ? `, ${elapsedSecs}s total` : '';
                                     renderExtractionStatus(`Analyzing governing-documents... Topic ${n}/${total}${topicLabel} (${changed} changed, ${unchanged} unchanged, ${cached} cached, ${conflicts} conflict(s), ${errors} failed topic(s)${failedTopicsLabel}, ${malformedJson} malformed JSON${waitLabel}${totalLabel}${shortErr})`);
                                 } else if (p.phase === 'starting') {
-                                    renderExtractionStatus('Analyzing governing-documents... Initializing extraction context');
+                                    renderExtractionStatus('Analyzing governing-documents... getting ready');
                                 }
                             } catch (pollErr) {
                                 // Non-fatal: if polling fails, keep original status updates.
@@ -1583,8 +1557,7 @@
 
                     const prepResponse = await hoaFetch("<?php echo $url_path_file_utils ?>", {
                         method: 'POST',
-                        body: prepData,
-                        signal: prepAbortController.signal
+                        body: prepData
                     });
 
                     stopExtractionProgressPolling();
@@ -1628,7 +1601,7 @@
                             `Customizations ready (${parts.join(', ')}) in ${duration}s` :
                             'No modifications found.';
 
-                        renderExtractionStatus(`Analyzing governing-documents: ${summaryMsg}`, false);
+                        renderExtractionStatus(`Analyzing governing-documents: ${summaryMsg}`);
                     }
                 }
             } catch (prepErr) {
@@ -1637,14 +1610,9 @@
                     clearInterval(progressPollHandle);
                     progressPollHandle = null;
                 }
-                if (prepErr && prepErr.name === 'AbortError' && cancelRequestedByUser) {
-                    renderExtractionStatus('Analyzing governing-documents... Stop requested; continuing with cached or standard content.', false);
-                } else {
-                    console.error('🔧 prepareGovdocModifiedTopics error:', prepErr);
-                    renderExtractionStatus('Governing-document extraction failed; continuing document generation.', false);
-                }
+                console.error('🔧 prepareGovdocModifiedTopics error:', prepErr);
+                renderExtractionStatus('Governing-document analysis failed. Continuing with saved or standard content.');
             } finally {
-                delete window.cancelGovdocExtraction;
                 if (isAuthorModeTestPublish && typeof authorModeOptions?.onGoverningProgress === 'function') {
                     authorModeOptions.onGoverningProgress('Assembling components and evaluating expressions...');
                 }
@@ -2511,15 +2479,15 @@
 
             const defectLines = orderedDefects.map((d, idx) => {
                 const governingPart = d.governingRef ? ` (Governing ref: ${d.governingRef})` : (d.sourcePage ? ` (Governing ref: ${d.documentName}, page ${d.sourcePage})` : '');
-                const statutePart = d.statute ? ` (Statute: ${d.statute})` : '';
-                const recommendationPart = d.recommendation ? ` — ${d.recommendation}` : '';
+                const statutePart = d.statute ? ` (Statute to check: ${d.statute})` : '';
+                const recommendationPart = d.recommendation ? ` — Preset note, not statute text: ${d.recommendation}` : '';
                 const mentionPart = d.mentions > 1 ? ` (appears ${d.mentions} times)` : '';
                 return `${idx + 1}. **[${d.severity}] ${d.category}** in *${d.documentName}*${governingPart}${statutePart}${mentionPart}${recommendationPart}`;
             }).join('\n');
 
             const noLowerSeverityNote = (mediumDefects === 0 && lowDefects === 0) ?
                 'No medium- or low-severity pattern matches were detected in this run.' : '';
-            const generatedAtLine = reportDate ? `\nGenerated at: ${reportDate}.` : '';
+            const generatedAtLine = reportDate ? `\nGenerated: ${formatLocalDateTime(reportDate)}.` : '';
 
             const advisoryBlock = [
                 '<!-- GOVERNING-DOC-HEALTH-ADVISORY -->',

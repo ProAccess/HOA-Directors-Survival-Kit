@@ -4979,7 +4979,6 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         let statusTimerHandle = null;
         let statusStartedAt = null;
         let statusBaseMessage = '';
-        let statusActionHtml = '';
         let statusActive = true;
         const updatePubDocStatus = (message) => {
             if (!templateRowId) return;
@@ -4997,22 +4996,20 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             }
             statusStartedAt = null;
             statusBaseMessage = '';
-            statusActionHtml = '';
             if (window._publishStartTimedStatus === startTimedStatus) {
                 delete window._publishStartTimedStatus;
             }
         };
-        const startTimedStatus = (baseMessage, actionHtml = '') => {
+        const startTimedStatus = (baseMessage) => {
             if (!statusActive) return;
             statusBaseMessage = baseMessage;
-            statusActionHtml = actionHtml;
             if (statusStartedAt === null) {
                 statusStartedAt = Date.now();
             }
             const updateElapsedStatus = () => {
                 if (!statusActive) return;
                 const elapsedSecs = Math.max(0, Math.floor((Date.now() - statusStartedAt) / 1000));
-                updatePubDocStatus(`${statusBaseMessage} (${elapsedSecs}s)${statusActionHtml}`);
+                updatePubDocStatus(`${statusBaseMessage} (${elapsedSecs}s)`);
             };
             updateElapsedStatus();
             if (statusTimerHandle) {
@@ -17116,7 +17113,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             '',
             `- Selected draft: ${safe(context.draft)}`,
             `- Profile: ${safe(context.profile)}`,
-            `- Report date: ${safe(result.generated_at)}`,
+            `- Report date: ${safe(formatLocalDateTime(result.generated_at))}`,
             `- Jurisdiction: ${safe(result.jurisdiction)}`,
             `- Documents with current extracted text: ${analyzed.length ? analyzed.map(safe).join(', ') : 'None'}`,
             `- Documents without current extracted text: ${unavailable.length ? unavailable.map(safe).join(', ') : 'None identified'}`,
@@ -17133,10 +17130,10 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         ];
         if (result.topics_compared.length) {
             result.topics_compared.forEach(item => {
-                lines.push(`- ${safe(item.topic)} — ${safe(item.date)} (${item.outcome === 'recorded' ? 'conflict result recorded' : 'outcome unverified'})`);
+                lines.push(`- ${safe(item.topic)} — ${safe(formatLocalDateTime(item.date))} (${item.outcome === 'recorded' ? 'conflict result recorded' : 'outcome unverified'})`);
                 if (Array.isArray(item.authorities) && item.authorities.length) {
                     item.authorities.forEach(source => lines.push(
-                        `  - Related source to verify: ${safe(source.citation)}; ${safe(source.url)}; last checked ${safe(source.verified_at)}`));
+                        `  - Related source to verify: ${safe(source.citation)}; ${safe(source.url)}; last checked ${safe(formatLocalDateTime(source.verified_at))}`));
                 } else {
                     lines.push('  - No verified source reference is available in this topic’s metadata.');
                 }
@@ -17168,10 +17165,10 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 lines.push(`${index + 1}. **[${severity}] ${safe(defect.category || 'Potential issue')}**`,
                     `   - Document: ${safe(defect.document || 'Unknown')}`,
                     `   - Governing reference: ${safe(defect.governing_reference || (defect.source_page ? 'Page ' + defect.source_page : 'Not identified'))}`,
-                    `   - Statute reference to verify: ${safe(defect.statute_reference || 'Not identified')}`,
-                    `   - Text to verify: ${safe(defect.matched_text || 'Not available')}`,
-                    `   - Explanation: ${safe(defect.recommendation || 'Ask the attorney to review this item.')}`,
-                    ...(defect.comparison_date ? [`   - Comparison date: ${safe(defect.comparison_date)}`] : []), '');
+                    `   - From the association’s document (verify): ${safe(defect.matched_text || 'Not available')}`,
+                    `   - Statute to check (not quoted here): ${safe(defect.statute_reference || 'Not identified')}`,
+                    `   - Comment, not statute text: ${safe(defect.recommendation || 'Ask the attorney to review this item.')}`,
+                    ...(defect.comparison_date ? [`   - Comparison date: ${safe(formatLocalDateTime(defect.comparison_date))}`] : []), '');
             });
         }
         return lines;
@@ -17189,7 +17186,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     <p>This check compares your complete governing documents with ${escapeHtml(report.jurisdiction)} statutes and lists possible conflicts for your attorney.</p>
                     <p><strong>It sends the full text of these documents to our AI provider, ${escapeHtml(report.advisory.provider)}:</strong></p>
                     <ul>${documents}</ul>
-                    <p>${partial ? `${pendingCount} of ${report.advisory.groups.length} parts remain.` : 'It takes about four minutes.'} Keep this page open while it runs. Results are saved, so the check runs again only if your documents, your association type, or the statutes we use change.</p>
+                    <p>${partial ? `${pendingCount} of ${report.advisory.groups.length} parts remain.` : 'It takes about six minutes.'} Keep this page open while it runs. Results are saved, so the check runs again only if your documents, your association type, or the statutes we use change.</p>
                     <p><strong>The AI can miss serious conflicts and can flag provisions that are lawful.</strong> The results are not legal advice. Your association's attorney must review them before you act on them.</p>`,
                 modal: true,
                 width: 'min(640px, 95vw)',
@@ -17276,10 +17273,19 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             const source = advisory.sources[section];
             return source ? `[${safe(section)}](${source.url})` : safe(section);
         };
+        const quoted = (name, plural, singular) => {
+            const label = advisory.document_labels[name];
+            return label ? `The association’s ${label} ${plural}` : `The association’s document “${safe(name)}” ${singular}`;
+        };
+        // Every line names its source: the association's document, the statute, or the AI. Only the first two are quotations.
         const entry = (finding, index) => [
             `${index + 1}. **[${finding.priority.toUpperCase()}] ${safe(finding.document)}${finding.location ? ', ' + safe(finding.location) : ''}**`,
-            `   - Text: “${safe(finding.quote)}”`,
-            ...finding.points.map(point => `   - ${safe(point.section)}${point.also_sections.length ? ` (see also ${point.also_sections.map(safe).join(', ')})` : ''}: ${safe(point.explanation)}`),
+            `   - **${quoted(finding.document, 'say', 'says')}:** “${safe(finding.quote)}”`,
+            ...finding.points.flatMap(point => [
+                ...(point.effect ? [`   - **AI summary of that provision:** ${safe(point.effect)}`] : []),
+                ...point.statute.map(law => `   - **The statute says, ${safe(law.section)}${safe(law.subdivision)}:** “${safe(law.quote)}”`),
+                ...(point.conflict ? [`   - **AI comment on the possible conflict:** ${safe(point.conflict)}`] : [])
+            ]),
             ''
         ];
         const statusText = {
@@ -17292,18 +17298,18 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             '',
             `- Selected draft: ${safe(context.draft)}`,
             `- Profile: ${safe(context.profile)}`,
-            `- Report date: ${safe(result.generated_at)}`,
+            `- Report date: ${safe(formatLocalDateTime(result.generated_at))}`,
             `- Jurisdiction: ${safe(result.jurisdiction)}`,
             `- Documents checked in full: ${result.analyzed_documents.map(safe).join(', ')}`,
             `- Statute check: ${done.length} of ${advisory.groups.length} parts completed`,
-            `- Statute text last checked: ${safe(checked)}`,
+            `- Statute text last checked: ${safe(formatLocalDateTime(checked))}`,
             '',
             ...(missing.length ? [`**This report is incomplete.** These parts were not checked: ${missing.map(group => safe(group.label)).join('; ')}. ${safe(context.problem)} Select Attorney Report again to continue.`, ''] : []),
             '**This is not legal advice.** An AI compared the governing documents with the selected statutes listed in Appendix B. It can miss serious conflicts, misread provisions, and flag lawful ones. It did not consider other statutes, court decisions, local law, or facts outside the documents, and it did not compare the CC&Rs with the Bylaws or review the selected draft. Priorities are the AI’s estimates. The association’s attorney should verify every quotation, statute, and conclusion against current law before anyone relies on this report. No findings does not mean the documents comply.',
             '',
             '## High- and medium-priority issues',
             '',
-            'Appendix B links to each statute.',
+            'Each line names its source. Words in quotation marks come from the association’s own document or from the statute, as labeled, and were matched to that text. Lines labeled “AI” are the AI’s own words, not the document’s or the law’s. Appendix B links to each statute.',
             '',
             ...(main.length ? main.flatMap(entry) : ['None were reported in the parts completed.', '']),
             ...(keyword.length ? [
@@ -17313,9 +17319,9 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 '',
                 ...keyword.flatMap((defect, index) => [
                     `${index + 1}. **[${safe(String(defect.severity || 'unclassified').toUpperCase())}] ${safe(defect.category || 'Potential issue')}** — ${safe(defect.document || 'Unknown')}`,
-                    `   - Text: “${safe(defect.matched_text)}”`,
-                    `   - Statute to verify: ${safe(defect.statute_reference || 'Not identified')}`,
-                    `   - ${safe(defect.recommendation || 'Ask the attorney to review this item.')}`,
+                    `   - **${quoted(defect.document, 'include', 'includes')}:** “${safe(defect.matched_text)}”`,
+                    `   - **Statute to check (not quoted here):** ${safe(defect.statute_reference || 'Not identified')}`,
+                    `   - **Preset note, not statute text:** ${safe(defect.recommendation || 'Ask the attorney to review this item.')}`,
                     ''
                 ])
             ] : []),
@@ -17327,7 +17333,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             '## Appendix B: Statutes checked',
             '',
             ...done.flatMap(group => [
-                `**${safe(group.label)}** (checked ${safe(group.reviewed_at.slice(0, 10))})`,
+                `**${safe(group.label)}** (checked ${safe(formatLocalDateTime(group.reviewed_at))})`,
                 '',
                 ...Object.entries(group.sections).map(([section, status]) => `- ${cite(section)}: ${statusText[status] || safe(status)}`),
                 ...group.not_applicable.map(section => `- ${cite(section)}: does not apply to this association type`),

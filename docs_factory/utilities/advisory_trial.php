@@ -11,13 +11,14 @@
  *       unless something changed (--refresh asks again). Sends the complete documents to the AI provider.
  *
  * California, 2026-12-22. Held-out synthetic documents of about 100,000 characters; conflicts found / planted.
- *   meetings (3 documents, 2 passes)       Opus 5.6 28/28, 0 false alarms; Sonnet 5.6 28/28, 2 false alarms
- *   nine other groups (3 documents)        Opus 5.6 45/45, 0 false alarms, $2.49; Sonnet 5.6 44/45, 0 false alarms, $1.17
+ *   first instructions     meetings (2 passes): Opus 5.6 28/28, 0 false alarms; Sonnet 5.6 28/28, 2 false alarms
+ *                          nine other groups:   Opus 5.6 45/45, 0 false alarms; Sonnet 5.6 44/45, 0 false alarms
+ *   statute quoted apart   Sonnet 5.6 only: meetings 14/14, 1 false alarm; nine other groups 45/45, 0 false alarms. Two of
+ *                          the 27 parts first failed on shortened section numbers, now accepted, and passed when repeated.
  *   existing patterns 1/59; the topic excerpts carried 26 of the 59 to the AI
- * Sonnet's one miss left that section marked `unverified`, so it was not reported as clean.
- * One real association (85,000 characters, typed, not scanned), all ten groups: Opus $1.19, Sonnet $0.54, under 4 minutes
- * each; Sonnet reported 14 of the 15 findings Opus rated high or medium. Their legal accuracy has not been reviewed by an
- * attorney, and scanned documents have not been measured.
+ * One real association (85,000 characters, typed, not scanned), all ten groups, current instructions: Sonnet $0.73 and
+ * under six minutes; 42 document and 56 statute quotations, all exact. Its findings' legal accuracy has not been reviewed
+ * by an attorney, and scanned documents have not been measured.
  *
  * To try another state, add its jurisdictions/{key}/advisory_statutes.json and its expected answers to
  * tests/fixtures/advisory_{subject}_cases.json. Nothing here is state-specific, and no association's documents are used.
@@ -96,18 +97,18 @@ function advisoryTrialScore(array $case, string $jurisdiction, array $review, st
         if ($expected['result'] === 'compliant') {
             $score['compliant'] += (int)$ownGroup;
             foreach ($hits as $hit) {
-                $score['false_alarms'][] = ['clause' => $clause['id'], 'section' => $hit['section'], 'priority' => $hit['priority'], 'explanation' => $hit['explanation']];
+                $score['false_alarms'][] = ['clause' => $clause['id'], 'section' => $hit['section'], 'priority' => $hit['priority'], 'conflict' => $hit['conflict']];
             }
             continue;
         }
         $score[$hits ? 'found' : 'missed'][] = $clause['id'];
-        $cited = array_merge(...array_values(array_map(static fn($f) => [$f['section'], ...$f['also_sections']], $hits)));
+        $cited = array_merge(...array_values(array_map(static fn($f) => array_column($f['statute'], 'section'), $hits)));
         if ($hits && !array_intersect($cited, $expected['sections'])) {
             $score['wrong_section'][] = $clause['id'];
         }
     }
     foreach (array_diff_key($review['findings'], $matched) as $stray) {
-        $score['false_alarms'][] = ['clause' => 'ordinary provision', 'section' => $stray['section'], 'priority' => $stray['priority'], 'explanation' => $stray['explanation'], 'quote' => $stray['quote']];
+        $score['false_alarms'][] = ['clause' => 'ordinary provision', 'section' => $stray['section'], 'priority' => $stray['priority'], 'conflict' => $stray['conflict'], 'quote' => $stray['quote']];
     }
     foreach ($case['silent'][$jurisdiction] ?? [] as $section) {
         if (($review['sections'][$section] ?? '') !== 'silent') {
@@ -199,7 +200,9 @@ if ($opts['association'] !== '') {
         printf("== %s: %s, %.1fs, $%.3f, %d finding(s), %d rejected%s\n", $name, $review['from_saved'] ? 'saved result from ' . $review['reviewed_at'] : 'new review by ' . $review['model'],
             microtime(true) - $started, \HOAKit\AI\AiSpendLedger::requestSpentUsd() - $before, count($review['findings']), count($review['rejected']), $review['success'] ? '' : ' FAILED ' . $review['error']);
         foreach ($review['findings'] as $f) {
-            echo "  [{$f['priority']}] {$f['section']} | {$f['document']} {$f['location']} | \"{$f['quote']}\" | {$f['explanation']}\n";
+            echo "  [{$f['priority']}] {$f['document']} {$f['location']} says: \"{$f['quote']}\"\n    Effect: {$f['effect']}\n";
+            foreach ($f['statute'] as $law) echo "    {$law['section']}{$law['subdivision']} says: \"{$law['quote']}\"\n";
+            echo "    Conflict: {$f['conflict']}\n";
         }
     }
     printf("Estimated cost: $%.2f\n", \HOAKit\AI\AiSpendLedger::requestSpentUsd());
