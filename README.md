@@ -61,7 +61,7 @@ The guide templates assemble the [guide
 chapters](docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/).
 PDFs are generated snapshots and may need regeneration after source
 changes. For engineering references and development documentation, see
-the [documentation index](docs_factory/Documentation/README.md).
+the [documentation index](Documentation/README.md).
 
 ## Hosting and deployment
 

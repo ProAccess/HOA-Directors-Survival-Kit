@@ -441,7 +441,7 @@ Before committing a change:
 - Result shows: batch size, US row count, number of batches generated.
 - Note: this step does not prune worksheet files from a previous run with a larger scope — stale `us_source_research_batch_0NN.csv` files beyond the current batch count should be deleted manually.
 
-**Output artifacts** (regenerated in `docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/` ):
+**Output artifacts** (regenerated in `Documentation/AI_Jurisdiction_Context_Engine_Rollout/` ):
 
 * `jurisdiction_research_scope.csv` — jurisdictions and research status.
 * `ai_research_queue.csv` — all topic × jurisdiction work items with composition guidance.
@@ -1548,7 +1548,7 @@ Almost every defect found while building source discovery was in how pages are *
 
 ### 12.35 The AI Excerpt Reader: Where A Section Starts And Ends
 
-The code's reader finds a cited section's heading well but often gets its end wrong. A pilot on 2026-10-13 ([AI_Reader_Pilot_2026-10-13.md](../../Documentation/AI_Reader_Pilot_2026-10-13.md), tool `ai_reader_pilot.php`) found the stored excerpt wrong on about a third of sources that screen "ok". The failures included running into the next sections (South Carolina's capitalised "SECTION", PDFs), into navigation and footers (Maine's footer date changes on every read, a source of false "changed section" alerts), holding both dated versions (Virginia), and starting at the wrong subsection (Wisconsin). Haiku 5.5 located the section correctly on all 39 pages tested, at about 1.7 cents a page. Excerpts are stored as evidence, compared for change alerts, judged for subjects, and used to ground drafting, so boundaries matter.
+The code's reader finds a cited section's heading well but often gets its end wrong. A pilot on 2026-10-13 (`Documentation/AI_Reader_Pilot_2026-10-13.md`, tool `ai_reader_pilot.php`) found the stored excerpt wrong on about a third of sources that screen "ok". The failures included running into the next sections (South Carolina's capitalised "SECTION", PDFs), into navigation and footers (Maine's footer date changes on every read, a source of false "changed section" alerts), holding both dated versions (Virginia), and starting at the wrong subsection (Wisconsin). Haiku 5.5 located the section correctly on all 39 pages tested, at about 1.7 cents a page. Excerpts are stored as evidence, compared for change alerts, judged for subjects, and used to ground drafting, so boundaries matter.
 
 [ai_excerpt.php](../../utilities/ai_excerpt.php) makes the AI the arbiter of boundaries during screening (`screenSourceLink()` calls `aiExcerptReview()` on each page after the code's own check):
 
@@ -1700,7 +1700,7 @@ Use this checklist for PR review and release readiness. If any item fails, stop 
 
 * [docs_factory/tests/README.md](../../tests/README.md) — regression suite (`composer test`)
 * [docs_factory/gendocs/legal_packages/README.md](../../gendocs/legal_packages/README.md)
-* [docs/project-summary.md](../../Documentation/docs/project-summary.md)
+* `Documentation/Project summary/project-summary.md` — project overview
 * [Topic/Subtopic Taxonomy Guide](Topic_Subtopic_Taxonomy_Guide.md)
 * [Verify Source Process Guide](Verify_Source_Process_Guide.md)
 * [Composition Tier Implementation Guide](Composition_Tier_Implementation_Guide.md)

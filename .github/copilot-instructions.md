@@ -444,7 +444,7 @@ The file browser in `edit.php` operates in multiple modes:
 - When application behavior changes, check and update every affected guide
   chapter as part of the change. Verify guidance against the implementation;
   do not assume an existing document is current.
-- Use docs_factory/Documentation/ for engineering references, schemas,
+- Use Documentation/ for engineering references, schemas,
   research data, and development documentation. Keep one authoritative source
   per topic; link to it instead of maintaining competing copies.
 - Do not move or remove documentation or research data without checking for

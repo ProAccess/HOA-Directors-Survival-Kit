@@ -4,7 +4,7 @@
  * The AI excerpt reader: decides where a cited section starts and ends on a source page.
  *
  * Why: the code's reader finds a cited section's heading well, but often gets its END wrong. The pilot of 2026-10-13
- * (docs_factory/Documentation/AI_Reader_Pilot_2026-10-13.md) found the stored excerpt wrong on about a third of
+ * (Documentation/AI_Reader_Pilot_2026-10-13.md) found the stored excerpt wrong on about a third of
  * sources that screen "ok": running into the next sections (South Carolina's "SECTION" in capitals, PDFs), into page
  * navigation and footers (Maine's footer date changes on every read, a source of false "changed section" alerts),
  * holding both dated versions (Virginia), or starting at the wrong subsection (Wisconsin). Haiku located the section

@@ -6,9 +6,9 @@ declare(strict_types=1);
  * Rebuild AI legal inserts rollout artifacts in one run.
  *
  * Outputs:
- * - docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/jurisdiction_research_scope.csv
- * - docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/ai_research_queue.csv
- * - docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/ai_research_batch_manifest.csv
+ * - Documentation/AI_Jurisdiction_Context_Engine_Rollout/jurisdiction_research_scope.csv
+ * - Documentation/AI_Jurisdiction_Context_Engine_Rollout/ai_research_queue.csv
+ * - Documentation/AI_Jurisdiction_Context_Engine_Rollout/ai_research_batch_manifest.csv
  *
  * Usage:
  *   php docs_factory/utilities/regenerate_ai_legal_rollout_pack.php [batchSize]
@@ -23,7 +23,7 @@ if ($repoRoot === false) {
 $registryPath = $repoRoot . '/jurisdictions/registry.json';
 $manifestPath = $repoRoot . '/gendocs/legal_packages/manifest.json';
 $catalogPath = $repoRoot . '/gendocs/legal_packages/adaptive_topic_catalog.json';
-$docDir = $repoRoot . '/Documentation/AI_Jurisdiction_Context_Engine_Rollout';
+$docDir = dirname($repoRoot) . '/Documentation/AI_Jurisdiction_Context_Engine_Rollout';
 $scopePath = $docDir . '/jurisdiction_research_scope.csv';
 $queuePath = $docDir . '/ai_research_queue.csv';
 $batchManifestPath = $docDir . '/ai_research_batch_manifest.csv';

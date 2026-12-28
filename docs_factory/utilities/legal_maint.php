@@ -258,7 +258,7 @@ function performRolloutArtifactRegeneration(int $batchSize = 150): array
     $registryPath = $base . '/jurisdictions/registry.json';
     $manifestPath = $base . '/manifest.json';
     $catalogPath = $base . '/adaptive_topic_catalog.json';
-    $docDir = $docsFactoryBase . '/Documentation/AI_Jurisdiction_Context_Engine_Rollout';
+    $docDir = dirname($docsFactoryBase) . '/Documentation/AI_Jurisdiction_Context_Engine_Rollout';
     $scopePath = $docDir . '/jurisdiction_research_scope.csv';
     $queuePath = $docDir . '/ai_research_queue.csv';
     $batchManifestPath = $docDir . '/ai_research_batch_manifest.csv';
@@ -705,7 +705,7 @@ function performRolloutArtifactRegeneration(int $batchSize = 150): array
 function sourceBootstrapRolloutDir(): string
 {
     $docsFactoryBase = realpath(__DIR__ . '/..') ?: '';
-    return $docsFactoryBase !== '' ? ($docsFactoryBase . '/Documentation/AI_Jurisdiction_Context_Engine_Rollout') : '';
+    return $docsFactoryBase !== '' ? (dirname($docsFactoryBase) . '/Documentation/AI_Jurisdiction_Context_Engine_Rollout') : '';
 }
 
 function normalizeSourceTopicKey(string $topicKey): string
@@ -16404,7 +16404,7 @@ switch ($action) {
             if ($docsFactoryBase === '') {
                 jsonExit(['error' => 'Unable to resolve docs_factory base path.'], 500);
             }
-            $docDir = $docsFactoryBase . '/Documentation/AI_Jurisdiction_Context_Engine_Rollout';
+            $docDir = dirname($docsFactoryBase) . '/Documentation/AI_Jurisdiction_Context_Engine_Rollout';
             $inQueue = $docDir . '/ai_research_queue.csv';
             if (!file_exists($inQueue)) {
                 jsonExit(['error' => 'ai_research_queue.csv not found. Regenerate rollout artifacts first.'], 404);

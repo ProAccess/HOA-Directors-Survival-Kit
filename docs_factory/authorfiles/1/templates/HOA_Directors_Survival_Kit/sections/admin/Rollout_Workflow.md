@@ -67,7 +67,7 @@ Current mapped states:
 Post-run quick validation:
 
 ```bash
-ruby -rcsv -e 'f="docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/us_source_research_queue_priority1.csv"; rows=CSV.read(f, headers:true); %w[us/fl us/tx us/nv us/co us/az us/va us/nc us/wa us/or us/ut].each{|j| subset=rows.select{|r| r["jurisdiction_key"]==j}; section=subset.count{|r| r["source_notes"].to_s.include?("Section-level")}; puts "#{j} rows=#{subset.size} section_level=#{section}" }'
+ruby -rcsv -e 'f="Documentation/AI_Jurisdiction_Context_Engine_Rollout/us_source_research_queue_priority1.csv"; rows=CSV.read(f, headers:true); %w[us/fl us/tx us/nv us/co us/az us/va us/nc us/wa us/or us/ut].each{|j| subset=rows.select{|r| r["jurisdiction_key"]==j}; section=subset.count{|r| r["source_notes"].to_s.include?("Section-level")}; puts "#{j} rows=#{subset.size} section_level=#{section}" }'
 ```
 
 ## Queue-to-Rules Import Utility
