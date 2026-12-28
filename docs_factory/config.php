@@ -322,7 +322,7 @@ $ai_legal_model = getenv('AI_LEGAL_MODEL') ?: "claude-opus-5";
 // Defaults to the standard model rather than the legal specialist so a 50-state
 // sweep isn't paying Opus rates for what Sonnet/Haiku-tier reasoning already covers.
 $ai_discovery_model = getenv('AI_DISCOVERY_MODEL') ?: $ai_model;
-// Checks an association's whole CC&Rs and Bylaws against statute text for the Attorney Report. The standard model found
+// Checks an association's whole CC&Rs and Bylaws against statute text for the Report For Attorney. The standard model found
 // 44 of 45 planted conflicts and the legal model 45, at under half the cost (docs_factory/utilities/advisory_trial.php).
 $ai_advisory_model = getenv('AI_ADVISORY_MODEL') ?: $ai_model;
 $governing_advisory_policy = [

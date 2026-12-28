@@ -5094,10 +5094,10 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             }
             statuteText.forEach(r => {
                 html += '<div class="lp-banner ' + r.status + '"><strong><i class="fa fa-balance-scale"></i> ' +
-                    escapeHtml(r.jurisdiction_label) + ' statute text for the Attorney Report ' +
+                    escapeHtml(r.jurisdiction_label) + ' statute text for the Report For Attorney ' +
                     (r.status === 'overdue' ? 'needs to be rechecked.' : 'is due to be rechecked after ' + escapeHtml(fmtDateText(r.due)) + '.') + '</strong> ' +
                     'It was last checked ' + escapeHtml(fmtDateText(r.checked)) + '. \'Check Source Health\' does not cover it. ' +
-                    'See \'Statute Check For The Attorney Report\' in the Administrators Guide.</div>';
+                    'See \'Statute Check In The Report For Attorney\' in the Administrators Guide.</div>';
             });
             banner.innerHTML = html;
         }

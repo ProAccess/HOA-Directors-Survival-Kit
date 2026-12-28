@@ -171,7 +171,7 @@ Run them roughly in that order: the integrity check is instant and free, so ther
 
 Every state comes due for review on **January 1**, when most new state laws take effect. A check made before that date does not count for the new year, even one made in December, because a state's website may not show the new text yet. States are listed as due soon in December and as overdue from January 2 until they are checked.
 
-Mid-to-late January is a good time for the review, because some states post new text late. Run 'Check Source Health', review the changes it finds, and then update the topics they affect. The statute text used by the Attorney Report is separate and has its own notice; see "Statute Check For The Attorney Report."
+Mid-to-late January is a good time for the review, because some states post new text late. Run 'Check Source Health', review the changes it finds, and then update the topics they affect. The statute text used by the Report For Attorney is separate and has its own notice; see "Statute Check In The Report For Attorney."
 
 ### When A Subject Is Searched Again
 

@@ -11,7 +11,7 @@
         'useSymfonyProcessing', 'templateHelperLastTab'
     ]);
     function storageFor(key) {
-        return preferences.has(key) || key.startsWith('publicationVariant_') ||
+        return preferences.has(key) || key.startsWith('publicationVariant_') || key === 'skipAuthorModeConfirmation' ||
             (mode === 'author' && key === 'hoakit_validated_templates_author') ? localStorage : sessionStorage;
     }
     function storageKey(key) {

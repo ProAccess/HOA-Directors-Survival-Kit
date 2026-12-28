@@ -16,6 +16,7 @@ class GovdocModifiedService
 {
     const MODIFIED_DIR  = 'Govdoc_Modified';
     const METADATA_FILE = 'extraction_metadata.json';
+    const HISTORY_DIR   = 'run_history';
     const CALIBRATION_FILE = 'extraction_calibration.json';
 
     private string $assnId;
@@ -78,8 +79,12 @@ class GovdocModifiedService
         if (!is_dir($this->modifiedDir)) {
             return;
         }
+        // Run logs are kept: they record what past runs did, not results that can go out of date.
         $iterator = new \RecursiveIteratorIterator(
-            new \RecursiveDirectoryIterator($this->modifiedDir, \RecursiveDirectoryIterator::SKIP_DOTS),
+            new \RecursiveCallbackFilterIterator(
+                new \RecursiveDirectoryIterator($this->modifiedDir, \RecursiveDirectoryIterator::SKIP_DOTS),
+                static fn(\SplFileInfo $entry): bool => $entry->getFilename() !== self::HISTORY_DIR
+            ),
             \RecursiveIteratorIterator::CHILD_FIRST
         );
         foreach ($iterator as $path) {

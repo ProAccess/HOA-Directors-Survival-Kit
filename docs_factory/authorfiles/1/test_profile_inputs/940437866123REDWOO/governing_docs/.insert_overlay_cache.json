@@ -257,5 +257,19 @@
         "jurisdiction_key": "us/ca",
         "additions": [],
         "conflicts": []
+    },
+    "b34d1c8cb237434424b69af36456aee63f8b07f9077dae5f8eb02a9448e5a250": {
+        "created_at": "2026-12-27T16:11:39-08:00",
+        "topic_key": "architectural/appeal_rights",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
+    },
+    "097c5f2d6445121e8228bc635c86d9483445d5877107cf68d2a603209e68021c": {
+        "created_at": "2026-12-27T16:11:49-08:00",
+        "topic_key": "reserves/study_requirement",
+        "jurisdiction_key": "us/ca",
+        "additions": [],
+        "conflicts": []
     }
 }

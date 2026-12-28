@@ -3435,7 +3435,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                             <button class="dialog-button" style="padding: 4px; font-size: 12px; width: 100%; box-sizing: border-box; margin: 0 0 8px 0; display: block;"
                                     onclick="viewAttorneyReport('${pubName}', getSelectedRootMdFileForTemplate('${pubName}', '${rootMdFile}'))"
                                     title="Screen the selected profile's governing documents for potential issues to discuss with the association's attorney.">
-                                Attorney Report
+                                Report For Attorney
                             </button>
                             ${CURRENT_USER_IS_ADMIN ? `
                             <button class="dialog-button author-mode-text" style="padding: 4px; font-size: 12px; width: 100%; box-sizing: border-box; margin: 0 0 8px 0; display: block;"
@@ -5159,6 +5159,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                             selectedProfile: selectedProfile,
                             aiEnhanceEnabled: legalOptimizationEnabledForGeneration,
                             governingIntegrationEnabled: governingIntegrationEnabled,
+                            attorneyReviewNotice: publicationRow?.dataset.allowAiEnhancement === 'true',
                             onGoverningProgress: startTimedStatus,
                             validationMode: true, // Always do validation first
                             skipPreValidation: !!preProcessedContent // Avoid duplicate base-template validation when already validated above
@@ -11919,7 +11920,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     </label>
                     <label for="modal_allowAiEnhancement" style="font-size:0.85em; font-weight:600;"
                            data-toggle="tooltip" data-placement="top"
-                           title="(Normally checked)—Allow AI enhancement for legal topics. If unsure, leave checked.">
+                           title="(Normally checked)—Allow AI enhancement for legal topics. New documents then begin with a page asking for attorney review. If unsure, leave checked.">
                         <input type="checkbox" id="modal_allowAiEnhancement">
                         AI Enhancement
                     </label>
@@ -17083,7 +17084,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     const outcome = await runAttorneyAdvisory(assnId, pending);
                     if (selectionChanged()) return;
                     if (outcome.stopped) {
-                        showAlert({ title: 'Check Stopped', message: 'Finished parts were saved. Select Attorney Report again to continue.' });
+                        showAlert({ title: 'Check Stopped', message: 'Finished parts were saved. Select Report For Attorney again to continue.' });
                         return;
                     }
                     advisoryProblem = outcome.problem;
@@ -17114,8 +17115,8 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             const reportUrl = URL.createObjectURL(new Blob([content], { type: 'text/markdown;charset=utf-8' }));
             showDialog({
                 modal: true,
-                title: `Attorney Report — ${escapeHtml(pubName)}`,
-                dialogMsg: `<p><a href="${reportUrl}" download="Attorney_Report.md">Download report (.md)</a></p><pre style="white-space: pre-wrap; word-break: break-word; max-height: 65vh; overflow-y: auto; font-size: 12px;">${escapeHtml(content)}</pre>`,
+                title: `Report For Attorney — ${escapeHtml(pubName)}`,
+                dialogMsg: `<p><a href="${reportUrl}" download="Report_For_Attorney.md">Download report (.md)</a></p><pre style="white-space: pre-wrap; word-break: break-word; max-height: 65vh; overflow-y: auto; font-size: 12px;">${escapeHtml(content)}</pre>`,
                 width: 'min(92vw, 900px)',
                 onClose: () => {
                     URL.revokeObjectURL(reportUrl);
@@ -17126,10 +17127,10 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     { text: 'Close', class: 'btn btn-secondary', onclick: 'closeDialog(event)' }
                 ]
             });
-            HOAReportPrint.prepare({ title: `Attorney Report - ${pubName}`, markdown: content });
+            HOAReportPrint.prepare({ title: `Report For Attorney - ${pubName}`, markdown: content });
         } catch (error) {
             console.error('Error loading attorney report:', error);
-            showAlert({ title: 'Attorney Report Unavailable', message: error.message });
+            showAlert({ title: 'Report For Attorney Unavailable', message: error.message });
         }
     }
 
@@ -17145,7 +17146,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         const unavailable = result.unavailable_documents;
         const defects = result.defects;
         const lines = [
-            '# Attorney Report: Potential Governing-Document Issues',
+            '# Report For Attorney: Potential Governing-Document Issues',
             '',
             `- Selected draft: ${safe(context.draft)}`,
             `- Profile: ${safe(context.profile)}`,
@@ -17158,8 +17159,8 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             'This preliminary report is not a legal opinion, a comprehensive statutory comparison, or a review of the selected draft. It does not compare the CC&Rs with the Bylaws. Saved results use AI and state-specific Adaptive Topic guidance, not the full statutes; they may cover only selected passages of the documents and may not evaluate every profile-dependent condition. Older results marked unverified do not establish that the conflict analysis succeeded. The guidance and its cited authorities may have changed. Check every source, quotation, finding, and current law with the association attorney.',
             '',
             ...(result.advisory ? [`**The full statute check has not been completed.** ${result.advisory.can_run
-                ? safe(context.problem || 'Select Attorney Report again to run it.')
-                : 'Upload and process every governing document first, then select Attorney Report again.'}`, ''] : []),
+                ? safe(context.problem || 'Select Report For Attorney again to run it.')
+                : 'Upload and process every governing document first, then select Report For Attorney again.'}`, ''] : []),
             '## State-specific topics with saved results',
             ''
         ];
@@ -17344,7 +17345,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         };
         const checked = Object.values(advisory.sources).map(source => source.checked).sort()[0];
         return [
-            '# Attorney Report: Potential Governing-Document Issues',
+            '# Report For Attorney: Potential Governing-Document Issues',
             '',
             `- Selected draft: ${safe(context.draft)}`,
             `- Profile: ${safe(context.profile)}`,
@@ -17355,8 +17356,8 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             `- Statute text last checked: ${safe(formatLocalDateTime(checked))}`,
             '',
             ...(advisory.law_may_have_changed_on ? [`**The statute text used here may be out of date.** It was last checked on ${safe(formatLocalDateTime(checked))}. New laws commonly take effect on ${safe(formatLocalDateTime(advisory.law_may_have_changed_on))}, after that check. Confirm the current wording of every statute quoted below.`, ''] : []),
-            ...(missing.length ? [`**This report is incomplete.** These parts were not checked: ${missing.map(group => safe(group.label)).join('; ')}. ${safe(context.problem)} Select Attorney Report again to continue.`, ''] : []),
-            '**This is not legal advice.** An AI compared the governing documents with the selected statutes listed in Appendix B. It can miss serious conflicts, misread provisions, and flag lawful ones. It did not consider other statutes, court decisions, local law, or facts outside the documents, and it did not compare the CC&Rs with the Bylaws or review the selected draft. Priorities are the AI’s estimates. The association’s attorney should verify every quotation, statute, and conclusion against current law before anyone relies on this report. No findings does not mean the documents comply.',
+            ...(missing.length ? [`**This report is incomplete.** These parts were not checked: ${missing.map(group => safe(group.label)).join('; ')}. ${safe(context.problem)} Select Report For Attorney again to continue.`, ''] : []),
+            '**This is not legal advice.** An AI system compared the governing documents with the selected statutes listed in Appendix B. It can miss serious conflicts, misread provisions, and flag lawful ones. It did not consider other statutes, court decisions, local law, or facts outside the documents, and it did not compare the CC&Rs with the Bylaws or review the selected draft. Priorities are the AI’s estimates. The association’s attorney should verify every quotation, statute, and conclusion against current law before anyone relies on this report. No findings does not mean the documents comply.',
             '',
             '## High- and medium-priority issues',
             '',
@@ -17460,6 +17461,31 @@ if (empty($_SESSION['author_catalog_csrf'])) {
      * In author-mode: Validates template expressions before publishing
      * In normal-mode: Skips validation (templates already validated by authors)
      */
+    /** Asks about attorney approval while the draft notice is still in the document. Resolves to whether to publish anyway. */
+    function confirmDraftPublish() {
+        return new Promise(resolve => {
+            window._publishDraftConfirmed = false;
+            showDialog({
+                title: 'Has Your Attorney Approved This Document?',
+                dialogMsg: `
+                    <p>This document still has its <strong>Draft: Attorney Review Required</strong> page.</p>
+                    <p><strong>If your attorney has approved the final language,</strong> select Cancel, delete that page in Edit Documents, and publish again.</p>
+                    <p><strong>If not,</strong> you can publish it as a draft for your board and attorney to review. The notice stays in it.</p>`,
+                modal: true,
+                width: 'min(600px, 95vw)',
+                onClose: () => {
+                    const confirmed = window._publishDraftConfirmed;
+                    delete window._publishDraftConfirmed;
+                    resolve(confirmed);
+                },
+                buttons: [
+                    { text: 'Cancel', class: 'btn btn-secondary', onclick: 'closeDialog(event)' },
+                    { text: 'Publish As Draft', class: 'btn btn-primary', onclick: 'window._publishDraftConfirmed=true; closeDialog(event)' }
+                ]
+            });
+        });
+    }
+
     async function testPublishTemplate(templateName, rootMdFile, legalOptimizationEnabledOverride = null) {
         const isAuthorMode = isCurrentlyInAuthorMode();
         let previewWindow = null;
@@ -17529,6 +17555,19 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 
             const selectedMdFile = `${templateName}/${rootMdFile}`;
             console.log(`📝 Template: ${templateName} -> ${selectedMdFile} (${selectedFormat})`);
+            if (!isAuthorMode && HOAAttorneyReview.isIn(await loadTemplateContent(selectedMdFile))) {
+                // Closing the focused preview lets the dialog receive the first click.
+                const reopenPreview = !!previewWindow;
+                previewWindow?.closePending();
+                previewWindow = null;
+                window.focus();
+                if (!await confirmDraftPublish()) return;
+                if (reopenPreview) {
+                    previewWindow = HOAPreviewWindow.reserve({
+                        progressElement: document.getElementById(`template-status-${templateId}`)
+                    });
+                }
+            }
             const sharedReviewRevision = isAuthorMode ?
                 await window.HOASharedContent.reviewRevision(templateName) : '';
 

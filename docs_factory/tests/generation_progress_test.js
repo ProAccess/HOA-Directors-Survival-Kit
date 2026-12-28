@@ -213,12 +213,14 @@ async function run() {
         },
         getFile: async () => { includes++; return 'Included text'; },
         markPublicationSource: text => text,
-        showProcessingMessage() {}, lockProcessingStatusMessage() {}, clearProcessingState() {},
+        showProcessingMessage() {}, lockProcessingStatusMessage() {}, unlockProcessingStatusMessage() {}, hideEditorHandoffOverlay() {}, updateErrorMessage() {}, clearProcessingState() {},
         saveToFile: async (_id, _path, content) => { saved = content; },
         cleanupGeneratedMarkdownFiles: async () => { throw new Error('Unexpanded includes must be retained'); },
         handoffDocumentToEditor: async content => { editorContent = content; },
     };
     generationScope.window.fields = generationScope.fields;
+    vm.runInNewContext(fs.readFileSync(path.join(root, 'js/attorney-review.js'), 'utf8'), { window: generationScope.window });
+    generationScope.HOAAttorneyReview = generationScope.window.HOAAttorneyReview;
     vm.runInNewContext(fenceScanner, generationScope);
     vm.runInNewContext(generation.replace(/<\?php[\s\S]*?\?>/g, 'false'), generationScope);
     const authorResult = await generationScope.genDoc2('/templates/', literal, null, {
@@ -248,6 +250,22 @@ async function run() {
     assert.ok(customizedResult.processedContent.includes('Example HOA'));
     assert.ok(customizedResult.processedContent.includes('Included text'));
     assert.ok(evaluations > 0 && includes > 0, 'legacy customized processing still runs');
+
+    // The draft notice: first in documents that discuss the law, absent from the rest.
+    const notice = generationScope.HOAAttorneyReview;
+    assert.equal(notice.isIn(customizedResult.processedContent), false);
+    const noticed = await generationScope.genDoc2('/templates/', literal, null, {
+        isAuthorMode: true, validationMode: true, skipPreValidation: true, attorneyReviewNotice: true
+    });
+    assert.match(noticed.processedContent, /^\\newpage\n\n## DRAFT: ATTORNEY REVIEW REQUIRED\n[\s\S]*<hr \/>\n\\newpage\n\n# Codes/);
+    for (const [allowed, expected] of [['true', true], ['false', false]]) {
+        generationScope.sel_pub_div = { dataset: { customize: 'true', allowAiEnhancement: allowed } };
+        await generationScope.genDoc2('/documents/', literal, null, {});
+        assert.equal(notice.isIn(saved), expected, 'a new document follows the author\'s Allow AI Enhancement setting');
+    }
+    generationScope.sel_pub_div = { dataset: { customize: 'false', allowAiEnhancement: 'true' } };
+    assert.equal(notice.addTo(noticed.processedContent), noticed.processedContent, 'it is never added twice');
+    assert.match(notice.addTo('---\ntitle: A\n---\n\n\\newpage\n\nText'), /^---\ntitle: A\n---\n\\newpage\n\n## DRAFT[\s\S]*<hr \/>\n\\newpage\n\nText$/, 'front matter stays first, with one page break after the notice');
 
     const fencedExample = '```text\r\n{requireOnce("part.md")}\r\n```\r\n';
     const includeExample = fencedExample + '\r\n{requireOnce("part.md")}\r\n';
@@ -415,8 +433,8 @@ async function run() {
     assert.match(attorneyText, /not a legal opinion/);
     assert.match(attorneyText, /&lt;unsafe&gt;/);
     assert.doesNotMatch(attorneyText, /optimization|harmoniz/i);
-    assert.match(attorneyDialog.title, /Attorney Report/);
-    assert.deepEqual([attorneyPrint.title, attorneyPrint.markdown], ['Attorney Report - Guide', attorneyText], 'the Print button prints the report shown');
+    assert.match(attorneyDialog.title, /Report For Attorney/);
+    assert.deepEqual([attorneyPrint.title, attorneyPrint.markdown], ['Report For Attorney - Guide', attorneyText], 'the Print button prints the report shown');
     attorneyAuthorMode = true;
     await attorneyScope.viewAttorneyReport('Guide', 'Guide.md');
     assert.equal(attorneyRequest.get('assn_ID'), '123456789012TESTAA');
@@ -434,7 +452,7 @@ async function run() {
     attorneyScope.hoaFetch = async () => ({ok: true, json: async () => ({success: true})});
     await attorneyScope.viewAttorneyReport('Guide', 'Guide.md');
     assert.equal(attorneyDialog, undefined);
-    assert.equal(attorneyAlert.title, 'Attorney Report Unavailable');
+    assert.equal(attorneyAlert.title, 'Report For Attorney Unavailable');
     attorneyDialog = undefined;
     attorneyScope.hoaFetch = async () => {
         attorneyDocument = 'Other.md';
@@ -530,7 +548,7 @@ async function run() {
     assert.match(await attorneyBlob.text(), /This report is incomplete.*Elections.*Daily limit reached/);
 
     assert.doesNotMatch(edit, /onclick="viewOptimizationReport\(\)"/, 'normal editor no longer offers the debugging report');
-    assert.match(publish, /Attorney Report/);
+    assert.match(publish, /Report For Attorney/);
 
     const reportViewer = section(publish, '    async function viewOptimizationReport(pubName) {',
         '    /**\n     * Publish a template');
@@ -640,7 +658,7 @@ async function run() {
         'the shared-content example remains literal in the generated guide');
 
     const leftoverGuard = section(generate, '            const leftoverTokens =',
-        '        // Report-first diagnostics:');
+        '        // Only publications whose author allows AI enhancement');
     const coverGuide = fs.readFileSync(path.join(root,
         'docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/author/Cover_Builder_Artwork.md'), 'utf8');
     const runLeftoverGuard = textMarkup => {

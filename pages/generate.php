@@ -2335,6 +2335,14 @@
             }
         }
 
+        // Only publications whose author allows AI enhancement: they discuss the law. The user's own AI Enhance choice does not
+        // matter, because state guidance is included either way.
+        if (customizePublication && !templateTestMode && (isAuthorModeTestPublish ?
+                authorModeOptions?.attorneyReviewNotice === true : sel_pub_div?.dataset?.allowAiEnhancement === 'true')) {
+            textMarkup = HOAAttorneyReview.addTo(textMarkup);
+            textDisplay = textMarkup;
+        }
+
         // Report-first diagnostics: summarize what happened in the include +
         // expression phase, including insert/legal token detection.
         if (governingOverlayActive && !isAuthorModeTestPublish && assnIdForGeneration && generatedFolderForRun) {

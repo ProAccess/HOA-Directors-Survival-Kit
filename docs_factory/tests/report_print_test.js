@@ -24,9 +24,9 @@ assert.equal(html, [
 ].join('\n'));
 
 assert.equal(printer.print(), false, 'nothing is printed before a report is ready');
-printer.prepare({ title: 'Attorney Report - A&B', markdown: '# Ready' });
+printer.prepare({ title: 'Report For Attorney - A&B', markdown: '# Ready' });
 assert.equal(printer.print(), true);
-assert.match(written, /<title>Attorney Report - A&amp;B<\/title>[\s\S]*<h1>Ready<\/h1>/);
+assert.match(written, /<title>Report For Attorney - A&amp;B<\/title>[\s\S]*<h1>Ready<\/h1>/);
 window.open = () => null;
 assert.equal(printer.print(), false, 'a blocked window is reported');
 assert.equal(printed, 1);

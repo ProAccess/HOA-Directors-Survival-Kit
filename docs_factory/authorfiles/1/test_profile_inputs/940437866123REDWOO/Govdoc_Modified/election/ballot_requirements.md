@@ -12,7 +12,7 @@ Civil Code §5105 requires us to adopt election operating rules that protect fai
 
 The ballot itself must not identify the voter. The member places the unsigned ballot in a sealed envelope, then places that envelope in a second one that the member signs (§5115). The sealed ballots and signed envelopes stay in the custody of the inspector of elections, or at a location the inspector designates, until the votes are counted and the time to challenge the election has expired (§5125).
 
-When two or more board positions are to be filled, our Bylaws require cumulative voting, and the persons receiving the largest number of votes are elected (Bylaws Article V, Section 5.2). Our ballots and voting instructions for those elections should reflect this.
+When two or more board positions are to be filled, our Bylaws call for cumulative voting, and the candidates receiving the largest number of votes are elected (Bylaws Article V, Section 5.2). Our director ballots and voting instructions should reflect this.
 
 Our election rules may also allow voting by electronic secret ballot, except in elections on regular or special assessments (§5105).
 

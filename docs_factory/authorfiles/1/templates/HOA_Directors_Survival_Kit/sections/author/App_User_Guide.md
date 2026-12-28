@@ -79,6 +79,12 @@ Author mode enables advanced workflows such as template development, Adaptive To
 
 Author mode is not just a visual preference. It changes available actions and expectations. For example, users may have access to legal insert maintenance interfaces and advanced content workflows that are hidden in Normal mode.
 
+When you switch to Author mode, check **Don't show again** and select
+**Continue** to skip the introductory confirmation next time. The app
+remembers this choice for your account in that browser. Returning to Normal
+mode does not require a separate confirmation. The app still prompts you
+about unsaved work in either direction.
+
 ### Working In Two Windows
 
 You can keep Normal mode open in one browser window and Author mode in another.
@@ -136,7 +142,7 @@ The first run for a test profile can take several minutes while the AI customize
 
 Administrators can select a test profile and use a template's **Optimization Report** button to review or download its latest saved report for that profile. Opening a saved report does not run AI again.
 
-The **Attorney Report** button lists possible conflicts between the selected test
+The **Report For Attorney** button lists possible conflicts between the selected test
 profile's governing documents and state law. For a California profile it compares
 the complete documents with selected statutes. It asks before sending their full
 text to the AI provider, saves the results, and runs again only when the documents,
@@ -145,6 +151,8 @@ comparisons with Adaptive Topics, which you create by enabling **CC&Rs/Bylaws
 integration** when preparing the document. In both cases every uploaded governing
 document must be processed first. The report does not review the draft or establish
 legal compliance; have an attorney verify all findings and current law.
+
+New documents begin with a **Draft: Attorney Review Required** page when the publication has both **Customize** and **AI Enhancement** checked in its properties. Use those settings for handbooks and other guidance. Leave **AI Enhancement** unchecked for items such as business cards, letterhead, and binder inserts, so they don't get the page.
 
 **State statute integration** controls processing of jurisdiction-specific legal zones. Adaptive Topics may still include jurisdiction content when it is unchecked. Review the result before publishing.
 

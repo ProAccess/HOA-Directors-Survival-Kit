@@ -2209,7 +2209,7 @@ function nextLawChangeRecheck(int $from): string
 }
 
 /**
- * When the statute text behind each released Attorney Report check is due to be rechecked. Nothing else watches these
+ * When the statute text behind each released Report For Attorney check is due to be rechecked. Nothing else watches these
  * files: the source checks read rules.json only.
  */
 function statuteCheckReviewRows(DateTimeImmutable $today): array

@@ -614,9 +614,9 @@ Create Documents and Publish tell the user how long to expect, and why AI custom
 * **Storage.** One file, `processing_times.json`, in the AI state folder. It holds publication IDs, formats, options, states, times and dates, but no HOA names, document names or content. It keeps at most 2,000 combinations. Delete it to start again, for example after moving to a faster server.
 * **Busy server.** When the one-minute load average reaches the number of processors, the message says the server is busy and that run is not recorded. Any cause counts, not only other users. This works only on Linux, so a Mac is never reported as busy.
 
-### 10.8 Statute Check For The Attorney Report
+### 10.8 Statute Check In The Report For Attorney
 
-The Attorney Report can compare an association's complete governing documents with statute text. This is separate from the topic extraction described above, which sends short excerpts and exists to customize Adaptive Topics.
+The Report For Attorney can compare an association's complete governing documents with statute text. This is separate from the topic extraction described above, which sends short excerpts and exists to customize Adaptive Topics.
 
 * **Law.** Each state's text is in `jurisdictions/[country]/[state]/advisory_statutes.json`, grouped by subject. The check is offered only when that file exists and its `status` is `released`. It uses the statute's own words because an Adaptive Topic can omit or lag the law. A section limited to some association types lists them in `applies_to`.
 * **Engine.** `src/GoverningDocumentAdvisoryService.php` holds no state-specific rules. A finding is kept only if it quotes a document and the statute exactly, and the code finds both quotations in those sources. The document's words, the statute's words and the AI's comments are separate fields. When a report is built, a summary that mentions the law, or a comment sentence that states a rule without naming whose it is, is left out. A failed, truncated or incomplete reply is an error, never an empty result.
@@ -626,13 +626,26 @@ The Attorney Report can compare an association's complete governing documents wi
 * **Saved results.** `governing_document_advisory.json` in the association's folder. Results are reused until the documents, statute text, association type or instructions change. The file quotes the documents, so the retention purge deletes it with them.
 * **Settings.** `AI_ADVISORY_MODEL` selects the model and defaults to the standard model. `AI_ADVISORY_DAILY_REQUESTS` limits paid requests for one association in 24 hours and defaults to 33, about three complete California checks.
 
-**Recheck the statute text after every law-change date** (January 1 and July 1 by default; see `law_change_recheck_dates`). 'Check Source Health' does not cover `advisory_statutes.json`. Once a law-change date passes, the Jurisdiction Sources tab shows a notice, and every Attorney Report warns that the text may be out of date, until you do this:
+**Recheck the statute text after every law-change date** (January 1 and July 1 by default; see `law_change_recheck_dates`). 'Check Source Health' does not cover `advisory_statutes.json`. Once a law-change date passes, the Jurisdiction Sources tab shows a notice, and every Report For Attorney warns that the text may be out of date, until you do this:
 
 1. Compare each section with the official page at its `source_url`.
 2. If it is unchanged, update only `source_checked`. Associations keep their saved results and do not pay again.
 3. If it changed, update `text`, `version` and `source_checked`, and correct any Adaptive Topic that describes it. Saved results that used the old text are then ignored.
 
 The notice stays until every section has a new `source_checked` date.
+
+**Add a state.** `build_statute_checks.php` assembles a state's statute text from the sources already admitted for its Adaptive Topics. It is free and calls no AI:
+
+```bash
+php docs_factory/utilities/build_statute_checks.php us/va --out=/tmp/drafts   # review first
+php docs_factory/utilities/build_statute_checks.php us/va --write             # save the state's draft
+php docs_factory/utilities/build_statute_checks.php --all --out=/tmp/drafts   # every state
+```
+
+* It uses only official pages and publishers that reprint the code word for word. Sites that may summarize the law, and older editions, are refused.
+* It uses a section only when the text is shown to be whole. A section with a missing subdivision, an unfinished sentence or leftover page menus is left out, and `omitted` names it with the reason. Checking part of a statute can report a conflict that the missing part resolves.
+* It writes `status` as `draft`, which the app does not offer. It never replaces a released file.
+* Read the draft and its `omitted` list before testing. If an important section was left out, correct its source or add its text by hand.
 
 Before releasing a state, or after changing the instructions or model, measure it with synthetic documents:
 

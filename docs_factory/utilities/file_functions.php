@@ -2165,7 +2165,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $assnRoot = rtrim(getAssociationStorageRootFromDocumentsBase($rel_pages_base_dir), '/');
         $progressDir = $assnRoot . '/Govdoc_Modified';
         $progressPath = $progressDir . '/extraction_progress.json';
-        $historyDir = $progressDir . '/run_history';
+        $historyDir = $progressDir . '/' . \HOAKit\GovdocModifiedService::HISTORY_DIR;
         if (!is_dir($progressDir)) {
             @mkdir($progressDir, 0777, true);
         }
@@ -2460,13 +2460,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'started_at' => date('c'),
             ]);
 
-            $baseContent = $legalResolver->content($topicKey, $jurisdictionKey);
+            $baseError = 'No base content';
+            try {
+                $baseContent = $legalResolver->content($topicKey, $jurisdictionKey);
+            } catch (\RuntimeException $readError) {
+                $baseContent = '';
+                $baseError = $readError->getMessage();
+            }
             if (trim($baseContent) === '') {
-                error_log("⚠️  Topic {$topicKey} has no base content");
+                error_log("⚠️  Topic {$topicKey}: {$baseError}");
                 $errors[] = $topicKey;
+                $errorDetails[$topicKey] = $baseError;
                 $topicOutcomes[$topicKey] = [
                     'status' => 'error',
-                    'error' => 'No base content',
+                    'error' => $baseError,
                     'error_class' => 'base_content_missing',
                 ];
                 continue;
@@ -5497,7 +5504,7 @@ function isGoverningPrimaryDocFilename(string $filename): bool
 }
 
 /**
- * The saved statute check for the Attorney Report, without calling the AI: which groups have a result that still answers
+ * The saved statute check for the Report For Attorney, without calling the AI: which groups have a result that still answers
  * for these documents and this law, which are missing, and the findings merged by passage.
  */
 function buildAttorneyAdvisory(array $law, array $loaded, string $associationRoot, string $associationType, string $state): array

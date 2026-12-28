@@ -8,6 +8,30 @@ use HOAKit\GovdocModifiedService;
 use HOAKit\LegalPackageResolver;
 use HOAKit\TemplateExpressionHandler;
 
+/** Files that exist but return nothing for the first few reads. */
+final class UnreliableFiles
+{
+    public static int $failures = 0;
+    public static string $text = '';
+    public $context;
+    private int $at = 0;
+    private bool $failing = false;
+    public function stream_open(string $path, string $mode, int $options, ?string &$opened): bool
+    {
+        $this->failing = self::$failures-- > 0;
+        return true;
+    }
+    public function stream_read(int $count): string
+    {
+        $part = $this->failing ? '' : substr(self::$text, $this->at, $count);
+        $this->at += strlen($part);
+        return $part;
+    }
+    public function stream_eof(): bool { return $this->failing || $this->at >= strlen(self::$text); }
+    public function stream_stat(): array { return ['mode' => 0100444, 'size' => strlen(self::$text)]; }
+    public function url_stat(string $path, int $flags): array { return $this->stream_stat(); }
+}
+
 $passed = 0;
 $check = static function (bool $ok, string $claim) use (&$passed): void {
     if (!$ok) throw new RuntimeException("FAILED: {$claim}");
@@ -53,12 +77,27 @@ try {
     file_put_contents($copyPath, 'Text of unknown origin.');
     $check(!str_contains($render(), 'unknown origin'), 'a copy with no record of the text it was built from is not published');
 
+    // A synced folder or a busy disk can fail to return a file that is there.
+    stream_wrapper_register('unreliable', UnreliableFiles::class);
+    UnreliableFiles::$text = 'Deliver the decision within 14 days.';
+    $unreliable = new LegalPackageResolver('', 'unreliable://legal');
+    UnreliableFiles::$failures = 1;
+    $check($unreliable->content($topic, 'us/ca') === UnreliableFiles::$text, 'a state topic that fails to read once is read again');
+    UnreliableFiles::$failures = 99;
+    $handler = new TemplateExpressionHandler();
+    $handler->setLegalPackageResolver($unreliable);
+    $result = $handler->processTemplate('Before {adaptiveTopic("' . $topic . '")} after', ['country' => 'us', 'state_abbr' => 'CA']);
+    $check(str_contains(json_encode($result), 'could not be read'), 'a state topic that cannot be read is an error, not a missing section: ' . json_encode($result));
+
     // The same file can be read more than once, for example after the PDF reader improves.
     mkdir($dir . '/assn/governing_docs', 0700, true);
     file_put_contents($dir . '/assn/governing_docs/Bylaws.pdf', 'scan');
     $read = static fn(string $text, string $at) => file_put_contents($dir . '/assn/governing_docs/Bylaws.analysis.json', json_encode(['processed_at' => $at, 'chunks' => [['text' => $text]]]));
     $read('Article 1', '2026-05-01T09:00:00-08:00');
+    mkdir($dir . '/assn/Govdoc_Modified/run_history');
+    file_put_contents($dir . '/assn/Govdoc_Modified/run_history/run_1.json', '{}');
     $service->invalidate();
+    $check(is_file($dir . '/assn/Govdoc_Modified/run_history/run_1.json'), 'the logs of past runs are kept');
     $check(!is_file($copyPath) && !$service->needsInvalidation(), 'invalidating removes the copies and records what the next ones depend on');
     $read('Article 1', '2026-06-01T09:00:00-08:00');
     $check(!$service->needsInvalidation(), 'reading a document again with the same outcome keeps its results');

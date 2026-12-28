@@ -348,6 +348,7 @@ try {
     $check($report() === [], 'A comparison made from text that has since changed must not be reported.');
     $check($prepare() === 2 && count($report()) === 1, 'Preparing topics must replace the comparisons the report rejected.');
     $check($prepare() === 2, 'The replacements must then be reused.');
+    $check(count(glob("$flRoot/Govdoc_Modified/run_history/run_*.json")) === 4, 'Every run must leave its log, including one that discarded earlier results.');
     // The same publication in the author's template and in a user's renamed copy.
     $manifest = json_encode(['publications' => [['id' => 'sample-guide', 'entry_file' => 'Guide.md']]]);
     foreach (["$sandbox/authorfiles/47/templates/Guide", dirname($normalGoverning) . '/documents/Our Renamed Copy'] as $folder) {

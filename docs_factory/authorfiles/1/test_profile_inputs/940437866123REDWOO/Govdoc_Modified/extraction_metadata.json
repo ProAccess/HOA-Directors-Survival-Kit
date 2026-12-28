@@ -1,8 +1,9 @@
 {
     "assn_id": "940437866123REDWOO",
+    "invalidated_at": "2026-12-27T16:06:13-08:00",
     "govdoc_fingerprints": {
-        "Redwood Acres Bylaws.docx": "38ab5ab9576677b95b8d3cced084c24dcbfbf9df3f19836c49ad560706489bde",
-        "Redwood Acres CC&Rs.docx": "74ea3ca416d932a122126710c8376c111639d0676eaace6483d904dc4880c047"
+        "Redwood Acres Bylaws.docx": "38ab5ab9576677b95b8d3cced084c24dcbfbf9df3f19836c49ad560706489bde|1b6949edce04965b1f9990126204629cb58bf829d2213d26f2ddb42d1de82d5a",
+        "Redwood Acres CC&Rs.docx": "74ea3ca416d932a122126710c8376c111639d0676eaace6483d904dc4880c047|f8e0a3fe96eb04db87451ede4219bb5e91324507105eae766d2a98f078238578"
     },
     "extracted_topics": [
         "assessments/regular_assessment_procedures",
@@ -10,46 +11,58 @@
         "assessments/special_assessment_procedures",
         "fiduciary/liability_exposure",
         "corp_structure/entity_type",
+        "corp_structure/governing_hierarchy",
         "architectural/approval_authority",
-        "architectural/appeal_rights",
         "rules/enforcement_consistency",
         "election/ballot_requirements",
         "meetings/minutes_requirement",
         "enforcement/fine_schedule",
         "enforcement/due_process",
         "reserves/funding_standard",
-        "reserves/study_requirement",
-        "reserves/disclosures"
+        "reserves/disclosures",
+        "reserves/study_requirement"
     ],
     "conflicts": {
         "assessments/regular_assessment_procedures": [
             {
-                "source": "CC&Rs Article IV (annual assessment increase provision)",
+                "source": "CC&Rs Article IV",
                 "text": "without the assent, by vote or written consent, of members possessing a majority of the voting power of the Association",
-                "reason": "Civil Code § 5605(b) requires approval by a majority of a quorum (more than 50% of members) for increases over 20%, notwithstanding more restrictive governing-document limits."
+                "reason": "For increases above 20%, § 5605(b) requires approval by a majority of a quorum, notwithstanding more restrictive governing-document limits. The CC&Rs demand a majority of total voting power."
+            },
+            {
+                "source": "CC&Rs Article IV",
+                "text": "at least sixty (60) days in advance of each annual assessment period",
+                "reason": "§ 5615 requires notice of an increase 30 to 60 days before it is due. An open-ended 60-day minimum permits notice earlier than the statutory maximum."
+            }
+        ],
+        "disclosures/resale_disclosure": [
+            {
+                "source": "CC&Rs, Notice Regarding Discriminatory Restrictions",
+                "text": "restriction based on race, color, religion, sex, familial status, marital status, disability, national origin, or ancestry",
+                "reason": "Outdated notice wording. Government Code §12956.1 now requires a cover page or stamp listing additional protected characteristics when an association provides governing documents, including copies furnished for a resale."
             }
         ],
         "rules/enforcement_consistency": [
             {
-                "source": "CC&Rs, paragraph F, \"Assessments, Liens and Fines\"",
+                "source": "CC&Rs, Subsection F, \"Assessments, Liens and Fines\"",
                 "text": "Penalties may include but are not limited to: fines, suspension of voting rights",
-                "reason": "Civil Code §5105 requires election rules to prohibit denying a ballot to anyone who is a member when ballots are distributed, so voting rights cannot be suspended as discipline."
+                "reason": "Civil Code §5105 bars denying a ballot to anyone who is a member when ballots are distributed, so voting rights cannot be suspended as discipline."
             }
         ],
         "enforcement/fine_schedule": [
             {
-                "source": "CC&Rs, Paragraph F (Assessments, Liens and Fines)",
-                "text": "may impose fines or take disciplinary action against any owner for failure to pay assessments",
-                "reason": "Civil Code §5650(b) limits charges for delinquent assessments to capped late charges, interest, and reasonable collection costs and attorney's fees; a separate fine for nonpayment would exceed those limits."
+                "source": "CC&Rs, Paragraph F, \"Assessments, Liens and Fines\"",
+                "text": "The Association may impose fines or take disciplinary action against any owner for failure to pay assessments",
+                "reason": "Civil Code §5650(b) limits charges on delinquent assessments to reasonable collection costs, a capped late charge, and capped interest; a separate fine for nonpayment would exceed those limits."
             }
         ],
         "enforcement/due_process": [
             {
                 "source": "CC&Rs, Paragraph F, \"Assessments, Liens and Fines\"",
                 "text": "Penalties may include but are not limited to: fines, suspension of voting rights",
-                "reason": "Civil Code §5105 bars denying a ballot to a member for any reason other than not being a member when ballots are distributed, so voting rights cannot be suspended as discipline, even after a hearing."
+                "reason": "Civil Code §5105 bars denying a ballot to a member for any reason other than not being a member when ballots are distributed, so voting rights cannot be suspended as discipline."
             }
         ]
     },
-    "last_extraction": "2026-12-22T16:53:57-08:00"
+    "last_extraction": "2026-12-27T18:14:17-08:00"
 }

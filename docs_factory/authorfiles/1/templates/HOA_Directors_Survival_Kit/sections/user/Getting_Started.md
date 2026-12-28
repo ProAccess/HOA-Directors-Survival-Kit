@@ -49,11 +49,15 @@ When you see the file, you will note it appears in plain text but follows certai
 
 To change an image, place the cursor in its Markdown and select the image toolbar button. Choose **Edit Settings** to adjust the existing image, or **Choose Another Image** to select a replacement while keeping the caption and settings. Review the settings and select **Update Image** to apply the change; cancel to leave the document unchanged.
 
+Handbooks and similar documents begin with a page headed **Draft: Attorney Review Required**. Leave it in place until your association's attorney has approved the final language. Then delete that page and publish again.
+
 ### 4. Publish and check the result
 
 Use **Publish** to create your Word® document. Both HTLM (web) and PDF formats also are available. Open the published file and check it as a reader would: confirm the content, page breaks, headings, tables, links, and any images. Fix problems in the editable document and publish it again.
 
-Select **Attorney Report** beside the document to review and download possible
+If the draft page is still there, the app asks whether your attorney has approved the document. You can still publish it as a draft for your board and attorney to read.
+
+Select **Report For Attorney** beside the document to review and download possible
 conflicts to discuss with your attorney. What it contains depends on your state.
 
 **California.** The report compares your complete CC&Rs and Bylaws with selected

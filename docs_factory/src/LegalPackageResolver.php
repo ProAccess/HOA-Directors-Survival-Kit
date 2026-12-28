@@ -31,6 +31,8 @@ namespace HOAKit;
  */
 class LegalPackageResolver
 {
+    private const READ_ATTEMPTS = 3;
+
     /** @var string Absolute path to author-owned legal packages (highest priority) */
     private string $authorLayerBase;
 
@@ -233,15 +235,35 @@ class LegalPackageResolver
                 foreach ($suffixes as $suffix) {
                     $path = $base . '/jurisdictions/' . $fKey . '/' . $topicKey . $suffix;
                     if (file_exists($path) && is_readable($path)) {
-                        $content = file_get_contents($path);
+                        $content = $this->readTopicFile($path);
                         error_log("⚖️ LegalPackage: resolved '$topicKey$suffix' from: $path");
-                        return [$content !== false ? $content : '', $path];
+                        return [$content, $path];
                     }
                 }
             }
         }
         error_log("⚖️ LegalPackage: '$topicKey' not found for jurisdiction '$jKey'");
         return [null, null];
+    }
+
+    /**
+     * A file that exists but gives nothing back is tried again: a synced folder or a busy disk can fail for a moment.
+     * If it still cannot be read this throws, because returning '' would publish a document with that law left out.
+     */
+    private function readTopicFile(string $path): string
+    {
+        for ($attempt = 1; $attempt <= self::READ_ATTEMPTS; $attempt++) {
+            if ($attempt > 1) {
+                usleep(500000);
+                clearstatcache(true, $path);
+            }
+            $content = @file_get_contents($path);
+            if ($content !== false && ($content !== '' || filesize($path) === 0)) {
+                return $content;
+            }
+            error_log("⚠️ LegalPackage: attempt {$attempt} could not read {$path}: " . (error_get_last()['message'] ?? 'no content returned'));
+        }
+        throw new \RuntimeException('The state guidance file ' . basename($path) . ' could not be read. Please try again.');
     }
 
     private function baseTopicKey(string $topicKey): string

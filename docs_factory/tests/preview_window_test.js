@@ -319,6 +319,7 @@ async function run() {
                 events.push('reserve');
                 return { closePending: () => events.push('close') };
             } },
+            HOAAttorneyReview: { isIn: text => text === 'draft' }, loadTemplateContent: async () => 'approved',
             FormData: class { append() {} }, fields: { assn_ID: { value: '1' } },
             appendExplicitModeFlags() {}, FILE_UTILS_URL: '/files',
             hoaFetch: async () => {
@@ -331,6 +332,24 @@ async function run() {
         await scope.testPublishTemplate('Fixture', 'Fixture.md');
         assert.deepEqual(events, expected ? ['reserve', 'request', 'close'] : ['request'],
             `${mode} ${format}: reserve before async work and close on validation failure`);
+        if (mode === 'author') continue;
+        // A document that still has its draft notice.
+        scope.loadTemplateContent = async () => 'draft';
+        scope.window.focus = () => events.push('focus');
+        const start = publish.indexOf('    function confirmDraftPublish()');
+        vm.runInNewContext(publish.slice(start, publish.indexOf('\n    }', start) + 6), scope);
+        for (const answer of ['cancel', 'publish']) {
+            events.length = 0;
+            scope.showDialog = options => {
+                events.push('ask');
+                if (answer === 'publish') vm.runInNewContext(options.buttons[1].onclick.split(';')[0], scope);
+                options.onClose();
+            };
+            await scope.testPublishTemplate('Fixture', 'Fixture.md');
+            assert.deepEqual(events, [...(expected ? ['reserve', 'close'] : []), 'focus', 'ask',
+                ...(answer === 'cancel' ? [] : [...(expected ? ['reserve'] : []), 'request', ...(expected ? ['close'] : [])])],
+                `${format}: ${answer} while the draft notice remains`);
+        }
     }
     assert.match(editor, /classList\.toggle\('button-default', !authorModeOn\)/);
     assert.match(editor, /authorModeOn \|\| options\.prepareOnly \? null : HOAPreviewWindow\.reserve\(\)/);

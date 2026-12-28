@@ -37,7 +37,7 @@ final class ProcessingTimes
         return "{$kind}|{$publication}|{$format}|{$options}|{$state}";
     }
 
-    /** One part of the Attorney Report's statute check, timed apart because some parts have far more law to read. */
+    /** One part of the Report For Attorney's statute check, timed apart because some parts have far more law to read. */
     public static function statuteCheckKey(string $group, string $state): string
     {
         return "check|{$group}|statutes||" . strtoupper($state);
