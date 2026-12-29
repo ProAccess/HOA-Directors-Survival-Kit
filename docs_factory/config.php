@@ -1033,6 +1033,8 @@ $default_edu_id = 'cai';
 $session_timeout = 2 * 60 * 60; // Logout timeout duration in seconds (2 hours)
 $timeout_duration = $session_timeout; // Legacy alias
 $min_password_length = 8; // Minimum password length
+$password_reset_link_lifetime_secs = 60 * 60; // How long an e-mailed password reset link stays valid
+$password_reset_email_interval_secs = 5 * 60; // Minimum time between reset e-mails to the same address
 $dlg_width_normal = "560px";    // For nominal messaging
 $fix_validation_debounce_ms = 500; // Debounce for live fix validation (ms)
 $enable_live_fix_validation = true; // Enable live validation while editing expressions
@@ -1054,7 +1056,10 @@ define('MAX_FILE_SIZE_MB', 5); // Maximum file size in bytes (5 MB)
 $max_file_size_bytes = constant('MAX_FILE_SIZE_MB') * 1024 * 1024; // Maximum file size in bytes (5 MB)
 $max_expression_size = 1000; // Maximum size of expressions in characters
 $max_doc_eval_time_secs = 240; // Maximum time to evaluate document expressions in seconds (4 minutes)
-$auto_save_interval_mins = 0; // Auto-save interval in minutes; 0 to disable
+$auto_save_interval_mins = 0; // Document editor auto-save interval in minutes; 0 to disable
+// Normal-mode profile auto-save: how often (seconds) to check for changes. A change is saved
+// once it has stayed unchanged for one full check, so saves follow a pause in typing. 0 disables.
+$profile_auto_save_check_secs = 10;
 
 // Governing-document AI-assisted field completion (AI-only; regex extraction retired)
 $governing_suggestions_config = [

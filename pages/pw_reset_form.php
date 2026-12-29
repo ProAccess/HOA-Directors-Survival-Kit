@@ -1,86 +1,28 @@
 <?php
-// Rev. 7/7/19 George Markle   Need to regen pw using latest method in cplakes.php
-//include_once( "./check.php" );
 session_start();
-include_once("../docs_factory/config.php"); // Include globals;
-include_once("../docs_factory/utilities/secure.php"); // Inlude security functions;
+include_once("../docs_factory/config.php"); // Include globals
 include_once("../hoa_kit_db.php");
-require_once("../vendor/autoload.php");
+require_once("../docs_factory/utilities/password_reset.php");
 
-use HOAKit\Db;
+$linkEmail = (string)($_POST['em'] ?? $_GET['em'] ?? '');
+$linkIssued = (string)($_POST['tm'] ?? $_GET['tm'] ?? '');
+$linkSignature = (string)($_POST['sig'] ?? $_GET['sig'] ?? '');
+$link = verify_password_reset_link($linkEmail, $linkIssued, $linkSignature);
 
-// define form variables and set to empty values
-$success = false; // Init success flag
-$fatal_error = false;	// Init fatal error message
-$pwchange_error = "";	// Init error message
-$login_email = $login_pw = $login_pw1 = $login_pw2 = "";
-$login_emailErr = $login_pw1Err = $login_pw2Err = $pwchange_error = "";
-$login_email = isset($_GET['em']) ? (string)$_GET['em'] : '';
-$hash = $_REQUEST['hs']; // Get sent hash
-$t_original = $_REQUEST['tm']; // Get timestamp seconds
-$t_now = $t = time(); // Get seconds timestamp
-$t_elapsed = $t_now - $t_original;
-if ($t_elapsed > $session_timeout) {
-	$pwchange_error = "Sorry, that password reset link has expired."; // Set error msg
-	$success = false;
-	$fatal_error = true;
-} else if ($_SERVER["REQUEST_METHOD"] == "POST") { // If form submitted
-	/* 	if (empty($_POST["login_email"])) {
-		$login_emailErr = "Your e-mail address is required";
-	} else {
-		$login_email = protect_input($_POST["login_email"]);
-		if (!filter_var($login_email, FILTER_VALIDATE_EMAIL)) {
-			$login_emailErr = "Your e-mail address appears to be in an incorrect format";
+$errors = ['pw1' => '', 'pw2' => ''];
+$success = false;
+$saveError = '';
+
+if ($link['ok'] && $_SERVER['REQUEST_METHOD'] === 'POST') {
+	$pw1 = (string)($_POST['login_pw1'] ?? '');
+	$pw2 = (string)($_POST['login_pw2'] ?? '');
+	$errors = validate_new_password($pw1, $pw2, $min_password_length);
+	if ($errors['pw1'] === '' && $errors['pw2'] === '') {
+		$success = set_user_password($link['email'], $pw1);
+		if (!$success) {
+			$saveError = 'Your password could not be changed. Please try again later or contact support.';
 		}
 	}
- */
-	if (empty($_POST["login_pw1"])) {
-		$login_pw1Err = "Password is required";
-	} elseif (strlen($_POST["login_pw1"]) < $min_password_length) {
-		$login_pw1Err = "Password must be at least $min_password_length characters";
-	} else {
-		$login_pw1 = protect_input($_POST["login_pw1"]);
-	}
-	if (empty($_POST["login_pw2"])) {
-		$login_pw2Err = "Password is required";
-	} elseif (strlen($_POST["login_pw2"]) < $min_password_length) {
-		$login_pw2Err = "Password must be minumum number of $min_password_length characters";
-	} elseif (!empty($_POST["login_pw1"]) and !empty($_POST["login_pw2"]) and $_POST["login_pw1"] != $_POST["login_pw2"]) {
-		$login_pw2Err = "Passwords are not the same";
-	} else {
-		$login_pw2 = protect_input($_POST["login_pw2"]);
-	}
-
-	$formError = $login_emailErr . $login_pw1Err . $login_pw2Err;	// Concatenate error messages
-	if ($formError == "") { // If no errors, proceed to password reset
-		$resetkey = genhash("", $login_email);	// Recreate unique user reset key
-		if ($resetkey != $hash) { // Does the new reset key match the one sent? 
-			$pwchange_error = "Sorry, that e-mail address is not registered.";
-			$success = false;
-			$fatal_error = true;
-		} else {
-			$pw_hash = genhash($login_pw1, $login_email);
-			$row = Db::fetchOne("SELECT login_email FROM users WHERE login_email=?", [$login_email]);
-			if ($row !== null) { // Found record
-				try {
-					Db::execute("UPDATE users SET pw_hash=? WHERE login_email=?", [$pw_hash, $login_email]);
-					$success = true; // Set success flag
-				} catch (\Throwable $e) {
-					error_log("Password reset: UPDATE failed - " . $e->getMessage());
-					$success = false; // Set msg
-					$pwchange_error = "Change was not successful";
-				}
-			}
-		}
-	}
-}
-
-function protect_input($data)
-{
-	$data = trim($data);
-	$data = stripslashes($data);
-	$data = htmlspecialchars($data);
-	return $data;
 }
 ?>
 <!DOCTYPE html>
@@ -92,103 +34,57 @@ function protect_input($data)
 	<meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<meta name="robots" content="noindex">
-	<title>
-		Password Reset
-	</title>
-	<!-- Bootstrap -->
+	<meta name="referrer" content="no-referrer">
+	<title>Choose a New Password</title>
 	<link href="/css/bootstrap.min.css" rel="stylesheet" type="text/css">
 	<link href="/css/style_sheet.css" rel="stylesheet" type="text/css">
-
-	<!-- Prevent Enter key from submitting form -->
-	<script type="text/javascript">
-		function stopRKey(evt) {
-			var evt = (evt) ? evt : ((event) ? event : null);
-			var node = (evt.target) ? evt.target : ((evt.srcElement) ? evt.srcElement : null);
-			if ((evt.keyCode == 13) && (node.type == "text")) {
-				return false;
-			}
-		}
-		document.onkeypress = stopRKey;
-	</script>
 </head>
 
 <body class="img-responsive">
-	<?php include_once("../pages/nav_header.php"); // Inlude navigation header 
-	?>
+	<?php include_once("../pages/nav_header.php"); ?>
 	<div class="container-fluid">
 		<span class="text_column">
 			<section class="section_well_translucent" style="max-width: 800px; margin-left: auto; margin-right: auto">
 				<br>
-				<h3>Password Reset</h3>
-				<p>
-				<section class="section_well_translucent" style="max-width: 600px; margin-left: auto; margin-right: auto">
-					<form name="login" id="login" action="<?php ($_SERVER['PHP_SELF']); ?>" method="POST">
-						<p>&nbsp;</p>
+				<h3>Choose a New Password</h3>
+				<?php if ($success): ?>
+					<p style="color: green">Your password has been changed. Please log in with your new password.</p>
+					<p style="text-align: center"><a class="dialog-button button-default" href="/pages/login.php">Log In</a></p>
+				<?php elseif (!$link['ok']): ?>
+					<p style="color: red"><?php echo htmlspecialchars($link['error']); ?></p>
+					<p style="text-align: center"><a class="dialog-button button-default" href="/pages/pw_reset_request.php">Request a New Link</a></p>
+				<?php else: ?>
+					<form method="POST" action="/pages/pw_reset_form.php" autocomplete="off">
+						<input type="hidden" name="em" value="<?php echo htmlspecialchars($linkEmail); ?>">
+						<input type="hidden" name="tm" value="<?php echo htmlspecialchars($linkIssued); ?>">
+						<input type="hidden" name="sig" value="<?php echo htmlspecialchars($linkSignature); ?>">
 						<row>
-							<div class="form_grp form_field">
-								<div class="form_field_label indent_small">Your e-mail address<span class="required">*</span>
-								</div>
-								<div class="form_field_input"><span class="field_input"><input type="text" name="login_email" value="<?php echo $login_email; ?>" size="35" placeholder="E-mail" disabled /></span>
-									<span class="error">
-										<?php echo $login_emailErr; ?>
-									</span>
-								</div>
-							</div><br>
-						</row>
-						<?php echo '
-						<row>
-							<div class="form_grp form_field">
-								<div class="form_field_label indent_small">New password<span class="required">*</span>
-								</div>
-								<div class="form_field_input"><span class="field_input"><input type="password" name="login_pw1" value="<?php echo $login_pw1; ?>" size="35" placeholder="New password" /></span>
-									<span class="error">
-										<?php echo $login_pw1Err; ?>
-									</span>
-								</div>
-							</div><br>
+							<div class="col-5">Your e-mail address</div>
+							<div class="col-6"><input type="email" name="username" value="<?php echo htmlspecialchars($link['email']); ?>" size="35" autocomplete="username" readonly></div>
 						</row>
 						<row>
-							<div class="form_grp form_field">
-								<div class="form_field_label indent_small">New password again<span class="required">*</span>
-								</div>
-								<div class="form_field_input"><span class="field_input"><input type="password" name="login_pw2" value="<?php echo $login_pw2; ?>" size="35" placeholder="New password again" /></span>
-									<span class="error">
-										<?php echo $login_pw2Err; ?>
-									</span>
-								</div>
-							</div><br>
+							<div class="col-5">New password</div>
+							<div class="col-6"><input type="password" name="login_pw1" size="35" placeholder="At least <?php echo (int)$min_password_length; ?> characters" autocomplete="new-password" required autofocus><br>
+								<span class="error" style="color:red"><?php echo htmlspecialchars($errors['pw1']); ?></span>
+							</div>
 						</row>
-						<p>&nbsp;
-							<span class="error">
-								<?php echo $pwchange_error; ?>
-							</span>
-						</p>
-						' ?>
+						<row>
+							<div class="col-5">New password again</div>
+							<div class="col-6"><input type="password" name="login_pw2" size="35" placeholder="New password again" autocomplete="new-password" required><br>
+								<span class="error" style="color:red"><?php echo htmlspecialchars($errors['pw2']); ?></span>
+							</div>
+						</row>
+						<p style="color: red"><?php echo htmlspecialchars($saveError); ?></p>
 						<p style="text-align: center">
-							<?php
-							if ($success) {
-								echo ("
-								<p style='color: green; text-align: center'>Your password has been successfully reset.</p><br>
-								<p style='text-align: center'><button type='button' class='btn-md btn-success' onclick='document.location=&apos;../index.php&apos;';>Cool</button></p>");
-							} else {
-								if ($fatal_error) {	// If fatal error, no submit button
-									echo ("<p style='text-align: center'><button type='button' class='btn-md btn-success' onclick='<document.location=\'../index.php\'>Darn</p>");
-								} else	// If no fatal error, normal submit button
-									echo ("<p style='text-align: center'><button type='submit' class='btn-md btn-success'>Submit</button></p>");
-							} ?>
+							<a class="dialog-button" href="/pages/login.php" style="margin-right: 10px">Cancel</a>
+							<button class="dialog-button button-default" type="submit">Change Password</button>
+						</p>
 					</form>
-				</section>
+				<?php endif; ?>
+			</section>
 		</span>
-		<!-- text_column -->
 	</div>
-	<!-- Modal dialog for indicating success -->
-	<!-- 	<div id="dialog-overlay"></div>
-	<div id="dialog">
-		<h3>Success</h3>
-		<p>Your new account has been created.</p><br>
-		<p style="text-align: center"><a href="../index.php" class="btn-sm btn-success" role="button">Link Button</a></p>
-	</div>
-	-->
+
 	<script src="../js/jquery-3.5.1.min.js"></script>
 	<script src="../js/bootstrap-4.4.1.js"></script>
 </body>

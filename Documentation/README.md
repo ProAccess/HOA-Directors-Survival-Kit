@@ -1327,14 +1327,6 @@ When material from an older or duplicate document is folded into a canonical cha
 * Purpose: Provides operator-level verification steps for Phase 0 status and connection testing.
 * Scope: Day-to-day validation and troubleshooting guidance.
 * Notes: Keep aligned with UI labels and backend action names.
-* **Docker_Deployment_Architecture_Draft.md**
-* Purpose: Defines recommended service topology, persistence, environment strategy, and rollout path for containerized deployment.
-* Scope: Draft architecture to guide implementation and handoff planning.
-* Notes: Keep this as a living draft until deployment scripts are finalized.
-* **Docker_Deployment_Implementation_Spec.md**
-* Purpose: Converts architecture guidance into implementation-ready structure and checklists.
-* Scope: Baseline for creating Dockerfiles, compose files, and deployment runbook.
-* Notes: Keep synchronized with `docs_factory/config.php` path conventions and Phase 0 AI settings.
 * **docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/author/Jurisdiction_Author_System_Layers.md**
 * Purpose: Helps new contributors separate legal authority hierarchy from template authoring/publishing workflow.
 * Scope: Fast orientation aid and shared vocabulary for debugging and architecture discussion.

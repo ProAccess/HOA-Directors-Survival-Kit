@@ -3565,6 +3565,7 @@ if ($localHousekeepingEnabled) {
                     numFieldEntries = Object.keys(fields).length; // Get number of field entries
                     HOAWorkspace.markProfileBaseline();
                     resolveProfileFieldsReady();
+                    startProfileAutoSave();
                     formsdata["setup"]["_section_errors"] = 0; // Mark as validated (no errors) so ignored on form validation
 
                     let assn_ID = loadCookie(); // Load association ID from cookie, if it exists
@@ -12062,6 +12063,32 @@ if ($localHousekeepingEnabled) {
             return checksum;
         }
 
+        //=============== Normal-mode profile auto-save
+        // Checks for changes every $profile_auto_save_check_secs seconds and saves a change once it
+        // has stayed the same for a full check. Saves only to the profile already loaded or saved
+        // under this Association ID; edits that change the ID (name, address) still require Save Profile,
+        // so a half-typed name or address never creates a stray profile.
+        let profileAutoSaveTimerId = null;
+        function startProfileAutoSave() {
+            const intervalMs = <?php echo (int)$profile_auto_save_check_secs; ?> * 1000;
+            if (intervalMs <= 0 || profileAutoSaveTimerId) return;
+            let previousFingerprint = null;
+            profileAutoSaveTimerId = setInterval(() => {
+                if (isAuthorMode() || normalProfileLoadActive || !HOAWorkspace.hasProfileChanges()) {
+                    previousFingerprint = null;
+                    return;
+                }
+                const fingerprint = HOAWorkspace.profileFingerprint();
+                const settled = fingerprint === previousFingerprint;
+                previousFingerprint = fingerprint;
+                if (!settled) return;
+                const savedID = HOAWorkspaceStorage.getItem('assn_ID') || '';
+                if (!savedID || computeAssnIdFromFields() !== savedID) return;
+                previousFingerprint = null;
+                saveUserProfile(fields, { automatic: true });
+            }, intervalMs);
+        }
+
         //=============== Code to save user-entered form fields to Json file
         function saveJsonProfile(fields) {
             // Check if we're in author mode and should save as test profile
@@ -12073,7 +12100,7 @@ if ($localHousekeepingEnabled) {
             return saveUserProfile(fields);
         }
 
-        function saveUserProfile(fields) {
+        function saveUserProfile(fields, { automatic = false } = {}) {
             //fields.app_version = "<?php echo $app_version; ?>"; // Record app version to address upgrade management
             Object.defineProperty(fields, "app_version", {
                 value: "<?php echo $app_version; ?>"
@@ -12115,7 +12142,7 @@ if ($localHousekeepingEnabled) {
                             HOAWorkspaceStorage.setItem('assn_ID', assn_ID);
                             console.log('saveUserProfile: Stored assn_ID in cookie and localStorage:', assn_ID);
 
-                            showProfileSaveSuccess(errorDiv, 'Profile saved successfully!', 'green');
+                            showProfileSaveSuccess(errorDiv, automatic ? 'Profile saved automatically.' : 'Profile saved successfully!', 'green');
                             HOAWorkspace.markProfileBaseline(JSON.parse(JsonData));
                         } catch (e) {
                             msg = "Error parsing server response.";

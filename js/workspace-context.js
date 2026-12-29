@@ -151,6 +151,9 @@
         hasProfileChanges() {
             return profileBaseline !== null && profileFingerprint() !== profileBaseline;
         },
+        profileFingerprint() {
+            return profileFingerprint();
+        },
         async validate(author) {
             const requestedMode = author ? 'author' : 'normal';
             const response = await window.fetch('/docs_factory/utilities/sync_author_mode.php', {

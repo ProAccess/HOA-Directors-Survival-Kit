@@ -85,8 +85,9 @@ try {
             <ul class="navbar-nav mr-auto">
                 <li class="nav-item"> <a class="nav-link" href="/index.php">Home</a> </li>
                 <!-- <li class="nav-item"> <a class="nav-link" href="/pages/pdfexamples.php">Example Documents</a> </li> -->
+                <li class="nav-item"> <a class="nav-link" href="/pages/profiler_form.php">Create Documents</a> </li>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" id="documentation-nav" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">How-To</a>
+                    <a class="nav-link dropdown-toggle" href="#" id="documentation-nav" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">Documentation</a>
                     <div class="dropdown-menu" aria-labelledby="documentation-nav">
                         <?php foreach (documentationGuides() as $guideKey => $guide): ?>
                             <?php if (!empty($documentationPermissions[$guide['access']])): ?>
@@ -98,7 +99,6 @@ try {
                         <?php endif; ?>
                     </div>
                 </li>
-                <li class="nav-item"> <a class="nav-link" href="/pages/profiler_form.php">Create Documents</a> </li>
                 <li class="nav-item"> <a id="contact-nav-link" class="nav-link" href="/pages/contact.php?return_url=<?php echo htmlspecialchars(rawurlencode($_SERVER['REQUEST_URI'] ?? '/index.php'), ENT_QUOTES, 'UTF-8'); ?>">Contact</a> </li>
                 <script>
                     (function() {
@@ -171,7 +171,7 @@ try {
                 switch ($roleCode) {
                     case USER_TYPE_USER:
                         echo ("<a class='dropdown-item' href='/pages/edit_account_form.php'>Edit Account Info</a>");
-                        echo ("<a class='dropdown-item' href='/pages/pw_reset_request.php'>Change Password</a>");
+                        echo ("<a class='dropdown-item' href='/pages/pw_change_form.php'>Change Password</a>");
                         if (!empty($_SESSION['enable_legal_maint']) || !empty($_SESSION['enable_system_legal_maint'])) {
                             echo "<div class='dropdown-divider'></div>";
                             echo "<a class='dropdown-item' href='/pages/admin_legal_packages.php'><i class='fas fa-balance-scale'></i> Legal Packages</a>";
@@ -181,7 +181,7 @@ try {
                         break;
                     case USER_TYPE_ADMIN:
                         echo "<a class='dropdown-item' href='/pages/edit_account_form.php'>Edit Account Info</a>";
-                        echo "<a class='dropdown-item' href='/pages/pw_reset_request.php'>Change Password</a>";
+                        echo "<a class='dropdown-item' href='/pages/pw_change_form.php'>Change Password</a>";
                         echo "<div class='dropdown-divider'></div>";
                         echo "<a class='dropdown-item' href='/pages/admin.php'><i class='fas fa-tachometer-alt'></i> Site Administration</a>";
                         echo "<a class='dropdown-item' href='/pages/admin_legal_packages.php'><i class='fas fa-balance-scale'></i> Legal Packages</a>";
@@ -192,7 +192,7 @@ try {
                     default:
                         // Fallback menu for any unexpected user_type values
                         echo "<a class='dropdown-item' href='/pages/edit_account_form.php'>Edit Account Info</a>";
-                        echo "<a class='dropdown-item' href='/pages/pw_reset_request.php'>Change Password</a>";
+                        echo "<a class='dropdown-item' href='/pages/pw_change_form.php'>Change Password</a>";
                         echo "<div class='dropdown-divider'></div>";
                         echo "<a class='dropdown-item' href='/pages/logout.php'>Logout</a>";
                         break;

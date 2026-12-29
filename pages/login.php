@@ -219,8 +219,16 @@ function protect_input($data)
 			if (ValidateEmail(eml) != true) { // If no valid e-mail entered
 				document.getElementById('emailErrMsg').innerHTML = "<span style='color:red'>A valid e-mail address is required to reset your password</span>";
 			} else {
-				sessionStorage.setItem("resetpassword", true);
-				location.assign("./pw_reset_request.php?em=" + eml); // Go here to give reset instructions	
+				const form = document.createElement('form');
+				form.method = 'POST';
+				form.action = './pw_reset_request.php';
+				const field = document.createElement('input');
+				field.type = 'hidden';
+				field.name = 'email';
+				field.value = eml.trim();
+				form.appendChild(field);
+				document.body.appendChild(form);
+				form.submit();
 			}
 		}
 
