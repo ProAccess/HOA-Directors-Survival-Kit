@@ -433,6 +433,15 @@ association's `.invites.json`. `pages/accept_invite.php` adds the signed-in user
 a director when their account e-mail matches the invitation. Owners may remove
 directors and make others owners; any director may leave; the last owner cannot be
 removed. Login `return_url` values are limited to paths on this site.
+
+**Association files on the web.** The root `.htaccess` routes every
+`/docs_factory/userfiles/` URL through `docs_factory/utilities/serve_userfile.php`,
+which applies the same association check before serving a file (404 for dot-files,
+directories, scripts and unestablished folders; 403 when access is denied). Servers
+without `mod_rewrite` refuse those URLs outright. Daily housekeeping deletes an
+unclaimed guest association (guest key, no members) once nothing in its folder has
+changed for `cleanup_config['guest_profile_days']` (90 in production, 0 = keep
+elsewhere); guest use refreshes `.access.json` daily so opened profiles survive.
 Image-picker and upload path requests normalize the trailing base-URL slash so
 their endpoint URLs receive the same window-context headers as other requests.
 

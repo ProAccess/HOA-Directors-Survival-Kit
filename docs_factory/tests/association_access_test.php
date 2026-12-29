@@ -71,7 +71,10 @@ try {
     check('guest key is 64 hex chars and only its hash is stored', strlen($key) === 64
         && !str_contains((string)file_get_contents("$root/GUESTA0000000001/.access.json"), $key));
     as_guest($key);
+    touch("$root/GUESTA0000000001/.access.json", time() - 5 * 86400);
     check('same guest key reloads', outcome('GUESTA0000000001') === 'guest');
+    clearstatcache();
+    check('guest use counts as activity for cleanup', filemtime("$root/GUESTA0000000001/.access.json") > time() - 60);
     as_guest(bin2hex(random_bytes(32)));
     check('other guest is denied', outcome('GUESTA0000000001') === 'denied');
     as_guest(null);

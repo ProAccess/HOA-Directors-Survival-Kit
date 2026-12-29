@@ -8,6 +8,8 @@
  *     default on developer machines (APP_ENV other than 'production').
  *   - HTML download packages in temp_package (and legacy temp) older than temp_file_max_age.
  *   - *_pre-optimized.md debug snapshots older than test_debug_file_max_age.
+ *   - Unclaimed guest associations unused for guest_profile_days (0 keeps them, the
+ *     default on developer machines).
  *   - Abandoned project-root catalog/packaging test fixtures older than 24 hours;
  *     active test locks and symbolic links are preserved.
  *   - Due publication retirements and failed-cleanup retries; active development
@@ -218,6 +220,33 @@ function housekeepingDebugSnapshots(array $roots, int $maxAgeSeconds, int $now):
     return $result;
 }
 
+/**
+ * Removes unclaimed guest associations (a guest key in .access.json, no account members)
+ * whose folder has had no activity for $days. Guest use touches .access.json daily, so this
+ * only removes profiles nobody has opened. Claimed and pre-access-control profiles are kept.
+ */
+function housekeepingGuestAssociations(string $userfilesRoot, int $days, int $now): array
+{
+    $result = ['items' => 0, 'bytes' => 0];
+    if ($days <= 0) {
+        return $result;
+    }
+    require_once __DIR__ . '/association_access.php';
+    hoaRequireAssociationAccessTable(); // Without the members table, ownership is unknown: delete nothing
+    foreach (glob(rtrim($userfilesRoot, '/') . '/*', GLOB_ONLYDIR) ?: [] as $dir) {
+        $assnId = basename($dir);
+        if (is_link($dir) || !hoaValidAssociationID($assnId)) continue;
+        $access = json_decode((string)@file_get_contents("$dir/.access.json"), true);
+        if (empty($access['guest_key_hashes']) || hoaAssociationMembers($assnId) !== []) continue;
+        if (housekeepingNewest($dir) < $now - $days * 86400) {
+            $result['bytes'] += housekeepingRemove($dir);
+            $result['items']++;
+            error_log("Housekeeping: removed unclaimed guest association $assnId after $days days unused");
+        }
+    }
+    return $result;
+}
+
 function housekeepingSize(int $bytes): string
 {
     return $bytes >= 1048576 ? round($bytes / 1048576, 1) . ' MB' : round($bytes / 1024) . ' KB';
@@ -304,13 +333,25 @@ if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
     echo "Unreferenced legacy HTML support folders: removed $legacySupport.\n";
     $snapshots = housekeepingDebugSnapshots([(string)$path_userfiles, (string)$path_authorfiles],
         (int)($settings['test_debug_file_max_age'] ?? 1800), $now);
+    $guestDays = (int)($settings['guest_profile_days'] ?? 0);
+    $guestFailed = false;
+    try {
+        $guests = housekeepingGuestAssociations((string)$path_userfiles, $guestDays, $now);
+    } catch (Throwable $e) {
+        $guests = ['items' => 0, 'bytes' => 0];
+        $guestFailed = true;
+        fwrite(STDERR, 'Guest association cleanup failed: ' . $e->getMessage() . "\n");
+    }
 
     echo $days > 0
         ? "Test-publish output older than $days days: removed {$outputs['items']} item(s), " . housekeepingSize($outputs['bytes']) . ".\n"
         : "Test-publish output is kept on this machine (test_output_days is 0).\n";
     echo "HTML download packages: removed {$packages['items']}. Debug snapshots: removed {$snapshots['items']}.\n";
-    $freed = $outputs['bytes'] + $packages['bytes'] + $snapshots['bytes'] + $fixtures['bytes'];
-    echo "Cleanup complete: " . ($outputs['items'] + $packages['items'] + $snapshots['items'] + $fixtures['items']) . " item(s) removed, "
+    echo $guestDays > 0
+        ? "Unclaimed guest profiles unused for $guestDays days: removed {$guests['items']}, " . housekeepingSize($guests['bytes']) . ".\n"
+        : "Unclaimed guest profiles are kept on this machine (guest_profile_days is 0).\n";
+    $freed = $outputs['bytes'] + $packages['bytes'] + $snapshots['bytes'] + $fixtures['bytes'] + $guests['bytes'];
+    echo "Cleanup complete: " . ($outputs['items'] + $packages['items'] + $snapshots['items'] + $fixtures['items'] + $guests['items']) . " item(s) removed, "
         . housekeepingSize($freed) . " freed.\n";
-    exit($retirements['failed'] > 0 ? 1 : 0);
+    exit($retirements['failed'] > 0 || $guestFailed ? 1 : 0);
 }

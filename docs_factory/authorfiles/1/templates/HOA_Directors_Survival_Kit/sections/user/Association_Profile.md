@@ -21,10 +21,36 @@ At the top of the form is your **ASSOCIATION ID**. It shows *(Not yet determined
 The ID is how the app finds your profile and documents:
 
 - On the same computer, your profile loads automatically when you return.
-- On another computer or browser, select **Load Profile**, enter your Association ID, and select **Load Profile** again.
-- Fellow directors or your manager can work on the same profile from their own accounts by loading it with the same ID. Everyone's saved changes go to the same profile, so agree who is editing what.
+- On another computer or browser, sign in, select **Load Profile**, then select **Load** beside your association. You can also type your Association ID and select **Load Profile**. Loading requires an account, so nobody can open your profile just by guessing the ID.
+- Fellow directors or your manager work on the same profile from their own accounts once you invite them (see *Sharing the profile with fellow directors*). Everyone's saved changes go to the same profile, so agree who is editing what.
 
 Write the ID down and share it only with your board and manager.
+
+### Trying the Kit without an account
+
+You may start and save a profile before creating an account. The profile is then tied to that one computer and browser, and it reopens there automatically. To reach it from anywhere else, sign in or create an account **on that same computer and browser**; the profile is linked to your account the moment it loads. Clearing the browser's cookies before then strands the profile, so don't put it off.
+
+A profile saved without an account and left unopened for 90 days is deleted.
+
+### Sharing the profile with fellow directors
+
+Good governance rarely rests on one person's keyboard. Each director or manager who helps with the profile should have their own account. Shared passwords make it impossible to tell who changed what, and they linger after someone leaves the board.
+
+To invite someone:
+
+1. Sign in and select **Load Profile**.
+2. Select **Directors…** beside your association.
+3. Type their e-mail address under *Invite a director by e-mail* and select **Send Invitation**.
+
+The invitation arrives by e-mail and works for 14 days. Your colleague signs in or creates an account, then selects **Accept Invitation**. After that, your association appears in their **Load Profile** list.
+
+The person who first saves the profile while signed in becomes its **Owner**. In the **Directors** dialog, owners can:
+
+- select **Make Owner** to share that role. It is wise to have at least two owners, so the profile isn't stranded when one leaves the board;
+- select **Remove** to take away a former director's access;
+- select **Cancel Invitation** to withdraw an invitation that hasn't been used.
+
+Any director can select **Leave** to remove themselves, except the only remaining owner, who must make someone else an owner first.
 
 ### Uploading your CC&Rs and Bylaws
 

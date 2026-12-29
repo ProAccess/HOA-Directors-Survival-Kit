@@ -47,4 +47,14 @@
     RewriteCond %{HTTPS} off
     RewriteCond %{HTTP:X-Forwarded-Proto} !https
     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # Association files are served only through the access check in serve_userfile.php
+    # (profiles, published documents, covers, images). Data lives on a mounted volume in
+    # production, so this rule belongs here rather than in a userfiles/.htaccess.
+    RewriteRule ^docs_factory/userfiles(/|$) docs_factory/utilities/serve_userfile.php [L]
+</IfModule>
+
+# Without mod_rewrite the access check cannot run, so refuse association files outright.
+<IfModule !mod_rewrite.c>
+    RedirectMatch 403 ^/docs_factory/userfiles(/|$)
 </IfModule>

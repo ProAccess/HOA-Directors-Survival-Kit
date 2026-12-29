@@ -28,6 +28,8 @@ On many Mac keyboards, hold the Fn key to use F9 and F11.
 | *Session Expiring Soon* | Select **Continue Working**, then save your work. |
 | *Your session has expired* | Sign in again. Changes not saved before the session ended are lost. |
 | *Profile not found* | Check the Association ID you entered in **Load Profile**. |
+| *Your account does not have access to this association's profile* | Ask a director who has access to invite you from the **Directors** dialog. |
+| *A profile for this association was started on another computer* | Use that computer, and sign in there to make the profile available anywhere. |
 | *Cannot upload: association ID unavailable* | Complete **Identification**, select **Save Profile**, then upload. |
 | *Re-upload needed* | Upload your CC&Rs and Bylaws again. |
 | *Directory Already Exists* | Select **Cancel** to keep your earlier document, or **Replace Existing** to delete it and start fresh. |
@@ -42,9 +44,9 @@ On many Mac keyboards, hold the Fn key to use F9 and F11.
 
 ### Your association's information
 
-- Profiles and documents are stored on our server under your Association ID, so you can reach them from any computer.
+- Profiles and documents are stored on our server under your Association ID. Only signed-in directors you have invited can open them; a profile saved without an account opens only on the browser that saved it.
 - Uploaded CC&Rs and Bylaws are kept for 12 months, then removed.
-- Profiles that go unused for a couple of years may be deleted.
+- Profiles saved without an account are deleted after 90 days unopened. Profiles that go unused for a couple of years may be deleted.
 - Download copies of your published documents and keep them with the association's records. The app is a workshop, not an archive.
 - To ask about your data or close your account, select **Contact**.
 

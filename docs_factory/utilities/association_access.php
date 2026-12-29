@@ -213,6 +213,11 @@ function hoaAuthorizeAssociation(string $assnId, bool $establish = false): strin
             $result = 'claimed';
         } else {
             $result = 'guest';
+            // Using the profile counts as activity, even without changes (see guest_profile_days in housekeeping).
+            $accessFile = hoaAssociationDir($assnId) . '/.access.json';
+            if ((int)@filemtime($accessFile) < time() - 86400) {
+                @touch($accessFile);
+            }
         }
     } else {
         // Saved before access control existed.
