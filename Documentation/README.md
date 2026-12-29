@@ -406,6 +406,33 @@ elements carry equivalent query parameters via `hoaRequestUrl`. Static assets an
 external URLs are not decorated. Invalid or conflicting context, obsolete callers,
 and mismatched logins are rejected visibly. These context markers are not
 permissions: existing authorization and path/write guards still apply.
+
+**Association access.** In normal mode, every request that names an association
+(`X-HOA-Association`, `hoa_assn`, `assn_ID`/`assn_id` in the query, form, or JSON
+body) must pass `docs_factory/utilities/association_access.php`, called from
+`initializeHoaRequestContext()`. Association IDs are computed from public facts,
+so they are labels, not secrets. Access is granted to members listed in the
+`association_members` table (migration 0013) and to site administrators. A guest
+may also use an association no account has claimed yet, but only from the browser
+holding its random HttpOnly `hoa_guest_key` cookie; `.access.json` in the
+association folder stores only SHA-256 hashes of guest keys. Saving a new profile
+establishes the association for the guest or signed-in user. A guest who signs in
+while holding the key becomes its owner, and the guest key stops working. A profile
+saved before access control existed is claimed by the first signed-in user to open
+it; guests are asked to sign in. Denials return HTTP 403 JSON with
+`accessDenied: true`. The check fails closed: if the table is missing, requests
+naming an association are refused until `php migrate.php apply` is run. Author mode
+is not checked here; its test profiles live in authorfiles.
+
+**Directors and invitations.** Signed-in users manage directors through
+`docs_factory/utilities/association_directors.php` (JSON POST: `mine`, `overview`,
+`invite`, `revoke`, `remove`, `make_owner`), surfaced in the profile page's Load
+Profile and Directors dialogs. Any director may invite another by e-mail; the
+single-use link expires after 14 days and only its SHA-256 hash is kept in the
+association's `.invites.json`. `pages/accept_invite.php` adds the signed-in user as
+a director when their account e-mail matches the invitation. Owners may remove
+directors and make others owners; any director may leave; the last owner cannot be
+removed. Login `return_url` values are limited to paths on this site.
 Image-picker and upload path requests normalize the trailing base-URL slash so
 their endpoint URLs receive the same window-context headers as other requests.
 

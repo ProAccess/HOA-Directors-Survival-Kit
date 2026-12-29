@@ -33,6 +33,19 @@ if (!empty($return_url) && (strpos($return_url, 'login.php') !== false || strpos
 	$return_url = '';
 }
 
+// Only return to pages on this site (an absolute same-host URL is reduced to its path), never to another site or a script URL.
+if ($return_url !== '') {
+	$returnParts = parse_url((string)$return_url);
+	if ($returnParts === false || isset($returnParts['scheme']) || isset($returnParts['host'])) {
+		$sameHost = $returnParts !== false && in_array($returnParts['scheme'] ?? '', ['http', 'https'], true)
+			&& strcasecmp($returnParts['host'] ?? '', (string)parse_url('//' . ($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST)) === 0;
+		$return_url = $sameHost ? ($returnParts['path'] ?? '/') . (isset($returnParts['query']) ? '?' . $returnParts['query'] : '') : '';
+	}
+	if (!str_starts_with($return_url, '/') || str_starts_with($return_url, '//') || str_contains($return_url, '\\')) {
+		$return_url = '';
+	}
+}
+
 $email = $login_pw = "";
 $emailErr = $login_pwErr = $loginErr = "";
 $captchaErr = "";
@@ -321,7 +334,7 @@ function protect_input($data)
 						</div>
 					<?php endif; ?>
 					<p style="text-align: center">
-						<button type="button" class="dialog-button" onclick="window.location.href='<?php echo !empty($return_url) ? htmlspecialchars($return_url) : '/pages/profiler_form.php'; ?>';" style="margin-right: 10px;">Cancel</button>
+						<button type="button" class="dialog-button" onclick="window.location.href=<?php echo htmlspecialchars(json_encode(!empty($return_url) ? $return_url : '/pages/profiler_form.php', JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP)); ?>;" style="margin-right: 10px;">Cancel</button>
 						<button class="dialog-button button-default" name="btn_send" type="submit">Log in</button>
 					</p>
 				</form>
