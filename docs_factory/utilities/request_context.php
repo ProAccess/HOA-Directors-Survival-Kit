@@ -81,6 +81,12 @@ function initializeHoaRequestContext(): void
             'publications.php',
             'save_json_profile.php', 'load_json_profile.php',
         ];
+        if (PHP_SAPI !== 'cli' && $context['mode'] === 'normal'
+            && !in_array($script, ['sync_author_mode.php', 'login.php', 'logout.php'], true)) {
+            // Author mode keeps its data in authorfiles; normal-mode association folders are guarded here.
+            require_once __DIR__ . '/association_access.php';
+            hoaEnforceAssociationAccess();
+        }
         if (PHP_SAPI !== 'cli' && in_array($script, $modeEndpoints, true)) {
             $version = $_SERVER['HTTP_X_HOA_CONTEXT'] ?? $_GET['hoa_context'] ?? '';
             if (!$context['explicit'] || $version !== '1') {

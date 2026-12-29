@@ -3568,6 +3568,15 @@ if ($localHousekeepingEnabled) {
                     startProfileAutoSave();
                     formsdata["setup"]["_section_errors"] = 0; // Mark as validated (no errors) so ignored on form validation
 
+                    // Links such as an accepted invitation can name the association to open (?open_assn=ID).
+                    const openAssnParam = new URLSearchParams(window.location.search).get('open_assn');
+                    if (openAssnParam && !isAuthorMode() && /^[A-Za-z0-9_-]{1,128}$/.test(openAssnParam)) {
+                        HOAWorkspaceStorage.setItem('assn_ID', openAssnParam);
+                        const cleanUrl = new URL(window.location.href);
+                        cleanUrl.searchParams.delete('open_assn');
+                        history.replaceState(history.state, '', cleanUrl);
+                    }
+
                     let assn_ID = loadCookie(); // Load association ID from cookie, if it exists
                     if (assn_ID && !isAuthorMode()) {
                         loadJsonProfile(assn_ID).then(success => { // Assuming loadJsonProfile is async or returns a Promise
@@ -12144,6 +12153,7 @@ if ($localHousekeepingEnabled) {
 
                             showProfileSaveSuccess(errorDiv, automatic ? 'Profile saved automatically.' : 'Profile saved successfully!', 'green');
                             HOAWorkspace.markProfileBaseline(JSON.parse(JsonData));
+                            startProfileAutoSave(); // Resumes if a denied save stopped it
                         } catch (e) {
                             msg = "Error parsing server response.";
                             console.error('saveUserProfile: JSON parse error:', e);
@@ -12151,9 +12161,18 @@ if ($localHousekeepingEnabled) {
                             if (errorDiv) errorDiv.innerHTML = msg;
                         }
                     } else {
-                        msg = "Error saving profile.";
-                        console.error('saveUserProfile: Server error:', request.responseText);
-                        if (errorDiv) errorDiv.innerHTML = msg + ' (Status: ' + request.status + ')';
+                        let failure = {};
+                        try {
+                            failure = JSON.parse(request.responseText);
+                        } catch (e) {}
+                        msg = failure.message || failure.error || ('Error saving profile. (Status: ' + request.status + ')');
+                        console.error('saveUserProfile: Server error:', request.status, msg);
+                        if (failure.accessDenied && profileAutoSaveTimerId) {
+                            clearInterval(profileAutoSaveTimerId);
+                            profileAutoSaveTimerId = null;
+                        }
+                        if (errorDiv) errorDiv.textContent = msg;
+                        if (automatic && failure.accessDenied) showAlert(msg);
                     }
                 };
                 request.onerror = function() {
@@ -12327,13 +12346,17 @@ if ($localHousekeepingEnabled) {
 
                 if (version !== normalProfileLoadVersion) return null;
                 if (!response.ok) {
+                    const failure = await response.json().catch(() => ({}));
+                    const message = failure.message || failure.error || "Profile not found.";
                     // Show error in the dialog's error message area
                     const errorDisplay = document.getElementById('loadMsg_red');
                     if (errorDisplay) {
-                        errorDisplay.innerHTML = "Profile not found.";
+                        errorDisplay.textContent = message;
+                    } else if (failure.accessDenied) {
+                        showAlert(message, 'Profile not loaded');
                     }
 
-                    throw new Error("Profile not found.");
+                    throw new Error(message);
                 }
 
                 const profileData = await response.json();
@@ -12418,6 +12441,171 @@ if ($localHousekeepingEnabled) {
             loadJsonProfile(profileID);
             // The result (true/false) isn't directly used here, errors are handled within loadJsonProfile
         };
+
+        // ---- Directors of an association (normal mode, signed in) — server: association_directors.php ----
+
+        async function hoaDirectorsRequest(payload) {
+            const response = await hoaFetch('../docs_factory/utilities/association_directors.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            let data = {};
+            try { data = await response.json(); } catch (parseError) { /* reported below */ }
+            if (!response.ok || !data.success) {
+                throw new Error(data.error || data.message || 'The request could not be completed. Please try again.');
+            }
+            return data;
+        }
+
+        function directorsButton(text, onClick, isDefault = false) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'dialog-button' + (isDefault ? ' button-default' : '');
+            button.style.margin = '2px 4px';
+            button.textContent = text;
+            button.addEventListener('click', onClick);
+            return button;
+        }
+
+        // Lists the signed-in user's associations inside the Load Profile dialog.
+        async function fillMyAssociationsList() {
+            const list = document.getElementById('myAssociationsList');
+            if (!list) return;
+            try {
+                const { associations } = await hoaDirectorsRequest({ action: 'mine' });
+                list.replaceChildren();
+                list.style.color = '';
+                if (!associations.length) {
+                    list.textContent = 'No association profiles are linked to your account yet. Save your profile while signed in, or ask a fellow director to invite you.';
+                    return;
+                }
+                const heading = document.createElement('div');
+                heading.textContent = 'Your associations:';
+                list.appendChild(heading);
+                for (const assn of associations) {
+                    const row = document.createElement('div');
+                    row.style.cssText = 'display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 2px 0';
+                    const label = document.createElement('span');
+                    label.textContent = assn.name + (assn.role === 'owner' ? ' (owner)' : '');
+                    label.title = assn.assn_id;
+                    const buttons = document.createElement('span');
+                    buttons.append(
+                        directorsButton('Directors…', () => showDirectorsDialog(assn.assn_id, assn.name)),
+                        directorsButton('Load', () => loadJsonProfile(assn.assn_id), true)
+                    );
+                    row.append(label, buttons);
+                    list.appendChild(row);
+                }
+            } catch (error) {
+                list.textContent = error.message;
+            }
+        }
+
+        function showDirectorsDialog(assnId, assnName) {
+            showDialog({
+                modal: true,
+                title: 'Directors',
+                dialogMsg: `<div id="directorsPanel">Loading…</div>`,
+                buttons: [{
+                    class: "dialog-button button-default",
+                    text: "Close",
+                    onClick: "closeDialog(event)"
+                }]
+            });
+            const panel = document.getElementById('directorsPanel');
+            panel.dataset.assnId = assnId;
+            panel.dataset.assnName = assnName || assnId;
+            runDirectorsAction({ action: 'overview' });
+        }
+
+        async function runDirectorsAction(payload, confirmText = '') {
+            const panel = document.getElementById('directorsPanel');
+            if (!panel || (confirmText && !window.confirm(confirmText))) return;
+            const status = panel.querySelector('.directors-status');
+            if (status) status.textContent = 'Working…';
+            try {
+                const data = await hoaDirectorsRequest({ ...payload, assn_ID: panel.dataset.assnId });
+                renderDirectorsPanel(panel, data, payload.action === 'invite' ? `Invitation sent to ${payload.email}.` : '');
+            } catch (error) {
+                if (status) {
+                    status.style.color = 'red';
+                    status.textContent = error.message;
+                } else {
+                    panel.textContent = error.message;
+                }
+            }
+        }
+
+        function renderDirectorsPanel(panel, data, notice) {
+            panel.replaceChildren();
+            const intro = document.createElement('p');
+            if (!data.role) {
+                intro.textContent = `You are no longer a director of ${panel.dataset.assnName}.`;
+                panel.appendChild(intro);
+                return;
+            }
+            const canManage = data.role === 'owner' || data.role === 'admin';
+            const ownerCount = data.members.filter(member => member.role === 'owner').length;
+            intro.textContent = `Directors who can load and update the profile for ${panel.dataset.assnName}. Each director signs in with their own account.`;
+            panel.appendChild(intro);
+
+            const table = document.createElement('table');
+            table.style.cssText = 'width: 100%; margin-bottom: 1em';
+            for (const member of data.members) {
+                const row = table.insertRow();
+                row.insertCell().textContent = (member.name || member.email) + (member.you ? ' (you)' : '');
+                row.cells[0].title = member.email;
+                row.insertCell().textContent = member.role === 'owner' ? 'Owner' : 'Director';
+                const actions = row.insertCell();
+                actions.style.textAlign = 'right';
+                if (canManage && member.role !== 'owner') {
+                    actions.appendChild(directorsButton('Make Owner', () => runDirectorsAction({ action: 'make_owner', uid: member.uid },
+                        `Make ${member.name || member.email} an owner? Owners can remove directors and make others owners.`)));
+                }
+                if (member.you && !(member.role === 'owner' && ownerCount === 1)) {
+                    actions.appendChild(directorsButton('Leave', () => runDirectorsAction({ action: 'remove', uid: member.uid },
+                        `Leave ${panel.dataset.assnName}? You will no longer be able to load its profile unless you are invited again.`)));
+                } else if (canManage && !member.you) {
+                    actions.appendChild(directorsButton('Remove', () => runDirectorsAction({ action: 'remove', uid: member.uid },
+                        `Remove ${member.name || member.email}? They will no longer be able to load this profile.`)));
+                }
+            }
+            for (const invite of data.invites) {
+                const row = table.insertRow();
+                row.style.color = '#888';
+                row.insertCell().textContent = invite.email;
+                row.insertCell().textContent = 'Invited until ' + new Date(invite.expires_at * 1000).toLocaleDateString();
+                row.insertCell().appendChild(directorsButton('Cancel Invitation', () => runDirectorsAction({ action: 'revoke', email: invite.email })));
+                row.cells[2].style.textAlign = 'right';
+            }
+            panel.appendChild(table);
+
+            if (data.role !== 'admin') {
+                const form = document.createElement('form');
+                const label = document.createElement('label');
+                label.textContent = 'Invite a director by e-mail: ';
+                const email = document.createElement('input');
+                email.type = 'email';
+                email.required = true;
+                email.size = 28;
+                email.placeholder = 'name@example.com';
+                label.appendChild(email);
+                const send = directorsButton('Send Invitation', () => {}, true);
+                send.type = 'submit';
+                form.append(label, send);
+                form.addEventListener('submit', event => {
+                    event.preventDefault();
+                    runDirectorsAction({ action: 'invite', email: email.value.trim() });
+                });
+                panel.appendChild(form);
+            }
+            const status = document.createElement('div');
+            status.className = 'directors-status';
+            status.style.cssText = 'margin-top: 0.5em; color: green';
+            status.textContent = notice;
+            panel.appendChild(status);
+        }
 
         function assignFields(data) { // Assign field values from loaded json file
             console.log('assignFields: Starting to assign fields from loaded data');
@@ -13648,16 +13836,34 @@ if ($localHousekeepingEnabled) {
                 // Author mode: Show profile selection dialog with dropdown
                 console.log('showIDdialog: Calling showTestProfileDialog');
                 showTestProfileDialog();
+            } else if (String(window.HOA_WORKSPACE_BOOTSTRAP?.account || 'guest') === 'guest') {
+                // Loading a profile by ID requires an account; a guest's own profile still reloads automatically on this device.
+                showDialog({
+                    modal: true,
+                    title: "Sign In to Load a Profile",
+                    dialogMsg: `<p>Profiles you save on this computer reload automatically when you return, with no account needed.</p>
+                    <p>To load your association's profile on another computer, or to share it with fellow directors, please <strong>sign in</strong> (or register; it's free). Once you're signed in, profiles you save are linked to your account so you can open them from anywhere.</p>`,
+                    buttons: [{
+                            class: "dialog-button",
+                            text: "Cancel",
+                            onClick: "closeDialog(event)"
+                        },
+                        {
+                            class: "dialog-button button-default",
+                            text: "Sign In",
+                            onClick: "window.location.href = '/pages/login.php?return_url=' + encodeURIComponent('/pages/profiler_form.php')"
+                        }
+                    ]
+                })
             } else {
-                console.log('showIDdialog: Showing normal association ID dialog');
                 // Normal mode: Show association ID input dialog
                 showDialog({
                     modal: true,
                     title: "Load Association\'s Profile",
-                    dialogMsg: `<p>If you already have entered information for your association's profile and saved it using the <em>Save Profile</em> button, it should be loaded automatically whenever you revisit this page. That's because your association's ID code, created from information you enter, is saved into a <em>cookie</em> on your computer or mobile device to enable such automatic loading.</p>
-                    <p>But if you open this page from another device (without the cookie) your profile cannot be loaded automatically. However, you may still load it by entering your association's ID number here. <span style="color: #888">(Note, if you haven't accessed this page in the past couple of years, it may be deleted and you'll have to enter profile information again.)</span></p>
-                    <form id="profile-form">
-                        <label for="assn-id">Enter Association ID:</label>
+                    dialogMsg: `<p>Your association's profile loads automatically when you return to this page. To open a different one, choose it below or enter its Association ID.</p>
+                    <div id="myAssociationsList" style="margin-bottom: 1em; color: #888">Looking up your associations…</div>
+                    <form id="profile-form" onsubmit="event.preventDefault(); loadProfile()">
+                        <label for="profileID">Or enter Association ID:</label>
                         <input type="text" id="profileID" name="profileID"><br>
                         <label for="loadMsg"></label>
                         <text id="loadMsg_red" name="loadMsg_red" style="color:red"></text>
@@ -13675,6 +13881,7 @@ if ($localHousekeepingEnabled) {
                         }
                     ]
                 })
+                fillMyAssociationsList();
             }
         }
 

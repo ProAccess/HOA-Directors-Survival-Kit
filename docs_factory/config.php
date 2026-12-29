@@ -1367,6 +1367,7 @@ $publish_config = [
         'test_output_extensions' => ['html', 'pdf', 'docx', 'tex'], // Output files at the top of a template folder, plus its *_files/ assets
         'temp_file_max_age' => 60 * 60 * 24,  // Seconds to keep HTML download packages (documents/temp/html_pkg_*)
         'test_debug_file_max_age' => 60 * 30, // Seconds to keep *_pre-optimized.md debug snapshots
+        'guest_profile_days' => APP_ENV === 'production' ? 90 : 0, // Days an unclaimed guest association may sit unused before removal (0 = forever)
         'auto_cleanup_enabled' => true,     // Remove conversion intermediates (temporary input, .tex) after each conversion
         'preserve_debug_files' => false,     // Keep conversion intermediates when $debug = true
     ],

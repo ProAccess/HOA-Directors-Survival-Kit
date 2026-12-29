@@ -26,6 +26,8 @@ A current version of Chrome, Edge, Firefox or Safari works best. **Allow pop-up 
 
 ### Getting an account and signing in
 
+You can try the Kit and save a profile without an account; *Trying the Kit without an account* in *Your Association Profile* explains the limits. An account lets you load your profile from any computer and work on it with fellow directors.
+
 Select **Login/New account** at the top of the page.
 
 - **New to the Kit?** Under *Need an Account?*, select **Request New Account**. Enter your name, e-mail address, position, organization and a password of at least eight characters, then select **Register**. You are signed in right away. Leave *Enable Author Mode?* unchecked; it is for template authors.

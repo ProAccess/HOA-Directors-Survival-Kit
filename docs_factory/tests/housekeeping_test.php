@@ -178,8 +178,41 @@ try {
         $check(str_contains($error->getMessage(), 'Cannot open test fixture lock') && is_dir($invalidLock),
             'invalid lock fails explicitly without deleting the fixture');
     }
+    require_once 'docs_factory/utilities/association_access.php';
+    $guestRoot = "$sandbox/guestfiles";
+    $guestMembers = ['GUESTMEMBER00001' => [['uid' => 4, 'role' => 'owner']]];
+    $guestTableReady = true;
+    hoaUseAssociationStore(['root' => $guestRoot, 'ready' => function () use (&$guestTableReady): bool { return $guestTableReady; },
+        'members' => fn(string $id): array => $guestMembers[$id] ?? []]);
+    $guestFolder = static function (string $id, int $daysOld, bool $guestKey = true) use ($guestRoot, $make, $age): string {
+        $dir = "$guestRoot/$id";
+        $make("$dir/Profile_$id.json", $age($daysOld), '{}');
+        if ($guestKey) $make("$dir/.access.json", $age($daysOld), '{"guest_key_hashes":["abc"]}');
+        touch($dir, $age($daysOld));
+        return $dir;
+    };
+    $staleGuest = $guestFolder('GUESTSTALE000001', 100);
+    $recentGuest = $guestFolder('GUESTRECENT00001', 30);
+    $claimed = $guestFolder('GUESTMEMBER00001', 100);
+    $legacy = $guestFolder('LEGACYPROFILE001', 400, false);
+    $check(housekeepingGuestAssociations($guestRoot, 0, $now)['items'] === 0 && is_dir($staleGuest),
+        'guest cleanup does nothing when guest_profile_days is 0');
+    $guestTableReady = false;
+    try {
+        housekeepingGuestAssociations($guestRoot, 90, $now);
+        $check(false, 'guest cleanup refuses to run without the members table');
+    } catch (HoaAssociationAccessDenied) {
+        $check(is_dir($staleGuest), 'guest cleanup refuses to run without the members table');
+    }
+    $guestTableReady = true;
+    $guests = housekeepingGuestAssociations($guestRoot, 90, $now);
+    $check($guests['items'] === 1 && !is_dir($staleGuest) && is_dir($recentGuest) && is_dir($claimed) && is_dir($legacy),
+        'only unclaimed guest associations unused past the limit are removed');
+
     require 'docs_factory/config.php';
 
+    $check(($publish_config['cleanup_config']['guest_profile_days'] ?? null) === (APP_ENV === 'production' ? 90 : 0),
+        'guest profiles are kept 90 days in production and indefinitely elsewhere');
     $check(($publish_config['cleanup_config']['test_output_days'] ?? null) === (APP_ENV === 'production' ? 60 : 0),
         'limit is 60 days in production and 0 elsewhere');
 } finally {
