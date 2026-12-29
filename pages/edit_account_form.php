@@ -14,6 +14,7 @@ include_once("../hoa_kit_db.php");
 include_once("../docs_factory/utilities/secure.php"); // Include security functions
 include_once("../docs_factory/utilities/turnstile.php"); // Turnstile verification helpers
 include_once("../docs_factory/utilities/email.php"); // send_app_email() helper
+require_once("../docs_factory/utilities/password_reset.php"); // Reset links for duplicate registrations
 require_once("../vendor/autoload.php");
 
 use HOAKit\Db;
@@ -216,14 +217,11 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") { // If form submitted
         if ($existing_user) {
             // User already exists - log details and send reset email
             error_log("Registration: Blocked duplicate registration attempt for '$login_email' (uid=" . $existing_user['uid'] . ")");
-            $reset_link = "https://" . $_SERVER['SERVER_NAME'] . "/pages/reset_password.php";
-            $subject = "Account Confirmation";
-            $message = "Someone has requested either to open an account or to reset a password related to an account using this e-mail address: " . $login_email . " If this was you, please click here to confirm your account and reset your password: " . $reset_link . " Otherwise, you need not take any action.";
-            $headers = "From: " . $noreply_email;
-            $confirmationSent = send_app_email($login_email, $subject, $message, $headers);
-            $_SESSION['sMsg'] = $confirmationSent
-                ? "An account already exists for that e-mail address. A confirmation email has been accepted for delivery. Please check your email and follow the instructions to reset your password."
-                : "An account already exists for that e-mail address, but we could not send the confirmation email. Please try password recovery later or contact support.";
+            $resetStatus = send_password_reset_email($login_email,
+                "Someone tried to open a new account with this e-mail address, which already has an account.");
+            $_SESSION['sMsg'] = $resetStatus === 'failed'
+                ? "An account already exists for that e-mail address, but we could not send the confirmation email. Please try password recovery later or contact support."
+                : "An account already exists for that e-mail address. We have sent it a link for choosing a new password. Please check your e-mail.";
         } else if (empty($password1_err) && empty($password2_err) && empty($captcha_err)) {
             // Create new user account
             $hash = genHash($password1, $login_email);

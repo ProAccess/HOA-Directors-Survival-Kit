@@ -87,10 +87,10 @@ namespace {
     $root = dirname(__DIR__, 2);
     $guides = documentationGuides();
     foreach ($guides as $guide) {
-        $file = $root . '/docs_factory/Documentation/Downloads/' . $guide['file'];
+        $file = $root . '/Documentation/Downloads/' . $guide['file'];
         $check(is_file($file) && file_get_contents($file, false, null, 0, 5) === '%PDF-', $guide['label'] . ' has a downloadable PDF');
     }
-    $check(is_file($root . '/docs_factory/Documentation/Downloads/.htaccess'), 'downloads folder includes direct-access protection');
+    $check(is_file($root . '/Documentation/Downloads/.htaccess'), 'downloads folder includes direct-access protection');
     $legacy = ['pub_author_ID' => 1, 'pub_template_folder' => 'HOA_Directors_Survival_Kit',
         'pub_publication_key' => 'old-key', 'pub_filename' => 'Authors Guide.md'];
     $check(isDocumentationGuideCatalogEntry($legacy), 'old guide catalog entries are excluded by filename');
@@ -139,7 +139,7 @@ namespace {
         $check($status === 'HTTP ' . $expected && ($expected !== 200 || str_starts_with($body, '%PDF-')),
             "$role requesting $guide receives HTTP $expected");
         if ($expected === 200) {
-            $downloadFile = $root . '/docs_factory/Documentation/Downloads/' . $guides[$guide]['file'];
+            $downloadFile = $root . '/Documentation/Downloads/' . $guides[$guide]['file'];
             $check(hash('sha256', $body) === hash_file('sha256', $downloadFile),
                 "$role receives the $guide PDF from Downloads");
         }

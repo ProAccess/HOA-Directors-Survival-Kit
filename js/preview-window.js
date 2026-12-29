@@ -40,7 +40,7 @@
                 preview.document.title = 'Preparing preview';
                 const status = preview.document.createElement('div');
                 status.setAttribute('role', 'status');
-                status.style.cssText = 'display:flex;align-items:center;gap:10px;font:16px sans-serif;padding:20px;white-space:nowrap;';
+                status.style.cssText = `display:flex;align-items:center;gap:10px;font:16px sans-serif;padding:20px;white-space:${compact ? 'nowrap' : 'normal'};`;
                 const spinner = preview.document.createElement('img');
                 spinner.src = global.HOA_CONFIG.url_path_kit_images + 'processing.gif';
                 spinner.width = 24;

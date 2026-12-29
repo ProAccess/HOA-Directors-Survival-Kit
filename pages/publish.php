@@ -3435,7 +3435,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                             <button class="dialog-button" style="padding: 4px; font-size: 12px; width: 100%; box-sizing: border-box; margin: 0 0 8px 0; display: block;"
                                     onclick="viewAttorneyReport('${pubName}', getSelectedRootMdFileForTemplate('${pubName}', '${rootMdFile}'))"
                                     title="Screen the selected profile's governing documents for potential issues to discuss with the association's attorney.">
-                                Attorney Report
+                                Report For Attorney
                             </button>
                             ${CURRENT_USER_IS_ADMIN ? `
                             <button class="dialog-button author-mode-text" style="padding: 4px; font-size: 12px; width: 100%; box-sizing: border-box; margin: 0 0 8px 0; display: block;"
@@ -4979,8 +4979,8 @@ if (empty($_SESSION['author_catalog_csrf'])) {
         let statusTimerHandle = null;
         let statusStartedAt = null;
         let statusBaseMessage = '';
-        let statusActionHtml = '';
         let statusActive = true;
+        let processingRun = null;
         const updatePubDocStatus = (message) => {
             if (!templateRowId) return;
             showProcessingStatusInTemplateRow(
@@ -4997,22 +4997,23 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             }
             statusStartedAt = null;
             statusBaseMessage = '';
-            statusActionHtml = '';
             if (window._publishStartTimedStatus === startTimedStatus) {
                 delete window._publishStartTimedStatus;
             }
         };
-        const startTimedStatus = (baseMessage, actionHtml = '') => {
+        const startTimedStatus = (baseMessage) => {
             if (!statusActive) return;
             statusBaseMessage = baseMessage;
-            statusActionHtml = actionHtml;
             if (statusStartedAt === null) {
                 statusStartedAt = Date.now();
             }
             const updateElapsedStatus = () => {
                 if (!statusActive) return;
                 const elapsedSecs = Math.max(0, Math.floor((Date.now() - statusStartedAt) / 1000));
-                updatePubDocStatus(`${statusBaseMessage} (${elapsedSecs}s)${statusActionHtml}`);
+                const timeNote = processingRun ? HOAProcessingTime.note(processingRun) : '';
+                const step = `${statusBaseMessage} (${elapsedSecs}s)`;
+                // The preview window copies this as plain text, so the two lines need a space between them.
+                updatePubDocStatus(timeNote ? `<span style="font-weight: 600;">${escapeHtml(timeNote)}</span> <br><span style="font-size: 0.92em;">${step}</span>` : step);
             };
             updateElapsedStatus();
             if (statusTimerHandle) {
@@ -5102,6 +5103,19 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     const assemblyCache = await requestPublicationAssemblyCache(
                         selectedPublication.markdownFile, legalOptimizationEnabledForGeneration, preparationState, null, governingIntegrationEnabled
                     );
+                    processingRun = HOAProcessingTime.begin({
+                        url: FILE_UTILS_URL,
+                        kind: 'publish',
+                        entry: selectedPublication.markdownFile,
+                        format: selectedPublication.format,
+                        state: fields.state_abbr?.value,
+                        options: [
+                            'test',
+                            assemblyCache.cacheHit ? 'reused' : '',
+                            legalOptimizationEnabledForGeneration ? 'law' : '',
+                            governingIntegrationEnabled ? 'documents' : ''
+                        ].filter(Boolean)
+                    });
                     // Load template content (or use pre-processed content from validation)
                     let templateContent;
                     if (assemblyCache.cacheHit) {
@@ -5145,6 +5159,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                             selectedProfile: selectedProfile,
                             aiEnhanceEnabled: legalOptimizationEnabledForGeneration,
                             governingIntegrationEnabled: governingIntegrationEnabled,
+                            attorneyReviewNotice: publicationRow?.dataset.allowAiEnhancement === 'true',
                             onGoverningProgress: startTimedStatus,
                             validationMode: true, // Always do validation first
                             skipPreValidation: !!preProcessedContent // Avoid duplicate base-template validation when already validated above
@@ -5227,6 +5242,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 
                         if (convertResult.success) {
                             console.log("🎉 Template conversion successful - proceeding with preview setup");
+                            HOAProcessingTime.end(processingRun, true);
                             stopTimedStatus();
                             updatePubDocStatus('Preparing preview...');
                             await addDocumentPreviewForAuthorMode(convertResult, selectedPublication, errMsgEl, isTemplateSpecificCall, previewWindow);
@@ -5278,6 +5294,13 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             errMsgEl.innerHTML = ""; // Clear previous messages
             console.log(`🚀 PUBDOC STEP 3: Processing publication: ${selectedPublication.name}`);
             console.log(`🚀 PUBDOC STEP 3: Is template-specific call: ${isTemplateSpecificCall}`);
+            processingRun = HOAProcessingTime.begin({
+                url: FILE_UTILS_URL,
+                kind: 'publish',
+                entry: selectedPublication.markdownFile,
+                format: selectedPublication.format,
+                state: fields.state_abbr?.value
+            });
             startTimedStatus(`Converting to ${String(selectedPublication.format || '').toUpperCase()}...`);
 
             try {
@@ -5294,6 +5317,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     throw new Error(result.message || `Error publishing ${selectedPublication.name}.`);
                 } else {
                     // SUCCESS: Conversion passed
+                    HOAProcessingTime.end(processingRun, true);
                     const currentMode = getCurrentModeForStorage();
                     if (currentMode === 'author') {
                         // Author mode: Show success message and enable Package & Publish tab, but defer packaging
@@ -5344,6 +5368,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             }
             throw error;
         } finally {
+            HOAProcessingTime.end(processingRun);
             stopTimedStatus();
         }
     } // End of pubDoc function
@@ -11895,7 +11920,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     </label>
                     <label for="modal_allowAiEnhancement" style="font-size:0.85em; font-weight:600;"
                            data-toggle="tooltip" data-placement="top"
-                           title="(Normally checked)—Allow AI enhancement for legal topics. If unsure, leave checked.">
+                           title="(Normally checked)—Allow AI enhancement for legal topics. New documents then begin with a page asking for attorney review. If unsure, leave checked.">
                         <input type="checkbox" id="modal_allowAiEnhancement">
                         AI Enhancement
                     </label>
@@ -17031,110 +17056,329 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             showAlert({ title: 'Select a Profile', message: 'Select and save the profile for this report first.' });
             return;
         }
-        try {
+        const selectionChanged = () => {
+            if (isCurrentlyInAuthorMode() === authorMode
+                && (authorMode ? getSelectedTestProfile()?.filename === profile.filename : fields?.assn_ID?.value === assnId)
+                && getSelectedRootMdFileForTemplate(pubName, selectedDocument) === selectedDocument) return false;
+            showAlert({ title: 'Selection Changed', message: 'Select the document and profile again to view the report.' });
+            return true;
+        };
+        const loadReport = async () => {
             const data = new FormData();
             data.append('action', 'getAttorneyGoverningReport');
             data.append('assn_ID', assnId);
             const response = await hoaFetch(FILE_UTILS_URL, { method: 'POST', body: data });
-            const result = await response.json();
-            if (isCurrentlyInAuthorMode() !== authorMode
-                || (authorMode ? getSelectedTestProfile()?.filename !== profile.filename : fields?.assn_ID?.value !== assnId)
-                || getSelectedRootMdFileForTemplate(pubName, selectedDocument) !== selectedDocument) {
-                showAlert({ title: 'Selection Changed', message: 'Select the document and profile again to view the report.' });
-                return;
+            const report = await response.json();
+            return { ok: response.ok && report.success, report };
+        };
+        try {
+            let { ok, report: result } = await loadReport();
+            if (selectionChanged()) return;
+            if (!ok) throw new Error(result.error || 'The screening could not be completed.');
+            const pending = (result.advisory?.can_run ? result.advisory.groups : []).filter(group => !group.reviewed_at);
+            let advisoryProblem = '';
+            if (pending.length) {
+                const choice = await requestAttorneyAdvisoryChoice(result, pending);
+                if (choice === 'cancel' || selectionChanged()) return;
+                if (choice === 'run') {
+                    const outcome = await runAttorneyAdvisory(assnId, pending);
+                    if (selectionChanged()) return;
+                    if (outcome.stopped) {
+                        showAlert({ title: 'Check Stopped', message: 'Finished parts were saved. Select Report For Attorney again to continue.' });
+                        return;
+                    }
+                    advisoryProblem = outcome.problem;
+                    ({ ok, report: result } = await loadReport());
+                    if (selectionChanged()) return;
+                    if (!ok) throw new Error(result.error || 'The report could not be loaded.');
+                }
             }
-            if (!response.ok || !result.success) throw new Error(result.error || 'The screening could not be completed.');
             if (!Array.isArray(result.analyzed_documents) || !Array.isArray(result.unavailable_documents)
                 || !Array.isArray(result.defects) || result.files_analyzed !== result.analyzed_documents.length
                 || !Array.isArray(result.topics_compared) || !Array.isArray(result.topics_missing)
                 || !Number.isInteger(result.topics_available)
-                || typeof result.pattern_screening !== 'boolean'
                 || typeof result.jurisdiction !== 'string' || !result.jurisdiction
                 || typeof result.generated_at !== 'string' || !result.generated_at) {
                 throw new Error('The screening returned an incomplete report.');
             }
-            const safe = value => String(value ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
+            const safe = value => String(value ?? '').replace(/&(?=#?\w+;)/g, '&amp;').replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;').replace(/[\r\n]+/g, ' ').replace(/([\\`*_{}\[\]#])/g, '\\$1');
-            const analyzed = result.analyzed_documents;
-            const unavailable = result.unavailable_documents;
-            const severityOrder = { high: 3, medium: 2, low: 1 };
-            const defects = [...result.defects].sort((a, b) =>
-                (severityOrder[String(b.severity || '').toLowerCase()] || 0)
-                - (severityOrder[String(a.severity || '').toLowerCase()] || 0));
-            const lines = [
-                '# Attorney Report: Potential Governing-Document Issues',
-                '',
-                `- Selected draft: ${safe(selectedDocument || pubName)}`,
-                `- Profile: ${safe(assnId)}${authorMode ? ' (author test profile)' : ''}`,
-                `- Report date: ${safe(result.generated_at)}`,
-                `- Jurisdiction: ${safe(result.jurisdiction)}`,
-                `- Documents with current extracted text: ${analyzed.length ? analyzed.map(safe).join(', ') : 'None'}`,
-                `- Documents without current extracted text: ${unavailable.length ? unavailable.map(safe).join(', ') : 'None identified'}`,
-                `- State-specific Adaptive Topics with saved results: ${result.topics_compared.length} of ${result.topics_available}`,
-                `- Additional California pattern screening: ${result.pattern_screening ? 'Yes' : 'No'}`,
-                '',
-                'This preliminary report is not a legal opinion, a comprehensive statutory comparison, or a review of the selected draft. It does not compare the CC&Rs with the Bylaws. Saved results use AI and state-specific Adaptive Topic guidance, not the full statutes; they may cover only selected passages of the documents and may not evaluate every profile-dependent condition. Older results marked unverified do not establish that the conflict analysis succeeded. The guidance and its cited authorities may have changed. Severity labels on pattern findings reflect preset rules, not verified legal conclusions. Check every source, quotation, finding, and current law with the association attorney.',
-                '',
-                '## State-specific topics with saved results',
-                ''
-            ];
-            if (result.topics_compared.length) {
-                result.topics_compared.forEach(item => {
-                    lines.push(`- ${safe(item.topic)} — ${safe(item.date)} (${item.outcome === 'recorded' ? 'conflict result recorded' : 'outcome unverified'})`);
-                    if (Array.isArray(item.authorities) && item.authorities.length) {
-                        item.authorities.forEach(source => lines.push(
-                            `  - Related source to verify: ${safe(source.citation)}; ${safe(source.url)}; last checked ${safe(source.verified_at)}`));
-                    } else {
-                        lines.push('  - No verified source reference is available in this topic’s metadata.');
-                    }
-                });
-            } else {
-                const preparation = authorMode
-                    ? 'Test Publish with CC&Rs/Bylaws integration enabled'
-                    : 'Create the document with AI Enhance enabled';
-                lines.push(`No current saved comparisons are available. ${preparation} to prepare comparisons; unavailable or changed documents must first be processed again.`);
-            }
-            if (result.topics_missing.length) {
-                lines.push('', `Topics without a usable saved result: ${result.topics_missing.map(safe).join(', ')}`);
-            } else if (!result.topics_available) {
-                lines.push('', 'No state-specific Adaptive Topics are available for this profile.');
-            }
-            lines.push(
-                '',
-                '## Potential issues for attorney review',
-                ''
-            );
-            if (!analyzed.length) {
-                lines.push('No governing documents could be screened. Upload and process the governing documents before relying on this report.');
-            } else if (!defects.length) {
-                lines.push('No potential issues are shown. This does not establish that the documents comply with the law or that all topics were compared.');
-            } else {
-                defects.forEach((defect, index) => {
-                    const severity = ['high', 'medium', 'low'].includes(String(defect.severity || '').toLowerCase())
-                        ? String(defect.severity).toUpperCase() : 'UNCLASSIFIED';
-                    lines.push(`${index + 1}. **[${severity}] ${safe(defect.category || 'Potential issue')}**`,
-                        `   - Document: ${safe(defect.document || 'Unknown')}`,
-                        `   - Governing reference: ${safe(defect.governing_reference || (defect.source_page ? 'Page ' + defect.source_page : 'Not identified'))}`,
-                        `   - Statute reference to verify: ${safe(defect.statute_reference || 'Not identified')}`,
-                        `   - Text to verify: ${safe(defect.matched_text || 'Not available')}`,
-                        `   - Explanation: ${safe(defect.recommendation || 'Ask the attorney to review this item.')}`,
-                        ...(defect.comparison_date ? [`   - Comparison date: ${safe(defect.comparison_date)}`] : []), '');
-                });
-            }
+            const context = {
+                draft: selectedDocument || pubName,
+                profile: `${assnId}${authorMode ? ' (author test profile)' : ''}`,
+                problem: advisoryProblem,
+                authorMode
+            };
+            const lines = (result.advisory?.groups || []).some(group => group.reviewed_at)
+                ? attorneyAdvisoryLines(result, safe, context) : attorneyComparisonLines(result, safe, context);
             const content = lines.join('\n');
             const reportUrl = URL.createObjectURL(new Blob([content], { type: 'text/markdown;charset=utf-8' }));
             showDialog({
                 modal: true,
-                title: `Attorney Report — ${escapeHtml(pubName)}`,
-                dialogMsg: `<p><a href="${reportUrl}" download="Attorney_Report.md">Download report (.md)</a></p><pre style="white-space: pre-wrap; word-break: break-word; max-height: 65vh; overflow-y: auto; font-size: 12px;">${escapeHtml(content)}</pre>`,
+                title: `Report For Attorney — ${escapeHtml(pubName)}`,
+                dialogMsg: `<p><a href="${reportUrl}" download="Report_For_Attorney.md">Download report (.md)</a></p><pre style="white-space: pre-wrap; word-break: break-word; max-height: 65vh; overflow-y: auto; font-size: 12px;">${escapeHtml(content)}</pre>`,
                 width: 'min(92vw, 900px)',
-                onClose: () => URL.revokeObjectURL(reportUrl),
-                buttons: [{ text: 'Close', class: 'btn btn-secondary', onclick: 'closeDialog(event)' }]
+                onClose: () => {
+                    URL.revokeObjectURL(reportUrl);
+                    HOAReportPrint.prepare(null);
+                },
+                buttons: [
+                    { text: 'Print Report', class: 'btn btn-primary', onclick: 'printAttorneyReport()' },
+                    { text: 'Close', class: 'btn btn-secondary', onclick: 'closeDialog(event)' }
+                ]
             });
+            HOAReportPrint.prepare({ title: `Report For Attorney - ${pubName}`, markdown: content });
         } catch (error) {
             console.error('Error loading attorney report:', error);
-            showAlert({ title: 'Attorney Report Unavailable', message: error.message });
+            showAlert({ title: 'Report For Attorney Unavailable', message: error.message });
         }
+    }
+
+    function printAttorneyReport() {
+        if (!HOAReportPrint.print()) {
+            showAlert({ title: 'Print Window Blocked', message: 'Allow pop-ups for this site, then select Print Report again.' });
+        }
+    }
+
+    /** The report from saved Adaptive Topic comparisons, used where no statute check is available or saved. */
+    function attorneyComparisonLines(result, safe, context) {
+        const analyzed = result.analyzed_documents;
+        const unavailable = result.unavailable_documents;
+        const defects = result.defects;
+        const lines = [
+            '# Report For Attorney: Potential Governing-Document Issues',
+            '',
+            `- Selected draft: ${safe(context.draft)}`,
+            `- Profile: ${safe(context.profile)}`,
+            `- Report date: ${safe(formatLocalDateTime(result.generated_at))}`,
+            `- Jurisdiction: ${safe(result.jurisdiction)}`,
+            `- Documents with current extracted text: ${analyzed.length ? analyzed.map(safe).join(', ') : 'None'}`,
+            `- Documents without current extracted text: ${unavailable.length ? unavailable.map(safe).join(', ') : 'None identified'}`,
+            `- State-specific Adaptive Topics with saved results: ${result.topics_compared.length} of ${result.topics_available}`,
+            '',
+            'This preliminary report is not a legal opinion, a comprehensive statutory comparison, or a review of the selected draft. It does not compare the CC&Rs with the Bylaws. Saved results use AI and state-specific Adaptive Topic guidance, not the full statutes; they may cover only selected passages of the documents and may not evaluate every profile-dependent condition. Older results marked unverified do not establish that the conflict analysis succeeded. The guidance and its cited authorities may have changed. Check every source, quotation, finding, and current law with the association attorney.',
+            '',
+            ...(result.advisory ? [`**The full statute check has not been completed.** ${result.advisory.can_run
+                ? safe(context.problem || 'Select Report For Attorney again to run it.')
+                : 'Upload and process every governing document first, then select Report For Attorney again.'}`, ''] : []),
+            '## State-specific topics with saved results',
+            ''
+        ];
+        if (result.topics_compared.length) {
+            result.topics_compared.forEach(item => {
+                lines.push(`- ${safe(item.topic)} — ${safe(formatLocalDateTime(item.date))} (${item.outcome === 'recorded' ? 'conflict result recorded' : 'outcome unverified'})`);
+                if (Array.isArray(item.authorities) && item.authorities.length) {
+                    item.authorities.forEach(source => lines.push(
+                        `  - Related source to verify: ${safe(source.citation)}; ${safe(source.url)}; last checked ${safe(formatLocalDateTime(source.verified_at))}`));
+                } else {
+                    lines.push('  - No verified source reference is available in this topic’s metadata.');
+                }
+            });
+        } else {
+            const preparation = context.authorMode
+                ? 'Test Publish with CC&Rs/Bylaws integration enabled'
+                : 'Create the document with AI Enhance enabled';
+            lines.push(`No current saved comparisons are available. ${preparation} to prepare comparisons; unavailable or changed documents must first be processed again.`);
+        }
+        if (result.topics_missing.length) {
+            lines.push('', `Topics without a usable saved result: ${result.topics_missing.map(safe).join(', ')}`);
+        } else if (!result.topics_available) {
+            lines.push('', 'No state-specific Adaptive Topics are available for this profile.');
+        }
+        lines.push(
+            '',
+            '## Potential issues for attorney review',
+            ''
+        );
+        if (!analyzed.length) {
+            lines.push('No governing documents could be screened. Upload and process the governing documents before relying on this report.');
+        } else if (!defects.length) {
+            lines.push('No potential issues are shown. This does not establish that the documents comply with the law or that all topics were compared.');
+        } else {
+            defects.forEach((defect, index) => {
+                lines.push(`${index + 1}. **${safe(defect.category || 'Potential issue')}**`,
+                    `   - Document: ${safe(defect.document || 'Unknown')}`,
+                    `   - From the association’s document (verify): ${safe(defect.matched_text || 'Not available')}`,
+                    `   - Statute to check (not quoted here): ${safe(defect.statute_reference || 'Not identified')}`,
+                    `   - Comment, not statute text: ${safe(defect.recommendation || 'Ask the attorney to review this item.')}`,
+                    ...(defect.comparison_date ? [`   - Comparison date: ${safe(formatLocalDateTime(defect.comparison_date))}`] : []), '');
+            });
+        }
+        return lines;
+    }
+
+    /** Asks before sending complete governing documents to the AI provider. Resolves to 'run', 'skip' or 'cancel'. */
+    function requestAttorneyAdvisoryChoice(report, pending) {
+        const documents = report.analyzed_documents.map(name => `<li>${escapeHtml(name)}</li>`).join('');
+        const partial = pending.length < report.advisory.groups.length;
+        const minutes = HOAProcessingTime.duration(pending.reduce((sum, group) => sum + group.expected_seconds, 0));
+        return new Promise(resolve => {
+            window._attorneyAdvisoryChoice = null;
+            showDialog({
+                title: 'Check Your Governing Documents?',
+                dialogMsg: `
+                    <p>This check compares your complete governing documents with ${escapeHtml(report.jurisdiction)} statutes and lists possible conflicts for your attorney.</p>
+                    <p><strong>It sends the full text of these documents to our AI provider, ${escapeHtml(report.advisory.provider)}:</strong></p>
+                    <ul>${documents}</ul>
+                    <p>${partial ? `${pending.length} of ${report.advisory.groups.length} parts remain, which takes ${minutes}.` : `It takes ${minutes}.`} Keep this page open while it runs. Results are saved, so the check runs again only if your documents, your association type, or the statutes we use change.</p>
+                    <p><strong>The AI can miss serious conflicts and can flag provisions that are lawful.</strong> The results are not legal advice. Your association's attorney must review them before you act on them.</p>`,
+                modal: true,
+                width: 'min(640px, 95vw)',
+                onClose: () => {
+                    const choice = window._attorneyAdvisoryChoice || 'cancel';
+                    delete window._attorneyAdvisoryChoice;
+                    resolve(choice);
+                },
+                buttons: [
+                    { text: 'Cancel', class: 'btn btn-secondary', onclick: 'closeDialog(event)' },
+                    { text: 'View Report Without It', class: 'btn btn-secondary', onclick: "window._attorneyAdvisoryChoice='skip'; closeDialog(event)" },
+                    { text: 'Run Check', class: 'btn btn-primary', onclick: "window._attorneyAdvisoryChoice='run'; closeDialog(event)" }
+                ]
+            });
+        });
+    }
+
+    /** Runs the remaining parts one at a time. Each finished part is saved, so stopping or failing loses only the current one. */
+    async function runAttorneyAdvisory(assnId, groups) {
+        let stopped = false;
+        let finished = false;
+        let failures = 0;
+        let problem = '';
+        const request = new AbortController();
+        showDialog({
+            title: 'Checking Your Governing Documents',
+            // Only the text changes, so the spinner stays in place and keeps turning.
+            dialogMsg: `
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 1rem;">
+                    <p id="attorneyAdvisoryProgress" role="status" style="margin: 0;"></p>
+                    <span style="flex: none; display: flex; align-items: center; gap: 10px;">
+                        <span id="attorneyAdvisoryTimeLeft"></span>
+                        <img src="<?php echo $url_path_kit_images ?>processing.gif" alt="" width="24" height="24">
+                    </span>
+                </div>
+                <p>Keep this page open. If you stop, finished parts are kept.</p>`,
+            modal: true,
+            width: 'min(560px, 95vw)',
+            onClose: () => {
+                if (finished) return;
+                stopped = true;
+                request.abort(); // The server still finishes and saves the current part.
+            },
+            buttons: [{ text: 'Stop', class: 'btn btn-secondary', onclick: 'closeDialog(event)' }]
+        });
+        const dialog = document.getElementById('attorneyAdvisoryProgress')?.closest('.modal');
+        const expected = groups.map(group => group.expected_seconds);
+        let partStartedAt = Date.now();
+        const showTimeLeft = () => {
+            const timeLeft = document.getElementById('attorneyAdvisoryTimeLeft');
+            if (timeLeft) timeLeft.textContent = HOAProcessingTime.partsLeft(expected, (Date.now() - partStartedAt) / 1000);
+        };
+        const ticker = setInterval(showTimeLeft, 5000);
+        try {
+            for (const [index, group] of groups.entries()) {
+                if (stopped) break;
+                const progress = document.getElementById('attorneyAdvisoryProgress');
+                if (index) expected.shift();
+                partStartedAt = Date.now();
+                showTimeLeft();
+                if (progress) progress.textContent = `Part ${index + 1} of ${groups.length}: ${group.label}…`;
+                const data = new FormData();
+                data.append('action', 'reviewGoverningDocumentsGroup');
+                data.append('assn_ID', assnId);
+                data.append('statute_group', group.key);
+                let status = 0;
+                let reply = null;
+                try {
+                    const response = await hoaFetch(FILE_UTILS_URL, { method: 'POST', body: data, signal: request.signal });
+                    status = response.status;
+                    reply = await response.json();
+                } catch (error) {
+                    if (stopped) break;
+                    console.error(`Statute check failed for ${group.key}:`, error);
+                }
+                if (reply?.success) {
+                    failures = 0;
+                    continue;
+                }
+                problem = reply?.error || 'The check could not reach the server.';
+                failures++;
+                // A refusal, or two failures in a row, would only repeat for the parts that remain.
+                if ([400, 403, 422, 429].includes(status) || failures > 1) break;
+            }
+        } finally {
+            finished = true;
+            clearInterval(ticker);
+            if (!stopped && dialog) closeDialog({ target: dialog });
+        }
+        return { stopped, problem };
+    }
+
+    /** The report once at least part of the statute check is saved: serious findings first, minor ones and coverage in appendices. */
+    function attorneyAdvisoryLines(result, safe, context) {
+        const advisory = result.advisory;
+        const done = advisory.groups.filter(group => group.reviewed_at);
+        const missing = advisory.groups.filter(group => !group.reviewed_at);
+        const main = advisory.findings.filter(finding => finding.priority !== 'low');
+        const minor = advisory.findings.filter(finding => finding.priority === 'low');
+        const cite = section => {
+            const source = advisory.sources[section];
+            return source ? `[${safe(section)}](${source.url})` : safe(section);
+        };
+        const quoted = (name, plural, singular) => {
+            const label = advisory.document_labels[name];
+            return label ? `The association’s ${label} ${plural}` : `The association’s document “${safe(name)}” ${singular}`;
+        };
+        // Every line names its source: the association's document, the statute, or the AI. Only the first two are quotations.
+        const entry = (finding, index) => [
+            `${index + 1}. **[${finding.priority.toUpperCase()}] ${safe(finding.document)}${finding.location ? ', ' + safe(finding.location) : ''}**`,
+            `   - **${quoted(finding.document, 'say', 'says')}:** “${safe(finding.quote)}”`,
+            ...finding.points.flatMap(point => [
+                ...(point.effect ? [`   - **AI summary of that provision:** ${safe(point.effect)}`] : []),
+                ...point.statute.map(law => `   - **The statute says, ${safe(law.section)}${safe(law.subdivision)}:** “${safe(law.quote)}”`),
+                ...(point.conflict ? [`   - **AI comment on the possible conflict:** ${safe(point.conflict)}`] : [])
+            ]),
+            ''
+        ];
+        const statusText = {
+            conflict: 'possible conflict reported', consistent: 'addressed; no conflict reported',
+            silent: 'documents appear silent', unverified: 'possible conflict the check could not confirm; review this section'
+        };
+        const checked = Object.values(advisory.sources).map(source => source.checked).sort()[0];
+        return [
+            '# Report For Attorney: Potential Governing-Document Issues',
+            '',
+            `- Selected draft: ${safe(context.draft)}`,
+            `- Profile: ${safe(context.profile)}`,
+            `- Report date: ${safe(formatLocalDateTime(result.generated_at))}`,
+            `- Jurisdiction: ${safe(result.jurisdiction)}`,
+            `- Documents checked in full: ${result.analyzed_documents.map(safe).join(', ')}`,
+            `- Statute check: ${done.length} of ${advisory.groups.length} parts completed`,
+            `- Statute text last checked: ${safe(formatLocalDateTime(checked))}`,
+            '',
+            ...(advisory.law_may_have_changed_on ? [`**The statute text used here may be out of date.** It was last checked on ${safe(formatLocalDateTime(checked))}. New laws commonly take effect on ${safe(formatLocalDateTime(advisory.law_may_have_changed_on))}, after that check. Confirm the current wording of every statute quoted below.`, ''] : []),
+            ...(missing.length ? [`**This report is incomplete.** These parts were not checked: ${missing.map(group => safe(group.label)).join('; ')}. ${safe(context.problem)} Select Report For Attorney again to continue.`, ''] : []),
+            '**This is not legal advice.** An AI system compared the governing documents with the selected statutes listed in Appendix B. It can miss serious conflicts, misread provisions, and flag lawful ones. It did not consider other statutes, court decisions, local law, or facts outside the documents, and it did not compare the CC&Rs with the Bylaws or review the selected draft. Priorities are the AI’s estimates. The association’s attorney should verify every quotation, statute, and conclusion against current law before anyone relies on this report. No findings does not mean the documents comply.',
+            '',
+            '## High- and medium-priority issues',
+            '',
+            'Each line names its source. Words in quotation marks come from the association’s own document or from the statute, as labeled, and were matched to that text. Lines labeled “AI” are the AI’s own words, not the document’s or the law’s. Appendix B links to each statute.',
+            '',
+            ...(main.length ? main.flatMap(entry) : ['None were reported in the parts completed.', '']),
+            '## Appendix A: Lower-priority issues',
+            '',
+            'These depend on the circumstances, on how unclear wording is read, or on facts the documents do not give.',
+            '',
+            ...(minor.length ? minor.flatMap(entry) : ['None were reported in the parts completed.', '']),
+            '## Appendix B: Statutes checked',
+            '',
+            ...done.flatMap(group => [
+                `**${safe(group.label)}** (checked ${safe(formatLocalDateTime(group.reviewed_at))})`,
+                '',
+                ...Object.entries(group.sections).map(([section, status]) => `- ${cite(section)}: ${statusText[status] || safe(status)}`),
+                ...group.not_applicable.map(section => `- ${cite(section)}: does not apply to this association type`),
+                ''
+            ])
+        ];
     }
 
     /** Displays the latest composition report for an author template and selected test profile. */
@@ -17217,6 +17461,31 @@ if (empty($_SESSION['author_catalog_csrf'])) {
      * In author-mode: Validates template expressions before publishing
      * In normal-mode: Skips validation (templates already validated by authors)
      */
+    /** Asks about attorney approval while the draft notice is still in the document. Resolves to whether to publish anyway. */
+    function confirmDraftPublish() {
+        return new Promise(resolve => {
+            window._publishDraftConfirmed = false;
+            showDialog({
+                title: 'Has Your Attorney Approved This Document?',
+                dialogMsg: `
+                    <p>This document still has its <strong>Draft: Attorney Review Required</strong> page.</p>
+                    <p><strong>If your attorney has approved the final language,</strong> select Cancel, delete that page in Edit Documents, and publish again.</p>
+                    <p><strong>If not,</strong> you can publish it as a draft for your board and attorney to review. The notice stays in it.</p>`,
+                modal: true,
+                width: 'min(600px, 95vw)',
+                onClose: () => {
+                    const confirmed = window._publishDraftConfirmed;
+                    delete window._publishDraftConfirmed;
+                    resolve(confirmed);
+                },
+                buttons: [
+                    { text: 'Cancel', class: 'btn btn-secondary', onclick: 'closeDialog(event)' },
+                    { text: 'Publish As Draft', class: 'btn btn-primary', onclick: 'window._publishDraftConfirmed=true; closeDialog(event)' }
+                ]
+            });
+        });
+    }
+
     async function testPublishTemplate(templateName, rootMdFile, legalOptimizationEnabledOverride = null) {
         const isAuthorMode = isCurrentlyInAuthorMode();
         let previewWindow = null;
@@ -17286,6 +17555,19 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 
             const selectedMdFile = `${templateName}/${rootMdFile}`;
             console.log(`📝 Template: ${templateName} -> ${selectedMdFile} (${selectedFormat})`);
+            if (!isAuthorMode && HOAAttorneyReview.isIn(await loadTemplateContent(selectedMdFile))) {
+                // Closing the focused preview lets the dialog receive the first click.
+                const reopenPreview = !!previewWindow;
+                previewWindow?.closePending();
+                previewWindow = null;
+                window.focus();
+                if (!await confirmDraftPublish()) return;
+                if (reopenPreview) {
+                    previewWindow = HOAPreviewWindow.reserve({
+                        progressElement: document.getElementById(`template-status-${templateId}`)
+                    });
+                }
+            }
             const sharedReviewRevision = isAuthorMode ?
                 await window.HOASharedContent.reviewRevision(templateName) : '';
 

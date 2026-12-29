@@ -14,7 +14,7 @@ and build-time packages may change between releases; consult the applicable
 release's package notices for its exact versions and terms.
 
 This table-form inventory is for maintainers. The prose-form notice included
-in the [Users Guide](../authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/user/Third_Party_Software_Attributions.md)
+in the [Users Guide](../docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/user/Third_Party_Software_Attributions.md)
 is the publication-ready version.
 
 ## Web application libraries

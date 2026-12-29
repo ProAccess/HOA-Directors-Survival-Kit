@@ -2,6 +2,10 @@ California Civil Code § 5300 requires that our annual budget report be distribu
 
 California Civil Code § 5600 requires {assn_name} to levy regular and special assessments sufficient to perform our obligations under the governing documents and the Davis-Stirling Act. The same section prohibits imposing or collecting an assessment or fee that exceeds the amount necessary to defray the costs for which it is levied.
 
-Regarding limits on raising regular dues, California Civil Code § 5605(b) provides that, absent a member vote, the board may not increase regular assessments by more than 20% of the regular assessment for the immediately preceding fiscal year — and even that increase is permitted only if it is based on a budget that met the § 5300 distribution requirement. In other words, if we did not properly distribute the annual budget report, we cannot rely on the 20% board-only increase at all. Our own governing documents may set a stricter cap or add procedural steps, so we should follow whichever limit is more restrictive.
+Two limits apply to raising regular assessments. First, under § 5605(a), the board may not impose any annual increase unless it has met the § 5300 budget-report requirements for that fiscal year or has obtained the approval of a majority of a quorum of members. Second, under § 5605(b), an increase of more than 20% over the preceding fiscal year's regular assessment requires the approval of a majority of a quorum of members. For these votes, a quorum is more than 50% of the members. Section 5610 excepts certain emergencies from these limits.
 
-In practice, the board should tie any assessment or dues decision to documented budget and reserve needs, confirm the increase stays within both the statutory cap and any governing-document limit, and keep that basis clear in our meeting records.
+Section 5605(b) applies "notwithstanding more restrictive limitations placed on the board by the governing documents." If our governing documents set a lower cap, we should ask association counsel how the statute affects it before relying on either figure.
+
+We must give members individual notice of an increase at least 30, but not more than 60, days before the increased amount is due (§ 5615).
+
+In practice, the board should tie any assessment or dues decision to documented budget and reserve needs, confirm the increase stays within the statutory limits, resolve any lower limit in our governing documents with counsel, and keep that basis clear in our meeting records.

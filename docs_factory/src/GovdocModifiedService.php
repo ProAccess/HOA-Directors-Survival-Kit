@@ -16,6 +16,7 @@ class GovdocModifiedService
 {
     const MODIFIED_DIR  = 'Govdoc_Modified';
     const METADATA_FILE = 'extraction_metadata.json';
+    const HISTORY_DIR   = 'run_history';
     const CALIBRATION_FILE = 'extraction_calibration.json';
 
     private string $assnId;
@@ -35,9 +36,14 @@ class GovdocModifiedService
     // Fingerprinting & invalidation
     // -------------------------------------------------------------------------
 
+    /**
+     * What saved results depend on: each document's file, and the text read from it. Reading a file again can produce
+     * different text, and results made from the earlier text are then as outdated as if the file had been replaced.
+     */
     public function computeGovdocFingerprints(): array
     {
         $fingerprints = [];
+        $texts = array_column($this->loadGovdocTexts(), 'text', 'name');
         if (!is_dir($this->govdocsDir)) {
             return $fingerprints;
         }
@@ -52,7 +58,7 @@ class GovdocModifiedService
             }
             $hash = hash_file('sha256', $entry->getPathname());
             if ($hash !== false) {
-                $fingerprints[$filename] = $hash;
+                $fingerprints[$filename] = $hash . '|' . hash('sha256', $texts[$filename] ?? '');
             }
         }
         ksort($fingerprints);
@@ -73,8 +79,12 @@ class GovdocModifiedService
         if (!is_dir($this->modifiedDir)) {
             return;
         }
+        // Run logs are kept: they record what past runs did, not results that can go out of date.
         $iterator = new \RecursiveIteratorIterator(
-            new \RecursiveDirectoryIterator($this->modifiedDir, \RecursiveDirectoryIterator::SKIP_DOTS),
+            new \RecursiveCallbackFilterIterator(
+                new \RecursiveDirectoryIterator($this->modifiedDir, \RecursiveDirectoryIterator::SKIP_DOTS),
+                static fn(\SplFileInfo $entry): bool => $entry->getFilename() !== self::HISTORY_DIR
+            ),
             \RecursiveIteratorIterator::CHILD_FIRST
         );
         foreach ($iterator as $path) {
@@ -97,7 +107,8 @@ class GovdocModifiedService
     // Topic management
     // -------------------------------------------------------------------------
 
-    public function topicsNeedingExtraction(array $topicKeys): array
+    /** @param ?callable $baseFor topic key => current state text; given it, copies built from older text are included */
+    public function topicsNeedingExtraction(array $topicKeys, ?callable $baseFor = null): array
     {
         $metadata        = $this->loadMetadata();
         $extractedTopics = array_flip((array)($metadata['extracted_topics'] ?? []));
@@ -108,21 +119,48 @@ class GovdocModifiedService
                 continue;
             }
             $path = $this->getTopicFilePath($topicKey);
-            if ($path === null || !is_file($path)) {
+            if ($path === null || !is_file($path)
+                || ($baseFor !== null && $this->getTopicContent($topicKey, (string)$baseFor($topicKey)) === null)) {
                 $needing[] = $topicKey;
             }
         }
         return $needing;
     }
 
-    public function getTopicContent(string $topicKey): ?string
+    /**
+     * The association's customized copy of a topic, or null. Given the current state text, a copy built from
+     * different text is not returned: it would keep publishing the old law after the state topic was corrected.
+     */
+    public function getTopicContent(string $topicKey, ?string $currentBase = null): ?string
     {
         $path = $this->getTopicFilePath($topicKey);
         if ($path === null || !is_file($path)) {
             return null;
         }
         $content = @file_get_contents($path);
-        return ($content !== false && trim($content) !== '') ? $content : null;
+        if ($content === false || trim($content) === '') {
+            return null;
+        }
+        if ($currentBase !== null && trim($currentBase) !== '' && !$this->wasBuiltFrom($topicKey, $content, $currentBase)) {
+            return null;
+        }
+        return $content;
+    }
+
+    private function wasBuiltFrom(string $topicKey, string $content, string $base): bool
+    {
+        $baseHash = hash('sha256', $base);
+        foreach (['topic_result_cache.json', 'topic_test_cache.json'] as $file) {
+            $records = is_file($this->modifiedDir . $file)
+                ? json_decode((string)@file_get_contents($this->modifiedDir . $file), true) : null;
+            foreach (is_array($records) ? $records : [] as $record) {
+                if (is_array($record) && ($record['topic_key'] ?? '') === $topicKey && ($record['base_hash'] ?? '') === $baseHash
+                    && trim((string)($record['content'] ?? '')) === trim($content)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     public function getAllConflicts(): array
@@ -168,15 +206,6 @@ class GovdocModifiedService
         $conflicts = is_array($aiResult['conflicts'] ?? null)
             ? (array)$aiResult['conflicts']
             : [];
-
-        // Deterministic guardrails for known conflict patterns so we don't
-        // rely entirely on the model to surface them.
-        $knownConflicts = $this->detectKnownConflictPatterns($govdocTexts, $jurisdictionKey);
-        if (!empty($knownConflicts)) {
-            foreach ($knownConflicts as $knownConflict) {
-                $conflicts[] = $knownConflict;
-            }
-        }
 
         if (!empty($conflicts)) {
             $this->recordTopicConflicts($topicKey, $conflicts);
@@ -948,6 +977,57 @@ class GovdocModifiedService
     }
 
     /** Legacy bucket key (provider|model, no flow suffix) preserves samples collected before the shared calibrator. */
+    /** Measured average for the configured model; ten seconds until enough topics have been timed. */
+    public function expectedSecondsPerTopic(): float
+    {
+        return $this->calibrator()->averageSeconds() ?? 10.0;
+    }
+
+    /**
+     * Which topics will need the AI, and why, decided before the first request so the user can be told what to expect.
+     * The rest already have an answer that still applies.
+     *
+     * @param array    $needing topics without a current customized copy
+     * @param callable $baseFor topic key => current state text
+     * @param array    $results saved results (topic_result_cache.json)
+     * @return array{topics:string[], reason:string} reason: first_time, documents_changed, guidance_updated or other
+     */
+    public static function planTopicWork(array $needing, callable $baseFor, array $results, string $jurisdictionKey, string $documentsHash, string $modelSignature, bool $documentsChanged): array
+    {
+        $earlier = [];
+        foreach ($results as $record) {
+            if (is_array($record) && ($record['jurisdiction_key'] ?? '') === $jurisdictionKey) {
+                $earlier[(string)($record['topic_key'] ?? '')][] = $record;
+            }
+        }
+        [$topics, $documentReason, $guidanceReason] = [[], $documentsChanged, false];
+        foreach ($needing as $topic) {
+            $base = (string)$baseFor($topic);
+            if (trim($base) === '') {
+                continue;
+            }
+            $baseHash = hash('sha256', $base);
+            $records = $earlier[$topic] ?? [];
+            $sameBase = array_filter($records, static fn($r) => ($r['base_hash'] ?? '') === $baseHash);
+            $sameInputs = array_filter($sameBase, static fn($r) => ($r['govdoc_hash'] ?? '') === $documentsHash);
+            foreach ($sameInputs as $record) {
+                if (($record['model_signature'] ?? '') === $modelSignature && empty($record['ai_modified']) && trim((string)($record['content'] ?? '')) !== '') {
+                    continue 2;
+                }
+            }
+            $topics[] = $topic;
+            $guidanceReason = $guidanceReason || ($records && !$sameBase);
+            $documentReason = $documentReason || ($sameBase && !$sameInputs);
+        }
+        $reason = match (true) {
+            $documentReason => 'documents_changed',
+            $earlier === [] => 'first_time',
+            $guidanceReason => 'guidance_updated',
+            default => 'other',
+        };
+        return ['topics' => $topics, 'reason' => $reason];
+    }
+
     private function calibrator(): \HOAKit\AI\AiCallCalibrator
     {
         return new \HOAKit\AI\AiCallCalibrator(
@@ -1252,67 +1332,6 @@ class GovdocModifiedService
         }
 
         return $text;
-    }
-
-    private function detectKnownConflictPatterns(array $govdocTexts, string $jurisdictionKey): array
-    {
-        $patterns = $this->getGovdocConflictPatterns();
-
-        $found = [];
-        foreach ($govdocTexts as $doc) {
-            $text = (string)($doc['text'] ?? '');
-            if ($text === '') {
-                continue;
-            }
-
-            foreach ($patterns as $pattern) {
-                $hits = 0;
-                foreach ($pattern['needles'] as $needle) {
-                    if (preg_match($needle, $text)) {
-                        $hits++;
-                    }
-                }
-
-                if ($hits >= (int)($pattern['min_hits'] ?? 2)) {
-                    $found[] = [
-                        'source' => (string)$pattern['source'],
-                        'text' => (string)$pattern['text'],
-                        'reason' => $this->resolveGovdocConflictPatternReason($pattern, $jurisdictionKey),
-                    ];
-                }
-            }
-        }
-
-        return $found;
-    }
-
-    private function getGovdocConflictPatterns(): array
-    {
-        if (isset($GLOBALS['govdoc_conflict_patterns']) && is_array($GLOBALS['govdoc_conflict_patterns'])) {
-            return array_values(array_filter($GLOBALS['govdoc_conflict_patterns'], static function ($pattern) {
-                return is_array($pattern) && !empty($pattern['needles']) && !empty($pattern['source']) && (!empty($pattern['reason']) || !empty($pattern['reason_template']));
-            }));
-        }
-
-        return [];
-    }
-
-    private function resolveGovdocConflictPatternReason(array $pattern, string $jurisdictionKey): string
-    {
-        if ($jurisdictionKey !== '' && !empty($pattern['jurisdiction_overrides'][$jurisdictionKey])) {
-            return (string)$pattern['jurisdiction_overrides'][$jurisdictionKey];
-        }
-
-        if (!empty($pattern['reason_template'])) {
-            $reason = (string)$pattern['reason_template'];
-            return str_replace(
-                ['{jurisdiction_key}', '{jurisdiction}'],
-                [$jurisdictionKey !== '' ? $jurisdictionKey : 'the governing jurisdiction', $jurisdictionKey !== '' ? $jurisdictionKey : 'the governing jurisdiction'],
-                $reason
-            );
-        }
-
-        return (string)($pattern['reason'] ?? 'Potential conflict detected.');
     }
 
     /**

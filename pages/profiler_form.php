@@ -73,6 +73,9 @@ if ($localHousekeepingEnabled) {
     </script>
     <script src="/js/workspace-context.js?v=<?php echo filemtime(__DIR__ . '/../js/workspace-context.js'); ?>"></script>
     <script src="/js/preview-window.js?v=<?php echo filemtime(__DIR__ . '/../js/preview-window.js'); ?>"></script>
+    <script src="/js/processing-time.js?v=<?php echo filemtime(__DIR__ . '/../js/processing-time.js'); ?>"></script>
+    <script src="/js/report-print.js?v=<?php echo filemtime(__DIR__ . '/../js/report-print.js'); ?>"></script>
+    <script src="/js/attorney-review.js?v=<?php echo filemtime(__DIR__ . '/../js/attorney-review.js'); ?>"></script>
     <title>Directors' Survival Kit - Create Your HOA's Profile</title>
     <link rel="icon" href="/images/favicon_kit.ico" type="image/x-icon" />
     <title>HOA Directors' Survival Kit</title>
@@ -752,6 +755,19 @@ if ($localHousekeepingEnabled) {
         }
 
         /**
+         * A saved timestamp in the reader's own time zone, for example "December 22, 2026 at 4:20 PM PST".
+         * A date without a time stays that calendar date. Text that is not a date is returned unchanged.
+         */
+        function formatLocalDateTime(value) {
+            const text = String(value ?? '').trim();
+            const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(text);
+            const date = new Date(text);
+            if (!/^\d{4}-\d{2}-\d{2}/.test(text) || Number.isNaN(date.getTime())) return text;
+            const day = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', ...(dateOnly ? { timeZone: 'UTC' } : {}) });
+            return dateOnly ? day : `${day} at ${date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' })}`;
+        }
+
+        /**
          * Global alert function - centralized modal alerts for the entire application
          * Replaces browser alert() with professional modal dialogs
          * Available to all files loaded by profiler_form.php (config.php, generate.php, edit.php, publish.php)
@@ -1009,7 +1025,7 @@ if ($localHousekeepingEnabled) {
         }
 
         /**
-         * Toggle author mode with user confirmation
+         * Toggle author mode after handling open documents and unsaved changes
          */
         async function toggleAuthorMode(checkbox) {
             // Prevent action if checkbox is disabled (user not an author)
@@ -1036,7 +1052,6 @@ if ($localHousekeepingEnabled) {
                     return;
                 }
 
-                // No open document, proceed with normal mode switch confirmation
                 await showModeConfirmationDialog(checkbox, isAuthorMode, wasAuthorMode);
             }
         }
@@ -1118,7 +1133,7 @@ if ($localHousekeepingEnabled) {
                 closeDialog();
                 cleanupDocHandlingFunctions();
                 // Now proceed with mode switch
-                showModeConfirmationDialog(checkbox, isAuthorMode, wasAuthorMode);
+                return showModeConfirmationDialog(checkbox, isAuthorMode, wasAuthorMode);
             };
 
             window.closeAndSwitchMode = function() {
@@ -1127,7 +1142,7 @@ if ($localHousekeepingEnabled) {
                 closeDialog();
                 cleanupDocHandlingFunctions();
                 // Now proceed with mode switch
-                showModeConfirmationDialog(checkbox, isAuthorMode, wasAuthorMode);
+                return showModeConfirmationDialog(checkbox, isAuthorMode, wasAuthorMode);
             };
 
             window.cleanupDocHandlingFunctions = function() {
@@ -1147,11 +1162,45 @@ if ($localHousekeepingEnabled) {
             });
         }
 
-        // Separate function for mode confirmation dialog
+        // Finish switching modes, prompting for confirmation only when needed.
         async function showModeConfirmationDialog(checkbox, isAuthorMode, wasAuthorMode) {
-            const modeText = isAuthorMode ? 'Author' : 'Normal';
             const profileChanges = HOAWorkspace.hasProfileChanges();
-            const warningText = isAuthorMode ? "Author Mode enables experts on CID oversight to create specialized templates a user can select from the <em><b>Create Documents</b></em> menu, enabling HOA directors and owners to have HOA handbooks and documents customized for their specific homeowners association from its profile." : "You are returning from Author Mode to Normal Mode.";
+            const canSkipConfirmation = isAuthorMode && !profileChanges;
+            const preferenceKey = 'skipAuthorModeConfirmation';
+
+            const switchMode = async (rememberChoice = false) => {
+                checkbox.disabled = true;
+                try {
+                    await HOAWorkspace.switchMode(isAuthorMode, {
+                        discardProfile: profileChanges
+                    });
+                } catch (error) {
+                    checkbox.checked = wasAuthorMode;
+                    checkbox.disabled = false;
+                    showAlert(error.message, 'Could not change mode', 'error');
+                    return;
+                }
+
+                if (rememberChoice) {
+                    try {
+                        HOAWorkspaceStorage.setItem(preferenceKey, 'true');
+                    } catch (error) {
+                        console.warn('Could not save the Author Mode confirmation preference:', error);
+                    }
+                }
+            };
+
+            if (!isAuthorMode && !profileChanges) return switchMode();
+
+            if (canSkipConfirmation) {
+                try {
+                    if (HOAWorkspaceStorage.getItem(preferenceKey) === 'true') {
+                        return switchMode();
+                    }
+                } catch (error) {
+                    console.warn('Could not read the Author Mode confirmation preference:', error);
+                }
+            }
 
             // Use showDialog instead of system confirm
             // Create temporary functions for dialog buttons
@@ -1167,22 +1216,11 @@ if ($localHousekeepingEnabled) {
                 delete window.closeModeDialog;
             };
 
-            window.confirmModeSwitch = async function() {
-                closeDialog();
-                checkbox.disabled = true;
-                try {
-                    await HOAWorkspace.switchMode(isAuthorMode, {
-                        discardProfile: profileChanges
-                    });
-                } catch (error) {
-                    checkbox.checked = wasAuthorMode;
-                    checkbox.disabled = false;
-                    showAlert(error.message, 'Could not change mode', 'error');
-                } finally {
-                    delete window.cancelModeSwitch;
-                    delete window.confirmModeSwitch;
-                    delete window.closeModeDialog;
-                }
+            window.confirmModeSwitch = async function(event) {
+                const rememberChoice = canSkipConfirmation &&
+                    event.currentTarget.closest('.modal')?.querySelector('#skipAuthorModeConfirmation')?.checked;
+                closeDialog(event);
+                await switchMode(rememberChoice);
             };
 
             // Custom close handler that acts like cancel
@@ -1198,10 +1236,16 @@ if ($localHousekeepingEnabled) {
                 delete window.closeModeDialog;
             };
 
+            const authorMessage = 'Author Mode enables HOA professionals to create specialized templates users can select from the <strong><em>Create Documents</em></strong> menu, enabling creation of handbooks and documents customized for their specific associations.';
+            const profileWarning = '<strong>Your profile has unsaved changes.</strong> Cancel and save the profile first, or explicitly discard those changes to switch.';
             showDialog({
-                title: `Switch to ${modeText} mode?`,
-                dialogMsg: `${warningText}<br><br>Switching reloads only this window.` +
-                    (profileChanges ? '<br><br><strong>Your profile has unsaved changes.</strong> Cancel and save the profile first, or explicitly discard those changes to switch.' : '<br><br>Continue?'),
+                title: isAuthorMode ? 'Switch to Author mode?' : 'Unsaved profile changes',
+                modalTitleSuffix: canSkipConfirmation ? `
+                    <label class="d-inline-flex align-self-center align-items-center ml-3 mb-0 small text-nowrap text-white">
+                        <input class="mr-1" type="checkbox" id="skipAuthorModeConfirmation" style="accent-color: white;">
+                        Don't show again
+                    </label>` : '',
+                dialogMsg: isAuthorMode ? authorMessage + (profileChanges ? `<br><br>${profileWarning}` : '') : profileWarning,
                 modal: true,
                 width: '<?php echo $dlg_width_normal; ?>',
                 buttons: [{
@@ -1212,7 +1256,7 @@ if ($localHousekeepingEnabled) {
                     {
                         text: profileChanges ? 'Discard Profile Changes & Switch' : 'Continue',
                         class: 'btn-primary button-default',
-                        onclick: 'confirmModeSwitch()'
+                        onclick: 'confirmModeSwitch(event)'
                     }
                 ]
             });
@@ -3521,6 +3565,7 @@ if ($localHousekeepingEnabled) {
                     numFieldEntries = Object.keys(fields).length; // Get number of field entries
                     HOAWorkspace.markProfileBaseline();
                     resolveProfileFieldsReady();
+                    startProfileAutoSave();
                     formsdata["setup"]["_section_errors"] = 0; // Mark as validated (no errors) so ignored on form validation
 
                     let assn_ID = loadCookie(); // Load association ID from cookie, if it exists
@@ -12018,6 +12063,32 @@ if ($localHousekeepingEnabled) {
             return checksum;
         }
 
+        //=============== Normal-mode profile auto-save
+        // Checks for changes every $profile_auto_save_check_secs seconds and saves a change once it
+        // has stayed the same for a full check. Saves only to the profile already loaded or saved
+        // under this Association ID; edits that change the ID (name, address) still require Save Profile,
+        // so a half-typed name or address never creates a stray profile.
+        let profileAutoSaveTimerId = null;
+        function startProfileAutoSave() {
+            const intervalMs = <?php echo (int)$profile_auto_save_check_secs; ?> * 1000;
+            if (intervalMs <= 0 || profileAutoSaveTimerId) return;
+            let previousFingerprint = null;
+            profileAutoSaveTimerId = setInterval(() => {
+                if (isAuthorMode() || normalProfileLoadActive || !HOAWorkspace.hasProfileChanges()) {
+                    previousFingerprint = null;
+                    return;
+                }
+                const fingerprint = HOAWorkspace.profileFingerprint();
+                const settled = fingerprint === previousFingerprint;
+                previousFingerprint = fingerprint;
+                if (!settled) return;
+                const savedID = HOAWorkspaceStorage.getItem('assn_ID') || '';
+                if (!savedID || computeAssnIdFromFields() !== savedID) return;
+                previousFingerprint = null;
+                saveUserProfile(fields, { automatic: true });
+            }, intervalMs);
+        }
+
         //=============== Code to save user-entered form fields to Json file
         function saveJsonProfile(fields) {
             // Check if we're in author mode and should save as test profile
@@ -12029,7 +12100,7 @@ if ($localHousekeepingEnabled) {
             return saveUserProfile(fields);
         }
 
-        function saveUserProfile(fields) {
+        function saveUserProfile(fields, { automatic = false } = {}) {
             //fields.app_version = "<?php echo $app_version; ?>"; // Record app version to address upgrade management
             Object.defineProperty(fields, "app_version", {
                 value: "<?php echo $app_version; ?>"
@@ -12071,7 +12142,7 @@ if ($localHousekeepingEnabled) {
                             HOAWorkspaceStorage.setItem('assn_ID', assn_ID);
                             console.log('saveUserProfile: Stored assn_ID in cookie and localStorage:', assn_ID);
 
-                            showProfileSaveSuccess(errorDiv, 'Profile saved successfully!', 'green');
+                            showProfileSaveSuccess(errorDiv, automatic ? 'Profile saved automatically.' : 'Profile saved successfully!', 'green');
                             HOAWorkspace.markProfileBaseline(JSON.parse(JsonData));
                         } catch (e) {
                             msg = "Error parsing server response.";
@@ -13620,6 +13691,7 @@ if ($localHousekeepingEnabled) {
             const {
                 modal,
                 title,
+                modalTitleSuffix = '',
                 dialogMsg,
                 buttons,
                 leftButtons,
@@ -13681,7 +13753,7 @@ if ($localHousekeepingEnabled) {
             <div class="modal-dialog" style="overflow: auto; width: ${dialogWidth}; max-width: ${dialogMaxWidth}; min-width: 320px;">
                 <div class="modal-content">
                     <div class="modal-header">
-                        <h4 class="modal-title">${title}</h4>
+                        <h4 class="modal-title">${title}</h4>${modalTitleSuffix}
                         <button type="button" class="close" aria-label="Close" onclick="closeDialog(event)">
                             <span aria-hidden="true">&times;</span>
                         </button>

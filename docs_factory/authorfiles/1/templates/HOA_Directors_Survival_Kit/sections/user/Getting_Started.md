@@ -4,66 +4,55 @@ Direct your web browser to https://HOAkit.org.
 
 The HOA Directors Survival Kit helps you to create a tool every HOA needs but few have — an expertly crafted Directors' Handbook customized to your association's specific needs, with guidance shaped by your state's statutes and your association's governing documents. And being in Microsoft Word® format, you'll be able to edit it as your circumstances, rules and state laws evolve.
 
-This *Users Guide* is generally for directors and managers using the web app in *Normal Mode* to create their customized documents. An *Authors Guide* is available for attorneys, accountants, managers and other HOA professionals and industry experts to craft their own customizable templates in *Author Mode.* These can be added to the catalog for directors and managers to create document from.
+This *Users Guide* is generally for directors and managers using the web app in *Normal Mode* to create their customized documents. An *Authors Guide* is available for attorneys, accountants, managers and other HOA professionals and industry experts to craft their own customizable templates in *Author Mode.* These can be added to the catalog for directors and managers to create documents from.
 
 ![The process is enabled through these four tabs.](images-md/First screen labeled.png){width=100% position=center cap_position=above cap_h_position=center cap_text_align=center}
 Here you will follow a simple path:
 
-1. prepare your association profile, entering information onto a 5-part form.
-2. select a template from a menu, create a document from it, customized from your association profile.
-3. review and edit the document in the app's editor.
-4.  publish it in Microsoft Word format you can further edit. HTML web and pdf formats also are available.
+1. Prepare your association profile, entering information onto a 5-part form.
+2. Select a template from a menu, and create a document from it, customized from your association profile.
+3. Review and edit the document in the app's editor.
+4. Publish it in Microsoft Word format you can further edit. Web (HTML) and PDF formats also are available.
+
+Each step has its own chapter in this guide. The short version follows.
 
 ### Before you begin
 
-Have the information you will need close at hand, including files of your CC&Rs and Bylaws. It will help to complete the form with someone intimately familiar with the HOA. You need not complete the form in one sitting. But do **remember to click the *Save Profile* button to save your work before leaving.**
+Have the information you will need close at hand, including files of your CC&Rs and Bylaws. It will help to complete the form with someone intimately familiar with the HOA. You need not complete the form in one sitting. Click the **Save Profile** button once the Identification section is filled in. After that, your changes are saved automatically. However, if you change the association's name or address, click **Save Profile** again.
 
-Also remember, at any time you can click the *Print Profile* button and print to PDF the form with information you have entered. Others can then suggest corrections and what to enter for the remaining blank fields.
+Also remember, at any time you can click the *Print Profile...* button and print to PDF the form with information you have entered. Others can then suggest corrections and what to enter for the remaining blank fields.
 
-### 1. Prepare your association profile
+A current version of Chrome, Edge, Firefox or Safari works best. **Allow pop-up windows for this site.** The app opens previews, printable reports and your published documents in their own windows, and a pop-up blocker will stop them.
 
-![You can either select your CC&Rs file, or simply drag and drop it into the CC&Rs field of the 'Governing Documents' screen. Do the same with your Bylaws file.](images-md/Govdocs screen labeled.png){width=70% position=float-right cap_width=95% cap_position=above cap_text_align=center}
-In **Create Profile**, complete all five profile sections. Use each section's **Check Entries** button to validate its entries, then save the profile. The app requires a current, validated profile before it lets you proceed to document creation.
+### Getting an account and signing in
 
-Treat the profile as shared source information for all customized documents created with this app. Correcting a profile value can prevent the same error from appearing in more than one document.
+Select **Login/New account** at the top of the page.
 
-### 2. Create a document
+- **New to the Kit?** Under *Need an Account?*, select **Request New Account**. Enter your name, e-mail address, position, organization and a password of at least eight characters, then select **Register**. You are signed in right away. Leave *Enable Author Mode?* unchecked; it is for template authors.
+- **Returning?** Enter your e-mail address and password, then select **Log in**.
+- **Forgot your password?** Enter your e-mail address in the login box, then select **Reset Password** under *Forgot Password?*. If that address has an account, the Kit e-mails it a link for choosing a new password. The link works once and expires after an hour, so use it promptly. No message after a few minutes? Check your junk or spam folder before asking for another, since the Kit sends no more than one reset e-mail to an address every five minutes.
 
-Open **Create Documents** and review the available templates. When a PDF example is available, click its icon on the left to view an example for a fictitious HOA.
+Your first name appears at the top right once you are signed in. Select it for **Edit Account Info**, **Change Password** and **Logout**. To change your password, enter your current password once and your new one twice, then select **Change Password**.
 
-Over the next four-to-six minutes, the app creates a document customized for your association.
+For your protection, the app signs you out after two hours without activity. About five minutes beforehand, a *Session Expiring Soon* message appears; select **Continue Working** to stay signed in. Work you have not saved is lost when the session ends, so save as you go.
 
-### 3. Review and edit the document
+### Finding your way around
 
-Open the document in **Edit Documents**. Here you can edit your document as you wish. 
+The four tabs across the top of the app — **Create Profile**, **Create Documents**, **Edit Documents** and **Publish** — follow the path above. A tab stays dimmed until you have done what comes before it. Hover over it to see why. For example, the Edit Documents tab waits until you have created a document.
 
-Confirm that names, dates, roles, and other association details are correct. Check that the document reflects the board's current decisions and remove or revise anything that does not apply.
+The small **i** tab at the right edge opens a short explanation of the current tab. Select **Click to Close** to put it away, or **Don't show again** if you no longer need it.
 
-Some material may serve as *place-holder* text, such as rules, example financials, etc. There, you should substitute actual association material.
+Leave the **Author Mode** checkbox alone. It is for template authors and is unavailable unless your account has been set up for authoring.
 
-When you see the file, you will note it appears in plain text but follows certain conventions. For example, a heading is preceded by one or more "#" characters, depending upon the heading level. Words and phrases surrounded by single asterisks "\*" indicate italics and when surrounded by two asterisks "\*\*" indicate bold-face. This characterizes the **Markdown Format**. The reason we use it is because *Markdown is readable and writable by both humans and AI agents.* And special software allows us to translate it into multiple output formats.
+### The four steps at a glance
 
-To change an image, place the cursor in its Markdown and select the image toolbar button. Choose **Edit Settings** to adjust the existing image, or **Choose Another Image** to select a replacement while keeping the caption and settings. Review the settings and select **Update Image** to apply the change; cancel to leave the document unchanged.
+1. **Prepare your association profile.** In **Create Profile**, complete all five sections, check each one, and save. See *Your Association Profile*.
+2. **Create a document.** In **Create Documents**, pick a template and select **Create & Edit**. See *Creating Documents*.
+3. **Review and edit.** In **Edit Documents**, confirm every name, date and detail, and replace placeholder material with your association's own. See *Editing Your Document*.
+4. **Publish and check the result.** In **Publish**, choose a format, set the date, table of contents and cover with **Enter Publication Info**, then select **Publish**. See *Publishing Your Document*, *Publication Info and Covers*, and *Report For Attorney*.
 
-### 4. Publish and check the result
+### Getting help
 
-Use **Publish** to create your Word® document. Both HTLM (web) and PDF formats also are available. Open the published file and check it as a reader would: confirm the content, page breaks, headings, tables, links, and any images. Fix problems in the editable document and publish it again.
-
-Select **Attorney Report** beside the document to review and download potential
-issues for your attorney. The report uses available saved comparisons between
-your governing documents and Adaptive Topics for the state in your saved
-profile. Create the document with **AI Enhance** enabled to
-prepare those comparisons. The report identifies topics without a current
-comparison and documents that need processing; it cannot reuse comparisons
-when an uploaded governing document is unavailable or changed. California
-reports also include a separate preliminary pattern screening. Older saved
-results may be marked unverified when their conflict-analysis outcome was not
-recorded.
-
-These comparisons are not exhaustive, do not review your draft, and do not
-establish compliance. Have your attorney verify each finding and the current
-law, and review the draft and governing documents together.
-
-Keep the reviewed version clearly identified so the board can distinguish it from earlier drafts. Follow your association's normal review and approval process and **ensure your attorney has reviewed and approved your document before distributing or relying upon it.**
+The **Documentation** menu at the top of the page opens this guide as a PDF. To ask a question, report a problem or suggest an improvement, select **Contact**, complete the form, and select **Send**. You may attach up to four files, such as a screenshot of what you see. Your account and association are identified automatically, so you need not look them up.
 
 And don't forget to edit your document as your HOA's circumstances, rules and state laws evolve!

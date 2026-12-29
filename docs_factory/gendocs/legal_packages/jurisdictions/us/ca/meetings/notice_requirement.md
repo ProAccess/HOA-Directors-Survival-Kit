@@ -2,7 +2,7 @@ California Civil Code §4920 requires {assn_name} to give notice of the time and
 
 For an emergency meeting under §4923, advance notice is not required.
 
-For a meeting held solely in executive session, at least two days' notice is required. And if a meeting will be held to consider or impose discipline on a member, or to impose monetary charges to reimburse costs of repairing damage caused by a member (or the member's guest or tenant), §5855 requires that we notify the affected member in writing—by individual delivery under §4040—at least 10 days before the meeting. Where our governing documents require longer notice than any of these statutory minimums, that longer period controls.
+For a meeting held solely in executive session, at least two days' notice is required. And if a meeting will be held to consider or impose discipline on a member, or to impose monetary charges to reimburse costs of repairing damage caused by a member (or the member's guest or tenant), §5855 requires that we notify the affected member in writing—by personal delivery or individual delivery under §4040—at least 10 days before the meeting. Where our governing documents require longer notice than any of these statutory minimums, that longer period controls.
 
 Notice of a board meeting must be given by "general delivery" (also called "general notice") under §4045, and it must include the meeting agenda.
 

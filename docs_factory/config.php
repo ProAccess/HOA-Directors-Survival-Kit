@@ -322,6 +322,15 @@ $ai_legal_model = getenv('AI_LEGAL_MODEL') ?: "claude-opus-5";
 // Defaults to the standard model rather than the legal specialist so a 50-state
 // sweep isn't paying Opus rates for what Sonnet/Haiku-tier reasoning already covers.
 $ai_discovery_model = getenv('AI_DISCOVERY_MODEL') ?: $ai_model;
+// Checks an association's whole CC&Rs and Bylaws against statute text for the Report For Attorney. The standard model found
+// 44 of 45 planted conflicts and the legal model 45, at under half the cost (docs_factory/utilities/advisory_trial.php).
+$ai_advisory_model = getenv('AI_ADVISORY_MODEL') ?: $ai_model;
+$governing_advisory_policy = [
+    'timeout_secs' => 240,
+    // Paid requests for one association in 24 hours. A full report is one request for each statute group (eleven for
+    // California), and results are saved, so this allows about three complete re-checks of changed documents a day.
+    'daily_requests' => (int)(getenv('AI_ADVISORY_DAILY_REQUESTS') ?: 33),
+];
 $ai_model_strategy = strtolower(trim((string)(getenv('AI_MODEL_STRATEGY') ?: 'latest_family')));
 if ($ai_model_strategy !== 'latest_family' && $ai_model_strategy !== 'configured') {
     $ai_model_strategy = 'configured';
@@ -370,18 +379,13 @@ $legal_check_auto_apply = [
 if (!defined('SOURCE_TOPIC_MIN_CONFIDENCE')) define('SOURCE_TOPIC_MIN_CONFIDENCE', 0.5);
 
 // Source review scheduling policy:
-// - Verification during the configured end-of-year window (default Oct 1 through
-//   shortly after Jan 1) counts for the upcoming Jan 1 cycle.
-// - Verification outside the window keeps the next upcoming Jan 1 due date.
-// This helps prevent a mid-year verification from skipping the year-end legal
-// update cycle.
+// - A state's sources are due for review on each anchor date (default January 1), when most new state laws take effect.
+// - Only verification on or after that date counts for the year. A check made in the fall cannot see text that
+//   publishers post when the law takes effect, so it leaves the review due.
 $source_review_schedule = [
     'auto_set_next_review_due_on_verify' => strtolower(trim((string)(getenv('SOURCE_REVIEW_AUTO_SET_DUE_ON_VERIFY') ?: '1'))) !== '0',
     'anchor_month' => (int)(getenv('SOURCE_REVIEW_ANCHOR_MONTH') ?: 1),
     'anchor_day' => (int)(getenv('SOURCE_REVIEW_ANCHOR_DAY') ?: 1),
-    'window_start_month' => (int)(getenv('SOURCE_REVIEW_WINDOW_START_MONTH') ?: 10),
-    'window_start_day' => (int)(getenv('SOURCE_REVIEW_WINDOW_START_DAY') ?: 1),
-    'post_anchor_grace_days' => (int)(getenv('SOURCE_REVIEW_POST_ANCHOR_GRACE_DAYS') ?: 45),
 ];
 
 if ($source_review_schedule['anchor_month'] < 1 || $source_review_schedule['anchor_month'] > 12) {
@@ -389,15 +393,6 @@ if ($source_review_schedule['anchor_month'] < 1 || $source_review_schedule['anch
 }
 if ($source_review_schedule['anchor_day'] < 1 || $source_review_schedule['anchor_day'] > 31) {
     $source_review_schedule['anchor_day'] = 1;
-}
-if ($source_review_schedule['window_start_month'] < 1 || $source_review_schedule['window_start_month'] > 12) {
-    $source_review_schedule['window_start_month'] = 10;
-}
-if ($source_review_schedule['window_start_day'] < 1 || $source_review_schedule['window_start_day'] > 31) {
-    $source_review_schedule['window_start_day'] = 1;
-}
-if ($source_review_schedule['post_anchor_grace_days'] < 0) {
-    $source_review_schedule['post_anchor_grace_days'] = 0;
 }
 
 // AI source discovery admission policy.
@@ -678,7 +673,8 @@ if (!defined('BATCH_SPEND_STEP_MAX_USD')) define('BATCH_SPEND_STEP_MAX_USD', (fl
 //   health_checks            'Run Check Source Health' (and the screening it needs) starts by itself
 //   missing_source_searches  'Search for missing sources' also runs, in states whose sources are settled; usually the
 //                            largest spend, so it has its own switch
-//   spend_limit_usd          what one page load's automatic run may spend in all, across states; 0 stops automatic runs
+//   spend_limit_usd          what one page load's automatic run may spend in all, across states; 0, the default, stops
+//                            automatic runs. Set AUTO_FOLLOW_UP_SPEND_LIMIT_USD=10 to allow them.
 //   once_daily               at most one automatic run per calendar day, shared by all admins (server timezone)
 //   jurisdictions            which jurisdictions it may run in, by key prefix ('us' covers us/ca, us/tx...); a comma list,
 //                            e.g. AUTO_FOLLOW_UP_JURISDICTIONS=us,ca. Others keep their 'Next step' button for a person.
@@ -688,7 +684,7 @@ $auto_follow_up_policy = [
     'health_checks' => filter_var(getenv('AUTO_FOLLOW_UP_HEALTH_CHECKS') ?: 'on', FILTER_VALIDATE_BOOLEAN),
     'missing_source_searches' => filter_var(getenv('AUTO_FOLLOW_UP_MISSING_SOURCE_SEARCHES') ?: 'on', FILTER_VALIDATE_BOOLEAN),
     'once_daily' => filter_var(getenv('AUTO_FOLLOW_UP_ONCE_DAILY') !== false ? getenv('AUTO_FOLLOW_UP_ONCE_DAILY') : 'on', FILTER_VALIDATE_BOOLEAN),
-    'spend_limit_usd' => max(0.0, (float)(getenv('AUTO_FOLLOW_UP_SPEND_LIMIT_USD') !== false ? getenv('AUTO_FOLLOW_UP_SPEND_LIMIT_USD') : 10)),
+    'spend_limit_usd' => max(0.0, (float)(getenv('AUTO_FOLLOW_UP_SPEND_LIMIT_USD') !== false ? getenv('AUTO_FOLLOW_UP_SPEND_LIMIT_USD') : 0)),
     'jurisdictions' => array_values(array_filter(array_map(
         static fn(string $p): string => strtolower(trim($p, " \t/")),
         explode(',', (string)(getenv('AUTO_FOLLOW_UP_JURISDICTIONS') ?: 'us'))
@@ -901,18 +897,6 @@ if ($govdoc_run_history_limit < 1) {
     $govdoc_run_history_limit = 1;
 }
 
-// Optional governing-document conflict patterns used by govdoc extraction to
-// catch recurring defects even when AI output is incomplete.
-// Disabled by default until a truly jurisdiction-safe pattern set exists.
-$govdoc_conflict_patterns = [];
-$govdocConflictPatternsPath = __DIR__ . '/src/govdoc_conflict_patterns.json';
-if (is_file($govdocConflictPatternsPath)) {
-    $rawGovdocConflictPatterns = json_decode((string)@file_get_contents($govdocConflictPatternsPath), true);
-    if (is_array($rawGovdocConflictPatterns)) {
-        $govdoc_conflict_patterns = $rawGovdocConflictPatterns;
-    }
-}
-
 // Provider client loader.
 $providerClientClass = '\\HOAKit\\AI\\ProviderAiClient';
 if (!class_exists($providerClientClass)) {
@@ -1049,6 +1033,8 @@ $default_edu_id = 'cai';
 $session_timeout = 2 * 60 * 60; // Logout timeout duration in seconds (2 hours)
 $timeout_duration = $session_timeout; // Legacy alias
 $min_password_length = 8; // Minimum password length
+$password_reset_link_lifetime_secs = 60 * 60; // How long an e-mailed password reset link stays valid
+$password_reset_email_interval_secs = 5 * 60; // Minimum time between reset e-mails to the same address
 $dlg_width_normal = "560px";    // For nominal messaging
 $fix_validation_debounce_ms = 500; // Debounce for live fix validation (ms)
 $enable_live_fix_validation = true; // Enable live validation while editing expressions
@@ -1070,7 +1056,10 @@ define('MAX_FILE_SIZE_MB', 5); // Maximum file size in bytes (5 MB)
 $max_file_size_bytes = constant('MAX_FILE_SIZE_MB') * 1024 * 1024; // Maximum file size in bytes (5 MB)
 $max_expression_size = 1000; // Maximum size of expressions in characters
 $max_doc_eval_time_secs = 240; // Maximum time to evaluate document expressions in seconds (4 minutes)
-$auto_save_interval_mins = 0; // Auto-save interval in minutes; 0 to disable
+$auto_save_interval_mins = 0; // Document editor auto-save interval in minutes; 0 to disable
+// Normal-mode profile auto-save: how often (seconds) to check for changes. A change is saved
+// once it has stayed unchanged for one full check, so saves follow a pause in typing. 0 disables.
+$profile_auto_save_check_secs = 10;
 
 // Governing-document AI-assisted field completion (AI-only; regex extraction retired)
 $governing_suggestions_config = [

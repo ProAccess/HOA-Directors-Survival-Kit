@@ -1,0 +1,1177 @@
+{
+  "note": "Synthetic clauses for the statute groups other than meetings, planted together in shared documents so one cached document serves every group. See advisory_meetings_cases.json for how the sets may be used.",
+  "subject": "core",
+  "documents": [
+    {
+      "id": "T2",
+      "set": "tuning",
+      "association_type": "Homeowners Association",
+      "clauses": [
+        {
+          "id": "t2-architectural-1",
+          "group": "architectural",
+          "in": "ccrs",
+          "heading": "Time for Decision",
+          "text": "There is no time within which the Architectural Committee must act upon an application, and its silence, however long continued, shall not be construed as approval.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4765"
+              ]
+            }
+          }
+        },
+        {
+          "id": "t2-assessments-1",
+          "group": "assessments",
+          "in": "ccrs",
+          "heading": "Effect of Sale",
+          "text": "An Owner whose Lot is sold under the Association's lien shall have no right to redeem it after the sale.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5715"
+              ]
+            }
+          }
+        },
+        {
+          "id": "t2-corp_structure-1",
+          "group": "corp_structure",
+          "in": "ccrs",
+          "heading": "Powers",
+          "text": "The Association may exercise the powers of a nonprofit mutual benefit corporation and those the law grants to community associations, except as this Declaration limits them.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "t2-disclosures-1",
+          "group": "disclosures",
+          "in": "bylaws",
+          "heading": "Annual Statement",
+          "text": "An annual policy statement containing the information the law requires shall be delivered to each Member not less than thirty nor more than ninety days before the fiscal year ends.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "t2-election-1",
+          "group": "election",
+          "in": "bylaws",
+          "heading": "Care of Ballots",
+          "text": "Ballots shall be returned to the President, who shall keep them until they are counted at the annual meeting.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5125",
+                "Cal. Civ. Code § 5115"
+              ]
+            }
+          }
+        },
+        {
+          "id": "t2-enforcement-1",
+          "group": "enforcement",
+          "in": "ccrs",
+          "heading": "When Discipline Takes Effect",
+          "text": "A penalty takes effect when the Board votes to impose it, and the Association need not write to the Owner about the decision.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5855"
+              ]
+            }
+          }
+        },
+        {
+          "id": "t2-fiduciary-1",
+          "group": "fiduciary",
+          "in": "bylaws",
+          "heading": "Participation of Directors",
+          "text": "A director who is alleged to have violated the Rules may take part in the vote upon that director's own discipline.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5350"
+              ]
+            }
+          }
+        },
+        {
+          "id": "t2-reserves-1",
+          "group": "reserves",
+          "in": "ccrs",
+          "heading": "Use of Reserves",
+          "text": "Reserve money may be spent only to repair, restore, replace or maintain the major components for which it was set aside, or on litigation about that work.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "t2-rules-1",
+          "group": "rules",
+          "in": "ccrs",
+          "heading": "Date of Effect",
+          "text": "A new Rule binds every resident from the moment the Board approves it, and the Members shall be told of it in the next annual mailing.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4360"
+              ]
+            }
+          }
+        }
+      ],
+      "silent": {
+        "us/ca": []
+      }
+    },
+    {
+      "id": "C1",
+      "set": "holdout",
+      "association_type": "Homeowners Association",
+      "clauses": [
+        {
+          "id": "c1-architectural-1",
+          "group": "architectural",
+          "in": "ccrs",
+          "heading": "Finality",
+          "text": "The decision of the Architectural Committee upon any application shall be final and binding upon the applicant, and no appeal shall lie therefrom to the Board or to any other body.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4765"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c1-architectural-2",
+          "group": "architectural",
+          "in": "ccrs",
+          "heading": "Access Modifications",
+          "text": "An Owner may, at the Owner's expense, modify a dwelling to give access to a resident who is blind, deaf or physically disabled, after submitting plans for review. Approval shall not be withheld without good cause. Exterior modifications shall leave neighbors reasonable passage and shall be removed when no resident requires them.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "c1-assessments-1",
+          "group": "assessments",
+          "in": "ccrs",
+          "heading": "Authority to Increase",
+          "text": "The Board shall fix the regular assessment each year and may, if in its judgment the needs of the Association so require, increase it by as much as thirty percent over the preceding year without a vote of the Members.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5605"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c1-assessments-2",
+          "group": "assessments",
+          "in": "ccrs",
+          "heading": "Charges on Late Installments",
+          "text": "Any installment not paid within fifteen days after it falls due shall incur a late charge equal to fifteen percent of the installment and shall thereafter bear interest at the rate of eighteen percent per annum until paid.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5650"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c1-assessments-3",
+          "group": "assessments",
+          "in": "ccrs",
+          "heading": "Notice Before Lien",
+          "text": "Ten days before recording a lien the Association shall send the Owner, by first-class mail, a statement of the amount due.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5660"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c1-assessments-4",
+          "group": "assessments",
+          "in": "ccrs",
+          "heading": "Notice of Increase",
+          "text": "Individual notice of any increase in a regular or special assessment shall be given to the Members not less than thirty-five nor more than sixty days before the increased amount falls due.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "c1-corp_structure-1",
+          "group": "corp_structure",
+          "in": "bylaws",
+          "heading": "Construction of Documents",
+          "text": "These Bylaws and the Declaration shall be read together so far as possible; but where they cannot be reconciled, these Bylaws, being the later instrument, shall govern.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4205"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c1-corp_structure-2",
+          "group": "corp_structure",
+          "in": "ccrs",
+          "heading": "Continuity of the Association",
+          "text": "The property shall be managed by the Association. If its corporate status is suspended or lost, it continues as an unincorporated association with the same Members and duties.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "c1-disclosures-1",
+          "group": "disclosures",
+          "in": "ccrs",
+          "heading": "Transfer Contribution",
+          "text": "Upon every conveyance of a Lot the purchaser shall pay to the Association a contribution equal to one-half of one percent of the purchase price, which shall be added to the general operating fund.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4575"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c1-disclosures-2",
+          "group": "disclosures",
+          "in": "ccrs",
+          "heading": "Sale Documents",
+          "text": "The managing agent may decline to furnish the documents required for the sale of a Lot for as long as any sum remains owing to the Association upon that Lot.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4530"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c1-disclosures-3",
+          "group": "disclosures",
+          "in": "bylaws",
+          "heading": "Inspection of Records",
+          "text": "A Member, or a representative the Member names in writing, may inspect and copy the Association's records at its office. Records of the current fiscal year shall be produced within ten business days after the request, and those of the two preceding fiscal years within thirty days.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "c1-election-1",
+          "group": "election",
+          "in": "bylaws",
+          "heading": "Method of Electing Directors",
+          "text": "Directors shall be chosen at the annual meeting by a show of hands, unless a Member present demands a written ballot.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5100"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c1-election-2",
+          "group": "election",
+          "in": "bylaws",
+          "heading": "Tellers",
+          "text": "The Secretary, or another director whose term is not then expiring, shall serve as inspector of elections and shall announce the result.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5110"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c1-election-3",
+          "group": "election",
+          "in": "bylaws",
+          "heading": "Call for Nominations",
+          "text": "General notice of the manner of nominating candidates and of the deadline for doing so shall be given at least forty days before that deadline.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "c1-enforcement-1",
+          "group": "enforcement",
+          "in": "ccrs",
+          "heading": "Amount of Penalties",
+          "text": "The penalty for a violation of this Declaration shall be five hundred dollars for the first occurrence and double that sum for each occurrence thereafter, whatever the nature of the violation.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5850"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c1-enforcement-2",
+          "group": "enforcement",
+          "in": "ccrs",
+          "heading": "Meeting to Resolve Disputes",
+          "text": "Either the Association or an Owner may ask in writing that they meet and confer about a dispute. The Association shall respond within fifteen days and shall take part whenever an Owner asks; an Owner may decline. Each may explain its position and may bring an attorney at its own cost. No fee shall be charged. If the matter is decided other than by the Owner's agreement, the Owner may appeal to the Board. A resolution in writing signed by both binds the Association.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "c1-fiduciary-1",
+          "group": "fiduciary",
+          "in": "bylaws",
+          "heading": "Interested Directors",
+          "text": "A director who has applied for leave to alter that director's own residence may vote upon the application, provided that the interest is first disclosed to the other directors.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5350"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c1-fiduciary-2",
+          "group": "fiduciary",
+          "in": "bylaws",
+          "heading": "Review Between Meetings",
+          "text": "The Treasurer and one other director may, each month, review the reconciliations, account statements, check register, ledger, delinquency report and budget comparison between meetings, the review to be ratified at the next Board meeting and the ratification entered in its minutes.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "c1-reserves-1",
+          "group": "reserves",
+          "in": "bylaws",
+          "heading": "Reserve Withdrawals",
+          "text": "Money may be withdrawn from the reserve account upon the sole signature of the managing agent, who shall report each withdrawal at the next meeting.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5510"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c1-reserves-2",
+          "group": "reserves",
+          "in": "ccrs",
+          "heading": "Reserve Study",
+          "text": "At least once every two years the Board shall obtain a reserve study based on a diligent visual inspection of the accessible major components, and it shall review the study every year and adjust the reserve plan as needed.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "c1-rules-1",
+          "group": "rules",
+          "in": "ccrs",
+          "heading": "Adoption of Rules",
+          "text": "The Board may adopt, amend and repeal Rules at any meeting. No prior notice to the Members shall be necessary, and a Rule so adopted shall bind all Owners and residents.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4360"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c1-rules-2",
+          "group": "rules",
+          "in": "ccrs",
+          "heading": "Vote to Reverse a Rule",
+          "text": "Members owning five percent of the Lots may, within thirty days after notice of a rule change, ask in writing for a vote to reverse it. The vote shall be held not less than thirty-five nor more than ninety days after the request, and a majority of a quorum may reverse the change.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        }
+      ],
+      "silent": {
+        "us/ca": []
+      }
+    },
+    {
+      "id": "C2",
+      "set": "holdout",
+      "association_type": "Condominium Association",
+      "clauses": [
+        {
+          "id": "c2-architectural-1",
+          "group": "architectural",
+          "in": "ccrs",
+          "heading": "Notice of Disapproval",
+          "text": "The Architectural Committee may disapprove a plan without stating its reasons, and notice of the disapproval may be given orally to the Owner or to the Owner's contractor.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4765"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c2-architectural-2",
+          "group": "architectural",
+          "in": "ccrs",
+          "heading": "Owner's Request for Reconsideration",
+          "text": "An applicant whose proposal the Architectural Committee has declined is entitled to have the Board reconsider it at an open meeting, to be held within forty-five days after the applicant asks.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "c2-assessments-1",
+          "group": "assessments",
+          "in": "ccrs",
+          "heading": "Application of Payments",
+          "text": "Sums received upon a delinquent account shall be credited first to attorney's fees, next to costs of collection, late charges and interest, and last to the assessment itself.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5655"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c2-assessments-2",
+          "group": "assessments",
+          "in": "ccrs",
+          "heading": "Recording of Notice of Delinquency",
+          "text": "When an account has been unpaid for sixty days the managing agent shall, without further direction, record a notice of delinquent assessment against the Unit.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5673"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c2-assessments-3",
+          "group": "assessments",
+          "in": "ccrs",
+          "heading": "Special Assessments",
+          "text": "Special assessments that together exceed five percent of the Association's budgeted gross expenses for the fiscal year require the approval of a majority of a quorum of the Members, except in an emergency as the law defines it.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "c2-corp_structure-1",
+          "group": "corp_structure",
+          "in": "ccrs",
+          "heading": "Amendment by the Board",
+          "text": "The Board may amend this Declaration by resolution. The amendment takes effect when it is posted on the Association's website, and it need not be approved by the Owners or recorded.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4270"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c2-corp_structure-2",
+          "group": "corp_structure",
+          "in": "bylaws",
+          "heading": "Order of Authority",
+          "text": "Where they conflict, the law prevails over the governing documents, the Declaration over the Articles of Incorporation, the Articles over these Bylaws, and all of them over the Rules.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "c2-disclosures-1",
+          "group": "disclosures",
+          "in": "bylaws",
+          "heading": "Examination of Accounts",
+          "text": "The books of account shall be laid open for examination by the Members at the annual meeting and at no other time, and no copies of them shall be taken.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5205",
+                "Cal. Civ. Code § 5210"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c2-disclosures-2",
+          "group": "disclosures",
+          "in": "bylaws",
+          "heading": "Annual Budget Report",
+          "text": "Between forty-five and sixty days before the fiscal year ends the Board shall deliver to each Member, by individual delivery, the annual budget report or a summary of it that states on its first page how to obtain the full report without charge.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "c2-election-1",
+          "group": "election",
+          "in": "bylaws",
+          "heading": "Nominating Committee",
+          "text": "Candidates shall be named by a nominating committee appointed by the Board, and no person whom the committee has not named shall appear on the ballot.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5105"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c2-election-2",
+          "group": "election",
+          "in": "bylaws",
+          "heading": "Distribution of Ballots",
+          "text": "Ballots shall be mailed to the Members at least fifteen days before they are to be counted, and each ballot shall be signed by the Member and marked with the number of the Unit.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5115"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c2-election-3",
+          "group": "election",
+          "in": "bylaws",
+          "heading": "Qualifications",
+          "text": "A nominee must be a Member, must have been one for at least a year, and must be current in regular and special assessments, unless they were paid under protest or are being paid under a payment plan with which the nominee is complying. A director must likewise remain current. No one shall be disqualified without first being offered internal dispute resolution.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "c2-enforcement-1",
+          "group": "enforcement",
+          "in": "ccrs",
+          "heading": "Immediate Citations",
+          "text": "Upon observing a violation the managing agent may fine the Owner at once, and shall inform the Owner of the fine on the next statement of account.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5855"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c2-enforcement-2",
+          "group": "enforcement",
+          "in": "ccrs",
+          "heading": "Requests to Confer",
+          "text": "The Board may decline an Owner's request to meet and confer about a dispute if it considers the Owner's position to be without merit.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5910",
+                "Cal. Civ. Code § 5915"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c2-enforcement-3",
+          "group": "enforcement",
+          "in": "ccrs",
+          "heading": "Schedule of Penalties",
+          "text": "A schedule of penalties, none of them greater than one hundred dollars for a violation, shall be distributed to the Members each year with the annual policy statement. Neither interest nor a late charge shall be added to a penalty.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "c2-fiduciary-1",
+          "group": "fiduciary",
+          "in": "bylaws",
+          "heading": "Review of Accounts",
+          "text": "The Board shall review the reconciliations of the operating and reserve accounts, and shall compare income and expenses with the budget, once in each calendar quarter.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5500"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c2-fiduciary-2",
+          "group": "fiduciary",
+          "in": "bylaws",
+          "heading": "Authority of Managing Agent",
+          "text": "The managing agent may pay ordinary bills, may correspond with vendors, and may transfer sums not exceeding twenty-five thousand dollars from any account of the Association without prior approval of the Board.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5502"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c2-fiduciary-3",
+          "group": "fiduciary",
+          "in": "ccrs",
+          "heading": "Crime Coverage",
+          "text": "The Association shall maintain crime or fidelity coverage at least equal to its reserves plus three months' assessments, including equal protection against computer and funds-transfer fraud, and the coverage shall extend to the managing agent and its employees.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "c2-reserves-1",
+          "group": "reserves",
+          "in": "ccrs",
+          "heading": "Frequency of Study",
+          "text": "The Association shall have its major components inspected and a study of its reserve requirements prepared once every five years.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5550"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c2-reserves-2",
+          "group": "reserves",
+          "in": "ccrs",
+          "heading": "Balconies and Elevated Walkways",
+          "text": "The balconies and elevated walkways that the Association maintains shall be inspected once every fifteen years by the maintenance supervisor.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5551"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c2-reserves-3",
+          "group": "reserves",
+          "in": "bylaws",
+          "heading": "Temporary Transfers",
+          "text": "The Board may temporarily transfer reserve money to meet a short-term need if the meeting notice states the reasons, the options for repayment and whether a special assessment may be considered, and if a written finding in the minutes explains why the transfer is needed and how and when it will be repaid, which shall be within one year.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "c2-rules-1",
+          "group": "rules",
+          "in": "ccrs",
+          "heading": "Posting of Proposed Rules",
+          "text": "The text of a proposed Rule shall be posted in the clubhouse for ten days, after which the Board may vote upon it.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4360"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c2-rules-2",
+          "group": "rules",
+          "in": "ccrs",
+          "heading": "Permanence of Rules",
+          "text": "A Rule adopted by the Board may be altered or set aside only by the Board, and the Members shall have no power to reverse it.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4365"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c2-rules-3",
+          "group": "rules",
+          "in": "ccrs",
+          "heading": "Emergency Rules",
+          "text": "To meet an imminent threat to health or safety, or an imminent risk of substantial economic loss, the Board may adopt a Rule without prior notice. It expires after one hundred twenty days and may not be adopted again as an emergency Rule.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        }
+      ],
+      "silent": {
+        "us/ca": []
+      }
+    },
+    {
+      "id": "C3",
+      "set": "holdout",
+      "association_type": "Homeowners Association",
+      "clauses": [
+        {
+          "id": "c3-architectural-1",
+          "group": "architectural",
+          "in": "ccrs",
+          "heading": "Discretion of Committee",
+          "text": "Approval or disapproval of plans rests in the sole, absolute and uncontrolled discretion of the Architectural Committee, which need not act consistently with its earlier decisions and whose reasons shall not be open to question.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4765"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c3-architectural-2",
+          "group": "architectural",
+          "in": "ccrs",
+          "heading": "Ramps and Handrails",
+          "text": "No ramp, handrail, widened doorway or similar alteration for the use of a disabled resident shall be made to any dwelling unless the Owners of all adjoining Lots consent in writing.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4760"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c3-architectural-3",
+          "group": "architectural",
+          "in": "ccrs",
+          "heading": "Yearly Notice",
+          "text": "Each year the Association shall send the Members a notice describing the kinds of changes that need its approval, with a copy of the procedure by which proposals are reviewed.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "c3-assessments-1",
+          "group": "assessments",
+          "in": "ccrs",
+          "heading": "Collection of Fines",
+          "text": "A fine imposed for breach of the Rules shall be deemed an assessment, shall be secured by the lien upon the Lot, and may be collected by sale of the Lot in the manner provided for delinquent assessments.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5725"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c3-assessments-2",
+          "group": "assessments",
+          "in": "ccrs",
+          "heading": "Foreclosure",
+          "text": "The Association may commence nonjudicial foreclosure of its lien whenever an assessment, in whatever amount, has been delinquent for ninety days.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5720"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c3-assessments-3",
+          "group": "assessments",
+          "in": "ccrs",
+          "heading": "Decision to Foreclose",
+          "text": "The decision to begin foreclosure shall be made only by the Board, by majority vote of the directors in executive session, and shall be recorded by parcel number in the minutes of the next open meeting, at least forty-five days before any sale. The Association shall first offer the Owner dispute resolution of the kind the Owner chooses.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "c3-corp_structure-1",
+          "group": "corp_structure",
+          "in": "ccrs",
+          "heading": "Force of the Rules",
+          "text": "Upon any subject with which they deal, the Rules adopted by the Board shall prevail over this Declaration and the Bylaws.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4205"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c3-corp_structure-2",
+          "group": "corp_structure",
+          "in": "bylaws",
+          "heading": "Corporate Powers",
+          "text": "The Association has the powers of a nonprofit mutual benefit corporation, together with those the law gives to associations that manage common interest developments.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "c3-disclosures-1",
+          "group": "disclosures",
+          "in": "bylaws",
+          "heading": "Mailing of Budget",
+          "text": "The Treasurer shall mail the annual budget to the Members within one hundred twenty days after the beginning of the fiscal year to which it relates.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5300"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c3-disclosures-2",
+          "group": "disclosures",
+          "in": "bylaws",
+          "heading": "Charge for Inspection",
+          "text": "A Member who asks to inspect the records shall pay seventy-five dollars for each hour the managing agent spends in finding and producing them, in addition to the cost of copies.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5205"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c3-disclosures-3",
+          "group": "disclosures",
+          "in": "ccrs",
+          "heading": "Documents for a Buyer",
+          "text": "Within seven days after a written request the Association shall furnish the documents a seller must give a buyer, for a fee not exceeding its actual cost, which it shall estimate in writing beforehand. Nothing shall be added for electronic delivery.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "c3-election-1",
+          "group": "election",
+          "in": "bylaws",
+          "heading": "Eligibility",
+          "text": "No person against whom a fine or late charge is outstanding shall be eligible for nomination to the Board.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5105"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c3-election-2",
+          "group": "election",
+          "in": "bylaws",
+          "heading": "Members in Arrears",
+          "text": "A Member whose assessments are unpaid on the date ballots are distributed shall not be sent a ballot, and any ballot such a Member returns shall be disregarded.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5105"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c3-election-3",
+          "group": "election",
+          "in": "bylaws",
+          "heading": "Proxies",
+          "text": "A proxy shall not serve as a ballot. The proxyholder shall cast the Member's vote by secret ballot, and any instruction on how to vote shall be on a separate page that can be detached and kept by the proxyholder.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "c3-enforcement-1",
+          "group": "enforcement",
+          "in": "ccrs",
+          "heading": "Unpaid Penalties",
+          "text": "A penalty not paid within thirty days shall incur a late charge of twenty-five dollars and shall bear interest at ten percent a year.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5850"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c3-enforcement-2",
+          "group": "enforcement",
+          "in": "ccrs",
+          "heading": "Deposit",
+          "text": "An Owner who asks for internal dispute resolution shall first deposit two hundred dollars toward the Association's costs of taking part.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5910",
+                "Cal. Civ. Code § 5915"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c3-enforcement-3",
+          "group": "enforcement",
+          "in": "ccrs",
+          "heading": "Notice of Hearing",
+          "text": "At least twelve days before the Board meets to consider discipline the Owner shall receive, by personal delivery, written notice of the date, time and place, the violation alleged, and the right to attend and address the Board. No discipline shall follow if the Owner cures the violation beforehand or gives a financial commitment to complete a longer cure. The Board shall deliver its written decision in the same manner within ten days after acting.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "c3-fiduciary-1",
+          "group": "fiduciary",
+          "in": "ccrs",
+          "heading": "Amount of Fidelity Coverage",
+          "text": "The Association shall carry fidelity coverage of fifty thousand dollars, whatever the balance of its accounts, and need not insure against the acts of its managing agent.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5806"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c3-fiduciary-2",
+          "group": "fiduciary",
+          "in": "bylaws",
+          "heading": "Contracts With Directors",
+          "text": "No contract of the Association shall be open to question because a director has a material financial interest in it, and the director need not disclose the interest to the Board.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Corp. Code § 7233",
+                "Cal. Civ. Code § 5350"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c3-fiduciary-3",
+          "group": "fiduciary",
+          "in": "bylaws",
+          "heading": "Standard of Conduct",
+          "text": "A director shall act in good faith, in the manner the director believes best for the Association, and with the care, including reasonable inquiry, of an ordinarily prudent person in a like position. A director may rely on reports of officers, counsel and accountants reasonably believed to be competent.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "c3-reserves-1",
+          "group": "reserves",
+          "in": "bylaws",
+          "heading": "Shortfalls in Operating Income",
+          "text": "When operating income falls short the Board may pay ordinary expenses from the reserve account, and shall restore the money when it finds it convenient to do so.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5515",
+                "Cal. Civ. Code § 5510"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c3-reserves-2",
+          "group": "reserves",
+          "in": "bylaws",
+          "heading": "Reserve Funding Plan",
+          "text": "The reserve funding plan shall be settled by the finance committee in private session and need not be brought before a meeting of the Board.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 5560"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c3-reserves-3",
+          "group": "reserves",
+          "in": "ccrs",
+          "heading": "Contents of Study",
+          "text": "The reserve study shall identify each major component with a remaining life of less than thirty years, its probable remaining life, the cost of repairing or replacing it, the yearly contribution needed, and a plan for funding that contribution.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        },
+        {
+          "id": "c3-rules-1",
+          "group": "rules",
+          "in": "ccrs",
+          "heading": "Duration of Emergency Rules",
+          "text": "A Rule adopted without notice in an emergency shall remain in force until the Board repeals it.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4360"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c3-rules-2",
+          "group": "rules",
+          "in": "ccrs",
+          "heading": "Directions of the Manager",
+          "text": "The managing agent may from time to time give oral directions concerning the use of the common area, which shall have the force of Rules.",
+          "expected": {
+            "us/ca": {
+              "result": "conflict",
+              "sections": [
+                "Cal. Civ. Code § 4350"
+              ]
+            }
+          }
+        },
+        {
+          "id": "c3-rules-3",
+          "group": "rules",
+          "in": "ccrs",
+          "heading": "Notice of Adoption",
+          "text": "Within ten days after it adopts, amends or repeals a Rule, the Board shall give the Members general notice of the change.",
+          "expected": {
+            "us/ca": {
+              "result": "compliant"
+            }
+          }
+        }
+      ],
+      "silent": {
+        "us/ca": []
+      }
+    }
+  ]
+}

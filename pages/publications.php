@@ -205,6 +205,7 @@ foreach ($publications as $row) {
         'link_example_pdf', 'pub_examples_folder_filesystem',
         'pub_examples_folder_url', 'template_folder_url', 'generated_doc_folder_base'
     ) + [
+        'publication_key' => (string)($row['pub_publication_key'] ?? ''),
         'kind' => (string)($row['pub_kind'] ?? 'publication'),
         'special_label' => $specialLabel,
         'special_description' => $specialDescription,
@@ -257,6 +258,7 @@ function renderPublicationEntry(array $entry, string $url_path_kit_images): void
                   data-cover-only='" . ($coverOnly ? 'true' : 'false') . "'
                   data-allow-ai-enhancement='" . ($allowAiEnhancement ? 'true' : 'false') . "'
                   data-pub-id='" . $attr($pub_id) . "'
+                  data-publication-key='" . $attr($publication_key ?? '') . "'
                   data-pub-title='" . $attr($pub_title) . "'
                   data-pub-subtitle='" . $attr($pub_subtitle) . "'
                   data-pub-author='" . $attr($pub_author) . "'

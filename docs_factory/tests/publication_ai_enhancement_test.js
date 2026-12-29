@@ -183,7 +183,7 @@ async function run() {
         assert.equal(context.yamlData.allow_ai_enhancement, allowed, 'save persists both checked and unchecked');
     }
     assert.ok(publish.indexOf('id="modal_customize"') < publish.indexOf('id="modal_allowAiEnhancement"'));
-    assert.ok(publish.includes('Allow AI enhancement for legal topics. If unsure, leave checked.'));
+    assert.ok(publish.includes('Allow AI enhancement for legal topics. New documents then begin with a page asking for attorney review. If unsure, leave checked.'));
     console.log('PASS AI enhancement settings, legacy defaults, Properties save, Publish visibility, optimization guards, and invalid input');
 }
 run().catch(error => { console.error(error); process.exitCode = 1; });

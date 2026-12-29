@@ -284,7 +284,7 @@ the member-facing catalog. Users download them from **Documentation** in the
 top navigation. The Users Guide is available to everyone; the Authors Guide is
 available to approved authors, and the Administrators Guide to administrators.
 
-The Documentation menu opens the guide PDF in `docs_factory/Documentation/Downloads`.
+The Documentation menu opens the guide PDF in `Documentation/Downloads`.
 After publishing and reviewing a guide, copy the approved PDF there using its
 guide name. Deploy the application to update the server's copy, then open the
 guide from the server's menu and check it. Publishing the template alone does not
@@ -429,7 +429,7 @@ with a code update, like everything else.
    `OFL.txt` into it.
 5. **Add the font to the Cover Builder's list.** This is a few short code changes,
    listed under "Cover editor foundation" in the developer README
-   (`docs_factory/Documentation/README.md`). Ask your developer, or the AI assistant, to
+   (`Documentation/README.md`). Ask your developer, or the AI assistant, to
    "add the cover font in `docker/fonts/Lora` following the README checklist." The
    automated cover tests confirm that nothing was missed:
 

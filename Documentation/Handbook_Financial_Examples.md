@@ -6,15 +6,15 @@ found in the repository or its tracked spreadsheet history.
 
 ## Files and provenance
 
-- [template-settings.json](../authorfiles/1/templates/Directors_Handbook/template-settings.json)
+- [template-settings.json](../docs_factory/authorfiles/1/templates/Directors_Handbook/template-settings.json)
   defines the editable assumptions, form layout, calculations, and checks.
-- [calculated_values.md](../authorfiles/1/templates/Directors_Handbook/calculated_values.md)
+- [calculated_values.md](../docs_factory/authorfiles/1/templates/Directors_Handbook/calculated_values.md)
   binds resolved settings to the existing budget and financial-statement variables
   and retains the other calendar and operating-category calculations.
-- [reserve_example_values.md](../authorfiles/1/templates/Directors_Handbook/reserve_example_values.md)
+- [reserve_example_values.md](../docs_factory/authorfiles/1/templates/Directors_Handbook/reserve_example_values.md)
   binds resolved reserve values to existing template variables and retains
   component descriptions and profile-based building counts.
-- [Directors Handbook core.md](../authorfiles/1/templates/Directors_Handbook/Directors%20Handbook%20core.md)
+- [Directors Handbook core.md](../docs_factory/authorfiles/1/templates/Directors_Handbook/Directors%20Handbook%20core.md)
   contains the presentation tables.
 
 Git history records profile-responsive budget changes on April 18, 2026

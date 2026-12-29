@@ -130,7 +130,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = $_POST['action'] ?? '';
     $assn_ID = $_POST['assn_ID'] ?? '';
-    if ($assn_ID === '' && in_array($action, ['cancelGovdocExtraction', 'getGovdocExtractionProgress'], true)) {
+    if ($assn_ID === '' && $action === 'getGovdocExtractionProgress') {
         $assn_ID = $_GET['assn_ID'] ?? '';
     }
     $pub_ID = $_POST['pub_ID'] ?? '';
@@ -152,8 +152,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $rel_pages_base_dir = getFileOperationBasePath($assn_ID); // Mode-aware base directory
     $governingRequest = in_array($action, [
         'processGoverningDocument', 'getGoverningDocsStatus', 'prepareGovdocModifiedTopics',
-        'cancelGovdocExtraction', 'getGovdocExtractionProgress',
-        'runGoverningDocumentHealthCheck', 'getGoverningDocumentHealthSummary', 'getAttorneyGoverningReport',
+        'getGovdocExtractionProgress',
+        'getAttorneyGoverningReport',
+        'reviewGoverningDocumentsGroup',
     ], true) || ($action === 'uploadFile' && trim(str_replace('\\', '/', (string)$pathFile), '/') === 'governing_docs');
     if (hoaIsAuthorMode() && $governingRequest) {
         try {
@@ -1480,26 +1481,41 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'analysis_file' => basename($analysisFile),
         ]);
         exit;
-    } elseif ($action === 'cancelGovdocExtraction') {
+    } elseif ($action === 'processingTime') {
+        // What to tell the user about a run that is starting, or how long one that finished took.
         header('Content-Type: application/json');
-
-        $cancelAssnId = trim((string)($_POST['assn_ID'] ?? $_GET['assn_ID'] ?? $assn_ID));
-        if ($cancelAssnId === '') {
-            echo json_encode(['success' => false, 'error' => 'Missing assn_ID']);
+        if (empty($_SESSION['login'])) {
+            http_response_code(403);
+            echo json_encode(['success' => false, 'error' => 'Sign in first.']);
             exit;
         }
-
-        $cancelDir = rtrim(getAssociationStorageRootFromDocumentsBase($rel_pages_base_dir), '/') . '/Govdoc_Modified';
-        if (!is_dir($cancelDir)) {
-            @mkdir($cancelDir, 0777, true);
+        session_write_close();
+        // Create Documents sends the catalog's ID. Publish sends the Markdown file, whose folder records its ID.
+        $timePublication = (string)($_POST['run_publication'] ?? '');
+        $timeEntry = (string)($_POST['run_entry'] ?? '');
+        if ($timeEntry !== '') {
+            $timeEntry = validatePath(str_replace($area_segment, '', $timeEntry));
+            $timePublication = \HOAKit\ProcessingTimes::publicationId(
+                loadPublicationsManifest($rel_pages_base_dir . dirname($timeEntry)) ?? [], basename($timeEntry));
+            if ($timePublication === '') {
+                echo json_encode(['success' => true, 'usual_seconds' => null, 'busy' => \HOAKit\ProcessingTimes::serverIsBusy()]);
+                exit;
+            }
         }
-        $cancelPath = $cancelDir . '/extraction_cancel.flag';
-        @file_put_contents($cancelPath, date('c'));
-
+        $timeKey = \HOAKit\ProcessingTimes::key((string)($_POST['run_kind'] ?? ''), $timePublication,
+            (string)($_POST['run_format'] ?? ''), (string)($_POST['run_options'] ?? ''), (string)($_POST['run_state'] ?? ''));
+        if ($timeKey === null) {
+            http_response_code(400);
+            echo json_encode(['success' => false, 'error' => 'Unknown kind of run.']);
+            exit;
+        }
+        if (isset($_POST['seconds'])) {
+            \HOAKit\ProcessingTimes::record($timeKey, (float)$_POST['seconds']);
+        }
         echo json_encode([
             'success' => true,
-            'cancel_requested' => true,
-            'cancel_path' => $cancelPath,
+            'usual_seconds' => \HOAKit\ProcessingTimes::usualSeconds($timeKey),
+            'busy' => \HOAKit\ProcessingTimes::serverIsBusy(),
         ]);
         exit;
     } elseif ($action === 'checkAiProviderHealth') {
@@ -1884,7 +1900,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $started = microtime(true);
         if (!$forceRefresh) {
-            $cached = $service->getTopicContent($topicKey);
+            $cached = $service->getTopicContent($topicKey, (string)$baseContent);
             if ($cached !== null && trim($cached) !== '') {
                 echo json_encode([
                     'success' => true,
@@ -1995,19 +2011,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $assnRoot = rtrim((string)$path_userfiles, '/') . '/' . $assn_ID;
         $service = new \HOAKit\GovdocModifiedService($assn_ID, $assnRoot);
 
-        $cachedMd = $service->getTopicContent($topicKey);
-        if (is_string($cachedMd) && trim($cachedMd) !== '') {
-            echo json_encode([
-                'success' => true,
-                'has_cache' => true,
-                'source' => 'cached',
-                'topic_key' => $topicKey,
-                'content' => $cachedMd,
-                'updated_at' => null,
-            ]);
-            exit;
-        }
-
         $jurisdictionKey = 'global/default';
         $profilePaths = [
             rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/Profile_' . $assn_ID . '.json',
@@ -2057,6 +2060,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $authorLegalBase = $authorIdForLegal ? rtrim(getAuthorfilesLegalPackagesPath($authorIdForLegal), '/') : '';
         $legalResolver = new \HOAKit\LegalPackageResolver($authorLegalBase, APP_ROOT . '/docs_factory/gendocs/legal_packages');
         $baseContent = $legalResolver->content($topicKey, $jurisdictionKey);
+        $cachedMd = $service->getTopicContent($topicKey, (string)$baseContent);
+        if ($cachedMd !== null) {
+            echo json_encode([
+                'success' => true,
+                'has_cache' => true,
+                'source' => 'cached',
+                'topic_key' => $topicKey,
+                'content' => $cachedMd,
+                'updated_at' => null,
+            ]);
+            exit;
+        }
         if (trim((string)$baseContent) === '') {
             echo json_encode(['success' => true, 'has_cache' => false, 'source' => '', 'topic_key' => $topicKey, 'content' => '', 'updated_at' => null]);
             exit;
@@ -2150,8 +2165,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $assnRoot = rtrim(getAssociationStorageRootFromDocumentsBase($rel_pages_base_dir), '/');
         $progressDir = $assnRoot . '/Govdoc_Modified';
         $progressPath = $progressDir . '/extraction_progress.json';
-        $cancelPath = $progressDir . '/extraction_cancel.flag';
-        $historyDir = $progressDir . '/run_history';
+        $historyDir = $progressDir . '/' . \HOAKit\GovdocModifiedService::HISTORY_DIR;
         if (!is_dir($progressDir)) {
             @mkdir($progressDir, 0777, true);
         }
@@ -2160,12 +2174,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         $runId = gmdate('Ymd_His') . '_' . substr(bin2hex(random_bytes(4)), 0, 8);
-        // Clear stale cancel requests from previous runs.
-        if (is_file($cancelPath)) {
-            @unlink($cancelPath);
-        }
 
-        $writeExtractionProgress = function (array $progress) use ($progressPath) {
+        // Shown to the user as a countdown; filled in once the work is known.
+        $topicWork = [];
+        $writeExtractionProgress = function (array $progress) use ($progressPath, &$topicWork) {
+            $progress += $topicWork;
             $progress['updated_at'] = date('c');
             @file_put_contents($progressPath, json_encode($progress, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES));
         };
@@ -2192,7 +2205,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $service  = new \HOAKit\GovdocModifiedService($assn_ID, $assnRoot);
 
-        // Invalidate if governing docs have changed since last extraction.
+        // Invalidate if governing docs, or the text read from them, have changed since last extraction.
         $invalidated = false;
         if ($service->needsInvalidation()) {
             $service->invalidate();
@@ -2356,7 +2369,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $topicResultCache = $loadTopicResultCache($topicResultCachePath, $legacyTopicTestCachePath);
         $topicResultCacheDirty = false;
 
-        $needing = $service->topicsNeedingExtraction($topicKeys);
+        $needing = $service->topicsNeedingExtraction(
+            $topicKeys,
+            static fn(string $topicKey): string => (string)$legalResolver->content($topicKey, $jurisdictionKey)
+        );
         $cached  = array_values(array_diff($topicKeys, $needing));
 
         $extracted  = [];
@@ -2371,6 +2387,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $consecutiveTimeouts = 0;
         $maxConsecutiveTimeouts = 3;
         $malformedJsonCount = 0;
+
+        $plan = \HOAKit\GovdocModifiedService::planTopicWork(
+            $needing,
+            static fn(string $topicKey): string => (string)$legalResolver->content($topicKey, $jurisdictionKey),
+            $topicResultCache,
+            $jurisdictionKey,
+            $govdocFingerprintHash,
+            $modelSignature,
+            $invalidated
+        );
+        $topicWork = [
+            'ai_topics_total' => count($plan['topics']),
+            'ai_topics_done' => 0,
+            'ai_reason' => $plan['reason'],
+            'ai_seconds_per_topic' => round($service->expectedSecondsPerTopic(), 1),
+        ];
 
         $processingStartTime = microtime(true);
         $needing_count = count($needing);
@@ -2403,39 +2435,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         ]);
 
         foreach ($needing as $idx => $topicKey) {
-            if (is_file($cancelPath)) {
-                $aborted = true;
-                $abortReason = 'Cancelled by user';
-                for ($j = $idx; $j < $needing_count; $j++) {
-                    $skippedTopics[] = $needing[$j];
-                }
-                $writeExtractionProgress([
-                    'phase' => 'done',
-                    'done' => true,
-                    'run_id' => $runId,
-                    'assn_id' => $assn_ID,
-                    'message' => 'Extraction cancelled by user.',
-                    'aborted' => true,
-                    'abort_reason' => $abortReason,
-                    'total_topics' => $totalTopicsToProcess,
-                    'topics_needing_extraction' => $needing_count,
-                    'cached_topics' => $cached_count,
-                    'processed_topics' => $idx,
-                    'current_index' => $idx,
-                    'current_topic' => '',
-                    'current_topic_started_at' => '',
-                    'changed_count' => count($extracted),
-                    'extracted_count' => count($extracted),
-                    'malformed_json_count' => $malformedJsonCount,
-                    'error_count' => count($errors),
-                    'skipped_count' => count($skippedTopics),
-                    'last_error' => '',
-                    'started_at' => date('c'),
-                ]);
-                error_log('⏹️ Extraction cancelled by user; skipped ' . count($skippedTopics) . ' remaining topic(s)');
-                break;
-            }
-
             $processedSoFar = $idx + 1;
             error_log("🔍 Extracting topic {$processedSoFar}/{$needing_count}: {$topicKey}");
             $writeExtractionProgress([
@@ -2461,13 +2460,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'started_at' => date('c'),
             ]);
 
-            $baseContent = $legalResolver->content($topicKey, $jurisdictionKey);
+            $baseError = 'No base content';
+            try {
+                $baseContent = $legalResolver->content($topicKey, $jurisdictionKey);
+            } catch (\RuntimeException $readError) {
+                $baseContent = '';
+                $baseError = $readError->getMessage();
+            }
             if (trim($baseContent) === '') {
-                error_log("⚠️  Topic {$topicKey} has no base content");
+                error_log("⚠️  Topic {$topicKey}: {$baseError}");
                 $errors[] = $topicKey;
+                $errorDetails[$topicKey] = $baseError;
                 $topicOutcomes[$topicKey] = [
                     'status' => 'error',
-                    'error' => 'No base content',
+                    'error' => $baseError,
                     'error_class' => 'base_content_missing',
                 ];
                 continue;
@@ -2495,6 +2501,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
             $result = $service->extractAndSaveTopic($topicKey, $jurisdictionKey, $baseContent, $govdocTexts);
+            $topicWork['ai_topics_done']++;
             if ($result['success']) {
                 $consecutiveTimeouts = 0;
                 if (!empty($result['conflicts'])) {
@@ -2507,11 +2514,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'content' => (string)($result['content'] ?? ''),
                     'ai_modified' => !empty($result['ai_modified']),
                     'conflicts' => (array)($result['conflicts'] ?? []),
+                    'attorney_conflicts' => $result['attorney_conflicts'] ?? null,
                     'base_hash' => $baseContentHash,
                     'govdoc_hash' => $govdocFingerprintHash,
                     'model_signature' => $modelSignature,
                     'updated_at' => date('c'),
                 ];
+                // Saved after every topic: an interrupted run must not pay for finished topics again, and a customized copy
+                // counts as current only while its record here exists.
+                $saveTopicResultCache($topicResultCachePath, $topicResultCache);
                 $topicResultCacheDirty = true;
 
                 // Only add to extracted if AI actually modified the content
@@ -2620,7 +2631,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         if ($topicResultCacheDirty) {
-            $saveTopicResultCache($topicResultCachePath, $topicResultCache);
             if (is_file($legacyTopicTestCachePath)) {
                 @unlink($legacyTopicTestCachePath);
             }
@@ -2629,9 +2639,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $processingEndTime = microtime(true);
         $processingDuration = round($processingEndTime - $processingStartTime, 2);
 
-        if (is_file($cancelPath)) {
-            @unlink($cancelPath);
-        }
 
         $writeExtractionProgress([
             'phase' => 'done',
@@ -2786,7 +2793,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'extraction_report_path'     => $extractionReportPath,
         ]);
         exit;
-    } elseif ($action === 'getAttorneyGoverningReport' || $action === 'runGoverningDocumentHealthCheck') {
+    } elseif (in_array($action, ['getAttorneyGoverningReport', 'reviewGoverningDocumentsGroup'], true)) {
         header('Content-Type: application/json');
         if (empty($_SESSION['login'])) {
             http_response_code(403);
@@ -2823,25 +2830,67 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         $jurisdiction = \HOAKit\Jurisdictions::keyFromProfile($country, $state);
         $jurisdictionLabel = \HOAKit\Jurisdictions::subdivisionLabel($country, $state);
-        $attorneyReport = $action === 'getAttorneyGoverningReport';
         if ($country !== 'us' || $jurisdictionLabel === '') {
             http_response_code(422);
             echo json_encode(['error' => 'Select a valid United States state in the saved profile.']);
             exit;
         }
-        if (!$attorneyReport && $jurisdiction !== 'us/ca') {
-            http_response_code(422);
-            echo json_encode(['error' => 'The automatic pattern screening is currently available only for California profiles.']);
-            exit;
+        $advisoryPath = APP_ROOT . "/docs_factory/gendocs/legal_packages/jurisdictions/{$jurisdiction}/advisory_statutes.json";
+        $advisoryLaw = is_file($advisoryPath) ? \HOAKit\GoverningDocumentAdvisoryService::loadStatutes($advisoryPath) : [];
+        if (($advisoryLaw['status'] ?? '') !== 'released') {
+            $advisoryLaw = [];
         }
-        $categories = [['name' => 'No pattern screening', 'patterns' => []]];
-        if ($jurisdiction === 'us/ca') {
-            $categories = \HOAKit\GoverningDocumentHealthService::loadCategoriesFromFile(__DIR__ . '/../src/defect_categories.json');
-            if (!$categories) {
-                http_response_code(500);
-                echo json_encode(['error' => 'The governing-document screening rules are unavailable.']);
+        $associationType = $profile['assn_type']['value'] ?? $profile['assn_type'] ?? '';
+        $associationType = is_string($associationType) ? trim($associationType) : '';
+        if ($action === 'reviewGoverningDocumentsGroup') {
+            // One statute group for each request: the browser shows progress between them, and a dropped connection
+            // costs at most one group. The session lock is released so the rest of the app stays usable meanwhile.
+            session_write_close();
+            @set_time_limit(0);
+            ignore_user_abort(true);
+            $groupKey = (string)($_POST['statute_group'] ?? '');
+            $group = $advisoryLaw['groups'][$groupKey] ?? null;
+            if (!is_array($group)) {
+                http_response_code(422);
+                echo json_encode(['success' => false, 'error' => 'This check is not available for the selected profile.']);
                 exit;
             }
+            $associationRoot = rtrim(getAssociationStorageRootFromDocumentsBase($rel_pages_base_dir), '/');
+            if (is_link($associationRoot . '/governing_docs')) {
+                http_response_code(403);
+                echo json_encode(['success' => false, 'error' => 'The governing-document folder cannot be a symbolic link.']);
+                exit;
+            }
+            try {
+                $loaded = (new \HOAKit\GoverningDocumentReader($associationRoot . '/governing_docs'))->currentDocuments();
+                if ($loaded['unavailable'] || !$loaded['documents']) {
+                    http_response_code(422);
+                    echo json_encode(['success' => false, 'error' => 'Upload and process every governing document before running this check.']);
+                    exit;
+                }
+                $advisory = new \HOAKit\GoverningDocumentAdvisoryService(makeConfiguredAiClient($ai_advisory_model, $governing_advisory_policy['timeout_secs']));
+                $reviewStarted = microtime(true);
+                $review = $advisory->reviewOnce($associationRoot, $groupKey, $group, $loaded['documents'], $associationType, false, $governing_advisory_policy['daily_requests']);
+            } catch (\Throwable $error) {
+                error_log('Governing-document advisory failed: ' . $error->getMessage());
+                http_response_code(500);
+                echo json_encode(['success' => false, 'error' => 'The check could not be completed.']);
+                exit;
+            }
+            if ($review['success'] && !$review['from_saved']) {
+                \HOAKit\ProcessingTimes::record(\HOAKit\ProcessingTimes::statuteCheckKey($groupKey, $state), microtime(true) - $reviewStarted);
+            }
+            if (!$review['success']) {
+                error_log("Governing-document advisory {$groupKey}: {$review['error']}");
+                http_response_code(empty($review['limit_reached']) ? 502 : 429);
+            }
+            echo json_encode([
+                'success' => $review['success'],
+                'group' => $groupKey,
+                'from_saved' => $review['from_saved'],
+                'error' => $review['success'] ? '' : (empty($review['limit_reached']) ? 'The AI service did not return a usable result.' : $review['error']),
+            ]);
+            exit;
         }
         $govDocsDir = getAssociationStorageRootFromDocumentsBase($rel_pages_base_dir) . 'governing_docs';
         if (is_link($govDocsDir)) {
@@ -2850,87 +2899,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit;
         }
         try {
-            $service = new \HOAKit\GoverningDocumentHealthService((string)$assn_ID, $govDocsDir, $categories);
-            $result = $attorneyReport && !file_exists($govDocsDir)
-                ? ['success' => true, 'defects' => [], 'files_analyzed' => 0,
-                    'analyzed_documents' => [], 'unavailable_documents' => [], 'generated_at' => date('c')]
-                : $service->runHealthCheck(!$attorneyReport, true);
-            if ($attorneyReport && !empty($result['success'])) {
-                $authorLegalBase = !empty($_SESSION['author_id'])
-                    ? getAuthorfilesLegalPackagesPath($_SESSION['author_id']) : '';
-                $adaptiveReport = new \HOAKit\AttorneyAdaptiveTopicReportService(
-                    dirname($govDocsDir),
-                    $authorLegalBase,
-                    APP_ROOT . '/docs_factory/gendocs/legal_packages'
-                );
-                $comparison = $adaptiveReport->report(
-                    (string)$assn_ID,
-                    $jurisdiction,
-                    $result['analyzed_documents'],
-                    $result['unavailable_documents']
-                );
-                $result['defects'] = array_merge($result['defects'], $comparison['defects']);
-                $result['topics_available'] = $comparison['topics_available'];
-                $result['topics_compared'] = $comparison['topics_compared'];
-                $result['topics_missing'] = $comparison['topics_missing'];
-                $result['pattern_screening'] = $jurisdiction === 'us/ca';
+            $loaded = (new \HOAKit\GoverningDocumentReader($govDocsDir))->currentDocuments();
+            $documentNames = array_column($loaded['documents'], 'name');
+            $authorLegalBase = !empty($_SESSION['author_id'])
+                ? getAuthorfilesLegalPackagesPath($_SESSION['author_id']) : '';
+            $comparison = (new \HOAKit\AttorneyAdaptiveTopicReportService(
+                dirname($govDocsDir),
+                $authorLegalBase,
+                APP_ROOT . '/docs_factory/gendocs/legal_packages'
+            ))->report((string)$assn_ID, $jurisdiction, $documentNames, $loaded['unavailable']);
+            $result = [
+                'success' => true,
+                'jurisdiction' => $jurisdictionLabel,
+                'generated_at' => date('c'),
+                'files_analyzed' => count($documentNames),
+                'analyzed_documents' => $documentNames,
+                'unavailable_documents' => $loaded['unavailable'],
+            ] + $comparison;
+            if ($advisoryLaw) {
+                $result['advisory'] = buildAttorneyAdvisory($advisoryLaw, $loaded, dirname($govDocsDir), $associationType, $state);
             }
         } catch (\Throwable $error) {
-            error_log('Governing-document screening failed: ' . $error->getMessage());
+            error_log('Attorney report failed: ' . $error->getMessage());
             http_response_code(500);
-            echo json_encode(['error' => 'The governing-document screening could not be completed.']);
+            echo json_encode(['error' => 'The report could not be prepared.']);
             exit;
         }
-        if (empty($result['success'])) {
-            http_response_code(422);
-            echo json_encode(['success' => false, 'error' => $result['error'] ?? 'Governing documents are unavailable for this profile.']);
-            exit;
-        }
-        if (!$attorneyReport && !$result['files_analyzed']) {
-            http_response_code(422);
-            echo json_encode(['success' => false, 'error' => 'No governing documents could be screened.']);
-            exit;
-        }
-        if ($attorneyReport) {
-            echo json_encode(['success' => true, 'jurisdiction' => $jurisdictionLabel] + $result);
-        } else {
-            echo json_encode([
-                'success' => true,
-                'files_analyzed' => (int)$result['files_analyzed'],
-                'total_defects' => count($result['defects']),
-                'high_severity_count' => (int)($result['high_severity_count'] ?? 0),
-                'report_path' => $result['report_path'] ?? '',
-                'error' => '',
-            ]);
-        }
-        exit;
-    } elseif ($action === 'getGoverningDocumentHealthSummary') {
-        // Return the stored health check results for a given association.
-        header('Content-Type: application/json');
-
-        $govDocsDir = getAssociationStorageRootFromDocumentsBase($rel_pages_base_dir) . 'governing_docs';
-        $healthFile  = $govDocsDir . '/governing_doc_health.json';
-
-        if (!is_file($healthFile)) {
-            echo json_encode(['success' => true, 'available' => false, 'defects' => []]);
-            exit;
-        }
-
-        $decoded = json_decode((string)@file_get_contents($healthFile), true);
-        if (!is_array($decoded)) {
-            echo json_encode(['success' => false, 'error' => 'Could not parse health report.']);
-            exit;
-        }
-
-        echo json_encode([
-            'success'            => true,
-            'available'          => true,
-            'generated_at'       => $decoded['generated_at'] ?? '',
-            'files_analyzed'     => (int)($decoded['files_analyzed'] ?? 0),
-            'total_defects'      => (int)($decoded['total_defects_found'] ?? 0),
-            'high_severity_count' => count(array_filter($decoded['defects'] ?? [], fn($d) => ($d['severity'] ?? '') === 'high')),
-            'defects'            => $decoded['defects'] ?? [],
-        ]);
+        echo json_encode($result);
         exit;
     } elseif ($action === 'getGoverningDocsStatus') {
         header('Content-Type: application/json');
@@ -5509,6 +5504,45 @@ function isGoverningPrimaryDocFilename(string $filename): bool
 }
 
 /**
+ * The saved statute check for the Report For Attorney, without calling the AI: which groups have a result that still answers
+ * for these documents and this law, which are missing, and the findings merged by passage.
+ */
+function buildAttorneyAdvisory(array $law, array $loaded, string $associationRoot, string $associationType, string $state): array
+{
+    global $source_discovery_policy;
+    $textDue = \HOAKit\LawChangeDates::next((int)strtotime(\HOAKit\GoverningDocumentAdvisoryService::textCheckedOn($law)),
+        (array)($source_discovery_policy['law_change_recheck_dates'] ?? []));
+    $advisory = ['can_run' => $loaded['documents'] && !$loaded['unavailable'], 'provider' => ucfirst(getConfiguredAiProvider()),
+        'groups' => [], 'findings' => [], 'sources' => [],
+        // A date on which laws commonly change has passed since the statute text was checked.
+        'law_may_have_changed_on' => $textDue <= time() ? date('Y-m-d', $textDue) : ''];
+    $reviews = [];
+    foreach ($law['groups'] as $key => $group) {
+        $saved = $advisory['can_run']
+            ? \HOAKit\GoverningDocumentAdvisoryService::savedResult($associationRoot, $key, $group, $loaded['documents'], $associationType) : null;
+        $advisory['groups'][] = [
+            'key' => $key,
+            'label' => (string)$group['label'],
+            // Until this server has timed a part: about 33 seconds measured, plus the usual margin (2026-12-22).
+            'expected_seconds' => \HOAKit\ProcessingTimes::usualSeconds(\HOAKit\ProcessingTimes::statuteCheckKey($key, $state)) ?? 40,
+            'reviewed_at' => $saved['reviewed_at'] ?? '',
+            'sections' => (object)($saved['sections'] ?? []),
+            'not_applicable' => $saved['sections_not_applicable'] ?? [],
+        ];
+        if ($saved !== null) {
+            $reviews[$key] = $saved;
+        }
+        foreach ($group['sections'] as $section) {
+            $advisory['sources'][$section['citation']] = ['url' => $section['source_url'], 'checked' => $section['source_checked']];
+        }
+    }
+    $advisory['findings'] = \HOAKit\GoverningDocumentAdvisoryService::mergeFindings($reviews, $loaded['documents']);
+    $names = array_column($loaded['documents'], 'name');
+    $advisory['document_labels'] = (object)array_combine($names, array_map([\HOAKit\GoverningDocumentReader::class, 'documentLabel'], $names));
+    return $advisory;
+}
+
+/**
  * Purge expired governing docs and their .analysis.json sidecars.
  */
 function runGoverningDocsRetentionPurge(string $relPagesBaseDir, string $govDirRelative = 'governing_docs/'): array
@@ -5583,6 +5617,7 @@ function runGoverningDocsRetentionPurge(string $relPagesBaseDir, string $govDirR
     $result['purged_files'] = $purgedFiles;
 
     if ($purgedDocCount > 0) {
+        \HOAKit\GoverningDocumentAdvisoryService::forgetResults(dirname($govDirFullPath));
         $marker = [
             'purged_at' => date('c'),
             'purged_count' => $purgedDocCount,

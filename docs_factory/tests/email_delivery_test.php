@@ -86,15 +86,15 @@ foreach (['success', 'failure', 'invalid-sender', 'development', 'development-pr
     }
 }
 $root = dirname(__DIR__, 2);
-$reset = file_get_contents($root . '/pages/pw_reset_request.php');
+$reset = file_get_contents($root . '/docs_factory/utilities/password_reset.php');
 $account = file_get_contents($root . '/pages/edit_account_form.php');
-$check('password reset checks actual send result and PDO row, not removed mysqli result',
-    str_contains($reset, '$resetMailSent = send_app_email(')
-    && str_contains($reset, 'elseif (!$resetMailSent)')
-    && !str_contains($reset, 'mysqli_num_rows($result)')
-    && !str_contains($reset, "'[From:"));
-$check('duplicate registration does not promise delivery on failure',
-    str_contains($account, '$confirmationSent = send_app_email(')
+$check('password reset reports the actual send result',
+    str_contains($reset, "send_app_email(\$user['login_email']")
+    && str_contains($reset, "? 'sent' : 'failed'")
+    && !str_contains($reset, 'mysqli_num_rows('));
+$check('duplicate registration sends a working reset link and does not promise delivery on failure',
+    str_contains($account, '$resetStatus = send_password_reset_email(')
+    && !str_contains($account, 'reset_password.php')
     && str_contains($account, 'but we could not send the confirmation email'));
 echo "\n{$pass} passed, {$fail} failed\n";
 exit($fail ? 1 : 0);

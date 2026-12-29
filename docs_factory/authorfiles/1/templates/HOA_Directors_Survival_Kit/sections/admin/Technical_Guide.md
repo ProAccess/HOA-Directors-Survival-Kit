@@ -214,7 +214,9 @@ Each topic can exist as two distinct files:
 
 :::
 
-When an override exists, `adaptiveTopic()` returns it and never reaches the base entry.
+When a current override exists, `adaptiveTopic()` returns it and never reaches the base entry.
+
+An override is current only if it was built from the base entry as it reads now. `GovdocModifiedService` checks this against the base hash saved in `Govdoc_Modified/topic_result_cache.json`. After a base entry is corrected, overrides built from the earlier text are set aside: documents use the corrected base entry at once, and the next AI Enhance run rebuilds only the affected overrides. An override with no matching record is treated the same way.
 
 This asymmetry is the single most important fact for diagnosis. The operator UI displays base entries only, so a corrupted override publishes defective content while the Topics tab still shows correct, complete text. Any investigation of wrong or missing legal content must compare the override against its base rather than inspecting the base alone.
 
@@ -439,7 +441,7 @@ Before committing a change:
 - Result shows: batch size, US row count, number of batches generated.
 - Note: this step does not prune worksheet files from a previous run with a larger scope — stale `us_source_research_batch_0NN.csv` files beyond the current batch count should be deleted manually.
 
-**Output artifacts** (regenerated in `docs_factory/Documentation/AI_Jurisdiction_Context_Engine_Rollout/` ):
+**Output artifacts** (regenerated in `Documentation/AI_Jurisdiction_Context_Engine_Rollout/` ):
 
 * `jurisdiction_research_scope.csv` — jurisdictions and research status.
 * `ai_research_queue.csv` — all topic × jurisdiction work items with composition guidance.
@@ -600,6 +602,57 @@ php docs_factory/utilities/govdoc_override_health.php [--jurisdiction=us/ca] [as
 The utility applies the same completeness rules as the extraction gate to every stored override, reports each failure with its reason, and exits non-zero when any override looks incomplete, so it can gate a publish step.
 
 Run it after any batch of extractions, before publishing for an association, and when investigating missing or truncated legal content. Remediate by re-extracting the reported topics through Create Documents, Test Topic/Subtopic, with force refresh enabled.
+
+### 10.7 Time Estimates For Document Runs
+
+Create Documents and Publish tell the user how long to expect, and why AI customization is needed when it is. `js/processing-time.js` holds the wording and countdown for both pages. Every estimate adds 20 percent and rounds up to whole minutes.
+
+* **AI customization.** `GovdocModifiedService::planTopicWork()` decides which topics need a new AI request, and the reason, before the first request is sent. The estimate starts from this server's average time for a topic, then adjusts to the pace of the current run. Saved topics are redone when a governing document is replaced, or when reading it again produces different text. Reading it again with the same result costs nothing.
+* **Everything else.** `src/ProcessingTimes.php` keeps the last 12 successful times for each combination of publication, format, options and state. No estimate appears until three runs have been timed. Time spent on AI customization is left out.
+* **Why by state.** The final AI optimization pass smooths passages where state topics sit close together, so it takes longer in a state with 35 topics than in one with 7. HOAs in the same state share these times, so a new HOA can see an estimate on its first document.
+* **Publication ID.** Create Documents takes the ID from the catalog. Publish finds it in the document folder's `_publications.json`, so renaming a folder changes nothing, and publications that share a folder are timed separately. A document with no ID there is not timed and shows no usual time.
+* **Storage.** One file, `processing_times.json`, in the AI state folder. It holds publication IDs, formats, options, states, times and dates, but no HOA names, document names or content. It keeps at most 2,000 combinations. Delete it to start again, for example after moving to a faster server.
+* **Busy server.** When the one-minute load average reaches the number of processors, the message says the server is busy and that run is not recorded. Any cause counts, not only other users. This works only on Linux, so a Mac is never reported as busy.
+
+### 10.8 Statute Check In The Report For Attorney
+
+The Report For Attorney can compare an association's complete governing documents with statute text. This is separate from the topic extraction described above, which sends short excerpts and exists to customize Adaptive Topics.
+
+* **Law.** Each state's text is in `jurisdictions/[country]/[state]/advisory_statutes.json`, grouped by subject. The check is offered only when that file exists and its `status` is `released`. It uses the statute's own words because an Adaptive Topic can omit or lag the law. A section limited to some association types lists them in `applies_to`.
+* **Engine.** `src/GoverningDocumentAdvisoryService.php` holds no state-specific rules. A finding is kept only if it quotes a document and the statute exactly, and the code finds both quotations in those sources. The document's words, the statute's words and the AI's comments are separate fields. When a report is built, a summary that mentions the law, or a comment sentence that states a rule without naming whose it is, is left out. A failed, truncated or incomplete reply is an error, never an empty result.
+* **Subjects.** California has eleven groups. The last, use restrictions, covers pets, rentals, solar equipment, signs and flags, and fair housing. It replaced a list of California keyword patterns that is no longer in the app.
+* **Documents.** `src/GoverningDocumentReader.php` supplies the complete text. A document that was not processed, or changed since, is named in the report, and the check is not offered until it is processed.
+* **Requests.** The browser asks for one group at a time through the `reviewGoverningDocumentsGroup` action, so progress is visible and an interruption costs at most one group. The time left comes from this server's own times for each group, or 40 seconds a group until three have been measured.
+* **Saved results.** `governing_document_advisory.json` in the association's folder. Results are reused until the documents, statute text, association type or instructions change. The file quotes the documents, so the retention purge deletes it with them.
+* **Settings.** `AI_ADVISORY_MODEL` selects the model and defaults to the standard model. `AI_ADVISORY_DAILY_REQUESTS` limits paid requests for one association in 24 hours and defaults to 33, about three complete California checks.
+
+**Recheck the statute text after every law-change date** (January 1 and July 1 by default; see `law_change_recheck_dates`). 'Check Source Health' does not cover `advisory_statutes.json`. Once a law-change date passes, the Jurisdiction Sources tab shows a notice, and every Report For Attorney warns that the text may be out of date, until you do this:
+
+1. Compare each section with the official page at its `source_url`.
+2. If it is unchanged, update only `source_checked`. Associations keep their saved results and do not pay again.
+3. If it changed, update `text`, `version` and `source_checked`, and correct any Adaptive Topic that describes it. Saved results that used the old text are then ignored.
+
+The notice stays until every section has a new `source_checked` date.
+
+**Add a state.** `build_statute_checks.php` assembles a state's statute text from the sources already admitted for its Adaptive Topics. It is free and calls no AI:
+
+```bash
+php docs_factory/utilities/build_statute_checks.php us/va --out=/tmp/drafts   # review first
+php docs_factory/utilities/build_statute_checks.php us/va --write             # save the state's draft
+php docs_factory/utilities/build_statute_checks.php --all --out=/tmp/drafts   # every state
+```
+
+* It uses only official pages and publishers that reprint the code word for word. Sites that may summarize the law, and older editions, are refused.
+* It uses a section only when the text is shown to be whole. A section with a missing subdivision, an unfinished sentence or leftover page menus is left out, and `omitted` names it with the reason. Checking part of a statute can report a conflict that the missing part resolves.
+* It writes `status` as `draft`, which the app does not offer. It never replaces a released file.
+* Read the draft and its `omitted` list before testing. If an important section was left out, correct its source or add its text by hand.
+
+Before releasing a state, or after changing the instructions or model, measure it with synthetic documents:
+
+```bash
+php docs_factory/utilities/advisory_trial.php --jurisdiction=us/ca --subject=core          # free: older methods
+php docs_factory/utilities/advisory_trial.php --jurisdiction=us/ca --subject=core --run    # paid
+```
 
 ## Chapter 11: Source Qualification And The Jurisdiction Regime Model
 
@@ -1440,7 +1493,7 @@ The Review panel's 'Other topics' list comes from `topic_catalog`, returned by `
 
 - **Regions:** only jurisdictions whose key starts with a prefix in `jurisdictions` (`AUTO_FOLLOW_UP_JURISDICTIONS`, default `us`). Others keep their button for a person.
 - **Established jurisdictions only:** a jurisdiction with no sources on file is never run. Its 'check' is setting the jurisdiction up with paid searches for its governing acts, not follow-up. The first trial on 2026-10-14 picked 76 jurisdictions, mostly non-US placeholders, and was stopped at the first (Ajman), whose acts search had run.
-- **One spending limit per page load:** `spend_limit_usd` (\$10 by default, never above `$max_batch_dollar_limit`; 0 turns automatic runs off). At the limit the run pauses without asking. 'Resume' asks, as for any run.
+- **One spending limit per page load:** `spend_limit_usd` (0 by default, which turns automatic runs off; set `AUTO_FOLLOW_UP_SPEND_LIMIT_USD=10` to allow up to \$10; never above `$max_batch_dollar_limit`). At the limit the run pauses without asking. 'Resume' asks, as for any run.
 - **Once a day across all admins:** `once_daily` (`AUTO_FOLLOW_UP_ONCE_DAILY`, default on) permits at most one automatic follow-up run per calendar day in the server's timezone. The first nonempty queue reserves the day under the same server lock as its jurisdiction claims, before work starts. Reloading, opening another browser, changing the reasons, or closing an unfinished run does not start another automatic run that day. An empty queue does not use the day's allowance. Manual checks and searches remain available; turning this flag off restores the previous per-page behavior.
 - **No repeats for the same reasons, from any page or admin:** a run first claims its states on the server (`claimAutoFollowUp`, `autoFollowUpMemoryUpdate()`, `cache/auto_follow_up.json`, under a lock) and records each one when it finishes (`recordAutoFollowUp`). A state finished for the same step and reasons is not run again, so a step the run cannot clear stays listed for a person instead of being paid for on every page load. A state claimed by another open page is left to that page. A claim that never finishes (the run paused at its limit, or the page was closed) lapses after `AUTO_FOLLOW_UP_CLAIM_HOURS` (6). The first version kept this in each browser, and a second browser opened on 2026-10-14 could have run the same states again.
 - **Never beside a person's run:** it does not start while another run is in progress, and it starts no step that needs a person.
@@ -1495,7 +1548,7 @@ Almost every defect found while building source discovery was in how pages are *
 
 ### 12.35 The AI Excerpt Reader: Where A Section Starts And Ends
 
-The code's reader finds a cited section's heading well but often gets its end wrong. A pilot on 2026-10-13 ([AI_Reader_Pilot_2026-10-13.md](../../Documentation/AI_Reader_Pilot_2026-10-13.md), tool `ai_reader_pilot.php`) found the stored excerpt wrong on about a third of sources that screen "ok". The failures included running into the next sections (South Carolina's capitalised "SECTION", PDFs), into navigation and footers (Maine's footer date changes on every read, a source of false "changed section" alerts), holding both dated versions (Virginia), and starting at the wrong subsection (Wisconsin). Haiku 5.5 located the section correctly on all 39 pages tested, at about 1.7 cents a page. Excerpts are stored as evidence, compared for change alerts, judged for subjects, and used to ground drafting, so boundaries matter.
+The code's reader finds a cited section's heading well but often gets its end wrong. A pilot on 2026-10-13 (`Documentation/AI_Reader_Pilot_2026-10-13.md`, tool `ai_reader_pilot.php`) found the stored excerpt wrong on about a third of sources that screen "ok". The failures included running into the next sections (South Carolina's capitalised "SECTION", PDFs), into navigation and footers (Maine's footer date changes on every read, a source of false "changed section" alerts), holding both dated versions (Virginia), and starting at the wrong subsection (Wisconsin). Haiku 5.5 located the section correctly on all 39 pages tested, at about 1.7 cents a page. Excerpts are stored as evidence, compared for change alerts, judged for subjects, and used to ground drafting, so boundaries matter.
 
 [ai_excerpt.php](../../utilities/ai_excerpt.php) makes the AI the arbiter of boundaries during screening (`screenSourceLink()` calls `aiExcerptReview()` on each page after the code's own check):
 
@@ -1647,7 +1700,7 @@ Use this checklist for PR review and release readiness. If any item fails, stop 
 
 * [docs_factory/tests/README.md](../../tests/README.md) — regression suite (`composer test`)
 * [docs_factory/gendocs/legal_packages/README.md](../../gendocs/legal_packages/README.md)
-* [docs/project-summary.md](../../Documentation/docs/project-summary.md)
+* `Documentation/Project summary/project-summary.md` — project overview
 * [Topic/Subtopic Taxonomy Guide](Topic_Subtopic_Taxonomy_Guide.md)
 * [Verify Source Process Guide](Verify_Source_Process_Guide.md)
 * [Composition Tier Implementation Guide](Composition_Tier_Implementation_Guide.md)

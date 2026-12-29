@@ -2,4 +2,4 @@ California Corporations Code section 7231 {ifThenElse(incorporated, "sets", "inf
 
 The same statute protects a director who meets that standard. Acting in good faith and after reasonable inquiry, a director may rely on information, reports, and financial statements from officers or employees the director reasonably believes reliable and competent; from attorneys, accountants, or other professionals on matters within their competence; and from board committees on which the director does not serve — unless the director knows something that makes reliance unwarranted.
 
-So before voting on significant matters, we must consider the issue caredfully, ask questions, obtain qualified advice when warranted, and document in the minutes the information we considered.
+So before voting on significant matters, we must consider the issue carefully, ask questions, obtain qualified advice when warranted, and document in the minutes the information we considered.

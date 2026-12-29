@@ -10,6 +10,6 @@ Alternative dispute resolution ("ADR") at {assn_name} is governed by California 
 
 *After filing (§§5955, 5960).* The parties may stipulate to send a filed case to ADR, and the action is stayed while that occurs. Where attorney's fees may be awarded under §5975(c), the court may consider whether a party's refusal to participate in ADR before filing was reasonable.
 
-*Annual notice (§§5310(a)(6), 5965).* We must annually give members a summary of this article that specifically references it, in our annual policy statement, including this statutory language:
+*Annual notice (§§5310(a)(9), 5965).* We must annually give members a summary of this article that specifically references it, in our annual policy statement, including this statutory language:
 
 "Failure of a member of the association to comply with the alternative dispute resolution requirements of Section 5930 of the Civil Code may result in the loss of the member's right to sue the association or another member of the association regarding enforcement of the governing documents or the applicable law."

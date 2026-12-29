@@ -11,7 +11,7 @@ const php = process.env.PHP_BIN || '/Applications/MAMP/bin/php/php8.4.17/bin/php
 function testIndependentDownloads() {
     const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'hoa-doc-guides-'));
     try {
-        for (const dir of ['pages', 'vendor', 'docs_factory/utilities', 'docs_factory/Documentation/Downloads',
+        for (const dir of ['pages', 'vendor', 'docs_factory/utilities', 'Documentation/Downloads',
             'docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit']) {
             fs.mkdirSync(path.join(fixture, dir), { recursive: true });
         }
@@ -23,7 +23,7 @@ function testIndependentDownloads() {
         fs.writeFileSync(path.join(fixture, 'docs_factory/config.php'),
             "<?php\ndefine('APP_ROOT', dirname(__DIR__));\ndefine('OUR_AUTHOR_ID', '1');\n" +
             "$path_authorfiles = APP_ROOT . '/docs_factory/authorfiles/';\n");
-        fs.writeFileSync(path.join(fixture, 'docs_factory/Documentation/Downloads/Users Guide.pdf'), '%PDF-download');
+        fs.writeFileSync(path.join(fixture, 'Documentation/Downloads/Users Guide.pdf'), '%PDF-download');
         fs.writeFileSync(path.join(fixture,
             'docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/Users Guide.pdf'), '%PDF-old-template');
         const result = spawnSync(php, ['-r', '$_GET["guide"] = "users"; require $argv[1];',
@@ -68,7 +68,7 @@ async function run() {
         assert.match(response.headers.get('cache-control'), /no-store/);
         const pdf = Buffer.from(await response.arrayBuffer());
         assert.deepEqual(pdf, fs.readFileSync(path.join(root,
-            'docs_factory/Documentation/Downloads/Users Guide.pdf')));
+            'Documentation/Downloads/Users Guide.pdf')));
         response = await fetch(`${url}?guide=authors`);
         assert.equal(response.status, 403, 'anonymous users cannot view restricted guides');
         console.log('PASS inline PDF response and restricted guide authorization');

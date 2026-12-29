@@ -49,8 +49,8 @@ services:
       - db_data:/var/lib/mysql
       - ./database:/docker-entrypoint-initdb.d:ro
 
-# A separate "convert"/"scheduler" service split was drafted in
-# docs_factory/Documentation/Docker_Deployment_Architecture_Draft.md, but convert_md.php and
+# A separate "convert"/"scheduler" service split was drafted in an early Docker
+# architecture note (removed in commit b04639291), but convert_md.php and
 # compose_cover.php always shell out to R/pandoc/rsvg-convert/gs synchronously in-process -
 # there is no HTTP/queue call from this app to a separate convert container. Those service
 # definitions (and their Dockerfile.convert/Dockerfile.scheduler, which never existed) were

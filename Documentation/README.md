@@ -1,10 +1,81 @@
 # Documentation Index
 
-This folder orginally was intended to contain all architectural, operational, and user-facing documentation for the Directors' Survival Kit application. Documentation was moved into docs_factory/author_files/1/templates/HOA_Directors_Survival_Kit/ directory, enabling convenient publishing using the app's own, powerful publishing capability.
+This folder holds the project's engineering documentation: developer references,
+schemas, pilot findings, research data, and the approved PDFs served by the app's
+**Documentation** menu. Guidance for users, authors, administrators, and operators
+is not kept here. It lives in the printable guides described below, which the app
+publishes with its own publishing pipeline.
 
-[Third-party software attributions](attributions.md) is the maintainers'
-tabular inventory. The publication-ready prose notice is included in the
-[Users Guide](../authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/user/Third_Party_Software_Attributions.md).
+## Printable guides
+
+The Users Guide, Authors Guide, and Administrators Guide are built from the
+[HOA_Directors_Survival_Kit author template](../docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/).
+That folder is their single source of truth; edit chapters there, never in a
+published copy.
+
+| Guide | Audience | Master file | Chapter folder |
+| --- | --- | --- | --- |
+| Users Guide | Everyone | [Users Guide.md](<../docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/Users Guide.md>) | [sections/user/](../docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/user/) |
+| Authors Guide | Approved authors | [Authors Guide.md](<../docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/Authors Guide.md>) | [sections/author/](../docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/author/) |
+| Administrators Guide | Site administrators | [Administrators Guide.md](<../docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/Administrators Guide.md>) | [sections/admin/](../docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/admin/) |
+
+Each master file lists its chapters in reading order, and a guide may include
+chapters from another guide's folder. See "The Published Guides" below for how
+the masters are assembled.
+
+There are two kinds of printable copies:
+
+* **Latest Test Publish output** — PDF, Word, and HTML files written next to each
+  master file in the
+  [template folder](../docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/).
+  These are generated snapshots and may be newer than the approved copies.
+* **Approved copies served to readers** — [Downloads/](Downloads/) holds the PDFs
+  opened from the app's **Documentation** menu. Access is enforced by
+  `pages/documentation_download.php` (Users Guide: everyone; Authors Guide:
+  approved authors; Administrators Guide: administrators), and direct web requests
+  to the folder are denied. Publishing a guide does not update this copy: copy the
+  reviewed PDF here under its guide name and deploy, as described in the
+  [Server Deployment Guide](../docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/admin/Server_Deployment_Guide.md).
+
+## Contents of this folder
+
+* **README.md** (this file) — Developer reference for application features,
+  publishing internals, and the guide-assembly rules below.
+* **[Downloads/](Downloads/)** — Approved guide PDFs served by the Documentation
+  menu (see above). Keep its `.htaccess` file in place.
+* **[AI_Jurisdiction_Context_Engine_Rollout/](AI_Jurisdiction_Context_Engine_Rollout/)**
+  — Developer workbench **data** for the Jurisdiction Context Engine: research
+  queues, batch manifests, prompt packs, source registers, and verification
+  reports. `legal_maint.php` and several CLI utilities in `docs_factory/utilities/`
+  read and write this path; update them if it moves.
+* **[Template_Expression_QA/](Template_Expression_QA/)** — Regression fixtures for
+  template expression evaluation (for example, `ifThenElse`).
+* **[Project summary/](<Project summary/>)** — Project overview (Markdown and Word)
+  with its architecture diagrams.
+* **[Publication_Manifest_Schema.md](Publication_Manifest_Schema.md)** — Publication
+  manifest and YAML metadata schema.
+* **[AI_Review_Log_Schema.json](AI_Review_Log_Schema.json)** — JSON Schema for AI
+  review records.
+* **[Publication_Retirement.md](Publication_Retirement.md)** — Retiring catalog
+  packages.
+* **[SMTP_Operations.md](SMTP_Operations.md)** — Production email relay.
+* **[AI_Usage_Audit.md](AI_Usage_Audit.md)** — AI usage and estimated-cost records.
+* **[AI_Environment_Variables_Migration_Note.md](AI_Environment_Variables_Migration_Note.md)**
+  — Provider-neutral AI environment variable names.
+* **[Handbook_Financial_Examples.md](Handbook_Financial_Examples.md)** — Maintaining
+  the Directors Handbook's financial example tables.
+* **[makeup.md](makeup.md)** — The Markdown Makeup Lua filter.
+* **[Inline_Symbols_Word_Pilot.md](Inline_Symbols_Word_Pilot.md)** — Inline ballot
+  symbols across Word, PDF, HTML, and editor preview.
+* **[AI_Reader_Pilot_2026-10-13.md](AI_Reader_Pilot_2026-10-13.md)** and
+  **[State_Portal_Map_Pilot_2026-05-30.md](State_Portal_Map_Pilot_2026-05-30.md)**
+  — Dated pilot findings.
+* **[attributions.md](attributions.md)** — Maintainers' tabular inventory of
+  third-party software. The publication-ready notice is the Users Guide chapter
+  [Third_Party_Software_Attributions.md](../docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/user/Third_Party_Software_Attributions.md).
+
+Internal working notes are archived outside version control in
+`Documentation-Private/` on the development machine.
 
 ## Local and live catalog publishing
 
@@ -37,9 +108,9 @@ on each database before submitting publications that use longer expressions.
 New catalog entries still need a title and description to be enabled.
 
 The official administrator instructions are in the
-[Server Deployment Guide](../authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/admin/Server_Deployment_Guide.md).
+[Server Deployment Guide](../docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/admin/Server_Deployment_Guide.md).
 One-time setup, recovery, retention and regression checks are in its companion
-[Server Deployment Technical Reference](../authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/admin/Server_Deployment_Technical_Reference.md#live-catalog-publishing).
+[Server Deployment Technical Reference](../docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/admin/Server_Deployment_Technical_Reference.md#live-catalog-publishing).
 
 ## Abandoned test fixtures
 
@@ -594,13 +665,13 @@ Set `PHP_BIN` to override the configured MAMP PHP executable.
 
 ## Cover editor foundation
 
-[`HOACoverEditor`](../../js/cover-editor.js) owns each cover editor's
+[`HOACoverEditor`](../js/cover-editor.js) owns each cover editor's
 mutable state: artwork, selection, zoom, output references, template selection,
 SVG and asset caches, drag state, accent debounce, and undo/redo history.
 Instances have independent defaults and history snapshots; the existing
 50-snapshot history limit is unchanged.
 
-[`cover-editor-actions.js`](../../js/cover-editor-actions.js) provides
+[`cover-editor-actions.js`](../js/cover-editor-actions.js) provides
 `HOACreateCoverEditorActions(editor)`. Each call creates an editor-specific closure
 for rendering, selection, editing, history, preview loading, accent updates, and
 SVG export. Calls between those actions stay in the same closure, including
@@ -681,7 +752,7 @@ correct. Keep the per-letter export, and test scaled text by rendering a PDF, no
 The author-facing rules—layer organization, naming, fields and variables,
 containers, fonts, colors, photos, page size, Illustrator export settings, and
 the editor controls—are documented in the Authors Guide section
-[Cover Builder: Designing Cover Artwork](../authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/author/Cover_Builder_Artwork.md).
+[Cover Builder: Designing Cover Artwork](../docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/author/Cover_Builder_Artwork.md).
 
 Text Fitting below Weight/Style/Align maps to artwork suffixes: Wrap only
 (`-fit-wrap`), Wrap & shrink (`-fit-shrink`), Single line & shrink (`-fit-line`),
@@ -702,7 +773,7 @@ substituted (for example, Helvetica). The supported cover fonts are listed in
 `COVER_FONT_FAMILIES` (`publish.php`): Open Sans, Cormorant SC, Encode Sans Semi
 Condensed, Mea Culpa, Oswald, and Poppins. `Dockerfile.web` installs Open Sans from Debian
 (`fonts-open-sans`) and copies the others, which Debian does not package, from
-[`docker/fonts/`](../../docker/fonts/) (SIL Open Font License, with each
+[`docker/fonts/`](../docker/fonts/) (SIL Open Font License, with each
 `OFL.txt`) into `/usr/local/share/fonts/hoakit/`.
 Cover Builder measures the bundled families using those same font files, served by
 `cover_font.php`; HTML cover SVGs embed the corresponding files. A missing bundled
@@ -750,7 +821,7 @@ is not a persistent fix. After a PHP or MAMP upgrade, check the selected version
 template again; each PHP version has its own settings. The Docker web image
 installs and enables Imagick separately.
 
-[`publish.php`](../../pages/publish.php) creates `publicationCoverEditor` and
+[`publish.php`](../pages/publish.php) creates `publicationCoverEditor` and
 binds its actions to the existing single-cover function names for compatibility
 with publication workflows. Cover controls use `HOACoverEditor.forElement(this)`
 to route events to their owning editor, not a mutable "active editor" global.
@@ -871,7 +942,7 @@ produce the raster (default `jpeg-high`) that Word and HTML publishing need.
 
 **Download Cover PDF**, below both designs, calls `downloadCoverPdf()`, which
 posts the saved PDF file names to
-[`download_cover_pdf.php`](../utilities/download_cover_pdf.php). The endpoint
+[`download_cover_pdf.php`](../docs_factory/utilities/download_cover_pdf.php). The endpoint
 resolves them only within the session owner's publication `cover/` folder,
 rejects a PDF older than its same-named SVG as out of date, and streams either
 the front or `CoverPages::assemble(front, back)`, two pages with matching page
@@ -881,7 +952,7 @@ Edits, Title/Subtitle/Date changes that alter cover text, and accent changes
 (for recolorable templates) mark the affected design dirty. Saving clears it.
 Accent and text changes update both designs.
 
-[`cover-pages.js`](../../js/cover-pages.js) reads and writes supplemental page
+[`cover-pages.js`](../js/cover-pages.js) reads and writes supplemental page
 designs and invalidates their export references when artwork changes. The existing
 `cover`, `cover_template`, and `cover_enabled` values remain
 the authoritative front-cover settings; no migration or duplicate front record is
@@ -937,7 +1008,7 @@ Markdown body is empty. The back is the reverse of the front graphic, not a page
 appended to the end of the document. Choose the appropriate two-sided printer
 setting when printing; lettering is not mirrored automatically.
 
-[`CoverPages.php`](../src/CoverPages.php) uses Symfony YAML to read supplemental
+[`CoverPages.php`](../docs_factory/src/CoverPages.php) uses Symfony YAML to read supplemental
 metadata, with front matter taking precedence over companion YAML. After
 dependency changes, run `composer install` on deployment. The converter continues
 using the existing front-only path for publications without an enabled back.
@@ -1039,36 +1110,22 @@ Run the focused tests with `node docs_factory/tests/ed_org_capture_test.js`
 from the repository root. Set `PHP_BIN` to your PHP executable if not using the
 configured MAMP installation.
 
-## Documentation structure
+## The Published Guides
 
-This folder holds engineering documentation, schemas, diagrams, and the jurisdiction
-rollout research workbench. Historical working notes are archived separately in
-`docs_factory/Documentation-Private/` on the development machine.
-
-The two published guides (Authors Guide, Administrators Guide) are **not** in this folder.
-They live directly in the `HOA_Directors_Survival_Kit` author template, which is their single
-source of truth — see "The Two Published Guides" below.
-
-* **AI_Jurisdiction_Context_Engine_Rollout/** — Developer workbench **data**, not documentation: research queues, batch manifests, prompt packs, source registers, verification reports. Read and written by `legal_maint.php`,   `admin_legal_packages.php`, and several CLI utilities, which hardcode this path — do not move or archive it.
-* **Template_Expression_QA/** — Regression fixtures for template expression evaluation (for example,   `ifThenElse`).
-
-## The Two Published Guides
-
-The Authors Guide and Administrators Guide are assembled by the `HOA_Directors_Survival_Kit`
-
-author template at:
+The Users Guide, Authors Guide, and Administrators Guide are assembled by the
+`HOA_Directors_Survival_Kit` author template at:
 
 ```
 docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/
 ```
 
 Edit chapter files **directly there** — there is no separate source folder and no sync step.
-The master files at the template root, `Authors Guide.md` and `Administrators Guide.md` , each
-contain an ordered list of `{requireOnce("...")}` calls — the same composition primitive
+The master files at the template root, `Users Guide.md`, `Authors Guide.md`, and
+`Administrators Guide.md`, each contain an ordered list of `{requireOnce("...")}` calls — the same composition primitive
 `Directors Handbook.md` uses. Reading order for each guide is defined once, in that list;
 because order lives in the master file instead of the filename, chapter files are **not
-numbered**, and the same chapter file can be required in a different position — or by the
-other guide — without renaming anything.
+numbered**, and the same chapter file can be required in a different position — or by
+another guide — without renaming anything.
 
 * **sections/admin/** — Administrators Guide chapters (the canonical home for anything
   jurisdiction-aware — the Jurisdiction Context Engine / Adaptive Topics):
@@ -1270,14 +1327,6 @@ When material from an older or duplicate document is folded into a canonical cha
 * Purpose: Provides operator-level verification steps for Phase 0 status and connection testing.
 * Scope: Day-to-day validation and troubleshooting guidance.
 * Notes: Keep aligned with UI labels and backend action names.
-* **Docker_Deployment_Architecture_Draft.md**
-* Purpose: Defines recommended service topology, persistence, environment strategy, and rollout path for containerized deployment.
-* Scope: Draft architecture to guide implementation and handoff planning.
-* Notes: Keep this as a living draft until deployment scripts are finalized.
-* **Docker_Deployment_Implementation_Spec.md**
-* Purpose: Converts architecture guidance into implementation-ready structure and checklists.
-* Scope: Baseline for creating Dockerfiles, compose files, and deployment runbook.
-* Notes: Keep synchronized with `docs_factory/config.php` path conventions and Phase 0 AI settings.
 * **docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/author/Jurisdiction_Author_System_Layers.md**
 * Purpose: Helps new contributors separate legal authority hierarchy from template authoring/publishing workflow.
 * Scope: Fast orientation aid and shared vocabulary for debugging and architecture discussion.

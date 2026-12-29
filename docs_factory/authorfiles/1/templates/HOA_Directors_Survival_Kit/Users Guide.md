@@ -4,7 +4,37 @@
 
 ![](../common_content/divider-decoration.svg){width=100px fill=accent-dark position=center}
 
+\newpage
+
+{requireOnce("sections/user/Association_Profile.md")}
+
+\newpage
+
+{requireOnce("sections/user/Creating_Documents.md")}
+
+\newpage
+
+{requireOnce("sections/user/Editing_Documents.md")}
+
+\newpage
+
+{requireOnce("sections/user/Publishing_Documents.md")}
+
+\newpage
+
+{requireOnce("sections/user/Publication_Info_and_Covers.md")}
+
+\newpage
+
+{requireOnce("sections/user/Report_For_Attorney.md")}
+
+![](../common_content/divider-decoration.svg){width=100px fill=accent-dark position=center}
+
 <hr>
+\newpage
+
+{requireOnce("sections/user/Quick_Reference.md")}
+
 \newpage
 
 {requireOnce("sections/user/Third_Party_Software_Attributions.md")}

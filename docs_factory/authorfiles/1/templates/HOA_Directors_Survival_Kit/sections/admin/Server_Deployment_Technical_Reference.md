@@ -370,7 +370,7 @@ font" covers the whole path from download to verified PDF. Fonts must go through
 `docker/fonts/` and a rebuild: anything copied into the running container's font
 directories is lost on the next rebuild. The code checklist for a new font (font list,
 web-font preview, weight catalog, `resolve_font_path()`, tests) is in the developer
-README (`docs_factory/Documentation/README.md`, "Cover editor foundation").
+README (`Documentation/README.md`, "Cover editor foundation").
 
 Settings — host, server paths, data and backup locations, retention — live in
 `scripts/deploy_common.sh` and can be overridden per run through the environment, for
@@ -426,7 +426,7 @@ separately; if a concurrent edit or a transfer failure prevents packaging, revie
 reported error and retry after resolving it. The pre-deployment backup is available
 if a partial transfer needs recovery.
 
-The Documentation menu serves the PDFs in `docs_factory/Documentation/Downloads`,
+The Documentation menu serves the PDFs in `Documentation/Downloads`,
 independently of the author template folder. Publish and inspect a guide, then
 copy the approved PDF there using its guide name before deploying the application.
 Template publishing and source-only transfers do not update this copy. Keep the

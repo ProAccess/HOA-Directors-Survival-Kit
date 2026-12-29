@@ -15,6 +15,14 @@ const section = (source, startMarker, endMarker) => {
     return source.slice(start, end);
 };
 
+const timingModule = fs.readFileSync(path.join(root, 'js/processing-time.js'), 'utf8');
+const loadTiming = (hoaFetch = async () => ({ ok: false })) => {
+    const window = { hoaFetch };
+    vm.runInNewContext(timingModule, { window, FormData, console: { warn() {} } });
+    return window.HOAProcessingTime;
+};
+const escapeText = text => String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+
 async function run() {
     const updater = section(profiler, '            function updateGenerationProgressStatus(message) {',
         '            // 🔒 Protect fenced code blocks');
@@ -104,9 +112,9 @@ async function run() {
         setInterval: callback => { progressTick = callback; return 42; },
         clearInterval: id => assert.equal(id, 42),
         document: { getElementById: id => statusNodes[id], querySelectorAll: () => [] },
-        canCreateDocument: true
+        canCreateDocument: true, escapeHtml: escapeText, HOAProcessingTime: loadTiming()
     };
-    vm.runInNewContext(progressHelpers + messageHelper, progressScope);
+    vm.runInNewContext((progressHelpers + messageHelper).replace(/<\?php[\s\S]*?\?>/g, ''), progressScope);
     progressScope.startCreateDocProgressTimer();
     progressScope.showProcessingMessage('Extracting...');
     assert.match(statusNodes.pubGenErrMsg.innerHTML, /Elapsed: 0s/);
@@ -128,6 +136,10 @@ async function run() {
     progressScope.startCreateDocProgressTimer();
     progressScope.showProcessingMessage('Next document...');
     assert.match(statusNodes.pubGenErrMsg.innerHTML, /Elapsed: 0s/, 'a new document gets a fresh timer');
+    progressScope.HOAProcessingTime = { note: () => 'This usually takes about 2 minutes & more.' };
+    progressTick();
+    assert.match(statusNodes.pubGenErrMsg.innerHTML, /^<img[^>]*><span[^>]*>This usually takes about 2 minutes &amp; more\.<\/span><br><span[^>]*> Next document/,
+        'the expected time sits above the current step and leaves the spinner first');
     progressScope.clearProcessingState();
 
     const timedStatusCode = section(publish, '        let statusTimerHandle = null;',
@@ -136,22 +148,21 @@ async function run() {
     const publishMessages = [];
     const publishScope = {
         window: {},
-        templateRowId: 'row', Date: { now: () => now },
+        templateRowId: 'row', Date: { now: () => now }, escapeHtml: escapeText, HOAProcessingTime: loadTiming(),
         showProcessingStatusInTemplateRow: (_id, message) => publishMessages.push(message),
         setInterval: callback => { publishTick = callback; return 1; },
         clearInterval() {}
     };
     vm.runInNewContext(`${timedStatusCode.replace(/<\?php[\s\S]*?\?>/g, '')}
         this.setStatus = startTimedStatus; this.stopStatus = stopTimedStatus;`, publishScope);
-    publishScope.setStatus('Extracting...', '<button>Stop extraction</button>');
-    assert.match(publishMessages.at(-1), /Extracting\.\.\. \(0s\)<button>Stop extraction<\/button>/);
+    publishScope.setStatus('Analyzing...');
+    assert.match(publishMessages.at(-1), /Analyzing\.\.\. \(0s\)/);
     now += 2000;
     publishTick();
-    assert.match(publishMessages.at(-1), /Extracting\.\.\. \(2s\)<button>Stop extraction<\/button>/);
+    assert.match(publishMessages.at(-1), /Analyzing\.\.\. \(2s\)/);
     publishScope.setStatus('Assembling...');
     publishTick();
     assert.match(publishMessages.at(-1), /Assembling\.\.\. \(2s\)/);
-    assert.doesNotMatch(publishMessages.at(-1), /button/, 'old action is cleared on phase change');
     const newerPublishStatus = () => {};
     publishScope.window._publishStartTimedStatus = newerPublishStatus;
     publishScope.stopStatus();
@@ -186,7 +197,7 @@ async function run() {
     const evaluatedInputs = [];
     const literal = '\n# Codes\n\n{assn_name}\n\n{requireOnce("part.md")}\n\n{3 + 2}\n';
     const generationScope = {
-        window: { HOA_CONFIG: {} },
+        window: { HOA_CONFIG: {} }, HOAProcessingTime: loadTiming(),
         console: { log() {}, warn() {}, error() {} },
         fields: { assn_ID: { value: 'association' } },
         sel_pub_ID: 'ordinary', sel_pub_generated_folder: 'Guide', sel_pub_name: 'Guide',
@@ -202,12 +213,14 @@ async function run() {
         },
         getFile: async () => { includes++; return 'Included text'; },
         markPublicationSource: text => text,
-        showProcessingMessage() {}, lockProcessingStatusMessage() {}, clearProcessingState() {},
+        showProcessingMessage() {}, lockProcessingStatusMessage() {}, unlockProcessingStatusMessage() {}, hideEditorHandoffOverlay() {}, updateErrorMessage() {}, clearProcessingState() {},
         saveToFile: async (_id, _path, content) => { saved = content; },
         cleanupGeneratedMarkdownFiles: async () => { throw new Error('Unexpanded includes must be retained'); },
         handoffDocumentToEditor: async content => { editorContent = content; },
     };
     generationScope.window.fields = generationScope.fields;
+    vm.runInNewContext(fs.readFileSync(path.join(root, 'js/attorney-review.js'), 'utf8'), { window: generationScope.window });
+    generationScope.HOAAttorneyReview = generationScope.window.HOAAttorneyReview;
     vm.runInNewContext(fenceScanner, generationScope);
     vm.runInNewContext(generation.replace(/<\?php[\s\S]*?\?>/g, 'false'), generationScope);
     const authorResult = await generationScope.genDoc2('/templates/', literal, null, {
@@ -237,6 +250,22 @@ async function run() {
     assert.ok(customizedResult.processedContent.includes('Example HOA'));
     assert.ok(customizedResult.processedContent.includes('Included text'));
     assert.ok(evaluations > 0 && includes > 0, 'legacy customized processing still runs');
+
+    // The draft notice: first in documents that discuss the law, absent from the rest.
+    const notice = generationScope.HOAAttorneyReview;
+    assert.equal(notice.isIn(customizedResult.processedContent), false);
+    const noticed = await generationScope.genDoc2('/templates/', literal, null, {
+        isAuthorMode: true, validationMode: true, skipPreValidation: true, attorneyReviewNotice: true
+    });
+    assert.match(noticed.processedContent, /^\\newpage\n\n## DRAFT: ATTORNEY REVIEW REQUIRED\n[\s\S]*<hr \/>\n\\newpage\n\n# Codes/);
+    for (const [allowed, expected] of [['true', true], ['false', false]]) {
+        generationScope.sel_pub_div = { dataset: { customize: 'true', allowAiEnhancement: allowed } };
+        await generationScope.genDoc2('/documents/', literal, null, {});
+        assert.equal(notice.isIn(saved), expected, 'a new document follows the author\'s Allow AI Enhancement setting');
+    }
+    generationScope.sel_pub_div = { dataset: { customize: 'false', allowAiEnhancement: 'true' } };
+    assert.equal(notice.addTo(noticed.processedContent), noticed.processedContent, 'it is never added twice');
+    assert.match(notice.addTo('---\ntitle: A\n---\n\n\\newpage\n\nText'), /^---\ntitle: A\n---\n\\newpage\n\n## DRAFT[\s\S]*<hr \/>\n\\newpage\n\nText$/, 'front matter stays first, with one page break after the notice');
 
     const fencedExample = '```text\r\n{requireOnce("part.md")}\r\n```\r\n';
     const includeExample = fencedExample + '\r\n{requireOnce("part.md")}\r\n';
@@ -290,67 +319,12 @@ async function run() {
             ] : [], 'Governing extraction follows its own checkbox for the selected test profile.');
         }
     }
-    const activeStatus = governingProgress.find(status => status.message.includes('starting extraction'));
-    assert.ok(activeStatus);
-    assert.doesNotMatch(activeStatus.message, /button|skip/i);
-    assert.match(activeStatus.action, /<button[^>]*>Stop extraction<\/button>/);
-    assert.match(activeStatus.action, /display: block/);
-    const completedStatus = governingProgress.find(status => status.message.includes('No modifications found'));
-    assert.equal(completedStatus.action, '', 'the stop action is removed after extraction completes');
+    assert.ok(governingProgress.some(status => status.message === 'Analyzing governing-documents... accessing AI'));
+    assert.ok(governingProgress.every(status => !status.action && !/button|extract|reachable|anthropic|\d+ms/i.test(status.message)),
+        'progress uses plain words and offers no way to leave topics half finished');
+    assert.ok(governingProgress.some(status => status.message.includes('No modifications found')));
     assert.match(governingProgress.at(-1).message, /Assembling components/);
-    assert.ok(governingProgress.every(status => !/extraction skipped/i.test(status.message)));
-
-    governingProgress.length = 0;
-    let extractionStarted;
-    const started = new Promise(resolve => { extractionStarted = resolve; });
-    generationScope.hoaFetch = async (_url, {body, signal}) => {
-        const action = body.get('action');
-        if (action === 'checkAiProviderHealth') {
-            return {ok: true, json: async () => ({success: true, available: true})};
-        }
-        if (action === 'cancelGovdocExtraction') return {ok: true};
-        assert.equal(action, 'prepareGovdocModifiedTopics');
-        extractionStarted();
-        return new Promise((_resolve, reject) => {
-            signal.addEventListener('abort', () => {
-                const error = new Error('aborted');
-                error.name = 'AbortError';
-                reject(error);
-            });
-        });
-    };
-    const cancelledRun = generationScope.genDoc2('/templates/', 'Plain text', null,
-        {...authorOptions, governingIntegrationEnabled: true});
-    await started;
-    await generationScope.window.cancelGovdocExtraction();
-    assert.equal((await cancelledRun).success, true);
-    const stopStatus = governingProgress.find(status => status.message.includes('Stop requested'));
-    assert.ok(stopStatus);
-    assert.equal(stopStatus.action, '', 'stop action is removed once requested');
-    assert.match(stopStatus.message, /current AI request may finish/i);
-    assert.ok(governingProgress.every(status => !/extraction skipped/i.test(status.message)));
-
-    governingProgress.length = 0;
     assert.equal(generationScope.window.cancelGovdocExtraction, undefined);
-    let finishPreflight;
-    const preflightStarted = new Promise(resolve => {
-        generationScope.hoaFetch = async (_url, {body}) => {
-            const action = body.get('action');
-            if (action === 'cancelGovdocExtraction') return {ok: true};
-            assert.equal(action, 'checkAiProviderHealth', 'a stopped preflight must not start extraction');
-            resolve();
-            return new Promise(finish => { finishPreflight = finish; });
-        };
-    });
-    const stoppedPreflight = generationScope.genDoc2('/templates/', 'Plain text', null,
-        {...authorOptions, governingIntegrationEnabled: true});
-    await preflightStarted;
-    await generationScope.window.cancelGovdocExtraction();
-    assert.match(governingProgress.at(-1).message, /Stop requested/);
-    finishPreflight({ok: true, json: async () => ({success: true, available: true})});
-    assert.equal((await stoppedPreflight).success, true);
-    assert.ok(!governingProgress.some(status => status.message.includes('starting extraction')),
-        `a late preflight response cannot restart a stopped extraction: ${JSON.stringify(governingProgress)}`);
 
     governingProgress.length = 0;
     let poll, finishProgress, finishExtraction, extractionReady;
@@ -372,6 +346,13 @@ async function run() {
     const completedRun = generationScope.genDoc2('/templates/', 'Plain text', null,
         {...authorOptions, governingIntegrationEnabled: true});
     await extractionReadyPromise;
+    const timedRun = generationScope.HOAProcessingTime.begin({url: '/', kind: 'publish', publication: 'Guide', format: 'pdf'});
+    const activePoll = poll();
+    finishProgress({ok: true, json: async () => ({success: true, available: true, progress: {phase: 'processing', current_topic: 'meetings/minutes_requirement',
+        ai_topics_total: 9, ai_topics_done: 2, ai_reason: 'guidance_updated', ai_seconds_per_topic: 9, error_count: 0}})});
+    await activePoll;
+    assert.equal(governingProgress.at(-1).message, 'Topic 3 of 9 — Meetings: minutes requirement');
+    assert.match(generationScope.HOAProcessingTime.note(timedRun), /^State guidance has been updated\. Refreshing 9 topics adds about 2 minutes\./);
     const latePoll = poll();
     finishExtraction({ok: true, json: async () => ({success: true, changed: [], errors: []})});
     assert.equal((await completedRun).success, true);
@@ -380,7 +361,8 @@ async function run() {
     })});
     await latePoll;
     assert.match(governingProgress.at(-1).message, /Assembling components/,
-        'a late poll cannot restore the stop action after extraction finishes');
+        'a late poll cannot restore an earlier step after the topics are finished');
+    assert.equal(generationScope.HOAProcessingTime.note(timedRun), '', 'the countdown ends with the step');
 
     const applyReportCode = section(generate, '        const applyCompositionFinalizeResult = (finalizeResult) => {',
         '        const finalizeCompositionEntries = async () => {');
@@ -403,10 +385,19 @@ async function run() {
 
     const attorneyViewer = section(publish, '    async function viewAttorneyReport(pubName, selectedDocument) {',
         '    /** Displays the latest composition report');
-    let attorneyDialog, attorneyAlert, attorneyRequest, attorneyBlob, attorneyAuthorMode = false;
+    const timingWindow = {};
+    vm.runInNewContext(fs.readFileSync(path.join(root, 'js/processing-time.js'), 'utf8'), { window: timingWindow });
+    const timing = timingWindow.HOAProcessingTime;
+    let attorneyDialog, attorneyAlert, attorneyPrint, attorneyRequest, attorneyBlob, attorneyAuthorMode = false;
     let attorneyProfile = {filename: 'Profile_123456789012TESTAA.json'};
     let attorneyDocument = 'Guide.md';
+    const formatterSource = section(profiler, '        function formatLocalDateTime(value) {', '        /**');
+    const formatLocalDateTime = vm.runInNewContext(`${formatterSource}; formatLocalDateTime`);
+    assert.match(formatLocalDateTime('2026-12-22T16:20:52-08:00'), /^December 2[23], 2026 at \d{1,2}:20\s[AP]M \S+$/);
+    assert.equal(formatLocalDateTime('2026-12-22'), 'December 22, 2026', 'a date without a time is not shifted by the time zone');
+    assert.deepEqual(['', null, 'Not recorded', '55.1-1816'].map(formatLocalDateTime), ['', '', 'Not recorded', '55.1-1816']);
     const attorneyScope = {
+        formatLocalDateTime,
         fields: {assn_ID: {value: 'association'}}, FormData, Blob, Date,
         isCurrentlyInAuthorMode: () => attorneyAuthorMode,
         getSelectedTestProfile: () => attorneyProfile,
@@ -416,7 +407,7 @@ async function run() {
         URL: {createObjectURL: blob => { attorneyBlob = blob; return 'blob:attorney'; }, revokeObjectURL() {}},
         showDialog: options => { attorneyDialog = options; },
         showAlert: options => { attorneyAlert = options; },
-        FILE_UTILS_URL: '/files', console,
+        FILE_UTILS_URL: '/files', console, HOAReportPrint: {prepare: report => { attorneyPrint = report; }},
         hoaFetch: async (_url, request) => {
             attorneyRequest = request.body;
             return {ok: true, json: async () => ({
@@ -424,8 +415,7 @@ async function run() {
                 analyzed_documents: ['Bylaws.txt'], unavailable_documents: ['CCRs.txt'],
                 topics_available: 2, topics_compared: [{topic: 'meetings/notice', date: '2026-01-01', outcome: 'unverified'}],
                 topics_missing: ['election/notice'],
-                pattern_screening: true,
-                defects: [{severity: 'high', category: 'Potential issue', document: 'Bylaws.txt',
+                defects: [{severity: 'unclassified', category: 'Potential issue', document: 'Bylaws.txt',
                     statute_reference: 'Reference', matched_text: '<unsafe>'}]
             })};
         }
@@ -435,7 +425,7 @@ async function run() {
     assert.equal(attorneyRequest.get('action'), 'getAttorneyGoverningReport');
     assert.equal(attorneyRequest.get('assn_ID'), 'association');
     const attorneyText = await attorneyBlob.text();
-    assert.match(attorneyText, /\[HIGH\] Potential issue/);
+    assert.match(attorneyText, /1\. \*\*Potential issue\*\*/);
     assert.match(attorneyText, /Documents without current extracted text: CCRs\.txt/);
     assert.match(attorneyText, /State-specific Adaptive Topics with saved results: 1 of 2/);
     assert.match(attorneyText, /outcome unverified/);
@@ -443,7 +433,8 @@ async function run() {
     assert.match(attorneyText, /not a legal opinion/);
     assert.match(attorneyText, /&lt;unsafe&gt;/);
     assert.doesNotMatch(attorneyText, /optimization|harmoniz/i);
-    assert.match(attorneyDialog.title, /Attorney Report/);
+    assert.match(attorneyDialog.title, /Report For Attorney/);
+    assert.deepEqual([attorneyPrint.title, attorneyPrint.markdown], ['Report For Attorney - Guide', attorneyText], 'the Print button prints the report shown');
     attorneyAuthorMode = true;
     await attorneyScope.viewAttorneyReport('Guide', 'Guide.md');
     assert.equal(attorneyRequest.get('assn_ID'), '123456789012TESTAA');
@@ -452,7 +443,7 @@ async function run() {
     attorneyScope.hoaFetch = async () => ({ok: true, json: async () => ({
         success: true, jurisdiction: 'California', generated_at: '2026-01-01', files_analyzed: 0, analyzed_documents: [],
         unavailable_documents: ['Bylaws.txt'], defects: [], topics_available: 1, topics_compared: [],
-        topics_missing: ['election/notice'], pattern_screening: true
+        topics_missing: ['election/notice']
     })});
     await attorneyScope.viewAttorneyReport('Guide', 'Guide.md');
     assert.match(await attorneyBlob.text(), /No governing documents could be screened/);
@@ -461,7 +452,7 @@ async function run() {
     attorneyScope.hoaFetch = async () => ({ok: true, json: async () => ({success: true})});
     await attorneyScope.viewAttorneyReport('Guide', 'Guide.md');
     assert.equal(attorneyDialog, undefined);
-    assert.equal(attorneyAlert.title, 'Attorney Report Unavailable');
+    assert.equal(attorneyAlert.title, 'Report For Attorney Unavailable');
     attorneyDialog = undefined;
     attorneyScope.hoaFetch = async () => {
         attorneyDocument = 'Other.md';
@@ -470,8 +461,94 @@ async function run() {
     await attorneyScope.viewAttorneyReport('Guide', 'Guide.md');
     assert.equal(attorneyDialog, undefined);
     assert.equal(attorneyAlert.title, 'Selection Changed');
+    // Statute check: complete documents go to the AI provider only after the user agrees, and parts are reviewed one by one.
+    attorneyDocument = 'Guide.md';
+    const advisoryState = {done: new Set(), reviewed: [], reply: null};
+    const advisoryGroup = (key, label) => ({key, label, expected_seconds: 40, reviewed_at: advisoryState.done.has(key) ? '2026-12-22T10:00:00' : '',
+        sections: advisoryState.done.has(key) ? {['Code ' + key]: 'conflict'} : {}, not_applicable: []});
+    const advisoryDialogs = [];
+    const advisoryTimes = [];
+    let advisoryAnswer = 'run';
+    const advisoryScope = {
+        ...attorneyScope, window: {}, AbortController, console: {error() {}}, setInterval, clearInterval, HOAProcessingTime: timing,
+        document: {getElementById: id => ({closest: () => 'progress-dialog', set textContent(text) { if (id === 'attorneyAdvisoryTimeLeft') advisoryTimes.push(text); }})},
+        showDialog: options => {
+            advisoryDialogs.push(options);
+            if (/Check Your Governing/.test(options.title)) {
+                if (advisoryAnswer !== 'cancel') advisoryScope.window._attorneyAdvisoryChoice = advisoryAnswer;
+                setImmediate(options.onClose);
+            }
+        },
+        closeDialog() {},
+        hoaFetch: async (_url, request) => {
+            if (request.body.get('action') === 'reviewGoverningDocumentsGroup') {
+                const key = request.body.get('statute_group');
+                advisoryState.reviewed.push(key);
+                if (advisoryState.reply) return advisoryState.reply(key);
+                advisoryState.done.add(key);
+                return {ok: true, status: 200, json: async () => ({success: true})};
+            }
+            return {ok: true, json: async () => ({
+                success: true, jurisdiction: 'California', generated_at: '2026-12-22', files_analyzed: 1,
+                analyzed_documents: ['Bylaws <1>.pdf'], unavailable_documents: [], topics_available: 0, topics_compared: [],
+                topics_missing: [], defects: [],
+                advisory: {can_run: true, provider: 'Provider', law_may_have_changed_on: advisoryState.lawChange || '', document_labels: {'Bylaws.pdf': 'Bylaws'}, groups: [advisoryGroup('a', 'Meetings'), advisoryGroup('b', 'Elections')],
+                    sources: {'Code a': {url: 'https://law.test/a', checked: '2026-12-22'}},
+                    findings: advisoryState.done.size ? [
+                        {document: 'Bylaws.pdf', location: '6.4', quote: 'Meetings are closed to Owners.', priority: 'high',
+                            points: [{section: 'Code a', effect: 'It closes meetings.', conflict: 'The statute opens them.', priority: 'high',
+                                statute: [{section: 'Code a', subdivision: '(b)', quote: 'Members may attend.'}]}]},
+                        {document: 'Bylaws.pdf', location: '', quote: 'A minor point.', priority: 'low',
+                            points: [{section: 'Code a', effect: 'Minor.', conflict: 'Depends.', priority: 'low',
+                                statute: [{section: 'Code a', subdivision: '', quote: 'Another rule.'}]}]}] : []}
+            })};
+        }
+    };
+    vm.runInNewContext(attorneyViewer, advisoryScope);
+    advisoryAnswer = 'cancel';
+    attorneyBlob = null;
+    await advisoryScope.viewAttorneyReport('Guide', 'Guide.md');
+    assert.deepEqual([advisoryState.reviewed.length, attorneyBlob], [0, null], 'declining sends nothing and shows nothing');
+    assert.match(advisoryDialogs[0].dialogMsg, /full text of these documents to our AI provider, Provider/);
+    assert.match(advisoryDialogs[0].dialogMsg, /Bylaws &lt;1&gt;\.pdf/);
+    assert.match(advisoryDialogs[0].dialogMsg, /attorney must review/);
+    advisoryAnswer = 'skip';
+    await advisoryScope.viewAttorneyReport('Guide', 'Guide.md');
+    assert.equal(advisoryState.reviewed.length, 0, 'viewing without the check sends nothing');
+    assert.match(await attorneyBlob.text(), /full statute check has not been completed/);
+    advisoryAnswer = 'run';
+    await advisoryScope.viewAttorneyReport('Guide', 'Guide.md');
+    assert.deepEqual(advisoryState.reviewed, ['a', 'b']);
+    assert.deepEqual(advisoryTimes, ['About 2 minutes left', 'Less than a minute left']);
+    assert.match(advisoryDialogs.find(dialog => /Check Your/.test(dialog.title)).dialogMsg, /It takes about 2 minutes\./);
+    const advisoryText = await attorneyBlob.text();
+    assert.ok(advisoryText.indexOf('Members may attend') < advisoryText.indexOf('Appendix A')
+        && advisoryText.indexOf('Depends.') > advisoryText.indexOf('Appendix A'), 'minor findings go to the appendix');
+    assert.match(advisoryText, /This is not legal advice/);
+    assert.doesNotMatch(advisoryText, /\d{4}-\d{2}-\d{2}/, 'dates are readable');
+    advisoryText.split('\n').filter(line => line.includes('“')).forEach(line => assert.match(line,
+        /^   - \*\*(The association’s .+ (say|says)|The statute says, .+):\*\* “|^Each line names its source/, 'every quotation names its source: ' + line));
+    assert.match(advisoryText, new RegExp(['The association’s Bylaws say:\\*\\* “Meetings are closed to Owners\\.”', 'AI summary of that provision:\\*\\* It closes meetings\\.',
+        'The statute says, Code a\\(b\\):\\*\\* “Members may attend\\.”', 'AI comment on the possible conflict:\\*\\* The statute opens them\\.'].map(line => '   - \\*\\*' + line).join('\\n')),
+        'each line names the document, the statute or the AI as its source');
+    assert.doesNotMatch(advisoryText, /This report is incomplete|may be out of date/);
+    advisoryState.lawChange = '2027-01-01';
+    await advisoryScope.viewAttorneyReport('Guide', 'Guide.md');
+    assert.match(await attorneyBlob.text(), /may be out of date\.\*\* It was last checked on December 22, 2026\. New laws commonly take effect on January 1, 2027/);
+    advisoryState.lawChange = '';
+    advisoryDialogs.length = 0;
+    await advisoryScope.viewAttorneyReport('Guide', 'Guide.md');
+    assert.equal(advisoryState.reviewed.length, 2, 'a saved check is shown without asking or sending again');
+    assert.doesNotMatch(advisoryDialogs[0].title, /Check Your/);
+    advisoryState.done = new Set(['a']);
+    advisoryState.reviewed = [];
+    advisoryState.reply = () => ({ok: false, status: 429, json: async () => ({success: false, error: 'Daily limit reached.'})});
+    await advisoryScope.viewAttorneyReport('Guide', 'Guide.md');
+    assert.deepEqual(advisoryState.reviewed, ['b'], 'only the unfinished part is requested');
+    assert.match(await attorneyBlob.text(), /This report is incomplete.*Elections.*Daily limit reached/);
+
     assert.doesNotMatch(edit, /onclick="viewOptimizationReport\(\)"/, 'normal editor no longer offers the debugging report');
-    assert.match(publish, /Attorney Report/);
+    assert.match(publish, /Report For Attorney/);
 
     const reportViewer = section(publish, '    async function viewOptimizationReport(pubName) {',
         '    /**\n     * Publish a template');
@@ -581,7 +658,7 @@ async function run() {
         'the shared-content example remains literal in the generated guide');
 
     const leftoverGuard = section(generate, '            const leftoverTokens =',
-        '        // Surface governing-document legal conflicts');
+        '        // Only publications whose author allows AI enhancement');
     const coverGuide = fs.readFileSync(path.join(root,
         'docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/author/Cover_Builder_Artwork.md'), 'utf8');
     const runLeftoverGuard = textMarkup => {

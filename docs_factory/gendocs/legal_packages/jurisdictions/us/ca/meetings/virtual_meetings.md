@@ -1,20 +1,26 @@
 Board meetings by teleconference or other electronic means are permitted in our community, and many associations now offer virtual or hybrid meetings so members can participate from home. When we hold board meetings this way, we must still honor the open-meeting protections that apply to any board meeting.
 
-Under the Davis-Stirling Act, a board meeting held by teleconference must satisfy several requirements:
+The Davis-Stirling Act gives us two ways to do this.
 
-- The notice for the meeting must identify at least one physical location where members can attend in person, and at least one director (or a person the board designates) must be present at that location. In other words, a member who prefers to show up in person must have a place to do so.
+*Teleconference with a physical location (Civil Code §4090).* The notice must identify at least one physical location where members may attend, and at least one director, or a person the board designates, must be present there. All participating directors must be able to hear one another and any member who speaks on a matter before the board.
 
-- The teleconference notice and agenda must specify how members can participate and how they can address the board by the electronic means being used.
+*Entirely by teleconference (Civil Code §4926).* We may meet with no physical location if we satisfy all of these conditions:
 
-- Every director and every participating member must be able to hear one another and to participate at the same time. A one-way broadcast is not enough; the technology must allow real-time, two-way communication.
+- The notice includes clear technical instructions for participating, the telephone number and email address of a person who can provide technical help before and during the meeting, and a reminder that a member may request individual delivery of meeting notices, with instructions for doing so.
 
-These rules mean a "hybrid" format—part in-person, part electronic—is the norm rather than a purely online meeting.
+- Every director and member has the same ability to participate that they would have in person. A one-way broadcast is not enough.
+
+- Directors vote by roll call.
+
+- Anyone entitled to participate has the option of doing so by telephone.
+
+We may not use the second method for a meeting at which election ballots are counted and tabulated under §5120. The first method's location requirement does not apply to a meeting held solely in executive session.
 
 A few practical considerations help these meetings go smoothly:
 
 - Choose a reliable platform and test it before the meeting. Have a backup plan (for example, a dial-in number) in case of technical trouble.
 
-- State clearly in the notice both the physical location and the electronic access details, and post the agenda as usual so members know what to expect.
+- State the electronic access details clearly in the notice, along with the physical location if there is one, and include the agenda as usual so members know what to expect.
 
 - Designate someone to monitor the electronic "room" so remote members are recognized and given their chance to speak during the member-comment period.
 

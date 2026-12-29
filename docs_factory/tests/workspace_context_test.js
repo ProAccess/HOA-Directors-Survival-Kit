@@ -42,6 +42,45 @@ function windowFor(mode, session = storage(), account = '1', explicit = true) {
     return {context, calls, navigations, events, session};
 }
 
+function modeToggleFor(mode, account = 'mode-preference') {
+    const fixture = windowFor(mode, storage(), account);
+    const {context} = fixture;
+    const checkbox = {checked: mode === 'author', disabled: false};
+    const alerts = [];
+    let dialog;
+    let optOut;
+    Object.assign(context, {
+        showDialog(options) {
+            dialog = options;
+            const input = options.modalTitleSuffix?.match(/<input\b[^>]*\btype="checkbox"[^>]*>/)?.[0];
+            optOut = input ? {
+                id: input.match(/\bid="([^"]+)"/)?.[1],
+                checked: /\schecked(?=[\s=>])/.test(input)
+            } : null;
+        },
+        closeDialog() { dialog = null; },
+        validateModeSync() {},
+        setTimeout() {},
+        showAlert(message) { alerts.push(message); },
+        event: {currentTarget: {closest: () => ({
+            querySelector: selector => selector === `#${optOut?.id}` ? optOut : null
+        })}}
+    });
+    const profiler = fs.readFileSync(path.join(__dirname, '../../pages/profiler_form.php'), 'utf8');
+    const modeSwitch = profiler.match(/^        async function toggleAuthorMode\([\s\S]+?(?=^        function updateAuthorModeVisuals\()/m)[0];
+    vm.runInContext(modeSwitch.replace(/<\?php.*?\?>/g, ''), context);
+    return {
+        ...fixture, checkbox, alerts,
+        get dialog() { return dialog; },
+        toggle() {
+            checkbox.checked = mode === 'normal';
+            return context.toggleAuthorMode(checkbox);
+        },
+        checkOptOut() { optOut.checked = true; },
+        click(text) { return vm.runInContext(dialog.buttons.find(button => button.text === text).onclick, context); }
+    };
+}
+
 (async () => {
     const normal = windowFor('normal');
     const author = windowFor('author');
@@ -199,6 +238,90 @@ function windowFor(mode, session = storage(), account = '1', explicit = true) {
     await profile.context.HOAWorkspace.switchMode(true, {discardProfile: true});
     assert.equal(profile.navigations.length, 1, 'Explicit discard allows the confirmed switch');
 
+    const cancel = modeToggleFor('normal');
+    await cancel.toggle();
+    assert.equal(cancel.dialog.title, 'Switch to Author mode?');
+    assert.match(cancel.dialog.modalTitleSuffix, /Don't show again/);
+    assert.equal(cancel.dialog.dialogMsg,
+        'Author Mode enables HOA professionals to create specialized templates users can select from the <strong><em>Create Documents</em></strong> menu, enabling creation of handbooks and documents customized for their specific associations.');
+    cancel.checkOptOut();
+    await cancel.click('Cancel');
+    assert.equal(cancel.checkbox.checked, false);
+    assert.equal(cancel.navigations.length, 0, 'Cancel does not switch modes');
+
+    const leaveUnchecked = modeToggleFor('normal');
+    await leaveUnchecked.toggle();
+    await leaveUnchecked.click('Continue');
+    assert.equal(leaveUnchecked.navigations.length, 1, 'Continue switches even with the option unchecked');
+
+    const rejected = modeToggleFor('normal');
+    rejected.context.fetch = async () => ({ok: false, json: async () => ({error: 'Author access removed'})});
+    await rejected.toggle();
+    rejected.checkOptOut();
+    await rejected.click('Continue');
+    assert.deepEqual(rejected.alerts, ['Author access removed']);
+    assert.equal(rejected.checkbox.checked, false);
+
+    const optIn = modeToggleFor('normal');
+    await optIn.toggle();
+    optIn.checkOptOut();
+    await optIn.click('Continue');
+    assert.equal(optIn.navigations.length, 1);
+
+    const repeat = modeToggleFor('normal');
+    await repeat.toggle();
+    assert.equal(repeat.dialog, undefined, 'The same account skips the prompt in a new browser session');
+    assert.equal(new URL(repeat.navigations[0]).searchParams.get('hoa_mode'), 'author');
+
+    const dirtyProfile = modeToggleFor('normal');
+    dirtyProfile.context.fields = {assn_name: {value: 'Saved name'}};
+    dirtyProfile.context.HOAWorkspace.markProfileBaseline();
+    dirtyProfile.context.fields.assn_name.value = 'Unsaved name';
+    await dirtyProfile.toggle();
+    assert.match(dirtyProfile.dialog.dialogMsg, /Your profile has unsaved changes/);
+    assert.ok(dirtyProfile.dialog.buttons.some(button => button.text === 'Discard Profile Changes & Switch'));
+    assert.equal(dirtyProfile.navigations.length, 0, 'The opt-out never discards profile changes');
+
+    const dirtyDocument = modeToggleFor('normal');
+    dirtyDocument.context.isDocumentChanged = true;
+    await dirtyDocument.toggle();
+    assert.equal(dirtyDocument.dialog.title, 'Close Document to Switch Mode');
+    assert.equal(dirtyDocument.navigations.length, 0, 'The opt-out never dismisses the document warning');
+
+    const backToNormal = modeToggleFor('author');
+    await backToNormal.toggle();
+    assert.equal(backToNormal.dialog, undefined, 'Returning to Normal mode does not prompt for confirmation');
+    assert.equal(new URL(backToNormal.navigations[0]).searchParams.get('hoa_mode'), 'normal');
+
+    const authorProfile = modeToggleFor('author');
+    authorProfile.context.fields = {assn_name: {value: 'Saved name'}};
+    authorProfile.context.HOAWorkspace.markProfileBaseline();
+    authorProfile.context.fields.assn_name.value = 'Unsaved name';
+    await authorProfile.toggle();
+    assert.equal(authorProfile.dialog.title, 'Unsaved profile changes');
+    await authorProfile.click('Cancel');
+    assert.equal(authorProfile.checkbox.checked, true);
+    assert.equal(authorProfile.navigations.length, 0, 'Cancel preserves the unsaved author profile');
+    await authorProfile.toggle();
+    await authorProfile.click('Discard Profile Changes & Switch');
+    assert.equal(new URL(authorProfile.navigations[0]).searchParams.get('hoa_mode'), 'normal');
+
+    const authorDocument = modeToggleFor('author');
+    authorDocument.context.isDocumentChanged = true;
+    let documentClosed = false;
+    authorDocument.context.clearEditor = () => { documentClosed = true; };
+    await authorDocument.toggle();
+    assert.equal(authorDocument.dialog.title, 'Close Document to Switch Mode');
+    assert.equal(authorDocument.navigations.length, 0, 'An unsaved document still needs an explicit choice');
+    await authorDocument.click('Discard Changes & Switch Mode');
+    assert.equal(documentClosed, true);
+    assert.equal(authorDocument.dialog, null, 'No second confirmation after resolving the open document');
+    assert.equal(new URL(authorDocument.navigations[0]).searchParams.get('hoa_mode'), 'normal');
+
+    const anotherUser = modeToggleFor('normal', 'another-mode-preference');
+    await anotherUser.toggle();
+    assert.equal(anotherUser.dialog.title, 'Switch to Author mode?', 'The opt-out is isolated by account');
+
     const failedSave = windowFor('normal');
     let failSave;
     failedSave.context.fetch = () => new Promise(resolve => { failSave = resolve; });
@@ -212,5 +335,5 @@ function windowFor(mode, session = storage(), account = '1', explicit = true) {
     normal.events.storage({key: 'hoa.logout'});
     assert.equal(normal.session.length, 0);
     assert.equal(normal.navigations.at(-1), '/pages/login.php');
-    console.log('PASS window/account/mode storage isolation, refresh, request transports, safe switching, errors, and logout');
+    console.log('PASS window/account/mode storage isolation, refresh, request transports, safe switching, confirmation opt-out, errors, and logout');
 })().catch(error => { console.error(error); process.exitCode = 1; });

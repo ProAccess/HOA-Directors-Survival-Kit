@@ -39,16 +39,6 @@ final class AttorneyAdaptiveTopicReportService
         $govdocService = new GovdocModifiedService($associationId, $this->associationRoot);
         $fingerprints = $govdocService->computeGovdocFingerprints();
         $fingerprintHash = hash('sha256', json_encode($fingerprints, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?: '[]');
-        $docsDir = $this->associationRoot . '/governing_docs';
-        $latestAnalysis = 0;
-        foreach ($availableDocuments as $name) {
-            $sidecar = $docsDir . '/' . pathinfo($name, PATHINFO_FILENAME) . '.analysis.json';
-            $mtime = filemtime($sidecar);
-            if ($mtime === false) {
-                throw new \RuntimeException('A governing-document analysis could not be checked.');
-            }
-            $latestAnalysis = max($latestAnalysis, $mtime);
-        }
 
         $resolver = new LegalPackageResolver($this->authorLegalBase, $this->systemLegalBase);
         $latest = [];
@@ -59,7 +49,7 @@ final class AttorneyAdaptiveTopicReportService
             }
             $topic = $record['topic_key'] ?? '';
             $updated = strtotime((string)($record['updated_at'] ?? ''));
-            if (!is_string($topic) || !isset($topicKeys[$topic]) || $updated === false || $updated < $latestAnalysis
+            if (!is_string($topic) || !isset($topicKeys[$topic]) || $updated === false
                 || !is_array($record['conflicts'] ?? null)) {
                 continue;
             }

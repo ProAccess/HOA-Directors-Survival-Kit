@@ -121,6 +121,20 @@ hiding among old ones. A note above the list says when it was cleared and by who
 only tidies this panel: the server keeps its full log, so your technical contact can still
 see everything. After three days, the panel goes back to showing the usual three days.
 
+## When users ask how long a document should take
+
+Create Documents and Publish tell users what to expect. You may be asked about these messages:
+
+- **"This usually takes about 2 minutes."** The estimate comes from earlier runs of the same
+  publication for the same state. It appears after three runs, so a new publication, or a
+  state with few associations, shows nothing at first. That is normal.
+- **"Customizing 35 topics to your CC&Rs and Bylaws..."** This longer step happens the first
+  time, and again only when something it depends on changes. Topics already finished are saved.
+- **"Taking longer than usual, still working."** The run has passed its estimate. There is
+  nothing to do unless it ends with an error.
+- **"The server is busy, so this may take longer."** An occasional report is harmless. If
+  users report it often, tell your technical contact, because the server may need more capacity.
+
 ## What cleans itself up
 
 You don't need to delete old files to keep the server tidy. The site limits its own

@@ -4,7 +4,7 @@
     "version": "0.5",
     "effective_date": "2026-05-30",
     "last_verified": "2026-10-09T20:30:26-07:00",
-    "next_review_due": "2028-01-01",
+    "next_review_due": "2027-01-01",
     "source_discovery": {
         "authority_preference": "official_first",
         "reason": "Re-tested 2026-09-22: 5 of 5 sections verified on content.leg.colorado.gov title PDFs. The gate was recorded for the dynamic CRS portal, which is a different host.",

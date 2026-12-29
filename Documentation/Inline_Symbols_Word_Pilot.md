@@ -39,7 +39,7 @@ merely because an older PDF exists.
 The XeLaTeX header requires the caller to define
 `\HOAInlineSymbolFontDirectory` as the directory containing the PDF subset,
 with a trailing slash, before including
-[`inline-symbol-xelatex.tex`](../gendocs/inline-symbol-xelatex.tex). The caller
+[`inline-symbol-xelatex.tex`](../docs_factory/gendocs/inline-symbol-xelatex.tex). The caller
 must supply a TeX-safe path; this has been tested with spaces. The publishing
 endpoint creates a temporary engine-selecting header from the installed resource
 paths and removes it when the request ends. Standalone Pandoc callers can
@@ -88,7 +88,7 @@ styles that the resolver cannot evaluate still produce an explicit error rather
 than an estimated symbol size.
 
 The shared default is stored as a JSON number in
-[`inline-symbol-default.json`](../gendocs/inline-symbol-default.json).
+[`inline-symbol-default.json`](../docs_factory/gendocs/inline-symbol-default.json).
 It is independent of PHP so the Word filter also works when called directly by
 Pandoc; the editor reads the same setting. Use an ordinary decimal number greater than zero and at most 100; do not
 include quotes or units. An invalid or missing setting stops publishing with an

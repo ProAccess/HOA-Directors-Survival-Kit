@@ -79,6 +79,12 @@ Author mode enables advanced workflows such as template development, Adaptive To
 
 Author mode is not just a visual preference. It changes available actions and expectations. For example, users may have access to legal insert maintenance interfaces and advanced content workflows that are hidden in Normal mode.
 
+When you switch to Author mode, check **Don't show again** and select
+**Continue** to skip the introductory confirmation next time. The app
+remembers this choice for your account in that browser. Returning to Normal
+mode does not require a separate confirmation. The app still prompts you
+about unsaved work in either direction.
+
 ### Working In Two Windows
 
 You can keep Normal mode open in one browser window and Author mode in another.
@@ -132,20 +138,21 @@ Test documents and their analysis are kept separate from Normal-mode association
 
 For Test Publish, **CC&Rs/Bylaws integration** uses the test documents to customize Adaptive Topics and may incur AI costs. It starts unchecked, remembers your choice for each publication, and may reuse unchanged results. Leave it unchecked to test without governing-document integration.
 
-While governing-document extraction is running, **Stop extraction** appears below its progress message. Selecting it requests a stop; the current AI request may still finish.
+The first run for a test profile can take several minutes while the AI customizes each topic. Finished topics are saved, so later runs skip this step unless the governing documents, a state topic, or the AI model setting has changed. The status message gives the reason and an estimate of the time left. For the rest of the work, it shows the usual time once the server has timed three successful runs of the same publication, format, and options for the same state. If the AI repeatedly fails to respond, the step ends by itself and the document uses saved or standard content for the remaining topics.
 
 Administrators can select a test profile and use a template's **Optimization Report** button to review or download its latest saved report for that profile. Opening a saved report does not run AI again.
 
-The **Attorney Report** button presents available saved comparisons between the
-selected test profile's governing documents and state-specific Adaptive Topics.
-Enable **CC&Rs/Bylaws integration** when preparing the document to create those
-comparisons. The report identifies coverage and documents needing processing;
-it cannot reuse comparisons when an uploaded governing document is unavailable
-or changed. California reports also include preliminary pattern screening.
-Older saved results may be marked unverified when their conflict-analysis
-outcome was not recorded. The report does not review the draft or establish
-legal compliance. Opening it does not run AI; have an attorney verify all
-findings and current law.
+The **Report For Attorney** button lists possible conflicts between the selected test
+profile's governing documents and state law. For a California profile it compares
+the complete documents with selected statutes. It asks before sending their full
+text to the AI provider, saves the results, and runs again only when the documents,
+the association type, or the statute text changes. For other states it shows saved
+comparisons with Adaptive Topics, which you create by enabling **CC&Rs/Bylaws
+integration** when preparing the document. In both cases every uploaded governing
+document must be processed first. The report does not review the draft or establish
+legal compliance; have an attorney verify all findings and current law.
+
+New documents begin with a **Draft: Attorney Review Required** page when the publication has both **Customize** and **AI Enhancement** checked in its properties. Use those settings for handbooks and other guidance. Leave **AI Enhancement** unchecked for items such as business cards, letterhead, and binder inserts, so they don't get the page.
 
 **State statute integration** controls processing of jurisdiction-specific legal zones. Adaptive Topics may still include jurisdiction content when it is unchecked. Review the result before publishing.
 
