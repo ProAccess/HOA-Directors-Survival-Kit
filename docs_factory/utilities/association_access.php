@@ -16,6 +16,7 @@ declare(strict_types=1);
  */
 
 require_once __DIR__ . '/../src/Db.php';
+require_once __DIR__ . '/request_transport.php';
 
 use HOAKit\Db;
 
@@ -161,7 +162,9 @@ function hoaIssueGuestKey(): string
         setcookie(HOA_GUEST_KEY_COOKIE, $key, [
             'expires' => time() + 2 * 365 * 24 * 60 * 60,
             'path' => '/',
-            'secure' => (($_SERVER['HTTPS'] ?? '') === 'on') || (($_SERVER['SERVER_PORT'] ?? '') === '443'),
+            'secure' => ($_SERVER['HTTPS'] ?? '') === 'on'
+                || ($_SERVER['SERVER_PORT'] ?? '') === '443'
+                || hoaHasTrustedForwardedHttps($_SERVER),
             'httponly' => true,
             'samesite' => 'Lax',
         ]);

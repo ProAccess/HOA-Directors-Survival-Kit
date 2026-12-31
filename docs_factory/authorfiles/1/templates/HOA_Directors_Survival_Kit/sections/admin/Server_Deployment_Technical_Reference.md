@@ -141,6 +141,12 @@ server {
 
 Test and reload Nginx again after adding HTTPS.
 
+Keep Apache on loopback and have Nginx replace `X-Forwarded-Proto` on HTTPS
+requests, as shown above. The app trusts this header only from a loopback peer
+when setting the `Secure` flag on newly issued guest workspace cookies. To verify
+the flag, open a private browser window with no existing guest cookie, save a new
+guest profile over HTTPS, and check the `Set-Cookie` response for `hoa_guest_key`.
+
 **Why `certonly`, not `certbot --nginx`:** the `--nginx` plugin auto-edits the vhost and
 generates `/etc/letsencrypt/options-ssl-nginx.conf` + `ssl-dhparams.pem`. Plain `certonly`
 does neither — the server block above defines `ssl_protocols`/`ssl_ciphers` inline instead

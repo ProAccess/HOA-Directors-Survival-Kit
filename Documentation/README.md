@@ -446,7 +446,9 @@ single-use link expires after 14 days and only its SHA-256 hash is kept in the
 association's `.invites.json`. `pages/accept_invite.php` adds the signed-in user as
 a director when their account e-mail matches the invitation. Owners may remove
 directors and make others owners; any director may leave; the last owner cannot be
-removed. Login `return_url` values are limited to paths on this site.
+removed. Sign-in, Cancel, and the Request Account link use the validated return
+path. Sign-in rejects non-local destinations and ASCII control characters
+before accepting a URL; valid same-host URLs are reduced to a path and query.
 
 **Association files on the web.** The root `.htaccess` routes every
 `/docs_factory/userfiles/` URL through `docs_factory/utilities/serve_userfile.php`,

@@ -4,6 +4,18 @@ declare(strict_types=1);
 // Run: php docs_factory/tests/association_access_test.php
 require_once __DIR__ . '/../utilities/association_access.php';
 
+if (PHP_SAPI === 'cli-server' && getenv('HOA_GUEST_COOKIE_FIXTURE') === '1') {
+    // Simulate the connection metadata Apache would provide, independently of request headers.
+    if (isset($_GET['direct'])) $_SERVER['HTTPS'] = 'on';
+    if (isset($_GET['remote'])) $_SERVER['REMOTE_ADDR'] = '198.51.100.1';
+    hoaIssueGuestKey();
+    return;
+}
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
+
 $root = sys_get_temp_dir() . '/hoa_assn_access_test_' . bin2hex(random_bytes(4));
 mkdir($root, 0775, true);
 $members = [];
@@ -75,9 +87,51 @@ function save_profile(string $id): void
 {
     file_put_contents(hoaAssociationDir($id) . "/Profile_$id.json", '{}');
 }
+
+function check_guest_cookie(): void
+{
+    $listener = stream_socket_server('tcp://127.0.0.1:0');
+    if ($listener === false) throw new RuntimeException('Cannot allocate a port for the cookie test.');
+    $address = stream_socket_get_name($listener, false);
+    fclose($listener);
+    $server = proc_open([PHP_BINARY, '-S', $address, '-t', __DIR__, __FILE__],
+        [1 => STDERR, 2 => ['pipe', 'w']], $pipes, __DIR__, ['HOA_GUEST_COOKIE_FIXTURE' => '1'] + getenv());
+    if (!is_resource($server)) throw new RuntimeException('Cannot start the cookie test server.');
+    try {
+        for ($attempt = 0; $attempt < 50; $attempt++) {
+            $socket = @stream_socket_client("tcp://$address", $code, $error, 0.1);
+            if ($socket !== false) {
+                fclose($socket);
+                break;
+            }
+            usleep(100000);
+        }
+        if ($socket === false) throw new RuntimeException("Cookie test server is not ready: $error");
+
+        foreach ([
+            'direct HTTPS' => ['?direct=1', '', true],
+            'HTTPS from loopback proxy' => ['', 'X-Forwarded-Proto: https', true],
+            'forwarded HTTPS from a non-loopback peer' => ['?remote=1', 'X-Forwarded-Proto: https', false],
+            'plain HTTP' => ['', '', false],
+        ] as $label => [$query, $header, $secure]) {
+            $context = stream_context_create(['http' => ['header' => $header, 'timeout' => 3]]);
+            $headers = get_headers("http://$address/$query", true, $context);
+            $cookie = $headers['Set-Cookie'] ?? '';
+            check("guest cookie over $label", is_string($cookie)
+                && preg_match('/^hoa_guest_key=[a-f0-9]{64};/', $cookie) === 1
+                && (preg_match('/;\s*secure(?:;|$)/i', $cookie) === 1) === $secure);
+        }
+    } finally {
+        proc_terminate($server);
+        fclose($pipes[2]);
+        proc_close($server);
+    }
+}
+
 $members_of = function (string $id) use (&$members): array { return array_keys($members[$id] ?? []); };
 
 try {
+    check_guest_cookie();
     check('rejects traversal IDs', outcome('../etc') === 'denied' && !hoaValidAssociationID('a/b') && !hoaValidAssociationID(''));
 
     // Guest creates an association; only the same browser key may use it.

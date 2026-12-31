@@ -5,6 +5,7 @@ require_once __DIR__ . '/../config.php';
 require_once __DIR__ . '/../../vendor/autoload.php';
 require_once __DIR__ . '/../../hoa_kit_db.php';
 require_once __DIR__ . '/catalog_deployment.php';
+require_once __DIR__ . '/request_transport.php';
 
 use HOAKit\CatalogPackageImport;
 
@@ -17,9 +18,7 @@ try {
         throw new RuntimeException('Remote catalog import is available only on the production site via POST.');
     }
     $https = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
-    $forwardedHttps = in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true) &&
-        ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
-    if (!$https && !$forwardedHttps) {
+    if (!$https && !hoaHasTrustedForwardedHttps($_SERVER)) {
         http_response_code(403);
         throw new RuntimeException('HTTPS is required for remote catalog import.');
     }

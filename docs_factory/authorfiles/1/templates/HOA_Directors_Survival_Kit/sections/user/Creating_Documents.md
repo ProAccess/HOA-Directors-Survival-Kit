@@ -2,7 +2,7 @@
 
 The **Create Documents** tab lists the publications in the Kit's catalog. Each card shows the title, a short description, who wrote it, and a notice when the document must be reviewed by your attorney. Featured items carry a **Featured** badge.
 
-![See an example of each template on the menu by clicking its PDF icon on the left. Select a document to create from the menu on the *Create Documents* page.](images-md/create documents.png){width=100% position=center}
+![See an example of each template on the menu by clicking its PDF icon on the left. Select a document to create from the menu.](images-md/create documents.png){width=100% position=center}
 ### Looking before you leap
 
 When a card shows a PDF icon under **EXAMPLE** in its left column, click it to see a finished example created for a fictitious HOA. It is the quickest way to decide whether a publication is what your board needs.
