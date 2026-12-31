@@ -158,6 +158,28 @@ function packagePublishExampleFiles(string $directory): array
     return $files;
 }
 
+function packagePublishUnreadableFileMessage(string $relative, ?string $readError, string $osFamily = PHP_OS_FAMILY): string
+{
+    $message = 'Cannot verify package file: ' . $relative;
+    // macOS returns EDEADLK ("Resource deadlock avoided") when a background service reads a file that
+    // iCloud Drive has offloaded. Errno 11 alone is not enough: on Linux it is EAGAIN.
+    if ($osFamily === 'Darwin' && $readError !== null && stripos($readError, 'deadlock') !== false) {
+        $message .= '. The file is stored only in iCloud; download it (Finder › Download Now, or choose' .
+            ' Keep Downloaded for the project folder) and try again.';
+    }
+    return $message;
+}
+
+function packagePublishHashFile(string $path, string $relative): string
+{
+    error_clear_last();
+    $hash = @hash_file('sha256', $path);
+    if ($hash === false) {
+        throw new RuntimeException(packagePublishUnreadableFileMessage($relative, error_get_last()['message'] ?? null));
+    }
+    return $hash;
+}
+
 /** Hash package inputs and the resulting artifacts without following links. */
 function packagePublishFingerprint(array $paths, array $context = []): string
 {
@@ -173,9 +195,7 @@ function packagePublishFingerprint(array $paths, array $context = []): string
                 $walk($path . '/' . $name, $relative . '/' . $name);
             }
         } elseif (is_file($path)) {
-            $hash = hash_file('sha256', $path);
-            if ($hash === false) throw new RuntimeException('Cannot verify package file: ' . $relative);
-            $entries[$relative] = $hash;
+            $entries[$relative] = packagePublishHashFile($path, $relative);
         } else {
             throw new RuntimeException('Package input is missing or not a regular file: ' . $relative);
         }

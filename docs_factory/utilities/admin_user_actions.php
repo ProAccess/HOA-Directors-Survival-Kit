@@ -99,13 +99,9 @@ if ($action === 'delete_user') {
     if ($uid === $currentUid) {
         respond(false, 'You cannot delete your own account.');
     }
+    require_once __DIR__ . '/account_deletion.php';
     try {
-        Db::transaction(function () use ($uid) {
-            foreach (['password_resets', 'user_info'] as $relatedTable) {
-                Db::execute("DELETE FROM {$relatedTable} WHERE uid=?", [$uid]);
-            }
-            Db::execute('DELETE FROM users WHERE uid=?', [$uid]);
-        });
+        hoaDeleteUserAccount($uid);
         respond(true, 'User #' . $uid . ' has been permanently deleted.');
     } catch (Throwable $e) {
         respond(false, 'Unable to delete user #' . $uid . ': ' . $e->getMessage());

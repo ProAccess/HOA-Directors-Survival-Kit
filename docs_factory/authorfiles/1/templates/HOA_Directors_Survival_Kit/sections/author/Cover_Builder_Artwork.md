@@ -292,6 +292,8 @@ Saving this artwork into the publication's own cover folder preserves the image 
 
 Linked image filenames may contain spaces. When saving a cover, the PDF renderer resolves the image's URL to its local file and embeds the photo in the PDF; downloading the saved PDF does not require a live link to the image.
 
+Store linked photos with the artwork or select them from a workspace you can access. The Kit does not fetch missing cover images from other websites. If a link cannot be resolved, upload or embed the image and save the cover again.
+
 A clipping path crops a background photo; it does not resize or move the image to fill that path. In Illustrator, edit the image inside its clipping group and make it cover the entire clipping shape, including any intended right and bottom edges. Cover artwork is not automatically inset to printable margins.
 
 To let users replace a photo with **Change Photo**:

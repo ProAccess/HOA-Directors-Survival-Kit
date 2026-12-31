@@ -44,7 +44,7 @@ try {
             break;
         case 'invite':
             $email = strtolower(trim((string)($input['email'] ?? '')));
-            $path = hoaCreateInvite($assnId, $email);
+            $invite = hoaCreateInvite($assnId, $email);
             $siteName = $GLOBALS['site_name'] ?? "Directors' Survival Kit";
             $inviter = trim((string)($_SESSION['user_name'] ?? '')) ?: 'A fellow director';
             $body = "(Replies to this e-mail address are not monitored.)\n\n"
@@ -52,13 +52,13 @@ try {
                 . ' on ' . $siteName . ".\n\n"
                 . "To accept, open the link below, then sign in (or register) using this e-mail address. "
                 . 'The invitation works once and expires in ' . (int)(HOA_INVITE_LIFETIME_SECS / 86400) . " days.\n\n"
-                . password_reset_base_url() . $path . "\n\n"
+                . password_reset_base_url() . $invite['path'] . "\n\n"
                 . "If you were not expecting this, you can ignore this message.\n\n"
                 . "Thanks,\nWeb administrator";
             $sent = send_app_email($email, "Invitation - HOA Directors' Survival Kit", $body,
                 'From: ' . ($GLOBALS['noreply_email'] ?? 'no-reply@hoakit.org'));
             if (!$sent) {
-                hoaRevokeInvite($assnId, $email);
+                hoaDiscardUndeliveredInvite($assnId, $invite['token_hash']);
                 throw new RuntimeException('The invitation e-mail could not be sent. Please try again later.');
             }
             break;

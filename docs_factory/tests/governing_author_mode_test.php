@@ -4,6 +4,7 @@ $_SERVER['REQUEST_METHOD'] = 'CLI';
 $_SERVER['HTTP_X_HOA_MODE'] = 'author';
 $_SESSION = ['login' => true, 'is_author' => true, 'author_id' => '47'];
 require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../utilities/association_access.php';
 require_once __DIR__ . '/../../vendor/autoload.php';
 
 $sandbox = sys_get_temp_dir() . '/hoa-governing-author-' . bin2hex(random_bytes(8));
@@ -58,25 +59,50 @@ try {
     $ledger = new \HOAKit\CompositionLedger($id, 'Guide', 'run');
     checkGoverningAuthor(str_starts_with($ledger->prescanPath(), $authorRoot . '/documents/'), 'Author composition artifacts are isolated.');
 
+    $fileFunctions = file_get_contents(__DIR__ . '/../utilities/file_functions.php');
+    $profileLoader = strpos($fileFunctions, 'function publicationProfilePath(');
+    $profileLoaderEnd = strpos($fileFunctions, 'function normalizeRmdTextForLatex(', $profileLoader);
+    checkGoverningAuthor($profileLoader !== false && $profileLoaderEnd !== false, 'Publication profile helpers are available.');
+    eval(substr($fileFunctions, $profileLoader, $profileLoaderEnd - $profileLoader));
+    mkdir($path_authorfiles . '47/test_profiles');
+    file_put_contents($path_authorfiles . "47/test_profiles/Profile_$id.json", '{"assn_name":{"value":"Author Fixture"}}');
+    file_put_contents($normalRoot . "/Profile_$id.json", '{"assn_name":{"value":"Normal Fixture"}}');
+    session_start();
+    $_SESSION = ['login' => true, 'is_author' => true, 'author_id' => '47'];
+    checkGoverningAuthor(processYamlTemplateExpressions('title: {assn_name}', $id) === 'title: Author Fixture',
+        'YAML fallback uses the author test profile rather than the normal profile with the same ID.');
+    session_write_close();
+
     $worker = <<<'PHP'
 session_start();
-$_SESSION = ['login' => true, 'is_author' => true, 'author_id' => '47'];
-$_SERVER['HTTP_X_HOA_MODE'] = 'author';
+$_SESSION = ['login' => true, 'uid' => 17, 'is_author' => true, 'author_id' => '47'];
+$_SERVER['HTTP_X_HOA_MODE'] = $argv[6] === 'author' ? 'author' : 'normal';
 $_SERVER['REQUEST_METHOD'] = 'POST';
 require $argv[1] . '/docs_factory/config.php';
 $path_userfiles = $argv[2] . '/userfiles/';
 $path_authorfiles = $argv[2] . '/authorfiles/';
+require $argv[1] . '/docs_factory/utilities/association_access.php';
+hoaUseAssociationStore([
+    'root' => $path_userfiles,
+    'ready' => fn(): bool => true,
+    'members' => function (string $assnId) use ($argv): array {
+        file_put_contents($argv[2] . '/checked-association', $assnId);
+        return [['assn_id' => $assnId, 'uid' => 17, 'role' => 'owner']];
+    },
+]);
 $_POST = [
     'action' => 'processTemplate',
     'content' => $argv[4],
-    'variables_json' => '{}',
-    'context' => ['assn_id' => $argv[3], 'create_ai_enhance_enabled' => $argv[5],
-        'is_author_mode_test_publish' => 'true']
+    'variables_json' => $argv[6] === 'variables' ? json_encode(['assn_ID' => $argv[3]]) : '{}',
+    'context' => ['create_ai_enhance_enabled' => $argv[5], 'generated_doc_folder' => 'Guide', 'generation_run_id' => $argv[6]],
 ];
+if ($argv[6] !== 'variables') {
+    $_POST['context']['assn_id'] = $argv[3];
+}
 require $argv[1] . '/docs_factory/utilities/symfony_expression_processor.php';
 PHP;
-    $evaluate = static function (string $content, string $enabled) use ($worker, $sandbox, $id): array {
-        $process = proc_open([PHP_BINARY, '-r', $worker, dirname(__DIR__, 2), $sandbox, $id, $content, $enabled],
+    $evaluate = static function (string $content, string $enabled, string $source = 'author') use ($worker, $sandbox, $id): array {
+        $process = proc_open([PHP_BINARY, '-r', $worker, dirname(__DIR__, 2), $sandbox, $id, $content, $enabled, $source],
             [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes);
         if (!is_resource($process)) throw new RuntimeException('Could not start expression processor.');
         fclose($pipes[0]);
@@ -93,10 +119,19 @@ PHP;
     $disabled = $evaluate('{adaptiveTopic("governance/example")}', 'false');
     checkGoverningAuthor($enabled['success'] && str_contains($enabled['processedContent'], 'ISOLATED AUTHOR TOPIC'),
         'Enabled Test Publish uses isolated governing-topic content.');
+    checkGoverningAuthor(!is_dir($normalRoot . '/documents'), 'Test Publish never writes generation traces to userfiles.');
     checkGoverningAuthor($disabled['success'] && !str_contains($disabled['processedContent'], 'ISOLATED AUTHOR TOPIC'),
         'Disabled governing integration does not use cached governing-topic content.');
     $math = $evaluate('{3 + 2}', 'false');
     checkGoverningAuthor($math['success'] && trim($math['processedContent']) === '5', 'Math remains addition.');
+    foreach (['context', 'variables'] as $source) {
+        $result = $evaluate('{3 + 2}', 'true', $source);
+        checkGoverningAuthor($result['success'] && trim($result['processedContent']) === '5'
+            && file_get_contents($sandbox . '/checked-association') === $id
+            && is_file($normalRoot . '/documents/Guide/reports/Report_Issues in document generation-' . $source . '.md'),
+            'Generation authorizes its selected association before preparing the normal report (' . $source . ').');
+        unlink($sandbox . '/checked-association');
+    }
     file_put_contents($authorRoot . '/Govdoc_Modified/extraction_metadata.json', json_encode([
         'govdoc_fingerprints' => ['test.txt' => hash_file('sha256', $authorRoot . '/governing_docs/test.txt')]
     ]));

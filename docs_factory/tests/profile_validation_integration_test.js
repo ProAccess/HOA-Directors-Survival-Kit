@@ -143,30 +143,63 @@ async function run() {
     assert.ok(loadStart >= 0 && loadEnd > loadStart);
     const loads = [];
     const assigned = [];
+    const timers = [];
+    const saves = [];
+    let activeAssociation = 'revoked';
+    let baseline;
     let loadRechecks = 0;
     const loadContext = vm.createContext({
         URLSearchParams, Date, Number,
         console: {log() {}, error() {}},
         normalProfileLoadActive: false, normalProfileLoadVersion: 0,
         profileValidation: {invalidate() {}},
-        hoaFetch: () => new Promise(resolve => loads.push(resolve)),
+        hoaFetch: (_url, options) => new Promise(resolve => loads.push({resolve, options})),
         document: {getElementById: () => null},
-        assignFields: data => assigned.push(data.name),
+        assignFields: data => { assigned.push(data.name); loadContext.fields.name.value = data.name; },
         refreshAllDependentSelectFields() {}, refreshAllFieldDisableStates() {},
-        fields: {}, setCookie() {}, HOAWorkspaceStorage: {setItem() {}},
-        updateProfileLastSaved() {}, HOAWorkspace: {markProfileBaseline() {}},
+        fields: {name: {value: 'Revoked profile'}}, setCookie() {},
+        HOAWorkspaceStorage: {setItem: (_key, value) => { activeAssociation = value; }, getItem: () => activeAssociation},
+        updateProfileLastSaved() {},
+        HOAWorkspace: {
+            markProfileBaseline: () => { baseline = loadContext.fields.name.value; },
+            hasProfileChanges: () => loadContext.fields.name.value !== baseline,
+            profileFingerprint: () => loadContext.fields.name.value,
+        },
+        isAuthorMode: () => false,
+        setInterval: callback => timers.push(callback),
+        computeAssnIdFromFields: () => 'later',
+        saveUserProfile: (fields, options) => saves.push([fields.name.value, options.automatic]),
         checkSectionsVerified: () => loadRechecks++,
     });
+    const autoSaveStart = source.indexOf('        let profileAutoSaveTimerId = null;');
+    const autoSaveEnd = source.indexOf('        //=============== Code to save user-entered form fields', autoSaveStart);
+    assert.ok(autoSaveStart >= 0 && autoSaveEnd > autoSaveStart);
+    vm.runInContext(source.slice(autoSaveStart, autoSaveEnd).replace(/<\?php.*?\?>/g, '10'), loadContext);
     vm.runInContext(source.slice(loadStart, loadEnd), loadContext);
+    const denied = loadContext.loadJsonProfile('revoked');
+    loads[0].resolve({ok: false, json: async () => ({accessDenied: true, message: 'Access denied.'})});
+    assert.equal(await denied, false);
+    assert.equal(timers.length, 0, 'A refused load does not restart autosave.');
     const earlier = loadContext.loadJsonProfile('earlier');
     const later = loadContext.loadJsonProfile('later');
-    loads[1]({ok: true, json: async () => ({name: 'later'}), headers: {get: () => null}});
+    loads[2].resolve({ok: true, json: async () => ({name: 'later'}), headers: {get: () => null}});
     assert.equal(await later, true);
     assert.equal(loadRechecks, 1, 'The latest profile does not wait for an obsolete request.');
-    loads[0]({ok: true, json: async () => ({name: 'earlier'}), headers: {get: () => null}});
+    assert.equal(timers.length, 1, 'A successful reload restarts autosave.');
+    assert.equal(loads[2].options.associationId, 'later', 'Load addresses the target, not the revoked association.');
+    assert.equal(loads[2].options.body.get('assn_ID'), 'later');
+    timers[0]();
+    assert.equal(saves.length, 0, 'The freshly loaded values are not automatically written back.');
+    loadContext.fields.name.value = 'Updated profile';
+    timers[0]();
+    assert.equal(saves.length, 0, 'An unsettled edit is not saved.');
+    timers[0]();
+    assert.deepEqual(saves, [['Updated profile', true]], 'The timer saves subsequent edits to the loaded profile.');
+    loads[1].resolve({ok: true, json: async () => ({name: 'earlier'}), headers: {get: () => null}});
     assert.equal(await earlier, null);
     assert.deepEqual(assigned, ['later'], 'An older profile response cannot overwrite a newer profile.');
     assert.equal(loadRechecks, 1, 'An obsolete response does not trigger another validation.');
+    assert.equal(timers.length, 1, 'An obsolete response does not start another timer.');
     console.log('PASS profile validation UI state, stale snapshots, retry, and profile-switch gating');
 }
 run().catch(error => {console.error(error); process.exitCode = 1;});

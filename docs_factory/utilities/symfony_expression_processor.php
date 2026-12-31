@@ -30,6 +30,7 @@
 
 session_start();
 require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/association_access.php';
 require_once __DIR__ . '/../../vendor/autoload.php';
 require_once __DIR__ . '/../src/TemplateExpressionHandler.php';
 require_once __DIR__ . '/../src/LegalPackageResolver.php';
@@ -465,7 +466,7 @@ try {
             if ($target === 'variables') $variables = $decoded;
             else $runtimeVariables = $decoded;
         }
-        $context = $_POST['context'] ?? [];
+        $context = is_array($_POST['context'] ?? null) ? $_POST['context'] : [];
 
         $toBool = static function ($v): bool {
             if (is_bool($v)) {
@@ -502,16 +503,7 @@ try {
             error_log("📁 Template directory set for include() resolution: " . $context['templateDir']);
         }
 
-        // Generation context is used by optional adaptiveTopic() overlays that may
-        // consult uploaded governing docs.
-        if (!is_array($context)) {
-            $context = [];
-        }
-
         // Flat-field backfills (defensive against nested context transport gaps)
-        if (empty($context['assn_id']) && !empty($_POST['assn_id'])) {
-            $context['assn_id'] = (string)$_POST['assn_id'];
-        }
         if (empty($context['generated_doc_folder']) && !empty($_POST['generated_doc_folder'])) {
             $context['generated_doc_folder'] = (string)$_POST['generated_doc_folder'];
         }
@@ -521,9 +513,6 @@ try {
         if (!array_key_exists('create_ai_enhance_enabled', $context) && array_key_exists('create_ai_enhance_enabled', $_POST)) {
             $context['create_ai_enhance_enabled'] = $toBool($_POST['create_ai_enhance_enabled']);
         }
-        if (!array_key_exists('is_author_mode_test_publish', $context) && array_key_exists('is_author_mode_test_publish', $_POST)) {
-            $context['is_author_mode_test_publish'] = $toBool($_POST['is_author_mode_test_publish']);
-        }
         if (!array_key_exists('force_overlay_refresh', $context) && array_key_exists('force_overlay_refresh', $_POST)) {
             $context['force_overlay_refresh'] = $toBool($_POST['force_overlay_refresh']);
         }
@@ -531,8 +520,40 @@ try {
             $context['disable_ai_overlay'] = $toBool($_POST['disable_ai_overlay']);
         }
 
-        if (empty($context['assn_id'])) {
-            $context['assn_id'] = (string)($variables['assn_ID'] ?? hoaAssociationID() ?? '');
+        $assnId = '';
+        foreach ([$context['assn_id'] ?? null, $context['assn_ID'] ?? null, $_POST['assn_id'] ?? null,
+            $variables['assn_ID'] ?? null, $variables['assn_id'] ?? null, hoaAssociationID()] as $candidate) {
+            if ($candidate === '' || $candidate === null) continue;
+            if (!hoaValidAssociationID($candidate)) {
+                throw new HoaAssociationAccessDenied('That association ID is not valid.');
+            }
+            $assnId = $candidate;
+            break;
+        }
+        $isAuthorMode = hoaIsAuthorMode();
+        $context['assn_id'] = $assnId;
+        $context['is_author_mode_test_publish'] = $isAuthorMode;
+        $hasReportContext = !empty($context['generated_doc_folder']);
+        $overlayEnabled = $toBool($context['create_ai_enhance_enabled'] ?? false);
+        $legacyOverlayEnabled = !array_key_exists('create_ai_enhance_enabled', $context)
+            && ($context['mode'] ?? '') === 'normal_create_document' && !empty($context['generation_run_id']);
+        $governingRoot = null;
+        if ($assnId !== '') {
+            if ($isAuthorMode) {
+                if ($overlayEnabled) {
+                    $governingRoot = getGoverningDataRoot($assnId);
+                }
+            } elseif ($overlayEnabled || $legacyOverlayEnabled || $hasReportContext) {
+                $governingRoot = hoaRequireUserWorkspace($assnId);
+                if ($hasReportContext) {
+                    $reportPath = hoaWorkspaceChildPath($governingRoot, 'documents/'
+                        . trim((string)$context['generated_doc_folder'], '/') . '/reports');
+                    $context['reports_dir'] = $reportPath;
+                }
+            }
+        }
+        if (!$hasReportContext || $isAuthorMode || $governingRoot === null) {
+            unset($context['reports_dir']);
         }
         $handler->setGenerationContext($context);
 
@@ -556,10 +577,9 @@ try {
             error_log('⚖️ SYMFONY PROCESSOR: LegalPackageResolver wired (author=' . ($authorIdForLegal ?? 'none') . ')');
 
             // Tier 0: Wire user's governing-document-customized entries when AIEnhance is on.
-            if ($toBool($context['create_ai_enhance_enabled'] ?? false) && !empty($context['assn_id'])) {
+            if ($overlayEnabled && $governingRoot !== null) {
                 try {
-                    $assnRoot = getGoverningDataRoot((string)$context['assn_id']);
-                    $govdocModifiedService = new \HOAKit\GovdocModifiedService($context['assn_id'], $assnRoot);
+                    $govdocModifiedService = new \HOAKit\GovdocModifiedService($assnId, $governingRoot);
                     if (!hoaIsAuthorMode() || ($govdocModifiedService->computeGovdocFingerprints() !== [] &&
                             !$govdocModifiedService->needsInvalidation())) {
                         $handler->setGovdocModifiedService($govdocModifiedService);
@@ -714,8 +734,7 @@ try {
         $jurisdictionKey = trim((string)($_POST['jurisdiction_key'] ?? ''));
         $aiEnhanceEnabled = compositionToBool($_POST['create_ai_enhance_enabled'] ?? false);
         $deferAiOptimization = compositionToBool($_POST['defer_ai_optimization'] ?? false);
-        $isAuthorModeTestPublish = compositionToBool($_POST['is_author_mode_test_publish'] ?? false);
-
+        $isAuthorModeTestPublish = hoaIsAuthorMode();
         $ledger = new HOAKit\CompositionLedger($assnId, $docFolder, $runId);
 
         if (!$ledger->isUsable()) {
@@ -725,6 +744,8 @@ try {
                 'markdown' => $markdown,
             ];
         } else {
+            $workspace = $isAuthorModeTestPublish ? getGoverningDataRoot($assnId) : hoaRequireUserWorkspace($assnId);
+            hoaWorkspaceChildPath($workspace, 'documents/' . trim($docFolder, '/'));
             compositionWriteProgress($assnId, $docFolder, $runId, [
                 'phase' => 'starting',
                 'message' => 'Preparing context-topic harmonization...',
@@ -755,7 +776,7 @@ try {
                 if ($safeFilename === $preOptimizedFilename && preg_match('/^[A-Za-z0-9][A-Za-z0-9_-]*_pre-optimized\.md$/', $safeFilename)) {
                     $debugBase = $isAuthorModeTestPublish && !empty($_SESSION['author_id'])
                         ? rtrim((string)$path_authorfiles, '/') . '/' . (string)$_SESSION['author_id'] . '/templates/'
-                        : rtrim((string)$path_userfiles, '/') . '/' . $assnId . '/documents/';
+                        : $workspace . '/documents/';
                     $debugPath = $debugBase . trim($docFolder, '/') . '/' . $safeFilename;
                     require_once __DIR__ . '/publication_retirement.php';
                     guardCatalogWritePaths([$debugPath], $path_authorfiles, $isAuthorModeTestPublish ? (int)($_SESSION['author_id'] ?? 0) : 0);
@@ -869,6 +890,10 @@ try {
         $assnId = trim((string)($_POST['assn_id'] ?? ''));
         $docFolder = trim((string)($_POST['generated_doc_folder'] ?? ''));
         $runId = trim((string)($_POST['generation_run_id'] ?? ''));
+        if ($assnId !== '' && $docFolder !== '') {
+            $workspace = hoaIsAuthorMode() ? getGoverningDataRoot($assnId) : hoaRequireUserWorkspace($assnId);
+            hoaWorkspaceChildPath($workspace, 'documents/' . trim($docFolder, '/'));
+        }
         $response = compositionOptimizeSavedRun($assnId, $docFolder, $runId, true);
     } elseif ($action === 'compositionProgress') {
         if (session_status() === PHP_SESSION_ACTIVE) {
@@ -885,6 +910,8 @@ try {
                 'error' => 'assn_id and generated_doc_folder are required.',
             ];
         } else {
+            $workspace = hoaIsAuthorMode() ? getGoverningDataRoot($assnId) : hoaRequireUserWorkspace($assnId);
+            hoaWorkspaceChildPath($workspace, 'documents/' . trim($docFolder, '/'));
             $path = compositionProgressPath($assnId, $docFolder, $runId);
             if (!is_file($path)) {
                 $response = [
@@ -921,6 +948,8 @@ try {
     }
 
     echo json_encode($response);
+} catch (HoaAssociationAccessDenied $denied) {
+    hoaSendAssociationDenied($denied);
 } catch (\Throwable $e) {
     // Without this the endpoint fails as an unexplained HTTP 500: the message
     // only reaches the response body, which no log captures.
@@ -975,8 +1004,6 @@ function applyQuoteTolerance($content, $variables)
  */
 function ensureGoverningReportStub(array $context): void
 {
-    global $path_userfiles;
-
     $aiEnhanceEnabled = !empty($context['create_ai_enhance_enabled']);
     $isAuthorModeRun = !empty($context['is_author_mode_test_publish']);
     if (!$aiEnhanceEnabled || $isAuthorModeRun) {
@@ -995,12 +1022,15 @@ function ensureGoverningReportStub(array $context): void
     }
     $safeRun = preg_replace('/[^A-Za-z0-9\-_.]/', '_', $runId);
 
-    $reportsDir = rtrim((string)$path_userfiles, '/') . '/' . $assnId . '/documents/' . $docFolder . '/reports/';
+    $reportFile = resolveGoverningReportPath($context);
+    if ($reportFile === null) {
+        return;
+    }
+    $reportsDir = dirname($reportFile);
     if (!is_dir($reportsDir) && !@mkdir($reportsDir, 0777, true)) {
         return;
     }
 
-    $reportFile = $reportsDir . 'Report_Issues in document generation-' . $safeRun . '.md';
     $stubMarker = '<!-- generation-trace-stub:' . $safeRun . ' -->';
 
     if (is_file($reportFile)) {
@@ -1064,15 +1094,13 @@ function appendGoverningExpressionTrace(array $context, array $payload): void
  */
 function resolveGoverningReportPath(array $context): ?string
 {
-    global $path_userfiles;
-
     $hasRunContext = !empty($context['generation_run_id'])
         && !empty($context['assn_id'])
         && !empty($context['generated_doc_folder']);
 
     $aiEnhanceEnabled = !empty($context['create_ai_enhance_enabled']) || $hasRunContext;
     $isAuthorModeRun = !empty($context['is_author_mode_test_publish']);
-    if (!$aiEnhanceEnabled || $isAuthorModeRun) {
+    if (!$aiEnhanceEnabled || $isAuthorModeRun || empty($context['reports_dir'])) {
         return null;
     }
 
@@ -1086,8 +1114,5 @@ function resolveGoverningReportPath(array $context): ?string
     if ($runId === '') {
         $runId = date('Ymd-His');
     }
-    $safeRun = preg_replace('/[^A-Za-z0-9\-_.]/', '_', $runId);
-
-    $reportsDir = rtrim((string)$path_userfiles, '/') . '/' . $assnId . '/documents/' . $docFolder . '/reports/';
-    return $reportsDir . 'Report_Issues in document generation-' . $safeRun . '.md';
+    return hoaGenerationReportPath($context['reports_dir'], $runId);
 }

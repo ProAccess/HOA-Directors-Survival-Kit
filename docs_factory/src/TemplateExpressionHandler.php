@@ -800,7 +800,7 @@ class TemplateExpressionHandler
             }
         }
 
-        if (empty($context['assn_id']) && !empty($context['assn_ID'])) {
+        if (!array_key_exists('assn_id', $context) && !empty($context['assn_ID'])) {
             $context['assn_id'] = (string)$context['assn_ID'];
         }
 
@@ -1058,15 +1058,6 @@ class TemplateExpressionHandler
         if ($assnId === '') {
             $assnId = trim((string)($this->generationContext['assn_ID'] ?? ''));
         }
-        if ($assnId === '' && isset($this->availableVariables['assn_ID'])) {
-            $assnId = trim((string)$this->availableVariables['assn_ID']);
-        }
-        if ($assnId === '' && isset($this->availableVariables['assn_id'])) {
-            $assnId = trim((string)$this->availableVariables['assn_id']);
-        }
-        if ($assnId === '' && isset($_SESSION['assn_ID'])) {
-            $assnId = trim((string)$_SESSION['assn_ID']);
-        }
         if ($assnId !== '') {
             $this->generationContext['assn_id'] = $assnId;
         }
@@ -1136,11 +1127,8 @@ class TemplateExpressionHandler
 
     private function resolveGenerationReportFilePath(): ?string
     {
-        global $path_userfiles;
-
-        $assnId = trim((string)($this->generationContext['assn_id'] ?? ''));
-        $docFolder = trim((string)($this->generationContext['generated_doc_folder'] ?? ''), '/');
-        if ($assnId === '' || $docFolder === '') {
+        $reportsDir = $this->generationContext['reports_dir'] ?? '';
+        if ($reportsDir === '') {
             return null;
         }
 
@@ -1148,9 +1136,7 @@ class TemplateExpressionHandler
         if ($runId === '') {
             $runId = date('Ymd-His');
         }
-        $safeRun = preg_replace('/[^A-Za-z0-9\-_.]/', '_', $runId);
-        $reportsDir = rtrim((string)$path_userfiles, '/') . '/' . $assnId . '/documents/' . $docFolder . '/reports/';
-        return $reportsDir . 'Report_Issues in document generation-' . $safeRun . '.md';
+        return \hoaGenerationReportPath($reportsDir, $runId);
     }
 
     private function ensureReportBootstrap(string $reportFile): void

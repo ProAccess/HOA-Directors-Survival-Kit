@@ -30,6 +30,7 @@ On many Mac keyboards, hold the Fn key to use F9 and F11.
 | *Profile not found* | Check the Association ID you entered in **Load Profile**. |
 | *Your account does not have access to this association's profile* | Ask a director who has access to invite you from the **Directors** dialog. |
 | *A profile for this association was started on another computer* | Use that computer, and sign in there to make the profile available anywhere. |
+| *This profile needs verified ownership* | Contact the site administrator with your Association ID. Be ready to confirm that your board has authorized you to manage the profile. |
 | *Cannot upload: association ID unavailable* | Complete **Identification**, select **Save Profile**, then upload. |
 | *Re-upload needed* | Upload your CC&Rs and Bylaws again. |
 | *Directory Already Exists* | Select **Cancel** to keep your earlier document, or **Replace Existing** to delete it and start fresh. |

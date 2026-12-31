@@ -58,7 +58,8 @@ foreach (['photo-1', 'photo_1', 'photo_x5F_1', 'photo_x5f_1', 'photo'] as $id) {
         $image->setAttribute('href', $href);
         foreach ($geometry as $name => $value) $image->setAttribute($name, $value);
         $originalSvg = $original->saveXML();
-        $localized = localize_svg_image_hrefs($originalSvg, static fn($href) => null);
+        $localized = localize_svg_image_hrefs($originalSvg, static fn($href) =>
+            dirname(__DIR__) . '/authorfiles/1/cover_templates/gazebo on lake-2400.jpg');
         foreach ([$localized, rewrite_saved_svg_background_href($originalSvg, 'saved-photo.jpg')] as $saved) {
             $doc->loadXML($saved);
             $image = $doc->getElementsByTagName('image')->item(0);
@@ -74,3 +75,11 @@ foreach (['photo-1', 'photo_1', 'photo_x5F_1', 'photo_x5f_1', 'photo'] as $id) {
     }
 }
 checkSavedCoverPhoto(true, 'All background photo names preserve position, size, fitting, transforms, and clipping for linked and embedded images');
+
+try {
+    localize_svg_image_hrefs($svg, static fn($href) => null);
+    throw new RuntimeException('An unresolved image should not be passed to the renderer.');
+} catch (InvalidArgumentException $expected) {
+    checkSavedCoverPhoto(str_contains($expected->getMessage(), 'linked cover image is unavailable'),
+        'Unresolved links are reported before rendering');
+}

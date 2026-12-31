@@ -14,7 +14,7 @@ if ($start === false || $end === false) {
 $generatePdf = substr($source, $start, $end - $start);
 $localizeStart = strpos($source, '// Prefer the final saved SVG in /cover/');
 $localizeEnd = strpos($source, '// Generate PDF from vector artwork before considering raster fallback.', $localizeStart);
-$helperStart = strpos($source, 'function localize_svg_image_hrefs(');
+$helperStart = strpos($source, 'function resolve_cover_input_file(');
 $helperEnd = strpos($source, '// Helper: rewrite saved SVG background image hrefs', $helperStart);
 if ($localizeStart === false || $localizeEnd === false || $helperStart === false || $helperEnd === false) {
     throw new RuntimeException('Cannot locate SVG localization logic.');
@@ -91,10 +91,7 @@ try {
     checkCoverPdf((bool) preg_match('/Page size:\s+612 x 792 pts/', $info), 'downloaded cover uses letter page size');
     $svgPath = $pdfSourceForVector;
     $pdfSvgSourcePath = null;
-    $isAuthorMode = true;
-    $authorId = $userId = 1;
-    $authorfiles_segment = $userfiles_segment = $path_userfiles = $path_gendocs_abs = '';
-    $path_cover_templates_global = $url_cover_templates_global = '';
+    $resolveImage = fn($href, $relativeDir) => resolve_cover_input_file($dir, $relativeDir . '/' . $href, $dir . '/userfiles');
     eval($localizePdf);
     $localizedPath = $pdfTempLocalizedSvg;
     $pdfPath = $pdfUrl = null;

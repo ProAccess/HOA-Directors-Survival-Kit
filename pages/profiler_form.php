@@ -12334,10 +12334,13 @@ if ($localHousekeepingEnabled) {
             profileValidation.invalidate();
             const data = new URLSearchParams();
             data.append("assn_ID", assn_ID);
+            // Let the server report invalid IDs from the form body instead of putting them in a header.
+            const associationId = /^[A-Za-z0-9_-]{1,128}$/.test(assn_ID) ? assn_ID : null;
 
             try {
                 const response = await hoaFetch('<?php echo $url_load_json_profile ?>', {
                     method: 'POST',
+                    associationId,
                     body: data,
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded'
@@ -12406,6 +12409,7 @@ if ($localHousekeepingEnabled) {
 
                 console.log("Profile loaded successfully for " + assn_ID);
                 HOAWorkspace.markProfileBaseline();
+                startProfileAutoSave(); // Resumes if a denied save stopped it
                 loaded = true;
                 return true; // Indicate success
 
@@ -12447,6 +12451,7 @@ if ($localHousekeepingEnabled) {
         async function hoaDirectorsRequest(payload) {
             const response = await hoaFetch('../docs_factory/utilities/association_directors.php', {
                 method: 'POST',
+                associationId: payload.action === 'mine' ? null : (payload.assn_ID ?? null),
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
             });
@@ -12462,7 +12467,7 @@ if ($localHousekeepingEnabled) {
             const button = document.createElement('button');
             button.type = 'button';
             button.className = 'dialog-button' + (isDefault ? ' button-default' : '');
-            button.style.margin = '2px 4px';
+            button.style.cssText = 'margin: 0 0 0 6px; padding: 2px 12px; font-size: 0.9em; line-height: 1.4; min-width: 0; white-space: nowrap';
             button.textContent = text;
             button.addEventListener('click', onClick);
             return button;
@@ -12489,7 +12494,9 @@ if ($localHousekeepingEnabled) {
                     const label = document.createElement('span');
                     label.textContent = assn.name + (assn.role === 'owner' ? ' (owner)' : '');
                     label.title = assn.assn_id;
+                    label.style.minWidth = '0';
                     const buttons = document.createElement('span');
+                    buttons.style.cssText = 'display: flex; flex-shrink: 0';
                     buttons.append(
                         directorsButton('Directors…', () => showDirectorsDialog(assn.assn_id, assn.name)),
                         directorsButton('Load', () => loadJsonProfile(assn.assn_id), true)
@@ -12579,16 +12586,23 @@ if ($localHousekeepingEnabled) {
                 row.insertCell().appendChild(directorsButton('Cancel Invitation', () => runDirectorsAction({ action: 'revoke', email: invite.email })));
                 row.cells[2].style.textAlign = 'right';
             }
+            for (const row of table.rows) {
+                row.cells[0].style.cssText += 'padding-right: 12px; overflow-wrap: anywhere';
+                row.cells[1].style.paddingRight = '12px';
+                row.cells[2].style.whiteSpace = 'nowrap';
+            }
             panel.appendChild(table);
 
             if (data.role !== 'admin') {
                 const form = document.createElement('form');
+                form.style.cssText = 'display: flex; align-items: center; flex-wrap: wrap; gap: 6px';
                 const label = document.createElement('label');
-                label.textContent = 'Invite a director by e-mail: ';
+                label.style.cssText = 'display: flex; align-items: center; gap: 6px; flex: 1 1 auto; margin: 0';
+                label.textContent = 'Invite a director by e-mail:';
                 const email = document.createElement('input');
                 email.type = 'email';
                 email.required = true;
-                email.size = 28;
+                email.style.cssText = 'flex: 1 1 12em; min-width: 0';
                 email.placeholder = 'name@example.com';
                 label.appendChild(email);
                 const send = directorsButton('Send Invitation', () => {}, true);

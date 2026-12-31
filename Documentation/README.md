@@ -133,16 +133,19 @@ The local macOS development machine uses
 and when the agent loads at login. It runs MAMP PHP in the project directory with
 `APP_ENV=development`; output and errors go to
 `~/Library/Logs/HOAKit/housekeeping.log` and `housekeeping-error.log`.
-The user must be logged in, and MAMP's database must be available for a complete
-run. Update the agent's paths when moving the checkout or upgrading MAMP PHP.
+The user must be logged in. Each run first waits up to 10 minutes for MAMP's
+database, which may still be starting when the agent loads at login, and fails if
+it never becomes available. Update the agent's paths when moving the checkout or upgrading MAMP PHP.
 Local private retirement storage is configured in `.env` and the agent as
 `~/Library/Application Support/HOAKit/retirements`, outside the website with
 directory permissions `0700`.
 
 On macOS in `APP_ENV=development`, an administrator opening an Author Mode
 window is prompted
-when the schedule is missing, its PHP/checkout paths are stale, protected storage
-is missing, or the last run failed. **Not now** makes no changes.
+when the schedule is missing, its PHP/checkout paths are stale, or protected storage
+is missing. A failed last run alone is not prompted, because the healthy schedule
+retries at noon and at the next login; it is noted in the browser console with the
+error log location. **Not now** makes no changes.
 Normal Mode never shows this developer housekeeping prompt, even for an administrator.
 **Install and verify** recreates protected storage and the daily noon LaunchAgent,
 then waits up to two minutes for the first run to exit successfully. Failures are
@@ -401,11 +404,15 @@ author mode. Cover endpoints prefer the request's association over shared sessio
 restoration; conversion receives the active profile's state explicitly.
 
 Application fetch/AJAX/XHR requests carry `X-HOA-Mode`, `X-HOA-Context: 1`,
-`X-HOA-Account`, and the active association when available. URLs used by image
-elements carry equivalent query parameters via `hoaRequestUrl`. Static assets and
-external URLs are not decorated. Invalid or conflicting context, obsolete callers,
-and mismatched logins are rejected visibly. These context markers are not
-permissions: existing authorization and path/write guards still apply.
+`X-HOA-Account`, and the active association when available. For a profile load
+or Directors request, `hoaFetch` can send the target `associationId` instead.
+Account-wide association lookup sets it to `null` to omit the association
+header, so losing access to one profile does not block switching. URLs used by
+image elements carry equivalent query parameters via `hoaRequestUrl`. Static
+assets and external URLs are not decorated. Invalid or conflicting context,
+obsolete callers, and mismatched logins are rejected visibly. These context
+markers are not permissions: existing authorization and path/write guards
+still apply.
 
 **Association access.** In normal mode, every request that names an association
 (`X-HOA-Association`, `hoa_assn`, `assn_ID`/`assn_id` in the query, form, or JSON
@@ -417,22 +424,44 @@ may also use an association no account has claimed yet, but only from the browse
 holding its random HttpOnly `hoa_guest_key` cookie; `.access.json` in the
 association folder stores only SHA-256 hashes of guest keys. Saving a new profile
 establishes the association for the guest or signed-in user. A guest who signs in
-while holding the key becomes its owner, and the guest key stops working. A profile
-saved before access control existed is claimed by the first signed-in user to open
-it; guests are asked to sign in. Denials return HTTP 403 JSON with
-`accessDenied: true`. The check fails closed: if the table is missing, requests
-naming an association are refused until `php migrate.php apply` is run. Author mode
-is not checked here; its test profiles live in authorfiles.
+on the original browser becomes its owner when they load or save the profile;
+other requests do not change ownership. Requests with stale workspace context or
+a mismatched account are rejected before the association check. Older profiles
+without an owner or guest key require [verified recovery](../docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/admin/Server_Deployment_Guide.md#when-an-older-profile-needs-verified-ownership).
+Denials return HTTP 403 JSON with `accessDenied: true`; lock contention returns
+HTTP 503 and is retryable. The check fails closed: if the table is missing, requests
+naming an association are refused until `php migrate.php apply` is run. This
+request check is not a storage permission. The expression processor checks the
+effective association ID before accessing normal-mode governing data or creating
+a generation report. Test Publish reads the selected author's test profile and
+governing inputs, not the normal profile with the same ID. Normal-mode generation
+traces cannot be written through Author Mode.
+
+Profile saves, ownership changes, and guest cleanup use the same per-association
+MySQL advisory lock. They recheck membership and guest credentials or activity
+under that lock before writing or deleting. Membership applies to the exact
+saved spelling of the association's folder.
+
+Account deletion takes the affected association locks in case-insensitive ID
+order, then locks the user row in the same transaction that checks for a
+remaining owner and deletes the account and its memberships. Adding a member
+locks the same user row and requires it to exist. If a membership was added
+outside the initial set of locks, deletion stops and can be retried.
 
 **Directors and invitations.** Signed-in users manage directors through
 `docs_factory/utilities/association_directors.php` (JSON POST: `mine`, `overview`,
 `invite`, `revoke`, `remove`, `make_owner`), surfaced in the profile page's Load
 Profile and Directors dialogs. Any director may invite another by e-mail; the
 single-use link expires after 14 days and only its SHA-256 hash is kept in the
-association's `.invites.json`. `pages/accept_invite.php` adds the signed-in user as
-a director when their account e-mail matches the invitation. Owners may remove
+association's `.invites.json`. Invitation changes hold the association lock
+from lookup through replacement of that file. Email is sent outside the lock;
+failed delivery withdraws only the token created for that attempt.
+`pages/accept_invite.php` adds the signed-in user as a director when their
+account e-mail matches the invitation. Owners may remove
 directors and make others owners; any director may leave; the last owner cannot be
-removed. Login `return_url` values are limited to paths on this site.
+removed. Sign-in, Cancel, and the Request Account link use the validated return
+path. Sign-in rejects non-local destinations and ASCII control characters
+before accepting a URL; valid same-host URLs are reduced to a path and query.
 
 **Association files on the web.** The root `.htaccess` routes every
 `/docs_factory/userfiles/` URL through `docs_factory/utilities/serve_userfile.php`,
@@ -444,6 +473,9 @@ changed for `cleanup_config['guest_profile_days']` (90 in production, 0 = keep
 elsewhere); guest use refreshes `.access.json` daily so opened profiles survive.
 Image-picker and upload path requests normalize the trailing base-URL slash so
 their endpoint URLs receive the same window-context headers as other requests.
+Cover rendering checks the owner of resolved `userfiles` sources before reading
+or copying them, in either mode. SVG rendering embeds resolved images and rejects
+links it cannot resolve; it does not fetch unknown images over the network.
 
 The editor's image toolbar also edits existing images: place the cursor inside
 an inline Markdown image, or immediately before or after it. The settings dialog

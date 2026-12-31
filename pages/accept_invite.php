@@ -11,17 +11,17 @@ $signedIn = hoaSignedInUid() !== null;
 $accepted = false;
 $error = '';
 
-if (!hoaValidAssociationID($assnId) || !preg_match('/^[a-f0-9]{64}$/D', $token)) {
-	$error = 'That invitation link is incomplete. Please open the link exactly as it appears in your e-mail.';
-} elseif (!in_array(hash('sha256', $token), array_column(hoaReadInvites($assnId), 'token_hash'), true)) {
-	$error = 'That invitation is not valid. It may have expired or already been used; ask a director to send a new one.';
-} elseif ($signedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
-	try {
+try {
+	if (!hoaValidAssociationID($assnId) || !preg_match('/^[a-f0-9]{64}$/D', $token)) {
+		$error = 'That invitation link is incomplete. Please open the link exactly as it appears in your e-mail.';
+	} elseif ($signedIn && $_SERVER['REQUEST_METHOD'] === 'POST') {
 		hoaAcceptInvite($assnId, $token, (string)($_SESSION['user_email'] ?? ''));
 		$accepted = true;
-	} catch (HoaAssociationAccessDenied | InvalidArgumentException $failure) {
-		$error = $failure->getMessage();
+	} elseif (!in_array(hash('sha256', $token), array_column(hoaReadInvites($assnId), 'token_hash'), true)) {
+		$error = 'That invitation is not valid. It may have expired or already been used; ask a director to send a new one.';
 	}
+} catch (HoaAssociationAccessDenied | InvalidArgumentException | HoaInvitationStorageException $failure) {
+	$error = $failure->getMessage();
 }
 $associationName = $error === '' ? hoaProfileName($assnId) : '';
 ?>

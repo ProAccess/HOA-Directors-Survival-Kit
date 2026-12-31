@@ -564,6 +564,36 @@ One of the member-file folders in `/srv/hoakit-data/` is missing. Don't create i
 hand — an empty folder would hide the real data. Send the message to your technical
 contact; the latest backup can restore it.
 
+### When an older profile needs verified ownership
+
+Some profiles were saved before the Kit tracked who owned them. Treat a request
+to recover one like a request to hand over the board's files. Confirm the
+requester's authority with a board contact you already trust. The Association ID
+and details anyone can look up are not proof.
+
+After verification, ask your technical contact to link the confirmed director's
+active account as the first owner. Record who approved access and how you
+verified it, but don't include private board documents in the support ticket.
+Ask the director to sign in and confirm they can load the profile. If the
+association already has an owner, have that owner invite the director instead.
+
+For the technical handoff: back up the database, pause workspace requests and
+guest cleanup, then confirm the exact on-disk Association ID has neither a
+membership row nor a guest access record. Use your database administration
+tools to add one row to `association_members` for the verified active user:
+use the exact `assn_id`, the user's `uid`, `role` set to `owner`, the approving
+administrator's `uid` as `added_by`, and the current Unix time as `added_at`.
+Do not overwrite membership or guest credentials. Verify the row before
+resuming service.
+
+### Before deleting an account
+
+Site Administration blocks deletion if the account is the only owner of any
+association. The message gives you the Association ID. Arrange for a verified
+director to become an owner through the association's **Directors** dialog, and
+confirm they can load the profile before trying the deletion again. Deleting an
+account removes its memberships, not the association's profile or documents.
+
 ## Not Yet Set Up (Know Before You Need It)
 
 - **The app currently runs on one server only.** If usage grows to the point that one

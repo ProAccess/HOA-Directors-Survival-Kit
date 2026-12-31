@@ -26,7 +26,7 @@ if ($user !== null && $_SERVER['REQUEST_METHOD'] === 'POST') {
 		$current = (string)($_POST['current_pw'] ?? '');
 		$pw1 = (string)($_POST['login_pw1'] ?? '');
 		$pw2 = (string)($_POST['login_pw2'] ?? '');
-		if (!hash_equals((string)$user['pw_hash'], genHash(password_input_for_hash($current), $user['login_email']))) {
+		if (!verifyPassword(password_input_for_hash($current), $user['login_email'], (string)$user['pw_hash'])) {
 			$errors['current'] = 'Your current password is not correct';
 		}
 		$errors = array_merge($errors, validate_new_password($pw1, $pw2, $min_password_length));

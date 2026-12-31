@@ -3,47 +3,20 @@ session_start();
 include_once("../docs_factory/config.php"); // Inlude globals;
 include_once("../docs_factory/utilities/secure.php"); // Inlude security functions;
 include_once("../docs_factory/utilities/turnstile.php"); // Turnstile verification helpers
+require_once("../docs_factory/utilities/return_navigation.php");
 include_once("../hoa_kit_db.php");
 require_once("../vendor/autoload.php");
 
 use HOAKit\Db;
 
-// Capture the return URL if provided
-$return_url = '';
-if (isset($_POST['return_url']) && !empty($_POST['return_url'])) {
-	$return_url = $_POST['return_url'];
-} elseif (isset($_GET['return_url'])) {
-	$return_url = $_GET['return_url'];
-} elseif (isset($_SERVER['HTTP_REFERER'])) {
-	// Use the referring page, but only if it's from the same domain
-	// and it's not the login or logout page
-	$referer = $_SERVER['HTTP_REFERER'];
-	$host = $_SERVER['HTTP_HOST'];
-	if (
-		strpos($referer, $host) !== false &&
-		!strpos($referer, 'login.php') &&
-		!strpos($referer, 'logout.php')
-	) {
-		$return_url = $referer;
-	}
+$requestedReturnUrl = !empty($_POST['return_url']) ? $_POST['return_url'] : ($_GET['return_url'] ?? null);
+$return_url = hoaLocalReturnPath($requestedReturnUrl ?? ($_SERVER['HTTP_REFERER'] ?? null), $_SERVER['HTTP_HOST'] ?? '');
+if ($requestedReturnUrl !== null && $requestedReturnUrl !== '' && $return_url === null) {
+	error_log('Login: rejected invalid return URL.');
 }
 
-// Additional safety: If return_url points to login.php or logout.php, clear it
-if (!empty($return_url) && (strpos($return_url, 'login.php') !== false || strpos($return_url, 'logout.php') !== false)) {
-	$return_url = '';
-}
-
-// Only return to pages on this site (an absolute same-host URL is reduced to its path), never to another site or a script URL.
-if ($return_url !== '') {
-	$returnParts = parse_url((string)$return_url);
-	if ($returnParts === false || isset($returnParts['scheme']) || isset($returnParts['host'])) {
-		$sameHost = $returnParts !== false && in_array($returnParts['scheme'] ?? '', ['http', 'https'], true)
-			&& strcasecmp($returnParts['host'] ?? '', (string)parse_url('//' . ($_SERVER['HTTP_HOST'] ?? ''), PHP_URL_HOST)) === 0;
-		$return_url = $sameHost ? ($returnParts['path'] ?? '/') . (isset($returnParts['query']) ? '?' . $returnParts['query'] : '') : '';
-	}
-	if (!str_starts_with($return_url, '/') || str_starts_with($return_url, '//') || str_contains($return_url, '\\')) {
-		$return_url = '';
-	}
+if ($return_url !== null && (str_contains($return_url, 'login.php') || str_contains($return_url, 'logout.php'))) {
+	$return_url = null;
 }
 
 $email = $login_pw = "";
@@ -113,8 +86,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 				error_log("LOGIN DEBUG: Query executed, rows found: " . $row_count);
 				$pw_hash = $row['pw_hash']; // Get password hash
 				error_log("LOGIN DEBUG: Password hash retrieved");
-				if (genHash($login_pw, $email) === $pw_hash) {	// If password is correct
+				if (verifyPassword($login_pw, (string)$row['login_email'], (string)$pw_hash)) {	// If password is correct
 					error_log("LOGIN DEBUG: Password correct!");
+					if (passwordHashNeedsUpgrade((string)$pw_hash)) {
+						try {
+							// The pw_hash condition keeps a concurrent password change from being overwritten.
+							Db::execute('UPDATE users SET pw_hash = ? WHERE uid = ? AND pw_hash = ?',
+								[hashPassword($login_pw), (int)$row['uid'], $pw_hash]);
+						} catch (\Throwable $e) {
+							error_log("LOGIN WARNING: Password hash upgrade failed: " . $e->getMessage());
+						}
+					}
 					if (!empty($row['is_suspended'])) {
 						error_log("LOGIN DEBUG: Account is suspended, blocking login");
 						$loginErr = "<span style='color:red'>This account has been suspended. Please contact an administrator.</span>";
@@ -153,8 +135,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 						if (!empty($return_url)) {
 							$redirect_url = $return_url;
 						} elseif (isset($_SESSION['intended_url'])) {
-							$redirect_url = $_SESSION['intended_url'];
+							$intendedUrl = hoaLocalReturnPath($_SESSION['intended_url']);
 							unset($_SESSION['intended_url']); // Clear it after use
+							if ($intendedUrl !== null) {
+								$redirect_url = $intendedUrl;
+							} else {
+								error_log('Login: rejected invalid session return URL.');
+							}
 						}
 						error_log("LOGIN DEBUG: Redirect URL: " . $redirect_url);
 						error_log("LOGIN DEBUG: Headers sent: " . (headers_sent() ? 'YES' : 'NO'));
@@ -246,23 +233,12 @@ function protect_input($data)
 		}
 
 		function requestAccount() { // Requesting new account
-			let eml = document.getElementById("email").value;
-			eml = (ValidateEmail(eml) === true ? "?mode=registration&email=" + eml : "?mode=registration");
-
-			// Extract the original return_url from current page if it exists
-			let urlParams = new URLSearchParams(window.location.search);
-			let originalReturnUrl = urlParams.get('return_url');
-
-			// If there's an original return_url, pass it along; otherwise use login.php as the return destination
-			let returnUrl = originalReturnUrl || '/pages/login.php';
-			let separator = eml.includes('?') ? '&' : '?';
-			eml += separator + "return_url=" + encodeURIComponent(returnUrl);
-
-			/* 			saveInfoDiv = document.getElementById('lastSavedSpan');
-						saveInfoDiv.innerHTML = lastSavedDate + ' ' + lastSavedTime;
-			 */
+			const email = document.getElementById('email').value;
+			const returnUrl = document.querySelector('#login input[name="return_url"]')?.value || '/pages/login.php';
+			const params = new URLSearchParams({ mode: 'registration', return_url: returnUrl });
+			if (ValidateEmail(email)) params.set('email', email);
 			sessionStorage.setItem("newaccount", true);
-			location.assign("/pages/edit_account_form.php" + eml); // Go here to request new account	
+			location.assign('/pages/edit_account_form.php?' + params);
 		}
 
 		function ValidateEmail(x) {

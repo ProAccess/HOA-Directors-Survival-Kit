@@ -4645,8 +4645,7 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
         let _readerDoctorData = {
             incidents: [],
             rules: [],
-            open_states: [],
-            github_configured: false
+            open_states: []
         };
         const _readerDoctorBusy = new Set();
 
@@ -4750,9 +4749,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
                         (busy ? '<i class="fa fa-spinner fa-spin"></i> Diagnosing…' : (d.at ? 'Diagnose again' : 'Diagnose') + ' <span class="badge badge-light">uses AI</span>') + '</button>' +
                         '<button type="button" class="btn btn-sm btn-outline-primary" ' + (busy ? 'disabled ' : '') + 'onclick="_readerDoctorPickHar(\'' + id + '\')">Diagnose with a HAR file</button>' +
                         '<button type="button" class="btn btn-sm btn-outline-secondary" onclick="_readerDoctorDownload(\'' + id + '\')" title="A report for a developer or a coding agent: what happened, the evidence, how to reproduce it, and the AI\'s analysis.">Download report</button>' +
-                        (_readerDoctorData.github_configured && (d.at || advisory) ? (incident.github_issue ?
-                            '<a class="btn btn-sm btn-outline-dark" href="' + escapeHtml(incident.github_issue) + '" target="_blank" rel="noopener">View GitHub issue</a>' :
-                            '<button type="button" class="btn btn-sm btn-outline-dark" onclick="_readerDoctorIssue(\'' + id + '\')" title="Opens an issue holding the report, labelled reader-bug. On GitHub it can be assigned to Copilot to write the fix.">Open a GitHub issue</button>') : '') +
                         (advisory ?
                             '<button type="button" class="btn btn-sm btn-link text-secondary" onclick="_readerDoctorDismiss(\'' + id + '\')" title="Close this without acting. It comes back only if it gets clearly worse.">Dismiss</button>' :
                             releaseAction) +
@@ -4917,20 +4913,6 @@ if ($ecVariableGroupsJson === false) $ecVariableGroupsJson = '[]';
             } catch (e) {
                 alert('The report could not be prepared: ' + (e && e.message ? e.message : String(e)));
             }
-        }
-
-        async function _readerDoctorIssue(id) {
-            if (!confirm('Open a GitHub issue with this report? It goes to the repository named in GITHUB_ISSUE_REPO.')) return;
-            try {
-                const r = await call('readerOpenIssue', {
-                    id
-                });
-                if (r.ok && r.url) window.open(r.url, '_blank', 'noopener');
-                else alert(r.error || 'The issue was not opened.');
-            } catch (e) {
-                alert('The issue was not opened: ' + (e && e.message ? e.message : String(e)));
-            }
-            await _readerDoctorLoad();
         }
 
         // Called by Process Selected Jurisdictions after each state's steps. Returns log parts.

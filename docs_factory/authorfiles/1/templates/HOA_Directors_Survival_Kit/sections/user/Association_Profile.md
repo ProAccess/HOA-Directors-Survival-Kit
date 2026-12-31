@@ -1,4 +1,4 @@
-## Your Association Profile
+## Creating your Association’s Profile
 
 Everything the Kit customizes — your association's name, its type, its officers, its finances, the rules in its governing documents — comes from one place: the profile you complete in **Create Profile**. Get the profile right, and every document you create from it starts out right. Correct a profile value later, and the correction carries into every document you create afterward.
 
@@ -21,10 +21,13 @@ At the top of the form is your **ASSOCIATION ID**. It shows *(Not yet determined
 The ID is how the app finds your profile and documents:
 
 - On the same computer, your profile loads automatically when you return.
-- On another computer or browser, sign in, select **Load Profile**, then select **Load** beside your association. You can also type your Association ID and select **Load Profile**. Loading requires an account, so nobody can open your profile just by guessing the ID.
+- On another computer or browser, sign in, select **Load Profile**, then select **Load** beside your association. You can also type your Association ID and select **Load Profile**. Loading requires an account, so nobody can open your profile just by guessing the ID. If the list is empty, your account isn't linked to any association yet. Open your profile on the browser where you started it and save it while signed in, or ask a fellow director to invite you.
 - Fellow directors or your manager work on the same profile from their own accounts once you invite them (see *Sharing the profile with fellow directors*). Everyone's saved changes go to the same profile, so agree who is editing what.
 
 Write the ID down and share it only with your board and manager.
+
+If you lose access to one association, select **Load Profile** to choose another
+you still belong to.
 
 ### Trying the Kit without an account
 
@@ -32,17 +35,19 @@ You may start and save a profile before creating an account. The profile is then
 
 A profile saved without an account and left unopened for 90 days is deleted.
 
+If the Kit says an older profile needs verified ownership, contact the site administrator. Give them the Association ID and be ready to confirm that your board has authorized you to manage the profile. Signing in alone doesn't link an older profile to your account.
+
 ### Sharing the profile with fellow directors
 
 Good governance rarely rests on one person's keyboard. Each director or manager who helps with the profile should have their own account. Shared passwords make it impossible to tell who changed what, and they linger after someone leaves the board.
 
 To invite someone:
 
-1. Sign in and select **Load Profile**.
+1. Sign in and select **Load Profile**. 
 2. Select **Directors…** beside your association.
 3. Type their e-mail address under *Invite a director by e-mail* and select **Send Invitation**.
 
-The invitation arrives by e-mail and works for 14 days. Your colleague signs in or creates an account, then selects **Accept Invitation**. After that, your association appears in their **Load Profile** list.
+The invitation arrives by e-mail and works for 14 days. Your colleague opens the link and signs in with the address you invited. If they choose **Request New Account** instead, they should register with that same address. The Kit returns them to the invitation so they can select **Accept Invitation**. After they accept, your association appears in their **Load Profile** list.
 
 The person who first saves the profile while signed in becomes its **Owner**. In the **Directors** dialog, owners can:
 
@@ -70,5 +75,8 @@ When a section is complete, select its **CHECK ENTRIES** button. If anything req
 When all five sections pass, the **Create Document...** button becomes available and you can move on to **Create Documents**.
 
 Select **Save Profile** (or press Ctrl+S, Cmd+S on a Mac) to save your profile the first time. After that, the app saves your changes automatically a few seconds after you stop typing, and the time next to **Save Profile** shows the latest save. One exception: if you change the association's formal name or street address, select **Save Profile** yourself. Those entries form your Association ID, so the app waits for you to confirm them rather than saving a half-typed name.
+
+If the Kit stops saving automatically because you lost access, loading a
+profile you can access starts automatic saving again.
 
 Select **Print Profile...** to open a printable copy of the form, including field help and your Association ID. It is a handy way to gather corrections from fellow directors before you create documents.

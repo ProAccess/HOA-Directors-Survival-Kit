@@ -20,7 +20,7 @@ if (hoaIsAuthorMode()) {
   exit;
 }
 try {
-  hoaAuthorizeAssociation($assn_ID);
+  hoaAuthorizeAssociation($assn_ID, claimGuest: true);
 } catch (HoaAssociationAccessDenied $denied) {
   hoaSendAssociationDenied($denied);
 }
