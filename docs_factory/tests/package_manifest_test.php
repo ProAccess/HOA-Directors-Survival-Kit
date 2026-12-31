@@ -62,6 +62,17 @@ foreach (['images-md', 'css-md'] as $folder) {
 require_once dirname(__DIR__) . '/utilities/catalog_submission.php';
 $catalog = file_get_contents(dirname(__DIR__) . '/utilities/catalog_submission.php');
 try {
+    $offloaded = packagePublishUnreadableFileMessage('cover/Art.jpg',
+        'hash_file(): Read of 8192 bytes failed with errno=11 Resource deadlock avoided', 'Darwin');
+    checkPackage(str_contains($offloaded, 'cover/Art.jpg') && str_contains($offloaded, 'stored only in iCloud'),
+        'offloaded iCloud package file names the file and explains how to download it');
+    checkPackage(!str_contains(packagePublishUnreadableFileMessage('cover/Art.jpg', 'Permission denied'), 'iCloud'),
+        'other unreadable package files omit the iCloud hint');
+    checkPackage(!str_contains(packagePublishUnreadableFileMessage('cover/Art.jpg',
+            'hash_file(): Read of 8192 bytes failed with errno=11 Resource temporarily unavailable', 'Darwin'), 'iCloud')
+        && !str_contains(packagePublishUnreadableFileMessage('cover/Art.jpg',
+            'hash_file(): Read of 8192 bytes failed with errno=11 Resource deadlock avoided', 'Linux'), 'iCloud'),
+        'errno 11 on Linux (EAGAIN) or without the macOS deadlock text omits the iCloud hint');
     $copySource = $root . '/copy-source-fixture';
     $copyDestination = $root . '/copy-destination-fixture';
     mkdir($copySource);

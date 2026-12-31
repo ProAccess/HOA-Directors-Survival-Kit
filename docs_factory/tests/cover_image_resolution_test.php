@@ -1,8 +1,9 @@
 <?php
 
 $root = dirname(__DIR__, 2);
+require_once $root . '/docs_factory/utilities/association_access.php';
 $source = file_get_contents($root . '/docs_factory/utilities/compose_cover.php');
-$start = strpos($source, 'function resolve_local_image(');
+$start = strpos($source, 'function resolve_cover_input_file(');
 $end = strpos($source, '// Helper: rewrite saved SVG background', $start);
 if ($start === false || $end === false) throw new RuntimeException('Cannot locate cover image helpers.');
 eval(substr($source, $start, $end - $start));
@@ -61,7 +62,26 @@ function runCoverImageCommand(array $command): string
 
 $dir = sys_get_temp_dir() . '/cover-photo-' . bin2hex(random_bytes(8));
 mkdir($dir);
+$workspace = $dir . '/WORKSPACE';
 try {
+    mkdir($workspace);
+    copy($photo, "$workspace/photo.jpg");
+    hoaUseAssociationStore([
+        'root' => $dir,
+        'ready' => fn(): bool => true,
+        'members' => fn(string $id): array => [['assn_id' => $id, 'uid' => 17, 'role' => 'owner']],
+    ]);
+    $selectWorkspaceImage = fn() => resolve_cover_input_file($workspace, "$workspace/photo.jpg", $dir);
+    $_SESSION = ['login' => true, 'uid' => 17];
+    checkCoverImage($selectWorkspaceImage() === realpath("$workspace/photo.jpg"), 'Members can select workspace artwork');
+    $_SESSION = ['login' => true, 'uid' => 18, 'is_author' => true, 'author_id' => 5];
+    try {
+        $selectWorkspaceImage();
+        throw new RuntimeException('Workspace artwork authorized a nonmember.');
+    } catch (HoaAssociationAccessDenied) {
+        checkCoverImage(true, 'Author privileges do not grant workspace artwork access');
+    }
+
     file_put_contents($dir . '/cover.svg', $embedded);
     runCoverImageCommand(['rsvg-convert', '-f', 'pdf', '--width', '612', '--height', '792',
         '-o', $dir . '/cover.pdf', $dir . '/cover.svg']);
@@ -70,8 +90,9 @@ try {
     checkCoverImage($foundImage && (int)$dimensions[1] >= 2400 && (int)$dimensions[2] >= 782,
         'Generated PDF contains the gazebo photo at full resolution');
 } finally {
-    foreach (['cover.svg', 'cover.pdf'] as $name) {
+    foreach (['cover.svg', 'cover.pdf', 'WORKSPACE/photo.jpg'] as $name) {
         if (is_file($dir . '/' . $name)) unlink($dir . '/' . $name);
     }
+    if (is_dir($workspace)) rmdir($workspace);
     rmdir($dir);
 }

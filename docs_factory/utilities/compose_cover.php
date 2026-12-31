@@ -6,6 +6,7 @@ session_start();
 header('Content-Type: application/json');
 
 require_once(__DIR__ . '/../config.php');
+require_once __DIR__ . '/association_access.php';
 require_once __DIR__ . '/publication_retirement.php';
 require_once __DIR__ . '/cover_pdf_svg.php';
 
@@ -44,6 +45,18 @@ $payloadAssnId = $payload['assn_id'] ?? null;
 if (!$isAuthorMode && !empty($payloadAssnId)) {
     $userId = $payloadAssnId;
 }
+
+try {
+if (!$isAuthorMode) {
+    $workspaceRoot = hoaRequireUserWorkspace((string)$userId);
+} else {
+    $workspaceRoot = rtrim($path_authorfiles, '/\\') . '/' . $authorId;
+}
+
+$resolveImage = static fn($href, ?string $relativeDir = null) => resolve_local_image($href,
+    $isAuthorMode, $authorId, $userId, $url_base, $authorfiles_segment, $userfiles_segment,
+    $path_authorfiles, $path_userfiles, $path_gendocs_abs, $path_cover_templates_global,
+    $url_cover_templates_global, $relativeDir);
 
 $templateSource = $payload['template_source'] ?? null; // shared|author|user
 $templateName = $payload['template_name'] ?? null;
@@ -103,7 +116,6 @@ if (!$templateSource || !$templateName) {
 
 // Resolve template path/url pairs safely (or use merged SVG when provided)
 $sourceDir = null;
-$sourceUrl = null;
 $templatePath = null;
 
 // Track which SVG should be used for vector-preserving PDF export (prefer localized temp when merged)
@@ -132,26 +144,9 @@ if ($mergedSvg) {
     error_log('[compose_cover] mergedSvg present; bgPhotoPathOrUrl=' . ($bgPhotoPathOrUrl ?: 'none'));
     // Use localized hrefs for rasterization, but preserve the original merged SVG for saving back to disk later
     $mergedSvgForRaster = localize_svg_image_hrefs($mergedSvg, function ($href) use (
-        $isAuthorMode,
-        $authorId,
-        $userId,
-        $url_base,
-        $authorfiles_segment,
-        $userfiles_segment,
-        $path_authorfiles,
-        $path_userfiles,
-        $path_gendocs_abs,
-        $path_cover_templates_global,
-        $url_cover_templates_global,
-        $bgPhotoPathOrUrl,
-        $outputDir,
-        $outputUrlBase
+        $resolveImage,
+        $bgPhotoPathOrUrl
     ) {
-        static $materializedPath = null;
-        static $materializedUrl = null;
-        static $materializedRel = null;
-
-        // If this href matches the background photo, materialize it into images-md and use that path
         $matchesBg = false;
         if ($bgPhotoPathOrUrl) {
             $cleanHref = $href;
@@ -162,20 +157,10 @@ if ($mergedSvg) {
             $matchesBg = ($cleanHref === $cleanBg) || (basename($cleanHref) === basename($cleanBg));
         }
 
-        if ($matchesBg && $outputDir && $outputUrlBase) {
-            if ($materializedPath === null && $materializedUrl === null) {
-                [$materializedPath, $materializedUrl, $materializedRel] = materialize_cover_photo($bgPhotoPathOrUrl, $outputDir, $outputUrlBase);
-            }
-            if ($materializedPath) {
-                error_log('[compose_cover] bg materialized for raster: href=' . $href . ' -> ' . $materializedPath);
-                return $materializedPath;
-            }
-        }
-
         // Early fallback: for relative hrefs inside merged SVG (e.g., ../images-md/*.jpg),
         // resolve using explicit background photo metadata from payload.
         if ($matchesBg && $bgPhotoPathOrUrl) {
-            $bgResolved = resolve_local_image($bgPhotoPathOrUrl, $isAuthorMode, $authorId, $userId, $url_base, $authorfiles_segment, $userfiles_segment, $path_authorfiles, $path_userfiles, $path_gendocs_abs, $path_cover_templates_global, $url_cover_templates_global);
+            $bgResolved = $resolveImage($bgPhotoPathOrUrl);
             if ($bgResolved && is_file($bgResolved)) {
                 error_log('[compose_cover] bg resolved from payload: href=' . $href . ' bg=' . $bgPhotoPathOrUrl . ' -> ' . $bgResolved);
                 return $bgResolved;
@@ -183,21 +168,10 @@ if ($mergedSvg) {
             error_log('[compose_cover] merged bg unresolved: href=' . $href . ' bg=' . $bgPhotoPathOrUrl);
         }
 
-        return resolve_local_image($href, $isAuthorMode, $authorId, $userId, $url_base, $authorfiles_segment, $userfiles_segment, $path_authorfiles, $path_userfiles, $path_gendocs_abs, $path_cover_templates_global, $url_cover_templates_global);
+        return $resolveImage($href);
     });
 
-    // Guard against null/empty localization results.
-    if (!is_string($mergedSvgForRaster) || trim($mergedSvgForRaster) === '') {
-        error_log('[compose_cover] warning: localized merged SVG was empty; falling back to original merged SVG');
-        $mergedSvgForRaster = (string) $mergedSvg;
-    }
-
-    if (trim($mergedSvgForRaster) === '') {
-        throw new Exception('Merged SVG raster content is empty after localization');
-    }
-
-    $tmpSvg = tempnam(sys_get_temp_dir(), 'cover_merged_') . '.svg';
-    file_put_contents($tmpSvg, $mergedSvgForRaster);
+    $tmpSvg = stage_cover_render_svg($mergedSvgForRaster);
     error_log('[compose_cover] mergedSvgForRaster localized: hasDataUri=' . (strpos($mergedSvgForRaster, 'data:image') !== false ? 'yes' : 'no') . ' tmpSvg=' . $tmpSvg);
     $templatePath = $tmpSvg;
     $templateExt = 'svg';
@@ -205,30 +179,20 @@ if ($mergedSvg) {
 } else {
     if ($templateSource === 'shared') {
         $sourceDir = rtrim($path_cover_templates_global, '/\\') . '/';
-        $sourceUrl = $url_cover_templates_global;
     } elseif ($templateSource === 'author' && $authorId) {
         $sourceDir = rtrim($path_authorfiles, '/\\') . '/' . $authorId . '/cover_templates/';
-        $sourceUrl = $url_base . $authorfiles_segment . $authorId . '/cover_templates/';
     } elseif ($templateSource === 'user' && $userId) {
-        $sourceDir = rtrim($path_userfiles, '/\\') . '/' . $userId . '/cover_templates/';
-        $sourceUrl = $url_base . $userfiles_segment . $userId . '/cover_templates/';
+        $sourceDir = hoaRequireUserWorkspace((string)$userId) . '/cover_templates/';
     } else {
         http_response_code(403);
         echo json_encode(['success' => false, 'error' => 'No template access context available']);
         exit;
     }
 
-    $templatePath = realpath($sourceDir . $templateName);
-    if (!$templatePath || !is_file($templatePath)) {
+    $templatePath = resolve_cover_input_file($sourceDir, $sourceDir . $templateName, $path_userfiles);
+    if (!$templatePath) {
         http_response_code(404);
         echo json_encode(['success' => false, 'error' => 'Template not found']);
-        exit;
-    }
-
-    // Ensure path is inside the expected directory
-    if (strpos($templatePath, realpath($sourceDir)) !== 0) {
-        http_response_code(403);
-        echo json_encode(['success' => false, 'error' => 'Template path is invalid']);
         exit;
     }
 
@@ -269,24 +233,24 @@ $coverUrlBase = null;
 $safePub = $publication ? basename($publication) : null;
 
 if ($safePub && $isAuthorMode && $authorId) {
-    $coverDir = rtrim($path_authorfiles, '/\\') . '/' . $authorId . '/' . $templates_area_segment . $safePub . '/cover/';
+    $coverDir = hoaWorkspaceChildPath($workspaceRoot, $templates_area_segment . $safePub . '/cover') . '/';
     $coverUrlBase = $url_base . $authorfiles_segment . $authorId . '/' . $templates_area_segment . rawurlencode($safePub) . '/cover/';
-    $outputDir = rtrim($path_authorfiles, '/\\') . '/' . $authorId . '/' . $templates_area_segment . $safePub . '/images-md/';
+    $outputDir = hoaWorkspaceChildPath($workspaceRoot, $templates_area_segment . $safePub . '/images-md') . '/';
     $outputUrlBase = $url_base . $authorfiles_segment . $authorId . '/' . $templates_area_segment . rawurlencode($safePub) . '/images-md/';
 } elseif ($safePub && !$isAuthorMode && $userId) {
-    $coverDir = rtrim($path_userfiles, '/\\') . '/' . $userId . '/' . $documents_area_segment . $safePub . '/cover/';
+    $coverDir = hoaWorkspaceChildPath($workspaceRoot, $documents_area_segment . $safePub . '/cover') . '/';
     $coverUrlBase = $url_base . $userfiles_segment . $userId . '/' . $documents_area_segment . rawurlencode($safePub) . '/cover/';
-    $outputDir = rtrim($path_userfiles, '/\\') . '/' . $userId . '/' . $documents_area_segment . $safePub . '/images-md/';
+    $outputDir = hoaWorkspaceChildPath($workspaceRoot, $documents_area_segment . $safePub . '/images-md') . '/';
     $outputUrlBase = $url_base . $userfiles_segment . $userId . '/' . $documents_area_segment . rawurlencode($safePub) . '/images-md/';
 }
 
 // Fallback to legacy root images-md if publication not provided or resolution failed
 if (!$outputDir || !$outputUrlBase) {
     if ($isAuthorMode && $authorId) {
-        $outputDir = rtrim($path_authorfiles, '/\\') . '/' . $authorId . '/images-md/';
+        $outputDir = hoaWorkspaceChildPath($workspaceRoot, 'images-md') . '/';
         $outputUrlBase = $url_base . $authorfiles_segment . $authorId . '/images-md/';
     } elseif (!$isAuthorMode && $userId) {
-        $outputDir = rtrim($path_userfiles, '/\\') . '/' . $userId . '/images-md/';
+        $outputDir = hoaWorkspaceChildPath($workspaceRoot, 'images-md') . '/';
         $outputUrlBase = $url_base . $userfiles_segment . $userId . '/images-md/';
     } else {
         http_response_code(403);
@@ -304,6 +268,41 @@ foreach ($dirsToEnsure as $dirToMake) {
         echo json_encode(['success' => false, 'error' => 'Unable to create output folder: ' . $dirToMake]);
         exit;
     }
+}
+} catch (HoaAssociationAccessDenied $denied) {
+    hoaSendAssociationDenied($denied);
+} catch (InvalidArgumentException $error) {
+    coverInvalidInput($error);
+} catch (RuntimeException $error) {
+    error_log('[compose_cover] ' . $error->getMessage());
+    http_response_code(500);
+    echo json_encode(['success' => false, 'error' => 'Unable to prepare the cover for rendering.']);
+    exit;
+}
+
+function coverInvalidInput(InvalidArgumentException $error): never
+{
+    error_log('[compose_cover] ' . $error->getMessage());
+    http_response_code(400);
+    echo json_encode(['success' => false, 'error' => $error->getMessage()]);
+    exit;
+}
+
+function stage_cover_render_svg(string $svg): string
+{
+    $path = tempnam(sys_get_temp_dir(), 'cover_render_');
+    if ($path === false) {
+        throw new RuntimeException('Unable to stage the cover SVG.');
+    }
+    register_shutdown_function(static function () use ($path): void {
+        if (is_file($path) && !unlink($path)) {
+            error_log('[compose_cover] Cannot remove temporary SVG: ' . $path);
+        }
+    });
+    if (file_put_contents($path, $svg) !== strlen($svg)) {
+        throw new RuntimeException('Unable to write the staged cover SVG.');
+    }
+    return $path;
 }
 
 // Locate rsvg-convert if available for vector-preserving PDF export
@@ -427,10 +426,34 @@ function resolve_font_path($font)
     return null;
 }
 
-// Helper: resolve an image path for overlays, constrained to current user/author cover_templates and images-md
-function resolve_local_image($pathOrUrl, $isAuthorMode, $authorId, $userId, $url_base, $authorfiles_segment, $userfiles_segment, $path_authorfiles, $path_userfiles, $path_gendocs_abs, $path_cover_templates_global, $url_cover_templates_global)
+function resolve_cover_input_file(string $root, string $candidate, string $userfilesRoot): ?string
 {
-    if (!$pathOrUrl) return null;
+    $realRoot = realpath($root);
+    $resolved = realpath($candidate);
+    if ($realRoot === false || $resolved === false) {
+        return null;
+    }
+    if (!str_starts_with($resolved, $realRoot . DIRECTORY_SEPARATOR)) {
+        throw new HoaAssociationAccessDenied('The cover file is outside the selected source folder.');
+    }
+    $userRoot = realpath($userfilesRoot);
+    if ($userRoot !== false && str_starts_with($resolved, $userRoot . DIRECTORY_SEPARATOR)) {
+        $segments = explode(DIRECTORY_SEPARATOR, substr($resolved, strlen($userRoot) + 1));
+        $owner = array_shift($segments);
+        foreach ($segments as $segment) {
+            if ($segment[0] === '.') {
+                throw new HoaAssociationAccessDenied('Private workspace metadata cannot be used in a cover.');
+            }
+        }
+        hoaRequireUserWorkspace($owner);
+    }
+    return is_file($resolved) ? $resolved : null;
+}
+
+// Helper: resolve an image path for overlays before handing it to the renderer.
+function resolve_local_image($pathOrUrl, $isAuthorMode, $authorId, $userId, $url_base, $authorfiles_segment, $userfiles_segment, $path_authorfiles, $path_userfiles, $path_gendocs_abs, $path_cover_templates_global, $url_cover_templates_global, ?string $relativeDir = null)
+{
+    if (!is_string($pathOrUrl) || $pathOrUrl === '') return null;
 
     // Decode XML/HTML entities from SVG attrs (e.g., &amp; in query strings)
     // so parse_url/parse_str can detect path=... parameters.
@@ -440,7 +463,7 @@ function resolve_local_image($pathOrUrl, $isAuthorMode, $authorId, $userId, $url
     $parsed = parse_url($pathOrUrl);
     if (!empty($parsed['query'])) {
         parse_str($parsed['query'], $qs);
-        if (!empty($qs['path'])) {
+        if (isset($qs['path']) && is_string($qs['path']) && $qs['path'] !== '') {
             $pathOrUrl = $qs['path'];
         }
     }
@@ -452,6 +475,8 @@ function resolve_local_image($pathOrUrl, $isAuthorMode, $authorId, $userId, $url
         if (!empty($u['path'])) {
             $pathOrUrl = rawurldecode($u['path']);
         }
+    } elseif (parse_url($pathOrUrl, PHP_URL_SCHEME) !== null || str_starts_with($pathOrUrl, '//')) {
+        throw new HoaAssociationAccessDenied('Use an image stored with your cover or in the workspace.');
     }
 
     // Normalize leading slash paths (e.g. /docs_factory/...).
@@ -466,38 +491,53 @@ function resolve_local_image($pathOrUrl, $isAuthorMode, $authorId, $userId, $url
     // authorfiles
     if (strpos($normPath, 'authorfiles/') === 0 && $path_authorfiles) {
         $candidate = rtrim($path_authorfiles, '/\\') . '/' . substr($normPath, strlen('authorfiles/'));
-        if (is_file($candidate)) return $candidate;
+        return resolve_cover_input_file($path_authorfiles, $candidate, $path_userfiles);
     }
     // userfiles
     if (strpos($normPath, 'userfiles/') === 0 && $path_userfiles) {
-        $candidate = rtrim($path_userfiles, '/\\') . '/' . substr($normPath, strlen('userfiles/'));
-        if (is_file($candidate)) return $candidate;
+        $relative = substr($normPath, strlen('userfiles/'));
+        [$owner] = explode('/', $relative, 2);
+        $root = hoaRequireUserWorkspace($owner);
+        return resolve_cover_input_file($root, rtrim($path_userfiles, '/\\') . '/' . $relative, $path_userfiles);
     }
     // publications cover templates (global)
     if (strpos($normPath, 'publications/cover_templates/') === 0 && $path_cover_templates_global) {
         $candidate = rtrim($path_cover_templates_global, '/\\') . '/' . substr($normPath, strlen('publications/cover_templates/'));
-        if (is_file($candidate)) return $candidate;
+        return resolve_cover_input_file($path_cover_templates_global, $candidate, $path_userfiles);
+    }
+
+    $workspaceRoot = $isAuthorMode && $authorId ? rtrim($path_authorfiles, '/\\') . '/' . $authorId
+        : (!$isAuthorMode && $userId ? rtrim($path_userfiles, '/\\') . '/' . $userId : null);
+    if ($relativeDir !== null) {
+        foreach (array_filter([$workspaceRoot, $path_cover_templates_global, $path_authorfiles]) as $root) {
+            $base = realpath($root);
+            if ($base !== false && ($relativeDir === $base || str_starts_with($relativeDir, $base . DIRECTORY_SEPARATOR))) {
+                $candidate = resolve_cover_input_file($root, $relativeDir . '/' . $pathOrUrl, $path_userfiles);
+                if ($candidate !== null) return $candidate;
+                break;
+            }
+        }
     }
     // Author-mode publication-relative path (templates/...)
     if ($isAuthorMode && $authorId && strpos($normPath, 'templates/') === 0 && $path_authorfiles) {
         $candidate = rtrim($path_authorfiles, '/\\') . '/' . $authorId . '/' . $normPath;
-        if (is_file($candidate)) return $candidate;
+        if (($resolved = resolve_cover_input_file($workspaceRoot, $candidate, $path_userfiles)) !== null) return $resolved;
     }
     // Author-mode publication-relative path without templates/ prefix
     // e.g., Directors_Handbook/images-md/meadow.jpg
     if ($isAuthorMode && $authorId && strpos($normPath, 'templates/') !== 0 && strpos($normPath, 'documents/') !== 0 && $path_authorfiles) {
         $candidate = rtrim($path_authorfiles, '/\\') . '/' . $authorId . '/templates/' . $normPath;
-        if (is_file($candidate)) return $candidate;
+        if (($resolved = resolve_cover_input_file($workspaceRoot, $candidate, $path_userfiles)) !== null) return $resolved;
     }
     // User-mode publication-relative path (documents/...)
     if (!$isAuthorMode && $userId && strpos($normPath, 'documents/') === 0 && $path_userfiles) {
         $candidate = rtrim($path_userfiles, '/\\') . '/' . $userId . '/' . $normPath;
-        if (is_file($candidate)) return $candidate;
+        if (($resolved = resolve_cover_input_file($workspaceRoot, $candidate, $path_userfiles)) !== null) return $resolved;
     }
     // User-mode publication-relative path without documents/ prefix
     if (!$isAuthorMode && $userId && strpos($normPath, 'templates/') !== 0 && strpos($normPath, 'documents/') !== 0 && $path_userfiles) {
         $candidate = rtrim($path_userfiles, '/\\') . '/' . $userId . '/documents/' . $normPath;
-        if (is_file($candidate)) return $candidate;
+        if (($resolved = resolve_cover_input_file($workspaceRoot, $candidate, $path_userfiles)) !== null) return $resolved;
     }
 
     $candidates = [];
@@ -532,16 +572,12 @@ function resolve_local_image($pathOrUrl, $isAuthorMode, $authorId, $userId, $url
         $url = $c['url'];
         // URL match
         if (strpos($pathOrUrl, $url) === 0) {
-            $local = realpath($dir . str_replace($url, '', $pathOrUrl));
-            if ($local && strpos($local, realpath($dir)) === 0 && is_file($local)) {
-                return $local;
-            }
+            $local = resolve_cover_input_file($dir, $dir . substr($pathOrUrl, strlen($url)), $path_userfiles);
+            if ($local !== null) return $local;
         }
         // Relative match
-        $local = realpath($dir . $pathOrUrl);
-        if ($local && strpos($local, realpath($dir)) === 0 && is_file($local)) {
-            return $local;
-        }
+        $local = resolve_cover_input_file($dir, $dir . $pathOrUrl, $path_userfiles);
+        if ($local !== null) return $local;
     }
     return null;
 }
@@ -551,57 +587,46 @@ function localize_svg_image_hrefs($svgString, callable $resolver)
 {
     if (!$svgString) return $svgString;
 
-    // DOM load gives us safer attribute editing than regex for mixed namespaces
     $prevUse = libxml_use_internal_errors(true);
-    $doc = new DOMDocument();
-    $doc->preserveWhiteSpace = true;
-    $doc->formatOutput = false;
-    if (!$doc->loadXML($svgString)) {
-        libxml_clear_errors();
-        libxml_use_internal_errors($prevUse);
-        return $svgString;
-    }
-
-    $xpath = new DOMXPath($doc);
-    $xpath->registerNamespace('svg', 'http://www.w3.org/2000/svg');
-    $xpath->registerNamespace('xlink', 'http://www.w3.org/1999/xlink');
-    $images = $xpath->query('//svg:image');
-
-    foreach ($images as $img) {
-        $href = $img->getAttribute('href');
-        if (!$href) {
-            $href = $img->getAttribute('xlink:href');
+    try {
+        $doc = new DOMDocument();
+        $doc->preserveWhiteSpace = true;
+        $doc->formatOutput = false;
+        if (!$doc->loadXML($svgString, LIBXML_NONET) || $doc->doctype !== null) {
+            throw new InvalidArgumentException('Unable to read the cover SVG.');
         }
-        if (!$href) continue;
 
-        $localPath = $resolver($href);
-        if (!$localPath) continue;
+        $xpath = new DOMXPath($doc);
+        $xpath->registerNamespace('svg', 'http://www.w3.org/2000/svg');
+        $xlink = 'http://www.w3.org/1999/xlink';
+        foreach ($xpath->query('//svg:image') as $img) {
+            $href = $img->getAttribute('href') ?: $img->getAttributeNS($xlink, 'href');
+            if (!$href) continue;
 
-        $replacement = null;
-        // Prefer inlining to avoid delegate/network/policy issues during rasterization
-        if (is_file($localPath) && is_readable($localPath) && filesize($localPath) > 0) {
-            $mime = mime_content_type($localPath) ?: 'image/png';
-            $data = @file_get_contents($localPath);
-            if ($data !== false && $data !== '') {
+            if (str_starts_with($href, '#') || stripos($href, 'data:image/') === 0) {
+                $replacement = $href;
+            } else {
+                $localPath = $resolver($href);
+                $mime = $localPath !== null ? mime_content_type($localPath) : false;
+                $data = is_string($mime) && str_starts_with($mime, 'image/') ? file_get_contents($localPath) : false;
+                if ($data === false || $data === '') {
+                    throw new InvalidArgumentException('A linked cover image is unavailable. Select it from the workspace or embed it in the SVG.');
+                }
                 $replacement = 'data:' . $mime . ';base64,' . base64_encode($data);
             }
+            $img->setAttribute('href', $replacement);
+            $img->setAttributeNS($xlink, 'xlink:href', $replacement);
         }
 
-        if (!$replacement) {
-            // Fallback to file:// so librsvg/Imagick can load without network access; encode spaces to avoid parse errors
-            $replacement = (stripos($localPath, 'file://') === 0)
-                ? $localPath
-                : 'file://' . str_replace(' ', '%20', $localPath);
+        $out = $doc->saveXML();
+        if ($out === false) {
+            throw new RuntimeException('Unable to serialize the localized cover SVG.');
         }
-
-        $img->setAttribute('href', $replacement);
-        $img->setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', $replacement);
+        return $out;
+    } finally {
+        libxml_clear_errors();
+        libxml_use_internal_errors($prevUse);
     }
-
-    $out = $doc->saveXML();
-    libxml_clear_errors();
-    libxml_use_internal_errors($prevUse);
-    return $out ?: $svgString;
 }
 
 // Helper: rewrite saved SVG background image hrefs safely (without cascading string replacements)
@@ -695,9 +720,13 @@ function wrap_text_to_width($image, $draw, $text, $maxWidth)
 }
 
 // Helper: copy a photo into the publication images-md folder and return [localPath, servedUrl, relativePath]
-function materialize_cover_photo($pathOrUrl, $outputDir, $outputUrlBase)
+function materialize_cover_photo($pathOrUrl, $outputDir, $outputUrlBase, callable $resolveImage)
 {
-    if (!$pathOrUrl || !$outputDir || !$outputUrlBase) return [null, null];
+    if (!$pathOrUrl || !$outputDir || !$outputUrlBase) return [null, null, null];
+    if (is_string($pathOrUrl) && stripos($pathOrUrl, 'data:image/') === 0) return [null, null, null];
+
+    global $path_authorfiles;
+    $srcPath = $resolveImage($pathOrUrl);
 
     $normalizePhotoBasename = function ($raw) {
         $name = (string)$raw;
@@ -714,10 +743,12 @@ function materialize_cover_photo($pathOrUrl, $outputDir, $outputUrlBase)
         return $name;
     };
 
-    $baseName = basename(parse_url($pathOrUrl, PHP_URL_PATH) ?: $pathOrUrl);
+    $baseName = basename($srcPath ?? (parse_url($pathOrUrl, PHP_URL_PATH) ?: $pathOrUrl));
     $baseName = $normalizePhotoBasename($baseName);
-    if (!$baseName) return [null, null];
-    $destPath = rtrim($outputDir, '/\\') . '/' . $baseName;
+    if (!$baseName || basename($baseName) !== $baseName) {
+        throw new InvalidArgumentException('The cover photo filename is invalid.');
+    }
+    $destPath = hoaWorkspaceChildPath($outputDir, $baseName);
     $destUrl = $outputUrlBase . rawurlencode($baseName);
     $destRel = null;
 
@@ -731,7 +762,7 @@ function materialize_cover_photo($pathOrUrl, $outputDir, $outputUrlBase)
         rtrim($outputDir, '/\\') . '/' . $encodedTwice,
     ];
     foreach ($existingVariants as $existingPath) {
-        if (is_file($existingPath) && filesize($existingPath) > 0) {
+        if (!is_link($existingPath) && is_file($existingPath) && filesize($existingPath) > 0) {
             $existingBase = basename($existingPath);
             $destPath = $existingPath;
             $destUrl = $outputUrlBase . rawurlencode($existingBase);
@@ -755,62 +786,14 @@ function materialize_cover_photo($pathOrUrl, $outputDir, $outputUrlBase)
         return [$destPath, $destUrl, $destRel];
     }
 
-    // Try to resolve a readable source on disk
-    global $isAuthorMode, $authorId, $userId, $url_base, $authorfiles_segment, $userfiles_segment, $path_authorfiles, $path_userfiles, $path_gendocs_abs, $path_cover_templates_global, $url_cover_templates_global;
     guardCatalogWritePaths([$destPath], $path_authorfiles);
-    $srcPath = resolve_local_image($pathOrUrl, $isAuthorMode, $authorId, $userId, $url_base, $authorfiles_segment, $userfiles_segment, $path_authorfiles, $path_userfiles, $path_gendocs_abs, $path_cover_templates_global, $url_cover_templates_global);
-    // Additional mapping: if path is a cover_templates URL or file_utils query, derive directly
-    if (!$srcPath) {
-        $candidate = null;
-        if (strpos($pathOrUrl, 'cover_templates/') !== false) {
-            $candidate = rtrim($path_cover_templates_global ?? '', '/\\') . '/' . $baseName;
-        } else {
-            // If file_functions.php?path=... provided, extract that path
-            $parts = parse_url($pathOrUrl);
-            if (!empty($parts['query'])) {
-                parse_str($parts['query'], $q);
-                if (!empty($q['path'])) {
-                    $cleanPath = ltrim($q['path'], '/');
-                    // Map docs_factory/publications/cover_templates/... directly
-                    if (strpos($cleanPath, 'publications/cover_templates/') !== false) {
-                        $candidate = rtrim($path_cover_templates_global ?? '', '/\\') . '/' . basename($cleanPath);
-                    }
-                }
-            }
-        }
-        if ($candidate && is_file($candidate)) {
-            $srcPath = $candidate;
-        }
+    if ($srcPath === null) {
+        throw new InvalidArgumentException('The selected cover photo could not be found in the workspace or shared cover library.');
     }
-
-    if ($srcPath && is_file($srcPath)) {
-        if (@copy($srcPath, $destPath)) {
-            return [$destPath, $destUrl, $destRel];
-        }
+    if (!copy($srcPath, $destPath)) {
+        throw new RuntimeException('Unable to copy the selected cover photo.');
     }
-
-    // As a fallback, download to temp then copy
-    if (preg_match('#^https?://#i', $pathOrUrl)) {
-        $tmp = tempnam(sys_get_temp_dir(), 'cover_photo_dl_');
-        $ctx = stream_context_create([
-            'ssl' => [
-                'verify_peer' => false,
-                'verify_peer_name' => false
-            ]
-        ]);
-        $data = @file_get_contents($pathOrUrl, false, $ctx);
-        if ($data !== false && $data !== '') {
-            file_put_contents($tmp, $data);
-            if (@copy($tmp, $destPath)) {
-                @unlink($tmp);
-                return [$destPath, $destUrl, $destRel];
-            }
-            @unlink($tmp);
-        }
-        @unlink($tmp);
-    }
-
-    return [null, null, null];
+    return [$destPath, $destUrl, $destRel];
 }
 
 // Helper: build a filesystem-relative href from one directory to a file path (for SVG image href)
@@ -872,9 +855,12 @@ try {
     // If SVG, try direct rsvg-convert first to avoid ImageMagick delegate issues
     $img = null;
     if ($templateExt === 'svg') {
-        // Even for template SVGs, prefer the already localized temp path if set
         if ($pdfSvgSourcePath === null) {
-            $pdfSvgSourcePath = $templatePath;
+            $svg = file_get_contents($templatePath);
+            if ($svg === false) throw new RuntimeException('Unable to read the cover template.');
+            $templateDir = dirname($templatePath);
+            $localized = localize_svg_image_hrefs($svg, fn($href) => $resolveImage($href, $templateDir));
+            $templatePath = $pdfSvgSourcePath = stage_cover_render_svg($localized);
         }
         $rsvgBin = trim((string) @shell_exec('command -v rsvg-convert 2>/dev/null'));
         $fallbackBins = [
@@ -1132,20 +1118,7 @@ try {
                 continue;
             }
         } elseif ($type === 'image') {
-            $imgPath = resolve_local_image(
-                $el['imagePath'] ?? null,
-                $isAuthorMode,
-                $authorId,
-                $userId,
-                $url_base,
-                $authorfiles_segment,
-                $userfiles_segment,
-                $path_authorfiles,
-                $path_userfiles,
-                $path_gendocs_abs,
-                $path_cover_templates_global,
-                $url_cover_templates_global
-            );
+            $imgPath = $resolveImage($el['imagePath'] ?? null);
             if (!$imgPath) continue;
             if ($width <= 0 || $height <= 0) continue;
             try {
@@ -1379,7 +1352,7 @@ try {
     $photoLocalPath = null;
     $photoRelativePath = null;
     if ($bgPhotoPathOrUrl && $outputDir && $outputUrlBase) {
-        [$photoLocalPath, $photoServedUrl, $photoRelativePath] = materialize_cover_photo($bgPhotoPathOrUrl, $outputDir, $outputUrlBase);
+        [$photoLocalPath, $photoServedUrl, $photoRelativePath] = materialize_cover_photo($bgPhotoPathOrUrl, $outputDir, $outputUrlBase, $resolveImage);
     }
     $svgUrl = null;
     $svgPath = null;
@@ -1442,31 +1415,11 @@ try {
     // Prefer the final saved SVG in /cover/ so PDF generation uses the same resolved hrefs as downloads.
     $pdfSourceForVector = $svgPath ?: $pdfSvgSourcePath;
     $pdfTempLocalizedSvg = null;
-    if ($pdfSourceForVector && is_file($pdfSourceForVector) && strtolower(pathinfo($pdfSourceForVector, PATHINFO_EXTENSION)) === 'svg') {
+    if ($svgPath && is_file($svgPath)) {
         $svgSrcRaw = @file_get_contents($pdfSourceForVector);
         if ($svgSrcRaw !== false && $svgSrcRaw !== '') {
-            $svgSrcDir = dirname($pdfSourceForVector);
-            $svgLocalizedForPdf = localize_svg_image_hrefs($svgSrcRaw, function ($href) use (
-                $svgSrcDir,
-                $isAuthorMode,
-                $authorId,
-                $userId,
-                $url_base,
-                $authorfiles_segment,
-                $userfiles_segment,
-                $path_authorfiles,
-                $path_userfiles,
-                $path_gendocs_abs,
-                $path_cover_templates_global,
-                $url_cover_templates_global
-            ) {
-                if (!$href || stripos($href, 'data:') === 0) return null;
-                $localCandidate = realpath(rtrim($svgSrcDir, '/\\') . '/' . ltrim($href, '/'));
-                if ($localCandidate && is_file($localCandidate)) {
-                    return $localCandidate;
-                }
-                return resolve_local_image($href, $isAuthorMode, $authorId, $userId, $url_base, $authorfiles_segment, $userfiles_segment, $path_authorfiles, $path_userfiles, $path_gendocs_abs, $path_cover_templates_global, $url_cover_templates_global);
-            });
+            $svgSrcDir = realpath(dirname($pdfSourceForVector)) ?: dirname($pdfSourceForVector);
+            $svgLocalizedForPdf = localize_svg_image_hrefs($svgSrcRaw, fn($href) => $resolveImage($href, $svgSrcDir));
 
             if ($svgLocalizedForPdf && $svgLocalizedForPdf !== $svgSrcRaw) {
                 $pdfTempLocalizedSvg = tempnam(sys_get_temp_dir(), 'cover_pdf_svg_');
@@ -1557,6 +1510,10 @@ try {
         'can_write_global' => $canWriteGlobal
     ]);
     exit;
+} catch (HoaAssociationAccessDenied $denied) {
+    hoaSendAssociationDenied($denied);
+} catch (InvalidArgumentException $error) {
+    coverInvalidInput($error);
 } catch (Exception $e) {
     error_log('[compose_cover] exception: ' . $e->getMessage());
 
@@ -1566,7 +1523,7 @@ try {
     $canFallbackRaster = $mergedSvg &&
         stripos($errMsg, 'empty imagick object') !== false &&
         !empty($templatePath) && is_file($templatePath) &&
-        strtolower((string) pathinfo($templatePath, PATHINFO_EXTENSION)) === 'svg';
+        $templateExt === 'svg';
 
     if ($canFallbackRaster) {
         try {

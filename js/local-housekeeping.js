@@ -28,7 +28,12 @@
             try {
                 const status = await request('status');
                 const failed = !status.running && status.lastExit !== null && status.lastExit !== 0;
-                if (!status.needsRepair && !failed) return;
+                // A failed run with a healthy schedule retries itself at the next noon or login.
+                if (failed && !status.needsRepair) {
+                    console.warn('Local housekeeping: the last run failed; see ~/Library/Logs/HOAKit/housekeeping-error.log. It retries at noon and at the next login.');
+                    return;
+                }
+                if (!status.needsRepair) return;
                 await waitForDialog();
                 if (window.HOA_WORKSPACE_BOOTSTRAP?.mode !== 'author') return;
                 showDialog({

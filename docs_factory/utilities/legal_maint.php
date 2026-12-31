@@ -12573,7 +12573,7 @@ switch ($action) {
                 if ($displayDiagnosis !== null) $incident['display_diagnosis'] = $displayDiagnosis;
                 return $incident;
             }, $incidents);
-            jsonExit(['ok' => true, 'incidents' => array_slice($incidents, 0, 40), 'rules' => $rules, 'open_states' => READER_INCIDENT_OPEN_STATES, 'github_configured' => readerGithubConfigured()]);
+            jsonExit(['ok' => true, 'incidents' => array_slice($incidents, 0, 40), 'rules' => $rules, 'open_states' => READER_INCIDENT_OPEN_STATES]);
         }
 
     case 'readerDiagnose': {
@@ -12639,13 +12639,6 @@ switch ($action) {
             $incident = readerIncidentsLoad()[$id] ?? null;
             if (!is_array($incident)) jsonExit(['ok' => false, 'error' => 'No such incident.'], 404);
             jsonExit(['ok' => true, 'markdown' => readerDeveloperReportMarkdown($incident), 'filename' => 'reader-problem-' . str_replace('/', '-', (string)$incident['jurisdiction']) . '-' . $incident['host'] . '.md']);
-        }
-
-    case 'readerOpenIssue': {
-            requireLegalMaint();
-            requireSystemLegalMaint();
-            $id = preg_replace('/[^a-f0-9]/', '', (string)($params['id'] ?? ''));
-            jsonExit(readerOpenGithubIssue($id));
         }
 
     // ── BATCH SPENDING LIMIT ($max_batch_dollar_limit, config.php) ──────────

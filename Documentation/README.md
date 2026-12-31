@@ -133,16 +133,19 @@ The local macOS development machine uses
 and when the agent loads at login. It runs MAMP PHP in the project directory with
 `APP_ENV=development`; output and errors go to
 `~/Library/Logs/HOAKit/housekeeping.log` and `housekeeping-error.log`.
-The user must be logged in, and MAMP's database must be available for a complete
-run. Update the agent's paths when moving the checkout or upgrading MAMP PHP.
+The user must be logged in. Each run first waits up to 10 minutes for MAMP's
+database, which may still be starting when the agent loads at login, and fails if
+it never becomes available. Update the agent's paths when moving the checkout or upgrading MAMP PHP.
 Local private retirement storage is configured in `.env` and the agent as
 `~/Library/Application Support/HOAKit/retirements`, outside the website with
 directory permissions `0700`.
 
 On macOS in `APP_ENV=development`, an administrator opening an Author Mode
 window is prompted
-when the schedule is missing, its PHP/checkout paths are stale, protected storage
-is missing, or the last run failed. **Not now** makes no changes.
+when the schedule is missing, its PHP/checkout paths are stale, or protected storage
+is missing. A failed last run alone is not prompted, because the healthy schedule
+retries at noon and at the next login; it is noted in the browser console with the
+error log location. **Not now** makes no changes.
 Normal Mode never shows this developer housekeeping prompt, even for an administrator.
 **Install and verify** recreates protected storage and the daily noon LaunchAgent,
 then waits up to two minutes for the first run to exit successfully. Failures are
@@ -417,12 +420,23 @@ may also use an association no account has claimed yet, but only from the browse
 holding its random HttpOnly `hoa_guest_key` cookie; `.access.json` in the
 association folder stores only SHA-256 hashes of guest keys. Saving a new profile
 establishes the association for the guest or signed-in user. A guest who signs in
-while holding the key becomes its owner, and the guest key stops working. A profile
-saved before access control existed is claimed by the first signed-in user to open
-it; guests are asked to sign in. Denials return HTTP 403 JSON with
-`accessDenied: true`. The check fails closed: if the table is missing, requests
-naming an association are refused until `php migrate.php apply` is run. Author mode
-is not checked here; its test profiles live in authorfiles.
+on the original browser becomes its owner when they load or save the profile;
+other requests do not change ownership. Requests with stale workspace context or
+a mismatched account are rejected before the association check. Older profiles
+without an owner or guest key require [verified recovery](../docs_factory/authorfiles/1/templates/HOA_Directors_Survival_Kit/sections/admin/Server_Deployment_Guide.md#when-an-older-profile-needs-verified-ownership).
+Denials return HTTP 403 JSON with `accessDenied: true`; lock contention returns
+HTTP 503 and is retryable. The check fails closed: if the table is missing, requests
+naming an association are refused until `php migrate.php apply` is run. This
+request check is not a storage permission. The expression processor checks the
+effective association ID before accessing normal-mode governing data or creating
+a generation report. Test Publish reads the selected author's test profile and
+governing inputs, not the normal profile with the same ID. Normal-mode generation
+traces cannot be written through Author Mode.
+
+Profile saves, ownership changes, and guest cleanup use the same per-association
+MySQL advisory lock. They recheck membership and guest credentials or activity
+under that lock before writing or deleting. Membership applies to the exact
+saved spelling of the association's folder.
 
 **Directors and invitations.** Signed-in users manage directors through
 `docs_factory/utilities/association_directors.php` (JSON POST: `mine`, `overview`,
@@ -444,6 +458,9 @@ changed for `cleanup_config['guest_profile_days']` (90 in production, 0 = keep
 elsewhere); guest use refreshes `.access.json` daily so opened profiles survive.
 Image-picker and upload path requests normalize the trailing base-URL slash so
 their endpoint URLs receive the same window-context headers as other requests.
+Cover rendering checks the owner of resolved `userfiles` sources before reading
+or copying them, in either mode. SVG rendering embeds resolved images and rejects
+links it cannot resolve; it does not fetch unknown images over the network.
 
 The editor's image toolbar also edits existing images: place the cursor inside
 an inline Markdown image, or immediately before or after it. The settings dialog

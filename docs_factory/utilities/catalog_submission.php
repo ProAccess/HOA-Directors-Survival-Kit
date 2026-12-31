@@ -87,9 +87,7 @@ function catalogPackageFingerprint(string $path): string
                 $files[$name . '/'] = 'directory';
                 $walk($entry->getPathname(), $name . '/');
             } elseif ($entry->isFile()) {
-                $hash = hash_file('sha256', $entry->getPathname());
-                if ($hash === false) throw new RuntimeException('Cannot verify package file.');
-                $files[$name] = $hash;
+                $files[$name] = packagePublishHashFile($entry->getPathname(), $name);
             } else {
                 throw new RuntimeException('Package contains a non-regular file.');
             }

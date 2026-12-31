@@ -183,7 +183,17 @@ try {
     $guestMembers = ['GUESTMEMBER00001' => [['uid' => 4, 'role' => 'owner']]];
     $guestTableReady = true;
     hoaUseAssociationStore(['root' => $guestRoot, 'ready' => function () use (&$guestTableReady): bool { return $guestTableReady; },
-        'members' => fn(string $id): array => $guestMembers[$id] ?? []]);
+        'lock' => function (string $id, callable $action) use (&$guestMembers, $guestRoot, $now): mixed {
+            if ($id === 'GUESTCLAIM00001') {
+                $guestMembers[$id] = [['uid' => 5, 'role' => 'owner']];
+            } elseif ($id === 'GUESTSAVED00001') {
+                touch("$guestRoot/$id/Profile_$id.json", $now);
+            }
+            return $action();
+        },
+        'members' => function (string $id) use (&$guestMembers): array {
+            return array_map(fn(array $member): array => $member + ['assn_id' => $id], $guestMembers[$id] ?? []);
+        }]);
     $guestFolder = static function (string $id, int $daysOld, bool $guestKey = true) use ($guestRoot, $make, $age): string {
         $dir = "$guestRoot/$id";
         $make("$dir/Profile_$id.json", $age($daysOld), '{}');
@@ -194,19 +204,22 @@ try {
     $staleGuest = $guestFolder('GUESTSTALE000001', 100);
     $recentGuest = $guestFolder('GUESTRECENT00001', 30);
     $claimed = $guestFolder('GUESTMEMBER00001', 100);
+    $justClaimed = $guestFolder('GUESTCLAIM00001', 100);
+    $justSaved = $guestFolder('GUESTSAVED00001', 100);
     $legacy = $guestFolder('LEGACYPROFILE001', 400, false);
-    $check(housekeepingGuestAssociations($guestRoot, 0, $now)['items'] === 0 && is_dir($staleGuest),
+    $check(housekeepingGuestAssociations(0, $now)['items'] === 0 && is_dir($staleGuest),
         'guest cleanup does nothing when guest_profile_days is 0');
     $guestTableReady = false;
     try {
-        housekeepingGuestAssociations($guestRoot, 90, $now);
+        housekeepingGuestAssociations(90, $now);
         $check(false, 'guest cleanup refuses to run without the members table');
     } catch (HoaAssociationAccessDenied) {
         $check(is_dir($staleGuest), 'guest cleanup refuses to run without the members table');
     }
     $guestTableReady = true;
-    $guests = housekeepingGuestAssociations($guestRoot, 90, $now);
-    $check($guests['items'] === 1 && !is_dir($staleGuest) && is_dir($recentGuest) && is_dir($claimed) && is_dir($legacy),
+    $guests = housekeepingGuestAssociations(90, $now);
+    $check($guests['items'] === 1 && !is_dir($staleGuest) && is_dir($recentGuest) && is_dir($claimed)
+        && is_dir($justClaimed) && is_dir($justSaved) && is_dir($legacy),
         'only unclaimed guest associations unused past the limit are removed');
 
     require 'docs_factory/config.php';
@@ -219,5 +232,28 @@ try {
     if (session_status() === PHP_SESSION_ACTIVE) session_write_close();
     housekeepingRemove($sandbox);
 }
+
+$sleeps = [];
+$attempts = 0;
+$check(housekeepingWaitForDatabase(function () use (&$attempts) { return ++$attempts === 3; }, 600, 10,
+    function (int $s) use (&$sleeps) { $sleeps[] = $s; }) && $sleeps === [10, 10],
+    'housekeeping waits for a database that is still starting');
+$sleeps = [];
+$check(!housekeepingWaitForDatabase(fn() => false, 30, 10, function (int $s) use (&$sleeps) { $sleeps[] = $s; })
+    && array_sum($sleeps) === 30, 'housekeeping gives up once the database wait times out');
+
+$driver = new mysqli_driver();
+$originalMode = $driver->report_mode;
+mysqli_report(MYSQLI_REPORT_OFF);
+$originalHost = getenv('DB_HOST');
+putenv('DB_HOST=127.0.0.1:1');
+try {
+    $unreachable = housekeepingDatabaseReachable();
+} finally {
+    putenv($originalHost === false ? 'DB_HOST' : 'DB_HOST=' . $originalHost);
+}
+$check(!$unreachable && $driver->report_mode === MYSQLI_REPORT_OFF,
+    'the database probe restores the earlier mysqli error mode');
+mysqli_report($originalMode);
 
 echo "$pass passed\n";

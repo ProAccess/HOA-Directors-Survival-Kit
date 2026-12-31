@@ -113,8 +113,17 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 				error_log("LOGIN DEBUG: Query executed, rows found: " . $row_count);
 				$pw_hash = $row['pw_hash']; // Get password hash
 				error_log("LOGIN DEBUG: Password hash retrieved");
-				if (genHash($login_pw, $email) === $pw_hash) {	// If password is correct
+				if (verifyPassword($login_pw, (string)$row['login_email'], (string)$pw_hash)) {	// If password is correct
 					error_log("LOGIN DEBUG: Password correct!");
+					if (passwordHashNeedsUpgrade((string)$pw_hash)) {
+						try {
+							// The pw_hash condition keeps a concurrent password change from being overwritten.
+							Db::execute('UPDATE users SET pw_hash = ? WHERE uid = ? AND pw_hash = ?',
+								[hashPassword($login_pw), (int)$row['uid'], $pw_hash]);
+						} catch (\Throwable $e) {
+							error_log("LOGIN WARNING: Password hash upgrade failed: " . $e->getMessage());
+						}
+					}
 					if (!empty($row['is_suspended'])) {
 						error_log("LOGIN DEBUG: Account is suspended, blocking login");
 						$loginErr = "<span style='color:red'>This account has been suspended. Please contact an administrator.</span>";

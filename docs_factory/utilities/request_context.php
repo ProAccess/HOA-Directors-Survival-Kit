@@ -79,23 +79,16 @@ function initializeHoaRequestContext(): void
             'publish_to_catalog.php', 'symfony_expression_processor.php', 'sync_author_mode.php',
             'catalog_deployment_actions.php', 'shared_content_actions.php',
             'publications.php',
-            'save_json_profile.php', 'load_json_profile.php',
+            'save_json_profile.php', 'load_json_profile.php', 'association_directors.php',
         ];
+        if (PHP_SAPI !== 'cli' && in_array($script, $modeEndpoints, true)) {
+            hoaValidateWorkspaceRequest($context, $_SERVER, $_GET, $_SESSION ?? []);
+        }
         if (PHP_SAPI !== 'cli' && $context['mode'] === 'normal'
             && !in_array($script, ['sync_author_mode.php', 'login.php', 'logout.php'], true)) {
             // Author mode keeps its data in authorfiles; normal-mode association folders are guarded here.
             require_once __DIR__ . '/association_access.php';
             hoaEnforceAssociationAccess();
-        }
-        if (PHP_SAPI !== 'cli' && in_array($script, $modeEndpoints, true)) {
-            $version = $_SERVER['HTTP_X_HOA_CONTEXT'] ?? $_GET['hoa_context'] ?? '';
-            if (!$context['explicit'] || $version !== '1') {
-                throw new UnexpectedValueException('This page is out of date. Reload the application before continuing.');
-            }
-            $account = $_SERVER['HTTP_X_HOA_ACCOUNT'] ?? $_GET['hoa_account'] ?? '';
-            if ($account !== (string)($_SESSION['uid'] ?? 'guest')) {
-                throw new UnexpectedValueException('Your login has changed. Reload the application before continuing.');
-            }
         }
     } catch (InvalidArgumentException | DomainException | UnexpectedValueException $error) {
         error_log('Workspace context rejected: ' . $error->getMessage());
@@ -104,5 +97,17 @@ function initializeHoaRequestContext(): void
         header('Content-Type: application/json');
         echo json_encode(['success' => false, 'error' => $error->getMessage()]);
         exit;
+    }
+}
+
+function hoaValidateWorkspaceRequest(array $context, array $server, array $query, array $session): void
+{
+    $version = $server['HTTP_X_HOA_CONTEXT'] ?? $query['hoa_context'] ?? '';
+    if (!$context['explicit'] || $version !== '1') {
+        throw new UnexpectedValueException('This page is out of date. Reload the application before continuing.');
+    }
+    $account = $server['HTTP_X_HOA_ACCOUNT'] ?? $query['hoa_account'] ?? '';
+    if ($account !== (string)($session['uid'] ?? 'guest')) {
+        throw new UnexpectedValueException('Your login has changed. Reload the application before continuing.');
     }
 }

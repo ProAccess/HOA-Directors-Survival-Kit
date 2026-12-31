@@ -108,18 +108,6 @@ $check('the report names the site and the state', str_contains($md, '# Reading p
 $check('the report gives the plain diagnosis', str_contains($md, 'stops at the Act\'s own section label'));
 $check('the report gives commands that reproduce it', str_contains($md, 'reader_doctor_cli.php --url=') && str_contains($md, 'verifyCandidateContainsSection('));
 $check('the report includes the analysis and the last rule tried with why it failed', str_contains($md, 'looksLikeDifferentSectionHeading') && str_contains($md, 'ignore_lines') && str_contains($md, 'still do not read'));
-putenv('GITHUB_ISSUE_TOKEN');
-$check('without GitHub settings no issue is attempted', readerGithubConfigured() === false && readerOpenGithubIssue('inc2')['ok'] === false);
-putenv('GITHUB_ISSUE_TOKEN=x');
-putenv('GITHUB_ISSUE_REPO=not a repo');
-$check('a malformed repository name is not used', readerGithubConfigured() === false);
-putenv('GITHUB_ISSUE_TOKEN=x');
-putenv('GITHUB_ISSUE_REPO=ProAccess/HOA-Directors-Survival-Kit');
-$check('with the settings present, the button follows the READER_GITHUB_ISSUES switch', defined('READER_GITHUB_ISSUES_ENABLED') && readerGithubConfigured() === READER_GITHUB_ISSUES_ENABLED);
-if (!READER_GITHUB_ISSUES_ENABLED) $check('switched off, no issue is opened even with a token', readerOpenGithubIssue('inc2')['ok'] === false && str_contains(readerOpenGithubIssue('inc2')['error'], 'switched off'));
-$check('the switch reads on/off words', filter_var('off', FILTER_VALIDATE_BOOLEAN) === false && filter_var('on', FILTER_VALIDATE_BOOLEAN) === true && filter_var('', FILTER_VALIDATE_BOOLEAN) === false);
-putenv('GITHUB_ISSUE_TOKEN');
-putenv('GITHUB_ISSUE_REPO');
 
 echo "\n$pass passed, $fail failed\n";
 exit($fail ? 1 : 0);

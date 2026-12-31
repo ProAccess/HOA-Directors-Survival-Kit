@@ -10,10 +10,9 @@ declare(strict_types=1);
  *   - Guest key: for an association no account has claimed, the random key held in the
  *     HttpOnly cookie of the browser that created it (its hash is in .access.json).
  *   - Site administrators may use any association.
- * The first save of a new ID establishes it for the requester. A guest who signs in
- * while holding the key claims the association, which then becomes members-only.
- * Profiles saved before this scheme have neither; the first signed-in user to use one
- * claims it, and guests are asked to sign in.
+ * The first save of a new ID establishes it for the requester. A signed-in guest
+ * holding the key claims the association by loading or saving the profile.
+ * Older profiles without memberships or guest keys require verified recovery.
  */
 
 require_once __DIR__ . '/../src/Db.php';
@@ -35,7 +34,7 @@ function hoaValidAssociationID(mixed $value): bool
 /**
  * Where association folders and memberships live. Tests substitute a temporary folder
  * and an in-memory member list through hoaUseAssociationStore().
- * @return array<string, mixed> root folder plus ready/members/add/byUser/remove/setRole/user callables
+ * @return array<string, mixed> root folder plus ready/lock/members/add/byUser/remove/setRole/user callables
  */
 function hoaAssociationStore(?array $replacement = null): array
 {
@@ -46,7 +45,20 @@ function hoaAssociationStore(?array $replacement = null): array
     return $store ??= [
         'root' => dirname(__DIR__) . '/userfiles/',
         'ready' => fn(): bool => Db::fetchOne("SHOW TABLES LIKE 'association_members'") !== null,
-        'members' => fn(string $assnId): array => Db::fetchAll('SELECT uid, role FROM association_members WHERE assn_id = ?', [$assnId]),
+        'lock' => static function (string $assnId, callable $action): mixed {
+            $name = hash('sha256', 'hoakit-association-' . strtolower($assnId));
+            if ((int)(Db::fetchOne('SELECT GET_LOCK(?, 15) acquired', [$name])['acquired'] ?? 0) !== 1) {
+                throw new HoaAssociationAccessDenied('This association is busy. Please try again.', 503);
+            }
+            try {
+                return $action();
+            } finally {
+                if ((int)(Db::fetchOne('SELECT RELEASE_LOCK(?) released', [$name])['released'] ?? 0) !== 1) {
+                    error_log("Association access: could not release write lock for $assnId");
+                }
+            }
+        },
+        'members' => fn(string $assnId): array => Db::fetchAll('SELECT assn_id, uid, role FROM association_members WHERE assn_id = ?', [$assnId]),
         'add' => fn(string $assnId, int $uid, string $role, ?int $addedBy): int => Db::execute(
             'INSERT IGNORE INTO association_members (assn_id, uid, role, added_by, added_at) VALUES (?, ?, ?, ?, ?)',
             [$assnId, $uid, $role, $addedBy, time()]),
@@ -71,6 +83,55 @@ function hoaUserfilesRoot(): string
 function hoaAssociationDir(string $assnId): string
 {
     return hoaUserfilesRoot() . $assnId;
+}
+
+/** Author mode does not grant access to data stored in userfiles. */
+function hoaRequireUserWorkspace(string $assnId): string
+{
+    if (!hoaValidAssociationID($assnId)) {
+        throw new HoaAssociationAccessDenied('That association ID is not valid.');
+    }
+    $dir = hoaAssociationDir($assnId);
+    if (is_link($dir) || hoaAuthorizeAssociation($assnId) === 'new') {
+        throw new HoaAssociationAccessDenied('Load or save an association profile before using its workspace.');
+    }
+    return $dir;
+}
+
+/** Resolve a workspace-relative path (including paths not created yet). */
+function hoaWorkspaceChildPath(string $root, string $relative): string
+{
+    if (preg_match('/[\x00-\x1f\x7f\\\\]/', $relative)) {
+        throw new HoaAssociationAccessDenied('Invalid workspace path.');
+    }
+    $path = rtrim($root, '/');
+    foreach (explode('/', $relative) as $segment) {
+        if ($segment === '' || $segment === '.' || $segment === '..') {
+            throw new HoaAssociationAccessDenied('Invalid workspace path.');
+        }
+        $path .= '/' . $segment;
+        if (is_link($path)) {
+            throw new HoaAssociationAccessDenied('Workspace paths cannot contain symbolic links.');
+        }
+    }
+    return $path;
+}
+
+function hoaGenerationReportPath(string $reportsDir, string $runId): string
+{
+    $safeRun = preg_replace('/[^A-Za-z0-9\-_.]/', '_', $runId);
+    return hoaWorkspaceChildPath($reportsDir, 'Report_Issues in document generation-' . $safeRun . '.md');
+}
+
+function hoaWithAssociationLock(string $assnId, callable $action): mixed
+{
+    if (!hoaValidAssociationID($assnId)) {
+        throw new HoaAssociationAccessDenied('That association ID is not valid.');
+    }
+    return (hoaAssociationStore()['lock'])($assnId, static function () use ($action) {
+        clearstatcache(true);
+        return $action();
+    });
 }
 
 function hoaSignedInUid(): ?int
@@ -129,14 +190,17 @@ function hoaWriteAccessFile(string $assnId, array $hashes): void
         @unlink($file);
         return;
     }
-    file_put_contents($file, json_encode(['guest_key_hashes' => array_values(array_unique($hashes)), 'updated_at' => time()]), LOCK_EX);
+    $json = json_encode(['guest_key_hashes' => array_values(array_unique($hashes)), 'updated_at' => time()], JSON_THROW_ON_ERROR);
+    if (file_put_contents($file, $json, LOCK_EX) !== strlen($json)) {
+        throw new RuntimeException('Could not write the association access record.');
+    }
 }
 
-/** Whether anything has been stored for the association yet (a saved profile or access record). */
+/** Nonempty workspace folders without an access record are treated as legacy data. */
 function hoaAssociationEstablished(string $assnId): bool
 {
     $dir = hoaAssociationDir($assnId);
-    return is_file($dir . '/Profile_' . $assnId . '.json') || is_file($dir . '/.access.json');
+    return is_link($dir) || (is_dir($dir) ? (new FilesystemIterator($dir))->valid() : file_exists($dir));
 }
 
 /** Refuses access (fail closed) until migration 0013 has created association_members. */
@@ -151,8 +215,15 @@ function hoaRequireAssociationAccessTable(): void
 /** @return list<array{uid:int, role:string}> */
 function hoaAssociationMembers(string $assnId): array
 {
-    return array_map(fn($r) => ['uid' => (int)$r['uid'], 'role' => (string)$r['role']],
-        (hoaAssociationStore()['members'])($assnId));
+    $members = [];
+    foreach ((hoaAssociationStore()['members'])($assnId) as $row) {
+        // MySQL compares IDs case-insensitively; file paths may not.
+        if ($row['assn_id'] !== $assnId) {
+            throw new HoaAssociationAccessDenied('Use the Association ID exactly as it appears on the profile.');
+        }
+        $members[] = ['uid' => (int)$row['uid'], 'role' => (string)$row['role']];
+    }
+    return $members;
 }
 
 function hoaAddAssociationMember(string $assnId, int $uid, string $role, ?int $addedBy = null): void
@@ -160,80 +231,116 @@ function hoaAddAssociationMember(string $assnId, int $uid, string $role, ?int $a
     (hoaAssociationStore()['add'])($assnId, $uid, $role, $addedBy);
 }
 
-/**
- * Decides access and, where the rules call for it, records ownership.
- * Returns 'member', 'admin', 'guest', 'claimed' or 'new'; throws HoaAssociationAccessDenied otherwise.
- * $establish: the caller is about to store data for the ID (saving a profile).
- */
-function hoaAuthorizeAssociation(string $assnId, bool $establish = false): string
+/** Only a validated profile load may request a guest claim here. */
+function hoaAuthorizeAssociation(string $assnId, bool $claimGuest = false): string
 {
     if (!hoaValidAssociationID($assnId)) {
         throw new HoaAssociationAccessDenied('That association ID is not valid.');
     }
     hoaRequireAssociationAccessTable();
-    $uid = hoaSignedInUid();
     $members = hoaAssociationMembers($assnId);
-    $guestHash = hoaGuestKey() !== null ? hash('sha256', (string)hoaGuestKey()) : null;
-    $access = hoaReadAccessFile($assnId);
-    $holdsGuestKey = $guestHash !== null && in_array($guestHash, $access['guest_key_hashes'], true);
-
     if ($members !== []) {
-        if ($uid !== null && in_array($uid, array_column($members, 'uid'), true)) {
-            $result = 'member';
-        } elseif (hoaIsSiteAdmin()) {
-            $result = 'admin';
-        } else {
-            throw new HoaAssociationAccessDenied($uid === null
-                ? 'This association\'s profile belongs to registered directors. Sign in to use it.'
-                : 'Your account does not have access to this association\'s profile. Ask a director who does to invite you.');
-        }
-    } elseif (!hoaAssociationEstablished($assnId)) {
+        return hoaAuthorizeAssociationMembers($members);
+    }
+    return hoaWithAssociationLock($assnId, fn(): string => hoaAuthorizeAssociationUnderLock($assnId, false, $claimGuest));
+}
+
+function hoaAuthorizeAssociationMembers(array $members): string
+{
+    $uid = hoaSignedInUid();
+    if ($uid !== null && in_array($uid, array_column($members, 'uid'), true)) {
+        return 'member';
+    }
+    if (hoaIsSiteAdmin()) {
+        return 'admin';
+    }
+    throw new HoaAssociationAccessDenied($uid === null
+        ? 'This association\'s profile belongs to registered directors. Sign in to use it.'
+        : 'Your account does not have access to this association\'s profile. Ask a director who does to invite you.');
+}
+
+/** Re-read both stores after acquiring the association lock. */
+function hoaAuthorizeAssociationUnderLock(string $assnId, bool $establish, bool $claimGuest): string
+{
+    $members = hoaAssociationMembers($assnId);
+    if ($members !== []) {
+        return hoaAuthorizeAssociationMembers($members);
+    }
+
+    $uid = hoaSignedInUid();
+    if (!hoaAssociationEstablished($assnId)) {
         if (!$establish) {
             return 'new'; // Nothing stored yet, so nothing to protect.
+        }
+        $root = hoaUserfilesRoot();
+        if (is_dir($root)) {
+            foreach (new FilesystemIterator($root) as $entry) {
+                $existingId = $entry->getFilename();
+                if ($existingId !== $assnId && strcasecmp($existingId, $assnId) === 0) {
+                    throw new HoaAssociationAccessDenied('Use the Association ID exactly as it appears on the profile.');
+                }
+            }
         }
         if ($uid !== null) {
             hoaAddAssociationMember($assnId, $uid, 'owner');
             error_log("Association access: uid $uid created association $assnId");
-            $result = 'member';
-        } else {
-            hoaWriteAccessFile($assnId, [hash('sha256', hoaIssueGuestKey())]);
-            $result = 'guest';
+            return 'member';
         }
-    } elseif ($access['guest_key_hashes'] !== []) {
-        if (!$holdsGuestKey) {
-            if (hoaIsSiteAdmin()) {
-                $result = 'admin';
-            } else {
-                throw new HoaAssociationAccessDenied('A profile for this association was started on another computer. Use that computer, or sign in there to make the profile available from any computer.');
-            }
-        } elseif ($uid !== null) {
-            hoaAddAssociationMember($assnId, $uid, 'owner');
-            hoaWriteAccessFile($assnId, []);
-            error_log("Association access: uid $uid claimed guest association $assnId");
-            $result = 'claimed';
-        } else {
-            $result = 'guest';
-            // Using the profile counts as activity, even without changes (see guest_profile_days in housekeeping).
-            $accessFile = hoaAssociationDir($assnId) . '/.access.json';
-            if ((int)@filemtime($accessFile) < time() - 86400) {
-                @touch($accessFile);
-            }
-        }
-    } else {
-        // Saved before access control existed.
-        if ($uid === null) {
-            throw new HoaAssociationAccessDenied('Please sign in to keep using this association\'s profile. Signing in links it to your account.');
-        }
-        if (hoaIsSiteAdmin()) {
-            $result = 'admin';
-        } else {
-            hoaAddAssociationMember($assnId, $uid, 'owner');
-            error_log("Association access: uid $uid claimed pre-existing association $assnId");
-            $result = 'claimed';
-        }
+        hoaWriteAccessFile($assnId, [hash('sha256', hoaIssueGuestKey())]);
+        return 'guest';
     }
 
-    return $result;
+    $access = hoaReadAccessFile($assnId);
+    if ($access['guest_key_hashes'] === []) {
+        if (hoaIsSiteAdmin()) {
+            return 'admin';
+        }
+        throw new HoaAssociationAccessDenied('This profile needs verified ownership. Contact the site administrator to request access.');
+    }
+
+    $guestKey = hoaGuestKey();
+    if ($guestKey === null || !in_array(hash('sha256', $guestKey), $access['guest_key_hashes'], true)) {
+        if (hoaIsSiteAdmin()) {
+            return 'admin';
+        }
+        throw new HoaAssociationAccessDenied('A profile for this association was started on another computer. Use that computer, or sign in there to make the profile available from any computer.');
+    }
+
+    if ($uid !== null && ($establish || ($claimGuest && is_file(hoaAssociationDir($assnId) . "/Profile_$assnId.json")))) {
+        hoaAddAssociationMember($assnId, $uid, 'owner');
+        hoaWriteAccessFile($assnId, []);
+        error_log("Association access: uid $uid claimed guest association $assnId");
+        return 'claimed';
+    }
+
+    $accessFile = hoaAssociationDir($assnId) . '/.access.json';
+    if ((int)filemtime($accessFile) < time() - 86400 && !touch($accessFile)) {
+        error_log("Association access: could not refresh guest activity for $assnId");
+    }
+    return 'guest';
+}
+
+/** @return array{access: string, savedAt: int} */
+function hoaSaveAssociationProfile(string $assnId, string $json): array
+{
+    hoaRequireAssociationAccessTable();
+    return hoaWithAssociationLock($assnId, static function () use ($assnId, $json): array {
+        $access = hoaAuthorizeAssociationUnderLock($assnId, true, true);
+        $dir = hoaAssociationDir($assnId);
+        if (!is_dir($dir) && !mkdir($dir, 0775, true) && !is_dir($dir)) {
+            throw new RuntimeException('Could not create the association folder.');
+        }
+        $path = "$dir/Profile_$assnId.json";
+        if (file_put_contents($path, $json, LOCK_EX) !== strlen($json)) {
+            throw new RuntimeException('Could not write the profile file.');
+        }
+        clearstatcache(true, $path);
+        $savedAt = filemtime($path);
+        if ($savedAt === false) {
+            throw new RuntimeException('Could not read the profile save time.');
+        }
+        return ['access' => $access, 'savedAt' => $savedAt];
+    });
 }
 
 /** Association IDs named anywhere in the current request. @return list<string> */
@@ -281,11 +388,12 @@ function hoaEnforceAssociationAccess(): void
 function hoaSendAssociationDenied(HoaAssociationAccessDenied $denied): never
 {
     error_log('Association access denied (' . basename($_SERVER['SCRIPT_FILENAME'] ?? '') . '): ' . $denied->getMessage());
+    $status = $denied->getCode() === 503 ? 503 : 403;
     if (!headers_sent()) {
-        http_response_code(403);
+        http_response_code($status);
         header('Content-Type: application/json');
     }
-    echo json_encode(['success' => false, 'accessDenied' => true, 'error' => $denied->getMessage(), 'message' => $denied->getMessage()]);
+    echo json_encode(['success' => false, 'accessDenied' => $status === 403, 'error' => $denied->getMessage(), 'message' => $denied->getMessage()]);
     exit;
 }
 
@@ -410,34 +518,38 @@ function hoaDirectorsOverview(string $assnId): array
 /** Owners may remove anyone but the last owner; any director may remove themself. */
 function hoaRemoveDirector(string $assnId, int $uid): void
 {
-    $role = hoaAssociationRole($assnId);
-    $self = $uid === hoaSignedInUid();
-    if (!$self && $role !== 'owner' && $role !== 'admin') {
-        throw new HoaAssociationAccessDenied('Only an owner can remove other directors.');
-    }
-    $members = hoaAssociationMembers($assnId);
-    $owners = array_filter($members, fn($m) => $m['role'] === 'owner');
-    $target = array_values(array_filter($members, fn($m) => $m['uid'] === $uid))[0] ?? null;
-    if ($target === null) {
-        throw new InvalidArgumentException('That person is not a director of this association.');
-    }
-    if ($target['role'] === 'owner' && count($owners) <= 1) {
-        throw new InvalidArgumentException('An association needs at least one owner. Make another director an owner first.');
-    }
-    (hoaAssociationStore()['remove'])($assnId, $uid);
-    error_log('Association access: uid ' . hoaSignedInUid() . " removed uid $uid from $assnId");
+    hoaWithAssociationLock($assnId, static function () use ($assnId, $uid): void {
+        $role = hoaAssociationRole($assnId);
+        $self = $uid === hoaSignedInUid();
+        if (!$self && $role !== 'owner' && $role !== 'admin') {
+            throw new HoaAssociationAccessDenied('Only an owner can remove other directors.');
+        }
+        $members = hoaAssociationMembers($assnId);
+        $owners = array_filter($members, fn($m) => $m['role'] === 'owner');
+        $target = array_values(array_filter($members, fn($m) => $m['uid'] === $uid))[0] ?? null;
+        if ($target === null) {
+            throw new InvalidArgumentException('That person is not a director of this association.');
+        }
+        if ($target['role'] === 'owner' && count($owners) <= 1) {
+            throw new InvalidArgumentException('An association needs at least one owner. Make another director an owner first.');
+        }
+        (hoaAssociationStore()['remove'])($assnId, $uid);
+        error_log('Association access: uid ' . hoaSignedInUid() . " removed uid $uid from $assnId");
+    });
 }
 
 /** Owners may make another director an owner too. */
 function hoaMakeOwner(string $assnId, int $uid): void
 {
-    if (!in_array(hoaAssociationRole($assnId), ['owner', 'admin'], true)) {
-        throw new HoaAssociationAccessDenied('Only an owner can make another director an owner.');
-    }
-    if (!in_array($uid, array_column(hoaAssociationMembers($assnId), 'uid'), true)) {
-        throw new InvalidArgumentException('That person is not a director of this association.');
-    }
-    (hoaAssociationStore()['setRole'])($assnId, $uid, 'owner');
+    hoaWithAssociationLock($assnId, static function () use ($assnId, $uid): void {
+        if (!in_array(hoaAssociationRole($assnId), ['owner', 'admin'], true)) {
+            throw new HoaAssociationAccessDenied('Only an owner can make another director an owner.');
+        }
+        if (!in_array($uid, array_column(hoaAssociationMembers($assnId), 'uid'), true)) {
+            throw new InvalidArgumentException('That person is not a director of this association.');
+        }
+        (hoaAssociationStore()['setRole'])($assnId, $uid, 'owner');
+    });
 }
 
 function hoaRevokeInvite(string $assnId, string $email): void

@@ -136,12 +136,114 @@ function validate_new_password(string $pw1, string $pw2, int $minLength): array
 function set_user_password(string $email, string $rawPassword): bool
 {
     try {
-        // MySQL reports 0 affected rows when the new hash equals the old one, which is still a success.
         Db::execute('UPDATE users SET pw_hash = ? WHERE login_email = ?',
-            [genHash(password_input_for_hash($rawPassword), $email), $email]);
+            [hashPassword(password_input_for_hash($rawPassword)), $email]);
         return true;
     } catch (\Throwable $e) {
         error_log('Password update failed: ' . $e->getMessage());
         return false;
     }
+}
+
+// Sign-in e-mail changes. Legacy password hashes include the sign-in address, so the address
+// and the hash change together, which needs the password itself. A change is
+// confirmed from the new address with a link signed like a reset link (keyed by the current
+// pw_hash, so it is single use) and finished by entering the password once more.
+
+/** Returns an error message for a proposed new sign-in address, or '' when it may be used. */
+function email_change_address_error(string $newEmail, string $currentEmail, int $uid): string
+{
+    if (!filter_var($newEmail, FILTER_VALIDATE_EMAIL) || htmlspecialchars($newEmail) !== $newEmail) {
+        return 'Please enter a valid e-mail address.';
+    }
+    if (strcasecmp($newEmail, $currentEmail) === 0) {
+        return 'That is already your sign-in e-mail address.';
+    }
+    $existing = Db::fetchOne('SELECT uid FROM users WHERE login_email = ?', [$newEmail]);
+    if ($existing !== null && (int)$existing['uid'] !== $uid) {
+        return 'That e-mail address belongs to another account.';
+    }
+    return '';
+}
+
+function email_change_signature(int $uid, string $oldEmail, string $newEmail, int $issued, string $pwHash): string
+{
+    return hash_hmac('sha256', 'email-change|' . $uid . '|' . strtolower($oldEmail) . '|' . strtolower($newEmail) . '|' . $issued, $pwHash);
+}
+
+/** E-mails a confirmation link to the new address. Returns 'sent', 'failed' or 'throttled'. */
+function send_email_change_link(array $user, string $newEmail): string
+{
+    if (!password_reset_email_allowed($newEmail)) {
+        return 'throttled';
+    }
+    $issued = time();
+    $url = password_reset_base_url() . '/pages/email_change.php?' . http_build_query([
+        'uid' => (int)$user['uid'],
+        'new' => $newEmail,
+        'tm' => $issued,
+        'sig' => email_change_signature((int)$user['uid'], $user['login_email'], $newEmail, $issued, (string)$user['pw_hash']),
+    ]);
+    $minutes = (int)round(PASSWORD_RESET_LINK_LIFETIME_SECS / 60);
+    $siteName = $GLOBALS['site_name'] ?? "Directors' Survival Kit";
+    $body = "(Replies to this e-mail address are not monitored.)\n\n"
+        . "Someone asked to make this address the sign-in e-mail for a " . $siteName . " account. "
+        . "If this was you, click the link below or paste it into your browser's address bar, then enter your password to finish. "
+        . "The link works once and expires in " . $minutes . " minutes.\n\n"
+        . $url . "\n\n"
+        . "If you did not ask for this, you can ignore this message; nothing will change.\n\n"
+        . "Thanks,\nWeb administrator";
+    $headers = 'From: ' . ($GLOBALS['noreply_email'] ?? 'no-reply@hoakit.org');
+    return send_app_email($newEmail, "Confirm Your New Sign-in E-mail - HOA Directors' Survival Kit", $body, $headers) ? 'sent' : 'failed';
+}
+
+/** Returns ['ok' => bool, 'error' => string, 'user' => ?array] for a confirmation link's parameters. */
+function verify_email_change_link(string $uid, string $newEmail, string $issued, string $signature): array
+{
+    $invalid = ['ok' => false, 'error' => 'That confirmation link has already been used or is not valid. Please request a new one from Edit Account Info.', 'user' => null];
+    if (!ctype_digit($uid) || !ctype_digit($issued) || $signature === '' || $newEmail === '') {
+        return $invalid;
+    }
+    $age = time() - (int)$issued;
+    if ($age < -60 || $age > PASSWORD_RESET_LINK_LIFETIME_SECS) {
+        return ['ok' => false, 'error' => 'That confirmation link has expired. Please request a new one from Edit Account Info.', 'user' => null];
+    }
+    $user = Db::fetchOne('SELECT uid, login_email, pw_hash FROM users WHERE uid = ?', [(int)$uid]);
+    if ($user === null || !hash_equals(email_change_signature((int)$user['uid'], $user['login_email'], $newEmail, (int)$issued, (string)$user['pw_hash']), $signature)) {
+        return $invalid;
+    }
+    return ['ok' => true, 'error' => '', 'user' => $user];
+}
+
+/**
+ * Switches the sign-in address and stores a fresh hash of the password (legacy hashes included
+ * the address), which also retires the confirmation link. Then notifies the old address.
+ */
+function apply_email_change(array $user, string $newEmail, string $rawPassword): bool
+{
+    try {
+        $changed = Db::execute('UPDATE users SET login_email = ?, pw_hash = ? WHERE uid = ? AND login_email = ? AND pw_hash = ?', [
+            $newEmail,
+            hashPassword(password_input_for_hash($rawPassword)),
+            (int)$user['uid'],
+            $user['login_email'],
+            $user['pw_hash'],
+        ]);
+    } catch (\Throwable $e) {
+        error_log('Sign-in e-mail change failed: ' . $e->getMessage());
+        return false;
+    }
+    if ((int)$changed !== 1) {
+        return false;
+    }
+    error_log('Sign-in e-mail changed for uid ' . (int)$user['uid']);
+    $siteName = $GLOBALS['site_name'] ?? "Directors' Survival Kit";
+    send_app_email($user['login_email'], "Your Sign-in E-mail Changed - HOA Directors' Survival Kit",
+        "(Replies to this e-mail address are not monitored.)\n\n"
+        . "The sign-in e-mail for your " . $siteName . " account was changed from this address to " . $newEmail . ". "
+        . "From now on, sign in with the new address and your usual password.\n\n"
+        . "If you did not make this change, please contact us right away through the Contact page.\n\n"
+        . "Thanks,\nWeb administrator",
+        'From: ' . ($GLOBALS['noreply_email'] ?? 'no-reply@hoakit.org'));
+    return true;
 }

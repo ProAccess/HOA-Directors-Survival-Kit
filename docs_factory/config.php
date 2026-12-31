@@ -694,14 +694,6 @@ if ($max_batch_dollar_limit > 0 && $auto_follow_up_policy['spend_limit_usd'] > $
     $auto_follow_up_policy['spend_limit_usd'] = $max_batch_dollar_limit;
 }
 
-// Reader problems (reader_doctor.php) can be sent to GitHub as an issue, for a developer or a coding agent to fix. Off
-// unless READER_GITHUB_ISSUES=on in .env: with it off the "Open a GitHub issue" button is not shown and nothing is sent,
-// even when GITHUB_ISSUE_TOKEN and GITHUB_ISSUE_REPO are set. Everything else about reader problems works either way,
-// including "Download report", which gives the same report as a file. Accepts on/off, true/false, yes/no, 1/0.
-if (!defined('READER_GITHUB_ISSUES_ENABLED')) {
-    define('READER_GITHUB_ISSUES_ENABLED', filter_var(getenv('READER_GITHUB_ISSUES') ?: 'off', FILTER_VALIDATE_BOOLEAN));
-}
-
 // The AI excerpt reader (ai_excerpt.php) decides where a cited section starts and ends on a source page, after the
 // code's own reader has found it. On by default: a pilot found the code's excerpt wrong on about a third of sources,
 // and the AI right on every page tested, for about 2 cents a source, paid once (its quotes are kept and found again for

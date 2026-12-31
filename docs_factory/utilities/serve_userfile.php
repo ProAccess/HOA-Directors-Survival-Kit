@@ -17,7 +17,11 @@ function userfileRefuse(int $status): never
     http_response_code($status);
     header('Content-Type: text/plain; charset=utf-8');
     header('Cache-Control: no-store');
-    echo $status === 403 ? 'You do not have access to this file.' : 'File not found.';
+    echo match ($status) {
+        403 => 'You do not have access to this file.',
+        503 => 'This association is busy. Please try again.',
+        default => 'File not found.',
+    };
     exit;
 }
 
@@ -39,7 +43,10 @@ if ($segments === [] || preg_match('/\.(php\d?|phtml|phar|htaccess|htpasswd|ini)
 try {
     $status = hoaAuthorizeAssociation($assnId);
 } catch (HoaAssociationAccessDenied $denied) {
-    userfileRefuse(403);
+    userfileRefuse($denied->getCode() === 503 ? 503 : 403);
+}
+if (session_status() === PHP_SESSION_ACTIVE) {
+    session_write_close();
 }
 // Documents are only created after a profile is saved, so a folder with neither profile nor
 // owner holds nothing anyone is entitled to (only stray or legacy files).

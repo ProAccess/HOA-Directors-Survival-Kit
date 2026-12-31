@@ -1,4 +1,4 @@
-## Your Association Profile
+## Creating your Association’s Profile
 
 Everything the Kit customizes — your association's name, its type, its officers, its finances, the rules in its governing documents — comes from one place: the profile you complete in **Create Profile**. Get the profile right, and every document you create from it starts out right. Correct a profile value later, and the correction carries into every document you create afterward.
 
@@ -21,7 +21,7 @@ At the top of the form is your **ASSOCIATION ID**. It shows *(Not yet determined
 The ID is how the app finds your profile and documents:
 
 - On the same computer, your profile loads automatically when you return.
-- On another computer or browser, sign in, select **Load Profile**, then select **Load** beside your association. You can also type your Association ID and select **Load Profile**. Loading requires an account, so nobody can open your profile just by guessing the ID.
+- On another computer or browser, sign in, select **Load Profile**, then select **Load** beside your association. You can also type your Association ID and select **Load Profile**. Loading requires an account, so nobody can open your profile just by guessing the ID. If the list is empty, your account isn't linked to any association yet. Open your profile on the browser where you started it and save it while signed in, or ask a fellow director to invite you.
 - Fellow directors or your manager work on the same profile from their own accounts once you invite them (see *Sharing the profile with fellow directors*). Everyone's saved changes go to the same profile, so agree who is editing what.
 
 Write the ID down and share it only with your board and manager.
@@ -32,13 +32,15 @@ You may start and save a profile before creating an account. The profile is then
 
 A profile saved without an account and left unopened for 90 days is deleted.
 
+If the Kit says an older profile needs verified ownership, contact the site administrator. Give them the Association ID and be ready to confirm that your board has authorized you to manage the profile. Signing in alone doesn't link an older profile to your account.
+
 ### Sharing the profile with fellow directors
 
 Good governance rarely rests on one person's keyboard. Each director or manager who helps with the profile should have their own account. Shared passwords make it impossible to tell who changed what, and they linger after someone leaves the board.
 
 To invite someone:
 
-1. Sign in and select **Load Profile**.
+1. Sign in and select **Load Profile**. 
 2. Select **Directors…** beside your association.
 3. Type their e-mail address under *Invite a director by e-mail* and select **Send Invitation**.
 

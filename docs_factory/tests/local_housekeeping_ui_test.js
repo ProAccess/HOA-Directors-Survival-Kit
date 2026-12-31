@@ -19,7 +19,7 @@ function fixture(statuses, mode = 'author') {
         URLSearchParams,
         Date,
         setTimeout: callback => { callback(); },
-        console: { error: () => {} },
+        console: { error: () => {}, warn: () => {} },
         showDialog: value => dialogs.push(value),
         showAlert: (...args) => alerts.push(args),
         closeDialog: () => { closed++; },
@@ -79,6 +79,11 @@ async function run() {
     assert.match(test.alerts[0][0], /housekeeping failed/);
 
     test = fixture([{ success: true, needsRepair: false, running: false, lastExit: 1 }]);
+    await test.api.check();
+    assert.equal(test.dialogs.length, 0, 'a failed run with a healthy schedule stays silent');
+    assert.equal(test.alerts.length, 0);
+
+    test = fixture([{ success: true, needsRepair: true, running: false, lastExit: 1 }]);
     await test.api.check();
     assert.match(test.dialogs[0].dialogMsg, /previous housekeeping run failed/);
 

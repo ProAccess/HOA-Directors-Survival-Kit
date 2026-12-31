@@ -59,6 +59,8 @@ The byline credits the publication's author and can't be hidden.
 
 **Changing the photo.** Select **Change Photo** and pick a picture. The choices come from your document's **images-md** folder, so upload your own photo there first, using the File Manager in **Edit Documents**. A well-lit photo of your community's entrance, clubhouse or landscape makes a fine cover. Use only photos you have the right to use.
 
+If the Kit reports that a linked photo is unavailable, upload it to your workspace and select it again. The Kit does not fetch missing cover images from other websites.
+
 **Color.** Choose **Fill** for the inside of a shape or text, or **Stroke** for its outline, then pick a color. The swatches include black, white, no fill, and the eight accent shades. Using the accent shades keeps the cover in step with your accent color if you change it later. **Stroke Width** sets the outline thickness, and **Opacity** makes an element partly transparent.
 
 **Text.** Select a text element to edit its wording in the **Text** box. Words that come from your profile or the publication, such as the association's name, fill in automatically; anything you type replaces them. Clear the box to restore the original wording the next time the cover loads. Nearby, you will find:

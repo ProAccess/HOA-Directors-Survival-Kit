@@ -224,7 +224,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") { // If form submitted
                 : "An account already exists for that e-mail address. We have sent it a link for choosing a new password. Please check your e-mail.";
         } else if (empty($password1_err) && empty($password2_err) && empty($captcha_err)) {
             // Create new user account
-            $hash = genHash($password1, $login_email);
+            $hash = hashPassword($password1);
             $uid = null;
 
             try {
@@ -290,20 +290,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") { // If form submitted
         // Edit mode - UPDATE existing user
         $uid = $_SESSION['uid'];
 
-        // Only update users table if login_email has changed
-        if ($login_email !== $original_login_email) {
-            error_log("Edit Account Form Debug - Email changed from '$original_login_email' to '$login_email', updating users table");
-            $result_users = true;
-            try {
-                Db::execute('UPDATE users SET login_email = ? WHERE uid = ?', [$login_email, $uid]);
-            } catch (\Throwable $e) {
-                error_log("Edit Account Form Debug - users email UPDATE failed: " . $e->getMessage());
-                $result_users = false;
-            }
-        } else {
-            error_log("Edit Account Form Debug - Email unchanged, skipping users table update");
-            $result_users = true; // Set to true since no update was needed
-        }
+        // The sign-in e-mail is changed only through email_change.php, which confirms the new
+        // address and re-hashes the password with it (the hash includes the address).
+        $login_email = $original_login_email;
+        $result_users = true;
 
         // SIMPLIFIED: author_id is just the uid (no calculation, no special handling)
         // We keep the author_id database field for now (will be removed in future migration)
@@ -819,7 +809,7 @@ error_log("Edit Account Form Debug - About to start HTML output at " . date('Y-m
                                 <div class="form_field_label indent_small">Organization<span class="required">*</span></div>
                                 <div class="form_field_input">
                                     <span class="field_input">
-                                        <input type="text" name="organization" id="organization" value="<?php echo $organization; ?>" size="25" placeholder="Organization" tabindex="5" />
+                                        <input type="text" name="organization" id="organization" value="<?php echo $organization; ?>" size="31" placeholder="Organization" tabindex="5" />
                                     </span>
                                     <span class="errorExplan" id="organization_err_msg"></span>
                                 </div>
@@ -837,12 +827,20 @@ error_log("Edit Account Form Debug - About to start HTML output at " . date('Y-m
 
                             <!-- Column 3: Email -->
                             <div style="flex: 1;">
-                                <div class="form_field_label indent_small">Your e-mail address<span class="required">*</span></div>
+                                <div class="form_field_label indent_small"><?php echo $mode === 'edit' ? 'Sign-in e-mail address' : 'Your e-mail address'; ?><span class="required">*</span></div>
                                 <div class="form_field_input">
                                     <span class="field_input">
-                                        <input type="text" name="login_email" id="login_email"
-                                            data-toggle="tooltip"
-                                            title="This is your sign-in e-mail." value="<?php echo $login_email; ?>" size="25" placeholder="E-mail" tabindex="3" />
+                                        <?php if ($mode === 'edit'): ?>
+                                            <input type="text" name="login_email" id="login_email" readonly
+                                                data-toggle="tooltip"
+                                                title="You sign in with this address, and the Kit's e-mails go to it. Select Change to use a different one."
+                                                value="<?php echo htmlspecialchars($login_email); ?>" size="25" tabindex="-1" style="color: #6c757d" />
+                                            <a href="/pages/email_change.php" style="margin-left: 6px; white-space: nowrap">Change…</a>
+                                        <?php else: ?>
+                                            <input type="text" name="login_email" id="login_email"
+                                                data-toggle="tooltip"
+                                                title="This is your sign-in e-mail." value="<?php echo $login_email; ?>" size="25" placeholder="E-mail" tabindex="3" />
+                                        <?php endif; ?>
                                     </span>
                                     <span class="errorExplan" id="login_email_err_msg"></span>
                                 </div>

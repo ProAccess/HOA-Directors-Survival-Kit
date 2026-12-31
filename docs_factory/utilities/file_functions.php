@@ -7,6 +7,7 @@
 
 session_start(); // Start session to access session variables
 include_once("../config.php"); // Include globals;
+require_once __DIR__ . '/association_access.php';
 
 // Include package & publish utilities
 include_once(__DIR__ . "/package_publish.php");
@@ -2940,9 +2941,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         echo json_encode(array_merge(['success' => true], $status));
         exit;
-    } elseif ($action === 'createGenerationReportStub') {
+    } elseif ($action === 'createGenerationReportStub' || $action === 'appendGenerationReportTrace') {
         header('Content-Type: application/json');
 
+        if (hoaIsAuthorMode()) {
+            hoaSendAssociationDenied(new HoaAssociationAccessDenied('Generation traces are only written in normal mode.'));
+        }
         $generatedDocFolder = trim((string)($_POST['generated_doc_folder'] ?? ''), '/');
         $generationRunId = trim((string)($_POST['generation_run_id'] ?? ''));
         $mode = trim((string)($_POST['mode'] ?? 'normal_create_document'));
@@ -2958,27 +2962,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
         $safeRun = preg_replace('/[^A-Za-z0-9\-_.]/', '_', $generationRunId);
 
-        $reportsDir = rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/documents/' . $generatedDocFolder . '/reports/';
+        try {
+            $workspace = hoaRequireUserWorkspace($assn_ID);
+            $reportsDir = hoaWorkspaceChildPath($workspace, 'documents/' . $generatedDocFolder . '/reports');
+            $reportFile = hoaGenerationReportPath($reportsDir, $generationRunId);
+        } catch (HoaAssociationAccessDenied $denied) {
+            hoaSendAssociationDenied($denied);
+        }
+        $isStub = $action === 'createGenerationReportStub';
+        $traceStage = trim((string)($_POST['trace_stage'] ?? 'unspecified'));
+        $alwaysKeepStages = ['genDoc2_startup', 'genDoc2_post_expression_pass', 'attorney_summary'];
+        if (!$isStub && empty($generation_report_detailed_trace_enabled) && !in_array($traceStage, $alwaysKeepStages, true)) {
+            echo json_encode(['success' => true, 'appended' => false, 'suppressed' => true, 'reason' => 'detailed_trace_disabled']);
+            exit;
+        }
         if (!is_dir($reportsDir) && !@mkdir($reportsDir, 0777, true)) {
             http_response_code(500);
             echo json_encode(['success' => false, 'error' => 'Unable to create reports directory.']);
             exit;
-        }
-
-        $reportFile = $reportsDir . 'Report_Issues in document generation-' . $safeRun . '.md';
-        $stubMarker = '<!-- generation-trace-stub:' . $safeRun . ' -->';
-
-        if (is_file($reportFile)) {
-            $existing = (string)@file_get_contents($reportFile);
-            if ($existing !== '' && str_contains($existing, $stubMarker)) {
-                echo json_encode([
-                    'success' => true,
-                    'report_path' => $reportFile,
-                    'created' => false,
-                    'already_exists' => true,
-                ]);
-                exit;
-            }
         }
 
         $header = "# Issues in document generation\n\n" .
@@ -2987,73 +2988,32 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             '- Generated folder: ' . $generatedDocFolder . "\n" .
             '- Mode: ' . $mode . "\n\n";
 
-        $bootstrap = "## Development bootstrap\n\n" .
-            $stubMarker . "\n" .
-            "- Report file created at generation start for diagnostics visibility.\n\n";
-
-        if (!is_file($reportFile)) {
-            @file_put_contents($reportFile, $header . $bootstrap);
-        } else {
-            @file_put_contents($reportFile, $bootstrap, FILE_APPEND);
+        if ($isStub) {
+            $stubMarker = '<!-- generation-trace-stub:' . $safeRun . ' -->';
+            $exists = is_file($reportFile);
+            if ($exists && str_contains((string)file_get_contents($reportFile), $stubMarker)) {
+                echo json_encode(['success' => true, 'report_path' => $reportFile, 'created' => false, 'already_exists' => true]);
+                exit;
+            }
+            $bootstrap = "## Development bootstrap\n\n" . $stubMarker . "\n"
+                . "- Report file created at generation start for diagnostics visibility.\n\n";
+            if (file_put_contents($reportFile, ($exists ? '' : $header) . $bootstrap, FILE_APPEND | LOCK_EX) === false) {
+                error_log('Unable to write the generation report stub: ' . $reportFile);
+                http_response_code(500);
+                echo json_encode(['success' => false, 'error' => 'Unable to write the generation report.']);
+                exit;
+            }
+            echo json_encode(['success' => true, 'report_path' => $reportFile, 'created' => true]);
+            exit;
         }
 
-        echo json_encode([
-            'success' => true,
-            'report_path' => $reportFile,
-            'created' => true,
-        ]);
-        exit;
-    } elseif ($action === 'appendGenerationReportTrace') {
-        header('Content-Type: application/json');
-
-        $generatedDocFolder = trim((string)($_POST['generated_doc_folder'] ?? ''), '/');
-        $generationRunId = trim((string)($_POST['generation_run_id'] ?? ''));
-        $mode = trim((string)($_POST['mode'] ?? 'normal_create_document'));
-        $traceStage = trim((string)($_POST['trace_stage'] ?? 'unspecified'));
         $tracePayloadRaw = (string)($_POST['trace_payload'] ?? '{}');
-
-        $isDetailedTraceEnabled = !empty($generation_report_detailed_trace_enabled);
-        $alwaysKeepStages = ['genDoc2_startup', 'genDoc2_post_expression_pass', 'attorney_summary'];
-        if (!$isDetailedTraceEnabled && !in_array($traceStage, $alwaysKeepStages, true)) {
-            echo json_encode([
-                'success' => true,
-                'appended' => false,
-                'suppressed' => true,
-                'reason' => 'detailed_trace_disabled'
-            ]);
-            exit;
-        }
-
-        if ($assn_ID === '' || $generatedDocFolder === '') {
-            http_response_code(400);
-            echo json_encode(['success' => false, 'error' => 'Association ID and generated_doc_folder are required.']);
-            exit;
-        }
-
-        if ($generationRunId === '') {
-            $generationRunId = date('Ymd-His');
-        }
-        $safeRun = preg_replace('/[^A-Za-z0-9\-_.]/', '_', $generationRunId);
-
-        $reportsDir = rtrim((string)$path_userfiles, '/') . '/' . $assn_ID . '/documents/' . $generatedDocFolder . '/reports/';
-        if (!is_dir($reportsDir) && !@mkdir($reportsDir, 0777, true)) {
-            http_response_code(500);
-            echo json_encode(['success' => false, 'error' => 'Unable to create reports directory.']);
-            exit;
-        }
-
-        $reportFile = $reportsDir . 'Report_Issues in document generation-' . $safeRun . '.md';
         $tracePayload = json_decode($tracePayloadRaw, true);
         if (!is_array($tracePayload)) {
             $tracePayload = ['raw' => $tracePayloadRaw];
         }
 
         if (!is_file($reportFile)) {
-            $header = "# Issues in document generation\n\n" .
-                '- Generated at: ' . date('c') . "\n" .
-                '- Association ID: ' . $assn_ID . "\n" .
-                '- Generated folder: ' . $generatedDocFolder . "\n" .
-                '- Mode: ' . $mode . "\n\n";
             @file_put_contents($reportFile, $header);
         }
 
@@ -4453,6 +4413,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             echo json_encode(['success' => true, 'fingerprint' => $snapshot,
                 'cacheHit' => $cachedContent !== null, 'processedContent' => $cachedContent]);
+        } catch (HoaAssociationAccessDenied $denied) {
+            hoaSendAssociationDenied($denied);
         } catch (Throwable $e) {
             error_log('Publication preparation cache: ' . $e->getMessage());
             echo json_encode(['success' => false, 'message' => $e->getMessage()]);
@@ -7747,13 +7709,20 @@ function getConversionProgress($sessionId)
     return $_SESSION[$key] ?? ['progress' => 0, 'message' => 'Not started'];
 }
 
-/**
- * Processes template expressions in YAML content using the unified evaluation system
- * 
- * @param string $yamlContent Raw YAML content that may contain {expression} syntax
- * @param string $assn_ID Association ID for profile data loading
- * @return string YAML content with expressions evaluated
- */
+function publicationProfilePath(string $assnId, string $normalFilename): string
+{
+    global $path_authorfiles;
+    if (!hoaValidAssociationID($assnId)) {
+        throw new HoaAssociationAccessDenied('That association ID is not valid.');
+    }
+    if (hoaIsAuthorMode()) {
+        $author = (int)($_SESSION['author_id'] ?? 0);
+        return hoaWorkspaceChildPath($path_authorfiles, $author . '/test_profiles/Profile_' . $assnId . '.json');
+    }
+    return hoaWorkspaceChildPath(hoaRequireUserWorkspace($assnId), $normalFilename);
+}
+
+/** Processes template expressions in YAML content using the selected workspace's profile. */
 function processYamlTemplateExpressions($yamlContent, $assn_ID)
 {
     try {
@@ -7768,7 +7737,7 @@ function processYamlTemplateExpressions($yamlContent, $assn_ID)
         // Try multiple approaches to get profile data
 
         // 1. Check session fields (JavaScript fields object converted to PHP)
-        if (isset($_SESSION['fields'])) {
+        if (!hoaIsAuthorMode() && isset($_SESSION['fields'])) {
             $profileData = $_SESSION['fields'];
             error_log("processYamlTemplateExpressions: Using session fields");
         }
@@ -7780,14 +7749,11 @@ function processYamlTemplateExpressions($yamlContent, $assn_ID)
         }
 
         // 3. Try to load profile from file system
-        if (!$profileData) {
-            global $path_userfiles, $documents_area_segment;
-
-            // Try different profile file locations
-            $profilePaths = [
-                $path_userfiles . $assn_ID . '/profile.json',
-                $path_userfiles . $assn_ID . '/Profile_' . $assn_ID . '.json'
-            ];
+        if (!$profileData && strpos($yamlContent, '{') !== false) {
+            $profilePaths = [publicationProfilePath($assn_ID, "Profile_$assn_ID.json")];
+            if (!hoaIsAuthorMode()) {
+                array_unshift($profilePaths, publicationProfilePath($assn_ID, 'profile.json'));
+            }
 
             foreach ($profilePaths as $profilePath) {
                 if (file_exists($profilePath)) {
@@ -7840,6 +7806,8 @@ function processYamlTemplateExpressions($yamlContent, $assn_ID)
 
         error_log("processYamlTemplateExpressions: COMPLETE - Processed YAML successfully");
         return $processedYaml;
+    } catch (HoaAssociationAccessDenied $denied) {
+        throw $denied;
     } catch (Exception $e) {
         error_log("processYamlTemplateExpressions error: " . $e->getMessage());
         return $yamlContent; // Return original on any error
@@ -8043,7 +8011,7 @@ function detectUnevaluatedTemplateExpressions($content, $contextLabel = 'content
 
 function getPublicationPreparationSnapshot(string $assn_ID, string $entry, array $context): string
 {
-    global $path_userfiles, $path_gendocs_abs, $composition_tuning, $ai_model, $ai_legal_model, $ai_model_strategy;
+    global $path_gendocs_abs, $composition_tuning, $ai_model, $ai_legal_model, $ai_model_strategy;
     $profileId = (string)($context['profileAssociationId'] ?? $assn_ID);
     if (!preg_match('/^[A-Za-z0-9_-]+$/D', $profileId)) {
         throw new RuntimeException('Invalid association in publication preparation context.');
@@ -8051,11 +8019,11 @@ function getPublicationPreparationSnapshot(string $assn_ID, string $entry, array
     $authorMode = hoaIsAuthorMode();
     $authorId = $_SESSION['author_id'] ?? $assn_ID;
     $base = getFileOperationBasePath($assn_ID);
-    $governingRoot = $authorMode ? getGoverningDataRoot($profileId) : rtrim((string)$path_userfiles, '/') . '/' . $profileId;
+    $governingRoot = $authorMode ? getGoverningDataRoot($profileId) : hoaRequireUserWorkspace($profileId);
     $roots = [
         'publication' => ['path' => $authorMode ? $base : dirname($base . $entry), 'kind' => $authorMode ? 'templates' : 'document'],
         'shared_templates' => ['path' => getPubAuthorTemplatesPath(OUR_AUTHOR_ID), 'kind' => 'templates'],
-        'profile' => ['path' => $path_userfiles . $profileId . '/Profile_' . $profileId . '.json', 'kind' => 'inputs'],
+        'profile' => ['path' => publicationProfilePath($profileId, "Profile_$profileId.json"), 'kind' => 'inputs'],
         'governing_documents' => ['path' => $governingRoot . '/governing_docs', 'kind' => 'inputs'],
         'legacy_governing_documents' => ['path' => $governingRoot . '/documents/governing_docs', 'kind' => 'inputs'],
         'legal_packages' => ['path' => $path_gendocs_abs . 'legal_packages', 'kind' => 'inputs'],

@@ -23,6 +23,21 @@ checkContext(resolveHoaRequestContext(['HTTP_X_HOA_MODE' => 'author'], [], ['for
 checkContext(resolveHoaRequestContext([], ['hoa_mode' => 'author'], [], $session)['mode'] === 'author', 'Direct author entry is supported.');
 checkContext($before === $session, 'Resolution must not mutate session identity or mode.');
 
+$normal = ['mode' => 'normal', 'explicit' => true];
+hoaValidateWorkspaceRequest($normal, ['HTTP_X_HOA_CONTEXT' => '1', 'HTTP_X_HOA_ACCOUNT' => '1'], [], $session);
+hoaValidateWorkspaceRequest($normal, [], ['hoa_context' => '1', 'hoa_account' => 'guest'], []);
+foreach ([
+    [['HTTP_X_HOA_CONTEXT' => '1', 'HTTP_X_HOA_ACCOUNT' => 'guest'], 'Your login has changed'],
+    [['HTTP_X_HOA_CONTEXT' => '0', 'HTTP_X_HOA_ACCOUNT' => '1'], 'This page is out of date'],
+] as [$headers, $message]) {
+    try {
+        hoaValidateWorkspaceRequest($normal, $headers, [], $session);
+        throw new RuntimeException('Stale workspace context was accepted.');
+    } catch (UnexpectedValueException $error) {
+        checkContext(str_starts_with($error->getMessage(), $message), 'Wrong workspace context rejection.');
+    }
+}
+
 foreach ([
     [['HTTP_X_HOA_MODE' => 'author'], ['hoa_mode' => 'normal'], [], $session],
     [[], [], ['forceAuthorMode' => 'true', 'isAuthorMode' => 'false'], $session],

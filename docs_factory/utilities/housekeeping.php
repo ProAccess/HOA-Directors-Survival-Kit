@@ -225,7 +225,7 @@ function housekeepingDebugSnapshots(array $roots, int $maxAgeSeconds, int $now):
  * whose folder has had no activity for $days. Guest use touches .access.json daily, so this
  * only removes profiles nobody has opened. Claimed and pre-access-control profiles are kept.
  */
-function housekeepingGuestAssociations(string $userfilesRoot, int $days, int $now): array
+function housekeepingGuestAssociations(int $days, int $now): array
 {
     $result = ['items' => 0, 'bytes' => 0];
     if ($days <= 0) {
@@ -233,18 +233,55 @@ function housekeepingGuestAssociations(string $userfilesRoot, int $days, int $no
     }
     require_once __DIR__ . '/association_access.php';
     hoaRequireAssociationAccessTable(); // Without the members table, ownership is unknown: delete nothing
-    foreach (glob(rtrim($userfilesRoot, '/') . '/*', GLOB_ONLYDIR) ?: [] as $dir) {
+    foreach (glob(hoaUserfilesRoot() . '*', GLOB_ONLYDIR) ?: [] as $dir) {
         $assnId = basename($dir);
-        if (is_link($dir) || !hoaValidAssociationID($assnId)) continue;
-        $access = json_decode((string)@file_get_contents("$dir/.access.json"), true);
-        if (empty($access['guest_key_hashes']) || hoaAssociationMembers($assnId) !== []) continue;
-        if (housekeepingNewest($dir) < $now - $days * 86400) {
-            $result['bytes'] += housekeepingRemove($dir);
+        if (is_link($dir) || !hoaValidAssociationID($assnId) || !is_file("$dir/.access.json")) continue;
+        $removed = hoaWithAssociationLock($assnId, static function () use ($dir, $assnId, $days, $now): ?int {
+            if (!is_dir($dir) || is_link($dir) || hoaReadAccessFile($assnId)['guest_key_hashes'] === []
+                || hoaAssociationMembers($assnId) !== [] || housekeepingNewest($dir) >= $now - $days * 86400) {
+                return null;
+            }
+            return housekeepingRemove($dir, true);
+        });
+        if ($removed !== null) {
+            $result['bytes'] += $removed;
             $result['items']++;
             error_log("Housekeeping: removed unclaimed guest association $assnId after $days days unused");
         }
     }
     return $result;
+}
+
+/**
+ * Waits for the database, which may still be starting when the job runs at login
+ * (the Mac's LaunchAgent uses RunAtLoad and MAMP starts MySQL afterwards).
+ * Returns true once $probe succeeds, false when $timeoutSecs passes first.
+ */
+function housekeepingWaitForDatabase(callable $probe, int $timeoutSecs, int $intervalSecs = 10, ?callable $sleep = null): bool
+{
+    $sleep ??= static function (int $secs): void { sleep($secs); };
+    for ($waited = 0; ; $waited += $intervalSecs) {
+        if ($probe()) return true;
+        if ($waited + $intervalSecs > $timeoutSecs) return false;
+        $sleep($intervalSecs);
+    }
+}
+
+function housekeepingDatabaseReachable(): bool
+{
+    // mysqli_report() returns a success flag, not the old mode, so read the mode from the driver.
+    $previous = (new mysqli_driver())->report_mode;
+    mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
+    try {
+        $db = new mysqli(getenv('DB_HOST') ?: 'localhost', getenv('DB_USER') ?: 'root',
+            getenv('DB_PASSWORD') !== false ? getenv('DB_PASSWORD') : 'root', getenv('DB_NAME') ?: 'hoa_kit');
+        $db->close();
+        return true;
+    } catch (Throwable $e) {
+        return false;
+    } finally {
+        mysqli_report($previous);
+    }
 }
 
 function housekeepingSize(int $bytes): string
@@ -305,6 +342,9 @@ if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
     require_once __DIR__ . '/../../vendor/autoload.php';
     require_once __DIR__ . '/publication_retirement.php';
     $settings = $publish_config['cleanup_config'] ?? [];
+    if (!housekeepingWaitForDatabase('housekeepingDatabaseReachable', 600)) {
+        throw new RuntimeException('The database did not become available within 10 minutes.');
+    }
     $now = time();
     $fixtures = housekeepingTestFixtures(dirname(__DIR__, 2), $now);
     echo "Abandoned test fixtures: removed {$fixtures['items']} item(s), " . housekeepingSize($fixtures['bytes']) . ".\n";
@@ -336,7 +376,7 @@ if (realpath($_SERVER['SCRIPT_FILENAME'] ?? '') === __FILE__) {
     $guestDays = (int)($settings['guest_profile_days'] ?? 0);
     $guestFailed = false;
     try {
-        $guests = housekeepingGuestAssociations((string)$path_userfiles, $guestDays, $now);
+        $guests = housekeepingGuestAssociations($guestDays, $now);
     } catch (Throwable $e) {
         $guests = ['items' => 0, 'bytes' => 0];
         $guestFailed = true;
