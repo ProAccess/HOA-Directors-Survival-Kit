@@ -163,6 +163,35 @@ function modeToggleFor(mode, account = 'mode-preference') {
         assert.equal(image.searchParams.get('hoa_context'), '1');
         assert.equal(image.searchParams.get('hoa_account'), '1');
     }
+
+    const recovery = windowFor('normal');
+    const profiler = fs.readFileSync(path.join(__dirname, '../../pages/profiler_form.php'), 'utf8');
+    const directorsStart = profiler.indexOf('        async function hoaDirectorsRequest(payload)');
+    const directorsEnd = profiler.indexOf('        function directorsButton(', directorsStart);
+    assert.ok(directorsStart >= 0 && directorsEnd > directorsStart);
+    vm.runInContext(profiler.slice(directorsStart, directorsEnd), recovery.context);
+    recovery.context.fetch = async (_url, {headers, body}) => {
+        const request = JSON.parse(body);
+        assert.equal(headers.get('X-HOA-Mode'), 'normal');
+        assert.equal(headers.get('X-HOA-Context'), '1');
+        assert.equal(headers.get('X-HOA-Account'), '1');
+        const intended = request.action === 'mine' ? null : request.assn_ID;
+        const authorized = headers.get('X-HOA-Association') === intended;
+        return {ok: authorized, json: async () => ({
+            success: authorized, associations: [{assn_id: 'association-B'}],
+            error: authorized ? undefined : 'This request still names the previous association.'
+        })};
+    };
+    const available = await recovery.context.hoaDirectorsRequest({action: 'mine'});
+    assert.equal(available.associations[0].assn_id, 'association-B');
+    await recovery.context.hoaDirectorsRequest({action: 'overview', assn_ID: available.associations[0].assn_id});
+    assert.equal(recovery.context.hoaRequestHeaders()['x-hoa-association'], 'association-A',
+        'An account-wide or targeted request does not change the loaded association.');
+    const accountWide = new Request('https://test.local/docs_factory/utilities/association_directors.php', {
+        method: 'POST', headers: {'Content-Type': 'application/json', 'X-HOA-Association': 'association-A'},
+    });
+    await recovery.context.hoaFetch(accountWide, {associationId: null, body: JSON.stringify({action: 'mine'})});
+
     author.context.fields = {assn_ID: {value: '(Not yet determined)'}};
     const editorSource = fs.readFileSync(path.join(__dirname, '../../pages/edit.php'), 'utf8');
     const imageUrls = editorSource.match(/const apiUrl = `[^`]*get_image_path\.php[^`]*`;/g);

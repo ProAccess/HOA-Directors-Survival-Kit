@@ -404,11 +404,15 @@ author mode. Cover endpoints prefer the request's association over shared sessio
 restoration; conversion receives the active profile's state explicitly.
 
 Application fetch/AJAX/XHR requests carry `X-HOA-Mode`, `X-HOA-Context: 1`,
-`X-HOA-Account`, and the active association when available. URLs used by image
-elements carry equivalent query parameters via `hoaRequestUrl`. Static assets and
-external URLs are not decorated. Invalid or conflicting context, obsolete callers,
-and mismatched logins are rejected visibly. These context markers are not
-permissions: existing authorization and path/write guards still apply.
+`X-HOA-Account`, and the active association when available. For a profile load
+or Directors request, `hoaFetch` can send the target `associationId` instead.
+Account-wide association lookup sets it to `null` to omit the association
+header, so losing access to one profile does not block switching. URLs used by
+image elements carry equivalent query parameters via `hoaRequestUrl`. Static
+assets and external URLs are not decorated. Invalid or conflicting context,
+obsolete callers, and mismatched logins are rejected visibly. These context
+markers are not permissions: existing authorization and path/write guards
+still apply.
 
 **Association access.** In normal mode, every request that names an association
 (`X-HOA-Association`, `hoa_assn`, `assn_ID`/`assn_id` in the query, form, or JSON
@@ -438,13 +442,22 @@ MySQL advisory lock. They recheck membership and guest credentials or activity
 under that lock before writing or deleting. Membership applies to the exact
 saved spelling of the association's folder.
 
+Account deletion takes the affected association locks in case-insensitive ID
+order, then locks the user row in the same transaction that checks for a
+remaining owner and deletes the account and its memberships. Adding a member
+locks the same user row and requires it to exist. If a membership was added
+outside the initial set of locks, deletion stops and can be retried.
+
 **Directors and invitations.** Signed-in users manage directors through
 `docs_factory/utilities/association_directors.php` (JSON POST: `mine`, `overview`,
 `invite`, `revoke`, `remove`, `make_owner`), surfaced in the profile page's Load
 Profile and Directors dialogs. Any director may invite another by e-mail; the
 single-use link expires after 14 days and only its SHA-256 hash is kept in the
-association's `.invites.json`. `pages/accept_invite.php` adds the signed-in user as
-a director when their account e-mail matches the invitation. Owners may remove
+association's `.invites.json`. Invitation changes hold the association lock
+from lookup through replacement of that file. Email is sent outside the lock;
+failed delivery withdraws only the token created for that attempt.
+`pages/accept_invite.php` adds the signed-in user as a director when their
+account e-mail matches the invitation. Owners may remove
 directors and make others owners; any director may leave; the last owner cannot be
 removed. Sign-in, Cancel, and the Request Account link use the validated return
 path. Sign-in rejects non-local destinations and ASCII control characters

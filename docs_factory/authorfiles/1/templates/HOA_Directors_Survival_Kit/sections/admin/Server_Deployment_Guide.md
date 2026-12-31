@@ -586,6 +586,14 @@ administrator's `uid` as `added_by`, and the current Unix time as `added_at`.
 Do not overwrite membership or guest credentials. Verify the row before
 resuming service.
 
+### Before deleting an account
+
+Site Administration blocks deletion if the account is the only owner of any
+association. The message gives you the Association ID. Arrange for a verified
+director to become an owner through the association's **Directors** dialog, and
+confirm they can load the profile before trying the deletion again. Deleting an
+account removes its memberships, not the association's profile or documents.
+
 ## Not Yet Set Up (Know Before You Need It)
 
 - **The app currently runs on one server only.** If usage grows to the point that one

@@ -101,12 +101,13 @@
         return url.href;
     }
 
-    function headersForMode(requestedMode = mode, initial = {}) {
+    function headersForMode(requestedMode = mode, initial = {}, associationId = association()) {
         const headers = new Headers(initial);
         headers.set('X-HOA-Mode', requestedMode);
         headers.set('X-HOA-Context', '1');
         headers.set('X-HOA-Account', account);
-        if (association()) headers.set('X-HOA-Association', association());
+        if (associationId === null) headers.delete('X-HOA-Association');
+        else if (associationId) headers.set('X-HOA-Association', associationId);
         return headers;
     }
 
@@ -120,11 +121,11 @@
     window.hoaRequestHeaders = function () {
         return Object.fromEntries(headersForMode());
     };
-    window.hoaFetch = function (input, options = {}) {
+    window.hoaFetch = function (input, {associationId, ...options} = {}) {
         const url = new URL(typeof input === 'string' || input instanceof URL ? input : input.url, window.location.href);
         if (!isApplicationUrl(url)) return window.fetch(input, options);
         if (transitioning) return Promise.reject(new Error('Workspace is changing. Wait for the page to reload.'));
-        const headers = headersForMode(mode, options.headers || (input instanceof Request ? input.headers : {}));
+        const headers = headersForMode(mode, options.headers || (input instanceof Request ? input.headers : {}), associationId);
         const method = String(options.method || (input instanceof Request ? input.method : 'GET')).toUpperCase();
         return track(window.fetch(input, {...options, headers}), !['GET', 'HEAD'].includes(method));
     };

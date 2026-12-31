@@ -15,6 +15,7 @@ include_once("../docs_factory/utilities/secure.php"); // Include security functi
 include_once("../docs_factory/utilities/turnstile.php"); // Turnstile verification helpers
 include_once("../docs_factory/utilities/email.php"); // send_app_email() helper
 require_once("../docs_factory/utilities/password_reset.php"); // Reset links for duplicate registrations
+require_once("../docs_factory/utilities/return_navigation.php");
 require_once("../vendor/autoload.php");
 
 use HOAKit\Db;
@@ -50,19 +51,16 @@ function upsertUserProfile(int $uid, array $fields): void
 // Determine mode: registration or edit
 $mode = isset($_GET['mode']) && $_GET['mode'] === 'registration' ? 'registration' : 'edit';
 
-// Handle return URL like login.php
-$return_url = '';
-if (isset($_POST['return_url']) && !empty($_POST['return_url'])) {
-    $return_url = $_POST['return_url'];
-} elseif (isset($_GET['return_url'])) {
-    $return_url = $_GET['return_url'];
-} else {
-    // If no return URL provided, use the referring page or default to homepage.
-    // Exclude this form itself - otherwise a successful registration redirects
-    // right back to the (now blank) registration form instead of the homepage.
-    $referer = $_SERVER['HTTP_REFERER'] ?? '';
-    if (!empty($referer) && strpos($referer, $_SERVER['SERVER_NAME']) !== false && strpos($referer, 'edit_account_form.php') === false) {
-        $return_url = $referer;
+$requestedReturnUrl = !empty($_POST['return_url']) ? $_POST['return_url'] : ($_GET['return_url'] ?? null);
+$return_url = hoaLocalReturnPath($requestedReturnUrl ?? ($_SERVER['HTTP_REFERER'] ?? null), $_SERVER['HTTP_HOST'] ?? '');
+if ($requestedReturnUrl !== null && $requestedReturnUrl !== '' && $return_url === null) {
+    error_log('Account form: rejected invalid return URL.');
+}
+if ($return_url !== null) {
+    $returnPath = parse_url($return_url, PHP_URL_PATH);
+    // Keep the normal post-registration destination unless the user came from an invitation.
+    if ($returnPath === '/pages/edit_account_form.php' || ($mode === 'registration' && $returnPath !== '/pages/accept_invite.php')) {
+        $return_url = null;
     }
 }
 
@@ -155,7 +153,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") { // If form submitted
         if (empty(trim($zip))) {
             $_SESSION['sMsg'] = "ZIP code is required when Author Mode is enabled (needed for Author ID calculation).";
             // Redirect back to form with error
-            $redirect_url = $_SERVER['PHP_SELF'] . "?mode=" . $mode;
+            $query = ['mode' => $mode];
+            if ($return_url !== null) $query['return_url'] = $return_url;
+            $redirect_url = '/pages/edit_account_form.php?' . http_build_query($query);
             header("Location: " . $redirect_url);
             exit();
         }
@@ -272,8 +272,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") { // If form submitted
                 $_SESSION['user_name'] = trim($name_first . ' ' . $name_last);
                 $_SESSION['last_activity'] = time();
 
-                // Send the newly-registered (now logged-in) user to the main app.
-                header("Location: /pages/profiler_form.php");
+                header('Location: ' . ($return_url ?? '/pages/profiler_form.php'), true, 303);
                 exit;
             } catch (\Throwable $e) {
                 error_log("Registration: FAILED creating account for email=$login_email - Error: " . $e->getMessage());
@@ -1044,16 +1043,9 @@ error_log("Edit Account Form Debug - About to start HTML output at " . date('Y-m
                     </div>
                 <?php endif; ?>
                 <?php
-                // Smart Cancel button logic based on mode
-                if ($mode === 'registration') {
-                    // In registration mode, return to login.php instead of following return_url
-                    $cancel_url = '/pages/login.php';
-                } else {
-                    // In edit mode, use return_url or default to profiler_form.php
-                    $cancel_url = !empty($return_url) ? $return_url : '/pages/profiler_form.php';
-                }
+                $cancel_url = $mode === 'registration' ? '/pages/login.php' : ($return_url ?? '/pages/profiler_form.php');
                 ?>
-                <button type="button" class="dialog-button" onclick="window.location.href='<?php echo htmlspecialchars($cancel_url); ?>';" tabindex="<?php echo $mode === 'registration' ? '22' : '18'; ?>">Cancel</button>
+                <button type="button" class="dialog-button" onclick="window.location.href=<?php echo htmlspecialchars(json_encode($cancel_url, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP | JSON_INVALID_UTF8_SUBSTITUTE)); ?>;" tabindex="<?php echo $mode === 'registration' ? '22' : '18'; ?>">Cancel</button>
                 <button type="button" class="dialog-button button-default" onclick="check_all_fields()" name="btn_send" tabindex="<?php echo $mode === 'registration' ? '23' : '19'; ?>"><?php echo ($mode === 'registration') ? 'Register' : 'Update Account'; ?></button>
                 </p>
                 </form>

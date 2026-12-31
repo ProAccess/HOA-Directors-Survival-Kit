@@ -60,9 +60,16 @@ function hoaAssociationStore(?array $replacement = null): array
             }
         },
         'members' => fn(string $assnId): array => Db::fetchAll('SELECT assn_id, uid, role FROM association_members WHERE assn_id = ?', [$assnId]),
-        'add' => fn(string $assnId, int $uid, string $role, ?int $addedBy): int => Db::execute(
-            'INSERT IGNORE INTO association_members (assn_id, uid, role, added_by, added_at) VALUES (?, ?, ?, ?, ?)',
-            [$assnId, $uid, $role, $addedBy, time()]),
+        'add' => static function (string $assnId, int $uid, string $role, ?int $addedBy): int {
+            return Db::transaction(static function () use ($assnId, $uid, $role, $addedBy): int {
+                if (Db::fetchOne('SELECT uid FROM users WHERE uid = ? FOR UPDATE', [$uid]) === null) {
+                    throw new HoaAssociationAccessDenied('This account no longer exists. Sign in with an active account.');
+                }
+                return Db::execute(
+                    'INSERT IGNORE INTO association_members (assn_id, uid, role, added_by, added_at) VALUES (?, ?, ?, ?, ?)',
+                    [$assnId, $uid, $role, $addedBy, time()]);
+            });
+        },
         'byUser' => fn(int $uid): array => Db::fetchAll('SELECT assn_id, role FROM association_members WHERE uid = ? ORDER BY added_at', [$uid]),
         'remove' => fn(string $assnId, int $uid): int => Db::execute('DELETE FROM association_members WHERE assn_id = ? AND uid = ?', [$assnId, $uid]),
         'setRole' => fn(string $assnId, int $uid, string $role): int => Db::execute('UPDATE association_members SET role = ? WHERE assn_id = ? AND uid = ?', [$role, $assnId, $uid]),
@@ -133,6 +140,17 @@ function hoaWithAssociationLock(string $assnId, callable $action): mixed
         clearstatcache(true);
         return $action();
     });
+}
+
+/** @param list<string> $assnIds */
+function hoaWithAssociationLocks(array $assnIds, callable $action): mixed
+{
+    sort($assnIds, SORT_STRING | SORT_FLAG_CASE);
+    foreach (array_reverse($assnIds) as $assnId) {
+        $next = $action;
+        $action = static fn(): mixed => hoaWithAssociationLock($assnId, $next);
+    }
+    return $action();
 }
 
 function hoaSignedInUid(): ?int
@@ -407,6 +425,10 @@ function hoaSendAssociationDenied(HoaAssociationAccessDenied $denied): never
 
 const HOA_INVITE_LIFETIME_SECS = 14 * 24 * 60 * 60;
 
+final class HoaInvitationStorageException extends RuntimeException
+{
+}
+
 /** Signed-in user's role, or null; admins who are not members get 'admin'. */
 function hoaAssociationRole(string $assnId): ?string
 {
@@ -446,33 +468,58 @@ function hoaMyAssociations(): array
 function hoaReadInvites(string $assnId): array
 {
     $file = hoaAssociationDir($assnId) . '/.invites.json';
-    $data = is_file($file) ? json_decode((string)file_get_contents($file), true) : [];
-    return array_values(array_filter(is_array($data) ? $data : [],
+    if (!file_exists($file)) {
+        return [];
+    }
+    $json = @file_get_contents($file);
+    $data = $json !== false ? json_decode($json, true) : null;
+    if (!is_array($data) || !array_is_list($data)) {
+        error_log("Association access: could not read invitations for $assnId");
+        throw new HoaInvitationStorageException('Could not read the association invitations. Please try again later.');
+    }
+    return array_values(array_filter($data,
         fn($i) => is_array($i) && ($i['expires_at'] ?? 0) > time()));
 }
 
-function hoaWriteInvites(string $assnId, array $invites): void
+function hoaWriteInvitesUnderLock(string $assnId, array $invites): void
 {
-    file_put_contents(hoaAssociationDir($assnId) . '/.invites.json', json_encode(array_values($invites)), LOCK_EX);
+    $path = hoaAssociationDir($assnId) . '/.invites.json';
+    $directory = realpath(dirname($path));
+    $json = json_encode(array_values($invites), JSON_THROW_ON_ERROR);
+    $staged = $directory !== false ? @tempnam($directory, '.invites-') : false;
+    try {
+        if ($staged === false || dirname($staged) !== $directory
+            || @file_put_contents($staged, $json) !== strlen($json) || !@rename($staged, $path)) {
+            error_log("Association access: could not save invitations for $assnId");
+            throw new HoaInvitationStorageException('Could not save the association invitations. Please try again later.');
+        }
+    } finally {
+        if ($staged !== false && is_file($staged) && !@unlink($staged)) {
+            error_log("Association access: could not remove staged invitations for $assnId");
+        }
+    }
 }
 
-/** Returns the invitation URL path; the caller emails it. */
-function hoaCreateInvite(string $assnId, string $email): string
+/** @return array{path:string, token_hash:string} Invitation link and its stored identifier. */
+function hoaCreateInvite(string $assnId, string $email): array
 {
-    $role = hoaAssociationRole($assnId);
-    if ($role === null || $role === 'admin') {
-        throw new HoaAssociationAccessDenied('Only this association\'s directors can invite other directors.');
-    }
-    $email = strtolower(trim($email));
-    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        throw new InvalidArgumentException('Please enter a valid e-mail address.');
-    }
-    $token = bin2hex(random_bytes(32));
-    $invites = array_values(array_filter(hoaReadInvites($assnId), fn($i) => ($i['email'] ?? '') !== $email));
-    $invites[] = ['email' => $email, 'token_hash' => hash('sha256', $token), 'invited_by' => hoaSignedInUid(),
-        'created_at' => time(), 'expires_at' => time() + HOA_INVITE_LIFETIME_SECS];
-    hoaWriteInvites($assnId, $invites);
-    return '/pages/accept_invite.php?' . http_build_query(['a' => $assnId, 't' => $token]);
+    return hoaWithAssociationLock($assnId, static function () use ($assnId, $email): array {
+        if (!in_array(hoaAssociationRole($assnId), ['owner', 'director'], true)) {
+            throw new HoaAssociationAccessDenied('Only this association\'s directors can invite other directors.');
+        }
+        $email = strtolower(trim($email));
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            throw new InvalidArgumentException('Please enter a valid e-mail address.');
+        }
+        $token = bin2hex(random_bytes(32));
+        $tokenHash = hash('sha256', $token);
+        $invites = array_filter(hoaReadInvites($assnId), fn($i) => ($i['email'] ?? '') !== $email);
+        $invites[] = ['email' => $email, 'token_hash' => $tokenHash, 'invited_by' => hoaSignedInUid(),
+            'created_at' => time(), 'expires_at' => time() + HOA_INVITE_LIFETIME_SECS];
+        hoaWriteInvitesUnderLock($assnId, $invites);
+        return ['path' => '/pages/accept_invite.php?' . http_build_query(['a' => $assnId, 't' => $token]),
+            'token_hash' => $tokenHash];
+    });
 }
 
 /** Adds the signed-in user as a director if the token matches an invitation sent to their e-mail address. */
@@ -483,21 +530,28 @@ function hoaAcceptInvite(string $assnId, string $token, string $signedInEmail): 
         throw new InvalidArgumentException($invalid);
     }
     hoaRequireAssociationAccessTable();
-    $invites = hoaReadInvites($assnId);
-    foreach ($invites as $index => $invite) {
-        if (hash_equals((string)($invite['token_hash'] ?? ''), hash('sha256', $token))) {
-            if (strtolower(trim($signedInEmail)) !== ($invite['email'] ?? '')) {
-                throw new InvalidArgumentException('This invitation was sent to ' . $invite['email']
-                    . '. Sign in with that e-mail address (or register it) to accept it.');
-            }
-            hoaAddAssociationMember($assnId, (int)hoaSignedInUid(), 'director', (int)($invite['invited_by'] ?? 0) ?: null);
-            unset($invites[$index]);
-            hoaWriteInvites($assnId, $invites);
-            error_log('Association access: uid ' . hoaSignedInUid() . " accepted invitation to $assnId");
-            return;
+    hoaWithAssociationLock($assnId, static function () use ($assnId, $token, $signedInEmail, $invalid): void {
+        $uid = hoaSignedInUid();
+        if ($uid === null) {
+            throw new HoaAssociationAccessDenied('Sign in to accept this invitation.');
         }
-    }
-    throw new InvalidArgumentException($invalid);
+        $tokenHash = hash('sha256', $token);
+        $invites = hoaReadInvites($assnId);
+        foreach ($invites as $index => $invite) {
+            if (hash_equals((string)($invite['token_hash'] ?? ''), $tokenHash)) {
+                if (strtolower(trim($signedInEmail)) !== ($invite['email'] ?? '')) {
+                    throw new InvalidArgumentException('This invitation was sent to ' . $invite['email']
+                        . '. Sign in with that e-mail address (or register it) to accept it.');
+                }
+                hoaAddAssociationMember($assnId, $uid, 'director', (int)($invite['invited_by'] ?? 0) ?: null);
+                unset($invites[$index]);
+                hoaWriteInvitesUnderLock($assnId, $invites);
+                error_log("Association access: uid $uid accepted invitation to $assnId");
+                return;
+            }
+        }
+        throw new InvalidArgumentException($invalid);
+    });
 }
 
 /** @return array{members: list<array>, invites: list<array>, role: string} */
@@ -518,6 +572,18 @@ function hoaDirectorsOverview(string $assnId): array
     return ['members' => $members, 'invites' => $invites, 'role' => $role];
 }
 
+/** @param list<array{uid:int, role:string}> $members */
+function hoaHasOtherAssociationOwner(array $members, int $uid): bool
+{
+    $findUser = hoaAssociationStore()['user'];
+    foreach ($members as $member) {
+        if ($member['uid'] !== $uid && $member['role'] === 'owner' && $findUser($member['uid']) !== null) {
+            return true;
+        }
+    }
+    return false;
+}
+
 /** Owners may remove anyone but the last owner; any director may remove themself. */
 function hoaRemoveDirector(string $assnId, int $uid): void
 {
@@ -528,12 +594,11 @@ function hoaRemoveDirector(string $assnId, int $uid): void
             throw new HoaAssociationAccessDenied('Only an owner can remove other directors.');
         }
         $members = hoaAssociationMembers($assnId);
-        $owners = array_filter($members, fn($m) => $m['role'] === 'owner');
         $target = array_values(array_filter($members, fn($m) => $m['uid'] === $uid))[0] ?? null;
         if ($target === null) {
             throw new InvalidArgumentException('That person is not a director of this association.');
         }
-        if ($target['role'] === 'owner' && count($owners) <= 1) {
+        if ($target['role'] === 'owner' && !hoaHasOtherAssociationOwner($members, $uid)) {
             throw new InvalidArgumentException('An association needs at least one owner. Make another director an owner first.');
         }
         (hoaAssociationStore()['remove'])($assnId, $uid);
@@ -557,8 +622,27 @@ function hoaMakeOwner(string $assnId, int $uid): void
 
 function hoaRevokeInvite(string $assnId, string $email): void
 {
-    if (!in_array(hoaAssociationRole($assnId), ['owner', 'director', 'admin'], true)) {
-        throw new HoaAssociationAccessDenied('You are not a director of this association.');
+    hoaWithAssociationLock($assnId, static function () use ($assnId, $email): void {
+        if (!in_array(hoaAssociationRole($assnId), ['owner', 'director', 'admin'], true)) {
+            throw new HoaAssociationAccessDenied('You are not a director of this association.');
+        }
+        $email = strtolower(trim($email));
+        hoaRemoveInvitesUnderLock($assnId, static fn(array $i): bool => ($i['email'] ?? '') === $email);
+    });
+}
+
+/** Undo only the invitation created for the failed delivery, not a newer one for the same address. */
+function hoaDiscardUndeliveredInvite(string $assnId, string $tokenHash): void
+{
+    hoaWithAssociationLock($assnId, static fn() =>
+        hoaRemoveInvitesUnderLock($assnId, static fn(array $i): bool => ($i['token_hash'] ?? '') === $tokenHash));
+}
+
+function hoaRemoveInvitesUnderLock(string $assnId, callable $matches): void
+{
+    $invites = hoaReadInvites($assnId);
+    $remaining = array_filter($invites, static fn(array $i): bool => !$matches($i));
+    if (count($remaining) !== count($invites)) {
+        hoaWriteInvitesUnderLock($assnId, $remaining);
     }
-    hoaWriteInvites($assnId, array_filter(hoaReadInvites($assnId), fn($i) => $i['email'] !== strtolower(trim($email))));
 }

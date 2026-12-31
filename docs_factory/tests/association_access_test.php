@@ -221,7 +221,8 @@ try {
     $mine = hoaMyAssociations();
     check('my associations lists owned profiles', count($mine) === 1 && $mine[0]['assn_id'] === $assn && $mine[0]['role'] === 'owner');
     check('invite rejects a bad e-mail address', fails(fn() => hoaCreateInvite($assn, 'not-an-email')));
-    parse_str((string)parse_url(hoaCreateInvite($assn, 'User13@Example.com'), PHP_URL_QUERY), $link);
+    $invite = hoaCreateInvite($assn, 'User13@Example.com');
+    parse_str((string)parse_url($invite['path'], PHP_URL_QUERY), $link);
     check('invite link carries the ID and a 64-hex token, stored only as a hash', $link['a'] === $assn
         && preg_match('/^[a-f0-9]{64}$/', $link['t']) === 1 && !str_contains((string)file_get_contents("$root/$assn/.invites.json"), $link['t']));
     as_user(14);
@@ -256,6 +257,61 @@ try {
     hoaCreateInvite($assn, 'user15@example.com');
     hoaRevokeInvite($assn, 'USER15@example.com');
     check('invitations can be cancelled', hoaReadInvites($assn) === []);
+
+    $onLock = static function (string $id) use (&$onLock): void {
+        $onLock = null;
+        hoaCreateInvite($id, 'user16@example.com');
+    };
+    hoaCreateInvite($assn, 'user15@example.com');
+    $onLock = null;
+    check('creating an invitation preserves another invitation issued while waiting for the lock',
+        array_column(hoaReadInvites($assn), 'email') === ['user16@example.com', 'user15@example.com']);
+
+    $onLock = static function (string $id) use (&$onLock): void {
+        $onLock = null;
+        hoaCreateInvite($id, 'user17@example.com');
+    };
+    hoaRevokeInvite($assn, 'user15@example.com');
+    $onLock = null;
+    $emails = array_column(hoaReadInvites($assn), 'email');
+    check('revoking an invitation preserves another invitation issued while waiting for the lock',
+        in_array('user17@example.com', $emails, true) && !in_array('user15@example.com', $emails, true));
+
+    $revokedInvite = hoaCreateInvite($assn, 'user18@example.com');
+    parse_str((string)parse_url($revokedInvite['path'], PHP_URL_QUERY), $revokedLink);
+    as_user(18);
+    $onLock = static function (string $id) use (&$onLock): void {
+        $onLock = null;
+        as_user(13);
+        hoaRevokeInvite($id, 'user18@example.com');
+        as_user(18);
+    };
+    check('acceptance cannot add a director if the invitation was revoked while waiting for the lock',
+        fails(fn() => hoaAcceptInvite($assn, $revokedLink['t'], 'user18@example.com'))
+        && !in_array(18, $members_of($assn), true));
+    $onLock = null;
+
+    as_user(13);
+    $unsent = hoaCreateInvite($assn, 'user19@example.com');
+    $replacement = hoaCreateInvite($assn, 'user19@example.com');
+    hoaDiscardUndeliveredInvite($assn, $unsent['token_hash']);
+    $hashes = array_column(hoaReadInvites($assn), 'token_hash');
+    check('failed delivery cannot withdraw a replacement invitation for the same address',
+        in_array($replacement['token_hash'], $hashes, true) && !in_array($unsent['token_hash'], $hashes, true));
+    hoaDiscardUndeliveredInvite($assn, $replacement['token_hash']);
+    check('failed delivery withdraws the invitation when it has not been replaced',
+        !in_array('user19@example.com', array_column(hoaReadInvites($assn), 'email'), true));
+
+    $invitePath = hoaAssociationDir($assn) . '/.invites.json';
+    file_put_contents($invitePath, '{"incomplete":');
+    $storageFailure = false;
+    try {
+        hoaCreateInvite($assn, 'user20@example.com');
+    } catch (HoaInvitationStorageException $error) {
+        $storageFailure = true;
+    }
+    check('an unreadable invitation list is not overwritten', $storageFailure && file_get_contents($invitePath) === '{"incomplete":');
+
     as_user(9, true);
     check('site admin manages without being able to invite', hoaAssociationRole($assn) === 'admin'
         && fails(fn() => hoaCreateInvite($assn, 'y@example.com')));

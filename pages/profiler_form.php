@@ -12334,10 +12334,13 @@ if ($localHousekeepingEnabled) {
             profileValidation.invalidate();
             const data = new URLSearchParams();
             data.append("assn_ID", assn_ID);
+            // Let the server report invalid IDs from the form body instead of putting them in a header.
+            const associationId = /^[A-Za-z0-9_-]{1,128}$/.test(assn_ID) ? assn_ID : null;
 
             try {
                 const response = await hoaFetch('<?php echo $url_load_json_profile ?>', {
                     method: 'POST',
+                    associationId,
                     body: data,
                     headers: {
                         'Content-Type': 'application/x-www-form-urlencoded'
@@ -12406,6 +12409,7 @@ if ($localHousekeepingEnabled) {
 
                 console.log("Profile loaded successfully for " + assn_ID);
                 HOAWorkspace.markProfileBaseline();
+                startProfileAutoSave(); // Resumes if a denied save stopped it
                 loaded = true;
                 return true; // Indicate success
 
@@ -12447,6 +12451,7 @@ if ($localHousekeepingEnabled) {
         async function hoaDirectorsRequest(payload) {
             const response = await hoaFetch('../docs_factory/utilities/association_directors.php', {
                 method: 'POST',
+                associationId: payload.action === 'mine' ? null : (payload.assn_ID ?? null),
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(payload)
             });
