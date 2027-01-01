@@ -1,5 +1,7 @@
 ## Creating your Association’s Profile
 
+![](common/progress_create_profile.svg){width=120px position=float-left}
+
 Everything the Kit customizes — your association's name, its type, its officers, its finances, the rules in its governing documents — comes from one place: the profile you complete in **Create Profile**. Get the profile right, and every document you create from it starts out right. Correct a profile value later, and the correction carries into every document you create afterward.
 
 ### The five sections

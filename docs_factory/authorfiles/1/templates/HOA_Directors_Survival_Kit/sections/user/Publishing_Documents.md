@@ -1,5 +1,7 @@
 ## Publishing Your Document
 
+![](common/progress_publish_documents.svg){width=120px position=float-left}
+
 Publishing turns your edited document into something you can print, share and file: a Word document you can keep editing, a PDF for distribution, or a web page. You can publish as often as you like. Each run replaces the previous file of that format with a fresh one.
 
 ### The Publish tab

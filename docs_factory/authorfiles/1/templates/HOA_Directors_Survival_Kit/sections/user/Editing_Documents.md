@@ -1,20 +1,34 @@
 ## Editing Your Document
 
-A document fresh from **Create Documents** is a strong first draft, not a finished product. **Edit Documents** is where your board makes it its own: confirming the facts, replacing placeholder material, and trimming anything that doesn't apply.
+![](common/progress_edit_documents.svg){width=120px position=float-left}
 
-### What to look for
+When document creation finishes, your new document opens here under the **Edit Documents** tab, automatically. When you come back later, the last document you had open reopens, right where you left off.
+
+To open another document, select **File**, then **Open**, and double-click the file. Each document lives in its own folder, named for the publication, inside your **Documents** area. The document itself is the file ending in **.md**.
+
+### About this *wierd* editor
+
+Later, after you have published your document in Microsoft<sup>®</sup> Word<sup>®</sup> format, you will be able to edit your document in that environment, a common format most are comfortable with.
+
+This editor lets you edit your document while still in *Markdown* format, the format created in the **Create Documents** tab. Markdown can be read by both humans and AI, making it ideal for purposes requiring editing by AI *and* humans. When you later move to the **Publish** tab to convert it to Word format, it will be transformed from Markdown format (with a type of *.md*), to Word (with a type of *.docx*).
+
+### Why edit in *Markdown*
+
+If you are already familiar with Markdown, you can continue editing with this editor. Material below provides help navigating and using Markdown syntax.
+
+You also have the option of proceding directly to the **Publish** tab to convert it to Word format for editing with Word. If you are a Word *expert* and comfortable working with Word *styles*, image *wraps*, *floats* and *sizing*, this may be fine. Alternatively, you may prefer the extra help provided with formatting your custom image insertion and captions, by editing with this Markdown editor.
+
+### Editing your Markdown document
+
+![This built-in editor let's you edit the Markdown files produced under the *Create Documents* tab](images-md/edit document.png){width=100% position=center cap_width=95%}
+A document fresh from **Create Documents** is a strong first draft, not a finished product. **Edit Documents** is where your board makes it its own: confirming the facts, replacing placeholder material, and trimming anything that doesn't apply.
 
 Confirm that names, dates, roles, and other association details are correct. Check that the document reflects the board's current decisions and remove or revise anything that does not apply.
 
 Some material may serve as *place-holder* text, such as rules, example financials, etc. There, you should substitute actual association material.
 
-If you see a red marker such as **[Error 3]** in the text, the app could not complete that bit of customization, usually because of a missing or unexpected profile entry. Correct the passage by hand, or fix the profile entry and create the document again. The status message at the end of document creation tells you when this has happened.
+If you see a red marker such as <span style="color:red">**[Error 3]**</span> in the text, the app could not complete that bit of customization, usually because of a missing or unexpected profile entry. Correct the passage by hand, or fix the profile entry and create the document again. The status message at the end of document creation tells you when this has happened.
 
-### Opening your document
-
-When document creation finishes, your new document opens here automatically. When you come back later, the last document you had open reopens, right where you left off.
-
-To open another document, select **File**, then **Open**, and double-click the file. Each document lives in its own folder, named for the publication, inside your **Documents** area. The document itself is the file ending in **.md**.
 
 ### Markdown in a minute
 
@@ -34,6 +48,7 @@ Some text may look unfamiliar, such as settings in curly braces right after an i
 
 ### The editor at a glance
 
+![The toolbar](images-md/editor toolbar.png){width=80% cap_h_position=center}
 The toolbar across the top of the editor offers, from left to right:
 
 - **Bold**, **Italic** and **Strikethrough**.

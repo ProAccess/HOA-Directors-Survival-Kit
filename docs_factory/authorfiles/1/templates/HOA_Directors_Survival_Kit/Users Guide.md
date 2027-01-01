@@ -1,4 +1,4 @@
-# User's Guide
+# User’s Guide
 
 {requireOnce("sections/user/Getting_Started.md")}
 
@@ -8,33 +8,38 @@
 
 {requireOnce("sections/user/Association_Profile.md")}
 
+![](common/star divider.svg){width=30% position=center v_padding=10px fill=accent-dark stroke_color=accent-dark}
+
 \newpage
 
 {requireOnce("sections/user/Creating_Documents.md")}
+
+![](common/star divider.svg){width=30% position=center v_padding=10px fill=accent-dark stroke_color=accent-dark}
 
 \newpage
 
 {requireOnce("sections/user/Editing_Documents.md")}
 
+![](common/star divider.svg){width=30% position=center v_padding=10px fill=accent-dark stroke_color=accent-dark}
+
 \newpage
 
 {requireOnce("sections/user/Publishing_Documents.md")}
 
-\newpage
-
 {requireOnce("sections/user/Publication_Info_and_Covers.md")}
-
-\newpage
 
 {requireOnce("sections/user/Report_For_Attorney.md")}
 
 ![](../common_content/divider-decoration.svg){width=100px fill=accent-dark position=center}
 
-<hr>
 \newpage
 
 {requireOnce("sections/user/Quick_Reference.md")}
 
+![](common/star divider.svg){width=30% position=center v_padding=10px fill=accent-dark stroke_color=accent-dark}
+
 \newpage
 
 {requireOnce("sections/user/Third_Party_Software_Attributions.md")}
+
+![](../common_content/divider-decoration.svg){width=100px fill=accent-dark position=center}
