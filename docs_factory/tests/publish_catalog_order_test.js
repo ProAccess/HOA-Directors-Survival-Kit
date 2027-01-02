@@ -11,7 +11,7 @@ function section(start, end) {
     return source.slice(from, to);
 }
 const metadataCode = section('            const catalogFolderOrder = new Map();',
-    '            const fileListResult = await getFileList');
+    '            const topLevelEntries = fileListResult.files;');
 const folderCode = section('            publications.sort((a, b) => {',
     '            if (publications.length === 0)');
 const variantCode = section('                    if (isAuthorMode) {\n                        manifestVariants.sort',

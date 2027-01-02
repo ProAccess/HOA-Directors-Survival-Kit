@@ -138,7 +138,7 @@ async function run() {
     assert.deepEqual(agreementEvents.slice(0, 3), ['close', 'disable', 'recheck']);
     assert.match(agreementEvents[3], /verify your current association profile/i);
 
-    const loadStart = source.indexOf('        async function loadJsonProfile(assn_ID)');
+    const loadStart = source.indexOf('        // A remembered ID that this browser may no longer use');
     const loadEnd = source.indexOf('        //=============== Load profile from association ID', loadStart);
     assert.ok(loadStart >= 0 && loadEnd > loadStart);
     const loads = [];
@@ -148,6 +148,7 @@ async function run() {
     let activeAssociation = 'revoked';
     let baseline;
     let loadRechecks = 0;
+    const alerts = [];
     const loadContext = vm.createContext({
         URLSearchParams, Date, Number,
         console: {log() {}, error() {}},
@@ -157,8 +158,15 @@ async function run() {
         document: {getElementById: () => null},
         assignFields: data => { assigned.push(data.name); loadContext.fields.name.value = data.name; },
         refreshAllDependentSelectFields() {}, refreshAllFieldDisableStates() {},
-        fields: {name: {value: 'Revoked profile'}}, setCookie() {},
-        HOAWorkspaceStorage: {setItem: (_key, value) => { activeAssociation = value; }, getItem: () => activeAssociation},
+        fields: {name: {value: 'Revoked profile'}, assn_ID: {value: 'revoked'}}, setCookie() {},
+        formsdata: {setup: {assn_ID: {default_value: '(Not yet determined)'}}},
+        escapeHtml: value => String(value).replaceAll('<', '&lt;'),
+        showAlert: (message, title) => alerts.push([message, title]),
+        HOAWorkspaceStorage: {
+            setItem: (_key, value) => { activeAssociation = value; },
+            getItem: () => activeAssociation,
+            removeItem: () => { activeAssociation = null; },
+        },
         updateProfileLastSaved() {},
         HOAWorkspace: {
             markProfileBaseline: () => { baseline = loadContext.fields.name.value; },
@@ -180,6 +188,22 @@ async function run() {
     loads[0].resolve({ok: false, json: async () => ({accessDenied: true, message: 'Access denied.'})});
     assert.equal(await denied, false);
     assert.equal(timers.length, 0, 'A refused load does not restart autosave.');
+    assert.equal(loadContext.fields.assn_ID.value, 'revoked', 'A manually requested ID is left for the user to correct.');
+    assert.equal(activeAssociation, 'revoked');
+
+    const rememberedDenial = 'This association\'s profile belongs to registered directors. Sign in to use it.';
+    const remembered = loadContext.loadJsonProfile('revoked', {remembered: true});
+    loads[1].resolve({ok: false, json: async () => ({accessDenied: true, message: rememberedDenial})});
+    assert.equal(await remembered, false);
+    assert.equal(loadContext.fields.assn_ID.value, '(Not yet determined)',
+        'A denied remembered association no longer names itself on catalog and publishing requests.');
+    assert.equal(activeAssociation, null, 'The tab forgets the denied association; the cookie still reopens it after sign-in.');
+    const [rememberedAlert, rememberedTitle] = alerts.at(-1);
+    assert.equal(rememberedTitle, 'Saved profile not opened');
+    assert.ok(rememberedAlert.includes('remembered association revoked') && rememberedAlert.includes(rememberedDenial),
+        'The visitor sees which remembered association failed and the server\'s reason.');
+    loads.splice(0, 1); // Keep the later request indexes below unchanged.
+    activeAssociation = 'revoked';
     const earlier = loadContext.loadJsonProfile('earlier');
     const later = loadContext.loadJsonProfile('later');
     loads[2].resolve({ok: true, json: async () => ({name: 'later'}), headers: {get: () => null}});

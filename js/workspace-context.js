@@ -146,6 +146,19 @@
 
     window.HOAWorkspace = Object.freeze({
         mode,
+        async responseError(response, action) {
+            if (response.headers.get('Content-Type')?.includes('application/json')) {
+                const data = await response.json().catch(error => {
+                    console.error('Could not read workspace error response:', error);
+                    return null;
+                });
+                const reason = data?.message || data?.error;
+                if (typeof reason === 'string' && reason.trim()) return new Error(reason);
+            }
+            return new Error(`${action} (HTTP ${response.status}). ${response.status === 403
+                ? 'The server refused the request. If reloading does not help, contact the site administrator.'
+                : 'Reload the page and try again. If the problem persists, contact the site administrator.'}`);
+        },
         markProfileBaseline(data) {
             profileBaseline = profileFingerprint(data);
         },

@@ -16,36 +16,11 @@ use HOAKit\Db;
 $primaryColor = isset($_GET['primaryColor']) ? urldecode($_GET['primaryColor']) : '#1e3a5f';
 $isAuthorMode = hoaIsAuthorMode();
 
-// Build profile data for expression evaluation
-// First, try to get profile data from POST data (sent by JavaScript)
-$profileData = [];
-
-if (isset($_POST['profileData'])) {
-    // Profile data sent via POST from generate.php
-    $profileData = json_decode($_POST['profileData'], true);
-} elseif (isset($_SESSION['assn_ID']) && $_SESSION['assn_ID']) {
-    // Fallback: try to load from profile.json file
-    $assn_ID = $_SESSION['assn_ID'];
-    $profilePath = $path_userfiles . $assn_ID . '/profile.json';
-
-    if (file_exists($profilePath)) {
-        $profileJson = file_get_contents($profilePath);
-        $profileObj = json_decode($profileJson, true);
-
-        if ($profileObj && is_array($profileObj)) {
-            foreach ($profileObj as $key => $field) {
-                if (is_array($field) && isset($field['value'])) {
-                    $profileData[$key] = $field['value'];
-                } elseif (!is_array($field)) {
-                    $profileData[$key] = $field;
-                }
-            }
-        }
-    }
-}
+// The catalog uses submitted display values, never a profile read from association storage.
+$profileData = isset($_POST['profileData']) ? json_decode($_POST['profileData'], true) : [];
 
 // Fallback profile data if none loaded
-if (empty($profileData)) {
+if (!is_array($profileData) || $profileData === []) {
     $profileData = [
         'assn_name' => 'Your Community Association',
         'formal_name' => 'Your Community Association'
