@@ -12340,9 +12340,11 @@ if ($localHousekeepingEnabled) {
         //=============== Code to load user-entered form fields from saved json file
         // A remembered ID that this browser may no longer use must stop naming the association
         // on every request, or unrelated features such as the publication catalog are refused too.
-        function forgetDeniedRememberedAssociation(assn_ID, reason) {
+        // notify: false when the reason is already shown elsewhere, such as the open Load Profile dialog.
+        function forgetDeniedRememberedAssociation(assn_ID, reason, { notify = true } = {}) {
             if (fields.assn_ID?.value === assn_ID) fields.assn_ID.value = formsdata?.setup?.assn_ID?.default_value || '(Not yet determined)';
             if (HOAWorkspaceStorage.getItem('assn_ID') === assn_ID) HOAWorkspaceStorage.removeItem('assn_ID');
+            if (!notify) return;
             const signedIn = String(window.HOA_WORKSPACE_BOOTSTRAP?.account || 'guest') !== 'guest';
             showAlert(`This browser remembered association ${escapeHtml(assn_ID)} from your earlier visit. ${escapeHtml(reason)}<br><br>` +
                 (signedIn
@@ -12375,14 +12377,17 @@ if ($localHousekeepingEnabled) {
                 if (version !== normalProfileLoadVersion) return null;
                 if (!response.ok) {
                     const failure = await response.json().catch(() => ({}));
+                    // A newer load may have finished while this body was read; its state must stand.
+                    if (version !== normalProfileLoadVersion) return null;
                     const message = failure.message || failure.error || "Profile not found.";
                     // Show error in the dialog's error message area
                     const errorDisplay = document.getElementById('loadMsg_red');
+                    if (failure.accessDenied && remembered) {
+                        forgetDeniedRememberedAssociation(assn_ID, message, { notify: !errorDisplay });
+                    }
                     if (errorDisplay) {
                         errorDisplay.textContent = message;
-                    } else if (failure.accessDenied && remembered) {
-                        forgetDeniedRememberedAssociation(assn_ID, message);
-                    } else if (failure.accessDenied) {
+                    } else if (failure.accessDenied && !remembered) {
                         showAlert(message, 'Profile not loaded');
                     }
 

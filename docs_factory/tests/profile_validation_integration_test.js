@@ -211,6 +211,43 @@ async function run() {
     assert.equal(await signedInDenial, false);
     assert.equal(alerts.at(-1)[1], 'Saved profile not opened');
     assert.match(alerts.at(-1)[0], /Load Profile/, 'A signed-in user is directed to an association they can access.');
+
+    // The Load Profile dialog shows the reason, but the denied remembered ID is still forgotten.
+    const dialogError = {textContent: ''};
+    loadContext.document.getElementById = id => (id === 'loadMsg_red' ? dialogError : null);
+    loadContext.fields.assn_ID.value = 'revoked';
+    activeAssociation = 'revoked';
+    const alertCount = alerts.length;
+    const deniedWithDialog = loadContext.loadJsonProfile('revoked', {remembered: true});
+    loads[3].resolve({ok: false, json: async () => ({accessDenied: true, message: 'Denied while dialog open.'})});
+    assert.equal(await deniedWithDialog, false);
+    assert.equal(dialogError.textContent, 'Denied while dialog open.');
+    assert.equal(loadContext.fields.assn_ID.value, '(Not yet determined)', 'The open dialog does not keep a denied ID in the fields.');
+    assert.equal(activeAssociation, null, 'The open dialog does not keep a denied ID in tab storage.');
+    assert.equal(alerts.length, alertCount, 'The dialog already shows the reason, so no alert is added.');
+    loadContext.document.getElementById = () => null;
+
+    // A denial body read after a newer load of the same profile succeeds must not undo that load.
+    loadContext.fields.assn_ID.value = 'revoked';
+    activeAssociation = 'revoked';
+    let releaseDenial;
+    const staleDenial = loadContext.loadJsonProfile('revoked', {remembered: true});
+    loads[4].resolve({ok: false, json: () => new Promise(resolve => { releaseDenial = resolve; })});
+    await new Promise(resolve => setImmediate(resolve));
+    const newer = loadContext.loadJsonProfile('revoked');
+    loads[5].resolve({ok: true, json: async () => ({name: 'Restored profile'}), headers: {get: () => null}});
+    assert.equal(await newer, true);
+    releaseDenial({accessDenied: true, message: 'Stale denial.'});
+    assert.equal(await staleDenial, null);
+    assert.equal(loadContext.fields.assn_ID.value, 'revoked', 'A stale denial leaves the newer profile\'s ID in place.');
+    assert.equal(activeAssociation, 'revoked', 'A stale denial leaves the newer profile in tab storage.');
+    assert.equal(alerts.length, alertCount, 'A stale denial shows no alert.');
+    assigned.length = 0;
+    timers.length = 0;
+    vm.runInContext('profileAutoSaveTimerId = null;', loadContext);
+    loadRechecks = 0;
+    loads.splice(3, 3);
+
     loads.splice(0, 2); // Keep the later request indexes below unchanged.
     activeAssociation = 'revoked';
     const earlier = loadContext.loadJsonProfile('earlier');

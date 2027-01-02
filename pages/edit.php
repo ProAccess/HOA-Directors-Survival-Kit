@@ -24927,7 +24927,7 @@ You can test various expressions:
         }
 
         // Show popup blocked dialog (enhanced for template testing)
-        function showPopupBlockedDialog(htmlFileUrl, isTemplateTest = false) {
+        function showPopupBlockedDialog(htmlFileUrl, isTemplateTest = false, previewOptions = {}) {
             const notification = document.createElement('div');
             const overlay = document.createElement('div');
 
@@ -24974,7 +24974,7 @@ You can test various expressions:
 
             // Event handlers
             function openPreviewAndClose() {
-                if (!HOAPreviewWindow.open(htmlFileUrl)) {
+                if (!HOAPreviewWindow.open(htmlFileUrl, previewOptions)) {
                     alert('Unable to open the preview window. Please allow popups for this site and try again.');
                     return;
                 }

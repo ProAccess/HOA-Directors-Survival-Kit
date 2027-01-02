@@ -1,6 +1,9 @@
 {
     "version": 1,
     "files": {
+        "divider-decoration.svg": {
+            "library_sha256": "88a96055f16782fb911ee5fdf07525d1a746a3bcf9bbf38d71f1a797862ad92d"
+        },
         "progress_create_documents.svg": {
             "library_sha256": "e563a5247f3fa4d4ba75516b7dde7d9606f6f8d761d2e78e20b3d36841777a93"
         },
