@@ -3396,6 +3396,7 @@ if ($localHousekeepingEnabled) {
                 try {
                     if (isAuthorMode()) return;
 
+                    await profileFieldsReady;
                     const assn_ID = loadCookie();
                     if (!assn_ID || assn_ID.length < 14) {
                         updateButtonStates("profile");
@@ -3441,19 +3442,10 @@ if ($localHousekeepingEnabled) {
             // Update button click handlers for new mode routing
             updateButtonClickHandlers();
 
-            // Clear test profile context when exiting author mode
+            // Mode switches reload the page, so this runs only at startup; the normal-mode
+            // profile is opened by the startup auto-load once the profile form has loaded.
             if (!isAuthorMode) {
                 clearCurrentTestProfile();
-
-                // Optionally reload the user's actual profile
-                const assn_ID = loadCookie();
-                if (assn_ID && assn_ID.length >= 14) {
-                    console.log('Reloading user profile after exiting author mode');
-                    loadJsonProfile(assn_ID, { remembered: true });
-                }
-            } else {
-                // Entering author mode - fields should remain empty for new users
-                // setupTestDataIfNeeded(); // REMOVED: Don't auto-populate test data
             }
 
             // Update profile context indicators
@@ -12011,10 +12003,16 @@ if ($localHousekeepingEnabled) {
             document.cookie = cookieName + "=" + value + ";" + expires + ";path=/"; // Save the cookie
         }
 
+        // Before formfields.json loads there is no field to show the ID in; the caller still gets it.
+        function showRememberedAssnID(value) {
+            const field = formsdata?.setup?.assn_ID;
+            if (field) field.value = value;
+        }
+
         function loadCookie() {
             const saved = HOAWorkspaceStorage.getItem('assn_ID');
             if (saved) {
-                formsdata.setup.assn_ID.value = saved;
+                showRememberedAssnID(saved);
                 return saved;
             }
             if (isAuthorMode()) return null;
@@ -12025,7 +12023,7 @@ if ($localHousekeepingEnabled) {
                 let cookie = cookieArray[i].trim();
                 if (cookie.indexOf(cookieName) === 0) { // Find the cookie with the specified name
                     const value = cookie.substring(cookieName.length, cookie.length);
-                    formsdata.setup.assn_ID.value = value;
+                    showRememberedAssnID(value);
                     console.log('loadCookie: Loaded assn_ID from cookie:', value);
                     HOAWorkspaceStorage.setItem('assn_ID', value);
                     return value;
@@ -12343,7 +12341,7 @@ if ($localHousekeepingEnabled) {
         // A remembered ID that this browser may no longer use must stop naming the association
         // on every request, or unrelated features such as the publication catalog are refused too.
         function forgetDeniedRememberedAssociation(assn_ID, reason) {
-            if (fields.assn_ID?.value === assn_ID) fields.assn_ID.value = formsdata.setup.assn_ID.default_value || '(Not yet determined)';
+            if (fields.assn_ID?.value === assn_ID) fields.assn_ID.value = formsdata?.setup?.assn_ID?.default_value || '(Not yet determined)';
             if (HOAWorkspaceStorage.getItem('assn_ID') === assn_ID) HOAWorkspaceStorage.removeItem('assn_ID');
             const signedIn = String(window.HOA_WORKSPACE_BOOTSTRAP?.account || 'guest') !== 'guest';
             showAlert(`This browser remembered association ${escapeHtml(assn_ID)} from your earlier visit. ${escapeHtml(reason)}<br><br>` +

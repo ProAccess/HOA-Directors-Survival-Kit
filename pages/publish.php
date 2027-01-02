@@ -2939,7 +2939,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             console.log('📋 TABLE BUILD: Validation tracking found with', window.validatedTemplates.size, 'entries');
         }
 
-        const assn_ID = fields.assn_ID.value;
+        const assn_ID = (typeof fields !== 'undefined' && fields?.assn_ID?.value) || '';
         const errMsgEl = document.getElementById('publish_pubGenErrMsg');
         const publicationsDiv = document.getElementById('publish_publications_table');
         const yamlFormContainer = document.getElementById('yamlEditorControlsContainer');

@@ -234,5 +234,34 @@ async function run() {
     assert.equal(loadRechecks, 1, 'An obsolete response does not trigger another validation.');
     assert.equal(timers.length, 1, 'An obsolete response does not start another timer.');
     console.log('PASS profile validation UI state, stale snapshots, retry, and profile-switch gating');
+
+    // Startup can ask for the remembered association before formfields.json has loaded.
+    const cookieStart = source.indexOf('        // Before formfields.json loads there is no field');
+    const cookieEnd = source.indexOf('        // Shows when the profile on screen was last saved', cookieStart);
+    const stored = new Map([['assn_ID', '123456789012ASSOCI']]);
+    const early = vm.createContext({
+        formsdata: {}, isAuthorMode: () => false, document: {cookie: ''}, console,
+        HOAWorkspaceStorage: {getItem: key => stored.get(key) ?? null, setItem: (key, value) => stored.set(key, value)}
+    });
+    vm.runInContext(source.slice(cookieStart, cookieEnd), early);
+    assert.equal(early.loadCookie(), '123456789012ASSOCI', 'The remembered ID is available before the profile form loads.');
+    stored.clear();
+    early.document.cookie = 'assn_ID=123456789012COOKIE';
+    early.formsdata = {setup: {assn_ID: {value: ''}}};
+    assert.equal(early.loadCookie(), '123456789012COOKIE');
+    assert.equal(early.formsdata.setup.assn_ID.value, '123456789012COOKIE', 'A loaded form shows the remembered ID.');
+
+    const modeStart = source.indexOf('        function onAuthorModeChanged(isAuthorMode)');
+    const modeEnd = source.indexOf('        // DISABLED: setupTestDataIfNeeded()', modeStart);
+    const startupLoads = [];
+    const startup = vm.createContext({
+        updateProgressButtonSvgs() {}, updateButtonClickHandlers() {}, clearCurrentTestProfile() {},
+        updateProfileContextIndicators() {}, updateAuthorModeUI() {}, console, window: {},
+        loadCookie: () => '123456789012ASSOCI', loadJsonProfile: id => startupLoads.push(id)
+    });
+    vm.runInContext(source.slice(modeStart, modeEnd), startup);
+    startup.onAuthorModeChanged(false);
+    assert.deepEqual(startupLoads, [], 'The startup mode notice leaves profile loading to the startup auto-load.');
+    console.log('PASS remembered association startup does not depend on the profile form being loaded');
 }
 run().catch(error => {console.error(error); process.exitCode = 1;});
