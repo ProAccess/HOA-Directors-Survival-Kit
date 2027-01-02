@@ -3390,35 +3390,7 @@ if ($localHousekeepingEnabled) {
             // Initialize author mode UI state
             updateAuthorModeUI(isAuthorMode());
 
-            // Reliability pass: in normal mode, attempt profile auto-load after
-            // the UI and mode state are initialized to avoid startup timing races.
-            (async function autoLoadNormalModeProfileAfterInit() {
-                try {
-                    if (isAuthorMode()) return;
-
-                    await profileFieldsReady;
-                    const assn_ID = loadCookie();
-                    if (!assn_ID || assn_ID.length < 14) {
-                        updateButtonStates("profile");
-                        return;
-                    }
-
-                    const success = await loadJsonProfile(assn_ID, { remembered: true });
-                    if (success) {
-                        checkSectionsVerified(false);
-                        await genVerify(assn_ID);
-                    } else if (success === false) {
-                        isProfileComplete = false;
-                        isDocGenerated = false;
-                        updateButtonStates(currentActiveActivity || "profile");
-                    }
-                } catch (autoLoadErr) {
-                    console.error("Normal-mode post-init profile auto-load failed:", autoLoadErr);
-                    isProfileComplete = false;
-                    isDocGenerated = false;
-                    updateButtonStates(currentActiveActivity || "profile");
-                }
-            })();
+            // The formfields.json loader opens the remembered profile; it alone owns startup loading.
 
             // Ensure publication metadata fields always exist for expression evaluation
             if (typeof initializeDefaultPublicationMetadata === 'function') {
@@ -3576,6 +3548,7 @@ if ($localHousekeepingEnabled) {
                         history.replaceState(history.state, '', cleanUrl);
                     }
 
+                    // The only startup profile load; a second one would supersede and discard this response.
                     let assn_ID = loadCookie(); // Load association ID from cookie, if it exists
                     if (assn_ID && !isAuthorMode()) {
                         loadJsonProfile(assn_ID, { remembered: true }).then(success => { // Assuming loadJsonProfile is async or returns a Promise

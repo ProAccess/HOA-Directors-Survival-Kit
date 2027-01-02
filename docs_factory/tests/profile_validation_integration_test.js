@@ -299,6 +299,8 @@ async function run() {
     vm.runInContext(source.slice(modeStart, modeEnd), startup);
     startup.onAuthorModeChanged(false);
     assert.deepEqual(startupLoads, [], 'The startup mode notice leaves profile loading to the startup auto-load.');
+    assert.equal(source.match(/loadJsonProfile\([^)]*remembered: true/g)?.length, 1,
+        'Startup opens the remembered profile once; a second load would discard the first response.');
     console.log('PASS remembered association startup does not depend on the profile form being loaded');
 }
 run().catch(error => {console.error(error); process.exitCode = 1;});
