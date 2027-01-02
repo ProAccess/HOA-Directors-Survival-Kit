@@ -162,6 +162,7 @@ async function run() {
         formsdata: {setup: {assn_ID: {default_value: '(Not yet determined)'}}},
         escapeHtml: value => String(value).replaceAll('<', '&lt;'),
         showAlert: (message, title) => alerts.push([message, title]),
+        window: {HOA_WORKSPACE_BOOTSTRAP: {account: null}},
         HOAWorkspaceStorage: {
             setItem: (_key, value) => { activeAssociation = value; },
             getItem: () => activeAssociation,
@@ -199,10 +200,55 @@ async function run() {
         'A denied remembered association no longer names itself on catalog and publishing requests.');
     assert.equal(activeAssociation, null, 'The tab forgets the denied association; the cookie still reopens it after sign-in.');
     const [rememberedAlert, rememberedTitle] = alerts.at(-1);
-    assert.equal(rememberedTitle, 'Saved profile not opened');
+    assert.equal(rememberedTitle, 'Sign in to open your profile', 'A signed-out visitor is asked to sign in first.');
     assert.ok(rememberedAlert.includes('remembered association revoked') && rememberedAlert.includes(rememberedDenial),
         'The visitor sees which remembered association failed and the server\'s reason.');
-    loads.splice(0, 1); // Keep the later request indexes below unchanged.
+    assert.ok(rememberedAlert.includes('Login/New account') && !rememberedAlert.includes('Load Profile'));
+    loadContext.window.HOA_WORKSPACE_BOOTSTRAP.account = 12;
+    loadContext.fields.assn_ID.value = 'revoked';
+    const signedInDenial = loadContext.loadJsonProfile('revoked', {remembered: true});
+    loads[2].resolve({ok: false, json: async () => ({accessDenied: true, message: 'Your account does not have access.'})});
+    assert.equal(await signedInDenial, false);
+    assert.equal(alerts.at(-1)[1], 'Saved profile not opened');
+    assert.match(alerts.at(-1)[0], /Load Profile/, 'A signed-in user is directed to an association they can access.');
+
+    // The Load Profile dialog shows the reason, but the denied remembered ID is still forgotten.
+    const dialogError = {textContent: ''};
+    loadContext.document.getElementById = id => (id === 'loadMsg_red' ? dialogError : null);
+    loadContext.fields.assn_ID.value = 'revoked';
+    activeAssociation = 'revoked';
+    const alertCount = alerts.length;
+    const deniedWithDialog = loadContext.loadJsonProfile('revoked', {remembered: true});
+    loads[3].resolve({ok: false, json: async () => ({accessDenied: true, message: 'Denied while dialog open.'})});
+    assert.equal(await deniedWithDialog, false);
+    assert.equal(dialogError.textContent, 'Denied while dialog open.');
+    assert.equal(loadContext.fields.assn_ID.value, '(Not yet determined)', 'The open dialog does not keep a denied ID in the fields.');
+    assert.equal(activeAssociation, null, 'The open dialog does not keep a denied ID in tab storage.');
+    assert.equal(alerts.length, alertCount, 'The dialog already shows the reason, so no alert is added.');
+    loadContext.document.getElementById = () => null;
+
+    // A denial body read after a newer load of the same profile succeeds must not undo that load.
+    loadContext.fields.assn_ID.value = 'revoked';
+    activeAssociation = 'revoked';
+    let releaseDenial;
+    const staleDenial = loadContext.loadJsonProfile('revoked', {remembered: true});
+    loads[4].resolve({ok: false, json: () => new Promise(resolve => { releaseDenial = resolve; })});
+    await new Promise(resolve => setImmediate(resolve));
+    const newer = loadContext.loadJsonProfile('revoked');
+    loads[5].resolve({ok: true, json: async () => ({name: 'Restored profile'}), headers: {get: () => null}});
+    assert.equal(await newer, true);
+    releaseDenial({accessDenied: true, message: 'Stale denial.'});
+    assert.equal(await staleDenial, null);
+    assert.equal(loadContext.fields.assn_ID.value, 'revoked', 'A stale denial leaves the newer profile\'s ID in place.');
+    assert.equal(activeAssociation, 'revoked', 'A stale denial leaves the newer profile in tab storage.');
+    assert.equal(alerts.length, alertCount, 'A stale denial shows no alert.');
+    assigned.length = 0;
+    timers.length = 0;
+    vm.runInContext('profileAutoSaveTimerId = null;', loadContext);
+    loadRechecks = 0;
+    loads.splice(3, 3);
+
+    loads.splice(0, 2); // Keep the later request indexes below unchanged.
     activeAssociation = 'revoked';
     const earlier = loadContext.loadJsonProfile('earlier');
     const later = loadContext.loadJsonProfile('later');
@@ -225,5 +271,34 @@ async function run() {
     assert.equal(loadRechecks, 1, 'An obsolete response does not trigger another validation.');
     assert.equal(timers.length, 1, 'An obsolete response does not start another timer.');
     console.log('PASS profile validation UI state, stale snapshots, retry, and profile-switch gating');
+
+    // Startup can ask for the remembered association before formfields.json has loaded.
+    const cookieStart = source.indexOf('        // Before formfields.json loads there is no field');
+    const cookieEnd = source.indexOf('        // Shows when the profile on screen was last saved', cookieStart);
+    const stored = new Map([['assn_ID', '123456789012ASSOCI']]);
+    const early = vm.createContext({
+        formsdata: {}, isAuthorMode: () => false, document: {cookie: ''}, console,
+        HOAWorkspaceStorage: {getItem: key => stored.get(key) ?? null, setItem: (key, value) => stored.set(key, value)}
+    });
+    vm.runInContext(source.slice(cookieStart, cookieEnd), early);
+    assert.equal(early.loadCookie(), '123456789012ASSOCI', 'The remembered ID is available before the profile form loads.');
+    stored.clear();
+    early.document.cookie = 'assn_ID=123456789012COOKIE';
+    early.formsdata = {setup: {assn_ID: {value: ''}}};
+    assert.equal(early.loadCookie(), '123456789012COOKIE');
+    assert.equal(early.formsdata.setup.assn_ID.value, '123456789012COOKIE', 'A loaded form shows the remembered ID.');
+
+    const modeStart = source.indexOf('        function onAuthorModeChanged(isAuthorMode)');
+    const modeEnd = source.indexOf('        // DISABLED: setupTestDataIfNeeded()', modeStart);
+    const startupLoads = [];
+    const startup = vm.createContext({
+        updateProgressButtonSvgs() {}, updateButtonClickHandlers() {}, clearCurrentTestProfile() {},
+        updateProfileContextIndicators() {}, updateAuthorModeUI() {}, console, window: {},
+        loadCookie: () => '123456789012ASSOCI', loadJsonProfile: id => startupLoads.push(id)
+    });
+    vm.runInContext(source.slice(modeStart, modeEnd), startup);
+    startup.onAuthorModeChanged(false);
+    assert.deepEqual(startupLoads, [], 'The startup mode notice leaves profile loading to the startup auto-load.');
+    console.log('PASS remembered association startup does not depend on the profile form being loaded');
 }
 run().catch(error => {console.error(error); process.exitCode = 1;});

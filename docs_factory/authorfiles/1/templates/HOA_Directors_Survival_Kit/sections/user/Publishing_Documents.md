@@ -24,15 +24,19 @@ The **Publish** tab lists each document you have created, one row per document, 
 4. **Review the result.** PDF and web documents open in a preview window. Your browser may adjust the window to fit your screen. A Word document downloads to your computer's **Downloads** folder; open it from there.
 
 
-If the app opens with a **Saved profile not opened** message, your browser
-remembered an association from an earlier visit that it cannot open now. This
-usually happens after you sign out of a profile you saved while signed in. The
-message gives the reason. Sign in to reopen that profile automatically, or start
-a new one. You can still browse publications on **Create Documents**.
+If the app opens with **Sign in to open your profile**, your browser remembered
+an association from an earlier visit whose profile requires signing in. This
+usually happens after you sign out. Select **Login/New account**; the Kit opens
+the profile again after you sign in. You can still browse publications on
+**Create Documents** in the meantime.
+
+If you are already signed in and see **Saved profile not opened**, your account
+cannot open the remembered association. The message gives the reason. Use
+**Load Profile** to open an association you can access.
 
 If **Publish** cannot open your association's documents, follow the message on
-that page. Sign in if the profile belongs to registered directors. If your account
-does not have access, ask a current director for an invitation or go to
+that page. Sign in first if you are not signed in. If you are signed in and your
+account still does not have access, ask a current director for an invitation or go to
 **Create Profile > Load Profile** and choose an association you can access.
 If the profile needs verified ownership, contact the site administrator with
 your Association ID.

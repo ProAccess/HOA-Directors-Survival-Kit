@@ -283,7 +283,7 @@ async function run() {
             storeGeneratedFileInfo: (...args) => stored.push(args),
             verifyHtmlFilesExist: async () => ready,
             showAlert: message => alerts.push(message),
-            showPopupBlockedDialog: url => alerts.push({ title: 'Popup blocked', url }),
+            showPopupBlockedDialog: (url, _isTemplateTest, options) => alerts.push({ title: 'Popup blocked', url, options }),
             HOAPreviewWindow: window.HOAPreviewWindow,
             setTimeout: fn => timers.push(fn)
         };
@@ -304,6 +304,7 @@ async function run() {
                 assert.ok(url.searchParams.has('cb'));
             }
             assert.equal(alerts.length, blocked ? 1 : 0);
+            if (blocked) assert.equal(alerts[0].options?.portrait, true, 'the popup-blocked fallback reopens a portrait preview');
             assert.equal(timers.length, 0, 'author HTML/PDF no longer auto-embed');
         } else if (format === 'html') {
             assert.equal(shown.length, 0);
@@ -366,6 +367,26 @@ async function run() {
     assert.match(editor, /HOAPreviewWindow\.open\(htmlFileUrl\)/);
     assert.match(publish, /finally \{\s*previewWindow\?\.closePending\(\);\s*\}\s*\n    \}/);
     assert.match(source('testPublishTemplate'), /progressElement: document\.getElementById\(`template-status-\$\{templateId\}`\)/);
+
+    const blockedStart = editor.indexOf('        function showPopupBlockedDialog(');
+    const blockedEnd = editor.indexOf('\n        }\n', editor.indexOf("notification.addEventListener('keydown'", blockedStart));
+    assert.ok(blockedStart >= 0 && blockedEnd > blockedStart);
+    for (const [options, expected] of [[undefined, {}], [{ portrait: true }, { portrait: true }]]) {
+        const buttons = {}, opened = [];
+        const element = () => ({ style: {}, addEventListener() {}, focus() {} });
+        const scope = {
+            setTimeout() {}, alert() {},
+            HOAPreviewWindow: { open: (url, previewOptions) => { opened.push([url, previewOptions]); return true; } },
+            document: {
+                createElement: element, body: { appendChild() {}, removeChild() {} },
+                getElementById: id => (buttons[id] ??= { addEventListener: (_type, handler) => { buttons[id].click = handler; } })
+            }
+        };
+        vm.runInNewContext(editor.slice(blockedStart, blockedEnd + 10), scope);
+        scope.showPopupBlockedDialog('/preview', false, ...(options ? [options] : []));
+        buttons.openPreviewBtn.click();
+        assert.equal(JSON.stringify(opened), JSON.stringify([['/preview', expected]]), 'Open Preview keeps the caller\'s preview geometry');
+    }
     console.log('PASS preview windows: popup handling, HTML/PDF, DOCX and normal-mode behavior');
 }
 

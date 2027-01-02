@@ -30,9 +30,9 @@ A current version of Chrome, Edge, Firefox or Safari works best. **Allow pop-up 
 
 You can try the Kit and save a profile without an account but you will need to create an account before actually creating a document. See the limitations below under *Trying the Kit without an account* in [Creating your Association Profile](#creating-your-associations-profile). An account lets you load your profile from any computer and work on it with fellow directors.
 
+![Use *Login* form to create your account or reset your password.](images-md/login form.png){width=90% position=center cap_text_align=left}
 Select **Login/New account** at the top of the page.
 
-![Use *Login* form to create your account or reset your password.](images-md/login form.png){width=65% position=float-right cap_text_align=left}
 - **New to the Kit?** Under *Need an Account?*, select **Request New Account**. Enter your name, e-mail address, position, organization and a password, then select **Register**. You are signed in right away. Leave *Enable Author Mode?* unchecked; it is for template authors.
 - **Returning?** Enter your e-mail address and password, then select **Log in**.
 - **Forgot your password?** Enter your e-mail address in the login box, then select **Reset Password** under *Forgot Password?*. If that address has an account, the Kit e-mails it a link for choosing a new password. The link works once and expires after an hour, so use it promptly. No message after a few minutes? Check your junk or spam folder before asking for another, since the Kit sends no more than one reset e-mail to an address every five minutes.

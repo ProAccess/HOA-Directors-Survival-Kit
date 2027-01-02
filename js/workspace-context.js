@@ -33,12 +33,22 @@
                 (field.type === 'checkbox' || field.type === 'checkbox_h') ? field.options : null]));
     }
 
+    // This document keeps running until a navigation commits; its cancelled
+    // requests must not be reported as failures.
+    let leaving = false;
+    function leave(href) {
+        leaving = true;
+        window.location.replace(href);
+    }
+    window.addEventListener('pagehide', () => { leaving = true; });
+    window.addEventListener('pageshow', (event) => { if (event.persisted) leaving = false; });
+
     const entry = new URL(window.location.href);
     if (!entry.searchParams.has('hoa_mode')) {
         const remembered = sessionStorage.getItem(modeKey);
         entry.searchParams.set('hoa_mode', remembered === 'author' ? 'author' : mode);
         if (remembered === 'author' && mode !== 'author') {
-            window.location.replace(entry.href);
+            leave(entry.href);
         } else {
             window.history.replaceState(window.history.state, '', entry.href);
         }
@@ -146,6 +156,9 @@
 
     window.HOAWorkspace = Object.freeze({
         mode,
+        isLeaving() {
+            return leaving;
+        },
         async responseError(response, action) {
             if (response.headers.get('Content-Type')?.includes('application/json')) {
                 const data = await response.json().catch(error => {
@@ -212,6 +225,6 @@
             const key = sessionStorage.key(index);
             if (key.startsWith('hoa.workspace.v1:') || key.startsWith('hoa.handoff:')) sessionStorage.removeItem(key);
         }
-        window.location.replace('/pages/login.php');
+        leave('/pages/login.php');
     });
 })(window);

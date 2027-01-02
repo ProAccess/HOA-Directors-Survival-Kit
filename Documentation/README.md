@@ -420,8 +420,11 @@ while retaining workspace mode and account checks. Without that omission, the
 `assn_ID` cookie (which outlives sign-out) made a signed-out browser name a
 member-owned association on every request, so the public catalog was refused with
 HTTP 403. When the automatic load of a remembered association is denied, the page
-now stops naming it for that tab and explains the reason ("Saved profile not
-opened"); the cookie remains so the profile reopens after sign-in. Publish
+now stops naming it for that tab and explains the reason: signed-out visitors are
+asked to sign in ("Sign in to open your profile"), and signed-in users see "Saved
+profile not opened". The cookie remains so the profile reopens after sign-in. The
+server likewise asks a signed-out visitor to sign in for a legacy profile and
+reports "needs verified ownership" only to signed-in accounts. Publish
 separately checks the workspace file list and displays the server's access message
 when it is denied. For a reported 403, check the failed request's JSON response or
 the corresponding application/proxy log entry; a proxy-generated HTML error does

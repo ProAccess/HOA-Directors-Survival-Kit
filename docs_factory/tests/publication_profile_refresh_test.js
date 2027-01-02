@@ -24,7 +24,7 @@ const context = vm.createContext({
     fields: { assn_name: { value: '' }, formal_name: { value: '' } },
     document: {
         body: { classList: { contains: name => name === 'normal-mode' } },
-        getElementById: () => catalog,
+        getElementById: id => id === 'pubGenErrMsg' ? { innerHTML: errorMessage } : catalog,
         querySelectorAll: selector => selector === '.pub-container' ? [card] : []
     },
     HOAWorkspaceStorage: { getItem: () => 'false' },
@@ -74,6 +74,17 @@ async function main() {
     await recovered;
     assert.equal(errorMessage, '', 'a successful refresh clears the earlier catalog error');
 
+    const replacedFailure = context.loadPublications();
+    pending[5].resolve({ ok: false, status: 403, headers: new Headers({'Content-Type': 'text/html'}) });
+    await replacedFailure;
+    errorMessage = 'Profile validation failed: choose a state.';
+    const afterReplacement = context.loadPublications();
+    pending[6].resolve({ok: true, text: async () => 'Recovered catalog'});
+    await afterReplacement;
+    assert.equal(errorMessage, 'Profile validation failed: choose a state.',
+        'a catalog refresh does not erase an error another operation displayed');
+    pending.splice(5, 2);
+
     const denied = new Response(JSON.stringify({error: 'Your login has changed. Reload the application before continuing.'}), {
         status: 409, headers: {'Content-Type': 'application/json'},
     });
@@ -105,7 +116,11 @@ async function main() {
     context.fields.assn_ID.value = '(Not yet determined)';
     context.hoaFetch = () => { assert.fail('No profile means no file or catalog request'); };
     await context.loadPublicationsForPublishingInternal();
+    assert.match(publishPanel.innerHTML, /Sign in to publish your association/, 'Signed-out visitors are asked to sign in first');
+    context.window.HOA_WORKSPACE_BOOTSTRAP = {account: 12};
+    await context.loadPublicationsForPublishingInternal();
     assert.match(publishPanel.innerHTML, /Create or load an association profile before publishing/);
+    delete context.window.HOA_WORKSPACE_BOOTSTRAP;
 
     context.fields.assn_ID.value = 'AUTHORIZED-ASSOCIATION';
     context.hoaFetch = async (url, options) => {

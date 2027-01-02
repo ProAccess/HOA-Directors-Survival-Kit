@@ -2532,7 +2532,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
      * Smart wrapper for loadPublicationsForPublishing that uses caching
      */
     async function loadPublicationsForPublishingSmart(forceReload = false) {
-        const assn_ID = fields.assn_ID.value;
+        const assn_ID = (typeof fields !== 'undefined' && fields?.assn_ID?.value) || '';
         if (!assn_ID || assn_ID === '(Not yet determined)') {
             return loadPublicationsForPublishingInternal();
         }
@@ -2939,7 +2939,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             console.log('📋 TABLE BUILD: Validation tracking found with', window.validatedTemplates.size, 'entries');
         }
 
-        const assn_ID = fields.assn_ID.value;
+        const assn_ID = (typeof fields !== 'undefined' && fields?.assn_ID?.value) || '';
         const errMsgEl = document.getElementById('publish_pubGenErrMsg');
         const publicationsDiv = document.getElementById('publish_publications_table');
         const yamlFormContainer = document.getElementById('yamlEditorControlsContainer');
@@ -2966,7 +2966,9 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             if (!assn_ID || (!isAuthorMode && assn_ID === '(Not yet determined)')) {
                 throw new Error(isAuthorMode
                     ? 'Load a test profile before using Test Publish.'
-                    : 'Create or load an association profile before publishing. Go to Create Profile to get started.');
+                    : String(window.HOA_WORKSPACE_BOOTSTRAP?.account || 'guest') === 'guest'
+                        ? 'Sign in to publish your association\'s documents, or go to Create Profile to start a new profile.'
+                        : 'Create or load an association profile before publishing. Go to Create Profile to get started.');
             }
 
             const fileListResult = await getFileList(assn_ID, "");
@@ -8819,7 +8821,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 }
                 const previewUrl = HOAPreviewWindow.publicationUrl(filePath, fileName, format);
                 if (!previewWindow.show(previewUrl)) {
-                    showPopupBlockedDialog(previewUrl);
+                    showPopupBlockedDialog(previewUrl, false, { portrait: true });
                 }
                 return;
             }
@@ -18026,7 +18028,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 try {
                     if (['html', 'pdf'].includes(selectedFormat.toLowerCase())) {
                         const previewUrl = HOAPreviewWindow.publicationUrl(fileInfo.filePath, fileInfo.fileName, selectedFormat);
-                        if (!previewWindow.show(previewUrl)) showPopupBlockedDialog(previewUrl);
+                        if (!previewWindow.show(previewUrl)) showPopupBlockedDialog(previewUrl, false, { portrait: true });
                     } else if (selectedFormat === 'docx') {
                         // DOCX format - auto-download (browsers cannot auto-open external apps)
                         console.log(`📄 DOCX format - triggering auto-download`);
@@ -18104,7 +18106,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 case 'html':
                 case 'pdf':
                     const previewUrl = HOAPreviewWindow.publicationUrl(fileInfo.filePath, fileInfo.fileName, format);
-                    if (!HOAPreviewWindow.open(previewUrl, { portrait: true })) showPopupBlockedDialog(previewUrl);
+                    if (!HOAPreviewWindow.open(previewUrl, { portrait: true })) showPopupBlockedDialog(previewUrl, false, { portrait: true });
                     break;
                 default:
                     console.log(`ℹ️ Format ${format} does not support preview`);

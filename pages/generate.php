@@ -878,14 +878,18 @@
 
                 // Check profile status after publications are loaded
                 updateTemplateAvailability();
-                if (loadPublications.lastError && !processingStatusLocked) updateErrorMessage('');
-                loadPublications.lastError = false;
+                // Clear the catalog error only while it is still the message shown; another operation may have replaced it.
+                const catalogError = loadPublications.lastError;
+                loadPublications.lastError = null;
+                if (catalogError && !processingStatusLocked && document.getElementById('pubGenErrMsg')?.innerHTML === catalogError) {
+                    updateErrorMessage('');
+                }
             })
             .catch(error => {
                 if (requestVersion !== loadPublications.requestVersion) return;
                 console.error('Error loading publications:', error);
-                loadPublications.lastError = true;
                 updateErrorMessage(escapeHtml(error.message));
+                loadPublications.lastError = processingStatusLocked ? null : (document.getElementById('pubGenErrMsg')?.innerHTML || null);
             });
     }
 

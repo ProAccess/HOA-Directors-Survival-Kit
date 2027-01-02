@@ -13,7 +13,7 @@ function extract(start, end) {
 }
 const requests = [];
 const queue = [];
-let associationId = 'association';
+let associationId = '123456789012ASSOCI';
 let authorMode = false;
 let currentProfile = {filename: 'Profile_123456789012TESTAA.json', isNew: false};
 class FormDataStub {
@@ -36,6 +36,7 @@ const context = vm.createContext({
     }
 });
 context.field = loadProfileInput(context).methods;
+vm.runInContext(extract('        function isUsableAssnID(', '        function getAssnID('), context);
 vm.runInContext('var root = {' + extract('                        async uploadProfileDocument(component, file)',
     '                        executeProfileButtonAction(') +
     extract('                            governingProfileAssociationId()', '                            async fetchGoverningDocsRetentionStatus()') + '};', context);
@@ -82,11 +83,12 @@ async function run() {
     await live.onFileSelected({target: {files: [{name: 'bad.exe'}]}});
     assert.match(live.fld.uploadStatus, /Unsupported format/);
     assert.equal(requests.length, 0);
-    associationId = '';
-    await live.onFileSelected({target: {files: [first]}});
-    assert.match(live.fld.uploadStatus, /association ID unavailable/);
-    assert.equal(requests.length, 0);
-    associationId = 'association';
+    for (associationId of ['', '(Not yet determined)']) {
+        await live.onFileSelected({target: {files: [first]}});
+        assert.match(live.fld.uploadStatus, /association ID unavailable/);
+        assert.equal(requests.length, 0, 'An undetermined association ID must not reach the server.');
+    }
+    associationId = '123456789012ASSOCI';
     queue.push(response(false, 409, {error: 'File already exists'}),
         response(true, 200, {characters: 42, suggestions: [{field: 'name'}]}));
     await live.onFileDrop({dataTransfer: {files: [first]}});
@@ -95,7 +97,7 @@ async function run() {
     assert.equal(requests[0].values.action, 'uploadFile');
     assert.equal(requests[0].values.fileToUpload, first);
     assert.equal(requests[1].values.action, 'processGoverningDocument');
-    assert.equal(requests[1].values.assn_ID, 'association');
+    assert.equal(requests[1].values.assn_ID, '123456789012ASSOCI');
     assert.equal(requests[1].values.pathFile, 'governing_docs/draft.pdf');
     assert.equal(requests[1].values.ai_enhance_enabled, '1');
     assert.deepEqual(liveEvents.map(event => event[0]), ['suggestions', 'persist', 'retention']);

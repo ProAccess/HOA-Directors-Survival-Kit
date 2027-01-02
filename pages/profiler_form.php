@@ -3396,6 +3396,7 @@ if ($localHousekeepingEnabled) {
                 try {
                     if (isAuthorMode()) return;
 
+                    await profileFieldsReady;
                     const assn_ID = loadCookie();
                     if (!assn_ID || assn_ID.length < 14) {
                         updateButtonStates("profile");
@@ -3441,19 +3442,10 @@ if ($localHousekeepingEnabled) {
             // Update button click handlers for new mode routing
             updateButtonClickHandlers();
 
-            // Clear test profile context when exiting author mode
+            // Mode switches reload the page, so this runs only at startup; the normal-mode
+            // profile is opened by the startup auto-load once the profile form has loaded.
             if (!isAuthorMode) {
                 clearCurrentTestProfile();
-
-                // Optionally reload the user's actual profile
-                const assn_ID = loadCookie();
-                if (assn_ID && assn_ID.length >= 14) {
-                    console.log('Reloading user profile after exiting author mode');
-                    loadJsonProfile(assn_ID, { remembered: true });
-                }
-            } else {
-                // Entering author mode - fields should remain empty for new users
-                // setupTestDataIfNeeded(); // REMOVED: Don't auto-populate test data
             }
 
             // Update profile context indicators
@@ -3991,7 +3983,8 @@ if ($localHousekeepingEnabled) {
                                     const id = String(fields?.assn_ID?.value || '');
                                     return profile?.filename && !profile.isNew && /^[A-Za-z0-9]{14,128}$/.test(id) ? id : '';
                                 }
-                                return (typeof getAssnID === 'function') ? getAssnID() : '';
+                                const id = (typeof getAssnID === 'function') ? getAssnID() : '';
+                                return isUsableAssnID(id) ? id : '';
                             },
 
                             async fetchGoverningDocsRetentionStatus() {
@@ -12010,10 +12003,16 @@ if ($localHousekeepingEnabled) {
             document.cookie = cookieName + "=" + value + ";" + expires + ";path=/"; // Save the cookie
         }
 
+        // Before formfields.json loads there is no field to show the ID in; the caller still gets it.
+        function showRememberedAssnID(value) {
+            const field = formsdata?.setup?.assn_ID;
+            if (field) field.value = value;
+        }
+
         function loadCookie() {
             const saved = HOAWorkspaceStorage.getItem('assn_ID');
             if (saved) {
-                formsdata.setup.assn_ID.value = saved;
+                showRememberedAssnID(saved);
                 return saved;
             }
             if (isAuthorMode()) return null;
@@ -12024,7 +12023,7 @@ if ($localHousekeepingEnabled) {
                 let cookie = cookieArray[i].trim();
                 if (cookie.indexOf(cookieName) === 0) { // Find the cookie with the specified name
                     const value = cookie.substring(cookieName.length, cookie.length);
-                    formsdata.setup.assn_ID.value = value;
+                    showRememberedAssnID(value);
                     console.log('loadCookie: Loaded assn_ID from cookie:', value);
                     HOAWorkspaceStorage.setItem('assn_ID', value);
                     return value;
@@ -12341,12 +12340,17 @@ if ($localHousekeepingEnabled) {
         //=============== Code to load user-entered form fields from saved json file
         // A remembered ID that this browser may no longer use must stop naming the association
         // on every request, or unrelated features such as the publication catalog are refused too.
-        function forgetDeniedRememberedAssociation(assn_ID, reason) {
-            if (fields.assn_ID?.value === assn_ID) fields.assn_ID.value = formsdata.setup.assn_ID.default_value || '(Not yet determined)';
+        // notify: false when the reason is already shown elsewhere, such as the open Load Profile dialog.
+        function forgetDeniedRememberedAssociation(assn_ID, reason, { notify = true } = {}) {
+            if (fields.assn_ID?.value === assn_ID) fields.assn_ID.value = formsdata?.setup?.assn_ID?.default_value || '(Not yet determined)';
             if (HOAWorkspaceStorage.getItem('assn_ID') === assn_ID) HOAWorkspaceStorage.removeItem('assn_ID');
-            showAlert(`This browser remembered association ${escapeHtml(assn_ID)} from an earlier visit, but could not open its profile. ` +
-                `${escapeHtml(reason)}<br><br>Until then, you can browse publications and start a new profile. ` +
-                'To open a different association, sign in and use <b>Load Profile</b>.', 'Saved profile not opened');
+            if (!notify) return;
+            const signedIn = String(window.HOA_WORKSPACE_BOOTSTRAP?.account || 'guest') !== 'guest';
+            showAlert(`This browser remembered association ${escapeHtml(assn_ID)} from your earlier visit. ${escapeHtml(reason)}<br><br>` +
+                (signedIn
+                    ? 'You can still browse publications, or use <b>Load Profile</b> to open an association you can access.'
+                    : 'Use <b>Login/New account</b> at the top of the page; the Kit opens the profile again after you sign in. Until then, you can still browse publications.'),
+                signedIn ? 'Saved profile not opened' : 'Sign in to open your profile');
         }
 
         // remembered: the ID came from this browser's storage rather than from the user.
@@ -12373,14 +12377,17 @@ if ($localHousekeepingEnabled) {
                 if (version !== normalProfileLoadVersion) return null;
                 if (!response.ok) {
                     const failure = await response.json().catch(() => ({}));
+                    // A newer load may have finished while this body was read; its state must stand.
+                    if (version !== normalProfileLoadVersion) return null;
                     const message = failure.message || failure.error || "Profile not found.";
                     // Show error in the dialog's error message area
                     const errorDisplay = document.getElementById('loadMsg_red');
+                    if (failure.accessDenied && remembered) {
+                        forgetDeniedRememberedAssociation(assn_ID, message, { notify: !errorDisplay });
+                    }
                     if (errorDisplay) {
                         errorDisplay.textContent = message;
-                    } else if (failure.accessDenied && remembered) {
-                        forgetDeniedRememberedAssociation(assn_ID, message);
-                    } else if (failure.accessDenied) {
+                    } else if (failure.accessDenied && !remembered) {
                         showAlert(message, 'Profile not loaded');
                     }
 
@@ -14359,6 +14366,7 @@ if ($localHousekeepingEnabled) {
 
             // Initialize Author Mode after a short delay to ensure DOM is fully ready
             setTimeout(async function() {
+                if (HOAWorkspace.isLeaving()) return;
                 try {
                     console.log('About to call initializeAuthorMode (after delay)');
                     await initializeAuthorMode();
@@ -14372,8 +14380,12 @@ if ($localHousekeepingEnabled) {
                         await window.HOALocalHousekeeping.check();
                     }
                 } catch (error) {
+                    if (HOAWorkspace.isLeaving()) {
+                        console.warn('Workspace initialization stopped because the page is navigating:', error);
+                        return;
+                    }
                     console.error('Error in initializeAuthorMode:', error);
-                    showAlert(error.message, 'Workspace initialization failed', 'error');
+                    showAlert(escapeHtml(error.message), 'Workspace initialization failed', 'error');
                 }
             }, 100);
 

@@ -28,9 +28,10 @@ On many Mac keyboards, hold the Fn key to use F9 and F11.
 | *Session Expiring Soon* | Select **Continue Working**, then save your work. |
 | *Your session has expired* | Sign in again. Changes not saved before the session ended are lost. |
 | *Profile not found* | Check the Association ID you entered in **Load Profile**. |
+| *This association's profile belongs to registered directors* or *This association's profile is protected* | Select **Login/New account** and sign in. |
 | *Your account does not have access to this association's profile* | Ask a director who has access to invite you from the **Directors** dialog. |
 | *A profile for this association was started on another computer* | Use that computer, and sign in there to make the profile available anywhere. |
-| *This profile needs verified ownership* | Contact the site administrator with your Association ID. Be ready to confirm that your board has authorized you to manage the profile. |
+| *This profile needs verified ownership* (shown after you sign in) | Contact the site administrator with your Association ID. Be ready to confirm that your board has authorized you to manage the profile. |
 | *Cannot upload: association ID unavailable* | Complete **Identification**, select **Save Profile**, then upload. |
 | *Re-upload needed* | Upload your CC&Rs and Bylaws again. |
 | *Directory Already Exists* | Select **Cancel** to keep your earlier document, or **Replace Existing** to delete it and start fresh. |
