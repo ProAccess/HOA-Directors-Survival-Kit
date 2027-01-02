@@ -83,6 +83,10 @@ function fails(callable $action): bool
 {
     try { $action(); return false; } catch (HoaAssociationAccessDenied | InvalidArgumentException) { return true; }
 }
+function denial(string $id): string
+{
+    try { hoaAuthorizeAssociation($id); return ''; } catch (HoaAssociationAccessDenied $denied) { return $denied->getMessage(); }
+}
 function save_profile(string $id): void
 {
     file_put_contents(hoaAssociationDir($id) . "/Profile_$id.json", '{}');
@@ -186,6 +190,11 @@ try {
     save_profile('LEGACY0000000001');
     as_guest(null);
     check('legacy profile is private until recovery', outcome('LEGACY0000000001') === 'denied');
+    check('signed-out visitors are asked to sign in before being told about ownership',
+        denial('LEGACY0000000001') === 'This association\'s profile is protected. Sign in to use it.');
+    as_user(12);
+    check('a signed-in account without access is told the profile needs verified ownership',
+        str_contains(denial('LEGACY0000000001'), 'needs verified ownership'));
     as_user(9, true);
     check('admin does not claim legacy profile', outcome('LEGACY0000000001') === 'admin' && $members_of('LEGACY0000000001') === []);
     as_user(12);

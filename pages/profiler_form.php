@@ -12344,9 +12344,12 @@ if ($localHousekeepingEnabled) {
         function forgetDeniedRememberedAssociation(assn_ID, reason) {
             if (fields.assn_ID?.value === assn_ID) fields.assn_ID.value = formsdata.setup.assn_ID.default_value || '(Not yet determined)';
             if (HOAWorkspaceStorage.getItem('assn_ID') === assn_ID) HOAWorkspaceStorage.removeItem('assn_ID');
-            showAlert(`This browser remembered association ${escapeHtml(assn_ID)} from an earlier visit, but could not open its profile. ` +
-                `${escapeHtml(reason)}<br><br>Until then, you can browse publications and start a new profile. ` +
-                'To open a different association, sign in and use <b>Load Profile</b>.', 'Saved profile not opened');
+            const signedIn = String(window.HOA_WORKSPACE_BOOTSTRAP?.account || 'guest') !== 'guest';
+            showAlert(`This browser remembered association ${escapeHtml(assn_ID)} from your earlier visit. ${escapeHtml(reason)}<br><br>` +
+                (signedIn
+                    ? 'You can still browse publications, or use <b>Load Profile</b> to open an association you can access.'
+                    : 'Use <b>Login/New account</b> at the top of the page; the Kit opens the profile again after you sign in. Until then, you can still browse publications.'),
+                signedIn ? 'Saved profile not opened' : 'Sign in to open your profile');
         }
 
         // remembered: the ID came from this browser's storage rather than from the user.

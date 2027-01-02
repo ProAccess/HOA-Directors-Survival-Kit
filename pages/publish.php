@@ -2966,7 +2966,9 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             if (!assn_ID || (!isAuthorMode && assn_ID === '(Not yet determined)')) {
                 throw new Error(isAuthorMode
                     ? 'Load a test profile before using Test Publish.'
-                    : 'Create or load an association profile before publishing. Go to Create Profile to get started.');
+                    : String(window.HOA_WORKSPACE_BOOTSTRAP?.account || 'guest') === 'guest'
+                        ? 'Sign in to publish your association\'s documents, or go to Create Profile to start a new profile.'
+                        : 'Create or load an association profile before publishing. Go to Create Profile to get started.');
             }
 
             const fileListResult = await getFileList(assn_ID, "");

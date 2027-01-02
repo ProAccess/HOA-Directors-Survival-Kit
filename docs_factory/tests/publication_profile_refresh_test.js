@@ -105,7 +105,11 @@ async function main() {
     context.fields.assn_ID.value = '(Not yet determined)';
     context.hoaFetch = () => { assert.fail('No profile means no file or catalog request'); };
     await context.loadPublicationsForPublishingInternal();
+    assert.match(publishPanel.innerHTML, /Sign in to publish your association/, 'Signed-out visitors are asked to sign in first');
+    context.window.HOA_WORKSPACE_BOOTSTRAP = {account: 12};
+    await context.loadPublicationsForPublishingInternal();
     assert.match(publishPanel.innerHTML, /Create or load an association profile before publishing/);
+    delete context.window.HOA_WORKSPACE_BOOTSTRAP;
 
     context.fields.assn_ID.value = 'AUTHORIZED-ASSOCIATION';
     context.hoaFetch = async (url, options) => {

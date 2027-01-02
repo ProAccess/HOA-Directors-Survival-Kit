@@ -316,7 +316,10 @@ function hoaAuthorizeAssociationUnderLock(string $assnId, bool $establish, bool 
         if (hoaIsSiteAdmin()) {
             return 'admin';
         }
-        throw new HoaAssociationAccessDenied('This profile needs verified ownership. Contact the site administrator to request access.');
+        // Signing in may be all that is needed (administrators), so ask before reporting ownership.
+        throw new HoaAssociationAccessDenied($uid === null
+            ? 'This association\'s profile is protected. Sign in to use it.'
+            : 'This profile needs verified ownership. Contact the site administrator to request access.');
     }
 
     $guestKey = hoaGuestKey();

@@ -162,6 +162,7 @@ async function run() {
         formsdata: {setup: {assn_ID: {default_value: '(Not yet determined)'}}},
         escapeHtml: value => String(value).replaceAll('<', '&lt;'),
         showAlert: (message, title) => alerts.push([message, title]),
+        window: {HOA_WORKSPACE_BOOTSTRAP: {account: null}},
         HOAWorkspaceStorage: {
             setItem: (_key, value) => { activeAssociation = value; },
             getItem: () => activeAssociation,
@@ -199,10 +200,18 @@ async function run() {
         'A denied remembered association no longer names itself on catalog and publishing requests.');
     assert.equal(activeAssociation, null, 'The tab forgets the denied association; the cookie still reopens it after sign-in.');
     const [rememberedAlert, rememberedTitle] = alerts.at(-1);
-    assert.equal(rememberedTitle, 'Saved profile not opened');
+    assert.equal(rememberedTitle, 'Sign in to open your profile', 'A signed-out visitor is asked to sign in first.');
     assert.ok(rememberedAlert.includes('remembered association revoked') && rememberedAlert.includes(rememberedDenial),
         'The visitor sees which remembered association failed and the server\'s reason.');
-    loads.splice(0, 1); // Keep the later request indexes below unchanged.
+    assert.ok(rememberedAlert.includes('Login/New account') && !rememberedAlert.includes('Load Profile'));
+    loadContext.window.HOA_WORKSPACE_BOOTSTRAP.account = 12;
+    loadContext.fields.assn_ID.value = 'revoked';
+    const signedInDenial = loadContext.loadJsonProfile('revoked', {remembered: true});
+    loads[2].resolve({ok: false, json: async () => ({accessDenied: true, message: 'Your account does not have access.'})});
+    assert.equal(await signedInDenial, false);
+    assert.equal(alerts.at(-1)[1], 'Saved profile not opened');
+    assert.match(alerts.at(-1)[0], /Load Profile/, 'A signed-in user is directed to an association they can access.');
+    loads.splice(0, 2); // Keep the later request indexes below unchanged.
     activeAssociation = 'revoked';
     const earlier = loadContext.loadJsonProfile('earlier');
     const later = loadContext.loadJsonProfile('later');
