@@ -244,6 +244,13 @@ function modeToggleFor(mode, account = 'mode-preference') {
     assert.equal(author.context.HOAWorkspaceStorage.getItem('currentPathFile'), 'template.md');
     const restoredMode = windowFor('normal', normal.session, '1', false);
     assert.equal(new URL(restoredMode.navigations[0]).searchParams.get('hoa_mode'), 'author');
+    assert.equal(restoredMode.context.HOAWorkspace.isLeaving(), true, 'A redirected page must not report cancelled startup requests');
+    const staying = windowFor('normal');
+    assert.equal(staying.context.HOAWorkspace.isLeaving(), false);
+    staying.events.pagehide();
+    assert.equal(staying.context.HOAWorkspace.isLeaving(), true, 'A reload cancels requests without a failure alert');
+    staying.events.pageshow({persisted: true});
+    assert.equal(staying.context.HOAWorkspace.isLeaving(), false, 'A page restored from the back-forward cache is active again');
 
     const failure = windowFor('normal');
     failure.context.fetch = async () => ({ok: false, json: async () => ({error: 'Author access removed'})});

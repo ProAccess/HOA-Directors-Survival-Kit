@@ -2532,7 +2532,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
      * Smart wrapper for loadPublicationsForPublishing that uses caching
      */
     async function loadPublicationsForPublishingSmart(forceReload = false) {
-        const assn_ID = fields.assn_ID.value;
+        const assn_ID = (typeof fields !== 'undefined' && fields?.assn_ID?.value) || '';
         if (!assn_ID || assn_ID === '(Not yet determined)') {
             return loadPublicationsForPublishingInternal();
         }

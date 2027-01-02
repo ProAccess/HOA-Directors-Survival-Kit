@@ -3991,7 +3991,8 @@ if ($localHousekeepingEnabled) {
                                     const id = String(fields?.assn_ID?.value || '');
                                     return profile?.filename && !profile.isNew && /^[A-Za-z0-9]{14,128}$/.test(id) ? id : '';
                                 }
-                                return (typeof getAssnID === 'function') ? getAssnID() : '';
+                                const id = (typeof getAssnID === 'function') ? getAssnID() : '';
+                                return isUsableAssnID(id) ? id : '';
                             },
 
                             async fetchGoverningDocsRetentionStatus() {
@@ -14362,6 +14363,7 @@ if ($localHousekeepingEnabled) {
 
             // Initialize Author Mode after a short delay to ensure DOM is fully ready
             setTimeout(async function() {
+                if (HOAWorkspace.isLeaving()) return;
                 try {
                     console.log('About to call initializeAuthorMode (after delay)');
                     await initializeAuthorMode();
@@ -14375,8 +14377,12 @@ if ($localHousekeepingEnabled) {
                         await window.HOALocalHousekeeping.check();
                     }
                 } catch (error) {
+                    if (HOAWorkspace.isLeaving()) {
+                        console.warn('Workspace initialization stopped because the page is navigating:', error);
+                        return;
+                    }
                     console.error('Error in initializeAuthorMode:', error);
-                    showAlert(error.message, 'Workspace initialization failed', 'error');
+                    showAlert(escapeHtml(error.message), 'Workspace initialization failed', 'error');
                 }
             }, 100);
 
