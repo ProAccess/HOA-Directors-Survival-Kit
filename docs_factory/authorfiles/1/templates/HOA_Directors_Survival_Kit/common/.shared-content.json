@@ -1,0 +1,20 @@
+{
+    "version": 1,
+    "files": {
+        "progress_create_documents.svg": {
+            "library_sha256": "e563a5247f3fa4d4ba75516b7dde7d9606f6f8d761d2e78e20b3d36841777a93"
+        },
+        "progress_create_profile.svg": {
+            "library_sha256": "2ee10a4e4eeedaa7c71602aba08b89f8ea75751bbf1d36d1c00e9560dd4b2e19"
+        },
+        "progress_edit_documents.svg": {
+            "library_sha256": "73448d906e00add2351abd754c07f44437b3a3797f78b0c8e272a6a88b8b289b"
+        },
+        "progress_publish_documents.svg": {
+            "library_sha256": "a32f4307c29651fdacc631da87f91c6caa16c2c8c6b045eaa0a14c814e344bf8"
+        },
+        "star divider.svg": {
+            "library_sha256": "b89513d77196e6a4cdd69c9313f570d8d68e8dfe3b6ec683b6945221af4ef7ae"
+        }
+    }
+}

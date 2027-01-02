@@ -2210,7 +2210,7 @@ if ($inlineSymbolDefault === false) {
                         if (searchInput) {
                             searchInput.focus();
                             searchInput.select();
-                            searchInput.addEventListener('input', window.editorSearchFunctions.performLiveSearch);
+                            searchInput.addEventListener('input', () => window.editorSearchFunctions.performLiveSearch());
                             searchInput.addEventListener('keydown', (e) => {
                                 if (e.key === 'Enter') {
                                     e.preventDefault();
@@ -2321,6 +2321,7 @@ if ($inlineSymbolDefault === false) {
 
                 // Close search dialog and clear highlights
                 closeSearchDialog: function() {
+                    clearTimeout(window.editorSearchFunctions.liveSearchDebounceTimer);
                     if (window.searchDialogEditor) {
                         window.editorSearchFunctions.clearSearchHighlights(window.searchDialogEditor);
                     }
@@ -2392,7 +2393,7 @@ if ($inlineSymbolDefault === false) {
                 },
 
                 // Perform live search with highlighting
-                performLiveSearch: function() {
+                performLiveSearch: function({ replacedRange = null, selectMatch = true } = {}) {
                     const cm = window.searchDialogEditor;
                     if (!cm) return;
 
@@ -2401,9 +2402,13 @@ if ($inlineSymbolDefault === false) {
 
                     if (!searchInput || !resultsSpan) return;
 
+                    clearTimeout(window.editorSearchFunctions.liveSearchDebounceTimer);
                     const query = searchInput.value;
+                    window.lastSearchQuery = query;
+                    window.searchMatches = [];
+                    window.currentMatchIndex = -1;
+                    window.editorSearchFunctions.clearSearchHighlights(cm);
                     if (!query) {
-                        window.editorSearchFunctions.clearSearchHighlights(cm);
                         resultsSpan.textContent = '';
                         return;
                     }
@@ -2422,50 +2427,28 @@ if ($inlineSymbolDefault === false) {
                     const caseSensitive = document.getElementById('caseSensitive')?.checked;
                     const wholeWord = document.getElementById('wholeWord')?.checked;
 
-                    // Store search query
-                    window.lastSearchQuery = query;
-
-                    // Clear previous highlights
-                    window.editorSearchFunctions.clearSearchHighlights(cm);
-
-                    // Debounce for large files
-                    if (docKB > highlightKBLimit) {
-                        if (window.editorSearchFunctions.liveSearchDebounceTimer) {
-                            clearTimeout(window.editorSearchFunctions.liveSearchDebounceTimer);
-                        }
-                        window.editorSearchFunctions.liveSearchDebounceTimer = setTimeout(() => {
-                            window.editorSearchFunctions.performLiveSearchInner({
-                                cm,
-                                query,
-                                caseSensitive,
-                                wholeWord,
-                                docKB,
-                                docLen,
-                                highlightKBLimit,
-                                MAX_HIGHLIGHTS,
-                                WINDOW_BYTES,
-                                resultsSpan
-                            });
-                        }, LARGE_DEBOUNCE_MS);
-                        return;
-                    }
-
-                    // Small/normal files: execute immediately
-                    window.editorSearchFunctions.performLiveSearchInner({
+                    const refresh = () => window.editorSearchFunctions.performLiveSearchInner({
                         cm,
                         query,
                         caseSensitive,
                         wholeWord,
                         docKB,
-                        docLen,
                         highlightKBLimit,
                         MAX_HIGHLIGHTS,
                         WINDOW_BYTES,
-                        resultsSpan
+                        resultsSpan,
+                        replacedRange,
+                        selectMatch
                     });
+                    // Refresh immediately after Replace so another click cannot use stale ranges.
+                    if (docKB > highlightKBLimit && !replacedRange && selectMatch) {
+                        window.editorSearchFunctions.liveSearchDebounceTimer = setTimeout(refresh, LARGE_DEBOUNCE_MS);
+                    } else {
+                        refresh();
+                    }
                 },
 
-                performLiveSearchInner: function({ cm, query, caseSensitive, wholeWord, docKB, docLen, highlightKBLimit, MAX_HIGHLIGHTS, WINDOW_BYTES, resultsSpan }) {
+                performLiveSearchInner: function({ cm, query, caseSensitive, wholeWord, docKB, highlightKBLimit, MAX_HIGHLIGHTS, WINDOW_BYTES, resultsSpan, replacedRange, selectMatch }) {
                     const cursorPos = cm.getCursor();
 
                     // Build search options
@@ -2526,33 +2509,45 @@ if ($inlineSymbolDefault === false) {
                         });
                     });
 
-                    // Find closest match to current cursor position (full document)
-                    let closestIndex = 0;
-                    let minDistance = Infinity;
-                    matches.forEach((match, index) => {
-                        const line = match.from.line;
-                        const ch = match.from.ch;
-                        const distance = Math.abs(line - cursorPos.line) * 1000 + Math.abs(ch - cursorPos.ch);
-                        if (distance < minDistance) {
-                            minDistance = distance;
-                            closestIndex = index;
+                    let matchIndex = -1;
+                    if (replacedRange) {
+                        matchIndex = matches.findIndex(match => cm.indexFromPos(match.from) >= replacedRange.end);
+                        if (matchIndex === -1) {
+                            // Wrap without selecting text just inserted by Replace.
+                            const firstEarlierMatch = matches.findIndex(match => cm.indexFromPos(match.to) <= replacedRange.start);
+                            if (firstEarlierMatch !== -1 && window.editorSearchFunctions.confirmSearchWrap()) {
+                                matchIndex = firstEarlierMatch;
+                            }
                         }
-                    });
+                    } else if (selectMatch) {
+                        let minDistance = Infinity;
+                        matches.forEach((match, index) => {
+                            const distance = Math.abs(match.from.line - cursorPos.line) * 1000 +
+                                Math.abs(match.from.ch - cursorPos.ch);
+                            if (distance < minDistance) {
+                                minDistance = distance;
+                                matchIndex = index;
+                            }
+                        });
+                    }
 
-                    window.currentMatchIndex = closestIndex;
+                    window.currentMatchIndex = matchIndex;
                     window.editorSearchFunctions.highlightCurrentMatch(cm);
 
                     // Status messaging
-                    if (isLargeFile) {
-                        resultsSpan.textContent = `${closestIndex + 1} of ${totalMatches} matches (highlighting ~${Math.round(WINDOW_BYTES / 1024)} KB window)`;
+                    if (matchIndex === -1) {
+                        resultsSpan.textContent = `${totalMatches} ${totalMatches === 1 ? 'match' : 'matches'}`;
+                        resultsSpan.className = 'text-success';
+                    } else if (isLargeFile) {
+                        resultsSpan.textContent = `${matchIndex + 1} of ${totalMatches} matches (highlighting ~${Math.round(WINDOW_BYTES / 1024)} KB window)`;
                         resultsSpan.className = '';
                         resultsSpan.style.color = window.HOA_CONFIG?.color_dark_dev || '#5a2f00';
                         resultsSpan.style.fontWeight = '700';
                     } else if (matches.length > MAX_HIGHLIGHTS) {
-                        resultsSpan.textContent = `${closestIndex + 1} of ${matches.length} matches (highlighting first ${MAX_HIGHLIGHTS})`;
+                        resultsSpan.textContent = `${matchIndex + 1} of ${matches.length} matches (highlighting first ${MAX_HIGHLIGHTS})`;
                         resultsSpan.className = 'text-warning';
                     } else {
-                        resultsSpan.textContent = `${closestIndex + 1} of ${matches.length} matches`;
+                        resultsSpan.textContent = `${matchIndex + 1} of ${matches.length} matches`;
                         resultsSpan.className = 'text-success';
                     }
                 },
@@ -2655,6 +2650,10 @@ if ($inlineSymbolDefault === false) {
                     }
                 },
 
+                confirmSearchWrap: function() {
+                    return window.confirm('Reached end of file. Continue from start?');
+                },
+
                 // Dialog find next
                 dialogFindNext: function() {
                     if (!window.searchMatches || window.searchMatches.length === 0) {
@@ -2662,8 +2661,15 @@ if ($inlineSymbolDefault === false) {
                         return;
                     }
 
-                    window.currentMatchIndex = (window.currentMatchIndex + 1) % window.searchMatches.length;
-                    window.editorSearchFunctions.highlightCurrentMatch(window.searchDialogEditor);
+                    const cm = window.searchDialogEditor;
+                    const start = cm.indexFromPos(cm.getCursor('to'));
+                    let nextIndex = window.searchMatches.findIndex(match => cm.indexFromPos(match.from) >= start);
+                    if (nextIndex === -1) {
+                        if (!window.editorSearchFunctions.confirmSearchWrap()) return;
+                        nextIndex = 0;
+                    }
+                    window.currentMatchIndex = nextIndex;
+                    window.editorSearchFunctions.highlightCurrentMatch(cm);
                 },
 
                 // Dialog find previous
@@ -2692,13 +2698,11 @@ if ($inlineSymbolDefault === false) {
 
                     const match = window.searchMatches[window.currentMatchIndex];
                     if (match) {
-                        // Replace the text
+                        const start = cm.indexFromPos(match.from);
+                        const end = start + replacement.replace(/\r\n?/g, '\n').length;
                         cm.replaceRange(replacement, match.from, match.to);
-
-                        // Refresh search to update positions
-                        setTimeout(() => {
-                            window.editorSearchFunctions.performLiveSearch();
-                        }, 50);
+                        cm.setCursor(cm.posFromIndex(end));
+                        window.editorSearchFunctions.performLiveSearch({ replacedRange: { start, end } });
                     }
                 },
 
@@ -2747,7 +2751,7 @@ if ($inlineSymbolDefault === false) {
                         return;
                     }
 
-                    const startPos = window.lastSearchPosition || cm.getCursor();
+                    const startPos = cm.getCursor('to');
                     const cursor = cm.getSearchCursor(window.lastSearchQuery, startPos);
 
                     if (cursor.findNext()) {
@@ -2758,10 +2762,10 @@ if ($inlineSymbolDefault === false) {
                         // Wrap around to beginning
                         const wraparoundCursor = cm.getSearchCursor(window.lastSearchQuery);
                         if (wraparoundCursor.findNext()) {
+                            if (!window.editorSearchFunctions.confirmSearchWrap()) return;
                             cm.setSelection(wraparoundCursor.from(), wraparoundCursor.to());
                             cm.scrollIntoView(wraparoundCursor.from());
                             window.lastSearchPosition = wraparoundCursor.to();
-                            alert('Search wrapped to beginning');
                         } else {
                             alert('No more matches found');
                         }
@@ -2803,6 +2807,15 @@ if ($inlineSymbolDefault === false) {
                     }
                 }
             };
+
+            // Opening, clearing, or reverting reuses CodeMirror but replaces its document contents.
+            codeMirror.on('change', (cm, change) => {
+                if (change.origin !== 'setValue') return;
+                window.lastSearchPosition = null;
+                if (window.searchDialogEditor === cm) {
+                    window.editorSearchFunctions.performLiveSearch({ selectMatch: false });
+                }
+            });
 
             // UPGRADE-SAFE APPROACH: Use global event listeners instead of modifying extraKeys
             // This prevents conflicts with future EasyMDE/CodeMirror updates

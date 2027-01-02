@@ -4,8 +4,9 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const source = fs.readFileSync(path.join(__dirname, '../../pages/publish.php'), 'utf8');
-const functions = ['findTemplateOutputFileInfo', 'previewTemplate', 'downloadTemplate'].map(name => {
-    const start = source.indexOf(`    async function ${name}(`);
+const functions = ['normalizeValidationPath', 'getTemplateOutputStorageKey', 'findTemplateOutputFileInfo',
+    'previewTemplate', 'downloadTemplate'].map(name => {
+    const start = source.search(new RegExp(`^    (?:async )?function ${name}\\(`, 'm'));
     const end = source.indexOf('\n    }', start) + '\n    }'.length;
     assert.ok(start >= 0 && end > start);
     return source.slice(start, end);
@@ -46,8 +47,8 @@ const context = vm.createContext({
         return { ok: httpStatus === 200, status: httpStatus, json: async () => reply };
     },
     HOAPreviewWindow: {
-        reserve: () => {
-            const state = { closed: false, shown: false };
+        reserve: ({ portrait } = {}) => {
+            const state = { closed: false, shown: false, portrait };
             reservations.push(state);
             return {
                 show: url => { previews.push([url]); state.shown = !blocked; return !blocked; },
@@ -69,6 +70,7 @@ vm.runInContext(functions, context);
 async function main() {
     const firstPreview = context.previewTemplate(folder, root);
     assert.equal(reservations.length, 1, 'reserve synchronously before output lookup completes');
+    assert.equal(reservations[0].portrait, true, 'reopening a publication uses the portrait preview');
     await firstPreview;
     assert.equal(requests[0].assn_ID, '7', 'uses author session, not association profile');
     assert.equal(requests[0].forceAuthorMode, 'true');

@@ -572,6 +572,9 @@ reserved again when the user chooses Replace Existing. Browsers may impose a
 minimum size or restrict resizing and positioning. If the reservation is blocked
 or closed, use the offered Open Preview button. Normal-mode Edit previews and
 Publish HTML/PDF previews in both modes also open in separate browser windows.
+Publish and Test Publish request a portrait window with a US Letter aspect ratio
+(8.5:11), scaled to fit the available screen. Creation and editing previews keep
+their existing size.
 The app requests the upper-right of the available screen; browser and operating
 system window-management settings may override that placement. Desktop Safari may
 report the window size rather than the display size, so the app requests a far-right

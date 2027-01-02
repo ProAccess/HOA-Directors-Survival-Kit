@@ -1,6 +1,6 @@
-## Appendix: Quick Reference
+# Appendix: Quick Reference
 
-### Keyboard shortcuts
+## Keyboard shortcuts
 
 On many Mac keyboards, hold the Fn key to use F9 and F11.
 
@@ -21,7 +21,7 @@ On many Mac keyboards, hold the Fn key to use F9 and F11.
 | Cover Builder | Delete or Backspace | Delete | Delete the selected element |
 | Cover Builder | Ctrl+C / Ctrl+V | Cmd+C / Cmd+V | Copy / paste a text element |
 
-### Messages you may see
+## Messages you may see
 
 | Message | What to do |
 |---|---|
@@ -43,7 +43,7 @@ On many Mac keyboards, hold the Fn key to use F9 and F11.
 | *Check Stopped* | Finished parts were kept. Select **Report For Attorney** to continue. |
 | *Download Cover PDF* lists problems | Select **Save** under each cover named, or uncheck **Include cover back**. |
 
-### Your association's information
+## Your association's information
 
 - Profiles and documents are stored on our server under your Association ID. Only signed-in directors you have invited can open them; a profile saved without an account opens only on the browser that saved it.
 - Uploaded CC&Rs and Bylaws are kept for 12 months, then removed.
@@ -51,6 +51,6 @@ On many Mac keyboards, hold the Fn key to use F9 and F11.
 - Download copies of your published documents and keep them with the association's records. The app is a workshop, not an archive.
 - To ask about your data or close your account, select **Contact**.
 
-### Working in more than one window
+## Working in more than one window
 
 Each browser tab keeps its own place in the app, so you can, for example, read this guide in one tab while you edit in another. Avoid editing the same document in two tabs at once; the last one saved wins. Signing out in one tab signs you out of them all.

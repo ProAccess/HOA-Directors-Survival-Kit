@@ -1,10 +1,14 @@
 (function (global) {
     'use strict';
 
-    function geometry(compact = false) {
+    function geometry({ compact = false, portrait = false } = {}) {
         const screen = global.screen;
-        const width = compact ? 1 : Math.min(1100, screen?.availWidth || 1100);
-        const height = compact ? 1 : Math.min(800, screen?.availHeight || 800);
+        const availableWidth = screen?.availWidth || 1100;
+        const maxHeight = portrait ? 1100 : 800;
+        const letterRatio = 8.5 / 11;
+        const height = compact ? 1 : Math.floor(Math.min(maxHeight, screen?.availHeight || maxHeight,
+            portrait ? availableWidth / letterRatio : Infinity));
+        const width = compact ? 1 : portrait ? Math.round(height * letterRatio) : Math.min(1100, availableWidth);
         const ua = global.navigator?.userAgent || '';
         const macSafari = /Macintosh/.test(ua) && /Version\/[\d.]+.*Safari\//.test(ua)
             && !/Chrome|Chromium|CriOS|Edg|OPR|OPiOS|FxiOS/.test(ua);
@@ -14,8 +18,8 @@
         return { width, height, left, top };
     }
 
-    function features(compact = false) {
-        const { width, height, left, top } = geometry(compact);
+    function features(options) {
+        const { width, height, left, top } = geometry(options);
         return `popup=yes,width=${width},height=${height},left=${left},top=${top},menubar=yes,toolbar=yes,location=yes,status=yes,scrollbars=yes,resizable=yes`;
     }
 
@@ -32,8 +36,8 @@
             }
             return viewerUrl.href;
         },
-        reserve({ compact = false, progressElement = null } = {}) {
-            const preview = global.open('', '_blank', features(compact));
+        reserve({ compact = false, portrait = false, progressElement = null } = {}) {
+            const preview = global.open('', '_blank', features({ compact, portrait }));
             let displayed = false;
             let progressObserver = null;
             if (preview && !preview.closed) {
@@ -73,7 +77,7 @@
                     progressObserver?.disconnect();
                     if (!preview || preview.closed) return false;
                     if (compact) {
-                        const { width, height, left, top } = geometry();
+                        const { width, height, left, top } = geometry({ portrait });
                         try {
                             preview.resizeTo(width, height);
                             preview.moveTo(left, top);
@@ -92,8 +96,8 @@
                 }
             };
         },
-        open(url) {
-            return global.open(url, '_blank', features());
+        open(url, options) {
+            return global.open(url, '_blank', features(options));
         }
     };
 })(window);
