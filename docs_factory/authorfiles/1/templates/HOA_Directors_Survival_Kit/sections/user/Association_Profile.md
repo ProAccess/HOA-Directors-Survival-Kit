@@ -1,10 +1,10 @@
-## Creating your Association’s Profile
+# Creating your Association’s Profile
 
 ![](common/progress_create_profile.svg){width=120px position=float-left}
 
 Everything the Kit customizes — your association's name, its type, its officers, its finances, the rules in its governing documents — comes from one place: the profile you complete in **Create Profile**. Get the profile right, and every document you create from it starts out right. Correct a profile value later, and the correction carries into every document you create afterward.
 
-### The five sections
+## The five sections
 
 The profile form has five sections:
 
@@ -16,7 +16,7 @@ The profile form has five sections:
 
 Each field has help text to explain what it wants. When a question doesn't fit your association exactly, choose the closest answer and make a note to adjust the wording when you edit your document.
 
-### Your Association ID
+## Your Association ID
 
 At the top of the form is your **ASSOCIATION ID**. It shows *(Not yet determined)* until you have entered your association's formal name, street address, ZIP code and state in **Identification**; the app then builds the ID from those entries.
 
@@ -31,7 +31,7 @@ Write the ID down and share it only with your board and manager.
 If you lose access to one association, select **Load Profile** to choose another
 you still belong to.
 
-### Trying the Kit without an account
+## Trying the Kit without an account
 
 You may start and save a profile before creating an account. The profile is then tied to that one computer and browser, and it reopens there automatically. To reach it from anywhere else, sign in or create an account **on that same computer and browser**; the profile is linked to your account the moment it loads. Clearing the browser's cookies before then strands the profile, so don't put it off.
 
@@ -39,7 +39,7 @@ A profile saved without an account and left unopened for 90 days is deleted.
 
 If the Kit says an older profile needs verified ownership, contact the site administrator. Give them the Association ID and be ready to confirm that your board has authorized you to manage the profile. Signing in alone doesn't link an older profile to your account.
 
-### Sharing the profile with fellow directors
+## Sharing the profile with fellow directors
 
 Good governance rarely rests on one person's keyboard. Each director or manager who helps with the profile should have their own account. Shared passwords make it impossible to tell who changed what, and they linger after someone leaves the board.
 
@@ -59,7 +59,7 @@ The person who first saves the profile while signed in becomes its **Owner**. In
 
 Any director can select **Leave** to remove themselves, except the only remaining owner, who must make someone else an owner first.
 
-### Uploading your CC&Rs and Bylaws
+## Uploading your CC&Rs and Bylaws
 
 ![You can either select your CC&Rs file, or simply drag and drop it into the CC&Rs field of the 'Governing Documents' screen. Do the same with your Bylaws file.](images-md/Govdocs screen labeled.png){width=70% position=float-right cap_width=95% cap_position=above cap_text_align=center}
 Complete **Identification** and select **Save Profile** first. Uploads need your Association ID, and the app will say so if it doesn't exist yet.
@@ -70,7 +70,7 @@ The app uses AI to read the uploaded documents and fill in profile fields you ha
 
 Uploaded governing documents are kept for 12 months. After that, a *Re-upload needed* notice asks you to upload them again if you want the AI-assisted features to continue.
 
-### Checking and saving each section
+## Checking and saving each section
 
 When a section is complete, select its **CHECK ENTRIES** button. If anything required is missing, the app points it out. When the section passes, a *Section Verified* message shows **proof text**: a few sentences written from your entries. Read it as a homeowner would. If it sounds wrong, the entry behind it is wrong; fix it and check again.
 

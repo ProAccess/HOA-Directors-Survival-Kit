@@ -1,16 +1,17 @@
-## Publication Info and Covers
+# Publication Info and Covers
 
 A handbook with a dated title page, a table of contents and a cover in your association's colors looks like what it is: the board's official reference. **Enter Publication Info** is where you set those finishing touches, and its **Cover Builder** is where you design the cover.
 
 On the **Publish** tab, select **Enter Publication Info** on your document's row. The *Publication Properties* window opens. Nothing you change here takes effect until you select **Save Publication Properties** at the bottom. **Cancel**, **Return** or the close button leave without saving.
 
+![Publication Properties lets you enter information specific for your document, such as revision date, Table of Contents, accent colors, section numbers, and a custom cover.](images-md/publication properties.png){width=100%}
 The first time you open it for a document, the app prepares a starting cover from the publication's design and your profile, and saves it for you. It may take a moment to load.
 
-### Date
+## Date
 
 Enter the publication date as you want it to appear, such as *June 15, 2027*. Update it with each new edition so readers can tell which version they hold.
 
-### Table of contents and section numbering
+## Table of contents and section numbering
 
 Not every setting applies to every format; hover over a setting to see where it works.
 
@@ -25,11 +26,11 @@ Not every setting applies to every format; hover over a setting to see where it 
 
 Documents that are only a cover, such as a binder cover, don't show these settings.
 
-### Accent color
+## Accent color
 
 The **Accent Color** colors the title, headings and cover accents. Pick a color with the color picker or type its six-digit hex code, such as one from your association's logo or website. The app creates eight shades of it, from darkest to lightest, and uses them consistently across the document and cover. Choose a color dark enough for headings to read easily on white paper.
 
-### Choosing a cover
+## Choosing a cover
 
 Under **Cover**, check **Include cover** to give the published document a cover, or uncheck it for none. The status line shows the cover now in use, such as *Saved cover: Directors Handbook cover*.
 
@@ -41,8 +42,9 @@ To pick a different design, select **Select Cover**. Designs are grouped as:
 
 Click a design to use it. A red **X** deletes one of your saved covers or templates, after asking. If you have cover artwork from a designer, **Upload new template (SVG)** adds it to **My Templates**; it must be an SVG file. **Clear** removes the selection so you can start over.
 
-### Designing your cover with Cover Builder
+## Designing your cover with Cover Builder
 
+![Create a cover from a template or create your own.](images-md/cover builder.png){width=100% position=center cap_h_position=center}
 Below the cover selection is the **Cover Builder**: a live preview of your cover, labeled **Edit Cover**, with the controls beside it. Use the zoom buttons above it to enlarge or reduce the preview.
 
 The **element list** names every part of the cover: title, subtitle, byline, date, shapes, the background photo and so on. Select an element in the list or click it in the preview to work on it. Each element in the list has three buttons:
@@ -80,21 +82,21 @@ The *Rendered size* note under the text settings reports the size actually used,
 
 **Undo.** Press Ctrl+Z (Cmd+Z on a Mac) to undo and Ctrl+Y or Shift+Ctrl+Z (Shift+Cmd+Z) to redo. Delete or Backspace removes the selected element.
 
-### Saving your cover
+## Saving your cover
 
 The builder offers two ways to save:
 
 - **Save** stores the design with this document and updates its cover PDF. The first time, it asks for a name. It is available once you have made a change.
 - **Save as Template** stores the design in **My Templates**, so you can start another document's cover from it.
 
-### A back cover
+## A back cover
 
 Check **Include cover back** to add a back cover, such as one with the association's contact information or a favorite photo. A second builder appears below the first; choose a design with **Select Back Template** and edit it the same way, then select its **Save**. The back cover appears in PDF and web documents, after the front cover. For PDF, the front and back must be the same page size. Unchecking **Include cover back** leaves it out without discarding the design.
 
-### Download Cover PDF
+## Download Cover PDF
 
 **Download Cover PDF** saves the cover — front, then back when included — as its own PDF, handy for a print shop or a binder sleeve. It uses the saved designs, so select **Save** under each cover first. If something isn't ready, the app tells you what to do.
 
-### Finishing up
+## Finishing up
 
 Select **Save Publication Properties**. If you have changed the cover without saving it, the app asks how to save it: **Save as new copy**, **Overwrite existing**, or **Cancel — don't save cover**. Then publish your document to see the result.

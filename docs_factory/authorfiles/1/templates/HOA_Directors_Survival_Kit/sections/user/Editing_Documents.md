@@ -1,4 +1,4 @@
-## Editing Your Document
+# Editing Your Document
 
 ![](common/progress_edit_documents.svg){width=120px position=float-left}
 
@@ -6,19 +6,19 @@ When document creation finishes, your new document opens here under the **Edit D
 
 To open another document, select **File**, then **Open**, and double-click the file. Each document lives in its own folder, named for the publication, inside your **Documents** area. The document itself is the file ending in **.md**.
 
-### About this *wierd* editor
+## About this *wierd* editor
 
 Later, after you have published your document in Microsoft<sup>®</sup> Word<sup>®</sup> format, you will be able to edit your document in that environment, a common format most are comfortable with.
 
 This editor lets you edit your document while still in *Markdown* format, the format created in the **Create Documents** tab. Markdown can be read by both humans and AI, making it ideal for purposes requiring editing by AI *and* humans. When you later move to the **Publish** tab to convert it to Word format, it will be transformed from Markdown format (with a type of *.md*), to Word (with a type of *.docx*).
 
-### Why edit in *Markdown*
+## Why edit in *Markdown*
 
 If you are already familiar with Markdown, you can continue editing with this editor. Material below provides help navigating and using Markdown syntax.
 
 You also have the option of proceding directly to the **Publish** tab to convert it to Word format for editing with Word. If you are a Word *expert* and comfortable working with Word *styles*, image *wraps*, *floats* and *sizing*, this may be fine. Alternatively, you may prefer the extra help provided with formatting your custom image insertion and captions, by editing with this Markdown editor.
 
-### Editing your Markdown document
+## Editing your Markdown document
 
 ![This built-in editor let's you edit the Markdown files produced under the *Create Documents* tab](images-md/edit document.png){width=100% position=center cap_width=95%}
 A document fresh from **Create Documents** is a strong first draft, not a finished product. **Edit Documents** is where your board makes it its own: confirming the facts, replacing placeholder material, and trimming anything that doesn't apply.
@@ -30,7 +30,7 @@ Some material may serve as *place-holder* text, such as rules, example financial
 If you see a red marker such as <span style="color:red">**[Error 3]**</span> in the text, the app could not complete that bit of customization, usually because of a missing or unexpected profile entry. Correct the passage by hand, or fix the profile entry and create the document again. The status message at the end of document creation tells you when this has happened.
 
 
-### Markdown in a minute
+## Markdown in a minute
 
 When you see the file, you will note it appears in plain text but follows certain conventions. For example, a heading is preceded by one or more "#" characters, depending upon the heading level. Words and phrases surrounded by single asterisks "\*" indicate italics and when surrounded by two asterisks "\*\*" indicate bold-face. This characterizes the **Markdown Format**. The reason we use it is because *Markdown is readable and writable by both humans and AI agents.* And special software allows us to translate it into multiple output formats.
 
@@ -46,7 +46,7 @@ You need not memorize any of this. The toolbar buttons insert the marks for you,
 
 Some text may look unfamiliar, such as settings in curly braces right after an image. These control layout in the published document. Leave them as they are unless you know what they do.
 
-### The editor at a glance
+## The editor at a glance
 
 ![The toolbar](images-md/editor toolbar.png){width=80% cap_h_position=center}
 The toolbar across the top of the editor offers, from left to right:
@@ -61,15 +61,17 @@ The toolbar across the top of the editor offers, from left to right:
 
 **Side by Side** shows your Markdown on the left and a formatted view on the right as you type, which is the easiest way to learn Markdown. It turns off for very large documents to keep typing responsive; turn it back on with the toolbar button or F9 when you want it. **Show Line Numbers**, below the toolbar, numbers each line.
 
-Use **Find** (Ctrl+F, or Cmd+F on a Mac) to search the document. Select the up-and-down arrow button beside **Find** to add **Replace**. **Match Case** and **Whole Word** narrow the search, the arrows step between matches, and **All** replaces every match at once. Look over the results after replacing all; a word can appear in places you didn't expect.
+Use **Find** (Ctrl+F, or Cmd+F on a Mac) to search the document. Select the up-and-down arrow button beside **Find** to add **Replace**. **Match Case** and **Whole Word** narrow the search. The down arrow (**Next**) searches from your cursor, or from the end of selected text. **Replace** changes the selected match and selects the next one. When there are no more matches ahead, the editor asks before continuing from the start. Cancel to stay where you are; any replacement you just made is kept. **All** replaces every match at once. Look over the results after replacing all; a word can appear in places you didn't expect.
+
+If you leave Find open while switching files, it keeps your search text and looks for matches in the newly opened file.
 
 The editor does not check spelling. Your browser may underline misspellings; otherwise, check spelling in Word after you publish, and carry corrections back here so the next edition has them too.
 
-### Previewing your work
+## Previewing your work
 
 The **Preview** button above the editor saves your document and opens it in a new window as a web page, much as it will look when published. Use it to check headings, lists, tables and images as you go. If nothing appears, allow pop-ups for this site and select **Open Preview** in the *Popup Blocked* message.
 
-### Working with images
+## Working with images
 
 Most documents already include images, stored in the **images-md** folder inside the document's folder.
 
@@ -79,7 +81,7 @@ Most documents already include images, stored in the **images-md** folder inside
 
 Keep an image's Markdown and its settings on one line. If they are split apart, the settings stop working and appear as text in your document.
 
-### Saving
+## Saving
 
 **The editor does not save automatically.** Select **File > Save**, or press Ctrl+S (Cmd+S on a Mac). The line above the editor shows the file name and when you last saved it.
 
@@ -94,13 +96,13 @@ Other **File** choices:
 
 Avoid editing the same document in two windows or on two computers at once. The last one saved wins, and the other's changes are lost.
 
-### Managing your files
+## Managing your files
 
 **File > File Manager** shows your **Documents** area. Double-click a folder to open it and a document to edit it. Select a file to preview, duplicate, rename, move, download or delete it, using the icons on its row or the dialog's **File...** menu. **Upload** brings files from your computer, and **Download** saves a file — or a whole folder, as a ZIP — to your computer.
 
 **Deleting is permanent.** There is no trash or undo, and a single file or empty folder is deleted as soon as you select delete. Download a copy first if you might want it back.
 
-### The attorney review page
+## The attorney review page
 
 Handbooks and similar documents begin with a page headed **Draft: Attorney Review Required**. Leave it in place until your association's attorney has approved the final language. Then delete that page and publish again.
 

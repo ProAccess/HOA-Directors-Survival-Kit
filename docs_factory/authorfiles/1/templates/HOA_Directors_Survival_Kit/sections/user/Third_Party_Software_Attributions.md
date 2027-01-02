@@ -1,4 +1,4 @@
-## Third-Party Software Attributions
+# Third-Party Software Attributions
 
 The HOA Directors' Survival Kit includes open-source libraries, typefaces, and
 other software. We thank the developers and contributors credited below.
@@ -18,7 +18,7 @@ and [LaTeX Project Public License](https://www.latex-project.org/lppl/).
 Check each component's notice for the applicable version and any additional
 terms.
 
-### Web application libraries
+## Web application libraries
 
 - **Bootstrap**, versions 4.4.1 and 4.0.0; copyright 2011-2019 and
   2011-2018, respectively, The Bootstrap Authors and Twitter, Inc.; MIT
@@ -93,7 +93,7 @@ See the [Font Awesome license](https://fontawesome.com/license/free).
 icons are available under the Apache License 2.0.
 See the [Material Design Icons license](https://github.com/google/material-design-icons/blob/master/LICENSE).
 
-### PHP libraries
+## PHP libraries
 
 The following Composer packages are licensed under the MIT License:
 
@@ -112,7 +112,7 @@ The following Composer packages are licensed under the MIT License:
 - **symfony/var-exporter 7.3.3**; copyright 2018-present Fabien Potencier.
 - **symfony/yaml 6.4.49**; copyright 2004-present Fabien Potencier.
 
-### Typefaces
+## Typefaces
 
 The following bundled typefaces are licensed under the SIL Open Font License
 1.1. Their license texts accompany the font files:
@@ -132,7 +132,7 @@ License 1.1. Open Sans may be supplied by the operating system and is also
 loaded from Google Fonts for cover editing.
 [License](https://raw.githubusercontent.com/googlefonts/opensans/main/OFL.txt).
 
-### Document publishing and server software
+## Document publishing and server software
 
 - **PHP 8.2**; The PHP Group; PHP License 3.01.
   [License](https://github.com/php/php-src/blob/PHP-8.2/LICENSE).
@@ -170,7 +170,7 @@ loaded from Google Fonts for cover editing.
 - **MySQL Community Server**; Oracle and MySQL contributors; GPL version 2.
   [Licensing information](https://www.mysql.com/about/legal/licensing/).
 
-#### R packages
+### R packages
 
 The following R packages support document generation and charts. The first
 four are direct dependencies; the rest are supporting dependencies. Package
@@ -242,7 +242,7 @@ R Core Team and contributors and are licensed under GPL version 2 or version
 - **yaml**; Hadley Wickham, Jeremy Stephens, and Kirill Simonov; BSD 3-Clause
   License.
 
-#### TeX packages
+### TeX packages
 
 The following TeX packages are used for document publishing. Their authors
 and license terms are credited from the package records. Versions vary with

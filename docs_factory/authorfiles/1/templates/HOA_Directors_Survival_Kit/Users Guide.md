@@ -8,25 +8,25 @@
 
 {requireOnce("sections/user/Association_Profile.md")}
 
-![](common/star divider.svg){width=30% position=center v_padding=10px fill=accent-dark stroke_color=accent-dark}
+![](../common_content/star divider.svg){width=30% position=center v_padding=10px fill=accent-dark stroke_color=accent-dark}
 
 \newpage
 
 {requireOnce("sections/user/Creating_Documents.md")}
 
-![](common/star divider.svg){width=30% position=center v_padding=10px fill=accent-dark stroke_color=accent-dark}
+![](../common_content/star divider.svg){width=30% position=center v_padding=10px fill=accent-dark stroke_color=accent-dark}
 
 \newpage
 
 {requireOnce("sections/user/Editing_Documents.md")}
 
-![](common/star divider.svg){width=30% position=center v_padding=10px fill=accent-dark stroke_color=accent-dark}
+![](../common_content/star divider.svg){width=30% position=center v_padding=10px fill=accent-dark stroke_color=accent-dark}
 
 \newpage
 
 {requireOnce("sections/user/Publishing_Documents.md")}
 
-{requireOnce("sections/user/Publication_Info_and_Covers.md")}
+![](../common_content/star divider.svg){width=30% position=center v_padding=10px fill=accent-dark stroke_color=accent-dark}
 
 {requireOnce("sections/user/Report_For_Attorney.md")}
 
@@ -36,7 +36,7 @@
 
 {requireOnce("sections/user/Quick_Reference.md")}
 
-![](common/star divider.svg){width=30% position=center v_padding=10px fill=accent-dark stroke_color=accent-dark}
+![](../common_content/star divider.svg){width=30% position=center v_padding=10px fill=accent-dark stroke_color=accent-dark}
 
 \newpage
 

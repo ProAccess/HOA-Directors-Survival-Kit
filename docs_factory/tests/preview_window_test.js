@@ -73,7 +73,9 @@ async function run() {
         disconnect() { this.disconnected = true; }
     };
     const progressElement = { textContent: 'Checking publication manifest...' };
-    const progressing = window.HOAPreviewWindow.reserve({ progressElement });
+    const progressing = window.HOAPreviewWindow.reserve({ portrait: true, progressElement });
+    assert.match(calls.at(-1)[2], /width=773,height=1000,left=1247,top=25/,
+        'publication previews use the available height at the US Letter ratio');
     const progressMessage = body.child.children[0];
     assert.equal(progressMessage.textContent, progressElement.textContent);
     progressElement.textContent = '  Converting to PDF... (12s)  ';
@@ -119,6 +121,13 @@ async function run() {
     window.open = (_url, _target, features) => { smallFeatures = features; return null; };
     window.HOAPreviewWindow.open('/preview');
     assert.match(smallFeatures, /width=800,height=600,left=-800,top=30/);
+    window.HOAPreviewWindow.open('/preview', { portrait: true });
+    assert.match(smallFeatures, /width=464,height=600,left=-464,top=30/,
+        'a short screen still gets a portrait preview');
+    window.screen = { availLeft: 0, availTop: 0, availWidth: 500, availHeight: 1000 };
+    window.HOAPreviewWindow.open('/preview', { portrait: true });
+    assert.match(smallFeatures, /width=500,height=647,left=0,top=0/,
+        'a narrow screen limits both dimensions to preserve the ratio');
     window.screen = { availLeft: 0, availTop: 0, availWidth: 1331, availHeight: 912 };
     window.navigator = { userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.6.2 Safari/605.1.15' };
     window.HOAPreviewWindow.open('/preview');
@@ -315,7 +324,8 @@ async function run() {
                 querySelector: () => ({ dataset: {}, querySelector: () => ({ value: format }) })
             },
             Logger: { debug() {} }, clearTemplateRowStatus() {}, showProcessingStatusInTemplateRow() {},
-            HOAPreviewWindow: { reserve: () => {
+            HOAPreviewWindow: { reserve: options => {
+                assert.equal(options.portrait, true, 'Publish and Test Publish request portrait previews');
                 events.push('reserve');
                 return { closePending: () => events.push('close') };
             } },

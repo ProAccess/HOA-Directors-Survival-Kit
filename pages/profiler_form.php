@@ -763,7 +763,14 @@ if ($localHousekeepingEnabled) {
             const dateOnly = /^\d{4}-\d{2}-\d{2}$/.test(text);
             const date = new Date(text);
             if (!/^\d{4}-\d{2}-\d{2}/.test(text) || Number.isNaN(date.getTime())) return text;
-            const day = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', ...(dateOnly ? { timeZone: 'UTC' } : {}) });
+            const day = date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                ...(dateOnly ? {
+                    timeZone: 'UTC'
+                } : {})
+            });
             return dateOnly ? day : `${day} at ${date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' })}`;
         }
 
@@ -3036,7 +3043,7 @@ if ($localHousekeepingEnabled) {
 
                 <div style="clear: both" id="form-fields">
                     <div class="accordion" id="accordion1" role="tablist">
-                        <p style="font-size: .8em;"><em>Information entered onto these forms will be used solely to customize documents you create and your experience on this site. It will never be shared without your express consent.</em></p>
+                        <p style="font-size: .8em;"><em>Information entered onto these forms will be used solely to customize documents you create and your experience on this site. It will never be shared otherwise without your express consent.</em></p>
                         <span v-for="(section, n) in formsdata"> <!-- Display  each section, omitting setup section -->
                             <input-section v-if="true" :id="n" :name="n" :section="section" :section_key="section.section_key" ref="theSection">
                             </input-section>
@@ -4409,7 +4416,7 @@ if ($localHousekeepingEnabled) {
                     </div>
                     <h4>Create your association's profile by completing the forms below</h4>
                     <p>Once you have completed all five sections below and verified each by clicking its <em>Check Entries</em> button, you can proceed to the <em>Create Document</em> section, which contains a menu of documents you may have customized for your community association.</p>
-                    <p style="font-size: 12px; color: #999;">(Information entered onto these forms will be used solely to customize documents you create and your experience on this site. It will never be shared without your express consent.)</p>
+                    <p style="font-size: 12px; color: #999;">(Information entered onto these forms will be used solely to customize documents you create and your experience on this site. It will never be shared otherwise without your express consent.)</p>
                 `
                     },
                     author: {
@@ -12078,6 +12085,7 @@ if ($localHousekeepingEnabled) {
         // under this Association ID; edits that change the ID (name, address) still require Save Profile,
         // so a half-typed name or address never creates a stray profile.
         let profileAutoSaveTimerId = null;
+
         function startProfileAutoSave() {
             const intervalMs = <?php echo (int)$profile_auto_save_check_secs; ?> * 1000;
             if (intervalMs <= 0 || profileAutoSaveTimerId) return;
@@ -12094,7 +12102,9 @@ if ($localHousekeepingEnabled) {
                 const savedID = HOAWorkspaceStorage.getItem('assn_ID') || '';
                 if (!savedID || computeAssnIdFromFields() !== savedID) return;
                 previousFingerprint = null;
-                saveUserProfile(fields, { automatic: true });
+                saveUserProfile(fields, {
+                    automatic: true
+                });
             }, intervalMs);
         }
 
@@ -12109,7 +12119,9 @@ if ($localHousekeepingEnabled) {
             return saveUserProfile(fields);
         }
 
-        function saveUserProfile(fields, { automatic = false } = {}) {
+        function saveUserProfile(fields, {
+            automatic = false
+        } = {}) {
             //fields.app_version = "<?php echo $app_version; ?>"; // Record app version to address upgrade management
             Object.defineProperty(fields, "app_version", {
                 value: "<?php echo $app_version; ?>"
@@ -12452,11 +12464,17 @@ if ($localHousekeepingEnabled) {
             const response = await hoaFetch('../docs_factory/utilities/association_directors.php', {
                 method: 'POST',
                 associationId: payload.action === 'mine' ? null : (payload.assn_ID ?? null),
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    'Content-Type': 'application/json'
+                },
                 body: JSON.stringify(payload)
             });
             let data = {};
-            try { data = await response.json(); } catch (parseError) { /* reported below */ }
+            try {
+                data = await response.json();
+            } catch (parseError) {
+                /* reported below */
+            }
             if (!response.ok || !data.success) {
                 throw new Error(data.error || data.message || 'The request could not be completed. Please try again.');
             }
@@ -12478,7 +12496,11 @@ if ($localHousekeepingEnabled) {
             const list = document.getElementById('myAssociationsList');
             if (!list) return;
             try {
-                const { associations } = await hoaDirectorsRequest({ action: 'mine' });
+                const {
+                    associations
+                } = await hoaDirectorsRequest({
+                    action: 'mine'
+                });
                 list.replaceChildren();
                 list.style.color = '';
                 if (!associations.length) {
@@ -12523,7 +12545,9 @@ if ($localHousekeepingEnabled) {
             const panel = document.getElementById('directorsPanel');
             panel.dataset.assnId = assnId;
             panel.dataset.assnName = assnName || assnId;
-            runDirectorsAction({ action: 'overview' });
+            runDirectorsAction({
+                action: 'overview'
+            });
         }
 
         async function runDirectorsAction(payload, confirmText = '') {
@@ -12532,7 +12556,10 @@ if ($localHousekeepingEnabled) {
             const status = panel.querySelector('.directors-status');
             if (status) status.textContent = 'Working…';
             try {
-                const data = await hoaDirectorsRequest({ ...payload, assn_ID: panel.dataset.assnId });
+                const data = await hoaDirectorsRequest({
+                    ...payload,
+                    assn_ID: panel.dataset.assnId
+                });
                 renderDirectorsPanel(panel, data, payload.action === 'invite' ? `Invitation sent to ${payload.email}.` : '');
             } catch (error) {
                 if (status) {
@@ -12567,14 +12594,23 @@ if ($localHousekeepingEnabled) {
                 const actions = row.insertCell();
                 actions.style.textAlign = 'right';
                 if (canManage && member.role !== 'owner') {
-                    actions.appendChild(directorsButton('Make Owner', () => runDirectorsAction({ action: 'make_owner', uid: member.uid },
+                    actions.appendChild(directorsButton('Make Owner', () => runDirectorsAction({
+                            action: 'make_owner',
+                            uid: member.uid
+                        },
                         `Make ${member.name || member.email} an owner? Owners can remove directors and make others owners.`)));
                 }
                 if (member.you && !(member.role === 'owner' && ownerCount === 1)) {
-                    actions.appendChild(directorsButton('Leave', () => runDirectorsAction({ action: 'remove', uid: member.uid },
+                    actions.appendChild(directorsButton('Leave', () => runDirectorsAction({
+                            action: 'remove',
+                            uid: member.uid
+                        },
                         `Leave ${panel.dataset.assnName}? You will no longer be able to load its profile unless you are invited again.`)));
                 } else if (canManage && !member.you) {
-                    actions.appendChild(directorsButton('Remove', () => runDirectorsAction({ action: 'remove', uid: member.uid },
+                    actions.appendChild(directorsButton('Remove', () => runDirectorsAction({
+                            action: 'remove',
+                            uid: member.uid
+                        },
                         `Remove ${member.name || member.email}? They will no longer be able to load this profile.`)));
                 }
             }
@@ -12583,7 +12619,10 @@ if ($localHousekeepingEnabled) {
                 row.style.color = '#888';
                 row.insertCell().textContent = invite.email;
                 row.insertCell().textContent = 'Invited until ' + new Date(invite.expires_at * 1000).toLocaleDateString();
-                row.insertCell().appendChild(directorsButton('Cancel Invitation', () => runDirectorsAction({ action: 'revoke', email: invite.email })));
+                row.insertCell().appendChild(directorsButton('Cancel Invitation', () => runDirectorsAction({
+                    action: 'revoke',
+                    email: invite.email
+                })));
                 row.cells[2].style.textAlign = 'right';
             }
             for (const row of table.rows) {
@@ -12610,7 +12649,10 @@ if ($localHousekeepingEnabled) {
                 form.append(label, send);
                 form.addEventListener('submit', event => {
                     event.preventDefault();
-                    runDirectorsAction({ action: 'invite', email: email.value.trim() });
+                    runDirectorsAction({
+                        action: 'invite',
+                        email: email.value.trim()
+                    });
                 });
                 panel.appendChild(form);
             }
@@ -13768,7 +13810,7 @@ if ($localHousekeepingEnabled) {
                     <repTitle>Profile for ${formal_name}, ${reportFields.city.value}, ${reportFields.state.value}</repTitle>
                     <contact>https://www.hoakit.org</contact><br>
                     <repSubtitle>Association ID: ${assn_ID}</repSubtitle>
-                    <explanation>Information entered onto these forms will be used solely to customize documents you create and your experience on this site. It will never be shared without your express consent.&nbsp;&nbsp;<span style="font-size: 6pt">hoakit.org</span></span></explanation>
+                    <explanation>Information entered onto these forms will be used solely to customize documents you create and your experience on this site. It will never be shared otherwise without your express consent.&nbsp;&nbsp;<span style="font-size: 6pt">hoakit.org</span></span></explanation>
                     <br><br><hr>
                     <table>
                         <thead>

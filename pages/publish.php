@@ -9327,7 +9327,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 
         console.log('🔗 Opening HTML in new window:', htmlUrl);
 
-        const newWindow = HOAPreviewWindow.open(htmlUrl);
+        const newWindow = HOAPreviewWindow.open(htmlUrl, { portrait: true });
 
         if (!newWindow) {
             alert('Unable to open new window. Please check your popup blocker settings.');
@@ -17549,6 +17549,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             }
             if (['html', 'pdf'].includes(selectedFormat.toLowerCase())) {
                 previewWindow = HOAPreviewWindow.reserve({
+                    portrait: true,
                     progressElement: document.getElementById(`template-status-${templateId}`)
                 });
             }
@@ -17564,6 +17565,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 if (!await confirmDraftPublish()) return;
                 if (reopenPreview) {
                     previewWindow = HOAPreviewWindow.reserve({
+                        portrait: true,
                         progressElement: document.getElementById(`template-status-${templateId}`)
                     });
                 }
@@ -18016,7 +18018,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             const formatSelect = templateRow.querySelector('.publish-format-select');
             const selectedFormat = formatSelect ? formatSelect.value : 'html';
             if (['html', 'pdf'].includes(selectedFormat.toLowerCase())) {
-                previewWindow = HOAPreviewWindow.reserve();
+                previewWindow = HOAPreviewWindow.reserve({ portrait: true });
             }
 
             console.log(`🔍 Looking for generated file: ${templateName} (${selectedFormat})`);
@@ -18106,7 +18108,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                 case 'html':
                 case 'pdf':
                     const previewUrl = HOAPreviewWindow.publicationUrl(fileInfo.filePath, fileInfo.fileName, format);
-                    if (!HOAPreviewWindow.open(previewUrl)) showPopupBlockedDialog(previewUrl);
+                    if (!HOAPreviewWindow.open(previewUrl, { portrait: true })) showPopupBlockedDialog(previewUrl);
                     break;
                 default:
                     console.log(`ℹ️ Format ${format} does not support preview`);
