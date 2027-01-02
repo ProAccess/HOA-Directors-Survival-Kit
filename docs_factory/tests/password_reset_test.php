@@ -63,6 +63,11 @@ $check('new hashes use a slow salted algorithm and verify',
     && !passwordHashNeedsUpgrade($modern));
 $long = str_repeat('a', 72);
 $check('characters past 72 bytes still count', !verifyPassword($long . 'x', '', hashPassword($long . 'y')));
+$prehashed = PASSWORD_BCRYPT_PREHASH_PREFIX . password_hash(passwordBcryptInput($long . 'y'), PASSWORD_BCRYPT);
+$check('bcrypt fallback hashes the whole password',
+    verifyPassword($long . 'y', '', $prehashed) && !verifyPassword($long . 'x', '', $prehashed));
+$check('plain bcrypt hashes (72-byte limit) are flagged for upgrade',
+    passwordHashNeedsUpgrade(password_hash('new password', PASSWORD_BCRYPT)));
 $check('empty or placeholder hashes never verify',
     !verifyPassword('', 'owner@example.test', '') && !verifyPassword('not-a-password', 'a@example.test', 'not-a-password'));
 

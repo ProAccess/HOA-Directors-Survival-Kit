@@ -523,7 +523,8 @@ try {
         $assnId = '';
         foreach ([$context['assn_id'] ?? null, $context['assn_ID'] ?? null, $_POST['assn_id'] ?? null,
             $variables['assn_ID'] ?? null, $variables['assn_id'] ?? null, hoaAssociationID()] as $candidate) {
-            if ($candidate === '' || $candidate === null) continue;
+            // "(Not yet determined)" is the profile form's placeholder before an ID is assigned: no workspace yet.
+            if ($candidate === '' || $candidate === null || $candidate === '(Not yet determined)') continue;
             if (!hoaValidAssociationID($candidate)) {
                 throw new HoaAssociationAccessDenied('That association ID is not valid.');
             }

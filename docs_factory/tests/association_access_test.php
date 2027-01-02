@@ -237,14 +237,14 @@ try {
     as_user(14);
     check('non-directors cannot invite or view directors', fails(fn() => hoaCreateInvite($assn, 'x@example.com'))
         && fails(fn() => hoaDirectorsOverview($assn)));
-    $_SESSION['user_email'] = 'user14@example.com';
-    check('invite only works for the invited address', fails(fn() => hoaAcceptInvite($assn, $link['t'], 'user14@example.com')));
+    $_SESSION['user_email'] = 'user13@example.com';
+    check('invite checks the account\'s current e-mail, not the session copy', fails(fn() => hoaAcceptInvite($assn, $link['t'])));
     as_user(13);
-    check('wrong token is refused', fails(fn() => hoaAcceptInvite($assn, str_repeat('0', 64), 'user13@example.com')));
-    hoaAcceptInvite($assn, $link['t'], 'user13@example.com');
+    check('wrong token is refused', fails(fn() => hoaAcceptInvite($assn, str_repeat('0', 64))));
+    hoaAcceptInvite($assn, $link['t']);
     check('invited user becomes a director and the invite is used up', hoaAssociationRole($assn) === 'director'
         && outcome($assn) === 'member' && hoaReadInvites($assn) === []);
-    check('invite cannot be reused', fails(fn() => hoaAcceptInvite($assn, $link['t'], 'user13@example.com')));
+    check('invite cannot be reused', fails(fn() => hoaAcceptInvite($assn, $link['t'])));
     check('directors cannot remove others or make owners', fails(fn() => hoaRemoveDirector($assn, 12)) && fails(fn() => hoaMakeOwner($assn, 13)));
     $overview = hoaDirectorsOverview($assn);
     check('overview lists members with e-mail and marks you', count($overview['members']) === 2
@@ -296,7 +296,7 @@ try {
         as_user(18);
     };
     check('acceptance cannot add a director if the invitation was revoked while waiting for the lock',
-        fails(fn() => hoaAcceptInvite($assn, $revokedLink['t'], 'user18@example.com'))
+        fails(fn() => hoaAcceptInvite($assn, $revokedLink['t']))
         && !in_array(18, $members_of($assn), true));
     $onLock = null;
 

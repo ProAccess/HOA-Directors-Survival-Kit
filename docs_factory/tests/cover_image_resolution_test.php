@@ -37,6 +37,13 @@ checkCoverImage($resolve($url . '?v=1') === $photo, 'Cache query does not affect
 checkCoverImage($resolve('https://proaccess:8890/docs_factory/utilities/file_functions.php?path=' .
     rawurlencode('docs_factory/publications/cover_templates/gazebo on lake-2400.jpg')) === $photo,
     'Served image path is decoded exactly once');
+$coverDir = realpath($factory . 'authorfiles/1/cover_templates');
+$resolveRelative = fn($href) => resolve_local_image($href, true, '1', null, 'https://proaccess:8890/docs_factory/',
+    'authorfiles/', 'userfiles/', $factory . 'authorfiles/', $factory . 'userfiles/',
+    $factory . 'gendocs/', $factory . 'authorfiles/1/cover_templates/',
+    'https://proaccess:8890/docs_factory/publications/cover_templates/', $coverDir);
+checkCoverImage($resolveRelative('gazebo%20on%20lake-2400.jpg?v=2#frag') === realpath($photo),
+    'Relative SVG image URI is decoded before resolving');
 $svg = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="800">'
     . '<g id="hoakit-overlays"><image id="Photo" x="0" y="400" width="600" height="194" xlink:href="' . $url . '"/></g></svg>';
 $embedded = localize_svg_image_hrefs($svg, $resolve);

@@ -526,18 +526,20 @@ function hoaCreateInvite(string $assnId, string $email): array
 }
 
 /** Adds the signed-in user as a director if the token matches an invitation sent to their e-mail address. */
-function hoaAcceptInvite(string $assnId, string $token, string $signedInEmail): void
+function hoaAcceptInvite(string $assnId, string $token): void
 {
     $invalid = 'That invitation is not valid. It may have expired or already been used; ask a director to send a new one.';
     if (!hoaValidAssociationID($assnId) || !preg_match('/^[a-f0-9]{64}$/D', $token)) {
         throw new InvalidArgumentException($invalid);
     }
     hoaRequireAssociationAccessTable();
-    hoaWithAssociationLock($assnId, static function () use ($assnId, $token, $signedInEmail, $invalid): void {
+    hoaWithAssociationLock($assnId, static function () use ($assnId, $token, $invalid): void {
         $uid = hoaSignedInUid();
         if ($uid === null) {
             throw new HoaAssociationAccessDenied('Sign in to accept this invitation.');
         }
+        // Read the account's current address; the session copy is stale after an e-mail change elsewhere.
+        $signedInEmail = (string)((hoaAssociationStore()['user'])($uid)['login_email'] ?? '');
         $tokenHash = hash('sha256', $token);
         $invites = hoaReadInvites($assnId);
         foreach ($invites as $index => $invite) {

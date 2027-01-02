@@ -109,8 +109,8 @@ $error = static fn(string $key): string => '<span class="error" style="color:red
 							<?php endforeach; ?>
 							<input type="email" name="username" value="<?php echo htmlspecialchars($user['login_email']); ?>" autocomplete="username" readonly hidden>
 							<row>
-								<div class="col-5">Password</div>
-								<div class="col-6"><input type="password" name="current_pw" size="35" placeholder="Password" autocomplete="current-password" required autofocus><br><?php echo $error('password'); ?></div>
+								<div class="col-5"><label for="email_change_current_pw">Password</label></div>
+								<div class="col-6"><input type="password" id="email_change_current_pw" name="current_pw" size="35" placeholder="Password" autocomplete="current-password" required autofocus><br><?php echo $error('password'); ?></div>
 							</row>
 							<p style="color: red"><?php echo htmlspecialchars($formError); ?></p>
 							<p style="text-align: center"><button class="dialog-button button-default" type="submit">Change Sign-in E-mail</button></p>
@@ -124,16 +124,16 @@ $error = static fn(string $key): string => '<span class="error" style="color:red
 						<input type="hidden" name="csrf" value="<?php echo htmlspecialchars($_SESSION['email_change_csrf']); ?>">
 						<input type="email" name="username" value="<?php echo htmlspecialchars($user['login_email']); ?>" autocomplete="username" readonly hidden>
 						<row>
-							<div class="col-5">New e-mail address</div>
-							<div class="col-6"><input type="email" name="new1" size="35" value="<?php echo htmlspecialchars($newEmail); ?>" placeholder="name@example.com" autocomplete="email" required autofocus><br><?php echo $error('new1'); ?></div>
+							<div class="col-5"><label for="email_change_new1">New e-mail address</label></div>
+							<div class="col-6"><input type="email" id="email_change_new1" name="new1" size="35" value="<?php echo htmlspecialchars($newEmail); ?>" placeholder="name@example.com" autocomplete="email" required autofocus><br><?php echo $error('new1'); ?></div>
 						</row>
 						<row>
-							<div class="col-5">New e-mail address again</div>
-							<div class="col-6"><input type="email" name="new2" size="35" placeholder="name@example.com" autocomplete="off" required><br><?php echo $error('new2'); ?></div>
+							<div class="col-5"><label for="email_change_new2">New e-mail address again</label></div>
+							<div class="col-6"><input type="email" id="email_change_new2" name="new2" size="35" placeholder="name@example.com" autocomplete="off" required><br><?php echo $error('new2'); ?></div>
 						</row>
 						<row>
-							<div class="col-5">Current password</div>
-							<div class="col-6"><input type="password" name="current_pw" size="35" placeholder="Current password" autocomplete="current-password" required><br><?php echo $error('password'); ?></div>
+							<div class="col-5"><label for="email_change_current_pw">Current password</label></div>
+							<div class="col-6"><input type="password" id="email_change_current_pw" name="current_pw" size="35" placeholder="Current password" autocomplete="current-password" required><br><?php echo $error('password'); ?></div>
 						</row>
 						<p style="color: red"><?php echo htmlspecialchars($formError); ?></p>
 						<p style="text-align: center">

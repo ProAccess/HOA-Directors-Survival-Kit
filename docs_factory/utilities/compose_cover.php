@@ -461,10 +461,12 @@ function resolve_local_image($pathOrUrl, $isAuthorMode, $authorId, $userId, $url
 
     // If a file_functions URL with path=... is provided, extract the path parameter for direct resolution
     $parsed = parse_url($pathOrUrl);
+    $fromPathParameter = false;
     if (!empty($parsed['query'])) {
         parse_str($parsed['query'], $qs);
         if (isset($qs['path']) && is_string($qs['path']) && $qs['path'] !== '') {
             $pathOrUrl = $qs['path'];
+            $fromPathParameter = true;
         }
     }
 
@@ -477,6 +479,9 @@ function resolve_local_image($pathOrUrl, $isAuthorMode, $authorId, $userId, $url
         }
     } elseif (parse_url($pathOrUrl, PHP_URL_SCHEME) !== null || str_starts_with($pathOrUrl, '//')) {
         throw new HoaAssociationAccessDenied('Use an image stored with your cover or in the workspace.');
+    } elseif (!$fromPathParameter) {
+        // A relative href is a URI reference: drop its query/fragment and decode escapes such as %20.
+        $pathOrUrl = rawurldecode(preg_replace('/[?#].*$/s', '', $pathOrUrl));
     }
 
     // Normalize leading slash paths (e.g. /docs_factory/...).

@@ -101,8 +101,8 @@ if ($argv[6] !== 'variables') {
 }
 require $argv[1] . '/docs_factory/utilities/symfony_expression_processor.php';
 PHP;
-    $evaluate = static function (string $content, string $enabled, string $source = 'author') use ($worker, $sandbox, $id): array {
-        $process = proc_open([PHP_BINARY, '-r', $worker, dirname(__DIR__, 2), $sandbox, $id, $content, $enabled, $source],
+    $evaluate = static function (string $content, string $enabled, string $source = 'author', ?string $assnId = null) use ($worker, $sandbox, $id): array {
+        $process = proc_open([PHP_BINARY, '-r', $worker, dirname(__DIR__, 2), $sandbox, $assnId ?? $id, $content, $enabled, $source],
             [['pipe', 'r'], ['pipe', 'w'], ['pipe', 'w']], $pipes);
         if (!is_resource($process)) throw new RuntimeException('Could not start expression processor.');
         fclose($pipes[0]);
@@ -124,6 +124,9 @@ PHP;
         'Disabled governing integration does not use cached governing-topic content.');
     $math = $evaluate('{3 + 2}', 'false');
     checkGoverningAuthor($math['success'] && trim($math['processedContent']) === '5', 'Math remains addition.');
+    $unassigned = $evaluate('{3 + 2}', 'false', 'author', '(Not yet determined)');
+    checkGoverningAuthor($unassigned['success'] && trim($unassigned['processedContent']) === '5',
+        'Evaluation works before an Association ID is assigned.');
     foreach (['context', 'variables'] as $source) {
         $result = $evaluate('{3 + 2}', 'true', $source);
         checkGoverningAuthor($result['success'] && trim($result['processedContent']) === '5'
