@@ -414,6 +414,19 @@ obsolete callers, and mismatched logins are rejected visibly. These context
 markers are not permissions: existing authorization and path/write guards
 still apply.
 
+The publication catalog uses submitted display values or generic defaults; it
+does not read saved association profiles. Its requests omit the active association
+while retaining workspace mode and account checks. Without that omission, the
+`assn_ID` cookie (which outlives sign-out) made a signed-out browser name a
+member-owned association on every request, so the public catalog was refused with
+HTTP 403. When the automatic load of a remembered association is denied, the page
+now stops naming it for that tab and explains the reason ("Saved profile not
+opened"); the cookie remains so the profile reopens after sign-in. Publish
+separately checks the workspace file list and displays the server's access message
+when it is denied. For a reported 403, check the failed request's JSON response or
+the corresponding application/proxy log entry; a proxy-generated HTML error does
+not identify the application's access decision.
+
 **Association access.** In normal mode, every request that names an association
 (`X-HOA-Association`, `hoa_assn`, `assn_ID`/`assn_id` in the query, form, or JSON
 body) must pass `docs_factory/utilities/association_access.php`, called from

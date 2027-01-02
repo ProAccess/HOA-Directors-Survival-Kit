@@ -841,11 +841,12 @@
 
         return hoaFetch('<?php echo $url_base; ?>pages/publications.php?primaryColor=' + encodeURIComponent(primaryColor) + '&isAuthorMode=' + isAuthorMode + '&t=' + Date.now(), {
                 method: 'POST',
+                associationId: null,
                 body: formData,
                 cache: 'no-cache'
             })
-            .then(response => {
-                if (!response.ok) throw new Error(`Cannot load publications (HTTP ${response.status}).`);
+            .then(async response => {
+                if (!response.ok) throw await HOAWorkspace.responseError(response, 'Could not load the publication catalog');
                 return response.text();
             })
             .then(data => {
@@ -877,11 +878,14 @@
 
                 // Check profile status after publications are loaded
                 updateTemplateAvailability();
+                if (loadPublications.lastError && !processingStatusLocked) updateErrorMessage('');
+                loadPublications.lastError = false;
             })
             .catch(error => {
                 if (requestVersion !== loadPublications.requestVersion) return;
                 console.error('Error loading publications:', error);
-                updateErrorMessage(error.message);
+                loadPublications.lastError = true;
+                updateErrorMessage(escapeHtml(error.message));
             });
     }
 

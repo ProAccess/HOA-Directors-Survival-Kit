@@ -333,7 +333,7 @@ if ($localHousekeepingEnabled) {
                 });
 
                 if (!response.ok) {
-                    throw new Error(`HTTP error! status: ${response.status}`);
+                    throw await HOAWorkspace.responseError(response, 'Could not list files');
                 }
 
                 const result = await response.json();
@@ -3402,7 +3402,7 @@ if ($localHousekeepingEnabled) {
                         return;
                     }
 
-                    const success = await loadJsonProfile(assn_ID);
+                    const success = await loadJsonProfile(assn_ID, { remembered: true });
                     if (success) {
                         checkSectionsVerified(false);
                         await genVerify(assn_ID);
@@ -3449,7 +3449,7 @@ if ($localHousekeepingEnabled) {
                 const assn_ID = loadCookie();
                 if (assn_ID && assn_ID.length >= 14) {
                     console.log('Reloading user profile after exiting author mode');
-                    loadJsonProfile(assn_ID);
+                    loadJsonProfile(assn_ID, { remembered: true });
                 }
             } else {
                 // Entering author mode - fields should remain empty for new users
@@ -3586,7 +3586,7 @@ if ($localHousekeepingEnabled) {
 
                     let assn_ID = loadCookie(); // Load association ID from cookie, if it exists
                     if (assn_ID && !isAuthorMode()) {
-                        loadJsonProfile(assn_ID).then(success => { // Assuming loadJsonProfile is async or returns a Promise
+                        loadJsonProfile(assn_ID, { remembered: true }).then(success => { // Assuming loadJsonProfile is async or returns a Promise
                             if (success) {
                                 checkSectionsVerified(false); // This will update isProfileComplete if forms are valid
                                 genVerify(assn_ID); // This will update isDocGenerated
@@ -12339,7 +12339,18 @@ if ($localHousekeepingEnabled) {
         }
 
         //=============== Code to load user-entered form fields from saved json file
-        async function loadJsonProfile(assn_ID) {
+        // A remembered ID that this browser may no longer use must stop naming the association
+        // on every request, or unrelated features such as the publication catalog are refused too.
+        function forgetDeniedRememberedAssociation(assn_ID, reason) {
+            if (fields.assn_ID?.value === assn_ID) fields.assn_ID.value = formsdata.setup.assn_ID.default_value || '(Not yet determined)';
+            if (HOAWorkspaceStorage.getItem('assn_ID') === assn_ID) HOAWorkspaceStorage.removeItem('assn_ID');
+            showAlert(`This browser remembered association ${escapeHtml(assn_ID)} from an earlier visit, but could not open its profile. ` +
+                `${escapeHtml(reason)}<br><br>Until then, you can browse publications and start a new profile. ` +
+                'To open a different association, sign in and use <b>Load Profile</b>.', 'Saved profile not opened');
+        }
+
+        // remembered: the ID came from this browser's storage rather than from the user.
+        async function loadJsonProfile(assn_ID, { remembered = false } = {}) {
             normalProfileLoadActive = true;
             const version = ++normalProfileLoadVersion;
             let loaded = false;
@@ -12367,6 +12378,8 @@ if ($localHousekeepingEnabled) {
                     const errorDisplay = document.getElementById('loadMsg_red');
                     if (errorDisplay) {
                         errorDisplay.textContent = message;
+                    } else if (failure.accessDenied && remembered) {
+                        forgetDeniedRememberedAssociation(assn_ID, message);
                     } else if (failure.accessDenied) {
                         showAlert(message, 'Profile not loaded');
                     }

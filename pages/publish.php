@@ -2533,8 +2533,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
      */
     async function loadPublicationsForPublishingSmart(forceReload = false) {
         const assn_ID = fields.assn_ID.value;
-        if (!assn_ID) {
-            console.error("Cannot load publications - Association ID is missing");
+        if (!assn_ID || assn_ID === '(Not yet determined)') {
             return loadPublicationsForPublishingInternal();
         }
 
@@ -2950,11 +2949,6 @@ if (empty($_SESSION['author_catalog_csrf'])) {
             console.error("Publish: 'publish_pubGenErrMsg' div not found.");
         }
 
-        if (!assn_ID) {
-            if (errMsgEl) errMsgEl.innerHTML = "Association ID not found. Cannot load publications.";
-            console.error("Publish: Association ID is missing.");
-            return;
-        }
         if (!publicationsDiv) {
             console.error("Publish: 'publish_publications_table' div not found.");
             if (errMsgEl) errMsgEl.innerHTML = "Publishing display area not found.";
@@ -2969,14 +2963,24 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 
             // Use body class as the source of truth (it's controlled by the main toggle)
             const isAuthorMode = bodyIsAuthorMode;
+            if (!assn_ID || (!isAuthorMode && assn_ID === '(Not yet determined)')) {
+                throw new Error(isAuthorMode
+                    ? 'Load a test profile before using Test Publish.'
+                    : 'Create or load an association profile before publishing. Go to Create Profile to get started.');
+            }
+
+            const fileListResult = await getFileList(assn_ID, "");
+            if (!fileListResult || fileListResult.error) {
+                throw new Error(fileListResult?.error || 'Could not list your documents. Reload the page and try again.');
+            }
 
             // Use the appropriate color based on actual mode
             const primaryColor = isAuthorMode ? '<?php echo $color_dark_dev; ?>' : '<?php echo $color_dark_norm; ?>';
 
             // Get publication metadata from the same source as generate.php
-            const publicationsResponse = await hoaFetch('<?php echo $url_base; ?>pages/publications.php?primaryColor=' + encodeURIComponent(primaryColor) + '&isAuthorMode=' + isAuthorMode);
+            const publicationsResponse = await hoaFetch('<?php echo $url_base; ?>pages/publications.php?primaryColor=' + encodeURIComponent(primaryColor) + '&isAuthorMode=' + isAuthorMode, { associationId: null });
             if (!publicationsResponse.ok) {
-                throw new Error(`Could not load the publication catalog (HTTP ${publicationsResponse.status}).`);
+                throw await HOAWorkspace.responseError(publicationsResponse, 'Could not load the publication catalog');
             }
             const publicationsHTML = await publicationsResponse.text();
 
@@ -3017,14 +3021,6 @@ if (empty($_SESSION['author_catalog_csrf'])) {
                     kind: container.dataset.pubKind || 'publication'
                 };
             });
-
-            const fileListResult = await getFileList(assn_ID, "");
-
-            if (!fileListResult || fileListResult.error) {
-                publicationsDiv.innerHTML = '<p style="text-align:center; font-style:italic;">Could not retrieve publication list.</p>';
-                updatePublishButtonState();
-                throw new Error(fileListResult.error || "Failed to retrieve file list");
-            }
 
             const topLevelEntries = fileListResult.files;
 
@@ -3703,7 +3699,7 @@ if (empty($_SESSION['author_catalog_csrf'])) {
 
         } catch (error) {
             console.error("Error loading publications for publishing:", error);
-            publicationsDiv.innerHTML = `<p style="text-align:center; color:red;">Failed to load publications: ${error.message}</p>`;
+            publicationsDiv.innerHTML = `<p style="text-align:center; color:red;">${escapeHtml(error.message)}</p>`;
             if (yamlFormContainer) yamlFormContainer.style.display = 'none';
             updatePublishButtonState();
         }
